@@ -1,55 +1,34 @@
 # Community 272
 
-> 23 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
 - **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
 - **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **** (5 connections) — `src/core/YM2149.cpp`
-- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
 - **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
 - **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
-- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
 - **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
-- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
-- **tonePeriod()** (2 connections) — `src/core/YM2149.cpp`
-- **array** (2 connections)
 - **vector** (2 connections)
-- **ENV_DOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GODOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GOUP** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_UP** (1 connections) — `src/core/YM2149.cpp`
 - **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 28](Community_28.md) (21 shared connections)
-- [Community 359](Community_359.md) (9 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
 - `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (84%)
-- INFERRED: 12 (16%)
+- EXTRACTED: 14 (70%)
+- INFERRED: 6 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

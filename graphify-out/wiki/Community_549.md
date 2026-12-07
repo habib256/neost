@@ -1,26 +1,26 @@
 # Community 549
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
+- **.Fresh()** (2 connections) — `tests/dsp56001_logic.cpp`
+- **d** (1 connections) — `tests/dsp56001_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_large_bounds_logic.cpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

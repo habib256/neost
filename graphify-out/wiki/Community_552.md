@@ -1,13 +1,12 @@
 # Community 552
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
-- **b** (1 connections) — `src/core/HeatMapView.hpp`
-- **g** (1 connections) — `src/core/HeatMapView.hpp`
-- **r** (1 connections) — `src/core/HeatMapView.hpp`
+- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
+- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
@@ -15,11 +14,11 @@
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

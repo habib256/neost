@@ -20,7 +20,7 @@
 
 ## Relationships
 
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 

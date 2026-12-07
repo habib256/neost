@@ -1,63 +1,59 @@
 # Community 101
 
-> 45 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **MidiRing** (40 connections) — `src/net/MidiRing.hpp`
-- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.encode()** (5 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **.open()** (3 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
-- **vector** (1 connections)
-- **deque** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **fd_** (1 connections) — `src/net/MidiRing.hpp`
-- **haveOldSession_** (1 connections) — `src/net/MidiRing.hpp`
-- **haveSrc_** (1 connections) — `src/net/MidiRing.hpp`
-- **jitter_** (1 connections) — `src/net/MidiRing.hpp`
-- **kDefaultListen** (1 connections) — `src/net/MidiRing.hpp`
-- *... and 20 more nodes in this community*
+- **write_prg()** (75 connections) — `tools/run_libretro.py`
+- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
+- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
+- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
+- **case_fast_floppy_idle()** (4 connections) — `tools/run_libretro.py`
+- **case_midi_in()** (4 connections) — `tools/run_libretro.py`
+- **case_needs_ste()** (4 connections) — `tools/run_libretro.py`
+- **case_probe_kept()** (4 connections) — `tools/run_libretro.py`
+- **case_probe_restored()** (4 connections) — `tools/run_libretro.py`
+- **case_ram_auto()** (4 connections) — `tools/run_libretro.py`
+- **case_ram_probe_kept()** (4 connections) — `tools/run_libretro.py`
+- **case_state_size_fixed()** (4 connections) — `tools/run_libretro.py`
+- **colour0()** (1 connections) — `tools/run_libretro.py`
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **Machine automatique : un programme qui lit le son DMA du STE sans gestionnaire…** (1 connections) — `tools/run_libretro.py`
+- **Redémarrage automatique (autre machine, plus de RAM) sous anticipation : la…** (1 connections) — `tools/run_libretro.py`
+- **Machine automatique : un programme qui touche au blitter sans gestionnaire…** (1 connections) — `tools/run_libretro.py`
+- **Sans TOS pour STE dans le dossier système (EmuTOS 192 Ko seul), une faute du…** (1 connections) — `tools/run_libretro.py`
+- **Mémoire automatique : un programme écrit au-delà de 1 Mo ($180000, perdu) puis…** (1 connections) — `tools/run_libretro.py`
+- **Un programme qui écrit au-delà de la RAM sans planter (il sonde, et vit avec la…** (1 connections) — `tools/run_libretro.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 291](Community_291.md) (9 shared connections)
-- [Community 41](Community_41.md) (5 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 247](Community_247.md) (34 shared connections)
+- [Community 8](Community_8.md) (12 shared connections)
+- [Community 69](Community_69.md) (12 shared connections)
+- [Community 471](Community_471.md) (9 shared connections)
+- [Community 204](Community_204.md) (8 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 149](Community_149.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/gui/App.cpp`
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (68%)
-- INFERRED: 27 (32%)
+- EXTRACTED: 127 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

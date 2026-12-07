@@ -1,6 +1,6 @@
 # Community 207
 
-> 98 nodes
+> 93 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **parse_mem()** (7 connections) — `tools/title_cmd.py`
 - **swap_copy()** (6 connections) — `tools/title_cmd.py`
 - **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
-- *... and 73 more nodes in this community*
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (57 shared connections)
-- [Community 226](Community_226.md) (49 shared connections)
-- [Community 3](Community_3.md) (14 shared connections)
-- [Community 20](Community_20.md) (13 shared connections)
-- [Community 215](Community_215.md) (11 shared connections)
-- [Community 169](Community_169.md) (11 shared connections)
-- [Community 34](Community_34.md) (9 shared connections)
+- [Community 471](Community_471.md) (35 shared connections)
+- [Community 226](Community_226.md) (34 shared connections)
+- [Community 204](Community_204.md) (30 shared connections)
+- [Community 24](Community_24.md) (28 shared connections)
+- [Community 350](Community_350.md) (17 shared connections)
+- [Community 20](Community_20.md) (16 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 169](Community_169.md) (7 shared connections)
 - [Community 149](Community_149.md) (6 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 204](Community_204.md) (6 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
 - [Community 49](Community_49.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
+- [Community 104](Community_104.md) (4 shared connections)
 
 ## Source Files
 
@@ -59,7 +59,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 414 (98%)
+- EXTRACTED: 409 (98%)
 - INFERRED: 10 (2%)
 - AMBIGUOUS: 0 (0%)
 

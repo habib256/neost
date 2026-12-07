@@ -1,39 +1,48 @@
 # Community 39
 
-> 20 nodes
+> 50 nodes
 
 ## Key Concepts
 
+- **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
 - **main()** (15 connections) — `tools/run_cdrom.py`
+- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
 - **iso_image()** (14 connections) — `tools/run_cdrom.py`
 - **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
+- **Cart** (9 connections) — `tools/run_cdrom.py`
+- **.copy()** (8 connections) — `tools/run_cdrom.py`
 - **audio_track()** (7 connections) — `tools/run_cdrom.py`
+- **.lea()** (7 connections) — `tools/run_cdrom.py`
 - **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **iso_walk()** (6 connections) — `tools/run_cdrom.py`
+- **judge()** (6 connections) — `tools/run_cdrom.py`
 - **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
+- **.mark()** (5 connections) — `tools/run_cdrom.py`
+- **default_body()** (5 connections) — `tools/run_cdrom.py`
+- **judge_sound()** (5 connections) — `tools/run_cdrom.py`
+- **read_wav()** (5 connections) — `tools/run_cdrom.py`
 - **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **body()** (1 connections) — `tools/run_cdrom.py`
-- **put()** (1 connections) — `tools/run_cdrom.py`
-- **want()** (1 connections) — `tools/run_cdrom.py`
-- **psg_adc()** (1 connections) — `tools/run_libretro.py`
-- **Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une…** (1 connections) — `tools/run_cdrom.py`
-- **Codec du Falcon : ADC sur la prise micro des deux voies ($FF8938 = 0), cadence…** (1 connections) — `tools/run_cdrom.py`
-- **Codec sorti du silence ($FF8921 = 3), ADC laissé sur le PSG ($FF8938 = 3,…** (1 connections) — `tools/run_cdrom.py`
-- **Rend (image, LBA du fichier témoin). Racine au bloc 20, fichier au bloc 21.** (1 connections) — `tools/run_cdrom.py`
-- **Disques compacts dans Disc Control : une liste .m3u de deux disques (`.cue`…** (1 connections) — `tools/run_libretro.py`
-- **Une piste CD lue par le 68030, d'abord via Audio In, puis via le micro.** (1 connections) — `tools/run_libretro.py`
+- **both16()** (4 connections) — `tools/run_cdrom.py`
+- **both32()** (4 connections) — `tools/run_cdrom.py`
+- **.data()** (4 connections) — `tools/run_cdrom.py`
+- **dir_record()** (4 connections) — `tools/run_cdrom.py`
+- **commands()** (3 connections) — `tools/run_cdrom.py`
+- **body()** (3 connections) — `tools/run_cdrom.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 204](Community_204.md) (20 shared connections)
-- [Community 81](Community_81.md) (8 shared connections)
+- [Community 204](Community_204.md) (14 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 247](Community_247.md) (7 shared connections)
 - [Community 69](Community_69.md) (4 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 137](Community_137.md) (1 shared connections)
+- [Community 471](Community_471.md) (3 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (92%)
-- INFERRED: 5 (8%)
+- EXTRACTED: 121 (88%)
+- INFERRED: 17 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

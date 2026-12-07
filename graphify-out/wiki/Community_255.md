@@ -1,39 +1,51 @@
 # Community 255
 
-> 15 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **size_t** (2 connections)
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **DriveSound** (20 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
+- **.init()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
+- **miniaudio** (2 connections)
+- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motorPlaying_** (1 connections) — `src/audio/DriveSound.hpp`
+- **seekPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **startupPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **tick_** (1 connections) — `src/audio/DriveSound.hpp`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (9 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 35 (81%)
+- INFERRED: 8 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

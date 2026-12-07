@@ -1,38 +1,51 @@
 # Community 281
 
-> 13 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.resetError()** (3 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.ErrorModeRig()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **Module** (1 connections)
+- **neost_jspi_park** (1 connections)
+- **neost_jspi_release** (1 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 537](Community_537.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_mode_logic.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (74%)
-- INFERRED: 9 (26%)
+- EXTRACTED: 41 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

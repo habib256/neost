@@ -1,70 +1,64 @@
 # Community 270
 
-> 38 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
+- **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
+- **WatchSpec.hpp** (12 connections) — `src/core/WatchSpec.hpp`
+- **FalconNvram.hpp** (10 connections) — `src/io/FalconNvram.hpp`
 - **rtc_long_phase_logic.cpp** (9 connections) — `tests/rtc_long_phase_logic.cpp`
-- **bit** (9 connections)
+- **TtRtc.hpp** (9 connections) — `src/io/TtRtc.hpp`
 - **limits** (8 connections)
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
 - **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
-- **cassert** (7 connections)
-- **testRtcLongPhase()** (6 connections) — `tests/rtc_long_phase_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
+- **string_view** (6 connections)
 - **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
 - **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **MoiraMacros.h** (5 connections) — `extern/moira/Moira/MoiraMacros.h`
-- **stdexcept** (5 connections)
-- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
 - **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
-- **cfloat** (3 connections)
-- *... and 13 more nodes in this community*
+- **string_view** (3 connections)
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **StateArchive** (1 connections) — `src/io/FalconNvram.hpp`
+- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
+- **hi** (1 connections) — `src/core/WatchSpec.hpp`
+- **kind** (1 connections) — `src/core/WatchSpec.hpp`
+- **lo** (1 connections) — `src/core/WatchSpec.hpp`
+- **range** (1 connections) — `src/core/WatchSpec.hpp`
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (22 shared connections)
-- [Community 16](Community_16.md) (20 shared connections)
-- [Community 550](Community_550.md) (11 shared connections)
-- [Community 370](Community_370.md) (8 shared connections)
-- [Community 52](Community_52.md) (5 shared connections)
-- [Community 134](Community_134.md) (5 shared connections)
-- [Community 391](Community_391.md) (4 shared connections)
-- [Community 63](Community_63.md) (4 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 166](Community_166.md) (3 shared connections)
-- [Community 112](Community_112.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
+- [Community 359](Community_359.md) (14 shared connections)
+- [Community 550](Community_550.md) (12 shared connections)
+- [Community 52](Community_52.md) (11 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 124](Community_124.md) (4 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 178](Community_178.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 315](Community_315.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/Moira.cpp`
-- `extern/moira/Moira/MoiraConfig.h`
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
-- `extern/moira/Moira/MoiraMacros.h`
-- `src/io/StxImage.hpp`
+- `src/core/WatchSpec.hpp`
+- `src/io/FalconNvram.hpp`
+- `src/io/Rtc.hpp`
+- `src/io/TtRtc.hpp`
 - `tests/rtc_long_elapsed_logic.cpp`
 - `tests/rtc_long_phase_logic.cpp`
-- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 166 (97%)
-- INFERRED: 6 (3%)
+- EXTRACTED: 90 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

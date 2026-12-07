@@ -1,10 +1,11 @@
 # Community 460
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
 - **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
 - **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
 - **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
@@ -21,12 +22,13 @@
 
 ## Relationships
 
-- [Community 264](Community_264.md) (8 shared connections)
+- [Community 264](Community_264.md) (9 shared connections)
+- [Community 212](Community_212.md) (4 shared connections)
 - [Community 354](Community_354.md) (3 shared connections)
-- [Community 212](Community_212.md) (3 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
 - [Community 174](Community_174.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 32 (78%)
+- INFERRED: 9 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,29 @@
 # Community 451
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (62%)
+- INFERRED: 3 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

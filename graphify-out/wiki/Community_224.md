@@ -1,40 +1,51 @@
 # Community 224
 
-> 15 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
+- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Mode** (1 connections)
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
+- [Community 2](Community_2.md) (18 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_irq_logic.cpp`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 42 (74%)
+- INFERRED: 15 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

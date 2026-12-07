@@ -1,33 +1,31 @@
 # Community 389
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
-- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
-- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
-- **string** (4 connections)
-- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
-- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
-- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
-- **size_t** (1 connections)
-- **error_code** (1 connections)
-- **path** (1 connections)
+- **Rig** (10 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 473](Community_473.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/HostFile.cpp`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

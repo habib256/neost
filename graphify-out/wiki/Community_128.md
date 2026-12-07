@@ -1,60 +1,55 @@
 # Community 128
 
-> 23 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
-- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
-- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **.isWrite()** (4 connections) — `src/io/Acsi.hpp`
-- **size_t** (4 connections)
-- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
-- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
-- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
-- **Fdc::onAcsiIrq()** (3 connections) — `src/io/Fdc.cpp`
-- **dmaMaskAddressHigh()** (3 connections) — `src/io/Fdc.cpp`
-- **Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)** (3 connections) — `docs/HATARI_AUTOMATION.md`
-- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.byteCount()** (2 connections) — `src/io/Acsi.hpp`
-- **.setIcdOk()** (2 connections) — `src/io/Acsi.hpp`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
+- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (19 shared connections)
-- [Community 103](Community_103.md) (13 shared connections)
-- [Community 189](Community_189.md) (10 shared connections)
-- [Community 402](Community_402.md) (5 shared connections)
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 118](Community_118.md) (29 shared connections)
+- [Community 17](Community_17.md) (27 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_AUTOMATION.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (47%)
-- INFERRED: 48 (53%)
+- EXTRACTED: 79 (65%)
+- INFERRED: 43 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

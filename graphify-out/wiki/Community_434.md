@@ -1,40 +1,29 @@
 # Community 434
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **vector** (6 connections)
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **Phase** (7 connections) — `src/io/FalconIde.hpp`
+- **Busy** (1 connections) — `src/io/FalconIde.hpp`
+- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
+- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
+- **Idle** (1 connections) — `src/io/FalconIde.hpp`
+- **Packet** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 408](Community_408.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (76%)
-- INFERRED: 5 (24%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

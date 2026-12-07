@@ -18,8 +18,7 @@
 
 - [Community 5](Community_5.md) (4 shared connections)
 - [Community 138](Community_138.md) (2 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 161](Community_161.md) (2 shared connections)
 
 ## Source Files
 

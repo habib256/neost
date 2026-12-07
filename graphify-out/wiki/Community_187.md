@@ -1,45 +1,63 @@
 # Community 187
 
-> 18 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
-- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
-- **one()** (4 connections) — `tools/run_glue_sweep.py`
-- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
-- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
-- **compare()** (2 connections) — `tools/run_glue_sweep.py`
-- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
-- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
-- **Path** (1 connections)
-- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
-- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
-- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
+- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
+- **Unknowns.hpp** (23 connections) — `src/util/Unknowns.hpp`
+- **.parse()** (9 connections) — `src/io/StxImage.hpp`
+- **Site** (7 connections) — `src/util/Unknowns.hpp`
+- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **registry()** (5 connections) — `src/util/Unknowns.hpp`
+- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- **crc16()** (3 connections) — `src/io/StxImage.cpp`
+- **writeReport()** (3 connections) — `src/util/Unknowns.hpp`
+- **.Registrar()** (2 connections) — `src/util/Unknowns.hpp`
+- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (2 connections) — `src/io/StxImage.cpp`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **repoPath()** (2 connections) — `src/util/Unknowns.hpp`
+- **StxImage::sides()** (1 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (1 connections) — `src/io/StxImage.cpp`
+- **initializer_list** (1 connections)
+- **vector** (1 connections)
+- **vector** (1 connections)
+- **Sector** (1 connections)
+- **site** (1 connections) — `src/util/Unknowns.hpp`
+- **file** (1 connections) — `src/util/Unknowns.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (7 shared connections)
-- [Community 471](Community_471.md) (5 shared connections)
-- [Community 207](Community_207.md) (4 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 117](Community_117.md) (29 shared connections)
+- [Community 359](Community_359.md) (12 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
+- [Community 436](Community_436.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_glue_sweep.py`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
+- `src/util/Unknowns.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 98 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

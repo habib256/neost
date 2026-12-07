@@ -33,9 +33,9 @@
 
 ## Relationships
 
-- [Community 540](Community_540.md) (8 shared connections)
-- [Community 176](Community_176.md) (5 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
+- [Community 540](Community_540.md) (9 shared connections)
+- [Community 176](Community_176.md) (4 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 299](Community_299.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)

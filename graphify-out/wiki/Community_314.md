@@ -1,6 +1,6 @@
 # Community 314
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
 - **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
 - **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
 - **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **App** (3 connections)
 - **GlScreen** (3 connections)
@@ -19,28 +18,26 @@
 ## Relationships
 
 - [Community 43](Community_43.md) (5 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
 - [Community 550](Community_550.md) (3 shared connections)
 - [Community 177](Community_177.md) (2 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)
-- [Community 540](Community_540.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 - [Community 483](Community_483.md) (1 shared connections)
 - [Community 299](Community_299.md) (1 shared connections)
 - [Community 422](Community_422.md) (1 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 - [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
 - `src/gui/CrtEffectStack.h`
 - `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (58%)
-- INFERRED: 16 (42%)
+- EXTRACTED: 20 (56%)
+- INFERRED: 16 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

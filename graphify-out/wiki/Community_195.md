@@ -1,42 +1,59 @@
 # Community 195
 
-> 16 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
-- **_be32()** (6 connections) — `tools/run_libretro.py`
-- **case_playlist_hardware()** (6 connections) — `tools/run_libretro.py`
-- **case_cheats()** (5 connections) — `tools/run_libretro.py`
-- **case_cheats_unload()** (5 connections) — `tools/run_libretro.py`
-- **_cheat()** (5 connections) — `tools/run_libretro.py`
-- **case_french_messages()** (4 connections) — `tools/run_libretro.py`
-- **case_osd_errors_only()** (4 connections) — `tools/run_libretro.py`
-- **case_ram_sizes()** (4 connections) — `tools/run_libretro.py`
-- **Les tailles physiques du ST et les banques mixtes se publient et se reprennent.** (1 connections) — `tools/run_libretro.py`
-- **Le profil matériel d'une M3U voyage dans une archive et reste local au contenu.** (1 connections) — `tools/run_libretro.py`
-- **Triches : écrites avant chaque trame émulée, conditionnelles, refusées si…** (1 connections) — `tools/run_libretro.py`
-- **RetroArch en français : les messages à l'écran du cœur passent en français.** (1 connections) — `tools/run_libretro.py`
-- **Option « On-screen messages » sur Erreurs : le résumé du démarrage ne s'affiche…** (1 connections) — `tools/run_libretro.py`
-- **Languette de protection et écritures jetées : Flopwr réussit et atteint la…** (1 connections) — `tools/run_libretro.py`
-- **Les triches d'un contenu ne survivent ni à son déchargement ni à retro_deinit.** (1 connections) — `tools/run_libretro.py`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (10 connections)
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
+- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 81](Community_81.md) (9 shared connections)
-- [Community 247](Community_247.md) (7 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 137](Community_137.md) (1 shared connections)
+- [Community 57](Community_57.md) (24 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 115](Community_115.md) (3 shared connections)
+- [Community 174](Community_174.md) (3 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 161](Community_161.md) (2 shared connections)
+- [Community 283](Community_283.md) (2 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/MachineType.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 66 (75%)
+- INFERRED: 22 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

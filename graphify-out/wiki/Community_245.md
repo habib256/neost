@@ -1,10 +1,9 @@
 # Community 245
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **tt_mmu030_logic.cpp** (12 connections) — `tests/tt_mmu030_logic.cpp`
 - **Prog** (8 connections) — `tests/tt_mmu030_logic.cpp`
 - **testTtMmu030()** (5 connections) — `tests/tt_mmu030_logic.cpp`
 - **image()** (4 connections) — `tests/tt_mmu030_logic.cpp`
@@ -21,7 +20,7 @@
 
 ## Relationships
 
-- [Community 359](Community_359.md) (7 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
 - [Community 44](Community_44.md) (1 shared connections)
 - [Community 286](Community_286.md) (1 shared connections)
 
@@ -32,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 22 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

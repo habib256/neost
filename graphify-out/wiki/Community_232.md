@@ -1,6 +1,6 @@
 # Community 232
 
-> 40 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -28,23 +28,23 @@
 - **HATARI_MEGASTE_AUDIT.md** (6 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
 - **LIBRETRO.md** (6 connections) — `docs/LIBRETRO.md`
 - **STCPU_BENCH.md** (6 connections) — `docs/STCPU_BENCH.md`
-- **HATARI_AUTOMATION.md** (5 connections) — `docs/HATARI_AUTOMATION.md`
-- *... and 15 more nodes in this community*
+- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
 - [Community 545](Community_545.md) (4 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 369](Community_369.md) (2 shared connections)
+- [Community 154](Community_154.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 166](Community_166.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 411](Community_411.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
+- [Community 491](Community_491.md) (1 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 197 (100%)
+- EXTRACTED: 199 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -42,7 +42,7 @@
 - [Community 263](Community_263.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
 - [Community 412](Community_412.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
 - [Community 305](Community_305.md) (1 shared connections)
 

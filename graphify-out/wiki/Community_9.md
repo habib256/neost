@@ -1,6 +1,6 @@
 # Community 9
 
-> 84 nodes
+> 78 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **.latchDb()** (12 connections) — `src/core/Cpu68k.cpp`
 - **.read8()** (12 connections) — `src/core/Cpu68k.cpp`
 - **.write16()** (12 connections) — `src/core/Cpu68k.cpp`
-- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
 - **.write8()** (11 connections) — `src/core/Cpu68k.cpp`
 - **.write32Card040()** (10 connections) — `src/core/Cpu68k.cpp`
 - **.cpu32()** (9 connections) — `src/core/Cpu68k.cpp`
@@ -29,25 +28,27 @@
 - **.dspHostDone()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.raiseBusError()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.readIrqVector()** (8 connections) — `src/core/Cpu68k.cpp`
-- *... and 59 more nodes in this community*
+- **.readMste16Mhz()** (8 connections) — `src/core/Cpu68k.cpp`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (52 shared connections)
-- [Community 16](Community_16.md) (24 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 4](Community_4.md) (9 shared connections)
+- [Community 16](Community_16.md) (9 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 284](Community_284.md) (9 shared connections)
 - [Community 166](Community_166.md) (7 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 402](Community_402.md) (6 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
 - [Community 112](Community_112.md) (5 shared connections)
 - [Community 370](Community_370.md) (3 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
 - [Community 66](Community_66.md) (2 shared connections)
 - [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/PERFORMANCE.md`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
@@ -58,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 277 (75%)
-- INFERRED: 93 (25%)
+- EXTRACTED: 265 (75%)
+- INFERRED: 87 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

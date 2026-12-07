@@ -1,26 +1,23 @@
 # Community 565
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **retro_set_audio_sample()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_audio_sample_t** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,72 +1,42 @@
 # Community 402
 
-> 92 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Bus.cpp** (133 connections) — `src/core/Bus.cpp`
-- **machineHas68030()** (46 connections) — `src/core/MachineType.hpp`
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
-- **.normalizeAddress()** (25 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (20 connections) — `src/core/Bus.hpp`
-- **.busFault()** (19 connections) — `src/core/Bus.hpp`
-- **.wide32()** (17 connections) — `src/core/Bus.hpp`
-- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **.peek8()** (15 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (13 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (12 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
-- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
-- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- *... and 67 more nodes in this community*
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
+- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
+- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
+- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (78 shared connections)
-- [Community 44](Community_44.md) (36 shared connections)
-- [Community 359](Community_359.md) (27 shared connections)
-- [Community 571](Community_571.md) (20 shared connections)
-- [Community 41](Community_41.md) (14 shared connections)
-- [Community 230](Community_230.md) (12 shared connections)
-- [Community 27](Community_27.md) (10 shared connections)
-- [Community 369](Community_369.md) (10 shared connections)
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 13](Community_13.md) (8 shared connections)
-- [Community 221](Community_221.md) (6 shared connections)
-- [Community 9](Community_9.md) (6 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 558](Community_558.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 480](Community_480.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/MachineType.hpp`
-- `src/gui/DebugWindows.cpp`
-- `src/io/Fdc.cpp`
-- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 284 (48%)
-- INFERRED: 308 (52%)
+- EXTRACTED: 21 (75%)
+- INFERRED: 7 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

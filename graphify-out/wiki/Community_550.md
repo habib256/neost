@@ -1,6 +1,6 @@
 # Community 550
 
-> 187 nodes
+> 196 nodes
 
 ## Key Concepts
 
@@ -10,50 +10,53 @@
 - **App.cpp** (70 connections) — `src/gui/App.cpp`
 - **main_headless.cpp** (69 connections) — `src/headless/main_headless.cpp`
 - **AppInit.cpp** (64 connections) — `src/gui/AppInit.cpp`
+- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
+- **Log.hpp** (53 connections) — `src/util/Log.hpp`
 - **App.hpp** (52 connections) — `src/gui/App.hpp`
-- **HeatMapView.hpp** (49 connections) — `src/core/HeatMapView.hpp`
-- **cmath** (40 connections)
+- **fstream** (51 connections)
+- **MachineType.hpp** (48 connections) — `src/core/MachineType.hpp`
 - **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
 - **cstddef** (32 connections)
 - **DebugWindows.cpp** (31 connections) — `src/gui/DebugWindows.cpp`
-- **array** (31 connections)
 - **ConfigWindow.cpp** (29 connections) — `src/gui/ConfigWindow.cpp`
 - **chrono** (28 connections)
 - **MidiEndpoint.hpp** (25 connections) — `src/audio/MidiEndpoint.hpp`
 - **cctype** (25 connections)
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
 - **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
-- **HeatMapWindowState.hpp** (22 connections) — `src/gui/HeatMapWindowState.hpp`
 - **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
+- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
+- **libretro_frontier_logic.cpp** (20 connections) — `tests/libretro_frontier_logic.cpp`
 - **AppConfig.hpp** (20 connections) — `src/gui/AppConfig.hpp`
 - **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
-- **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
 - **GemdosHd.hpp** (19 connections) — `src/io/GemdosHd.hpp`
-- *... and 162 more nodes in this community*
+- *... and 171 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (307 shared connections)
-- [Community 214](Community_214.md) (63 shared connections)
-- [Community 41](Community_41.md) (49 shared connections)
+- [Community 359](Community_359.md) (308 shared connections)
+- [Community 214](Community_214.md) (70 shared connections)
 - [Community 293](Community_293.md) (30 shared connections)
 - [Community 44](Community_44.md) (29 shared connections)
-- [Community 121](Community_121.md) (22 shared connections)
-- [Community 291](Community_291.md) (21 shared connections)
-- [Community 57](Community_57.md) (20 shared connections)
-- [Community 300](Community_300.md) (18 shared connections)
-- [Community 1](Community_1.md) (16 shared connections)
-- [Community 182](Community_182.md) (14 shared connections)
-- [Community 91](Community_91.md) (14 shared connections)
+- [Community 172](Community_172.md) (26 shared connections)
+- [Community 26](Community_26.md) (26 shared connections)
+- [Community 291](Community_291.md) (26 shared connections)
+- [Community 48](Community_48.md) (24 shared connections)
+- [Community 57](Community_57.md) (22 shared connections)
+- [Community 41](Community_41.md) (19 shared connections)
+- [Community 1](Community_1.md) (18 shared connections)
+- [Community 300](Community_300.md) (15 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/BuildInfo.hpp`
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
+- `src/android/main_android.cpp`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
 - `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.hpp`
 - `src/audio/GmSynth.hpp`
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiDeviceProfiles.hpp`
@@ -65,14 +68,11 @@
 - `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
 - `src/core/AudioMix.hpp`
-- `src/core/BitmapView.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/DebugReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1698 (100%)
-- INFERRED: 5 (0%)
+- EXTRACTED: 1726 (100%)
+- INFERRED: 6 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

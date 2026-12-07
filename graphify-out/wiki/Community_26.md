@@ -1,60 +1,70 @@
 # Community 26
 
-> 68 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **MMU030** (38 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MmuContext** (33 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **MMU030.cpp** (25 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **.walk()** (13 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.lookupLong()** (11 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.lookupShort()** (10 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.translate()** (10 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.peek()** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **pageMask** (8 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **.status()** (7 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **.atcFind()** (6 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.test()** (6 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.nextAddrBits()** (6 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **.atcFlushPage()** (5 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.atcInsert()** (5 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.load()** (5 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.reset()** (5 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.peekAddrBits()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **.remainingAddrBits()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **.stop()** (5 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- **optional** (5 connections)
-- **Import pour la 0.7.0** (5 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.reset()** (4 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.testTT()** (4 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.violation()** (4 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
-- *... and 43 more nodes in this community*
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **.attach()** (8 connections) — `src/io/Isp1160.hpp`
+- **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **App::toggleFullscreen()** (7 connections) — `src/gui/App.cpp`
+- **.mountedCartPath()** (7 connections) — `src/core/Bus.hpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (22 shared connections)
-- [Community 16](Community_16.md) (11 shared connections)
-- [Community 284](Community_284.md) (10 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
-- [Community 217](Community_217.md) (1 shared connections)
+- [Community 214](Community_214.md) (29 shared connections)
+- [Community 550](Community_550.md) (26 shared connections)
+- [Community 10](Community_10.md) (14 shared connections)
+- [Community 45](Community_45.md) (11 shared connections)
+- [Community 40](Community_40.md) (8 shared connections)
+- [Community 93](Community_93.md) (8 shared connections)
+- [Community 292](Community_292.md) (8 shared connections)
+- [Community 1](Community_1.md) (7 shared connections)
+- [Community 89](Community_89.md) (7 shared connections)
+- [Community 48](Community_48.md) (6 shared connections)
+- [Community 137](Community_137.md) (6 shared connections)
+- [Community 172](Community_172.md) (5 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU.h`
-- `extern/moira/Moira/MMU/MMU030.cpp`
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Ne2000.hpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 147 (82%)
-- INFERRED: 32 (18%)
+- EXTRACTED: 113 (39%)
+- INFERRED: 177 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

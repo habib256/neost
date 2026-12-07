@@ -1,47 +1,51 @@
 # Community 203
 
-> 17 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **Sector** (3 connections)
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **unique_ptr** (1 connections)
+- **Rig** (26 connections) — `tests/stx_written_track_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_written_track_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_written_track_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_written_track_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_written_track_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_written_track_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_written_track_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **live** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **psg** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **sched** (1 connections) — `tests/stx_written_track_logic.cpp`
 
 ## Relationships
 
-- [Community 293](Community_293.md) (17 shared connections)
-- [Community 117](Community_117.md) (10 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 408](Community_408.md) (2 shared connections)
-- [Community 568](Community_568.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 82](Community_82.md) (5 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `tests/stx_written_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (67%)
-- INFERRED: 22 (33%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

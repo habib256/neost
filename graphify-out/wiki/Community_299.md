@@ -28,8 +28,8 @@
 - [Community 314](Community_314.md) (1 shared connections)
 - [Community 483](Community_483.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 540](Community_540.md) (1 shared connections)
-- [Community 400](Community_400.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 

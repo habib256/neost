@@ -1,67 +1,53 @@
 # Community 67
 
-> 42 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **.write8()** (39 connections) — `src/io/Scc.hpp`
-- **.onSerialEvent()** (28 connections) — `src/io/Scc.hpp`
-- **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
-- **.receiveByte()** (18 connections) — `src/io/Scc.hpp`
-- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
-- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
-- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
-- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
-- **.serialize()** (13 connections) — `src/io/Scc.hpp`
-- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
-- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
-- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
-- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
-- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
-- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
-- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
-- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
-- **testSccStatusModes()** (7 connections) — `tests/scc_status_modes_logic.cpp`
-- **.serialWriteByte()** (6 connections) — `src/io/Scc.hpp`
-- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
-- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
-- **.rr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **scc_status_modes_logic.cpp** (4 connections) — `tests/scc_status_modes_logic.cpp`
-- **dmaRequestSink_** (4 connections) — `src/io/Scc.hpp`
-- *... and 17 more nodes in this community*
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **press()** (12 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **joy_log()** (6 connections) — `tools/run_libretro.py`
+- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
+- **fire()** (4 connections) — `tools/run_libretro.py`
+- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **shift()** (1 connections) — `tools/run_libretro.py`
+- **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
+- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
+- **Le Shift du clavier virtuel est indépendant de la touche physique.** (1 connections) — `tools/run_libretro.py`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 212](Community_212.md) (58 shared connections)
-- [Community 44](Community_44.md) (20 shared connections)
-- [Community 4](Community_4.md) (17 shared connections)
-- [Community 359](Community_359.md) (15 shared connections)
-- [Community 46](Community_46.md) (10 shared connections)
-- [Community 234](Community_234.md) (5 shared connections)
-- [Community 228](Community_228.md) (5 shared connections)
-- [Community 281](Community_281.md) (5 shared connections)
-- [Community 275](Community_275.md) (4 shared connections)
-- [Community 242](Community_242.md) (4 shared connections)
-- [Community 224](Community_224.md) (4 shared connections)
-- [Community 406](Community_406.md) (4 shared connections)
+- [Community 247](Community_247.md) (22 shared connections)
+- [Community 81](Community_81.md) (6 shared connections)
+- [Community 61](Community_61.md) (5 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/scc_auto_echo_logic.cpp`
-- `tests/scc_break_status_logic.cpp`
-- `tests/scc_eom_reset_logic.cpp`
-- `tests/scc_ext_status_logic.cpp`
-- `tests/scc_rx_parity_logic.cpp`
-- `tests/scc_serial_logic.cpp`
-- `tests/scc_status_modes_logic.cpp`
-- `tests/selftest_scc.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (30%)
-- INFERRED: 176 (70%)
+- EXTRACTED: 86 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

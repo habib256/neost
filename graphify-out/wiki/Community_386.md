@@ -35,7 +35,8 @@
 
 - [Community 31](Community_31.md) (29 shared connections)
 - [Community 77](Community_77.md) (4 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 

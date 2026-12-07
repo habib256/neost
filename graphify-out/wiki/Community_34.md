@@ -1,63 +1,63 @@
 # Community 34
 
-> 57 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
-- **make_hd_image.py** (23 connections) — `tools/make_hd_image.py`
-- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
-- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
-- **root_sector()** (11 connections) — `tools/make_hd_image.py`
-- **main()** (10 connections) — `tools/run_falcon_ide.py`
-- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
-- **main()** (9 connections) — `tools/make_hd_image.py`
-- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
-- **main()** (9 connections) — `tools/run_falcon_scsi.py`
-- **part_type()** (8 connections) — `tools/make_hd_image.py`
-- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
-- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
-- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
-- **run()** (6 connections) — `tools/make_hd_image.py`
-- **main()** (6 connections) — `tools/run_tt_scsi.py`
-- **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
-- **probed()** (5 connections) — `tools/run_falcon_ide.py`
-- **judge()** (5 connections) — `tools/run_falcon_state.py`
-- **main()** (5 connections) — `tools/run_falcon_state.py`
-- **find_donor()** (4 connections) — `tools/make_hd_image.py`
-- **run_batched()** (4 connections) — `tools/make_hd_image.py`
-- **word_sum()** (4 connections) — `tools/make_hd_image.py`
-- **swap_pairs()** (4 connections) — `tools/run_falcon_ide.py`
-- *... and 32 more nodes in this community*
+- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
+- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
+- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **.step()** (10 connections) — `src/core/HeatMapView.hpp`
+- **.epoch()** (10 connections) — `src/core/HeatMap.hpp`
+- **.pageSlots()** (10 connections) — `src/core/HeatMap.hpp`
+- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
+- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
+- **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
+- **lumaRun()** (4 connections) — `src/core/HeatMapView.cpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **check()** (4 connections) — `tests/heatmap_logic.cpp`
+- **wordLuma()** (3 connections) — `src/core/HeatMapView.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (21 shared connections)
-- [Community 3](Community_3.md) (13 shared connections)
-- [Community 207](Community_207.md) (9 shared connections)
-- [Community 204](Community_204.md) (9 shared connections)
-- [Community 226](Community_226.md) (7 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
-- [Community 169](Community_169.md) (5 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 149](Community_149.md) (2 shared connections)
+- [Community 141](Community_141.md) (13 shared connections)
+- [Community 121](Community_121.md) (9 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 221](Community_221.md) (8 shared connections)
+- [Community 359](Community_359.md) (6 shared connections)
+- [Community 114](Community_114.md) (5 shared connections)
+- [Community 230](Community_230.md) (5 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 236](Community_236.md) (2 shared connections)
+- [Community 194](Community_194.md) (2 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_hd_image.py`
-- `tools/run_falcon_ide.py`
-- `tools/run_falcon_scsi.py`
-- `tools/run_falcon_state.py`
-- `tools/run_tt_scsi.py`
+- `src/core/Bus.hpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 191 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 86 (61%)
+- INFERRED: 54 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

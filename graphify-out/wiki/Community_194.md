@@ -1,61 +1,59 @@
 # Community 194
 
-> 39 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
-- **string** (7 connections)
-- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
-- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
-- **ki()** (5 connections) — `src/io/DongleTable.cpp`
-- **lower()** (5 connections) — `src/io/DongleTable.cpp`
-- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
-- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
-- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
-- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
-- **trim()** (4 connections) — `src/io/DongleTable.cpp`
-- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
-- **vector** (2 connections)
-- **vector** (2 connections)
-- **Device** (2 connections)
-- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 14 more nodes in this community*
+- **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
+- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
+- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
+- **heatJump()** (8 connections) — `src/gui/HeatMapCanvas.cpp`
+- **HeatWindow** (7 connections)
+- **.count()** (6 connections) — `src/core/Symbols.hpp`
+- **heatHere()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **heatZoomTo()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **labelBox()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **heatFreeTextures()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
+- **heatGoSpot()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **uploadTexture()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
+- **HeatMap** (2 connections)
+- **ImVec2** (2 connections)
+- **vector** (1 connections)
+- **App** (1 connections)
+- **GLuint** (1 connections)
+- **ImU32** (1 connections)
+- **Layout** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 93](Community_93.md) (9 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 587](Community_587.md) (5 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 355](Community_355.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
+- [Community 121](Community_121.md) (15 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 362](Community_362.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 34](Community_34.md) (2 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 236](Community_236.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
+- `src/core/Symbols.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 64 (71%)
+- INFERRED: 26 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---
