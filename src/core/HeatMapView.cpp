@@ -87,7 +87,7 @@ MemoryMap describeBus(const Bus& bus) {
     st.base = stmap::RAM_BASE;
     st.data = bus.ram.data();
     st.dataBytes = st.bytes;
-    if (bus.machine == MachineType::Tt && !bus.ttRam.empty()) {
+    if (bus.wide32() && !bus.ttRam.empty()) {
         RegionSpan& tt = m[Region::TtRam];
         tt.bytes = clampTo(bus.ttRam.size(), Region::TtRam);
         tt.base = Bus::kTtRamBase;
@@ -128,6 +128,11 @@ MemoryMap describeBus(const Bus& bus) {
     RegionSpan& io = m[Region::Io];
     io.bytes = HeatMap::regionLimit(Region::Io);
     io.base = stmap::MMIO_BASE;
+    if (bus.falconIdeSelect(0xF00000u)) {
+        m[Region::Ide].base = 0xF00000u;
+        m[Region::Ide].bytes = HeatMap::regionLimit(Region::Ide);
+    }
+    m.falconFastRam = bus.falcon040();
     m.addressDigits = bus.addressMask() > 0xFFFFFFu ? 8 : 6;
     return m;
 }
@@ -162,6 +167,7 @@ std::string optionsText(const Options& o) {
     put("bottomup", flag(o.bottomUp));
     put("fill", flag(o.fill));
     put("glow", flag(o.glow));
+    put("stram", std::to_string(o.stRamBanks));
     put("ttram", flag(o.showTtRam));
     put("rom", flag(o.showRom));
     put("cartio", flag(o.showCartIo));
@@ -190,7 +196,7 @@ bool optionsWordsValid(std::string_view text) {
         const std::string_view k = word.substr(0, eq), v = word.substr(eq + 1);
         if (k == "mode") { if (v != "recent" && v != "cumulative") return false; }
         else if (k == "fade") { if (!digits(v)) return false; }
-        else if (k == "row") { if (!digits(v)) return false; }
+        else if (k == "row" || k == "stram") { if (!digits(v)) return false; }
         else if (k == "show") {
             if (v.size() != std::size_t(kKinds)) return false;
             for (char ch : v) if (ch != '0' && ch != '1') return false;
@@ -235,6 +241,7 @@ Options parseOptions(std::string_view text) {
         else if (k == "bottomup") o.bottomUp = on;
         else if (k == "fill") o.fill = on;
         else if (k == "glow") o.glow = on;
+        else if (k == "stram") { int mask = o.stRamBanks; number(v, 0, 0xFFFF, mask); o.stRamBanks = uint16_t(mask); }
         else if (k == "ttram") o.showTtRam = on;
         else if (k == "rom") o.showRom = on;
         else if (k == "cartio") o.showCartIo = on;
@@ -461,40 +468,46 @@ Layout makeLayout(const MemoryMap& map, const Options& o) {
     l.bottomUp = o.bottomUp;
     const int W = l.rowCells;
     l.gutter = double(std::max(8, W / 8));
-    auto single = [&](Region r) {
+    auto single = [&](Region r, uint32_t first, uint32_t bytes) {
         Column c;
         c.seg[0].region = r;
-        c.seg[0].cells = cellsOf(map[r].bytes);
+        c.seg[0].firstCell = cellsOf(first);
+        c.seg[0].cells = cellsOf(bytes);
         c.seg[0].rows = rowsOf(c.seg[0].cells, W);
         c.segs = 1;
         c.rows = c.seg[0].rows;
         l.columns.push_back(c);
     };
-    if (map[Region::StRam].bytes) single(Region::StRam);
-    if (o.showTtRam && map[Region::TtRam].bytes) single(Region::TtRam);
-    if (o.showRom && map[Region::Rom].bytes) single(Region::Rom);
-    if (o.showCartIo && (map[Region::Cart].bytes || map[Region::Io].bytes)) {
-        // Cartouche ($FA0000) puis E/S ($FF8000) : l'ordre des adresses.
-        Column c;
-        uint32_t row = 0;
-        for (Region r : {Region::Cart, Region::Io}) {
-            if (!map[r].bytes) continue;
-            Segment& s = c.seg[c.segs++];
-            s.region = r;
-            s.cells = cellsOf(map[r].bytes);
-            s.rows = rowsOf(s.cells, W);
-            s.row0 = row;
-            row += s.rows;
-        }
-        if (c.segs == 2) {
-            // Quelques lignes vides entre les deux : on voit que ce n'est pas contigu.
-            const uint32_t gap = std::max<uint32_t>(2, (c.seg[0].rows + c.seg[1].rows) / 16);
-            c.seg[1].row0 += gap;
-            row += gap;
-        }
-        c.rows = row;
-        l.columns.push_back(c);
+    const uint32_t ramBytes = map[Region::StRam].bytes;
+    for (unsigned bank = 0; bank < 16 && bank * kStRamBlockBytes < ramBytes; ++bank) {
+        if (!(o.stRamBanks & (1u << bank))) continue;
+        const uint32_t first = bank * kStRamBlockBytes;
+        single(Region::StRam, first, std::min(kStRamBlockBytes, ramBytes - first));
     }
+    if (o.showTtRam && map[Region::TtRam].bytes) single(Region::TtRam, 0, map[Region::TtRam].bytes);
+    Column peripherals;
+    auto append = [&](Region region, bool shown) {
+        if (!shown || !map[region].bytes) return;
+        Segment& segment = peripherals.seg[peripherals.segs];
+        segment.region = region;
+        segment.cells = cellsOf(map[region].bytes);
+        segment.rows = rowsOf(segment.cells, W);
+        if (peripherals.segs) {
+            // Les plages ne sont pas contiguës : laisser quelques lignes vides.
+            const uint32_t previousRows = peripherals.seg[peripherals.segs - 1].rows;
+            peripherals.rows += std::max<uint32_t>(2, (previousRows + segment.rows) / 16);
+        }
+        segment.row0 = peripherals.rows;
+        peripherals.rows += segment.rows;
+        ++peripherals.segs;
+    };
+    // Le sens des lignes suit l'option, mais la ROM reste au-dessus du bloc Cart/IO.
+    if (!o.bottomUp) append(Region::Rom, o.showRom);
+    append(Region::Cart, o.showCartIo);
+    append(Region::Io, o.showCartIo);
+    append(Region::Ide, o.showCartIo);
+    if (o.bottomUp) append(Region::Rom, o.showRom);
+    if (peripherals.segs) l.columns.push_back(peripherals);
     uint32_t tallest = 1;
     for (std::size_t i = 0; i < l.columns.size(); ++i) {
         l.columns[i].x = l.gutter + double(i) * (double(W) + l.gutter);
@@ -528,7 +541,7 @@ CellRef hit(const Layout& l, double cx, double cy) {
             if (cell >= g.cells) return ref;
             ref.column = int(i);
             ref.region = g.region;
-            ref.cell = uint32_t(cell);
+            ref.cell = g.firstCell + uint32_t(cell);
             return ref;
         }
         return ref;
@@ -540,8 +553,8 @@ bool cellOrigin(const Layout& l, Region r, uint32_t cell, double& cx, double& cy
     for (const Column& c : l.columns)
         for (int s = 0; s < c.segs; ++s) {
             const Segment& g = c.seg[s];
-            if (g.region != r) continue;
-            if (cell >= g.cells) return false;
+            if (g.region != r || !g.contains(cell)) continue;
+            cell -= g.firstCell;
             const uint32_t W = uint32_t(l.rowCells);
             cx = c.x + double(cell % W);
             cy = rowTop(l, g.row0 + cell / W);
@@ -575,7 +588,7 @@ CellRef locateAddress(const Layout& l, const MemoryMap& map, uint32_t addr) {
         const uint32_t cell = off >> HeatMap::kCellShift;
         for (std::size_t i = 0; i < l.columns.size(); ++i)
             for (int g = 0; g < l.columns[i].segs; ++g)
-                if (l.columns[i].seg[g].region == Region(ri)) {
+                if (l.columns[i].seg[g].region == Region(ri) && l.columns[i].seg[g].contains(cell)) {
                     ref.column = int(i);
                     ref.region = Region(ri);
                     ref.cell = cell;
@@ -872,7 +885,7 @@ void composeColumn(const ComposeParams& p, int column, ColumnImage& out, Compose
                 const uint64_t c0 = uint64_t(a - g.row0) * uint64_t(W);
                 const uint64_t c1 = std::min<uint64_t>(uint64_t(b - g.row0) * uint64_t(W), g.cells);
                 if (c1 <= c0) continue;
-                if (pageListed(g.region, uint32_t(c0 / kCellsPerPage), uint32_t((c1 - 1) / kCellsPerPage)))
+                if (pageListed(g.region, uint32_t((g.firstCell + c0) / kCellsPerPage), uint32_t((g.firstCell + c1 - 1) / kCellsPerPage)))
                     return true;
             }
             return false;
@@ -936,7 +949,7 @@ void composeColumn(const ComposeParams& p, int column, ColumnImage& out, Compose
             const int64_t n = int64_t(std::min<uint64_t>(uint64_t(W), g->cells - firstCell));
             rowLen = std::max(rowLen, n);
             if (!readHeat || xa >= n) continue;
-            uint32_t c = uint32_t(firstCell + uint64_t(xa));
+            uint32_t c = uint32_t(g->firstCell + firstCell + uint64_t(xa));
             uint32_t todo = uint32_t(std::min(xb, n) - xa);
             std::size_t dst = 0;
             while (todo) {
@@ -1032,9 +1045,11 @@ void composeColumn(const ComposeParams& p, int column, ColumnImage& out, Compose
             const int64_t realEnd = std::max(lx, std::min(hx, n));
             int64_t x = lx;
             if (span.data) {
-                const int64_t valued = int64_t(span.dataBytes >> HeatMap::kCellShift) - int64_t(firstCell);
+                const int64_t valued = int64_t(span.dataBytes >> HeatMap::kCellShift) - int64_t(g->firstCell + firstCell);
                 const int64_t dataEnd = std::clamp(valued, lx, realEnd);
-                lumaRun(span.data + ((firstCell + uint64_t(lx)) << HeatMap::kCellShift), std::size_t(dataEnd - lx), Lr);
+                if (dataEnd > lx)
+                    lumaRun(span.data + ((g->firstCell + firstCell + uint64_t(lx)) << HeatMap::kCellShift),
+                            std::size_t(dataEnd - lx), Lr);
                 x = dataEnd;
             }
             std::fill(Lr + (x - lx), Lr + (realEnd - lx), kNeutralLuma);
@@ -1149,9 +1164,10 @@ std::vector<NamedRange> namedRanges(const Bus& bus) {
     //     Bus::busFault le modélise. [E] Ce que le TOS range en $600-$7FF : non attribué.
     stRam(0x600, 0x7FF, "SUPER", "Supervisor-only RAM");
     stRam(0x800, 0xFFFFFFFFu, "RAM", "User RAM");
-    if (bus.machine == MachineType::Tt && !bus.ttRam.empty()) {
+    if (bus.wide32() && !bus.ttRam.empty()) {
         const uint32_t n = uint32_t(std::min<std::size_t>(bus.ttRam.size(), HeatMap::regionLimit(Region::TtRam)));
-        v.push_back({Region::TtRam, 0, n - 1, "TTRAM", "TT-RAM (Fast RAM)"});
+        if (bus.falcon040()) v.push_back({Region::TtRam, 0, n - 1, "FAST", "Falcon Fast RAM"});
+        else v.push_back({Region::TtRam, 0, n - 1, "TTRAM", "TT-RAM (Fast RAM)"});
     }
     if (!bus.rom.empty()) {
         const uint32_t n = uint32_t(std::min<std::size_t>(bus.rom.size(), HeatMap::regionLimit(Region::Rom)));
@@ -1159,6 +1175,8 @@ std::vector<NamedRange> namedRanges(const Bus& bus) {
     }
     // Port cartouche : stmap::CART_BASE..CART_END (Bus.hpp).
     v.push_back({Region::Cart, 0, stmap::CART_END - stmap::CART_BASE - 1, "CART", "Cartridge port"});
+    if (bus.falconIdeSelect(0xF00000u))
+        v.push_back({Region::Ide, 0, HeatMap::regionLimit(Region::Ide) - 1, "IDE", "Falcon IDE registers"});
     // E/S : le registre de configuration MMU (stmap::MMU_CONFIG), puis les blocs de
     // la table MMIO du Bus dont la puce répond sur CETTE machine. Les blocs propres
     // au TT et au Falcon décodés hors de la table (palette TT, SCSI, Videl…) ne
@@ -1458,43 +1476,29 @@ int64_t wheelRows(float delta, float& rest) {
     return rows;
 }
 
-namespace {
-const Segment* segmentFor(const Layout& l, Region r, const Column** colOut = nullptr) {
-    for (const Column& c : l.columns)
-        for (int s = 0; s < c.segs; ++s)
-            if (c.seg[s].region == r) {
-                if (colOut) *colOut = &c;
-                return &c.seg[s];
-            }
-    return nullptr;
-}
-}  // namespace
-
 CellRef stepCell(const Layout& l, CellRef c, int dx, int dy) {
     if (!c.valid()) return c;
-    const Segment* g = segmentFor(l, c.region);
-    if (!g) return c;
     const int64_t rows = l.bottomUp ? -int64_t(dy) : int64_t(dy);
     const int64_t n = int64_t(c.cell) + int64_t(dx) + rows * int64_t(l.rowCells);
-    if (n < 0 || n >= int64_t(g->cells)) return c;
-    c.cell = uint32_t(n);
-    return c;
+    if (n < 0 || n > UINT32_MAX) return c;
+    CellRef next = relocateCell(l, {c.column, c.region, uint32_t(n)});
+    return next.valid() ? next : c;
 }
 
 double rowEdge(const Layout& l, uint32_t row) {
     return l.bottomUp ? l.height - double(row) : double(row);
 }
 
-std::vector<CanvasPoint> rangeOutline(const Layout& l, Region r, uint32_t lo, uint32_t hi) {
+std::vector<CanvasPoint> segmentOutline(const Layout& l, const Column& col, const Segment& seg,
+                                        uint32_t lo, uint32_t hi) {
     std::vector<CanvasPoint> pts;
-    const Column* col = nullptr;
-    const Segment* g = segmentFor(l, r, &col);
-    if (!g || !g->cells || lo > hi || lo >= g->cells) return pts;
-    hi = std::min(hi, g->cells - 1);
+    if (!seg.cells || lo > hi || hi < seg.firstCell || lo >= seg.firstCell + seg.cells) return pts;
+    lo = std::max(lo, seg.firstCell) - seg.firstCell;
+    hi = std::min(hi - seg.firstCell, seg.cells - 1);
     const uint32_t W = uint32_t(l.rowCells);
     const uint32_t rowA = lo / W, colA = lo % W, rowB = hi / W, colB = hi % W + 1;
     auto at = [&](uint32_t u, uint32_t v) {
-        const CanvasPoint p{col->x + double(u), rowEdge(l, g->row0 + v)};
+        const CanvasPoint p{col.x + double(u), rowEdge(l, seg.row0 + v)};
         if (pts.empty() || pts.back().x != p.x || pts.back().y != p.y) pts.push_back(p);
     };
     if (rowA == rowB) {
@@ -1522,6 +1526,16 @@ std::vector<CanvasPoint> rangeOutline(const Layout& l, Region r, uint32_t lo, ui
     return pts;
 }
 
+std::vector<CanvasPoint> rangeOutline(const Layout& l, Region r, uint32_t lo, uint32_t hi) {
+    for (const Column& col : l.columns)
+        for (int i = 0; i < col.segs; ++i)
+            if (col.seg[i].region == r) {
+                auto points = segmentOutline(l, col, col.seg[i], lo, hi);
+                if (!points.empty()) return points;
+            }
+    return {};
+}
+
 std::vector<PageSpan> visiblePages(const Layout& l, const Transform& t, double w, double h) {
     std::vector<PageSpan> v;
     const uint64_t W = uint64_t(l.rowCells);
@@ -1536,7 +1550,7 @@ std::vector<PageSpan> visiblePages(const Layout& l, const Transform& t, double w
             const uint64_t c0 = uint64_t(a - g.row0) * W;
             const uint64_t c1 = std::min<uint64_t>(uint64_t(b - g.row0) * W, g.cells);
             if (c1 <= c0) continue;
-            v.push_back({g.region, uint32_t(c0 / kCellsPerPage), uint32_t((c1 - 1) / kCellsPerPage + 1)});
+            v.push_back({g.region, uint32_t((g.firstCell + c0) / kCellsPerPage), uint32_t((g.firstCell + c1 - 1) / kCellsPerPage + 1)});
         }
     }
     std::sort(v.begin(), v.end(), [](const PageSpan& a, const PageSpan& b) {
@@ -1722,8 +1736,7 @@ CellRef relocateCell(const Layout& l, CellRef c) {
     if (!c.valid()) return out;
     for (std::size_t i = 0; i < l.columns.size(); ++i)
         for (int s = 0; s < l.columns[i].segs; ++s)
-            if (l.columns[i].seg[s].region == c.region) {
-                if (c.cell >= l.columns[i].seg[s].cells) return out;
+            if (l.columns[i].seg[s].region == c.region && l.columns[i].seg[s].contains(c.cell)) {
                 out = c;
                 out.column = int(i);
                 return out;
@@ -1838,7 +1851,7 @@ std::vector<AxisLabel> axisLabels(const Layout& l, const Transform& t, double w,
     if (column < 0 || std::size_t(column) >= l.columns.size() || !(lineH > 0) || h < lineH) return out;
     const Column& col = l.columns[std::size_t(column)];
     const VisibleSpan v = visibleSpan(l, t, w, h, column);
-    auto make = [&](int seg, uint32_t row, bool focus) {
+    auto make = [&](int seg, uint32_t row, bool focus, bool atEdge = false) {
         AxisLabel a;
         a.seg = seg;
         a.row = row;
@@ -1846,7 +1859,8 @@ std::vector<AxisLabel> axisLabels(const Layout& l, const Transform& t, double w,
         const double ya = t.toScreenY(rowEdge(l, row)), yb = t.toScreenY(rowEdge(l, row + 1));
         const bool tall = std::fabs(yb - ya) >= lineH;
         a.tick = tall ? (ya + yb) * 0.5 : ya;
-        if (a.tick < 0 || a.tick > h) return;               // trait hors de la vue
+        if (atEdge) a.tick = std::clamp(a.tick, 0.0, h);
+        else if (a.tick < 0 || a.tick > h) return;          // trait hors de la vue
         const double ideal = tall ? (ya + yb - lineH) * 0.5 : ya - lineH * 0.5;
         a.y = std::clamp(ideal, 0.0, h - lineH);
         a.moved = a.y != ideal;
@@ -1865,6 +1879,15 @@ std::vector<AxisLabel> axisLabels(const Layout& l, const Transform& t, double w,
             if (r1 <= r0) continue;
             for (uint64_t r = g.row0 + uint64_t((r0 - g.row0) + step - 1) / step * step; r < r1; r += step)
                 if (!(focusSeg == s && uint32_t(r) == focusRow)) make(s, uint32_t(r), false);
+        }
+    }
+    // Au bord d'un intervalle, une portion de mémoire peut être visible sans
+    // qu'aucune graduation de la grille ne tombe dans cette portion.
+    if (v.any && cand.empty()) {
+        for (int i = 0; i < col.segs && cand.empty(); ++i) {
+            const Segment& seg = col.seg[i];
+            const uint32_t first = std::max(v.row0, seg.row0);
+            if (first < std::min(v.row1, seg.row0 + seg.rows)) make(i, first, false, true);
         }
     }
     // Repère, puis à leur place, puis rentrées ; à priorité égale, l'ordre des lignes.

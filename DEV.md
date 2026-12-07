@@ -602,8 +602,11 @@ comptent des cellules). Quatre **types** : lecture et écriture de données par 
 exécution (l'instruction retirée, datée de sa première adresse ; les prélectures ne
 sont pas des lectures), et **maître** (blitter, DMA disque, son DMA, transfert hôte par
 pointeur). **Régions** indexées physiquement : ST-RAM (`Bus::ram`, un miroir MMU allume
-la même cellule), TT-RAM, ROM, cartouche ($FA0000 ou relogée), E/S ($FF8000). Une page de
-4 Ko porte la date de chaque cellule par type et la date la plus récente de la page,
+la même cellule), TT-RAM ou Fast RAM du Falcon 68040, ROM TOS, cartouche et E/S
+(`$FF8000`, plus le port IDE du Falcon à `$F00000`). La vue place chaque bloc de
+1 Mio de ST-RAM dans sa propre colonne et conserve les adresses physiques après
+filtrage. Les espaces P/X/Y du DSP relèvent du DSP56001, hors du bus CPU suivi ici.
+Une page de 4 Ko porte la date de chaque cellule par type et la date la plus récente de la page,
 ce qui laisse sauter les pages froides. **Horloge** : celle du faisceau
 (`Scheduler::liveNow`, cycles >> 9, environ une ligne) ; pas de décroissance stockée,
 l'intensité se calcule à l'affichage depuis l'âge. Reset, reconfiguration et **tout**

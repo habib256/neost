@@ -64,6 +64,7 @@ struct RegionSpan {
 };
 struct MemoryMap {
     RegionSpan region[kRegions];
+    bool falconFastRam = false;
     int addressDigits = 6;                      // 8 sur TT (adresses 32 bits)
     RegionSpan&       operator[](Region r)       { return region[int(r)]; }
     const RegionSpan& operator[](Region r) const { return region[int(r)]; }
@@ -94,6 +95,7 @@ struct Options {
     bool    bottomUp = true;        // adresse basse en bas
     bool    fill = true;            // cadrage complet étiré sur les deux axes
     bool    glow = true;            // lueur des accès frais (Recent)
+    uint16_t stRamBanks = 0xFFFF;   // un bit par bloc de 1 Mio
     bool    showTtRam = true, showRom = true, showCartIo = true;
     bool    regions = true;         // noms des régions (fenêtre)
     bool    video = true;           // repère de la mémoire écran
@@ -188,21 +190,22 @@ void glowImage(const HeatCell* cells, int w, int h, std::vector<uint32_t>& out, 
 // =============================================================================
 //  Disposition (le « canevas », une unité = une cellule)
 // =============================================================================
-// Colonnes côte à côte : ST-RAM | TT-RAM | ROM | Cartouche + E/S. Chaque colonne
-// est précédée d'une gouttière (où la fenêtre dessine rails et noms), la dernière
-// suivie d'une demi-gouttière. Une ligne de colonne = rowCells cellules
-// consécutives ; une colonne peut empiler deux segments (cartouche puis E/S,
-// séparés par quelques lignes vides).
+// Une colonne par bloc de ST-RAM visible, puis la RAM rapide et la colonne
+// ROM / cartouche / E/S (IDE inclus sur Falcon). Une gouttière sépare les colonnes.
+inline bool registerRegion(Region region) { return region == Region::Io || region == Region::Ide; }
+constexpr uint32_t kStRamBlockBytes = 1u << 20;
 struct Segment {
     Region   region = Region::StRam;
-    uint32_t cells = 0;      // cellules de la région
+    uint32_t firstCell = 0;  // index dans la région physique
+    uint32_t cells = 0;      // cellules du segment
+    bool contains(uint32_t cell) const { return cell >= firstCell && cell - firstCell < cells; }
     uint32_t row0 = 0;       // première ligne de colonne du segment (depuis l'adresse basse)
     uint32_t rows = 0;
 };
 struct Column {
     double   x = 0;          // bord gauche, unités du canevas
     uint32_t rows = 0;       // lignes de la colonne, segments et intervalle compris
-    Segment  seg[2];
+    Segment  seg[4];  // ROM, cartouche, I/O et IDE partagent la dernière colonne
     int      segs = 0;
 };
 struct Layout {
@@ -460,6 +463,7 @@ double rowEdge(const Layout& l, uint32_t row);
 // en « escalier » de 4 à 8 sommets, en coordonnées du canevas. Vide si la région
 // n'est pas affichée ou la plage vide.
 struct CanvasPoint { double x, y; };
+std::vector<CanvasPoint> segmentOutline(const Layout& l, const Column& col, const Segment& seg, uint32_t lo, uint32_t hi);
 std::vector<CanvasPoint> rangeOutline(const Layout& l, Region r, uint32_t lo, uint32_t hi);
 // Pages (de HeatMap) d'une région que la vue montre, par colonne visible : ce que
 // Freeze copie. Intervalles [first, end) triés et fusionnés par région.

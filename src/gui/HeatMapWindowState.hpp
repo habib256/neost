@@ -211,7 +211,7 @@ void heatZoomTo(HeatWindow& S, hv::CellRef c, double pxPerCell);
 // Libère les textures des colonnes (contexte GL courant).
 void heatFreeTextures(HeatWindow& S);
 // Région affichée : nom court ("ST-RAM", "ROM"…).
-const char* heatRegionName(hv::Region r);
+const char* heatRegionName(hv::Region r, const hv::MemoryMap& map);
 // Lot 4 — navigation. L'endroit courant (sélection, sinon centre de la vue).
 hv::NavSpot heatHere(const HeatWindow& S);
 // Saut mémorisé dans l'historique : centre et sélectionne la cellule.

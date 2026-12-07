@@ -554,6 +554,7 @@ bool Bus::heatLocate(uint32_t addr, bool write, HeatMap::Region& r, uint32_t& of
     if (addr >= stmap::MMIO_BASE && addr <= 0xFFFFFFu) {
         r = HeatMap::Region::Io; off = addr - stmap::MMIO_BASE; return true;
     }
+    if (falconIdeSelect(addr)) { r = HeatMap::Region::Ide; off = addr - 0xF00000u; return true; }
     return false;                                  // trou : ignoré dans ce lot
 }
 

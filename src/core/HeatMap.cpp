@@ -16,10 +16,11 @@ HeatMap::~HeatMap() = default;
 uint32_t HeatMap::regionLimit(Region r) {
     switch (r) {
         case Region::StRam: return 1u << 24;   // 14 Mo de ST-RAM au plus (Falcon)
-        case Region::TtRam: return 1u << 28;   // 256 Mo
+        case Region::TtRam: return 1u << 30;   // 1 Gio, limite de configuration de la TT-RAM
         case Region::Rom:   return 1u << 20;   // fenêtre TOS d'1 Mo
         case Region::Cart:  return 1u << 17;   // 128 Ko
         case Region::Io:    return 1u << 15;   // $FF8000-$FFFFFF
+        case Region::Ide:   return 0x40;       // port IDE du Falcon, $F00000-$F0003F
     }
     return 0;
 }

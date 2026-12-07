@@ -325,12 +325,13 @@ void testRoundTrips() {
             o.rowCells = row;
             o.bottomUp = up;
             const Layout l = makeLayout(map, o);
-            all = all && l.columns.size() == 4 && l.columns[3].segs == 2;
+            all = all && l.columns.size() == 3 && l.columns[2].segs == 3;
             const double w = 1100, h = 700;
             Transform zoomed = fit(l, w, h, true);
             for (int ri = 0; ri < kRegions; ++ri) {
                 const Region r = Region(ri);
                 const uint32_t cells = map[r].bytes >> 1;
+                if (!cells) continue;
                 const uint32_t W = uint32_t(l.rowCells);
                 for (uint32_t c : {0u, 1u, W - 1, W, W + 1, cells / 2, cells - W, cells - 2, cells - 1}) {
                     double cx = 0, cy = 0;
@@ -353,16 +354,21 @@ void testRoundTrips() {
                           && s.region == r;
                 }
             }
+            double x = 0, romY = 0, cartY = 0, ioY = 0;
+            all = all && cellOrigin(l, R::Rom, 0, x, romY)
+                      && cellOrigin(l, R::Cart, 0, x, cartY)
+                      && cellOrigin(l, R::Io, 0, x, ioY)
+                      && romY < cartY && romY < ioY;
             // Hors colonne : gouttière, au-delà de la dernière ligne, intervalle cartouche/E/S.
             outside = outside && !hit(l, l.columns[1].x - 0.5, l.height - 0.5).valid();
             outside = outside && !hit(l, l.columns[0].x + 1, -0.5).valid();
             outside = outside && !hit(l, l.columns[0].x + 1, l.height).valid();
             outside = outside && !hit(l, l.width + 3, 0.5).valid();
-            const Column& ci = l.columns[3];
+            const Column& ci = l.columns[2];
             const uint32_t gapRow = ci.seg[0].row0 + ci.seg[0].rows;
             outside = outside && ci.seg[1].row0 > gapRow
                    && !hit(l, ci.x + 1, rowTop(l, gapRow) + 0.5).valid();
-            // ROM plus courte que la ST-RAM : au-dessus de sa dernière ligne, rien.
+            // La colonne à droite est plus courte que la RAM.
             const Column& cr = l.columns[2];
             if (cr.rows < l.height)
                 outside = outside && !hit(l, cr.x + 1, rowTop(l, cr.rows) + 0.5).valid();
@@ -384,6 +390,33 @@ void testRoundTrips() {
     const Layout down = makeLayout(map, o);
     cellOrigin(down, R::StRam, 0, cx, cy0);
     check(cy0 == 0, "top-down: address 0 on the top row");
+}
+
+void testStRamBanks() {
+    constexpr uint32_t bank = kStRamBlockBytes;
+    const MemoryMap mem = stOnly(2 * bank + bank / 2);
+    Options o;
+    o.rowCells = 80;
+    o.stRamBanks = 0b101;
+    check(parseOptions(optionsText(o)).stRamBanks == 0b101 &&
+          parseOptions("rom=0").stRamBanks == 0xFFFF, "ST-RAM bank filter persists and defaults to all");
+    for (bool bottomUp : {false, true}) {
+        o.bottomUp = bottomUp;
+        const Layout l = makeLayout(mem, o);
+        const CellRef upper = locateAddress(l, mem, 2 * bank);
+        double x = 0, y = 0;
+        const bool positioned = upper.valid() && cellOrigin(l, upper.region, upper.cell, x, y);
+        const CellRef clicked = hit(l, x + 0.5, y + 0.5);
+        check(positioned && clicked.valid() && cellAddress(mem, clicked.region, clicked.cell) == 2 * bank &&
+              !locateAddress(l, mem, bank).valid() && l.columns[1].seg[0].cells == bank / 4 &&
+              l.columns[0].x < l.columns[1].x && upper.column == 1,
+              "hidden middle bank leaves the partial upper bank at its physical address");
+        const auto pages = visiblePages(l, fit(l, 800, 600, true), 800, 600);
+        check(pages.size() == 2 && pages[0].end == bank / HeatMap::kPageBytes &&
+              pages[1].first == 2 * bank / HeatMap::kPageBytes, "hidden ST-RAM pages stay out of the visible page spans");
+    }
+    o.stRamBanks = 0;
+    check(makeLayout(mem, o).columns.empty(), "all ST-RAM banks can be hidden");
 }
 
 void testZoom() {
@@ -611,7 +644,7 @@ void testLargeMemory() {
             bounded = bounded && img.w <= int(w) + 1 && img.h <= int(h) + 1
                    && img.cells.capacity() <= std::size_t(w + 1) * std::size_t(h + 1);
             texels += img.cells.size();
-            if (!z && c == 1)
+            if (!z && l.columns[c].seg[0].region == R::TtRam)
                 for (const HeatCell& cell : img.cells) seen = seen || cell.k[HeatMap::Write] == 255;
         }
     }
@@ -922,6 +955,23 @@ void testMachineIoBlocks() {
             && t != "crossbar";
     }
     check(none, "ST: no TT or Falcon block named");
+    const MemoryMap nativeFalcon = describeBus(falcon.bus);
+    const CellRef ide = locateAddress(makeLayout(nativeFalcon, Options{}), nativeFalcon, 0xF0003F);
+    check(ide.valid() && ide.region == R::Ide && !nativeFalcon[R::Ide].data
+          && !describeBus(tt.bus)[R::Ide].bytes, "Falcon IDE has its own register space only on Falcon");
+    Session session;
+    session.frame(falcon, Presence::Shown, true);
+    (void)falcon.bus.read8(0xF00000);
+    check(session.map()->count(HeatMap::Master, R::Ide, 0) > 0, "Falcon IDE reads reach the heat recorder");
+    session.frame(falcon, Presence::Closed, false);
+
+    falcon.bus.setFalcon040(true);
+    falcon.bus.ttRam.resize(4u << 20);
+    const MemoryMap fast = describeBus(falcon.bus);
+    const CellRef last = locateAddress(makeLayout(fast, Options{}), fast, Bus::kTtRamBase + (4u << 20) - 2);
+    check(fast.falconFastRam && last.valid() && last.region == R::TtRam &&
+          HeatMap::regionLimit(R::TtRam) == (1u << 30), "wide Falcon Fast RAM and the full TT-RAM limit");
+
 }
 
 void testRelocatedCartridge() {
@@ -997,7 +1047,12 @@ void testLabelsAndMinimap() {
                                 const std::vector<AxisLabel> v = axisLabels(l, t, w, h, c, lineH, f ? 0 : -1, fr);
                                 ++cases;
                                 const VisibleSpan vs = visibleSpan(l, t, w, h, c);
-                                if (vs.any && v.empty()) ++empty;
+                                bool visibleCells = false;
+                                for (int i = 0; vs.any && i < col.segs; ++i) {
+                                    const Segment& seg = col.seg[i];
+                                    visibleCells |= vs.row0 < seg.row0 + seg.rows && vs.row1 > seg.row0;
+                                }
+                                if (visibleCells && v.empty()) ++empty;
                                 bool hasFocus = !f;
                                 for (std::size_t i = 0; i < v.size(); ++i) {
                                     if (v[i].y < -1e-9 || v[i].y + lineH > h + 1e-9) ++cut;
@@ -1021,7 +1076,7 @@ void testLabelsAndMinimap() {
     check(overlaps == 0, "axis: no two labels overlap, at every scale, both directions");
     check(cut == 0, "axis: no label is cut at the top or the bottom of the view");
     check(offTick == 0, "axis: every label's tick is in the view");
-    check(empty == 0, "axis: a visible column always has at least one label");
+    check(empty == 0, "axis: a visible memory segment always has at least one label");
     check(focusMissing == 0, "axis: the focus label is always shown when its tick is in the view");
     // Le cas vu sur capture : en haut de vue, la ligne du bord rentrée sous la suivante.
     {
@@ -1639,6 +1694,7 @@ int testHeatMapView() {
     testIsolatedCellSurvives();
     testBackgroundNoMoire();
     testRoundTrips();
+    testStRamBanks();
     testZoom();
     testColdPages();
     testScreenSpot();

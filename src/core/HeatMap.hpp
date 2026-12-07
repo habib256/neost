@@ -46,8 +46,8 @@ public:
     static constexpr int kKinds = 4;
 
     // Espaces physiques indexés (cf. en-tête).
-    enum class Region : uint8_t { StRam = 0, TtRam, Rom, Cart, Io };
-    static constexpr int kRegions = 5;
+    enum class Region : uint8_t { StRam = 0, TtRam, Rom, Cart, Io, Ide };
+    static constexpr int kRegions = 6;
 
     // Source d'un accès Master (couche détail).
     enum class Source : uint8_t { None = 0, Blitter = 1, Disk = 2, Sound = 3, Host = 4 };
