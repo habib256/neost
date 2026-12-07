@@ -1,51 +1,61 @@
 # Community 24
 
-> 33 nodes
+> 60 nodes
 
 ## Key Concepts
 
-- **worker()** (17 connections) — `tools/libretro_bench.py`
-- **Bench** (15 connections) — `tools/libretro_bench.py`
-- **light_core_class()** (11 connections) — `tools/libretro_bench.py`
-- **.states()** (10 connections) — `tools/libretro_bench.py`
-- **.run()** (7 connections) — `tools/libretro_bench.py`
-- **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
-- **timed()** (6 connections) — `tools/libretro_bench.py`
-- **.frames()** (5 connections) — `tools/libretro_bench.py`
-- **.put()** (5 connections) — `tools/libretro_bench.py`
-- **.serialize()** (5 connections) — `tools/libretro_bench.py`
-- **.wait_title()** (5 connections) — `tools/libretro_bench.py`
-- **.runahead()** (4 connections) — `tools/libretro_bench.py`
-- **.wait_desktop()** (4 connections) — `tools/libretro_bench.py`
-- **.ensure_buffer()** (3 connections) — `tools/libretro_bench.py`
-- **.led()** (3 connections) — `tools/libretro_bench.py`
-- **.unserialize()** (3 connections) — `tools/libretro_bench.py`
-- **_env()** (3 connections) — `tools/libretro_bench.py`
-- **.__init__()** (2 connections) — `tools/libretro_bench.py`
-- **__init__()** (2 connections) — `tools/libretro_bench.py`
-- **rss_peak()** (2 connections) — `tools/libretro_bench.py`
-- **_audio()** (1 connections) — `tools/libretro_bench.py`
-- **frame_digest()** (1 connections) — `tools/libretro_bench.py`
-- **_input()** (1 connections) — `tools/libretro_bench.py`
-- **pixels()** (1 connections) — `tools/libretro_bench.py`
-- **_video()** (1 connections) — `tools/libretro_bench.py`
-- *... and 8 more nodes in this community*
+- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
+- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
+- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
+- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
+- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
+- **.readSectorStx()** (8 connections) — `src/io/Fdc.hpp`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 71](Community_71.md) (8 shared connections)
-- [Community 80](Community_80.md) (3 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 12](Community_12.md) (66 shared connections)
+- [Community 4](Community_4.md) (56 shared connections)
+- [Community 81](Community_81.md) (7 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 360](Community_360.md) (2 shared connections)
+- [Community 294](Community_294.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_bench.py`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 227 (73%)
+- INFERRED: 85 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

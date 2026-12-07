@@ -1,29 +1,30 @@
 # Community 449
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
-- **addr** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc** (1 connections) — `src/core/Cpu68k.hpp`
-- **valid** (1 connections) — `src/core/Cpu68k.hpp`
-- **vector** (1 connections) — `src/core/Cpu68k.hpp`
-- **write** (1 connections) — `src/core/Cpu68k.hpp`
+- **Domain** (10 connections) — `src/core/Crossbar.hpp`
+- **clock** (1 connections) — `src/core/Crossbar.hpp`
+- **den** (1 connections) — `src/core/Crossbar.hpp`
+- **epoch** (1 connections) — `src/core/Crossbar.hpp`
+- **n** (1 connections) — `src/core/Crossbar.hpp`
+- **num** (1 connections) — `src/core/Crossbar.hpp`
+- **slot** (1 connections) — `src/core/Crossbar.hpp`
+- **ticks** (1 connections) — `src/core/Crossbar.hpp`
+- **words** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

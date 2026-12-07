@@ -1,43 +1,78 @@
 # Community 438
 
-> 16 nodes
+> 144 nodes
 
 ## Key Concepts
 
-- **RomProbe.cpp** (12 connections) — `src/util/RomProbe.cpp`
-- **classifyPositional()** (6 connections) — `src/util/RomProbe.cpp`
-- **looksLikeTosHeader()** (6 connections) — `src/util/RomProbe.cpp`
-- **Positional** (5 connections) — `src/util/RomProbe.hpp`
-- **looksLikeTosRom()** (5 connections) — `src/util/RomProbe.cpp`
-- **isFloppyImageName()** (4 connections) — `src/util/RomProbe.cpp`
-- **tosRomSize()** (4 connections) — `src/util/RomProbe.cpp`
-- **string** (4 connections)
-- **looksLikeTosHeader()** (3 connections) — `src/gui/App.cpp`
-- **isFloppyImageExtension()** (3 connections) — `src/util/RomProbe.cpp`
-- **uintmax_t** (3 connections)
-- **tosHeader()** (2 connections) — `src/util/RomProbe.cpp`
-- **string_view** (1 connections)
-- **Floppy** (1 connections) — `src/util/RomProbe.hpp`
-- **Invalid** (1 connections) — `src/util/RomProbe.hpp`
-- **Rom** (1 connections) — `src/util/RomProbe.hpp`
+- **cstdio** (286 connections)
+- **vector** (264 connections)
+- **Machine.hpp** (85 connections) — `src/core/Machine.hpp`
+- **memory** (63 connections)
+- **Scc.hpp** (48 connections) — `src/io/Scc.hpp`
+- **Ikbd.hpp** (28 connections) — `src/io/Ikbd.hpp`
+- **utility** (26 connections)
+- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
+- **hayes_modem_logic.cpp** (22 connections) — `tests/hayes_modem_logic.cpp`
+- **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
+- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **MidiAcia.hpp** (18 connections) — `src/io/MidiAcia.hpp`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **initializer_list** (15 connections)
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
+- **KeyboardWindow.cpp** (13 connections) — `src/gui/KeyboardWindow.cpp`
+- **unistd** (13 connections)
+- **gemdos_dta_reuse_logic.cpp** (12 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **acsi_capacity_limit_logic.cpp** (12 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **acsi_large_bounds_logic.cpp** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **HayesModem.hpp** (12 connections) — `src/net/HayesModem.hpp`
+- **tt_scsi_dmac_logic.cpp** (12 connections) — `tests/tt_scsi_dmac_logic.cpp`
+- **ikbd_monitor_logic.cpp** (12 connections) — `tests/ikbd_monitor_logic.cpp`
+- **ikbd_keycode_logic.cpp** (12 connections) — `tests/ikbd_keycode_logic.cpp`
+- **gemdos_names_logic.cpp** (12 connections) — `tests/gemdos_names_logic.cpp`
+- *... and 119 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (5 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
+- [Community 359](Community_359.md) (218 shared connections)
+- [Community 397](Community_397.md) (154 shared connections)
+- [Community 44](Community_44.md) (77 shared connections)
+- [Community 39](Community_39.md) (52 shared connections)
+- [Community 550](Community_550.md) (30 shared connections)
+- [Community 176](Community_176.md) (29 shared connections)
+- [Community 88](Community_88.md) (27 shared connections)
+- [Community 228](Community_228.md) (15 shared connections)
+- [Community 291](Community_291.md) (14 shared connections)
+- [Community 430](Community_430.md) (12 shared connections)
+- [Community 402](Community_402.md) (11 shared connections)
+- [Community 134](Community_134.md) (11 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/util/RomProbe.cpp`
-- `src/util/RomProbe.hpp`
+- `extern/moira/Moira/MoiraDebugger.h`
+- `src/core/Machine.hpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/io/DiskImageCodec.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/FloppyCatalog.hpp`
+- `src/io/GemdosContent.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Ne2000.hpp`
+- `src/io/Scc.hpp`
+- `src/io/UsbDevice.hpp`
+- `src/net/HayesModem.hpp`
+- `tests/acia_odd_byte_logic.cpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/blitter_reset_instruction_logic.cpp`
+- `tests/cpu_glue_logic.cpp`
+- `tests/desktop_mouse_logic.cpp`
+- `tests/dmasound_mmio_state_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 1343 (99%)
+- INFERRED: 7 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

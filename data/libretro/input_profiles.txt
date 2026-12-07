@@ -19,6 +19,8 @@
 #                             des joueurs 1-2 : valeur d'option (fire, autofire, up,
 #                             key_space, key_f1, mouse_l, jag_pause…), puis le libellé
 #                             que RetroArch affiche pour ce bouton
+#   p1.dpad = cursor          joueurs 1-4, croix ou stick (dpad, left_stick, right_stick) :
+#                             auto, none, joystick, mouse, cursor, wasd ou keypad
 #   source  = …               d'où vient l'entrée (obligatoire ici : grade et révision)
 #
 # Ne mettre ici que ce qu'une source établit. Un titre sans source reste dans le

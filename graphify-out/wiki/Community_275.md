@@ -1,44 +1,44 @@
 # Community 275
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
+- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
+- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
+- **string** (4 connections)
+- **vector** (2 connections)
+- **channel** (1 connections) — `src/gui/AppConfig.hpp`
+- **name** (1 connections) — `src/gui/AppConfig.hpp`
+- **uid** (1 connections) — `src/gui/AppConfig.hpp`
+- **zones** (1 connections) — `src/gui/AppConfig.hpp`
+- **channels** (1 connections) — `src/gui/AppConfig.hpp`
+- **name** (1 connections) — `src/gui/AppConfig.hpp`
+- **uid** (1 connections) — `src/gui/AppConfig.hpp`
+- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 415](Community_415.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 190](Community_190.md) (1 shared connections)
+- [Community 21](Community_21.md) (4 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `src/gui/AppConfig.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (75%)
-- INFERRED: 8 (25%)
+- EXTRACTED: 26 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

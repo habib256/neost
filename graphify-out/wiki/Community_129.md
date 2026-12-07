@@ -1,78 +1,60 @@
 # Community 129
 
-> 95 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **cstdlib** (67 connections)
-- **Log.hpp** (53 connections) — `src/util/Log.hpp`
-- **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
 - **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
-- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
-- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
-- **Cpu68k.hpp** (31 connections) — `src/core/Cpu68k.hpp`
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
-- **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
-- **UltraSatan.cpp** (21 connections) — `src/io/UltraSatan.cpp`
-- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
-- **Shifter.hpp** (20 connections) — `src/core/Shifter.hpp`
-- **Cpu68k.hpp** (18 connections) — `src/core/Cpu68k.hpp`
+- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
 - **.parse()** (9 connections) — `src/io/StxImage.hpp`
-- **VideoGlue.hpp** (9 connections) — `src/core/VideoGlue.hpp`
-- **moira_bare_bench.cpp** (9 connections) — `tools/moira_bare_bench.cpp`
-- **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
-- **cstdarg** (9 connections)
-- **glue_bare_bench.cpp** (8 connections) — `tools/glue_bare_bench.cpp`
-- **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **ste_cmap_slot_logic.cpp** (7 connections) — `tests/ste_cmap_slot_logic.cpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **Log.cpp** (7 connections) — `src/util/Log.cpp`
-- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
-- *... and 70 more nodes in this community*
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
+- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **vector** (5 connections)
+- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
+- **crc16()** (3 connections) — `src/io/StxImage.cpp`
+- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
+- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
+- **Sector** (3 connections)
+- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
+- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (88 shared connections)
-- [Community 397](Community_397.md) (39 shared connections)
-- [Community 138](Community_138.md) (26 shared connections)
-- [Community 37](Community_37.md) (21 shared connections)
-- [Community 5](Community_5.md) (21 shared connections)
-- [Community 28](Community_28.md) (20 shared connections)
-- [Community 314](Community_314.md) (19 shared connections)
-- [Community 29](Community_29.md) (11 shared connections)
-- [Community 550](Community_550.md) (10 shared connections)
-- [Community 100](Community_100.md) (8 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
+- [Community 117](Community_117.md) (14 shared connections)
+- [Community 460](Community_460.md) (9 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 294](Community_294.md) (2 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Mt32Synth.cpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/core/Blitter.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterInternal.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
-- `src/core/VideoGlue.hpp`
-- `src/core/YM2149.cpp`
 - `src/io/StxImage.cpp`
 - `src/io/StxImage.hpp`
-- `src/io/UltraSatan.cpp`
-- `src/io/UltraSatan.hpp`
-- `src/io/WrittenTrack.cpp`
-- `src/io/WrittenTrack.hpp`
-- `src/util/Log.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 568 (98%)
-- INFERRED: 10 (2%)
+- EXTRACTED: 90 (76%)
+- INFERRED: 28 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

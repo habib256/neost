@@ -154,6 +154,7 @@ class Core:
         self.pad = {0: set(), 1: set()}
         self.mouse = [0, 0, False, False]
         self.right_stick = [0, 0]
+        self.right_sticks = {}             # ports 2 à 4
         self.left_stick = {}               # port → [x, y] du stick gauche
         self.descriptors = []              # dernier SET_INPUT_DESCRIPTORS : (port, device, index, id, texte)
         self.fastforward = []              # SET_FASTFORWARDING_OVERRIDE reçus : (ratio, actif)
@@ -357,8 +358,9 @@ class Core:
             return int(port == 2 and ident in self.keys)
         if device == DEVICE_MOUSE and port == 0:
             return [self.mouse[0], self.mouse[1], int(self.mouse[2]), int(self.mouse[3])][ident] if ident < 4 else 0
-        if device == DEVICE_ANALOG and port == 0 and index == 1:
-            return self.right_stick[ident] if ident < 2 else 0
+        if device == DEVICE_ANALOG and index == 1:
+            stick = self.right_stick if port == 0 else self.right_sticks.get(port, (0, 0))
+            return stick[ident] if ident < 2 else 0
         if device == DEVICE_ANALOG and index == 0:
             return self.left_stick.get(port, [0, 0])[ident] if ident < 2 else 0
         return 0

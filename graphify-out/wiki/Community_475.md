@@ -4,28 +4,27 @@
 
 ## Key Concepts
 
-- **ikbd_irq_timing_logic.cpp** (7 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **testIkbdIrqTiming()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **main()** (2 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 115](Community_115.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_irq_timing_logic.cpp`
+- `TODO.md`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

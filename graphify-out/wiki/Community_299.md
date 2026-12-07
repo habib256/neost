@@ -1,34 +1,41 @@
 # Community 299
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Action** (12 connections) — `src/io/FalconIde.hpp`
-- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
-- **Complete** (1 connections) — `src/io/FalconIde.hpp`
-- **None** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
-- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
+- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
+- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **string** (4 connections)
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **string** (1 connections)
+- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
+- **env** (1 connections) — `src/util/ConfigPath.hpp`
+- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 75](Community_75.md) (3 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

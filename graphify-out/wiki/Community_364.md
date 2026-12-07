@@ -1,33 +1,36 @@
 # Community 364
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
+- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **string** (3 connections)
+- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **size_t** (2 connections)
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

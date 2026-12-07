@@ -1,28 +1,26 @@
 # Community 509
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Phase** (7 connections) — `src/io/FalconIde.hpp`
-- **Busy** (1 connections) — `src/io/FalconIde.hpp`
-- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
-- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
-- **Idle** (1 connections) — `src/io/FalconIde.hpp`
-- **Packet** (1 connections) — `src/io/FalconIde.hpp`
+- **retro_camera_buffer** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_CAMERA_BUFFER_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_CAMERA_BUFFER_OPENGL_TEXTURE** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_CAMERA_BUFFER_PLANAR** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_CAMERA_BUFFER_RAW_FRAMEBUFFER** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

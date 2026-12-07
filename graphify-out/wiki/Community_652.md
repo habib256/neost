@@ -1,27 +1,29 @@
 # Community 652
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (3 connections) — `src/web/main_web.cpp`
-- **r** (2 connections) — `src/core/HeatMapView.hpp`
-- **neost_jspi_start_loop** (1 connections)
+- **Phase** (7 connections) — `src/io/FalconIde.hpp`
+- **Busy** (1 connections) — `src/io/FalconIde.hpp`
+- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
+- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
+- **Idle** (1 connections) — `src/io/FalconIde.hpp`
+- **Packet** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
-- `src/web/main_web.cpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (75%)
-- INFERRED: 1 (25%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

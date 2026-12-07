@@ -1,27 +1,32 @@
 # Community 565
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
-- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
-- **forwards** (1 connections) — `src/net/NatBackend.hpp`
-- **restricted** (1 connections) — `src/net/NatBackend.hpp`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.atcLines()** (4 connections) — `src/core/Cpu68k.hpp`
+- **busError** (1 connections) — `src/core/Cpu68k.hpp`
+- **ci** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **logical** (1 connections) — `src/core/Cpu68k.hpp`
+- **modified** (1 connections) — `src/core/Cpu68k.hpp`
+- **physical** (1 connections) — `src/core/Cpu68k.hpp`
+- **wp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (2 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

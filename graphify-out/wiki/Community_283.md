@@ -1,36 +1,48 @@
 # Community 283
 
-> 11 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Mode borne (kiosk)** (10 connections) — `docs/KIOSK.md`
-- **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **Dossiers ROM** (2 connections) — `docs/KIOSK.md`
-- **Raccourcis** (2 connections) — `docs/KIOSK.md`
-- **Borne Raspberry Pi** (1 connections) — `docs/KIOSK.md`
-- **Clavier & souris (SELECT manette, ou F12)** (1 connections) — `docs/KIOSK.md`
-- **Démarrage direct sur un jeu (attract)** (1 connections) — `docs/KIOSK.md`
-- **Joysticks** (1 connections) — `docs/KIOSK.md`
-- **Menu in-game (START manette, ou Ctrl+Alt+F9)** (1 connections) — `docs/KIOSK.md`
-- **TT030 et Falcon030** (1 connections) — `docs/KIOSK.md`
-- **Zoom adaptatif (défaut, bascule Ctrl+Alt+F10)** (1 connections) — `docs/KIOSK.md`
+- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
+- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
+- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
+- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
+- **Un réglage de sensibilité pour la souris émulée (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **size_t** (2 connections)
 
 ## Relationships
 
-- [Community 587](Community_587.md) (1 shared connections)
+- [Community 46](Community_46.md) (21 shared connections)
+- [Community 7](Community_7.md) (13 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 648](Community_648.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/KIOSK.md`
-- `src/io/CartridgeKey.hpp`
+- `CHANGELOG.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 43 (64%)
+- INFERRED: 24 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

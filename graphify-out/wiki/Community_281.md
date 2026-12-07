@@ -1,36 +1,43 @@
 # Community 281
 
-> 11 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **WatchSpec.hpp** (12 connections) — `src/core/WatchSpec.hpp`
-- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
-- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
-- **string_view** (3 connections)
-- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
-- **hi** (1 connections) — `src/core/WatchSpec.hpp`
-- **kind** (1 connections) — `src/core/WatchSpec.hpp`
-- **lo** (1 connections) — `src/core/WatchSpec.hpp`
-- **range** (1 connections) — `src/core/WatchSpec.hpp`
+- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
+- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.data()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **main()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **period()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 315](Community_315.md) (1 shared connections)
+- [Community 176](Community_176.md) (6 shared connections)
+- [Community 438](Community_438.md) (4 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/WatchSpec.hpp`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (77%)
+- INFERRED: 7 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

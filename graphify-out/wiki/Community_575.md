@@ -4,18 +4,19 @@
 
 ## Key Concepts
 
-- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
-- **Data** (1 connections) — `src/core/Cpu68k.hpp`
-- **Fetch** (1 connections) — `src/core/Cpu68k.hpp`
-- **Outside** (1 connections) — `src/core/Cpu68k.hpp`
+- **compileShader()** (4 connections) — `src/web/main_web.cpp`
+- **initGl()** (3 connections) — `src/web/main_web.cpp`
+- **GLenum** (1 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 

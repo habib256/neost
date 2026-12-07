@@ -1,12 +1,14 @@
 # Community 662
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_vfs_authorized_locations** (3 connections) — `src/libretro/libretro.h`
-- **count** (1 connections) — `src/libretro/libretro.h`
-- **locations** (1 connections) — `src/libretro/libretro.h`
+- **retro_fastforwarding_override** (5 connections) — `src/libretro/libretro.h`
+- **fastforward** (1 connections) — `src/libretro/libretro.h`
+- **inhibit_toggle** (1 connections) — `src/libretro/libretro.h`
+- **notification** (1 connections) — `src/libretro/libretro.h`
+- **ratio** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -18,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

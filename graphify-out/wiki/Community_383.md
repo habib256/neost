@@ -1,34 +1,39 @@
 # Community 383
 
-> 8 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
-- **function** (1 connections)
-- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
-- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
-- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
-- **output** (1 connections) — `src/core/AudioMix.hpp`
-- **t0** (1 connections) — `src/core/AudioMix.hpp`
-- **t1** (1 connections) — `src/core/AudioMix.hpp`
+- **Rig** (16 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.first()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **initializer_list** (1 connections)
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **ikbd** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 
 ## Relationships
 
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.hpp`
+- `tests/ikbd_keycode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

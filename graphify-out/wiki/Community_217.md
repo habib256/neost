@@ -34,10 +34,10 @@
 ## Relationships
 
 - [Community 85](Community_85.md) (2 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
+- [Community 652](Community_652.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
 - [Community 290](Community_290.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
 
 ## Source Files
 

@@ -83,6 +83,12 @@ the second and first floppy images, or `0` to leave a drive empty.
 `#AUTO:C:\GAMES\START.PRG` selects a boot program and `#RES:med` selects
 the desktop resolution. The boot directives work inside ZIP and ZST files.
 
+Set `#NEOST-MACHINE:tt`, `#NEOST-ST-RAM:10m` and `#NEOST-TT-RAM:12m`
+above the media entries to ship a TT030 configuration with a playlist.
+Each directive applies while its matching **System** option is on
+**Automatic**. The selected computer determines the supported ST-RAM sizes.
+TT-RAM accepts `0` or multiples of 4 MiB up to 1024 MiB on the TT030.
+
 Add one `.stc` or `.cart` line to a playlist to insert a cartridge alongside
 the disks. You can package the playlist and its files in a ZIP. For example,
 a list containing `diagnostic.stc` and `tests.st` boots with both devices
@@ -227,6 +233,21 @@ copy to start afresh from its original.
 key, a mouse button, the on-screen keyboard, the help screen, next or previous
 disk, swapping the joystick ports, or fast-forward while held. A button left on
 *Automatic* takes the game's profile if there is one, else the table above.
+
+**Directional controls.** Assign the D-pad and each stick separately for
+each of the four players. Choose joystick, mouse, cursor keys, the physical
+WASD positions, numeric keypad or disabled. *Automatic* uses the game profile
+or the controller's default. To assign them in an input profile, use keys
+such as `p1.dpad = cursor`, `p1.left_stick = joystick` and
+`p2.right_stick = keypad`.
+
+**Mouse sensitivity.** Under **Input**, tune **Physical mouse sensitivity**
+and **Gamepad mouse sensitivity** independently, or keep them linked to
+**Mouse speed**. **Mouse stick dead zone** can be tuned separately from the
+joystick. **Mouse stick response → Radial** keeps the stick angle and gives
+diagonal moves the same speed limit as moves along one axis. Hold an assigned
+**Mouse precision** or **Mouse fast** button to halve or double that pad's
+mouse motion.
 
 **On-screen keyboard.** L3, or a two-finger tap on a touch screen, opens the
 ST keyboard over the picture, with the legends of your TOS's country. D-pad to

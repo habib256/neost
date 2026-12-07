@@ -1,25 +1,32 @@
 # Community 653
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.attach()** (8 connections) — `src/io/Isp1160.hpp`
+- **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
+- **string** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 45](Community_45.md) (5 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (50%)
+- INFERRED: 8 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

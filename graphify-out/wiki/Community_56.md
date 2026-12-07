@@ -1,17 +1,12 @@
 # Community 56
 
-> 44 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **HayesModem** (74 connections) — `src/net/HayesModem.hpp`
-- **main()** (18 connections) — `tests/hayes_modem_logic.cpp`
-- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **.pollRing()** (2 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::flushPlus()** (2 connections) — `src/net/HayesModem.cpp`
 - **.answer()** (1 connections) — `src/net/HayesModem.hpp`
 - **.cancelDial()** (1 connections) — `src/net/HayesModem.hpp`
 - **.dropIncoming()** (1 connections) — `src/net/HayesModem.hpp`
@@ -29,32 +24,35 @@
 - **DialJob** (1 connections)
 - **allowed_** (1 connections) — `src/net/HayesModem.hpp`
 - **barred_** (1 connections) — `src/net/HayesModem.hpp`
-- *... and 19 more nodes in this community*
+- **cmd_** (1 connections) — `src/net/HayesModem.hpp`
+- **dialLabel_** (1 connections) — `src/net/HayesModem.hpp`
+- **dtrKnown_** (1 connections) — `src/net/HayesModem.hpp`
+- **dtrMode_** (1 connections) — `src/net/HayesModem.hpp`
+- **dtrOn_** (1 connections) — `src/net/HayesModem.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 200](Community_200.md) (25 shared connections)
-- [Community 291](Community_291.md) (5 shared connections)
+- [Community 200](Community_200.md) (22 shared connections)
+- [Community 608](Community_608.md) (5 shared connections)
 - [Community 354](Community_354.md) (4 shared connections)
-- [Community 262](Community_262.md) (4 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 227](Community_227.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 190](Community_190.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
+- [Community 168](Community_168.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
 
 ## Source Files
 
+- `src/net/HayesModem.cpp`
 - `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (81%)
-- INFERRED: 18 (19%)
+- EXTRACTED: 73 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

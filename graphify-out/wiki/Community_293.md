@@ -1,42 +1,60 @@
 # Community 293
 
-> 13 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Mode** (3 connections)
-- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **.mmioTableDisjoint()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::Bus()** (4 connections) — `src/core/Bus.cpp`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (4 connections) — `src/core/Bus.cpp`
+- **size_t** (4 connections)
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **.mmioChipAt()** (3 connections) — `src/core/Bus.hpp`
+- **vector** (3 connections)
+- **Le Bus** (3 connections) — `DEV.md`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **longName** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 166](Community_166.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 14](Community_14.md) (13 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 224](Community_224.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInfo_cpp.h`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (82%)
-- INFERRED: 6 (18%)
+- EXTRACTED: 48 (76%)
+- INFERRED: 15 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 103
 
-> 150 nodes
+> 146 nodes
 
 ## Key Concepts
 
@@ -25,26 +25,26 @@
 - **Chasse aux bugs multi-agents : 9 défauts trouvés et corrigés, dont un hors bornes qui ne visait que Windows (2026-09-01)** (8 connections) — `CHANGELOG.md`
 - **.attachUltraSatan()** (7 connections) — `src/io/Acsi.hpp`
 - **.count()** (7 connections) — `src/io/Acsi.hpp`
+- **.readOverlays()** (7 connections) — `src/io/Acsi.hpp`
 - **.rebase()** (7 connections) — `src/io/Acsi.hpp`
 - **Acsi::cmdInquiry()** (7 connections) — `src/io/Acsi.cpp`
 - **Acsi::cmdReadSector()** (7 connections) — `src/io/Acsi.cpp`
-- **.readBuffer()** (7 connections) — `src/io/Acsi.hpp`
-- *... and 125 more nodes in this community*
+- *... and 121 more nodes in this community*
 
 ## Relationships
 
-- [Community 548](Community_548.md) (26 shared connections)
-- [Community 359](Community_359.md) (21 shared connections)
-- [Community 561](Community_561.md) (13 shared connections)
+- [Community 548](Community_548.md) (25 shared connections)
+- [Community 81](Community_81.md) (16 shared connections)
 - [Community 85](Community_85.md) (10 shared connections)
-- [Community 12](Community_12.md) (9 shared connections)
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 214](Community_214.md) (9 shared connections)
-- [Community 82](Community_82.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 29](Community_29.md) (5 shared connections)
-- [Community 392](Community_392.md) (4 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
+- [Community 392](Community_392.md) (9 shared connections)
+- [Community 29](Community_29.md) (8 shared connections)
+- [Community 438](Community_438.md) (8 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 82](Community_82.md) (6 shared connections)
+- [Community 359](Community_359.md) (6 shared connections)
+- [Community 12](Community_12.md) (5 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,6 @@
 - `src/io/Acsi.cpp`
 - `src/io/Acsi.hpp`
 - `src/io/Fdc.hpp`
-- `src/io/Ncr5380.cpp`
 - `src/io/Ncr5380.hpp`
 - `src/io/UltraSatan.hpp`
 - `tests/acsi_capacity_limit_logic.cpp`
@@ -63,8 +62,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 321 (70%)
-- INFERRED: 138 (30%)
+- EXTRACTED: 314 (70%)
+- INFERRED: 133 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

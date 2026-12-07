@@ -22,7 +22,7 @@
 
 ## Relationships
 
-- [Community 150](Community_150.md) (1 shared connections)
+- [Community 137](Community_137.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 - [Community 160](Community_160.md) (1 shared connections)
 - [Community 163](Community_163.md) (1 shared connections)
@@ -30,7 +30,7 @@
 - [Community 298](Community_298.md) (1 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
 - [Community 133](Community_133.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 357](Community_357.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 

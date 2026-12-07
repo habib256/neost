@@ -30,9 +30,9 @@
 - [Community 492](Community_492.md) (5 shared connections)
 - [Community 385](Community_385.md) (4 shared connections)
 - [Community 397](Community_397.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
 - [Community 506](Community_506.md) (1 shared connections)
 - [Community 681](Community_681.md) (1 shared connections)
 

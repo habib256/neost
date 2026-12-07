@@ -1,6 +1,6 @@
 # Community 370
 
-> 112 nodes
+> 114 nodes
 
 ## Key Concepts
 
@@ -11,53 +11,54 @@
 - **MoiraInit_cpp.h** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **InstrInfo** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **PrefetchQueue** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **Moira::readOp()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **isPrgMode()** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **CycleBudget** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Compatibility** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **supportsFrameFormat()** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Core** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **CpuSpaceType** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.getInstrInfo()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::readM()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::writeM()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **AddrSpace** (3 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::createJumpTable1()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **Moira::createJumpTable10()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable11()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable12()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable2()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable3()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Moira::createJumpTable4()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- *... and 87 more nodes in this community*
+- *... and 89 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (19 shared connections)
-- [Community 166](Community_166.md) (14 shared connections)
-- [Community 2](Community_2.md) (12 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
-- [Community 137](Community_137.md) (5 shared connections)
+- [Community 16](Community_16.md) (23 shared connections)
+- [Community 2](Community_2.md) (20 shared connections)
+- [Community 112](Community_112.md) (15 shared connections)
+- [Community 166](Community_166.md) (9 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
 - [Community 397](Community_397.md) (5 shared connections)
 - [Community 284](Community_284.md) (4 shared connections)
-- [Community 391](Community_391.md) (3 shared connections)
-- [Community 58](Community_58.md) (3 shared connections)
+- [Community 58](Community_58.md) (4 shared connections)
+- [Community 0](Community_0.md) (4 shared connections)
 - [Community 207](Community_207.md) (3 shared connections)
-- [Community 0](Community_0.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraDasm_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 - `extern/moira/Moira/MoiraInit_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 230 (95%)
-- INFERRED: 11 (5%)
+- EXTRACTED: 242 (92%)
+- INFERRED: 21 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

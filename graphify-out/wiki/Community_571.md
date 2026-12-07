@@ -1,26 +1,29 @@
 # Community 571
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
-- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **saved** (1 connections) — `src/core/Bus.cpp`
+- **Audio::Audio()** (5 connections) — `src/audio/Audio.cpp`
+- **.stop()** (2 connections) — `src/audio/Audio.hpp`
+- **DriveSound** (2 connections)
+- **DmaSound** (1 connections)
+- **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `src/audio/Audio.cpp`
+- `src/audio/Audio.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

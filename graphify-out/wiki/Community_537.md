@@ -1,31 +1,33 @@
 # Community 537
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **PlaylistBoot** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **optional** (3 connections)
+- **driveA** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **driveB** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **program** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **resolution** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ttRam** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 180](Community_180.md) (3 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 415](Community_415.md) (1 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_glue_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (76%)
-- INFERRED: 4 (24%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

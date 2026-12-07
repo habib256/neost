@@ -1,64 +1,64 @@
 # Community 38
 
-> 37 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **GmSynth** (40 connections) — `src/audio/GmSynth.hpp`
-- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
-- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
-- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
-- **.open()** (5 connections) — `src/audio/GmSynth.hpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.isOpen()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.lastError()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **.soundFont()** (3 connections) — `src/audio/GmSynth.hpp`
-- **string** (3 connections)
-- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.close()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.close()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.panic()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.panic()** (1 connections) — `src/audio/GmSynth.hpp`
-- **string** (1 connections)
-- **vector** (1 connections)
-- *... and 12 more nodes in this community*
+- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
+- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
+- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **.appendState_()** (13 connections) — `src/core/Machine.hpp`
+- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **Machine::measureStateWithMedia()** (7 connections) — `src/core/Machine.cpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **vector** (7 connections)
+- **StateBases** (6 connections) — `src/core/Machine.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
+- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
+- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **How** (5 connections) — `tests/state_lost_logic.cpp`
+- **.appendBytes()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (11 shared connections)
-- [Community 334](Community_334.md) (8 shared connections)
-- [Community 397](Community_397.md) (5 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 253](Community_253.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 262](Community_262.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 292](Community_292.md) (23 shared connections)
+- [Community 19](Community_19.md) (19 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 44](Community_44.md) (8 shared connections)
+- [Community 438](Community_438.md) (8 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 59](Community_59.md) (4 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/StateArchive.hpp`
+- `tests/hog_rig.hpp`
+- `tests/state_lost_logic.cpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (65%)
-- INFERRED: 32 (35%)
+- EXTRACTED: 120 (63%)
+- INFERRED: 69 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

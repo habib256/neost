@@ -1,20 +1,21 @@
 # Community 83
 
-> 115 nodes
+> 116 nodes
 
 ## Key Concepts
 
 - **libretro.h** (125 connections) — `src/libretro/libretro.h`
-- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_camera_buffer** (5 connections) — `src/libretro/libretro.h`
-- **retro_core_option_v2_category** (4 connections) — `src/libretro/libretro.h`
-- **retro_calendar_time** (4 connections) — `src/libretro/libretro.h`
+- **retro_exec_mem_alloc** (6 connections) — `src/libretro/libretro.h`
+- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
 - **retro_device_power** (4 connections) — `src/libretro/libretro.h`
-- **retro_vr_eye_state** (4 connections) — `src/libretro/libretro.h`
-- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
+- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
 - **retro_audio_sample_float_callback** (3 connections) — `src/libretro/libretro.h`
+- **retro_audio_buffer_status_callback** (3 connections) — `src/libretro/libretro.h`
 - **retro_keyboard_callback** (3 connections) — `src/libretro/libretro.h`
+- **retro_core_options_update_display_callback** (3 connections) — `src/libretro/libretro.h`
 - **retro_core_options_v2** (3 connections) — `src/libretro/libretro.h`
+- **retro_vfs_authorized_locations** (3 connections) — `src/libretro/libretro.h`
+- **retro_controller_description** (3 connections) — `src/libretro/libretro.h`
 - **retro_memory_map** (3 connections) — `src/libretro/libretro.h`
 - **retro_subsystem_memory_info** (3 connections) — `src/libretro/libretro.h`
 - **retro_system_timing** (3 connections) — `src/libretro/libretro.h`
@@ -28,23 +29,22 @@
 - **retro_core_option_display** (3 connections) — `src/libretro/libretro.h`
 - **retro_core_options_intl** (3 connections) — `src/libretro/libretro.h`
 - **retro_core_options_v2_intl** (3 connections) — `src/libretro/libretro.h`
-- **retro_log_callback** (3 connections) — `src/libretro/libretro.h`
-- *... and 90 more nodes in this community*
+- *... and 91 more nodes in this community*
 
 ## Relationships
 
 - [Community 531](Community_531.md) (3 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
 - [Community 397](Community_397.md) (2 shared connections)
 - [Community 326](Community_326.md) (2 shared connections)
 - [Community 329](Community_329.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 552](Community_552.md) (1 shared connections)
 - [Community 479](Community_479.md) (1 shared connections)
 - [Community 583](Community_583.md) (1 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
+- [Community 638](Community_638.md) (1 shared connections)
 - [Community 521](Community_521.md) (1 shared connections)
 - [Community 517](Community_517.md) (1 shared connections)
 - [Community 512](Community_512.md) (1 shared connections)
-- [Community 582](Community_582.md) (1 shared connections)
 
 ## Source Files
 

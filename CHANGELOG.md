@@ -20,6 +20,14 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 
 ## 2026-12-07 — Médias, sorties et états libretro
 
+- Une liste M3U peut déclarer le modèle Atari, la ST-RAM et la TT-RAM de la
+  partie. Le menu Système propose aussi 8 Mio de TT-RAM.
+- La croix et les deux sticks des quatre manettes se règlent séparément, depuis
+  les options ou les profils par jeu. Ils peuvent piloter le joystick, la souris,
+  les flèches, les positions WASD et le pavé numérique.
+- Les sensibilités de la souris physique et des manettes se règlent séparément.
+  Le stick souris dispose de sa propre zone morte et d'une réponse radiale
+  optionnelle. Les boutons de précision et de vitesse agissent sur leur manette.
 - Le cœur double les pixels en basse et moyenne résolution ST sur demande.
   Le cadrage propose deux hauteurs fixes et une marge de bordure qui s'ouvre
   davantage lors des effets d'overscan.

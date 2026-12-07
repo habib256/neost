@@ -1,6 +1,6 @@
 # Community 82
 
-> 66 nodes
+> 68 nodes
 
 ## Key Concepts
 
@@ -9,68 +9,60 @@
 - **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
 - **FramingLatch** (15 connections) — `src/core/Framing.hpp`
 - **retro_serialize()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
 - **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
-- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
 - **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
 - **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
+- **retro_load_game()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **Règles de l'adaptateur** (8 connections) — `docs/LIBRETRO.md`
-- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.armAudioClocks()** (7 connections) — `src/core/Machine.hpp`
 - **retro_serialize_size()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **testTtAudioLevel()** (7 connections) — `tests/tt_audio_level_logic.cpp`
 - **Mesures : coût d'un état face à une trame** (7 connections) — `docs/LIBRETRO.md`
 - **Av** (6 connections) — `src/core/Pacing.hpp`
-- **setSink()** (6 connections) — `src/util/Log.cpp`
-- **.setCycleClock()** (5 connections) — `src/core/DmaSound.hpp`
+- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
+- **Comparaison des cœurs libretro** (6 connections) — `docs/LIBRETRO.md`
+- **retro_cheat_set()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
 - **Change** (4 connections) — `src/core/Pacing.hpp`
-- **.setOverlayOrigin()** (4 connections) — `src/io/Ncr5380.hpp`
+- **.setForceWriteProtect()** (4 connections) — `src/io/Fdc.hpp`
 - **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
-- **.setCycleClock()** (4 connections) — `src/core/YM2149.hpp`
-- *... and 41 more nodes in this community*
+- **put32le()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Principe** (4 connections) — `docs/LIBRETRO.md`
+- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
+- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (22 shared connections)
-- [Community 103](Community_103.md) (7 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 100](Community_100.md) (7 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
-- [Community 158](Community_158.md) (4 shared connections)
-- [Community 150](Community_150.md) (4 shared connections)
-- [Community 332](Community_332.md) (3 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 129](Community_129.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
+- [Community 54](Community_54.md) (18 shared connections)
+- [Community 19](Community_19.md) (10 shared connections)
+- [Community 150](Community_150.md) (9 shared connections)
+- [Community 103](Community_103.md) (6 shared connections)
+- [Community 246](Community_246.md) (5 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
+- [Community 224](Community_224.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 332](Community_332.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 392](Community_392.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `TODO.md`
-- `docs/IMPLEMENTED.md`
 - `docs/LIBRETRO.md`
-- `src/core/DmaSound.hpp`
 - `src/core/Framing.hpp`
-- `src/core/Machine.hpp`
 - `src/core/Pacing.hpp`
-- `src/core/YM2149.hpp`
 - `src/io/Acsi.hpp`
 - `src/io/FalconIde.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Ncr5380.hpp`
+- `src/libretro/libretro.h`
 - `src/libretro/neost_libretro.cpp`
-- `src/util/Log.cpp`
-- `src/util/Log.hpp`
-- `tests/tt_audio_level_logic.cpp`
-- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (46%)
-- INFERRED: 109 (55%)
+- EXTRACTED: 98 (54%)
+- INFERRED: 83 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

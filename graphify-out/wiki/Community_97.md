@@ -1,60 +1,55 @@
 # Community 97
 
-> 23 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.pressButton()** (7 connections) — `src/io/PortDevices.hpp`
-- **.onVbl()** (6 connections) — `src/io/PortDevices.hpp`
-- **.setMonitorButton()** (6 connections) — `src/io/Mfp.hpp`
-- **.setRs232Ri()** (6 connections) — `src/io/Mfp.hpp`
-- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
-- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
-- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
-- **.onPortA()** (4 connections) — `src/io/PortDevices.hpp`
-- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.serialBaud()** (3 connections) — `src/io/Mfp.hpp`
-- **Mfp** (3 connections)
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
-- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **size_t** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **Frame** (72 connections) — `src/gui/AppLoop.cpp`
+- **sameHostFile()** (5 connections) — `src/gui/AppLoop.cpp`
+- **string** (2 connections)
+- **array** (1 connections)
+- **ConfigUi** (1 connections)
+- **cfgUi** (1 connections) — `src/gui/AppLoop.cpp`
+- **cH** (1 connections) — `src/gui/AppLoop.cpp`
+- **color** (1 connections) — `src/gui/AppLoop.cpp`
+- **cTop** (1 connections) — `src/gui/AppLoop.cpp`
+- **cW** (1 connections) — `src/gui/AppLoop.cpp`
+- **fbh** (1 connections) — `src/gui/AppLoop.cpp`
+- **fbw** (1 connections) — `src/gui/AppLoop.cpp`
+- **kH** (1 connections) — `src/gui/AppLoop.cpp`
+- **kTop** (1 connections) — `src/gui/AppLoop.cpp`
+- **kW** (1 connections) — `src/gui/AppLoop.cpp`
+- **menuH** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqCdAudio** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEject** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectAcsi** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectB** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectCart** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectGemdos** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectIde** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectScsi** (1 connections) — `src/gui/AppLoop.cpp`
+- **reqEjectScsiIds** (1 connections) — `src/gui/AppLoop.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 93](Community_93.md) (9 shared connections)
-- [Community 176](Community_176.md) (4 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 214](Community_214.md) (15 shared connections)
+- [Community 100](Community_100.md) (7 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/PortDevices.hpp`
-- `src/net/HayesModem.cpp`
-- `tests/mfp_gpip_composite_logic.cpp`
+- `src/gui/AppLoop.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (55%)
-- INFERRED: 30 (45%)
+- EXTRACTED: 77 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

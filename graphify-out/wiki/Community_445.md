@@ -1,38 +1,34 @@
 # Community 445
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Questions du 68000** (4 connections) — `TODO.md`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **9. 🔁 Validation du port et questions du 68000** (3 connections) — `TODO.md`
-- **.coreChecksum()** (2 connections) — `src/core/Cpu68k.hpp`
-- **Dette de l'adaptateur CPU** (2 connections) — `TODO.md`
-- **runtime_error** (1 connections)
+- **Action** (12 connections) — `src/io/FalconIde.hpp`
+- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
+- **Complete** (1 connections) — `src/io/FalconIde.hpp`
+- **None** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
+- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `src/core/Cpu68k.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (64%)
-- INFERRED: 5 (36%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

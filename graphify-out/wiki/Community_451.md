@@ -1,31 +1,35 @@
 # Community 451
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/dmasound_microwire_byte_logic.cpp`
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
+- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.response()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
 - **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
-- **live** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
-- **scheduler** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
-- **sound** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_acia_format_logic.cpp`
 
 ## Relationships
 
-- [Community 415](Community_415.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

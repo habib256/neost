@@ -1,40 +1,39 @@
 # Community 213
 
-> 14 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **vector** (3 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.bootRom()** (2 connections) — `src/io/Ikbd.hpp`
+- **.resetHw()** (2 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 190](Community_190.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 25](Community_25.md) (4 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/tt_sdlc_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 8 (38%)
+- INFERRED: 13 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---
