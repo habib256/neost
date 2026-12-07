@@ -35,6 +35,7 @@ struct TosInfo {
 
 // Lit l'en-tête de `path`. Faux si illisible ou trop court.
 bool readTosInfo(const std::string& path, TosInfo& out);
+bool readTosInfo(const uint8_t* image, std::size_t size, TosInfo& out);
 
 // Ce TOS fait-il tourner `m` tel quel ? Mêmes bornes que Machine::adjustMachineForTos
 // (TOS ≤ 1.04 : ST seulement ; 1.06/1.62 : STE seulement ; Mega STE : ≥ 2.00) et que

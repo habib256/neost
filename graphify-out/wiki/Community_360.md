@@ -1,34 +1,43 @@
 # Community 360
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
+- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
+- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
+- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
+- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
+- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
+- **UInt32** (4 connections)
+- **void()** (3 connections) — `extern/lzma/7zCrc.c`
+- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
+- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
+- **arm_acle** (2 connections)
+- **CrcGenerateTable** (1 connections)
+- **Z7_CRC_UPDATE_FUNC** (1 connections)
+- **7zcrcemu** (1 connections)
+- **intrin** (1 connections)
 
 ## Relationships
 
-- [Community 306](Community_306.md) (3 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 263](Community_263.md) (3 shared connections)
+- [Community 233](Community_233.md) (2 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_ack_priority_logic.cpp`
+- `extern/lzma/7zCrc.c`
+- `extern/lzma/7zCrc.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,62 +1,57 @@
 # Community 178
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **.write8()** (19 connections) — `src/core/Shifter.hpp`
-- **.read8()** (16 connections) — `src/core/Shifter.hpp`
-- **.videoCounter()** (10 connections) — `src/core/Shifter.hpp`
-- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
-- **Shifter::writeVideoCounterByte()** (7 connections) — `src/core/VideoCounter.cpp`
-- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
-- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
-- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
-- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
-- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
-- **.beamPos()** (4 connections) — `src/core/Shifter.hpp`
-- **Shifter::beforeTtPaletteChange()** (4 connections) — `src/core/Shifter.cpp`
-- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
-- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
-- **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
-- **.beamLineActive()** (3 connections) — `src/core/Shifter.hpp`
-- **.syncCpuBus()** (3 connections) — `src/core/Shifter.hpp`
-- **A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11)** (3 connections) — `CHANGELOG.md`
-- **.baseWritten()** (2 connections) — `src/core/Shifter.hpp`
-- **hblShorten_** (2 connections) — `src/core/Shifter.hpp`
-- **Passe de cohérence doc ↔ code, 3ᵉ tour (2026-08-19)** (2 connections) — `CHANGELOG.md`
-- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
-- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **testAcsiCapacityLimit()** (13 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **acsi_capacity_limit_logic.cpp** (12 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **acsi_large_bounds_logic.cpp** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **testAcsiLargeBounds()** (11 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.selectTarget()** (10 connections) — `src/io/Acsi.hpp`
+- **.readBuffer()** (7 connections) — `src/io/Acsi.hpp`
+- **send()** (6 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **sense()** (6 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **stat** (6 connections)
+- **command()** (5 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **main()** (2 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **read32()** (2 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **main()** (2 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **initializer_list** (1 connections)
+- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (14 shared connections)
-- [Community 62](Community_62.md) (8 shared connections)
-- [Community 223](Community_223.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
-- [Community 212](Community_212.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 138](Community_138.md) (3 shared connections)
-- [Community 644](Community_644.md) (3 shared connections)
-- [Community 193](Community_193.md) (3 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 103](Community_103.md) (15 shared connections)
+- [Community 281](Community_281.md) (8 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
+- [Community 392](Community_392.md) (1 shared connections)
+- [Community 422](Community_422.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Bus.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterInternal.hpp`
-- `src/core/VideoCounter.cpp`
+- `src/io/Acsi.hpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (40%)
-- INFERRED: 61 (60%)
+- EXTRACTED: 47 (61%)
+- INFERRED: 30 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

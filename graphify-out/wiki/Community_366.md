@@ -1,12 +1,15 @@
 # Community 366
 
-> 11 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **FoundSector** (14 connections) — `src/io/IpfImage.cpp`
+- **FoundSector** (17 connections) — `src/io/IpfImage.cpp`
+- **data** (2 connections) — `src/io/IpfImage.cpp`
 - **bitPos** (1 connections) — `src/io/IpfImage.cpp`
-- **data** (1 connections) — `src/io/IpfImage.cpp`
+- **crcSeed** (1 connections) — `src/io/IpfImage.cpp`
+- **crcStable** (1 connections) — `src/io/IpfImage.cpp`
+- **crcSuffix** (1 connections) — `src/io/IpfImage.cpp`
 - **fuzzy** (1 connections) — `src/io/IpfImage.cpp`
 - **hasFuzzy** (1 connections) — `src/io/IpfImage.cpp`
 - **hasTiming** (1 connections) — `src/io/IpfImage.cpp`
@@ -18,7 +21,7 @@
 
 ## Relationships
 
-- [Community 610](Community_610.md) (4 shared connections)
+- [Community 610](Community_610.md) (5 shared connections)
 
 ## Source Files
 
@@ -26,7 +29,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

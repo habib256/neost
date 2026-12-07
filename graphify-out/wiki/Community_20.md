@@ -1,57 +1,53 @@
 # Community 20
 
-> 35 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **.write8()** (8 connections) — `src/io/Fpu.hpp`
-- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
-- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
-- **.condition()** (4 connections) — `src/io/Fpu.hpp`
-- **.wrFpu()** (3 connections) — `src/core/Bus.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- *... and 10 more nodes in this community*
+- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
+- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
+- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
+- **M68** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
+- **main()** (15 connections) — `tools/run_falcon_sound.py`
+- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
+- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
+- **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **program_burst()** (9 connections) — `tools/run_falcon_dsp.py`
+- **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
+- **m68_exec_lod()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.l()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
+- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
+- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
+- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
+- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
+- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 111](Community_111.md) (32 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 617](Community_617.md) (2 shared connections)
-- [Community 492](Community_492.md) (2 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 3](Community_3.md) (25 shared connections)
+- [Community 26](Community_26.md) (5 shared connections)
+- [Community 247](Community_247.md) (5 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Fpu.hpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (83%)
-- INFERRED: 14 (17%)
+- EXTRACTED: 126 (77%)
+- INFERRED: 37 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

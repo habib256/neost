@@ -1,60 +1,70 @@
 # Community 24
 
-> 49 nodes
+> 81 nodes
 
 ## Key Concepts
 
-- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
-- **P** (18 connections) — `tools/make_stcpu_rom.py`
-- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
-- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
-- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
-- **test_stcpu_driver.py** (9 connections) — `tools/test_stcpu_driver.py`
-- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
-- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
-- **build()** (7 connections) — `tools/make_stcpu_raster.py`
-- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
-- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **main()** (6 connections) — `tools/run_vbl_entry_probe.py`
-- **program()** (6 connections) — `tools/run_vbl_entry_probe.py`
-- **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
-- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
-- **build()** (5 connections) — `tools/make_stcpu_rom.py`
-- **build()** (5 connections) — `tools/make_stcpu_snd.py`
-- **analyse()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **make_screen()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **.run_case()** (4 connections) — `tools/test_stcpu_driver.py`
-- **build()** (3 connections) — `tools/run_gstmcu_bench.py`
-- **falling()** (3 connections) — `tools/run_gstmcu_bench.py`
-- **physical()** (3 connections) — `tools/run_gstmcu_bench.py`
-- **done_dbra()** (2 connections) — `tools/make_stcpu_rom.py`
-- *... and 24 more nodes in this community*
+- **main()** (239 connections) — `tests/selftest_logic.cpp`
+- **selftest_logic.cpp** (120 connections) — `tests/selftest_logic.cpp`
+- **checkBool()** (50 connections) — `tests/selftest_logic.cpp`
+- **.ok()** (32 connections) — `src/core/StateArchive.hpp`
+- **checkStr()** (25 connections) — `tests/selftest_logic.cpp`
+- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
+- **checkInt()** (20 connections) — `tests/selftest_logic.cpp`
+- **testAndroidRoms()** (19 connections) — `tests/selftest_logic.cpp`
+- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
+- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
+- **testMidiZones()** (10 connections) — `tests/selftest_logic.cpp`
+- **testCompDisks()** (9 connections) — `tests/selftest_logic.cpp`
+- **testMidiInJitter()** (9 connections) — `tests/selftest_logic.cpp`
+- **testFalcon040Profile()** (8 connections) — `tests/selftest_logic.cpp`
+- **.tryPop()** (7 connections) — `src/audio/MidiInHost.hpp`
+- **testArchives()** (7 connections) — `tests/selftest_logic.cpp`
+- **testCartridgeKey()** (7 connections) — `tests/selftest_logic.cpp`
+- **testTosImageLoad()** (7 connections) — `tests/selftest_logic.cpp`
+- **testArchiveDisks()** (6 connections) — `tests/selftest_logic.cpp`
+- **testChannelMask()** (6 connections) — `tests/selftest_logic.cpp`
+- **testConfigWriteCreatesDir()** (6 connections) — `tests/selftest_logic.cpp`
+- **testFixBools()** (6 connections) — `tests/selftest_logic.cpp`
+- **testFloppyCatalog()** (6 connections) — `tests/selftest_logic.cpp`
+- **testJoyScript()** (6 connections) — `tests/selftest_logic.cpp`
+- **testMfpTimerLiveRead()** (6 connections) — `tests/selftest_logic.cpp`
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (15 shared connections)
-- [Community 18](Community_18.md) (14 shared connections)
-- [Community 32](Community_32.md) (10 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
+- [Community 415](Community_415.md) (63 shared connections)
+- [Community 550](Community_550.md) (30 shared connections)
+- [Community 39](Community_39.md) (26 shared connections)
+- [Community 359](Community_359.md) (22 shared connections)
+- [Community 140](Community_140.md) (16 shared connections)
+- [Community 44](Community_44.md) (13 shared connections)
+- [Community 92](Community_92.md) (11 shared connections)
+- [Community 230](Community_230.md) (10 shared connections)
+- [Community 116](Community_116.md) (9 shared connections)
+- [Community 300](Community_300.md) (8 shared connections)
+- [Community 129](Community_129.md) (8 shared connections)
+- [Community 52](Community_52.md) (7 shared connections)
 
 ## Source Files
 
-- `tools/make_rtl_screen.py`
-- `tools/make_stcpu_raster.py`
-- `tools/make_stcpu_rom.py`
-- `tools/make_stcpu_snd.py`
-- `tools/run_gstmcu_bench.py`
-- `tools/run_vbl_entry_probe.py`
-- `tools/test_stcpu_driver.py`
+- `src/audio/MidiInHost.hpp`
+- `src/core/StateArchive.hpp`
+- `tests/ikbd_clock_rate_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/libretro_frontier_logic.cpp`
+- `tests/machine_mfp_tx_logic.cpp`
+- `tests/machine_midi_logic.cpp`
+- `tests/mfp_mode_change_logic.cpp`
+- `tests/mfp_pulse_logic.cpp`
+- `tests/selftest_logic.cpp`
+- `tests/tt_fpu_model_logic.cpp`
+- `tests/tt_ring_indicator_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 132 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 324 (53%)
+- INFERRED: 286 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

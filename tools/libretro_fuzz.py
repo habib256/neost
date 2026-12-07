@@ -743,7 +743,7 @@ def stage_cheats(c, media, rng, steps, log, work):
             log(f"cheat step {step}: unload/load")
             L.retro_unload_game()
             L.retro_cheat_set(3, True, b"000400:12")       # sans contenu : ni plantage ni effet
-            assert c.load(media / "diskA.st")
+            assert c.load(media / "diskA.st"), c.messages[-1:]
         else:
             n = rng.randint(1, 20)
             log(f"cheat step {step}: run {n}")
@@ -881,10 +881,15 @@ def stage_osk(c, media, rng, steps, log, work):
 
 # --- Processus ----------------------------------------------------------------------------
 def child(stage, module, work, seed, steps):
-    from run_libretro import core
+    from libretro_frontend import Core
+    from run_libretro import ROOT, sandbox
     log = Log(work / "progress.log")
     rng = random.Random(f"{seed}:{stage}")
-    c, media = core(Path(module), work, dict(STABLE))
+    system, saves, media = sandbox(work)
+    if stage == "cheats":
+        # L'étape force parfois le TT030 avant de recharger son contenu.
+        shutil.copy(ROOT / "roms" / "etos512us.img", system / "neost" / "etos512us.img")
+    c = Core(module, system, saves, dict(STABLE))
     fn = globals()[f"stage_{stage}"]
     try:
         detail = fn(c, media, rng, steps, log, work)

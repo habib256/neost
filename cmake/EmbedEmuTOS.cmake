@@ -1,0 +1,10 @@
+# Firmware libre retenu pour chacun des profils libretro. Les ROM Atari restent externes.
+set(source "/* EmuTOS, GPL. Voir packaging/licenses/THIRD-PARTY.txt. */\n")
+string(REPEAT "[0-9a-f]" 32 row)
+foreach(rom IN ITEMS etos192fr etos256fr etos512us)
+    file(READ "${ROM_DIR}/${rom}.img" hex HEX)
+    string(REGEX REPLACE "(${row})" "\\1\n" hex "${hex}")
+    string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1," bytes "${hex}")
+    string(APPEND source "constexpr uint8_t ${rom}[] = {\n${bytes}};\n")
+endforeach()
+file(WRITE "${OUTPUT}" "${source}")

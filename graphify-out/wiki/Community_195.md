@@ -1,44 +1,45 @@
 # Community 195
 
-> 18 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **.start()** (2 connections) — `src/audio/Audio.hpp`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 99](Community_99.md) (4 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `packaging/raspberry/README.md`
+- `src/audio/Audio.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 18 (78%)
+- INFERRED: 5 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

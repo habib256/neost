@@ -29,6 +29,7 @@
 #include "io/StxImage.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstring>
 #include <map>
@@ -60,7 +61,7 @@ uint64_t CellTrack::totalNs() const {
     return s;
 }
 
-bool isIpf(const uint8_t* p, std::size_t n) {
+bool hasCapsHeader(const uint8_t* p, std::size_t n) {
     static const uint8_t refh[12] = { 0x43, 0x41, 0x50, 0x53, 0x00, 0x00, 0x00, 0x0c,
                                       0x1c, 0xd5, 0x73, 0xba };
     return n >= 12 && std::memcmp(p, refh, 12) == 0;
@@ -86,6 +87,7 @@ struct TrackInfo {
     bool infoSet = false;
     const uint8_t* data = nullptr;   // descripteurs de blocs + flux (après l'en-tête DATA)
     uint32_t dataSize = 0;
+    uint32_t dataCrc = 0;
     bool hasData = false;
 };
 
@@ -101,7 +103,8 @@ struct Decoder {
         const uint8_t* base = raw.data();
         const std::size_t size = raw.size();
         std::size_t pos = 0;
-        bool sawCaps = false, sawInfo = false;
+        bool sawCaps = false, sawImge = false;
+        const uint8_t* infoRecord = nullptr;
         while (pos != size) {
             if (size - pos < 12) return fail("truncated record header");
             const uint8_t* tag = base + pos;
@@ -132,30 +135,48 @@ struct Decoder {
                 sawCaps = true;
                 break;
             case 0x494e464f:                                   // INFO
-                if (tsize != 96 || !parseInfo(tag)) return fail(err.empty() ? "bad INFO record" : err.c_str());
-                sawInfo = true;
+                if (tsize != 96) return fail("bad INFO record");
+                infoRecord = tag;
                 break;
             case 0x494d4745:                                   // IMGE
-                if (!sawInfo) return fail("IMGE before INFO");
+                if (info.ctRaw) return fail("mixed IMGE/TRCK records");
+                if (!infoRecord) return fail("IMGE before INFO");
+                if (!sawImge && !parseInfo(infoRecord)) return false;
                 if (tsize != 80 || !parseImge(tag)) return fail(err.empty() ? "bad IMGE record" : err.c_str());
+                sawImge = true;
                 break;
+            case 0x5452434b: {                                 // TRCK
+                if (sawImge) return fail("mixed IMGE/TRCK records");
+                if (tsize != 28) return fail("bad TRCK record");
+                auto& t = tinfos[be32(tag + 24)];
+                t.cylinder = be32(tag + 16);
+                t.head = be32(tag + 20);
+                if (t.infoSet || t.cylinder > 127 || t.head > 1) return fail("invalid or duplicate TRCK record");
+                t.infoSet = true;
+                info.ctRaw = true;
+                break;
+            }
             case 0x44415441: {                                 // DATA (+ zone de données)
                 if (tsize != 28) return fail("bad DATA record");
                 TrackInfo& t = tinfos[be32(tag + 24)];
+                if (t.hasData) return fail("duplicate DATA record");
                 const uint32_t dsz = be32(tag + 12);
                 if (dsz > size - pos) return fail("DATA area overruns the file");
                 t.data = base + pos;
                 t.dataSize = dsz;
+                t.dataCrc = be32(tag + 20);
                 t.hasData = true;
-                if (crc32(t.data, dsz) != be32(tag + 20)) return fail("DATA area CRC mismatch");
                 pos += dsz;
                 break;
             }
-            default:                                           // TRCK, CTEI, CTEX… : rien d'utile
+            default:                                           // CTEI, CTEX…
                 break;
             }
         }
-        if (!sawInfo) return fail("missing INFO record");
+        if (!info.ctRaw && !sawImge) {
+            if (!infoRecord) return fail("missing INFO record");
+            return parseInfo(infoRecord);
+        }
         return true;
     }
 
@@ -533,15 +554,196 @@ struct Decoder {
     }
 };
 
+// CT Raw de KryoFlux, grammaire TRCK/DATA et PACK relevée dans CapsDefinitions.h
+// et CTRawCodecDecompressor.cpp (SPS Decoder Library 5.1). Le lecteur ci-dessous
+// vérifie les bornes, les références de copie et les trois CRC de chaque PACK.
+constexpr std::size_t kMaxRawBytes = 65535;
+constexpr unsigned kMaxCaptureTurns = StxImage::kMaxCaptureTurns;
+
+struct Pack {
+    uint32_t size = 0, crc = 0;
+    const uint8_t* begin = nullptr;
+    const uint8_t* end = nullptr;
+
+    bool read(const uint8_t* data, std::size_t length) {
+        if (length < 24 || std::memcmp(data, "PACK", 4) != 0 || be32(data + 12) != length - 24)
+            return false;
+        std::array<uint8_t, 24> header{};
+        std::copy_n(data, 20, header.begin());
+        if (crc32(header.data(), header.size()) != be32(data + 20)
+            || crc32(data + 24, length - 24) != be32(data + 16)) return false;
+        size = be32(data + 4);
+        crc = be32(data + 8);
+        begin = data + 24;
+        end = data + length;
+        return true;
+    }
+};
+
+bool decodeDensity(const Pack& pack, std::vector<uint32_t>& density) {
+    if (pack.size % 4 || pack.size / 4 > kMaxRawBytes) return false;
+    density.resize(pack.size / 4);
+    // Les jetons et les références avancent de la fin vers le début.
+    const uint8_t* src = pack.end;
+    auto read = [&](unsigned count, uint32_t& value) {
+        if (src - pack.begin < count) return false;
+        value = 0;
+        for (unsigned i = 0; i < count; ++i) value = (value << 8) | *--src;
+        return true;
+    };
+    std::size_t dst = density.size();
+    while (dst) {
+        uint32_t tag, low, distance;
+        if (!read(1, tag)) return false;
+        unsigned count;
+        const unsigned mode = tag & 3;
+        if (mode == 0) {
+            count = (tag >> 4) + 1;
+            if (tag & 8) {
+                if (!read(1, low)) return false;
+                count = ((tag & 0xf0) << 4) | low;
+            }
+            if (!count || count > dst) return false;
+            const unsigned width = (tag & 4) ? 4 : 1;
+            for (unsigned i = 0; i < count; ++i)
+                if (!read(width, density[--dst])) return false;
+        } else {
+            count = (tag >> 2) + 1;
+            if (mode == 3) {
+                if (!read(1, low)) return false;
+                count = ((tag & 0xfc) << 6) | low;
+            }
+            if (!read(mode == 1 ? 1 : 2, distance)) return false;
+            if (mode == 1) ++distance;
+            if (!count || count > dst || !distance || distance > density.size() - dst) return false;
+            for (unsigned i = 0; i < count; ++i) {
+                --dst;
+                density[dst] = density[dst + distance];
+            }
+        }
+    }
+    std::vector<uint8_t> bytes;
+    bytes.reserve(pack.size);
+    for (uint32_t t : density)
+        for (int shift = 24; shift >= 0; shift -= 8) bytes.push_back(uint8_t(t >> shift));
+    return src == pack.begin && crc32(bytes.data(), bytes.size()) == pack.crc;
+}
+
+bool decodeRevolutions(const Pack& pack, std::vector<uint8_t>& data, std::vector<std::size_t>& sizes) {
+    if (pack.begin == pack.end || pack.size > kMaxRawBytes * kMaxCaptureTurns) return false;
+    const uint8_t* src = pack.begin;
+    const unsigned turns = *src++;
+    if (turns == 0 || turns > kMaxCaptureTurns || pack.end - src < 2 * turns) return false;
+    sizes.resize(turns);
+    std::size_t total = 0;
+    for (unsigned i = 0; i < turns; ++i) {
+        sizes[i] = (unsigned(src[0]) << 8) | src[1];
+        src += 2;
+        total += sizes[i];
+    }
+    const std::size_t firstSize = sizes[0];
+    if (total != pack.size || !firstSize || std::size_t(pack.end - src) < firstSize) return false;
+    data.reserve(total);
+    data.insert(data.end(), src, src + firstSize);
+    src += firstSize;
+
+    for (unsigned rev = 1; rev < turns; ++rev) {
+        const std::size_t limit = data.size() + sizes[rev];
+        while (data.size() < limit) {
+            if (pack.end - src < 2) return false;
+            const unsigned word = (unsigned(src[0]) << 8) | src[1];
+            src += 2;
+            const bool copy = (word & 0x8000) != 0;
+            const unsigned length = word & (copy ? 0x0fff : 0x7fff);
+            if (!length || length > limit - data.size()) return false;
+            if (!copy) {
+                if (pack.end - src < length) return false;
+                data.insert(data.end(), src, src + length);
+                src += length;
+                continue;
+            }
+            if (pack.end - src < 2) return false;
+            const unsigned offset = (unsigned(src[0]) << 8) | src[1];
+            src += 2;
+            const unsigned shift = (word >> 12) & 7;
+            if (offset + length + (shift != 0) > firstSize) return false;
+            for (unsigned i = 0; i < length; ++i) {
+                unsigned value = data[offset + i];
+                if (shift) value = ((value << 8) | data[offset + i + 1]) >> shift;
+                data.push_back(uint8_t(value));
+            }
+        }
+    }
+    return src == pack.end && crc32(data.data(), data.size()) == pack.crc;
+}
+
+bool expandCapture(const uint8_t* data, std::size_t size, const std::vector<uint32_t>& density,
+                   CellTrack& out) {
+    if (size == 0) { out.noise = true; return true; }
+    // Un échantillon de densité couvre huit cellules.
+    const auto sampleCount = std::min(size, density.size());
+    uint64_t sum = 0;
+    for (std::size_t i = 0; i < sampleCount; ++i) sum += density[i];
+    if (sampleCount && !sum) return false;
+    const auto mean = sampleCount ? (sum + sampleCount / 2) / sampleCount : 1;
+    sum += mean * (size - sampleCount);
+
+    // Le moteur ST tourne nominalement à 300 tr/min. Répartir les 200 ms
+    // entre les échantillons, en reportant le reste pour garder l'index exact.
+    constexpr uint64_t revNs = 200000000;
+    uint64_t remainder = 0;
+    out.cells.reserve(size * 8);
+    out.timeNs.reserve(size * 8);
+    for (std::size_t i = 0; i < size; ++i) {
+        const uint64_t duration = (i < sampleCount ? density[i] : mean) * revNs + remainder;
+        const uint64_t ns = duration / sum;
+        remainder = duration % sum;
+        if (ns < 8 || ns > uint64_t(UINT16_MAX) * 8) return false;
+        for (unsigned cell = 0; cell < 8; ++cell) {
+            out.cells.push_back((data[i] >> (7 - cell)) & 1);
+            out.timeNs.push_back(uint16_t(ns / 8 + (cell < ns % 8)));
+        }
+    }
+    return true;
+}
+
+const char* decodeCtRawTrack(const TrackInfo& track, CellTrack& out) {
+    if (track.dataSize < 8) return "truncated CT Raw track header";
+    const uint32_t densitySize = be32(track.data);
+    const uint32_t rawSize = be32(track.data + 4);
+    if (uint64_t(densitySize) + rawSize != track.dataSize - 8) return "bad CT Raw track size";
+    Pack timing, flux;
+    if (!timing.read(track.data + 8, densitySize)) return "invalid CT Raw density PACK";
+    if (!flux.read(track.data + 8 + densitySize, rawSize)) return "invalid CT Raw revolution PACK";
+    std::vector<uint8_t> data;
+    std::vector<std::size_t> sizes;
+    if (!decodeDensity(timing, out.sampleDensity)) return "invalid CT Raw density stream";
+    if (!decodeRevolutions(flux, data, sizes)) return "invalid CT Raw revolution stream";
+    const auto firstSize = sizes.front();
+    out.cylinder = int(track.cylinder);
+    out.head = int(track.head);
+    // Un tour DD de 200 ms contient environ 100 000 cellules, soit 12 500 octets.
+    out.capturedDensity = firstSize > 37500 ? 4 : firstSize > 18750 ? 2 : 1;
+    if (!expandCapture(data.data(), firstSize, out.sampleDensity, out))
+        return "CT Raw sample duration out of range";
+    auto offset = firstSize;
+    for (std::size_t i = 1; i < sizes.size(); ++i) {
+        out.otherTurns.emplace_back(data.begin() + offset, data.begin() + offset + sizes[i]);
+        offset += sizes[i];
+    }
+    return nullptr;
+}
+
 // =============================================================================
 //  Étage 2 — lecteur WD1772 sur le flux de cellules → piste STX.
 // =============================================================================
 struct Stream {
     const CellTrack& t;
+    const CellTrack& base;
     int64_t n;
     std::vector<uint64_t> start;                    // start[i] = ns cumulés avant la cellule i
 
-    explicit Stream(const CellTrack& tr) : t(tr), n(int64_t(tr.cells.size())) {
+    Stream(const CellTrack& tr, const CellTrack& captureBase) : t(tr), base(captureBase), n(int64_t(tr.cells.size())) {
         start.resize(std::size_t(n) + 1);
         uint64_t s = 0;
         for (int64_t i = 0; i < n; ++i) { start[std::size_t(i)] = s; s += tr.timeNs[std::size_t(i)]; }
@@ -585,9 +787,44 @@ struct FoundSector {
     std::vector<uint8_t> data, fuzzy, timing;     // timing : 2 o BE par bloc de 16 o
     bool     hasFuzzy = false, hasTiming = false;
     uint16_t readTimeUs = 0;
+    uint16_t crcSeed = 0, crcSuffix = 0, crcStable = 0xffff;
 };
 
 constexpr int kSyncA1 = 0x4489, kSyncC2 = 0x5224;
+
+// Convention de compatibilité CT Raw de CAPSImg 5.1 (CapsImage.h), pas un
+// seuil matériel du WD1772. Une zone sans flux longue peut être volontaire
+// (Guérin, Atari Floppy Disk Copy Protection §4.9) et conserve ses zéros.
+// Restreint aux données d'un secteur dont le CRC est déjà faux.
+static bool maskShortCaptureGaps(const Stream& s, int64_t first, std::vector<uint8_t>& stable) {
+    if (std::size_t(s.n) != s.base.cells.size()
+        || std::any_of(s.base.otherTurns.begin(), s.base.otherTurns.end(),
+                       [&](const auto& turn) { return turn.size() * 8 != std::size_t(s.n); })) return false;
+    auto repeats = [&](int64_t left, int64_t right) {
+        for (auto i = left; i <= right; ++i) {
+            const auto cell = std::size_t(s.wrap(i));
+            const bool expected = i == left || i == right;
+            if ((s.base.cells[cell] == CELL_1) != expected) return false;
+            for (const auto& turn : s.base.otherTurns)
+                if (((turn[cell / 8] >> (7 - cell % 8)) & 1) != unsigned(expected)) return false;
+        }
+        return true;
+    };
+    const int64_t end = first + 16 * int64_t(stable.size());
+    int64_t last = first - 1;
+    bool changed = false;
+    for (int64_t cell = first; cell < end; ++cell) {
+        if (!s.cell(cell)) continue;
+        const auto zeros = cell - last - 1;
+        if (last >= first && zeros >= 5 && zeros <= 16 && repeats(last, cell)) {
+            for (int64_t i = ((last + 1 - first) | 1); first + i < cell; i += 2)
+                stable[std::size_t(i / 16)] &= uint8_t(~(0x80u >> ((i % 16) / 2)));
+            changed = true;
+        }
+        last = cell;
+    }
+    return changed;
+}
 
 // Champ données associé à l'ID dont le dernier octet de CRC finit à la cellule
 // `idEnd` : fenêtre de synchro 28..43 octets ([D] MAME wd_fdc.cpp:1943-1953 @ ce391499d37d,
@@ -619,6 +856,7 @@ void readDataField(const Stream& s, int64_t idEnd, FoundSector& fs, StxStats* st
     fs.fuzzy.resize(std::size_t(size));
     uint8_t hdr[4] = { 0xA1, 0xA1, 0xA1, mark };
     uint16_t crc = crc16Ccitt(hdr, 4);
+    fs.crcSeed = crc;
     for (int i = 0; i < size; ++i) {
         uint8_t stable;
         fs.data[std::size_t(i)] = s.byte(d0 + 16 * i, &stable);
@@ -626,11 +864,12 @@ void readDataField(const Stream& s, int64_t idEnd, FoundSector& fs, StxStats* st
         if (stable != 0xFF) fs.hasFuzzy = true;
     }
     crc = crc16Ccitt(fs.data.data(), fs.data.size(), crc);
-    uint8_t cb[2] = { s.byte(d0 + 16 * size), s.byte(d0 + 16 * (size + 1)) };
+    uint8_t masks[2];
+    uint8_t cb[2] = { s.byte(d0 + 16 * size, &masks[0]), s.byte(d0 + 16 * (size + 1), &masks[1]) };
+    fs.crcSuffix = uint16_t(cb[0] << 8 | cb[1]);
+    fs.crcStable = uint16_t(masks[0] << 8 | masks[1]);
     crc = crc16Ccitt(cb, 2, crc);
-    // Un bit faible rend le CRC aléatoire à chaque lecture : avec les cellules
-    // faibles lues à 0 il tombe faux, ce qui est aussi l'issue quasi certaine sur
-    // le vrai matériel.
+    if (crc && s.t.capturedDensity && maskShortCaptureGaps(s, d0, fs.fuzzy)) fs.hasFuzzy = true;
     if (crc != 0) { fs.status |= StxImage::FLAG_CRC; if (st) ++st->dataCrcErrors; }
     if (fs.hasFuzzy) { fs.status |= StxImage::FLAG_FUZZY; if (st) ++st->fuzzySectors; }
 
@@ -657,35 +896,52 @@ void readDataField(const Stream& s, int64_t idEnd, FoundSector& fs, StxStats* st
 
 // Dump READ TRACK : [D] MAME wd_fdc.cpp:2057-2105 @ ce391499d37d (READ_TRACK_DATA) — un octet toutes les 16
 // cellules, resynchro sur $4489/$5224 (octet émis seulement si > 8 cellules
-// s'étaient accumulées). Les cellules faibles reçoivent une valeur pseudo-
-// aléatoire figée (le dump STX est, lui aussi, une lecture figée).
-std::vector<uint8_t> readTrackDump(const Stream& s) {
+// s'étaient accumulées). Le masque IPF signale les bits de données faibles au
+// FDC, qui les tire à chaque READ TRACK.
+std::vector<uint8_t> readTrackDump(const Stream& s, std::vector<uint16_t>* timing,
+                                   std::vector<uint8_t>* stable) {
     std::vector<uint8_t> out;
     out.reserve(std::size_t(s.n / 16 + 1));
     uint16_t sr = 0;
-    uint8_t data = 0;
+    uint64_t previousCycles = 0;
     int counter = 0;
-    bool phase = false;
-    uint32_t lfsr = 0xACE1u ^ uint32_t(s.t.cylinder * 2 + s.t.head);
+    uint16_t stableCells = 0xffff;
     for (int64_t i = 0; i < s.n; ++i) {
-        int bit;
-        if (s.weak(i)) { lfsr = lfsr * 1103515245u + 12345u; bit = (lfsr >> 16) & 1; }
-        else bit = s.cell(i);
-        sr = uint16_t((sr << 1) | bit);
+        sr = uint16_t((sr << 1) | s.cell(i));
+        stableCells = uint16_t((stableCells << 1) | !s.weak(i));
         ++counter;
-        if (phase) data = uint8_t((data << 1) | bit);
-        phase = !phase;
         if (counter != 16 && sr != kSyncA1 && sr != kSyncC2) continue;
         const bool emit = counter > 8;
-        phase = false;
         counter = 0;
         // shift_reg_data() : bits de donnée des 16 dernières cellules.
         uint8_t d = 0;
         for (int k = 7; k >= 0; --k) d = uint8_t((d << 1) | ((sr >> (2 * k)) & 1));
-        data = d;
-        if (emit) out.push_back(data);
+        if (emit) {
+            out.push_back(d);
+            if (stable) {
+                uint8_t mask = 0;
+                for (int k = 7; k >= 0; --k) mask = uint8_t((mask << 1) | ((stableCells >> (2 * k)) & 1));
+                stable->push_back(mask);
+            }
+            if (timing) {
+                const auto cycles = (s.start[std::size_t(i + 1)] + 62) / 125;
+                const auto delta = cycles - previousCycles;
+                if (delta <= UINT16_MAX) timing->push_back(uint16_t(delta));
+                else { timing->clear(); timing = nullptr; }
+                previousCycles = cycles;
+            }
+        }
+    }
+    if (timing && !timing->empty()) {
+        const auto last = timing->back() + (s.start.back() + 62) / 125 - previousCycles;
+        if (last <= UINT16_MAX) timing->back() = uint16_t(last);
+        else timing->clear();
     }
     if (out.size() > 0xFFFF) out.resize(0xFFFF);
+    if (stable) {
+        stable->resize(out.size());
+        if (std::all_of(stable->begin(), stable->end(), [](uint8_t v) { return v == 0xff; })) stable->clear();
+    }
     return out;
 }
 
@@ -740,16 +996,27 @@ bool decode(const std::vector<uint8_t>& raw, std::vector<CellTrack>& out, Info* 
             std::string* err) {
     out.clear();
     Decoder d;
-    if (!isIpf(raw.data(), raw.size())) { if (err) *err = "not an IPF image"; return false; }
+    if (!hasCapsHeader(raw.data(), raw.size())) { if (err) *err = "not a CAPS image"; return false; }
     bool ok = d.scanAll(raw);
     if (ok) {
         uint64_t total = 0;
         for (auto& kv : d.tinfos) {
             TrackInfo& t = kv.second;
-            if (!t.infoSet || !t.hasData) { ok = d.fail("IMGE/DATA records do not pair up"); break; }
-            if (t.sizeCells == 0) continue;              // piste absente (non formatée)
+            if (!t.infoSet || !t.hasData) { ok = d.fail("track and DATA records do not pair up"); break; }
+            // Certaines captures CTR (DTC) laissent le CRC DATA à zéro. Les
+            // deux PACK vérifient alors leurs données, compressées et déployées.
+            if ((!d.info.ctRaw || t.dataCrc) && crc32(t.data, t.dataSize) != t.dataCrc) {
+                ok = d.fail("DATA area CRC mismatch");
+                break;
+            }
+            if (d.info.ctRaw ? t.dataSize == 0 : t.sizeCells == 0) continue;
             CellTrack ct;
-            if (!d.track(t, ct)) { ok = false; break; }
+            if (d.info.ctRaw) {
+                if (const char* error = decodeCtRawTrack(t, ct)) { ok = d.fail(error); break; }
+            } else if (!d.track(t, ct)) {
+                ok = false;
+                break;
+            }
             total += ct.cells.size();
             if (total > kMaxTotalCells) { ok = d.fail("image too large"); break; }
             out.push_back(std::move(ct));
@@ -767,7 +1034,7 @@ bool decode(const std::vector<uint8_t>& raw, std::vector<CellTrack>& out, Info* 
 }
 
 bool toStx(const std::vector<CellTrack>& tracks, std::vector<uint8_t>& stx,
-           std::vector<TrackRev>* revs, StxStats* stats) {
+           std::vector<TrackRev>* revs, StxStats* stats, unsigned turn) {
     stx.clear();
     if (revs) revs->clear();
     if (stats) *stats = StxStats{};
@@ -778,26 +1045,45 @@ bool toStx(const std::vector<CellTrack>& tracks, std::vector<uint8_t>& stx,
     put16le(stx, 3);            // version
     put16le(stx, 0x00CC);       // outil d'imagerie : arbitraire (non lu)
     put16le(stx, 0);
-    stx.push_back(uint8_t(tracks.size()));
+    stx.push_back(0);            // nombre de pistes présentes pour ce tour
     stx.push_back(2);           // révision 2 : tables de timing par secteur
     put32le(stx, 0);
 
-    for (const CellTrack& ct : tracks) {
+    for (const CellTrack& base : tracks) {
+        CellTrack alternate;
+        if (turn) {
+            if (turn > base.otherTurns.size()) continue;
+            const auto& bytes = base.otherTurns[turn - 1];
+            alternate.cylinder = base.cylinder;
+            alternate.head = base.head;
+            alternate.capturedDensity = base.capturedDensity;
+            if (!expandCapture(bytes.data(), bytes.size(), base.sampleDensity, alternate)) return false;
+        }
+        const CellTrack& ct = turn ? alternate : base;
+        ++stx[10];
         if (ct.cells.size() != ct.timeNs.size() || ct.cylinder < 0 || ct.cylinder > 127
             || ct.head < 0 || ct.head > 1) return false;
-        Stream s(ct);
-        const uint64_t revNs = s.start.back();
-        const uint32_t revBytes = uint32_t(std::min<uint64_t>((revNs + 16000) / 32000, 0xFFFF));
-        if (revs) revs->push_back({ ct.cylinder, ct.head, revBytes });
+        Stream s(ct, base);
+        const uint64_t revNs = ct.noise && ct.capturedDensity ? 200000000 : s.start.back();
+        const unsigned density = ct.capturedDensity ? ct.capturedDensity : 1;
+        const uint32_t revBytes = uint32_t(std::min<uint64_t>((revNs * density + 16000) / 32000, 0xFFFF));
+        if (revs) revs->push_back({ ct.cylinder, ct.head, revBytes, ct.capturedDensity, {}, {}, {} });
         if (stats) ++stats->tracks;
 
         std::vector<FoundSector> secs;
         std::vector<uint8_t> image;
         if (!ct.noise && s.n >= 64) {
             secs = findSectors(s, stats);
-            image = readTrackDump(s);
+            image = readTrackDump(s, revs && ct.capturedDensity ? &revs->back().readTrackCycles : nullptr,
+                                  revs && !ct.capturedDensity ? &revs->back().readTrackStable : nullptr);
         }
         if (secs.size() > 255) secs.resize(255);
+        if (revs)
+            for (std::size_t i = 0; i < secs.size(); ++i) {
+                const auto& sec = secs[i];
+                if (sec.hasFuzzy || sec.crcStable != 0xffff)
+                    revs->back().weakFields.push_back({i, sec.crcSeed, sec.crcSuffix, sec.crcStable});
+            }
         if (stats) stats->sectors += int(secs.size());
 
         const std::size_t trkStart = stx.size();
@@ -852,7 +1138,7 @@ bool toStx(const std::vector<CellTrack>& tracks, std::vector<uint8_t>& stx,
         }
         set32le(stx, trkStart, uint32_t(stx.size() - trkStart));
     }
-    return true;
+    return stx[10] != 0;
 }
 
 }  // namespace ipf

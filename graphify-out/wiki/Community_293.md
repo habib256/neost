@@ -1,38 +1,34 @@
 # Community 293
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ModemPort** (17 connections) — `src/net/HayesModem.hpp`
-- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
-- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (3 connections) — `src/net/HayesModem.hpp`
-- **unique_ptr** (3 connections)
-- **Mfp** (2 connections)
-- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
-- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
-- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
-- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
+- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
+- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
+- **CBuf** (3 connections)
+- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
+- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 56](Community_56.md) (4 shared connections)
-- [Community 398](Community_398.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.hpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

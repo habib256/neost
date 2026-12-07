@@ -1,13 +1,14 @@
 # Community 238
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **TrackInfo** (17 connections) — `src/io/IpfImage.cpp`
+- **TrackInfo** (19 connections) — `src/io/IpfImage.cpp`
 - **blockCount** (1 connections) — `src/io/IpfImage.cpp`
 - **cylinder** (1 connections) — `src/io/IpfImage.cpp`
 - **data** (1 connections) — `src/io/IpfImage.cpp`
+- **dataCrc** (1 connections) — `src/io/IpfImage.cpp`
 - **dataSize** (1 connections) — `src/io/IpfImage.cpp`
 - **hasData** (1 connections) — `src/io/IpfImage.cpp`
 - **head** (1 connections) — `src/io/IpfImage.cpp`
@@ -20,9 +21,8 @@
 
 ## Relationships
 
-- [Community 361](Community_361.md) (2 shared connections)
-- [Community 373](Community_373.md) (2 shared connections)
-- [Community 610](Community_610.md) (1 shared connections)
+- [Community 361](Community_361.md) (4 shared connections)
+- [Community 610](Community_610.md) (2 shared connections)
 
 ## Source Files
 
@@ -30,7 +30,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

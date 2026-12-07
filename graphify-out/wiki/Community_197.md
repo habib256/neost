@@ -4,51 +4,47 @@
 
 ## Key Concepts
 
-- **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **.startLine()** (9 connections) — `src/core/Videl.hpp`
-- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
-- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
-- **.lineIsFrame()** (6 connections) — `src/core/Videl.hpp`
-- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
-- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
-- **VIDEL** (4 connections) — `docs/FALCON_BRINGUP.md`
-- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
-- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **deEnd** (1 connections) — `src/core/Videl.hpp`
-- **deStart** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **flags** (1 connections) — `src/core/Videl.hpp`
-- **hEnd** (1 connections) — `src/core/Videl.hpp`
-- **hStart** (1 connections) — `src/core/Videl.hpp`
-- **pixDen** (1 connections) — `src/core/Videl.hpp`
-- **pixels** (1 connections) — `src/core/Videl.hpp`
-- **pixNum** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **visEnd** (1 connections) — `src/core/Videl.hpp`
-- **visStart** (1 connections) — `src/core/Videl.hpp`
+- **Rig** (27 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **live** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **psg** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **sched** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
 
 ## Relationships
 
-- [Community 252](Community_252.md) (14 shared connections)
-- [Community 162](Community_162.md) (9 shared connections)
-- [Community 246](Community_246.md) (4 shared connections)
-- [Community 205](Community_205.md) (3 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
+- [Community 39](Community_39.md) (6 shared connections)
+- [Community 281](Community_281.md) (5 shared connections)
+- [Community 225](Community_225.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/FALCON_BRINGUP.md`
-- `src/core/Videl.hpp`
+- `tests/stx_read_address_crc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (71%)
-- INFERRED: 18 (29%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

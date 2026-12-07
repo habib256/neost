@@ -18,6 +18,38 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-07 — Médias, sorties et états libretro
+
+- Le WD1772 recalcule le CRC sur les octets faibles lus en IPF et CTR. `READ TRACK`
+  restitue les variations des cellules faibles explicites de l'IPF. Les courtes
+  zones faibles CT Raw sont reconnues dans les champs de données au CRC erroné.
+- Le WD1772 rejoue jusqu'à cinq tours CTR par piste, avec leurs transitions,
+  leur cadence et leurs variations de CRC. La reprise conserve le tour de la
+  commande en cours. Un calque d'écriture sectoriel suit les ID correspondants.
+- Le décodeur natif CT Raw ouvre les disquettes `.ctr`, y compris dans les
+  archives, et rejoue le premier tour avec sa densité. La reprise d'état et
+  la lecture par DMA sont testées. Un succès local a été déclenché par rcheevos.
+- EmuTOS est embarqué pour les six profils. La ROM externe conserve la priorité
+  en sélection automatique lorsqu'elle convient à la machine.
+- Disc Control peut piloter le lecteur B à chaud et les états gardent ses deux
+  positions. Le clavier virtuel à frappe unique est assignable à un bouton.
+- Un bouton assignable bascule la cible de Disc Control entre A et B. Deux
+  emplacements de stockage permanent acceptent les images et un dossier GEMDOS
+  dans `system/neost/harddisks/`, avec protection configurable des écritures.
+- Le build libretro produit un paquet Android ARM64 pour RetroArch 64 bits.
+  L'émulateur Android 16 a chargé le module et rejoué un état avec un frontend de test.
+- Les listes M3U/M3U8 acceptent les directives de démarrage de hatariB. NeoST ouvre
+  les ZST, les marqueurs GEMDOS et les extensions historiques des disques et cartouches.
+  Le reset à chaud et le firmware partagé `system/tos.img` sont accessibles.
+- Le calcul de la borne d'état compte les octets sans les copier ni calculer les CRC.
+  Le frontend reçoit l'annonce de compatibilité des succès avec la carte mémoire.
+- Les archives ZIP et 7z acceptent les disques durs et les CD avec leurs pistes. Les listes
+  M3U conservent les libellés des CD. Disc Control éjecte le support sur SCSI et ATAPI.
+- Audio In du Falcon est sélectionnable à chaud. Le cœur accepte les rappels audio par
+  échantillon et les frontends vidéo RGB565 ou 0RGB1555.
+- Les écritures de disque dur restent propres à chaque cible. Un état s'écrit dans le
+  tampon du frontend avec le même format.
+
 ## 2026-12-06 — Moira amont `b0c0c0f7`
 
 - Les PR #59 et #60 intègrent les corrections NeoST sur les accès RMC et le RTE

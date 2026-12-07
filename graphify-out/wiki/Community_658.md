@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/mfp_mmio_decode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

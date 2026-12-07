@@ -579,9 +579,23 @@ profils par jeu, triches, options du joueur, shaders GLSL et sortie RF. Jugé pa
 « Cœur libretro ») ; un zip par hôte sort de `release.yml` (jobs `libretro*`). État et
 règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libretro/README.md`.
 
-- **Coût des états du Falcon dans RetroArch** · P2 ⭘ — un état Falcon pèse ~10 Mo avec la réserve de l'image du VIDEL (contre ~2 Mo sur ST) : coût de l'anticipation et du retour arrière à mesurer (`--budget`, mesures de `docs/LIBRETRO.md`). Le Falcon et le TT tournent dans RetroArch 1.22.2 sous macOS (2026-12-04) ; voir « Le module dans un vrai RetroArch » pour les autres hôtes.
-- **RetroArch : options TT et Falcon avec médias réels** · P3 ⭘ — monter deux cibles SCSI et un CD sur TT, puis un IDE et un CD ATAPI sur Falcon. Vérifier depuis le bureau le montage, la lecture et la persistance, puis essayer la sortie haut-parleur du TT et le chemin audio choisi sur Falcon. [Guide libretro](docs/LIBRETRO.md)
-- **Libretro : routage CD vers Audio In du Falcon** · P3 ⭘ — proposer `audioin` dans `neost_cd_audio`, comme dans le GUI et le headless. Vérifier avec un disque audio que l'ADC reçoit le signal lorsque le PSG est sélectionné et que l'entrée micro reste distincte. [Guide Falcon](docs/FALCON_BRINGUP.md#audio-cd)
+- **Coût des états du Falcon dans RetroArch** · P2 ⭘ — le bureau Falcon 4 Mio
+  a été mesuré avec le frontend de banc sur Mac. Mesurer l'anticipation et le
+  retour arrière en jeu dans RetroArch. [Mesures](docs/LIBRETRO.md#mesure-sur-atari-st)
+- **Écarts avec hatariB** · P2 ⭘ — comparer le séparateur et les protections à
+  bits faibles sur un Atari avec lecteur réel. NeoST rejoue les variations
+  enregistrées par le CTR et applique la convention CAPSImg aux courtes zones
+  faibles stables dans les champs de données au CRC déjà faux.
+  Le déclenchement local par rcheevos est validé. Un essai connecté attend un
+  ensemble de succès Atari ST publié. Comparer les démos contre le matériel pour la fidélité.
+  [Comparatif libretro](docs/LIBRETRO.md#comparaison-des-cœurs-libretro)
+- **RetroArch : options TT et Falcon avec médias réels** · P3 ⭘ — le frontend
+  de test libretro monte deux disques SCSI et un CD sur TT, puis un disque IDE
+  et un CD ATAPI sur Falcon. EmuTOS voit les partitions et reprend les états.
+  Les commandes CD et l'audio passent dans le banc 68030. RetroArch 1.22.2 sur
+  macOS monte les mêmes combinaisons. Reste la lecture et la persistance depuis
+  le bureau GEM avec les pilotes et sorties audio choisis.
+  [Guide libretro](docs/LIBRETRO.md)
 - **Le module dans un vrai RetroArch : Pi, Android, Windows, Linux** · P1 ⭘ — passé le 2026-11-25
   sur **macOS** (RetroArch 1.22.2 Metal, M1, `tools/retroarch_try.sh`) : chargement natif,
   autorun de Bubble Ghost (STX), options en français, géométrie 320 × 200 à 1,6 annoncée
@@ -599,7 +613,9 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   gl y est tombée à 0 % de CPU après ~3 min (Falcon sous EmuTOS, bureau jamais atteint avec ses
   icônes). Depuis le 2026-11-26, chaque run de
   `release.yml` laisse un zip prêt à copier par hôte (Linux x86_64 et arm64, macOS
-  universel, Windows x86_64), joué par le banc sur son hôte : de quoi faire l'essai.
+  universel, Windows x86_64), joué par le banc sur son hôte. Depuis le 2026-12-07,
+  le paquet Android ARM64 démarre et reprend un état avec un frontend de test dans
+  l'émulateur Android 16. L'installation et le jeu dans RetroArch restent à valider.
 - **Publier les paquets libretro** · P3 ⏸ décision — pas de sortie libretro pour l'instant
   (auteur, 2026-11-26) : les zips `NeoST-libretro-*` restent des artefacts du run, écartés de
   `publish` (qui compte 8 paquets). Rien de public sur le futur cœur 68000 dans leurs notes.
@@ -667,9 +683,6 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   établissent le quartz couleur séparé (4,433618 MHz en PAL), sa boucle à phase asservie
   et les 283 périodes par ligne (2026-12-03) ; restent de grade F les filtres du
   téléviseur et l'avance de phase à 60 Hz.
-- **États : écrire dans le tampon du frontend** · P3 ⭘ *(proposé)* — un `StateArchive` sur
-  tampon brut épargnerait le `memcpy` final, environ 20 % d'une sauvegarde (mesure du
-  2026-12-03, `docs/LIBRETRO.md`).
 - **Module sans coroutine : confirmer le choix** · P2 ⏸ décision — depuis le 2026-12-03 le
   module joue `runFrame` sans `EmuFiber` pour que `retro_serialize` ne soit jamais refusé ;
   un blit HOG de plusieurs trames tient alors un seul `retro_run` plus longtemps. Mesurer

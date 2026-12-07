@@ -1,42 +1,27 @@
 # Community 442
 
-> 14 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **file** (1 connections) — `src/android/AndroidRoms.hpp`
+- **label** (1 connections) — `src/android/AndroidRoms.hpp`
+- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (78%)
-- INFERRED: 5 (22%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

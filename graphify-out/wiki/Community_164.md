@@ -1,45 +1,59 @@
 # Community 164
 
-> 20 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **** (28 connections) — `src/io/JoystickInput.hpp`
+- **** (13 connections) — `src/io/StJoyBits.hpp`
+- **compose()** (7 connections) — `src/io/JoystickInput.hpp`
+- **debug()** (4 connections) — `src/io/JoystickInput.hpp`
+- **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
+- **resolveAssign()** (4 connections) — `src/io/JoystickInput.hpp`
+- **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
+- **composeAux()** (3 connections) — `src/io/JoystickInput.hpp`
+- **readStickRaw()** (3 connections) — `src/io/JoystickInput.hpp`
+- **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
+- **readAux()** (2 connections) — `src/io/JoystickInput.hpp`
+- **analogDirections()** (2 connections) — `src/io/StJoyBits.hpp`
+- **GLFWwindow** (2 connections)
+- **AUX_RETURN** (1 connections) — `src/io/JoystickInput.hpp`
+- **AUX_SPACE** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_AUTO** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_OFF** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_PORT0** (1 connections) — `src/io/JoystickInput.hpp`
+- **ROLE_PORT1** (1 connections) — `src/io/JoystickInput.hpp`
+- **DOWN** (1 connections) — `src/io/StJoyBits.hpp`
+- **FIRE** (1 connections) — `src/io/StJoyBits.hpp`
+- **LEFT** (1 connections) — `src/io/StJoyBits.hpp`
+- **RIGHT** (1 connections) — `src/io/StJoyBits.hpp`
+- **UP** (1 connections) — `src/io/StJoyBits.hpp`
 
 ## Relationships
 
-- [Community 99](Community_99.md) (5 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
+- [Community 129](Community_129.md) (5 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 492](Community_492.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `CHANGELOG.md`
+- `src/io/JoystickInput.hpp`
+- `src/io/StJoyBits.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 48 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

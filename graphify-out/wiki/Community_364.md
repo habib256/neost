@@ -1,43 +1,37 @@
 # Community 364
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
-- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
-- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
-- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
-- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
-- **UInt32** (4 connections)
-- **void()** (3 connections) — `extern/lzma/7zCrc.c`
-- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
-- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
-- **arm_acle** (2 connections)
-- **CrcGenerateTable** (1 connections)
-- **Z7_CRC_UPDATE_FUNC** (1 connections)
-- **7zcrcemu** (1 connections)
-- **intrin** (1 connections)
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 263](Community_263.md) (3 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
-- [Community 353](Community_353.md) (2 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 276](Community_276.md) (2 shared connections)
+- [Community 408](Community_408.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zCrc.c`
-- `extern/lzma/7zCrc.h`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

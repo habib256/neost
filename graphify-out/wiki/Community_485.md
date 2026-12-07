@@ -1,37 +1,35 @@
 # Community 485
 
-> 12 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
-- **main()** (7 connections) — `tools/drive_memdiff.py`
-- **Server** (6 connections) — `tools/drive_memdiff.py`
-- **runs()** (3 connections) — `tools/drive_memdiff.py`
-- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
-- **.dump()** (3 connections) — `tools/drive_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
-- **read_word()** (2 connections) — `tools/drive_memdiff.py`
-- **.close()** (2 connections) — `tools/drive_memdiff.py`
-- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
+- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
+- **vector** (2 connections)
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_memdiff.py`
+- `tests/dmasound_mono_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,28 @@
 # Community 472
 
-> 12 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **CellRange** (14 connections) — `src/core/HeatMapView.hpp`
-- **RangeSummary** (8 connections) — `src/core/HeatMapView.hpp`
-- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
-- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **valid** (1 connections) — `src/core/HeatMapView.hpp`
-- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **counts** (1 connections) — `src/core/HeatMapView.hpp`
-- **touched** (1 connections) — `src/core/HeatMapView.hpp`
+- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 141](Community_141.md) (5 shared connections)
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 121](Community_121.md) (3 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 236](Community_236.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (83%)
-- INFERRED: 5 (17%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

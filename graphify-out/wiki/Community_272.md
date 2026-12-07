@@ -1,40 +1,36 @@
 # Community 272
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
-- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
-- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
-- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
-- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
-- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
-- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
-- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
-- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
-- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
-- **vector** (1 connections)
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
+- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
+- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
+- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
+- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
+- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
+- **None** (1 connections) — `src/io/PortDevices.hpp`
+- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
+- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
+- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
+- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
+- **Urc** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.cpp`
-- `src/gui/StKeys.hpp`
-- `src/gui/StKeysSymbolic.cpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (76%)
-- INFERRED: 6 (24%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -119,8 +119,8 @@ class Cart(Assembler):
         self.w(0x41F9 | an << 9); self.long(addr)                      # LEA abs.L,An
 
     def copy(self, src_label, dst, n):
-        """Recopie n octets de la cartouche (label) en RAM."""
-        self.w(0x43F9); self.fixups.append((len(self.code), src_label, 4)); self.long(0)   # LEA src,A1
+        """Recopie n octets du code (label relatif au PC) en RAM."""
+        self.branch(0x43FA, src_label)                     # LEA src(PC),A1
         self.lea(2, dst)
         self.w(0x323C, n - 1)                                           # MOVE.W #n-1,D1
         top = f"cp{len(self.code)}"

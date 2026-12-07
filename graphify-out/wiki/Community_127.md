@@ -4,40 +4,39 @@
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 99](Community_99.md) (5 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 281](Community_281.md) (5 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 

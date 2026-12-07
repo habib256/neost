@@ -4,56 +4,51 @@
 
 ## Key Concepts
 
-- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (5 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
+- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
+- **main()** (11 connections) — `tools/cpu_swap_gate.py`
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
+- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
+- **run()** (5 connections) — `tools/cpu_swap_gate.py`
+- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
+- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
+- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
+- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
+- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
+- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
+- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
+- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
+- **dataclasses** (1 connections)
+- **typing** (1 connections)
 
 ## Relationships
 
-- [Community 56](Community_56.md) (22 shared connections)
-- [Community 48](Community_48.md) (11 shared connections)
-- [Community 398](Community_398.md) (5 shared connections)
-- [Community 129](Community_129.md) (5 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 452](Community_452.md) (2 shared connections)
-- [Community 606](Community_606.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 26](Community_26.md) (11 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 275](Community_275.md) (3 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `tools/cpu_swap_gate.py`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (73%)
-- INFERRED: 34 (27%)
+- EXTRACTED: 58 (85%)
+- INFERRED: 10 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -15,6 +15,7 @@
 
 #include <cstdint>
 #include <string>
+#include <string_view>
 
 namespace neost::romprobe {
 
@@ -34,8 +35,8 @@ bool looksLikeTosHeader(const std::string& path, std::uintmax_t& size);
 // En-tête ET taille : le fichier sera chargé comme un TOS.
 bool looksLikeTosRom(const std::string& path);
 
-// Extension d'une image disquette que le lecteur monte (.st .msa .dim .stx .ipf,
-// casse ignorée) — la même liste que le glisser-déposer et les bibliothèques.
+// Extension en minuscules, point inclus, ou chemin complet à casse quelconque.
+bool isFloppyImageExtension(std::string_view ext);
 bool isFloppyImageName(const std::string& path);
 
 // Premier argument positionnel du GUI : ROM, disquette, ou ni l'un ni l'autre.

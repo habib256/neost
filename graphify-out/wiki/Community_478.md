@@ -1,30 +1,27 @@
 # Community 478
 
-> 7 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
-- **lines()** (5 connections) — `tools/make_doublerez_test.py`
-- **relative()** (4 connections) — `tools/make_doublerez_test.py`
-- **w()** (4 connections) — `tools/make_doublerez_test.py`
-- **delay()** (3 connections) — `tools/make_doublerez_test.py`
-- **label()** (3 connections) — `tools/make_doublerez_test.py`
-- **Path** (1 connections)
+- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_doublerez_test.py`
+- `CHANGELOG.md`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 2 (50%)
+- INFERRED: 2 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

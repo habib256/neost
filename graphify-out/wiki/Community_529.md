@@ -1,10 +1,10 @@
 # Community 529
 
-> 19 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Act** (22 connections) — `src/libretro/InputMap.hpp`
+- **Act** (24 connections) — `src/libretro/InputMap.hpp`
 - **Auto** (1 connections) — `src/libretro/InputMap.hpp`
 - **AutoFire** (1 connections) — `src/libretro/InputMap.hpp`
 - **Down** (1 connections) — `src/libretro/InputMap.hpp`
@@ -18,17 +18,19 @@
 - **NextDisk** (1 connections) — `src/libretro/InputMap.hpp`
 - **None** (1 connections) — `src/libretro/InputMap.hpp`
 - **Osk** (1 connections) — `src/libretro/InputMap.hpp`
+- **OskOneShot** (1 connections) — `src/libretro/InputMap.hpp`
 - **PrevDisk** (1 connections) — `src/libretro/InputMap.hpp`
 - **Right** (1 connections) — `src/libretro/InputMap.hpp`
+- **SwapDiskDrives** (1 connections) — `src/libretro/InputMap.hpp`
 - **SwapPorts** (1 connections) — `src/libretro/InputMap.hpp`
 - **Turbo** (1 connections) — `src/libretro/InputMap.hpp`
 - **Up** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 538](Community_538.md) (2 shared connections)
-- [Community 502](Community_502.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 487](Community_487.md) (2 shared connections)
+- [Community 576](Community_576.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,7 +38,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

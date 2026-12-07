@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <string>
@@ -77,11 +78,28 @@ void StxImage::buildSectorsSimple(Track& trk, const uint8_t* p) {
 
 bool StxImage::copyBaseTo(StxImage& out) const {
     if (!out.parse(buf_)) return false;
-    // Durées de tour d'une IPF : posées au montage, absentes des octets STX.
+    // Durées et densités IPF/CTR : posées au montage, absentes des octets STX.
     for (const Track& t : tracks_)
         if (!t.added && t.revolutionBytes)
-            if (Track* dest = out.findTrack(t.trackNumber & 0x7F, t.trackNumber >> 7))
+            if (Track* dest = out.findTrack(t.trackNumber & 0x7F, t.trackNumber >> 7)) {
                 dest->revolutionBytes = t.revolutionBytes;
+                dest->capturedDensity = t.capturedDensity;
+                dest->capturedTrackCycles = t.capturedTrackCycles;
+                dest->capturedTrackStable = t.capturedTrackStable;
+                for (std::size_t i = 0; i < t.sectors.size(); ++i) {
+                    const auto& from = t.sectors[i];
+                    auto& to = dest->sectors[i];
+                    to.checkWeakCrc = from.checkWeakCrc;
+                    to.weakCrcSeed = from.weakCrcSeed;
+                    to.weakCrcSuffix = from.weakCrcSuffix;
+                    to.weakCrcStable = from.weakCrcStable;
+                }
+            }
+    for (const auto& capture : captures_) {
+        auto copy = std::make_unique<StxImage>();
+        if (!capture->copyBaseTo(*copy)) return false;
+        out.appendCapture(std::move(copy));
+    }
     return true;
 }
 
@@ -89,6 +107,7 @@ bool StxImage::parse(std::vector<uint8_t> raw) {
     buf_ = std::move(raw);
     valid_ = false;
     tracks_.clear();
+    captures_.clear();
     companionPath_.clear();
     hostCompanion_.reset();
     if (buf_.size() < 16) return false;
@@ -287,6 +306,19 @@ const StxImage::Track* StxImage::findTrack(int track, int side) const {
     return nullptr;
 }
 
+void StxImage::appendCapture(std::unique_ptr<StxImage> capture) {
+    captures_.push_back(std::move(capture));
+    for (const auto& t : captures_.back()->tracks_)
+        if (auto* base = findTrack(t.trackNumber & 0x7f, t.trackNumber >> 7))
+            base->captureTurns = unsigned(captures_.size()) + 1;
+}
+
+StxImage::Track* StxImage::capturedTrack(Track& base, unsigned turn) {
+    if (turn == 0 || base.writeReinterpreted) return &base;
+    if (turn >= base.captureTurns || turn > captures_.size()) return nullptr;
+    return captures_[turn - 1]->findTrack(base.trackNumber & 0x7f, base.trackNumber >> 7);
+}
+
 // [B] WD177X-00 p. 1-13 (SHA-256 a2b26709…fe8388), Write Track : « Formatting the
 // disk is accomplished by positioning the R/W head over the desired track number and
 // issuing the Write Track Command » ; l'écriture va d'un index au suivant, et LOST
@@ -326,6 +358,56 @@ StxImage::Sector* StxImage::findSectorByPosition(int track, int side, uint16_t b
     for (Sector& sec : t->sectorsView())
         if (sec.bitPosition == bitPos) return &sec;
     return nullptr;
+}
+
+static StxImage::Sector* matchCaptureSector(StxImage::Track& track, const StxImage::SaveSector& write,
+                                           unsigned tolerance) {
+    StxImage::Sector* best = nullptr;
+    unsigned nearest = tolerance + 1;
+    for (auto& sec : track.sectorsView()) {
+        if (sec.idTrack != write.idTrack || sec.idHead != write.idHead || sec.idSector != write.idSector
+            || sec.idSize != write.idSize || sec.idCrc != write.idCrc) continue;
+        if ((sec.fdcStatus & StxImage::FLAG_RNF) && (sec.fdcStatus & StxImage::FLAG_CRC)) continue;
+        if (write.data.size() != (128u << (sec.idSize & 3))
+            || (sec.sectorSize && write.data.size() != sec.sectorSize)) continue;
+        const unsigned delta = unsigned(std::abs(int(sec.bitPosition) - int(write.bitPos)));
+        // 50 000 bits DD par tour CTR. Un champ proche de l'index peut changer de côté.
+        const unsigned distance = delta <= 50000 ? std::min(delta, 50000 - delta) : delta;
+        if (distance < nearest) { best = &sec; nearest = distance; }
+        else if (distance == nearest) best = nullptr;
+    }
+    return best;
+}
+
+StxImage::Sector* StxImage::findOverlaySector(const SaveSector& write) {
+    auto* base = findTrack(write.track, write.side);
+    if (!base || base->captureTurns == 1 || base->writeReinterpreted)
+        return findSectorByPosition(write.track, write.side, write.bitPos);
+    for (unsigned turn = 0; turn < base->captureTurns; ++turn)
+        if (auto* capture = capturedTrack(*base, turn))
+            if (auto* sector = matchCaptureSector(*capture, write, 0)) return sector;
+    return nullptr;
+}
+
+void StxImage::bindCapturedWrite(int index) {
+    const auto& write = saveSectors[index];
+    auto* base = findTrack(write.track, write.side);
+    if (!base || base->captureTurns == 1 || base->writeReinterpreted) return;
+    // Le même ID doit garder sa position à quatre octets DD près. Départager
+    // les ID dupliqués par la distance, en laissant les égalités sans calque.
+    for (unsigned turn = 0; turn < base->captureTurns; ++turn)
+        if (auto* capture = capturedTrack(*base, turn))
+            if (auto* sector = matchCaptureSector(*capture, write, 32)) {
+                sector->sectorSize = uint16_t(write.data.size());
+                sector->saveIndex = index;
+            }
+}
+
+void StxImage::clearTrackWrites(Track& track) {
+    for (auto& write : saveSectors)
+        if (write.track == (track.trackNumber & 0x7f) && write.side == (track.trackNumber >> 7))
+            write.used = false;
+    for (auto& sector : track.sectorsView()) sector.saveIndex = -1;
 }
 
 // =============================================================================
@@ -720,7 +802,7 @@ bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::strin
                 if (std::memcmp(extra, "NDAM", 4) == 0 &&
                     (extra[4] == 0xFB || extra[4] == 0xF8)) ss.dataMark = extra[4];
             }
-            Sector* sec = findSectorByPosition(ss.track, ss.side, ss.bitPos);
+            Sector* sec = findOverlaySector(ss);
             // ID sans champ de données (RNF seul) réécrit par Write Sector : il a pris la
             // taille de son ID ([B] WD177X-00 p. 1-5, 1-12), comme Fdc::writeSectorStx.
             if (sec && sec->sectorSize == 0 && (sec->fdcStatus & FLAG_RNF)
@@ -737,6 +819,7 @@ bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::strin
             } else if (sec) {                             // associe l'overlay à son secteur
                 saveSectors.push_back(std::move(ss));
                 sec->saveIndex = int(saveSectors.size()) - 1;
+                bindCapturedWrite(sec->saveIndex);
             } else {
                 neost::log::err("[STX] %s: SECT block with no sector (track %d side %d "
                                 "bitpos %d) — not applied\n", path.c_str(), ss.track, ss.side, ss.bitPos);

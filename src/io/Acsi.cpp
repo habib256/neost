@@ -35,6 +35,9 @@ constexpr uint8_t HD_REQSENS_OK = 0x00, HD_REQSENS_NOSECTOR = 0x01, HD_REQSENS_W
 // [B] SCSI-2, brouillon X3T9.2/375D rév. 10L (7 sept. 1993), § 8.2.14, table 71 : ASC 1Dh
 //     « MISCOMPARE DURING VERIFY OPERATION », clé de sense Eh (MISCOMPARE).
 constexpr uint8_t HD_REQSENS_MISCOMPARE = 0x1D;
+// [B] Seagate SCSI Commands Reference Manual 100293068 rév. K, p. 62 :
+// WRITE PROTECTED (27h/00h) se rapporte avec la clé DATA PROTECT (7).
+constexpr uint8_t HD_REQSENS_PROTECTED = 0x27;
 // Hors Hatari : slot UltraSatan SANS carte — ASC $3A « medium not present »
 // (firmware ReturnStatusAccordingToIsInit), rendu avec la clé NOT READY (2).
 constexpr uint8_t HD_REQSENS_NOMEDIA = 0x3A;
@@ -212,7 +215,7 @@ void Acsi::rebase(Dev& d, BasePtr base) {
 // Base reprise d'un état (fix) et calque rejoignent le fichier hôte : seulement au démontage
 // (cf. Acsi.hpp). Seuls les secteurs qui changent sont écrits.
 bool Acsi::flushOverlay(Dev& d) {
-    if (!overlayWriteBack_ || (d.overlay.empty() && d.fix.empty())) return true;
+    if (!overlayWriteBack_ || !d.overlayWriteBack || (d.overlay.empty() && d.fix.empty())) return true;
     bool ok = d.fp != nullptr;
     if (ok) clearerr(d.fp); // permet de réessayer après une erreur du système hôte
     std::vector<uint8_t> now(d.blockSize);
@@ -384,7 +387,7 @@ bool Acsi::readSectors(int target, uint32_t lba, uint32_t count, uint8_t* out) {
 bool Acsi::writeSectors(int target, uint32_t lba, uint32_t count, const uint8_t* src) {
     if (target < 0 || target >= MAX_DEVS) return false;
     Dev& d = devs_[target];
-    if (!d.fp || d.readOnly || lba >= d.hdSize || count > d.hdSize - lba) return false;
+    if (!d.fp || readOnlyImage(target) || lba >= d.hdSize || count > d.hdSize - lba) return false;
     if (overlayMode_) {
         for (uint32_t i = 0; i < count; ++i)
             d.overlay[lba + i].assign(src + std::size_t(i) * d.blockSize,
@@ -400,6 +403,8 @@ void Acsi::closeTarget(int target) {
     Dev& d = devs_[target];
     if (d.fp) fclose(d.fp);
     d.fp = nullptr;
+    d.overlayWriteBack = true;
+    d.writeProtect = false;
     d.overlay.clear();
     d.fix.clear();
     d.base = d.mountBase = nullptr;
@@ -622,6 +627,7 @@ void Acsi::cmdRequestSense() {
         case HD_REQSENS_INVLUN: b[2] = 5; break;
         case HD_REQSENS_NOMEDIA: b[2] = 2; break;      // NOT READY (slot SD vide)
         case HD_REQSENS_MISCOMPARE: b[2] = 0x0E; break; // [B] SCSI-2 § 8.2.14 : MISCOMPARE
+        case HD_REQSENS_PROTECTED: b[2] = 7; break;
         default:                b[2] = 4; break;
         }
         b[7] = 14;
@@ -720,6 +726,8 @@ void Acsi::cmdModeSense() {
         break;
     default:   status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_INVARG; return;
     }
+    // [B] SCSI-2 § 9.3.3, table 154 : WP dans l'octet spécifique au périphérique.
+    if (dev.writeProtect) buf[2] |= 0x80;
     // MODE SENSE(6), octet 4 : le périphérique ne doit jamais transférer plus
     // que l'Allocation Length annoncée par l'initiateur.
     dataLen_ = std::min(responseLen, int(command_[4]));
@@ -775,6 +783,12 @@ void Acsi::cmdWriteSector() {
     if (!dev.fp) { status_ = HD_STATUS_ERROR;
                    dev.lastError = usatanSlot(target_) >= 0 ? HD_REQSENS_NOMEDIA : HD_REQSENS_WRITEERR;
                    dev.setLastBlockAddr = true; return; }
+    if (dev.writeProtect && count()) {
+        status_ = HD_STATUS_ERROR;
+        dev.lastError = scsiBus_ ? HD_REQSENS_PROTECTED : HD_REQSENS_WRITEERR;
+        dev.setLastBlockAddr = true;
+        return;
+    }
     // Borne sur lba ET lba+count : un WRITE à lba = hdSize-1 avec count = 128
     // passait le test du seul secteur de départ puis faisait GRANDIR le fichier
     // image hôte au-delà de hdSize×blockSize (secteurs ensuite illisibles).
@@ -821,7 +835,7 @@ void Acsi::writeToDisk(const uint8_t* src, int len) {
         dev.lastError = same ? HD_REQSENS_OK : ok ? HD_REQSENS_MISCOMPARE : HD_REQSENS_NOSECTOR;
         return;
     }
-    if (!dev.fp || dev.readOnly) { status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_WRITEERR; return; }
+    if (!dev.fp || readOnlyImage(dmaTarget_)) { status_ = HD_STATUS_ERROR; dev.lastError = HD_REQSENS_WRITEERR; return; }
     // La borne LBA + count a été vérifiée à la réception du CDB, mais l'image de la cible
     // a pu être remontée (SD UltraSatan à chaud) avant l'ouverture du DMA : sans ce
     // contrôle, fseeko + fwrite agrandissaient le fichier hôte au-delà de hdSize.

@@ -1,37 +1,46 @@
 # Community 264
 
-> 12 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
-- **crc32()** (7 connections) — `src/util/Crc32.cpp`
-- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
-- **size_t** (5 connections)
-- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
-- **tables()** (4 connections) — `src/util/Crc32.cpp`
-- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
-- **Tables** (3 connections) — `src/util/Crc32.cpp`
-- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
-- **multModP()** (3 connections) — `src/util/Crc32.cpp`
-- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
-- **t** (1 connections) — `src/util/Crc32.cpp`
+- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
+- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
+- **.finish()** (6 connections) — `tests/fuzz_diskimage.cpp`
+- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
+- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.irq()** (3 connections) — `tests/fuzz_diskimage.cpp`
+- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 281](Community_281.md) (4 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 180](Community_180.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Crc32.cpp`
+- `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 31 (78%)
+- INFERRED: 9 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

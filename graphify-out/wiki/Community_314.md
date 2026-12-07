@@ -1,42 +1,42 @@
 # Community 314
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **time_t** (3 connections)
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.setAutoStart()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scc_echo_tx_clock_logic.cpp** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (7 shared connections)
-- [Community 47](Community_47.md) (6 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
+- [Community 496](Community_496.md) (4 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (70%)
-- INFERRED: 9 (30%)
+- EXTRACTED: 26 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

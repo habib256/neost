@@ -1,26 +1,29 @@
 # Community 466
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **TrackRev** (5 connections) — `src/io/IpfImage.hpp`
-- **bytes** (1 connections) — `src/io/IpfImage.hpp`
-- **cylinder** (1 connections) — `src/io/IpfImage.hpp`
-- **head** (1 connections) — `src/io/IpfImage.hpp`
+- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
+- **Command** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Free** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Status** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 610](Community_610.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

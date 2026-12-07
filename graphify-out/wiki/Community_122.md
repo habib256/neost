@@ -1,63 +1,60 @@
 # Community 122
 
-> 43 nodes
+> 70 nodes
 
 ## Key Concepts
 
-- **AppConfig.cpp** (40 connections) — `src/gui/AppConfig.cpp`
-- **parseConfigLine()** (26 connections) — `src/gui/AppConfig.cpp`
-- **string** (23 connections)
-- **Frontend & outillage** (15 connections) — `docs/IMPLEMENTED.md`
-- **testConfigParser()** (14 connections) — `tests/selftest_logic.cpp`
-- **writeConfigKeys()** (13 connections) — `src/gui/AppConfig.cpp`
-- **writeConfigAtomic()** (11 connections) — `src/gui/AppConfig.cpp`
-- **cfgPath()** (10 connections) — `src/gui/AppConfig.cpp`
-- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
-- **loadProfileInto()** (7 connections) — `src/gui/AppConfig.cpp`
-- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
-- **trimConfigLine()** (6 connections) — `src/gui/AppConfig.cpp`
-- **Profils de réglages nommés (2026-08-10)** (6 connections) — `CHANGELOG.md`
-- **loadConfig()** (5 connections) — `src/gui/AppConfig.cpp`
-- **parseChannelMask()** (5 connections) — `src/gui/AppConfig.cpp`
-- **parseRtcConfig()** (5 connections) — `src/gui/AppConfig.cpp`
-- **saveProfile()** (5 connections) — `src/gui/AppConfig.cpp`
-- **stateFilePath()** (5 connections) — `src/gui/AppConfig.cpp`
-- **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
-- **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
-- **listProfiles()** (4 connections) — `src/gui/AppConfig.cpp`
-- **mixGain()** (4 connections) — `src/gui/AppConfig.cpp`
-- **parseModemListen()** (4 connections) — `src/gui/AppConfig.cpp`
-- **profileFileName()** (4 connections) — `src/gui/AppConfig.cpp`
-- **profilesDir()** (4 connections) — `src/gui/AppConfig.cpp`
-- *... and 18 more nodes in this community*
+- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
+- **main()** (54 connections) — `src/android/main_android.cpp`
+- **Touch** (18 connections) — `src/android/main_android.cpp`
+- **switchRom()** (16 connections) — `src/android/main_android.cpp`
+- **string** (12 connections)
+- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
+- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
+- **prepareData()** (9 connections) — `src/android/main_android.cpp`
+- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
+- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
+- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **Machine** (7 connections)
+- **Finger** (6 connections) — `src/android/main_android.cpp`
+- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
+- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
+- **injectClick()** (5 connections) — `src/android/main_android.cpp`
+- **readAsset()** (5 connections) — `src/android/main_android.cpp`
+- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
+- **compile()** (4 connections) — `src/android/main_android.cpp`
+- **saveHw()** (4 connections) — `src/android/main_android.cpp`
+- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
+- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
+- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
+- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 142](Community_142.md) (14 shared connections)
-- [Community 21](Community_21.md) (10 shared connections)
-- [Community 67](Community_67.md) (10 shared connections)
-- [Community 214](Community_214.md) (10 shared connections)
-- [Community 223](Community_223.md) (8 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
-- [Community 362](Community_362.md) (2 shared connections)
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 75](Community_75.md) (1 shared connections)
+- [Community 214](Community_214.md) (12 shared connections)
+- [Community 550](Community_550.md) (10 shared connections)
+- [Community 150](Community_150.md) (8 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 175](Community_175.md) (6 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 97](Community_97.md) (4 shared connections)
+- [Community 234](Community_234.md) (4 shared connections)
+- [Community 332](Community_332.md) (3 shared connections)
+- [Community 129](Community_129.md) (3 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 398](Community_398.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/gui/AppConfig.cpp`
-- `src/gui/AppConfig.hpp`
-- `tests/selftest_logic.cpp`
+- `src/android/main_android.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 114 (61%)
-- INFERRED: 72 (39%)
+- EXTRACTED: 158 (72%)
+- INFERRED: 60 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

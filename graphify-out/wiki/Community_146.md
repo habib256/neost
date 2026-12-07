@@ -1,52 +1,49 @@
 # Community 146
 
-> 26 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Touch** (18 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
-- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
-- **SDL_FingerID** (3 connections)
-- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
-- **.promote()** (2 connections) — `src/android/main_android.cpp`
-- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
-- **SDL_Event** (1 connections)
-- **Uint64** (1 connections)
-- **active** (1 connections) — `src/android/main_android.cpp`
-- **count** (1 connections) — `src/android/main_android.cpp`
-- **f** (1 connections) — `src/android/main_android.cpp`
-- **id** (1 connections) — `src/android/main_android.cpp`
-- **used** (1 connections) — `src/android/main_android.cpp`
-- **x** (1 connections) — `src/android/main_android.cpp`
-- **y** (1 connections) — `src/android/main_android.cpp`
-- **kMax** (1 connections) — `src/android/main_android.cpp`
-- **mover** (1 connections) — `src/android/main_android.cpp`
-- **moverOk** (1 connections) — `src/android/main_android.cpp`
-- **peak** (1 connections) — `src/android/main_android.cpp`
-- **remX** (1 connections) — `src/android/main_android.cpp`
-- **remY** (1 connections) — `src/android/main_android.cpp`
-- **startMs** (1 connections) — `src/android/main_android.cpp`
-- *... and 1 more nodes in this community*
+- **Profile** (16 connections) — `src/libretro/InputMap.cpp`
+- **string** (13 connections)
+- **parseProfiles()** (10 connections) — `src/libretro/InputMap.cpp`
+- **appendOptions()** (6 connections) — `src/libretro/InputMap.cpp`
+- **selectProfile()** (6 connections) — `src/libretro/InputMap.cpp`
+- **Dev** (6 connections)
+- **vector** (5 connections)
+- **devFromName()** (4 connections) — `src/libretro/InputMap.cpp`
+- **normalizeName()** (4 connections) — `src/libretro/InputMap.cpp`
+- **crc32File()** (3 connections) — `src/libretro/InputMap.cpp`
+- **keep()** (3 connections) — `src/libretro/InputMap.cpp`
+- **loadProfiles()** (3 connections) — `src/libretro/InputMap.cpp`
+- **stemOf()** (3 connections) — `src/libretro/InputMap.cpp`
+- **trim()** (3 connections) — `src/libretro/InputMap.cpp`
+- **validOn()** (3 connections) — `src/libretro/InputMap.cpp`
+- **profileTitle()** (2 connections) — `src/libretro/InputMap.cpp`
+- **binds** (1 connections) — `src/libretro/InputMap.cpp`
+- **crcs** (1 connections) — `src/libretro/InputMap.cpp`
+- **device** (1 connections) — `src/libretro/InputMap.cpp`
+- **hasDevice** (1 connections) — `src/libretro/InputMap.cpp`
+- **labels** (1 connections) — `src/libretro/InputMap.cpp`
+- **names** (1 connections) — `src/libretro/InputMap.cpp`
+- **ports** (1 connections) — `src/libretro/InputMap.cpp`
+- **title** (1 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 425](Community_425.md) (18 shared connections)
+- [Community 487](Community_487.md) (6 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 505](Community_505.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 62 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,69 +1,68 @@
 # Community 69
 
-> 79 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **consumeMediaRequests()** (49 connections) — `src/gui/AppLoop.cpp`
-- **FloppyCompatibility** (28 connections) — `src/gui/MediaPages.hpp`
-- **.changeCdRom()** (13 connections) — `src/io/FalconIde.hpp`
+- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
 - **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **drawOverlays()** (13 connections) — `src/gui/AppLoop.cpp`
 - **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **drawFloppyPage()** (12 connections) — `src/gui/MediaPages.cpp`
+- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
 - **string** (12 connections)
-- **.resolvePath()** (11 connections) — `src/gui/App.hpp`
-- **consumeStorageRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- **drawHardDiskPage()** (9 connections) — `src/gui/MediaPages.cpp`
-- **floppyProfileAffected()** (9 connections) — `src/gui/MediaPages.cpp`
-- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
-- **.changeScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
-- **string** (8 connections)
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **.loadTos()** (11 connections) — `src/core/Bus.hpp`
+- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
+- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
+- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
 - **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.replaceAcsiImage()** (7 connections) — `src/io/Fdc.hpp`
-- **.connectScsiCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **findFloppyCompatibility()** (7 connections) — `src/gui/MediaPages.cpp`
-- **.hasImage()** (6 connections) — `src/io/CdRom.hpp`
-- **.cdAudioRouteNamed()** (6 connections) — `src/core/Machine.hpp`
-- **.connectIdeCdRom()** (6 connections) — `src/core/Machine.hpp`
-- **drawFloppyCompatibility()** (6 connections) — `src/gui/MediaPages.cpp`
-- *... and 54 more nodes in this community*
+- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
+- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
+- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
+- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
+- **.unmount()** (7 connections) — `src/io/TtScsi.hpp`
+- **.falconAudioIn()** (6 connections) — `src/core/Machine.hpp`
+- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
+- **.loadCart()** (6 connections) — `src/core/Machine.hpp`
+- **.loadCart()** (5 connections) — `src/core/Bus.hpp`
+- **.changeIdeCdRom()** (5 connections) — `src/core/Machine.hpp`
+- **.disconnectScsiCdRom()** (5 connections) — `src/core/Machine.hpp`
+- **.loadDisk()** (5 connections) — `src/core/Machine.hpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 67](Community_67.md) (28 shared connections)
-- [Community 10](Community_10.md) (22 shared connections)
-- [Community 214](Community_214.md) (21 shared connections)
-- [Community 129](Community_129.md) (17 shared connections)
-- [Community 85](Community_85.md) (16 shared connections)
-- [Community 174](Community_174.md) (8 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 103](Community_103.md) (5 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 1](Community_1.md) (4 shared connections)
-- [Community 53](Community_53.md) (4 shared connections)
-- [Community 548](Community_548.md) (4 shared connections)
+- [Community 10](Community_10.md) (23 shared connections)
+- [Community 214](Community_214.md) (20 shared connections)
+- [Community 54](Community_54.md) (19 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
+- [Community 548](Community_548.md) (7 shared connections)
+- [Community 122](Community_122.md) (7 shared connections)
+- [Community 454](Community_454.md) (6 shared connections)
+- [Community 85](Community_85.md) (6 shared connections)
+- [Community 174](Community_174.md) (5 shared connections)
+- [Community 99](Community_99.md) (4 shared connections)
+- [Community 68](Community_68.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/core/Bus.hpp`
+- `src/core/DebugReport.cpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/MediaPages.cpp`
-- `src/gui/MediaPages.hpp`
 - `src/io/CdRom.hpp`
 - `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/web/main_web.cpp`
+- `src/io/TtScsi.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 148 (52%)
-- INFERRED: 137 (48%)
+- EXTRACTED: 120 (55%)
+- INFERRED: 99 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

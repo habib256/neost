@@ -1,29 +1,28 @@
 # Community 409
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Legends** (7 connections) — `src/libretro/Osk.cpp`
-- **usTable()** (3 connections) — `src/libretro/Osk.cpp`
-- **array** (2 connections)
-- **fromRom** (1 connections) — `src/libretro/Osk.cpp`
-- **iso** (1 connections) — `src/libretro/Osk.cpp`
-- **norm** (1 connections) — `src/libretro/Osk.cpp`
+- **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
+- **day** (1 connections) — `src/io/UltraSatan.hpp`
+- **hour** (1 connections) — `src/io/UltraSatan.hpp`
+- **min** (1 connections) — `src/io/UltraSatan.hpp`
+- **month** (1 connections) — `src/io/UltraSatan.hpp`
+- **sec** (1 connections) — `src/io/UltraSatan.hpp`
+- **year** (1 connections) — `src/io/UltraSatan.hpp`
 
 ## Relationships
 
-- [Community 570](Community_570.md) (2 shared connections)
-- [Community 470](Community_470.md) (2 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/Osk.cpp`
+- `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

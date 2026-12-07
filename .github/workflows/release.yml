@@ -1120,6 +1120,46 @@ jobs:
           path: dist/NeoST-libretro-*.zip
           if-no-files-found: error
 
+  libretro-android:
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NEOST_VERSION: ${{ needs.version.outputs.neost_version }}
+      NEOST_ANDROID_NDK: '27.2.12479018'
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Installer le NDK épinglé
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses >/dev/null || true
+          "$SDKM" --install "ndk;$NEOST_ANDROID_NDK"
+
+      - name: Compiler et vérifier le module Android ARM64
+        run: |
+          NDK="$ANDROID_HOME/ndk/$NEOST_ANDROID_NDK"
+          LLVM="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release \
+                -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
+                -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-21 -DANDROID_STL=c++_static \
+                -DNEOST_ANDROID_APP=OFF -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON \
+                -DNEOST_VERSION_STR="$NEOST_VERSION"
+          cmake --build build-libretro -j4 --target neost_libretro
+          MODULE=build-libretro/neost_libretro.so
+          "$LLVM/llvm-readelf" -h "$MODULE" | grep -E 'Machine: +AArch64'
+          "$LLVM/llvm-readelf" -lW "$MODULE" | awk '$1 == "LOAD" { n++; if ($NF != "0x4000") bad++ } END { exit (!n || bad) }'
+          "$LLVM/llvm-readelf" -d "$MODULE" > android-dynamic.txt
+          if grep -Fq 'libc++_shared.so' android-dynamic.txt; then exit 1; fi
+          test "$("$LLVM/llvm-nm" --dynamic --defined-only "$MODULE" | grep -c ' retro_')" -eq 25
+          STRIP="$LLVM/llvm-strip" packaging/libretro/package_libretro.sh "$MODULE" android-arm64
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: NeoST-libretro-android-arm64
+          path: dist/NeoST-libretro-*.zip
+          if-no-files-found: error
+
   # ------------------------------------------------------------------- tests --
   # La suite complète de tests.yml (fast, pixel, RTL, GUI, sanitizers, NAT), rejouée
   # sur le commit du tag : tests.yml ne se déclenche pas sur un tag, et `publish` ne

@@ -1,51 +1,27 @@
 # Community 435
 
-> 25 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Rig** (27 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **live** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **psg** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **sched** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **mapHovered** (1 connections) — `src/gui/App.hpp`
+- **popupOpen** (1 connections) — `src/gui/App.hpp`
+- **windowFocused** (1 connections) — `src/gui/App.hpp`
+- **windowHovered** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 99](Community_99.md) (5 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 591](Community_591.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_deleted_track_logic.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

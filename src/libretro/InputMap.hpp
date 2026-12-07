@@ -47,6 +47,8 @@ enum class Act : uint8_t {
     MouseL, MouseR,
     Osk, Help, NextDisk, PrevDisk, SwapPorts, Turbo,
     Jag,         // arg = bouton StePads::JAG_* (manette complète seulement)
+    OskOneShot,
+    SwapDiskDrives,
 };
 
 struct Bind {
@@ -61,6 +63,8 @@ enum class Dev : uint8_t { None, Joystick, Mouse, Jagpad, Paddles, Parallel, Key
 enum : uint32_t {
     kActOsk = 1u << 0, kActHelp = 1u << 1, kActNextDisk = 1u << 2, kActPrevDisk = 1u << 3,
     kActSwapPorts = 1u << 4,
+    kActOskOneShot = 1u << 5,
+    kActSwapDiskDrives = 1u << 6,
 };
 
 // État des manettes d'une trame, tel que lu chez le frontend.

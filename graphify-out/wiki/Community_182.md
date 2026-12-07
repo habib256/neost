@@ -1,47 +1,32 @@
 # Community 182
 
-> 21 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **HeatMapWindow.hpp** (8 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatMapWindow.hpp** (5 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
+- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
 
 ## Relationships
 
-- [Community 99](Community_99.md) (5 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `src/gui/HeatMapWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

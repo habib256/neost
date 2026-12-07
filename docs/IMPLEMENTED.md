@@ -1353,12 +1353,28 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   **Approximé** : pas de DPLL cellule par cellule PENDANT l'émulation. Le flux est lu UNE
   fois au montage, avec un séparateur idéal : ce qu'un DPLL rend instable d'un tour à
   l'autre (cellules hors tolérance, IDs trouvés ou perdus selon la phase, bit faible qui
-  détruit une SYNCHRO plutôt qu'un octet) est figé ; les weak bits ne jouent que sur la
-  valeur des octets de données. La table de timing STX quantifie la durée par bloc de
+  détruit une SYNCHRO plutôt qu'un octet) est figé. Les bits faibles explicites
+  de l'IPF varient sur `READ SECTOR` et `READ TRACK`. Le CRC du secteur est évalué
+  sur les octets livrés au DMA et sur le CRC enregistré après eux. La table de timing STX quantifie la durée par bloc de
   16 o (32 cycles), le dump READ TRACK est étalé sur un tour fixe de 200 ms (chemin STX).
-  Formats SCP/KryoFlux (flux brut) toujours absents. Validé : *Hammerfist* (Vivid
+  Formats SCP et KryoFlux STREAM (`.raw`, transitions de flux) toujours absents.
+  Validé : *Hammerfist* (Vivid
   Image, IPF SPS, pistes 0-4 à 12 IDs dont deux secteurs qui se chevauchent → CRC
   données faux volontaires) démarre sous TOS 1.02 et atteint l'écran titre puis le jeu.
+- **Images CT Raw (`.ctr`)** — décodeur natif des blocs `TRCK`/`DATA` et `PACK`,
+  avec vérification des CRC du conteneur et des données décompressées. Le lecteur
+  WD1772 de `IpfImage` décode jusqu'à cinq tours par piste, chacun sur 200 ms.
+  L'index du FDC avance la capture courante. Une commande garde le tour du
+  champ ID choisi jusqu'à son DMA, y compris après reprise d'état. `READ TRACK`
+  utilise les durées du tour lu. Les variations déjà observées dans la capture
+  sont conservées, avec leurs CRC. Dans un champ de données au CRC déjà erroné,
+  les suites de 5 à 16 cellules sans transition, bornées par deux transitions et
+  présentes au même endroit dans tous les tours, peuvent varier à la lecture.
+  Les seuils suivent la convention CAPSImg 5.1. Les zones plus longues et les
+  champs d'adresse restent tels que capturés.
+  Le calque sectoriel suit les ID identiques à quatre octets DD près, en cas
+  de correspondance unique par distance. Les 1 760 secteurs du dump HD
+  `UZIX280.ctr` correspondent à son image de référence sur chacun des cinq tours.
 - **Images STX (Pasti)** — port d'`extern/hatari/src/floppies/stx.c` (`StxImage` +
   chemin `_STX` du FDC). Parse le conteneur Pasti (en-tête RSY, blocs piste/secteur) en
   structures bas niveau avec **champs ID RÉELS** (piste/face/secteur/taille/CRC,

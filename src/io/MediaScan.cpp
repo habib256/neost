@@ -6,6 +6,7 @@
 // =============================================================================
 #include "io/MediaScan.hpp"
 #include "util/ArchiveDisks.hpp"
+#include "util/RomProbe.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -82,7 +83,7 @@ std::vector<std::string> scanDiskImages(const std::vector<std::string>& dirs,
             std::error_code e3;
             if (e.is_regular_file(e3)) {
                 const std::string ext = lowerOf(e.path().extension().string());
-                if (ext == ".st" || ext == ".msa" || ext == ".dim" || ext == ".stx" || ext == ".ipf") {
+                if (neost::romprobe::isFloppyImageExtension(ext)) {
                     add(e.path().string());
                 } else if (!archiveCache.empty() && archive::isFloppyArchiveName(e.path().string())) {
                     // Archive : ses disquettes si elles sont déjà extraites, sinon

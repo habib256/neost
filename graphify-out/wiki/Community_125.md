@@ -1,62 +1,50 @@
 # Community 125
 
-> 39 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NBIT()** (18 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **ZERO()** (14 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::execDivLong()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVUL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CARRY()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- *... and 14 more nodes in this community*
+- **Rig** (26 connections) — `tests/fdc_live_media_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_live_media_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_live_media_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **live** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (25 shared connections)
-- [Community 58](Community_58.md) (12 shared connections)
-- [Community 112](Community_112.md) (10 shared connections)
-- [Community 166](Community_166.md) (8 shared connections)
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 299](Community_299.md) (7 shared connections)
-- [Community 64](Community_64.md) (3 shared connections)
-- [Community 34](Community_34.md) (2 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 134](Community_134.md) (2 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 39](Community_39.md) (6 shared connections)
+- [Community 281](Community_281.md) (5 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 144 (91%)
-- INFERRED: 15 (9%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

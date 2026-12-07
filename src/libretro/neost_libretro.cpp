@@ -30,6 +30,7 @@
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <charconv>
 #include <cmath>
 #include <cstdarg>
 #include <cstdint>
@@ -39,6 +40,8 @@
 #include <fstream>
 #include <iterator>
 #include <memory>
+#include <optional>
+#include <optional>
 #include <string>
 #include <system_error>
 #include <vector>
@@ -55,7 +58,9 @@
 #include "io/MediaScan.hpp"
 #include "util/Archive.hpp"
 #include "util/ArchiveDisks.hpp"
+#include "util/RomProbe.hpp"
 #include "util/Crc32.hpp"
+#include "util/HostFile.hpp"
 #include "io/StJoyBits.hpp"
 #include "util/Log.hpp"
 #include "util/ImageKey.hpp"
@@ -71,6 +76,7 @@ namespace {
 // --- Rappels du frontend ------------------------------------------------------------
 retro_environment_t        g_env = nullptr;
 retro_video_refresh_t      g_video = nullptr;
+retro_audio_sample_t       g_audioSample = nullptr;
 retro_audio_sample_batch_t g_audioBatch = nullptr;
 retro_input_poll_t         g_inputPoll = nullptr;
 retro_input_state_t        g_inputState = nullptr;
@@ -80,6 +86,7 @@ retro_set_led_state_t      g_led = nullptr;
 retro_midi_interface       g_midi{};
 bool                       g_haveMidi = false;
 bool                       g_canDupe = false;
+retro_pixel_format         g_pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
 
 constexpr uint32_t kSampleRate = 48000;
 // Le plus grand tampon du Shifter (geometryFor : mono 640 × 400 ; basse résolution
@@ -144,8 +151,45 @@ std::string extOf(const std::string& path) {
 // pointeurs).
 std::vector<std::string> g_tosFiles;
 std::string g_systemDir, g_saveDir;
+struct InstalledDisk {
+    std::string name, path;
+    bool directory;
+};
+std::vector<InstalledDisk> g_installedDisks;
+constexpr const char* kInstalledDiskOptions[] = {"neost_system_disk_1", "neost_system_disk_2"};
+bool isHardDiskExt(const std::string& e);
+
+#include "libretro_generated/EmuTos.inc"
+
+struct EmbeddedTos {
+    const char* key;
+    const char* label;
+    const uint8_t* bytes;
+    std::size_t size;
+};
+constexpr EmbeddedTos kEmbeddedTos[] = {
+    {"builtin:st", "EmuTOS 192 KB FR (ST)", etos192fr, sizeof etos192fr},
+    {"builtin:ste", "EmuTOS 256 KB FR (STE)", etos256fr, sizeof etos256fr},
+    {"builtin:030", "EmuTOS 512 KB US (TT/Falcon)", etos512us, sizeof etos512us},
+};
+
+const EmbeddedTos* embeddedTos(const std::string& key) {
+    for (const auto& rom : kEmbeddedTos)
+        if (key == rom.key) return &rom;
+    return nullptr;
+}
+
+bool firmwareInfo(const std::string& path, neost::TosInfo& info) {
+    if (const auto* rom = embeddedTos(path)) return neost::readTosInfo(rom->bytes, rom->size, info);
+    return neost::readTosInfo(path, info);
+}
 
 std::string systemNeostDir() { return g_systemDir.empty() ? std::string() : (fs::path(g_systemDir) / "neost").string(); }
+
+std::string firmwarePath(const std::string& name) {
+    if (name == "system:tos.img") return (fs::path(g_systemDir) / "tos.img").string();
+    return (fs::path(systemNeostDir()) / name).string();
+}
 
 void scanTosFiles() {
     g_tosFiles.clear();
@@ -155,7 +199,7 @@ void scanTosFiles() {
     for (const auto& e : fs::directory_iterator(dir, ec)) {
         if (!e.is_regular_file(ec)) continue;
         const std::string ext = extOf(e.path().string());
-        if (ext != ".img" && ext != ".rom" && ext != ".tos") continue;
+        if (ext != ".img" && ext != ".rom" && ext != ".tos" && ext != ".bin") continue;
         neost::TosInfo info;
         if (!neost::readTosInfo(e.path().string(), info)) continue;
         g_tosFiles.push_back(e.path().filename().string());
@@ -163,6 +207,27 @@ void scanTosFiles() {
     std::sort(g_tosFiles.begin(), g_tosFiles.end());
     // RETRO_NUM_CORE_OPTION_VALUES_MAX (128) moins « Automatic » et le terminateur.
     if (g_tosFiles.size() > 120) g_tosFiles.resize(120);
+    neost::TosInfo common;
+    if (neost::readTosInfo(firmwarePath("system:tos.img"), common)) g_tosFiles.push_back("system:tos.img");
+}
+
+void scanInstalledDisks() {
+    g_installedDisks.clear();
+    if (g_systemDir.empty()) return;
+    std::error_code ec;
+    const auto root = fs::path(systemNeostDir()) / "harddisks";
+    for (const auto& entry : fs::directory_iterator(root, ec)) {
+        const auto name = entry.path().filename().string();
+        if (name == "none") continue;
+        const bool folder = entry.is_directory(ec);
+        if (folder || (entry.is_regular_file(ec) && isHardDiskExt(extOf(name))))
+            g_installedDisks.push_back({name, entry.path().string(), folder});
+    }
+    std::sort(g_installedDisks.begin(), g_installedDisks.end(), [](const auto& a, const auto& b) {
+        return a.name < b.name;
+    });
+    if (g_installedDisks.size() > RETRO_NUM_CORE_OPTION_VALUES_MAX - 2)
+        g_installedDisks.resize(RETRO_NUM_CORE_OPTION_VALUES_MAX - 2);
 }
 
 // Deux jeux de libellés : l'anglais est la référence (interface en anglais, CLAUDE.md),
@@ -221,19 +286,24 @@ void buildOptions(int lang) {
          {"ste", "STE"}, {"megaste", "Mega STE"}, {"tt", "TT030"}, {"falcon", "Falcon030"}}, "auto"));
     {
         retro_core_option_v2_definition d = def("neost_tos", T("TOS (restart)", "TOS (redémarrage)"),
-            T("Images found in the system folder, subfolder neost. Automatic: the TOS the machine shipped with when "
-              "present (PAL before NTSC), otherwise EmuTOS. A real TOS runs more games than EmuTOS.",
-              "Images trouvées dans le dossier système, sous-dossier neost. Automatique : le TOS d'origine de la "
-              "machine s'il est là (PAL avant NTSC), sinon EmuTOS. Un vrai TOS fait tourner plus de jeux qu'EmuTOS."),
+            T("Choose a TOS from the system folder or a built-in EmuTOS. Automatic prefers installed "
+              "firmware and uses the built-in version when no installed ROM suits the machine.",
+              "Choisir un TOS du dossier système ou un EmuTOS embarqué. En automatique, le cœur préfère "
+              "les ROM installées et utilise EmuTOS embarqué si aucune ne convient à la machine."),
             "system", {{"auto", T("Automatic", "Automatique")}}, "auto");
         std::size_t i = 1;
         for (const auto& f : g_tosFiles) {
             if (i + 1 >= RETRO_NUM_CORE_OPTION_VALUES_MAX) break;
-            d.values[i++] = {f.c_str(), nullptr};
+            d.values[i++] = {f.c_str(), f == "system:tos.img" ? "system/tos.img" : nullptr};
         }
+        for (const auto& rom : kEmbeddedTos) d.values[i++] = {rom.key, rom.label};
         d.values[i] = {nullptr, nullptr};
         defs.push_back(d);
     }
+    defs.push_back(def("neost_embedded_tos", T("Automatic built-in firmware", "Firmware embarqué automatique"),
+        T("Allow Automatic TOS selection to fall back to built-in EmuTOS.",
+          "Autorise la sélection automatique du TOS à se replier sur EmuTOS embarqué."),
+        "system", {{"enabled", on}, {"disabled", off}}, "enabled"));
     defs.push_back(def("neost_ram", T("Memory (restart)", "Mémoire (redémarrage)"),
         T("ST-RAM size. Automatic: 1 MB, and a program that crashes after writing beyond it restarts with more.",
           "Taille de la ST-RAM. Automatique : 1 Mo, et un programme qui plante après avoir écrit au-delà redémarre avec plus."),
@@ -276,11 +346,12 @@ void buildOptions(int lang) {
           "un lecteur ATAPI sur la première unité IDE libre (il faut un pilote ATAPI). Le TT030 prend toujours l'ID 6."),
         "system", {{"scsi", T("SCSI ID 6", "SCSI ID 6")}, {"ide", T("IDE (ATAPI)", "IDE (ATAPI)")}}, "scsi"));
     defs.push_back(def("neost_cd_audio", T("CD audio", "Son du CD"),
-        T("Where the CD drive's analog audio goes: its line out mixed into the machine's output, or the Falcon030 "
-          "microphone jack (through the codec, heard when the software selects the microphone).",
-          "Où va le son analogique du lecteur de CD : sa sortie ligne mêlée à la sortie de la machine, ou la prise "
-          "micro du Falcon030 (par le codec, entendue quand le logiciel choisit le micro)."),
+        T("Mix the CD into the machine's output, or route it through the Falcon030 codec. Audio In is mono "
+          "and follows the PSG selection; the microphone jack follows the microphone selection.",
+          "Mélange le CD à la sortie de la machine, ou le fait passer par le codec du Falcon030. Audio In est "
+          "mono et suit la sélection du PSG ; la prise micro suit la sélection du micro."),
         "system", {{"line", T("Line out, mixed", "Sortie ligne, mêlée")},
+                   {"audioin", T("Falcon030 Audio In (PSG input)", "Audio In du Falcon030 (entrée PSG)")},
                    {"mic", T("Falcon030 microphone jack", "Prise micro du Falcon030")},
                    {"off", T("Not connected", "Non branché")}}, "line"));
     defs.push_back(def("neost_tt_output", T("TT030 sound heard", "Son écouté du TT030"),
@@ -295,6 +366,10 @@ void buildOptions(int lang) {
         T("Host time, or 1 January 2026 at noon for runs that must repeat exactly.",
           "L'heure de l'ordinateur, ou le 1er janvier 2026 à midi pour des parties qui doivent se rejouer à l'identique."),
         "system", {{"host", T("Host time", "Heure de l'ordinateur")}, {"fixed", T("Fixed", "Figée")}}, "host"));
+    defs.push_back(def("neost_reset", T("Restart action", "Action de redémarrage"),
+        T("Use the power switch or the Atari's reset button. A warm reset keeps RAM.",
+          "Utilise l'interrupteur ou le bouton de réinitialisation de l'Atari. Le reset à chaud conserve la RAM."),
+        "system", {{"cold", T("Cold boot", "Démarrage à froid")}, {"warm", T("Warm reset", "Reset à chaud")}}, "cold"));
     defs.push_back(def("neost_framing", T("Framing", "Cadrage"),
         T("Adaptive: the active screen fills the picture, and opens to the borders when a demo draws in them. "
           "Active area: never the borders. Full frame: always the borders.",
@@ -350,6 +425,32 @@ void buildOptions(int lang) {
           "Tant que le moteur du lecteur tourne, jusqu'à 8 trames de l'Atari par trame de l'ordinateur. "
           "L'émulation reste exacte : seule l'attente raccourcit."),
         "media", {{"enabled", on}, {"disabled", off}}, "enabled"));
+    defs.push_back(def("neost_disk_control_drive", T("Disc Control drive", "Lecteur piloté par Disc Control"),
+        T("Choose the floppy drive controlled by the Quick Menu and next or previous disk buttons. "
+          "CDs are available with drive A selected.",
+          "Choisit le lecteur piloté par le menu rapide et les boutons de changement de disque. "
+          "Les CD sont accessibles quand le lecteur A est sélectionné."),
+        "media", {{"a", "A"}, {"b", "B"}}, "a"));
+    for (unsigned i = 0; i < std::size(kInstalledDiskOptions); ++i) {
+        const char* label = i == 0 ? T("Installed hard disk 1 (reload)", "Disque dur installé 1 (recharger)")
+                                  : T("Installed hard disk 2 (reload)", "Disque dur installé 2 (recharger)");
+        auto d = def(kInstalledDiskOptions[i], label,
+            T("Disk image or GEMDOS folder in system/neost/harddisks. Used with the desktop, floppies and CDs. "
+              "Content that supplies its own hard disk or GEMDOS drive takes precedence.",
+              "Image ou dossier GEMDOS dans system/neost/harddisks. Utilisé avec le bureau, les disquettes et "
+              "les CD. Un contenu avec son propre disque dur ou lecteur GEMDOS a la priorité."),
+            "media", {{"none", T("None", "Aucun")}}, "none");
+        std::size_t n = 1;
+        for (const auto& disk : g_installedDisks) d.values[n++] = {disk.name.c_str(), nullptr};
+        defs.push_back(d);
+    }
+    defs.push_back(def("neost_system_disk_access", T("Installed hard disk access (reload)", "Accès aux disques durs installés (recharger)"),
+        T("Automatic protects GEMDOS folders and lets the Atari write to private disk image copies. "
+          "Writable folders receive writes directly. Protection applies when content is reloaded.",
+          "Automatique protège les dossiers GEMDOS et permet l'écriture sur les copies privées des images. "
+          "Les dossiers inscriptibles reçoivent directement les écritures. Pris en compte au rechargement."),
+        "media", {{"auto", T("Automatic", "Automatique")}, {"protected", T("Write protected", "Protégé en écriture")},
+                  {"writable", T("Writable", "Inscriptible")}}, "auto"));
     neost::lr::appendPlayerOptions(defs, fr);   // image, son, système, disquettes (PlayerOptions)
     lrinput::appendOptions(defs, fr);   // boutons des joueurs 1 et 2, ports, tir automatique…
     retro_core_option_v2_definition end{};
@@ -381,6 +482,7 @@ struct RuntimeOptions {
 // écritures des disquettes. Définie après la session.
 bool g_aspectDirty = false;
 void applyLiveOptions();
+int diskControlDrive();
 // Norme vidéo imposée au dernier chargement (option « Video standard », redémarrage).
 neost::lr::PlayerOptions::VideoStd g_videoStd = neost::lr::PlayerOptions::VideoStd::Auto;
 // 60 Hz attendus de ce TOS : son en-tête, sauf norme imposée.
@@ -409,6 +511,7 @@ void readRuntimeOptions() {
     g_opt.driveVolume = float(std::atoi(optionValue("neost_drive_volume", "75").c_str())) / 100.0f;
     if (neost::lr::readPlayerOptions(&optionValue)) g_aspectDirty = true;
     applyLiveOptions();
+    diskControlDrive();
     neost::lr::oskSetPauseOnHelp(optionValue("neost_help_pause", "enabled") != "disabled");
 }
 
@@ -430,14 +533,18 @@ struct Session {
     neost::pacing::AudioPacer pacer;
     neost::FrameMixBuffers mix;
     std::vector<int16_t> pcm;
+    std::vector<uint16_t> video16;
     float aspect = 4.0f / 3.0f;            // dernier rapport d'aspect annoncé
     int rx = 0, ry = 0, rw = 0, rh = 0;    // dernier cadre envoyé (dans le tampon)
     std::vector<Disk> playlist;
     unsigned diskIndex = 0;
     bool ejected = false;
+    unsigned diskIndexB = 0;
+    bool ejectedB = true;
+    bool diskControlOptionB = false;
+    int diskControlOverride = -1;         // -1 : suivre l'option du frontend
     int cdIde = -1;                        // lecteur de CD-ROM : unité IDE (ATAPI), -1 : SCSI ID 6
     std::string tosPath;
-    std::vector<uint8_t> state;            // tampon de sérialisation réutilisé
     std::size_t stateBound = 0;            // taille annoncée par retro_serialize_size
     bool overlayFullSaid = false;          // calque ACSI trop gros pour l'état : dit une fois
     std::array<bool, 128> padKeys{};       // scancodes tenus par les manettes (InputMap)
@@ -540,8 +647,12 @@ using neost::kImageHashSeed;
 
 std::string privateCopy(const std::string& original, bool hardDisk = false) {
     if (g_saveDir.empty()) return {};
-    // Disquette extraite d'archive, ou ancienne copie ouverte explicitement.
-    if (insideSaveDir(original)) return original;
+    // Disquette extraite ou copie ouverte explicitement. Les disques durs d'archive
+    // gardent une base extraite intacte pour les états autonomes des sessions suivantes.
+    if (insideSaveDir(original)) {
+        const auto relative = fs::path(original).lexically_normal().lexically_relative(neostSaveDir());
+        if (!hardDisk || relative.empty() || *relative.begin() != "archives") return original;
+    }
     const auto key = fileImageKey(original);
     if (key.empty()) return {};
     const fs::path name = fs::path(original).filename();
@@ -571,7 +682,7 @@ std::string privateCopy(const std::string& original, bool hardDisk = false) {
         fs::path sidecar = legacy, newSidecar = stage / leaf;
         sidecar.replace_extension(".wd1772");
         newSidecar.replace_extension(".wd1772");
-        if ((ext == ".stx" || ext == ".ipf") && fs::is_regular_file(sidecar, lookup) && fileImageKey(legacy) == key)
+        if ((ext == ".stx" || ext == ".ipf" || ext == ".ctr") && fs::is_regular_file(sidecar, lookup) && fileImageKey(legacy) == key)
             fs::copy_file(sidecar, newSidecar, ec);
         logf(RETRO_LOG_INFO, "Previous private image remains available at %s\n", legacy.string().c_str());
     }
@@ -591,29 +702,43 @@ std::string privateCopy(const std::string& original, bool hardDisk = false) {
 // par une liste .m3u ou choisie dans Disc Control (la première, si elle en porte plusieurs).
 // Vide si l'archive n'a pas de disquette : montée telle quelle, elle passait pour une
 // disquette au contenu quelconque, sans erreur.
-std::string unpackArchive(const std::string& archive, std::string& note);
-std::vector<Disk> readM3u(const std::string& path);
+std::string unpackArchive(const std::string& archive, std::string& note, fs::path& root);
+struct PlaylistBoot {
+    std::optional<unsigned> driveA, driveB;  // 1 = première disquette, 0 = lecteur vide
+    std::string program, resolution;
+};
+std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, PlaylistBoot* boot = nullptr);
 bool isFloppyExt(const std::string& e);
-bool isArchiveExt(const std::string& e) { return e == ".zip" || e == ".7z" || e == ".gz"; }
+bool isArchiveExt(const std::string& e) { return e == ".zip" || e == ".zst" || e == ".7z" || e == ".gz"; }
+bool isPlaylistExt(const std::string& e) { return e == ".m3u" || e == ".m3u8"; }
 std::string floppyFile(Disk& disk) {
-    if (!isArchiveExt(extOf(disk.path))) return disk.path;
+    const std::string ext = extOf(disk.path);
+    if (!isArchiveExt(ext)) return isFloppyExt(ext) ? disk.path : std::string();
     std::error_code ec;
     if (!disk.unpacked.empty() && fs::is_regular_file(disk.unpacked, ec)) return disk.unpacked;
     if (disk.noFloppy) return {};
-    std::string note, file = unpackArchive(disk.path, note);
-    if (extOf(file) == ".m3u") {
-        const auto list = readM3u(file);
-        file = list.empty() ? std::string() : list.front().path;
+    fs::path archiveRoot;
+    std::string note, file = unpackArchive(disk.path, note, archiveRoot);
+    if (isPlaylistExt(extOf(file))) {
+        const auto list = readM3u(file, archiveRoot);
+        const auto first = std::find_if(list.begin(), list.end(), [](const Disk& d) {
+            return isFloppyExt(extOf(d.path));
+        });
+        file = first == list.end() ? std::string() : first->path;
     }
     disk.unpacked = isFloppyExt(extOf(file)) ? file : std::string();
     disk.noFloppy = disk.unpacked.empty();
     return disk.unpacked;
 }
 
+unsigned& trayIndex(int drive) { return drive ? g_s.diskIndexB : g_s.diskIndex; }
+bool& trayOpen(int drive) { return drive ? g_s.ejectedB : g_s.ejected; }
+unsigned emptyTrayIndex() { return unsigned(g_s.playlist.size()); }
+
 bool changeCd(const std::string& path, bool quiet = false);
-bool mountDisk(Disk& disk) {
+bool mountDisk(Disk& disk, int drive = 0) {
     Machine& m = *g_s.machine;
-    if (disk.cd) return changeCd(disk.path);
+    if (disk.cd) return drive == 0 && changeCd(disk.path);
     disk.noFloppy = false;
     const std::string file = floppyFile(disk);
     if (file.empty()) {
@@ -621,37 +746,52 @@ bool mountDisk(Disk& disk) {
         return false;
     }
     const std::string copy = privateCopy(file);
-    m.fdc.setHostWriteBack(!copy.empty() && !neost::lr::g_player.discardWrites);
     const std::string& path = copy.empty() ? file : copy;
-    // La disquette voulue est dans le lecteur B (option « Drive B ») : le FDC refuse une
-    // image montée deux fois. Elle passe de B en A, comme on la changerait de lecteur.
-    if (m.fdc.inserted(1) && Fdc::sameHostFile(m.fdc.mountedPath(1), path)) {
-        m.fdc.eject(1);
-        notify(neost::lr::L("Drive B: empty (its disk went to drive A)", "Lecteur B : vide (sa disquette est passée en A)"));
+    // Un support physique se déplace d'un lecteur à l'autre.
+    const int other = 1 - drive;
+    if (m.fdc.inserted(other) && Fdc::sameHostFile(m.fdc.mountedPath(other), path)) {
+        m.fdc.eject(other);
+        if (other || trayIndex(other) >= emptyTrayIndex() || !g_s.playlist[trayIndex(other)].cd)
+            trayIndex(other) = emptyTrayIndex();
+        if (other) g_s.driveBLabel.clear();
+        notify(other
+            ? neost::lr::L("Drive B: empty (its disk went to drive A)", "Lecteur B : vide (sa disquette est passée en A)")
+            : neost::lr::L("Drive A: empty (its disk went to drive B)", "Lecteur A : vide (sa disquette est passée en B)"));
     }
-    if (!m.fdc.loadImage(path, 0)) {
+    if (!m.fdc.loadImage(path, drive)) {
         notify("Cannot open floppy " + fs::path(disk.path).filename().string(), 4000, RETRO_LOG_ERROR);
         return false;
     }
-    disk.mountedPath = m.fdc.mountedPath(0);
+    m.fdc.setDiskHostWriteBack(drive, !copy.empty());
+    disk.mountedPath = m.fdc.mountedPath(drive);
     return true;
 }
 
 // Lecteur B (option « Drive B », au chargement) : débranché, ou la disquette qui suit
 // celle de A dans la liste, en copie privée comme A. Rend le libellé monté, vide sinon.
 std::string diskLabel(unsigned i);
-std::string setupDriveB(unsigned indexA) {
+bool setupDriveB(unsigned indexA, unsigned floppies, std::optional<unsigned> bootB) {
     Machine& m = *g_s.machine;
     const auto mode = neost::lr::g_player.driveB;
-    m.fdc.setDriveEnabled(1, mode != neost::lr::PlayerOptions::DriveB::Off);
-    if (mode != neost::lr::PlayerOptions::DriveB::Next || g_s.playlist.size() < 2) return {};
-    const unsigned i = (indexA + 1) % unsigned(g_s.playlist.size());
-    if (g_s.playlist[i].cd || g_s.playlist[indexA].cd) return {};
+    m.fdc.setDriveEnabled(1, bootB.has_value() || mode != neost::lr::PlayerOptions::DriveB::Off);
+    g_s.diskIndexB = emptyTrayIndex();
+    g_s.ejectedB = true;
+    if (bootB == 0) return true;
+    if (!bootB && (mode != neost::lr::PlayerOptions::DriveB::Next || floppies < 2 || indexA >= floppies))
+        return true;
+    const unsigned i = bootB ? *bootB - 1 : (indexA + 1) % floppies;
     const std::string file = floppyFile(g_s.playlist[i]);
     const std::string copy = file.empty() ? file : privateCopy(file);
-    if (file.empty() || !m.fdc.loadImage(copy.empty() ? file : copy, 1)) return {};
+    if (file.empty() || !m.fdc.loadImage(copy.empty() ? file : copy, 1)) {
+        if (bootB) notify("Cannot mount drive B: " + diskLabel(i), 5000, RETRO_LOG_ERROR);
+        return !bootB;
+    }
     m.fdc.setDiskHostWriteBack(1, !copy.empty());   // écritures jetées : réglage global (applyLiveOptions)
-    return diskLabel(i);
+    g_s.playlist[i].mountedPath = m.fdc.mountedPath(1);
+    g_s.diskIndexB = i;
+    g_s.ejectedB = false;
+    g_s.driveBLabel = diskLabel(i);
+    return true;
 }
 
 // Options appliquées à chaud : languette de protection, écritures gardées ou jetées.
@@ -673,11 +813,16 @@ void applyLiveOptions() {
     g_s.machine->setTtSpeaker(optionValue("neost_tt_output", "line") == "speaker");
     g_s.machine->setCdAudioRoute(Machine::cdAudioRouteNamed(optionValue("neost_cd_audio", "line")));
     Fdc& f = g_s.machine->fdc;
+    const bool keepWrites = !neost::lr::g_player.discardWrites;
+    f.setAcsiWriteOverlay(true, keepWrites);
+    auto& scsiDisks = g_s.machine->bus.ttScsi.disks();
+    auto& ideDisks = g_s.machine->ide.disks();
+    scsiDisks.setWriteOverlay(scsiDisks.writeOverlay(), keepWrites);
+    ideDisks.setWriteOverlay(ideDisks.writeOverlay(), keepWrites);
     f.setForceWriteProtect(neost::lr::g_player.writeProtect);
     bool before[2];
     for (int d = 0; d < 2; ++d) before[d] = f.hostWriteBack() && f.diskHostWriteBack(d);
-    const std::string& a = f.mountedPath(0);
-    f.setHostWriteBack(!neost::lr::g_player.discardWrites && (a.empty() ? !g_saveDir.empty() : insideSaveDir(a)));
+    f.setHostWriteBack(keepWrites);
     for (int d = 0; d < 2; ++d) {
         if (!f.inserted(d)) continue;
         f.setDiskHostWriteBack(d, insideSaveDir(f.mountedPath(d)));
@@ -738,7 +883,7 @@ std::string diskLabel(unsigned i) {
 }
 
 bool isFloppyExt(const std::string& e) {
-    return e == ".st" || e == ".msa" || e == ".dim" || e == ".stx" || e == ".ipf";
+    return neost::romprobe::isFloppyImageExtension(e);
 }
 // Disque compact : image ISO 9660 ou feuille .cue (pistes de données et audio, io/CdImage).
 bool isCdExt(const std::string& e) { return e == ".iso" || e == ".cue"; }
@@ -776,7 +921,8 @@ void ttNvramAttach(Machine& m) {
 // `.ide` : port IDE du Falcon, octets dans l'ordre du disque (ou du 68030, reconnu à sa table
 // de partitions : io/FalconIde.hpp). Les autres vont à l'ACSI sur ST, au 5380 sur TT et Falcon.
 bool isHardDiskExt(const std::string& e) {
-    return e == ".hd" || e == ".vhd" || e == ".raw" || e == ".acsi" || e == ".scsi" || e == ".ide";
+    return e == ".hd" || e == ".vhd" || e == ".raw" || e == ".acsi" || e == ".ahd" || e == ".scsi"
+        || e == ".shd" || e == ".ide";
 }
 
 // Un programme quelconque (même ambigu ou utilitaire) à la racine ou dans un dossier :
@@ -856,27 +1002,63 @@ std::vector<Disk> siblingDisks(const std::string& path, unsigned& index) {
 }
 
 // Un chemin par ligne, relatif au dossier de la liste ; « chemin|nom » donne un libellé.
-std::vector<Disk> readM3u(const std::string& path) {
+std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, PlaylistBoot* boot) {
     std::vector<Disk> out;
     std::ifstream in(path);
     std::string line;
     const fs::path base = fs::path(path).parent_path();
+    std::error_code archiveError;
+    const auto root = archiveRoot.empty() ? fs::path() : fs::weakly_canonical(archiveRoot, archiveError);
+    if (archiveError) return out;
     bool first = true;
     while (std::getline(in, line)) {
         if (first && line.compare(0, 3, "\xEF\xBB\xBF") == 0) line.erase(0, 3);
         first = false;
-        while (!line.empty() && std::strchr(" \t\r", line.back())) line.pop_back();
+        const auto trimEnd = [](std::string& value) {
+            const auto last = value.find_last_not_of(" \t\r");
+            value.resize(last == std::string::npos ? 0 : last + 1);
+        };
+        trimEnd(line);
         const auto start = line.find_first_not_of(" \t");
-        if (start == std::string::npos || line[start] == '#') continue;
+        if (start == std::string::npos) continue;
+        if (line[start] == '#') {
+            if (!boot) continue;
+            const auto colon = line.find(':', start);
+            if (colon == std::string::npos) continue;
+            const std::string key = lower(line.substr(start + 1, colon - start - 1));
+            const auto val = line.find_first_not_of(" \t", colon + 1);
+            if (val == std::string::npos) continue;
+            if (key == "auto") boot->program = line.substr(val);
+            else if (key == "res") boot->resolution = lower(line.substr(val));
+            else if (key == "boota" || key == "bootb") {
+                unsigned index = 0;
+                const char* end = line.data() + line.size();
+                const auto parsed = std::from_chars(line.data() + val, end, index);
+                if (parsed.ec == std::errc{} && parsed.ptr == end)
+                    (key == "boota" ? boot->driveA : boot->driveB) = index;
+                else
+                    logf(RETRO_LOG_WARN, "invalid %s playlist index\n", key.c_str());
+            }
+            continue;
+        }
         // Sous Windows, un nom qui n'est pas de l'UTF-8 (liste écrite en Latin-1) lance une
         // exception à la conversion en chemin : cette ligne seule est écartée.
         try {
             Disk d;
             // « | » sépare le libellé, sauf dans un nom de fichier qui existe tel quel.
             std::error_code lookup;
-            const auto bar = fs::exists(base / line, lookup) ? std::string::npos : line.find('|');
-            d.path = line.substr(0, bar);
-            if (bar != std::string::npos) d.label = line.substr(bar + 1);
+            if (fs::is_regular_file(base / line, lookup)) {
+                d.path = line;
+            } else {
+                const auto bar = line.find('|', start);
+                d.path = line.substr(start, bar == std::string::npos ? bar : bar - start);
+                trimEnd(d.path);
+                if (bar != std::string::npos) {
+                    d.label = line.substr(bar + 1);
+                    d.label.erase(0, d.label.find_first_not_of(" \t"));
+                }
+            }
+            if (d.path.empty()) continue;
             fs::path p = base / d.path;
             // Une liste écrite sous Windows peut voyager avec ses disquettes. Sur Unix
             // une barre inverse fait aussi partie d'un nom légal : essayer ce nom d'abord.
@@ -885,6 +1067,20 @@ std::vector<Disk> readM3u(const std::string& path) {
                 if (!fs::exists(p, ec)) {
                     std::replace(d.path.begin(), d.path.end(), '\\', '/');
                     p = base / d.path;
+                }
+            }
+            if (!root.empty()) {
+                // Une liste livrée dans l'archive décrit ses fichiers. Un marqueur GEMDOS
+                // ne doit pas ouvrir en écriture un dossier situé en dehors de ce lot.
+                auto check = p;
+                if (extOf(check.string()) == ".gem") check.replace_extension();
+                std::error_code ec;
+                const auto target = fs::weakly_canonical(check, ec);
+                if (ec) continue;
+                const auto rel = target.lexically_relative(root);
+                if (rel.empty() || rel == "." || rel.is_absolute() || *rel.begin() == "..") {
+                    logf(RETRO_LOG_WARN, "archive playlist entry is outside the extracted folder\n");
+                    continue;
                 }
             }
             d.path = p.lexically_normal().string();
@@ -931,29 +1127,30 @@ std::size_t parseRam(const std::string& v) {
 }
 
 // TOS et machine de la session. Faux (avec un message) si aucun TOS n'est utilisable.
-// Un TOS du dossier système fait-il tourner la machine `m` ?
+const EmbeddedTos* fallbackFirmware(MachineType machine) {
+    if (optionValue("neost_embedded_tos", "enabled") == "disabled") return nullptr;
+    return &kEmbeddedTos[machineHas68030(machine) ? 2 : machineIsSte(machine) ? 1 : 0];
+}
+
+// Un TOS installé ou embarqué fait-il tourner la machine `m` ?
 bool tosAvailableFor(MachineType m) {
+    if (fallbackFirmware(m)) return true;
     std::vector<neost::TosInfo> infos;
     for (const auto& f : g_tosFiles) {
         neost::TosInfo t;
-        if (neost::readTosInfo((fs::path(systemNeostDir()) / f).string(), t)) infos.push_back(t);
+        if (neost::readTosInfo(firmwarePath(f), t)) infos.push_back(t);
     }
     return neost::pickTosForMachine(m, nullptr, infos) >= 0;
 }
 
-bool chooseTos(const std::string& contentPath, std::string& tosPath, MachineType& machine) {
-    const std::string dir = systemNeostDir();
+bool chooseTos(const std::string& contentPath, bool wantsSte, const std::vector<Disk>& playlist,
+               const std::vector<const InstalledDisk*>& installed, std::string& tosPath, MachineType& machine) {
     std::vector<std::string> files;
     std::vector<neost::TosInfo> infos;
     for (const auto& f : g_tosFiles) {
         neost::TosInfo t;
-        const std::string p = (fs::path(dir) / f).string();
+        const std::string p = firmwarePath(f);
         if (neost::readTosInfo(p, t)) { files.push_back(p); infos.push_back(t); }
-    }
-    if (files.empty()) {
-        notify("No TOS found: put EmuTOS (etos192us.img, etos256us.img…) in the system folder, subfolder neost",
-               8000, RETRO_LOG_ERROR);
-        return false;
     }
     const std::string mOpt = optionValue("neost_machine", "auto");
     const std::string tOpt = optionValue("neost_tos", "auto");
@@ -963,15 +1160,15 @@ bool chooseTos(const std::string& contentPath, std::string& tosPath, MachineType
     // ont été faits (le TT n'a guère que les utilitaires de MetaDOS).
     bool scsiDisk = false, ideDisk = false, cdDisc = false;
     const auto look = [&](const std::string& e) {
-        scsiDisk |= e == ".scsi"; ideDisk |= e == ".ide"; cdDisc |= isCdExt(e);
+        scsiDisk |= e == ".scsi" || e == ".shd"; ideDisk |= e == ".ide"; cdDisc |= isCdExt(e);
     };
     look(extOf(contentPath));
-    if (extOf(contentPath) == ".m3u")
-        for (const auto& d : readM3u(contentPath)) look(extOf(d.path));
+    for (const auto& d : playlist) look(extOf(d.path));
+    for (const auto* d : installed) if (!d->directory) look(extOf(d->path));
     const bool scsi = scsiDisk || ideDisk || cdDisc;   // pas de repli sur un ST
     const auto preferred = ideDisk ? MachineType::Falcon : scsiDisk ? MachineType::Tt
                          : cdDisc ? MachineType::Falcon
-                         : contentWantsSte(contentPath) ? MachineType::Ste : MachineType::St;
+                         : wantsSte ? MachineType::Ste : MachineType::St;
     if (tOpt == "auto" && !g_s.tosOverride.empty()) {
         // Repli de TOS en cours (checkBootFailed) : la machine reste celle de l'essai
         // précédent, ou celle que la machine automatique a imposée.
@@ -984,10 +1181,11 @@ bool chooseTos(const std::string& contentPath, std::string& tosPath, MachineType
 
     if (tOpt != "auto") {
         const auto it = std::find(g_tosFiles.begin(), g_tosFiles.end(), tOpt);
-        if (it != g_tosFiles.end()) {
-            tosPath = (fs::path(dir) / tOpt).string();
+        const auto* embedded = embeddedTos(tOpt);
+        if (it != g_tosFiles.end() || embedded) {
+            tosPath = embedded ? tOpt : firmwarePath(tOpt);
             neost::TosInfo t;
-            if (autoMachine && neost::readTosInfo(tosPath, t))
+            if (autoMachine && firmwareInfo(tosPath, t))
                 machine = neost::pickMachineForTos(preferred, t);
             return true;
         }
@@ -1000,13 +1198,19 @@ bool chooseTos(const std::string& contentPath, std::string& tosPath, MachineType
     want.emuTos = false;
     want.ntsc = false;
     int i = neost::pickTosForMachine(machine, &want, infos);
+    if (i < 0) {
+        if (const auto* rom = fallbackFirmware(machine)) {
+            tosPath = rom->key;
+            return true;
+        }
+    }
     if (i < 0 && autoMachine && !scsi) {
         // Rien pour un STE : un ST plutôt que rien (le titre le dira s'il exige un STE).
         machine = MachineType::St;
         i = neost::pickTosForMachine(machine, &want, infos);
     }
     if (i < 0) {
-        notify(std::string("No TOS in the neost folder runs an ") + machineLabel(machine), 8000, RETRO_LOG_ERROR);
+        notify(std::string("No installed TOS runs an ") + machineLabel(machine), 8000, RETRO_LOG_ERROR);
         return false;
     }
     tosPath = files[std::size_t(i)];
@@ -1028,7 +1232,7 @@ const char* machineLabel(MachineType t) {
 // « TOS 1.04 UK, 50 Hz », « EmuTOS FR, 50 Hz » : ce qui décide du clavier et de la cadence.
 std::string tosLabel(const std::string& path, MachineType machine) {
     neost::TosInfo t;
-    if (!neost::readTosInfo(path, t)) return fs::path(path).filename().string();
+    if (!firmwareInfo(path, t)) return fs::path(path).filename().string();
     static const char* const kCountry[] = {"US", "DE", "FR", "UK", "ES", "IT", "SE", "CH", "CH", "TR",
                                            "FI", "NO", "DK", "SA", "NL", "CZ", "HU"};
     std::string s;
@@ -1039,6 +1243,7 @@ std::string tosLabel(const std::string& path, MachineType machine) {
         s = buf;
     }
     if (t.country >= 0 && t.country < int(sizeof kCountry / sizeof kCountry[0])) s += std::string(" ") + kCountry[t.country];
+    if (embeddedTos(path)) s += " (built-in)";
     if (machineHas68030(machine)) s += t.ntsc ? ", NTSC ROM" : ", PAL ROM";
     else s += effectiveNtsc(t) ? ", 60 Hz" : ", 50 Hz";
     return s;
@@ -1120,15 +1325,33 @@ void fillAvInfo(retro_system_av_info* info, const Rect& r) {
 // Sans copie : pointeur dans le tampon du Shifter, pitch du tampon entier. Clavier
 // virtuel ou aide ouverts : une copie du cadre avec eux par-dessus (Osk.hpp) ; le
 // tampon du Shifter, le cadrage et la géométrie annoncée n'en savent rien.
-void sendFrame(const Rect& r) {
+void sendFrame(const Rect& r, bool overlay = true) {
     const Shifter& sh = g_s.machine->shifter;
-    const uint32_t* px = sh.pixels() + std::size_t(r.y) * sh.width() + r.x;
-    std::size_t pitch = std::size_t(sh.width()) * 4;
-    if (const uint32_t* o = neost::lr::oskCompose(px, std::size_t(sh.width()), r.w, r.h)) {
+    std::size_t stride = sh.width();
+    const uint32_t* px = sh.pixels() + std::size_t(r.y) * stride + r.x;
+    if (const uint32_t* o = overlay ? neost::lr::oskCompose(px, stride, r.w, r.h) : nullptr) {
         px = o;
-        pitch = std::size_t(r.w) * 4;
+        stride = r.w;
     }
-    g_video(px, unsigned(r.w), unsigned(r.h), pitch);
+    if (g_pixelFormat == RETRO_PIXEL_FORMAT_XRGB8888) {
+        g_video(px, unsigned(r.w), unsigned(r.h), stride * sizeof(*px));
+        return;
+    }
+    const bool rgb565 = g_pixelFormat == RETRO_PIXEL_FORMAT_RGB565;
+    const unsigned redShift = rgb565 ? 8 : 9;
+    const unsigned greenShift = rgb565 ? 5 : 6;
+    const uint32_t greenMask = rgb565 ? 0xFC00 : 0xF800;
+    g_s.video16.resize(std::size_t(r.w) * r.h);
+    uint16_t* dst = g_s.video16.data();
+    for (int y = 0; y < r.h; ++y) {
+        const uint32_t* row = px + std::size_t(y) * stride;
+        for (int x = 0; x < r.w; ++x) {
+            const uint32_t p = row[x];
+            *dst++ = uint16_t(((p & 0xF80000) >> redShift) |
+                              ((p & greenMask) >> greenShift) | ((p & 0xF8) >> 3));
+        }
+    }
+    g_video(g_s.video16.data(), unsigned(r.w), unsigned(r.h), std::size_t(r.w) * sizeof(*dst));
 }
 
 void presentVideo(bool shown) {
@@ -1136,8 +1359,7 @@ void presentVideo(bool shown) {
     const Rect r = frameRect(shown);
     if (!shown) {
         if (g_canDupe) g_video(nullptr, unsigned(r.w), unsigned(r.h), 0);
-        else g_video(m.shifter.pixels() + std::size_t(r.y) * m.shifter.width() + r.x, unsigned(r.w),
-                     unsigned(r.h), std::size_t(m.shifter.width()) * 4);
+        else sendFrame(r, false);
         return;
     }
     g_s.rx = r.x; g_s.ry = r.y; g_s.rw = r.w; g_s.rh = r.h;
@@ -1193,7 +1415,7 @@ void presentAudio(bool heard) {
     float* st = neost::mixEmulatedFrame(m.psg, &m.dmasnd, machineHasDmaSound(m.bus.machine),
                                         uint32_t(n), kSampleRate, fc, g_s.mix, po.ymGain, po.dmaGain,
                                         m.falconAudio());
-    if (!st || !heard) return;
+    if (!st || !heard || (!g_audioBatch && !g_audioSample)) return;
     neost::lr::applyStereoSeparation(st, n, po.stereo);
     if (g_opt.driveSound && g_s.drive.loaded()) g_s.drive.mix(st, n, g_opt.driveVolume);
     g_s.pcm.resize(std::size_t(n) * 2);
@@ -1201,12 +1423,17 @@ void presentAudio(bool heard) {
         const float v = std::max(-1.0f, std::min(1.0f, st[i]));
         g_s.pcm[i] = int16_t(std::lrint(v * 32767.0f));
     }
+    if (!g_audioBatch) {
+        for (std::size_t i = 0; i < g_s.pcm.size(); i += 2)
+            g_audioSample(g_s.pcm[i], g_s.pcm[i + 1]);
+        return;
+    }
     // Un frontend qui n'accepte rien (0 trame rendue) bouclerait ici sans fin : le reste
     // de la trame est alors jeté (RetroArch rend toujours le compte).
     for (std::size_t done = 0; done < std::size_t(n);) {
         const std::size_t took = g_audioBatch(g_s.pcm.data() + done * 2, std::size_t(n) - done);
         if (took == 0) break;
-        done += took;
+        done += std::min(took, std::size_t(n) - done);
     }
 }
 
@@ -1352,6 +1579,7 @@ uint32_t readPad(unsigned port) {
 
 void insertNextDisk();
 void insertPrevDisk();
+void toggleDiskControlDrive();
 
 // Toucher → pointeur GEM (option « Touch moves the GEM pointer »). Coordonnées
 // RETRO_DEVICE_POINTER (-0x7FFF..0x7FFF sur l'image montrée) → point du tampon dans le
@@ -1511,11 +1739,10 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
         || optionValue("neost_tos", "auto") != "auto" || optionValue("neost_ram", "auto") != "auto")
         return false;
     const MachineType want = MachineType(mt);
-    const std::string dir = systemNeostDir();
     std::vector<std::string> candidates;
     for (const auto& f : g_tosFiles) {
         neost::TosInfo t;
-        const std::string path = (fs::path(dir) / f).string();
+        const std::string path = firmwarePath(f);
         if (!neost::readTosInfo(path, t) || t.ver != tos || !neost::tosRunsMachine(t, want)) continue;
         // La ROM même de l'état (le Bus ne garde que les 192 Ko décodés en $FC0000) : une
         // autre de même version serait refusée une fois la session perdue.
@@ -1524,6 +1751,9 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
         if (neost::crc32(image.data(), image.size()) == rom
             || (image.size() > 0x30000u && neost::crc32(image.data(), 0x30000u) == rom))
             candidates.push_back(path);
+    }
+    if (const auto* embedded = fallbackFirmware(want)) {
+        if (neost::crc32(embedded->bytes, embedded->size) == rom) candidates.push_back(embedded->key);
     }
     if (candidates.empty()) return false;
     struct Saved {
@@ -1694,6 +1924,7 @@ void applyInput() {
         if (f.steAnalog[pad]) m.bus.setStePadAnalog(pad, f.steAx[pad], f.steAy[pad]);
     m.setParallelJoysticks(f.parallel, f.par[0], f.par[1]);
     applyPolledKeys(m, f.keys);
+    if (f.actions & lrinput::kActSwapDiskDrives) toggleDiskControlDrive();
     if (f.actions & lrinput::kActNextDisk) insertNextDisk();
     if (f.actions & lrinput::kActPrevDisk) insertPrevDisk();
     if (f.actions & lrinput::kActSwapPorts)
@@ -1732,42 +1963,77 @@ void setInputDescriptors() { lrinput::publishDescriptors(g_env); }
 //  Disquettes : interface de changement (RETRO_ENVIRONMENT_SET_DISK_CONTROL_EXT)
 // =============================================================================
 // Disques compacts dans la même liste que les disquettes (Disk::cd), après elles. Un seul
-// tiroir pour le frontend, deux lecteurs dans la machine : ouvrir le tiroir sur un disque
-// compact ne l'éjecte pas (il reste dans le lecteur de CD-ROM jusqu'au suivant), le refermer
-// sur un autre le change, avec l'unit attention d'un changement de disque. Une disquette
-// choisie va au lecteur A comme avant ; le disque compact en place n'en bouge pas.
+// tiroir pour le frontend, deux lecteurs dans la machine. Ouvrir retire le support du
+// lecteur sélectionné. Un lecteur de CD-ROM verrouillé par l'invité refuse l'ouverture.
+int diskControlDrive() {
+    const bool configured = optionValue("neost_disk_control_drive", "a") == "b";
+    if (configured != g_s.diskControlOptionB) {
+        g_s.diskControlOptionB = configured;
+        g_s.diskControlOverride = -1;
+    }
+    if (!g_s.machine || !g_s.machine->fdc.driveEnabled(1)) return 0;
+    return g_s.diskControlOverride < 0 ? int(configured) : g_s.diskControlOverride;
+}
+
+void toggleDiskControlDrive() {
+    if (!g_s.machine->fdc.driveEnabled(1)) return;
+    g_s.diskControlOverride = 1 - diskControlDrive();
+    notify(g_s.diskControlOverride
+        ? neost::lr::L("Disc Control: drive B", "Disc Control : lecteur B")
+        : neost::lr::L("Disc Control: drive A", "Disc Control : lecteur A"));
+}
+
 bool RETRO_CALLCONV diskSetEject(bool ejected) {
     if (!g_s.machine) return false;
-    if (ejected == g_s.ejected) return true;
-    const bool cd = g_s.diskIndex < g_s.playlist.size() && g_s.playlist[g_s.diskIndex].cd;
-    if (ejected) { if (!cd) g_s.machine->fdc.eject(0); }
-    else if (g_s.diskIndex < g_s.playlist.size() && !mountDisk(g_s.playlist[g_s.diskIndex])) return false;
-    g_s.ejected = ejected;
+    const int drive = diskControlDrive();
+    auto& open = trayOpen(drive);
+    const unsigned i = trayIndex(drive);
+    if (ejected == open) return true;
+    const bool cd = drive == 0 && i < emptyTrayIndex() && g_s.playlist[i].cd;
+    if (ejected) {
+        if (cd) {
+            if (!changeCd({})) return false;
+        } else {
+            g_s.machine->fdc.eject(drive);
+        }
+    } else if (i < emptyTrayIndex() && !mountDisk(g_s.playlist[i], drive)) {
+        return false;
+    }
+    open = ejected;
+    if (drive) g_s.driveBLabel = !open && i < emptyTrayIndex() ? diskLabel(i) : std::string();
     return true;
 }
-bool RETRO_CALLCONV diskGetEject() { return g_s.ejected; }
-unsigned RETRO_CALLCONV diskGetIndex() { return g_s.diskIndex; }
+bool RETRO_CALLCONV diskGetEject() { return trayOpen(diskControlDrive()); }
+unsigned RETRO_CALLCONV diskGetIndex() { return trayIndex(diskControlDrive()); }
 bool RETRO_CALLCONV diskSetIndex(unsigned i) {
-    if (!g_s.ejected) return false;
-    g_s.diskIndex = std::min(i, unsigned(g_s.playlist.size()));   // tout indice hors liste = lecteur vide
+    const int drive = diskControlDrive();
+    if (!trayOpen(drive) || (drive && i < emptyTrayIndex() && g_s.playlist[i].cd)) return false;
+    trayIndex(drive) = std::min(i, emptyTrayIndex());   // tout indice hors liste = lecteur vide
     return true;
 }
 unsigned RETRO_CALLCONV diskCount() { return unsigned(g_s.playlist.size()); }
 bool RETRO_CALLCONV diskReplace(unsigned i, const retro_game_info* info) {
-    if (!g_s.ejected || i >= g_s.playlist.size()) return false;
+    const int drive = diskControlDrive();
+    const int other = 1 - drive;
+    if (!trayOpen(drive) || i >= emptyTrayIndex() || (!trayOpen(other) && trayIndex(other) == i)) return false;
     if (!info) {
         g_s.playlist.erase(g_s.playlist.begin() + i);
-        if (g_s.diskIndex > i || g_s.diskIndex >= g_s.playlist.size())
-            g_s.diskIndex = g_s.diskIndex > 0 ? g_s.diskIndex - 1 : 0;
+        if (g_s.diskIndex > i) --g_s.diskIndex;
+        if (g_s.diskIndexB > i) --g_s.diskIndexB;
         return true;
     }
     if (!info->path || !*info->path) return false;
+    const std::string ext = extOf(info->path);
+    if (drive && isCdExt(ext)) return false;
+    if (!isFloppyExt(ext) && !isArchiveExt(ext) && !isCdExt(ext)) return false;
     g_s.playlist[i] = Disk{info->path, std::string()};
-    g_s.playlist[i].cd = isCdExt(extOf(info->path));
+    g_s.playlist[i].cd = isCdExt(ext);
+    if (g_s.playlist[i].cd && g_s.diskIndexB == i) g_s.diskIndexB = emptyTrayIndex();
     return true;
 }
 bool RETRO_CALLCONV diskAdd() {
     if (g_s.diskIndex == g_s.playlist.size()) ++g_s.diskIndex;   // conserver la sélection vide
+    if (g_s.diskIndexB == g_s.playlist.size()) ++g_s.diskIndexB;
     g_s.playlist.push_back(Disk{});
     return true;
 }
@@ -1799,28 +2065,26 @@ void registerDiskControl() {
 
 // R3 : la disquette suivante de la liste, sans passer par le menu (comme sur la borne,
 // sans reboot : on glisse une autre disquette dans le lecteur).
-void insertNextDisk() {
-    if (g_s.playlist.size() < 2) return;
-    const unsigned next = g_s.diskIndex >= g_s.playlist.size() ? 0
-        : (g_s.diskIndex + 1) % unsigned(g_s.playlist.size());
-    diskSetEject(true);
-    g_s.diskIndex = next;
-    if (diskSetEject(false))
-        notify((g_s.playlist[next].cd ? std::string("CD-ROM: ") : neost::lr::L("Drive A: ", "Lecteur A : "))
-               + diskLabel(next) + " (" + std::to_string(next + 1) + "/" + std::to_string(g_s.playlist.size()) + ")");
+void skipDisk(bool next) {
+    const unsigned count = emptyTrayIndex();
+    if (count < 2) return;
+    const int drive = diskControlDrive();
+    const unsigned current = trayIndex(drive);
+    unsigned i = current < count ? current : next ? count - 1 : 0;
+    for (unsigned tried = 0; tried < count; ++tried) {
+        i = next ? (i + 1) % count : (i + count - 1) % count;
+        if (i == current) return;
+        if (!drive || !g_s.playlist[i].cd) break;
+    }
+    if (drive && g_s.playlist[i].cd) return;
+    if (diskSetEject(true) && diskSetIndex(i) && diskSetEject(false)) {
+        const std::string label = g_s.playlist[i].cd ? "CD-ROM: "
+            : drive ? neost::lr::L("Drive B: ", "Lecteur B : ") : neost::lr::L("Drive A: ", "Lecteur A : ");
+        notify(label + diskLabel(i) + " (" + std::to_string(i + 1) + "/" + std::to_string(count) + ")");
+    }
 }
-
-// Disquette précédente de la liste (action liable, cf. InputMap).
-void insertPrevDisk() {
-    if (g_s.playlist.size() < 2) return;
-    const unsigned n = unsigned(g_s.playlist.size());
-    const unsigned prev = g_s.diskIndex >= n ? n - 1 : (g_s.diskIndex + n - 1) % n;
-    diskSetEject(true);
-    g_s.diskIndex = prev;
-    if (diskSetEject(false))
-        notify((g_s.playlist[prev].cd ? "CD-ROM: " : "Drive A: ") + diskLabel(prev) + " (" + std::to_string(prev + 1)
-               + "/" + std::to_string(n) + ")");
-}
+void insertNextDisk() { skipDisk(true); }
+void insertPrevDisk() { skipDisk(false); }
 
 // =============================================================================
 //  Chargement d'un contenu
@@ -1883,12 +2147,12 @@ std::string archiveCacheName(const std::string& archive) {
     return n.empty() ? std::string("archive") : n;
 }
 
-std::string unpackArchive(const std::string& archive, std::string& note) {
+std::string unpackArchive(const std::string& archive, std::string& note, fs::path& root) {
     namespace ar = neost::archive;
     std::vector<uint8_t> raw;
     if (!readFile(archive, raw)) { notify("Cannot read " + archive, 5000, RETRO_LOG_ERROR); return {}; }
     std::error_code ec;
-    const fs::path root = (g_saveDir.empty() ? fs::temp_directory_path(ec) / "neost-archives"
+    root = (g_saveDir.empty() ? fs::temp_directory_path(ec) / "neost-archives"
                                              : neostSaveDir() / "archives") / imageKey(hashImageBytes(kImageHashSeed, raw.data(), raw.size())) / archiveCacheName(archive);
     std::string err;
     if (ar::isGzip(raw)) {
@@ -1903,8 +2167,8 @@ std::string unpackArchive(const std::string& archive, std::string& note) {
     }
     ar::Reader reader;
     if (!reader.open(raw, &err)) { notify("Cannot open the archive: " + err, 5000, RETRO_LOG_ERROR); return {}; }
-    std::vector<std::pair<std::string, std::size_t>> disks, lists, progs, all;
-    std::size_t total = 0;
+    using Member = std::pair<std::string, std::size_t>;
+    std::vector<Member> disks, hardDisks, sheets, isos, carts, gemDirs, lists, progs, all;
     for (std::size_t i = 0; i < reader.members().size(); ++i) {
         const auto& m = reader.members()[i];
         if (m.directory) continue;
@@ -1912,9 +2176,13 @@ std::string unpackArchive(const std::string& archive, std::string& note) {
         if (rel.empty() || ar::isMacMetadata(rel)) continue;
         const std::string e = extOf(rel);
         all.push_back({rel, i});
-        total += std::size_t(m.size);
         if (isFloppyExt(e)) disks.push_back({rel, i});
-        else if (e == ".m3u") lists.push_back({rel, i});
+        else if (isHardDiskExt(e)) hardDisks.push_back({rel, i});
+        else if (e == ".cue") sheets.push_back({rel, i});
+        else if (e == ".iso") isos.push_back({rel, i});
+        else if (e == ".stc" || e == ".cart") carts.push_back({rel, i});
+        else if (e == ".gem") gemDirs.push_back({rel, i});
+        else if (isPlaylistExt(e)) lists.push_back({rel, i});
         else if (isProgramExt(e)) progs.push_back({rel, i});
     }
     auto extract = [&](const std::pair<std::string, std::size_t>& it) {
@@ -1929,27 +2197,61 @@ std::string unpackArchive(const std::string& archive, std::string& note) {
         return true;
     };
     auto byName = [](const auto& a, const auto& b) { return lower(a.first) < lower(b.first); };
-    std::sort(disks.begin(), disks.end(), byName);
+    auto extractAll = [&](const std::vector<Member>& members, uint64_t limit) {
+        uint64_t size = 0;
+        for (const auto& member : members) {
+            size += reader.members()[member.second].size;
+            if (size > limit) {
+                notify("Archive too large to unpack", 6000, RETRO_LOG_ERROR);
+                return false;
+            }
+        }
+        for (const auto& member : members) {
+            if (extract(member)) continue;
+            notify("Cannot unpack " + member.first, 5000, RETRO_LOG_ERROR);
+            return false;
+        }
+        return true;
+    };
     std::sort(lists.begin(), lists.end(), byName);
-    if (!disks.empty()) {
-        std::size_t ok = 0;
-        for (const auto& d : disks) ok += extract(d);
-        for (const auto& l : lists) extract(l);
-        if (!ok) { notify("No floppy could be unpacked", 5000, RETRO_LOG_ERROR); return {}; }
-        note = std::to_string(disks.size()) + (disks.size() > 1 ? " disks" : " disk") + " in the archive";
+    // Une feuille CUE peut référencer un ISO comme piste de données. Sans liste explicite,
+    // les feuilles seules définissent les CD, avec les fichiers de pistes à leurs côtés.
+    std::vector<Member> images = disks;
+    images.insert(images.end(), hardDisks.begin(), hardDisks.end());
+    const auto& cds = sheets.empty() ? isos : sheets;
+    images.insert(images.end(), cds.begin(), cds.end());
+    if (!lists.empty() || !images.empty()) {
+        std::sort(images.begin(), images.end(), byName);
+        const auto& toExtract = lists.empty() && sheets.empty() ? images : all;
+        if (!extractAll(toExtract, ar::Reader::kMaxUnpacked)) return {};
+        if (!images.empty())
+            note = std::to_string(images.size()) + (images.size() > 1 ? " disks" : " disk") + " in the archive";
         if (!lists.empty()) return (root / lists.front().first).string();
-        if (disks.size() == 1) return (root / disks.front().first).string();
-        // Plusieurs disquettes sans liste : une liste écrite à côté, dans l'ordre des noms
-        // (« Disk 1 of 3 » d'abord) ; réécrite à chaque fois, elle n'est pas une sauvegarde.
-        const fs::path m3u = root / (archiveCacheName(archive) + ".m3u");
-        std::ofstream f(m3u);
+        if (images.size() == 1) return (root / images.front().first).string();
+        // Liste synthétique : l'ordre des noms place « Disk 1 of 3 » avant le suivant.
+        const fs::path m3u = root / ".neost-media.m3u";
+        std::vector<uint8_t> listing;
         // « ./ » : un nom qui commence par « # » n'est pas un commentaire.
-        for (const auto& d : disks) f << "./" << d.first << "\n";
-        return f ? m3u.string() : std::string();
+        for (const auto& d : images) {
+            const std::string line = "./" + d.first + "\n";
+            listing.insert(listing.end(), line.begin(), line.end());
+        }
+        if (!writeNew(m3u, listing)) {
+            notify("Cannot write " + m3u.string(), 5000, RETRO_LOG_ERROR);
+            return {};
+        }
+        return m3u.string();
+    }
+    if (!carts.empty() && progs.empty()) {
+        std::sort(carts.begin(), carts.end(), byName);
+        return extract(carts.front()) ? (root / carts.front().first).string() : std::string();
+    }
+    if (!gemDirs.empty()) {
+        std::sort(gemDirs.begin(), gemDirs.end(), byName);
+        return extractAll(all, kArchiveMaxBytes) ? (root / gemDirs.front().first).string() : std::string();
     }
     if (progs.empty()) { notify("Nothing NeoST can open in this archive", 6000, RETRO_LOG_ERROR); return {}; }
-    if (total > kArchiveMaxBytes) { notify("Archive too large to unpack", 6000, RETRO_LOG_ERROR); return {}; }
-    for (const auto& a : all) extract(a);
+    if (!extractAll(all, kArchiveMaxBytes)) return {};
     // Le programme : le moins profond ; unique à ce niveau, ou celui dont le nom commence
     // comme l'archive (« CHUCHU_L.ZIP » → CHUCHU.TOS). Sinon le dossier, en C:.
     auto depth = [](const std::string& r) { return std::count(r.begin(), r.end(), '/'); };
@@ -1974,15 +2276,18 @@ std::string unpackArchive(const std::string& archive, std::string& note) {
     return (root / fs::path(progs.front().first).parent_path()).string() + "/";
 }
 
-// Le fichier « A:\\NOM » ou « A:\\DOSSIER\\NOM » est-il sur la disquette du lecteur A ?
+// Le programme de démarrage est-il toujours sur la disquette du lecteur demandé ?
 bool floppyHasFile(Machine& m, const std::string& prg) {
+    const int drive = prg[0] == 'B' ? 1 : 0;
     neost::FloppyCatalog cat;
-    if (!neost::readFloppyCatalog([&m](int lsn, uint8_t* out) { return m.fdc.readLogicalSector(0, lsn, out); }, cat))
+    if (!neost::readFloppyCatalog([&m, drive](int lsn, uint8_t* out) {
+            return m.fdc.readLogicalSector(drive, lsn, out);
+        }, cat))
         return false;
     const auto in = [](const std::vector<neost::FloppyEntry>& dir, const std::string& name) {
         return std::any_of(dir.begin(), dir.end(), [&](const auto& e) { return !(e.attr & 0x10) && e.name == name; });
     };
-    const std::string rel = prg.rfind("A:\\", 0) == 0 ? prg.substr(3) : prg;
+    const std::string rel = prg.substr(3);
     const auto slash = rel.find('\\');
     if (slash == std::string::npos) return in(cat.root, rel);
     for (const auto& [name, entries] : cat.folders)
@@ -1993,20 +2298,40 @@ bool floppyHasFile(Machine& m, const std::string& prg) {
 // Prochaine cible libre de chaque port pour les disques durs d'un contenu (.m3u).
 struct HardDiskSlots { int acsi = 0, scsi = 0, ide = 0; };
 
+bool mountGemDirectory(Machine& m, const fs::path& directory, std::string& what) {
+    if (!m.gemdos.setDirectory(directory.string())) {
+        notify("Cannot mount GEMDOS folder " + directory.filename().string(), 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    what = "GEMDOS: " + directory.filename().string();
+    return true;
+}
+
+unsigned playlistResolution(const std::string& name) {
+    if (name == "low" || name == "stlow") return 1;
+    if (name == "med" || name == "stmed") return 2;
+    if (name == "high" || name == "sthigh") return 3;
+    if (name == "ttmed") return 4;
+    if (name == "tthigh") return 5;
+    if (name == "ttlow") return 6;
+    return 0;
+}
+
 // Monte un disque dur sur le port que son extension et la machine désignent : `.ide` au port
 // IDE du Falcon (maître puis esclave), `.acsi` à l'ACSI, les autres au 5380 sur TT et Falcon,
 // à l'ACSI ailleurs. Cibles 0 à 6 en SCSI (7 est l'initiateur), 0 à 7 en ACSI, dans l'ordre.
 // EmuTOS le monte seul ; un TOS Atari exige un pilote sur le disque (secteur racine
 // amorçable). Copie privée, comme une disquette : l'image d'origine n'est jamais écrite.
 bool mountHardDisk(Machine& m, MachineType machine, const std::string& content, HardDiskSlots& slots,
-                   std::string& what) {
+                   std::string& what, bool protect = false) {
     const std::string ext = extOf(content);
     const bool falcon = machine == MachineType::Falcon;
-    if (ext == ".scsi" && machine != MachineType::Tt && !falcon) {
+    const bool acsi = ext == ".acsi" || ext == ".ahd";
+    if ((ext == ".scsi" || ext == ".shd") && machine != MachineType::Tt && !falcon) {
         notify("SCSI disks require an Atari TT030 or Falcon030", 4000, RETRO_LOG_ERROR);
         return false;
     }
-    if (ext == ".acsi" && falcon) {
+    if (acsi && falcon) {
         notify("The Falcon030 has no ACSI port", 4000, RETRO_LOG_ERROR);
         return false;
     }
@@ -2016,7 +2341,7 @@ bool mountHardDisk(Machine& m, MachineType machine, const std::string& content, 
     }
     enum class Port { Acsi, Scsi, Ide };
     const Port port = ext == ".ide" ? Port::Ide
-                    : (machine == MachineType::Tt || falcon) && ext != ".acsi" ? Port::Scsi : Port::Acsi;
+                    : (machine == MachineType::Tt || falcon) && !acsi ? Port::Scsi : Port::Acsi;
     int& next = port == Port::Ide ? slots.ide : port == Port::Scsi ? slots.scsi : slots.acsi;
     const int limit = port == Port::Ide ? FalconIde::kUnits : port == Port::Scsi ? TtScsi::kInitiatorId : 8;
     if (next >= limit) {
@@ -2027,26 +2352,23 @@ bool mountHardDisk(Machine& m, MachineType machine, const std::string& content, 
     const int target = next++;
     const std::string copy = privateCopy(content, true);
     const auto& path = copy.empty() ? content : copy;
-    // Écritures jetées (option « Disk writes ») : le calque reste en mémoire, la copie
-    // privée ne le reçoit pas à la fin.
-    const bool keep = !copy.empty() && !neost::lr::g_player.discardWrites;
     Acsi& disks = port == Port::Ide ? m.ide.disks() : port == Port::Scsi ? m.bus.ttScsi.disks() : m.fdc.acsi();
+    disks.setWriteOverlay(true, !neost::lr::g_player.discardWrites);
     if (port == Port::Ide) {
-        m.ide.setWriteOverlay(true, keep);
         // Ordre des octets (--ide-order du headless, ide_order= du GUI), posé au montage
         // seulement : changé à chaud, il retournerait le disque sous le système en marche.
         const std::string order = optionValue("neost_ide_order", "auto");
         m.ide.setByteOrder(target, order == "ata" ? FalconIde::ByteOrder::Ata
                                    : order == "cpu" ? FalconIde::ByteOrder::Cpu : FalconIde::ByteOrder::Auto);
     }
-    else if (port == Port::Scsi) m.bus.ttScsi.setWriteOverlay(true, keep);
-    else m.fdc.setAcsiWriteOverlay(true, keep);
     const bool mounted = port == Port::Ide ? m.ide.mount(target, path)
                        : port == Port::Scsi ? m.bus.ttScsi.mount(path, target) : m.fdc.mountAcsi(path, target);
     if (!mounted) {
         notify("Cannot mount the hard disk image " + fs::path(content).filename().string(), 5000, RETRO_LOG_ERROR);
         return false;
     }
+    disks.setDiskOverlayWriteBack(target, !copy.empty());
+    disks.setDiskWriteProtect(target, protect);
     // Ce qui distingue la copie de l'original, que les états portent (Acsi.hpp, « BASE »).
     // Image déjà dans le dossier des sauvegardes (écrite à sa place), ou copie d'une autre
     // taille : pas d'original, un état ne vaut que pour ce contenu.
@@ -2061,6 +2383,65 @@ bool mountHardDisk(Machine& m, MachineType machine, const std::string& content, 
     if (port != Port::Ide && target) what += " (ID " + std::to_string(target) + ")";
     // Ordre retenu (reconnu ou imposé par neost_ide_order) : dit, puisqu'il ne se voit pas.
     if (port == Port::Ide && m.ide.cpuOrder(target)) what += " (68030 byte order)";
+    return true;
+}
+
+bool contentHasHardDisk(const std::string& ext, const std::vector<Disk>& playlist) {
+    if (ext == "/" || ext == ".gem" || isProgramExt(ext) || isHardDiskExt(ext)) return true;
+    return std::any_of(playlist.begin(), playlist.end(), [](const Disk& d) {
+        const auto entry = extOf(d.path);
+        return entry == ".gem" || isHardDiskExt(entry);
+    });
+}
+
+bool selectInstalledDisks(std::vector<const InstalledDisk*>& selected) {
+    bool hasFolder = false;
+    for (const char* key : kInstalledDiskOptions) {
+        const auto name = optionValue(key, "none");
+        if (name == "none") continue;
+        const auto it = std::find_if(g_installedDisks.begin(), g_installedDisks.end(),
+            [&](const InstalledDisk& d) { return d.name == name; });
+        if (it == g_installedDisks.end()) {
+            notify("Installed hard disk not found: " + name, 5000, RETRO_LOG_ERROR);
+            return false;
+        }
+        if (std::any_of(selected.begin(), selected.end(), [&](const InstalledDisk* d) {
+                return neost::hostfile::sameFile(d->path, it->path);
+            })) {
+            notify("The same installed hard disk is selected twice: " + name, 5000, RETRO_LOG_ERROR);
+            return false;
+        }
+        if (it->directory && hasFolder) {
+            notify("Select one installed GEMDOS folder. A folder may contain several drive letters.",
+                   5000, RETRO_LOG_ERROR);
+            return false;
+        }
+        hasFolder |= it->directory;
+        selected.push_back(&*it);
+    }
+    return true;
+}
+
+bool mountInstalledDisks(Machine& m, MachineType machine, const std::vector<const InstalledDisk*>& selected,
+                         HardDiskSlots& slots, std::string& what) {
+    if (selected.empty()) return true;
+    const auto access = optionValue("neost_system_disk_access", "auto");
+    const InstalledDisk* folder = nullptr;
+    for (const auto* disk : selected) {
+        if (disk->directory) {
+            folder = disk;
+            continue;
+        }
+        std::string label;
+        if (!mountHardDisk(m, machine, disk->path, slots, label, access == "protected")) return false;
+        what += (what.empty() ? "" : " · ") + label;
+    }
+    if (folder) {
+        std::string label;
+        m.gemdos.setWriteProtect(access != "writable");
+        if (!mountGemDirectory(m, folder->path, label)) return false;
+        what += (what.empty() ? "" : " · ") + label;
+    }
     return true;
 }
 
@@ -2121,21 +2502,31 @@ bool loadContent(const char* path) {
     std::string content = original;
     std::string ext = extOf(content);
     std::string archiveNote;
+    fs::path archiveRoot;
     if (isArchiveExt(ext)) {
-        content = unpackArchive(original, archiveNote);
+        content = unpackArchive(original, archiveNote, archiveRoot);
         if (content.empty()) return false;
         ext = content.back() == '/' ? std::string("/") : extOf(content);
     }
 
     MachineType machine = MachineType::St;
     std::string tos;
-    // Le nom TOSEC (« (STE) ») est celui de l'archive autant que de son contenu.
-    if (!chooseTos(contentWantsSte(original) ? original : content, tos, machine)) return false;
-    machine = Machine::adjustMachineForTos(machine, tos);
+    PlaylistBoot boot;
+    auto playlist = isPlaylistExt(ext) ? readM3u(content, archiveRoot, &boot) : std::vector<Disk>();
+    std::vector<const InstalledDisk*> installed;
+    if (!contentHasHardDisk(ext, playlist) && !selectInstalledDisks(installed)) return false;
+    // Le nom TOSEC de l'archive est un indice. Le contenu détermine les ports requis.
+    if (!chooseTos(content, contentWantsSte(original) || contentWantsSte(content), playlist, installed, tos, machine))
+        return false;
+    neost::TosInfo firmware;
+    if (!firmwareInfo(tos, firmware)) {
+        notify("Cannot read TOS " + fs::path(tos).filename().string(), 6000, RETRO_LOG_ERROR);
+        return false;
+    }
+    machine = Machine::adjustMachineForTosVersion(machine, firmware.ver);
 
     // Règle 1 : quartz process-global AVANT la construction, puis horloges de session.
-    neost::pacing::Quartz quartz = neost::pacing::Quartz::Pal;
-    if (!Machine::resolveQuartz("auto", machine, tos, quartz)) quartz = neost::pacing::Quartz::Pal;
+    auto quartz = Machine::quartzForRegion(machine, firmware.ntsc);
     // Norme vidéo imposée (option « Video standard ») : la machine entière change de
     // région — quartz de Machine::resolveQuartz pour cette région, et bit PAL de l'en-tête
     // du TOS posé dans la ROM chargée (plus bas). ST, STE et Mega seulement : le TT garde
@@ -2165,7 +2556,11 @@ bool loadContent(const char* path) {
     g_s.crashRecord.clear();                       // mémoire automatique : relevé de CETTE Machine
     g_s.voidAddr = 0;
     m.setClocks(quartz, 0);
-    if (!m.switchTos(tos, machine)) {
+    const auto* embedded = embeddedTos(tos);
+    const bool switched = embedded
+        ? m.switchTosImage({embedded->bytes, embedded->bytes + embedded->size}, machine, embedded->label)
+        : m.switchTos(tos, machine);
+    if (!switched) {
         notify("Cannot load TOS " + fs::path(tos).filename().string(), 6000, RETRO_LOG_ERROR);
         g_s.machine.reset();
         return false;
@@ -2208,9 +2603,8 @@ bool loadContent(const char* path) {
     // Disque dur : écritures dans un calque porté par l'état (retour arrière, anticipation,
     // netplay), rendues à la copie privée quand la Machine est détruite (fin du contenu,
     // redémarrage sur une autre machine). Cf. Acsi::setWriteOverlay.
-    m.fdc.setAcsiWriteOverlay(true);
+    applyLiveOptions();
     m.fdc.setForceWriteProtect(neost::lr::g_player.writeProtect);
-    m.fdc.setDriveEnabled(1, neost::lr::g_player.driveB != neost::lr::PlayerOptions::DriveB::Off);
     // MIDI : la sortie, toujours branchée quand RetroArch a l'interface (sans périphérique
     // choisi, les octets se perdent, comme une prise MIDI OUT libre) ; l'entrée, sur option,
     // à la cadence d'un câble 31 250 bauds (MidiAcia::setRxSource).
@@ -2229,6 +2623,16 @@ bool loadContent(const char* path) {
     if (!g_s.drive.loaded() && !g_systemDir.empty())
         g_s.drive.load((fs::path(systemNeostDir()) / "drivesound").string(), kSampleRate);
     m.mfp.setColorMonitor(optionValue("neost_monitor", "color") != "mono");
+    if (!boot.resolution.empty()) {
+        unsigned res = playlistResolution(boot.resolution);
+        if (!res || (!machineHas68030(machine) && res >= 4) || (machine == MachineType::Falcon && res == 5)) {
+            notify("Unsupported playlist resolution: " + boot.resolution, 5000, RETRO_LOG_ERROR);
+            return false;
+        }
+        if (res == 5 || (res == 3 && !machineHas68030(machine))) m.mfp.setColorMonitor(false);
+        if (!m.mfp.colorMonitor()) res = machine == MachineType::Tt ? 5 : 3;
+        m.gemdos.setDeskResolution(res);
+    }
     m.armAudioClocks();
     if (optionValue("neost_clock", "host") == "fixed") m.freezeHostClocks();
 
@@ -2241,18 +2645,36 @@ bool loadContent(const char* path) {
     std::string what;
     HardDiskSlots slots;
     std::string hdWhat;                    // disques durs d'une liste .m3u
-    if (ext == ".m3u") {
+    if (!mountInstalledDisks(m, machine, installed, slots, hdWhat)) return false;
+    unsigned floppyCount = 0;
+    if (isPlaylistExt(ext)) {
         // Les disques durs d'une liste vont aux cibles, dans l'ordre (mountHardDisk) ; le
         // reste est la liste des disquettes (Disc Control).
         std::vector<Disk> floppies;
-        std::vector<std::string> disks, discs;
-        for (auto& d : readM3u(content)) {
-            if (isHardDiskExt(extOf(d.path))) disks.push_back(d.path);
-            else if (isCdExt(extOf(d.path))) discs.push_back(d.path);
-            else floppies.push_back(std::move(d));
+        std::vector<std::string> disks;
+        std::vector<Disk> discs;
+        std::string gem;
+        for (auto& d : playlist) {
+            const std::string entryExt = extOf(d.path);
+            if (isHardDiskExt(entryExt)) disks.push_back(d.path);
+            else if (entryExt == ".gem" && gem.empty()) gem = std::move(d.path);
+            else if (isCdExt(entryExt)) {
+                d.cd = true;
+                discs.push_back(std::move(d));
+            } else if (isFloppyExt(entryExt) || isArchiveExt(entryExt)) {
+                floppies.push_back(std::move(d));
+            } else {
+                notify("Unsupported playlist entry: " + fs::path(d.path).filename().string(), 4000, RETRO_LOG_ERROR);
+                return false;
+            }
         }
-        if (floppies.empty() && disks.empty() && discs.empty()) {
+        if (floppies.empty() && disks.empty() && discs.empty() && gem.empty()) {
             notify("Empty playlist", 4000, RETRO_LOG_ERROR);
+            return false;
+        }
+        floppyCount = unsigned(floppies.size());
+        if ((boot.driveA && *boot.driveA > floppyCount) || (boot.driveB && *boot.driveB > floppyCount)) {
+            notify("Playlist boot index does not name a floppy", 5000, RETRO_LOG_ERROR);
             return false;
         }
         for (const auto& d : disks) {
@@ -2260,21 +2682,22 @@ bool loadContent(const char* path) {
             if (!mountHardDisk(m, machine, d, slots, one)) return false;
             hdWhat += (hdWhat.empty() ? "" : " · ") + one;
         }
+        if (!gem.empty() && !mountGemDirectory(m, fs::path(gem).replace_extension(), what)) return false;
         // Les disques durs d'abord (cibles 0, 1…), le lecteur de CD-ROM ensuite (ID 6) avec le
         // premier disque compact ; tous rejoignent Disc Control après les disquettes.
         for (const auto& d : discs) {
             std::string one;
-            if (!mountCd(m, machine, d, one)) return false;
+            if (!mountCd(m, machine, d.path, one)) return false;
             if (!one.empty()) hdWhat += (hdWhat.empty() ? "" : " · ") + one;
         }
         g_s.playlist = std::move(floppies);
-        for (const auto& d : discs) {
-            g_s.playlist.push_back(Disk{d, std::string()});
-            g_s.playlist.back().cd = true;
-        }
+        for (auto& d : discs) g_s.playlist.push_back(std::move(d));
         if (!g_s.playlist.empty() && g_s.playlist.front().cd) g_s.ejected = false;   // CD seuls : en place
+        if (boot.driveA && floppyCount)
+            g_s.diskIndex = *boot.driveA ? *boot.driveA - 1 : unsigned(g_s.playlist.size());
     } else if (isFloppyExt(ext)) {
         g_s.playlist = siblingDisks(content, g_s.diskIndex);
+        floppyCount = unsigned(g_s.playlist.size());
     } else if (isProgramExt(ext)) {
         // Programme : son dossier devient C: (GEMDOS) et il démarre seul.
         const fs::path p(content);
@@ -2283,6 +2706,8 @@ bool loadContent(const char* path) {
             return false;
         }
         what = p.filename().string() + " on C:";
+    } else if (ext == ".gem") {
+        if (!mountGemDirectory(m, fs::path(content).replace_extension(), what)) return false;
     } else if (isHardDiskExt(ext)) {
         if (!mountHardDisk(m, machine, content, slots, what)) return false;
     } else if (isCdExt(ext)) {
@@ -2294,26 +2719,23 @@ bool loadContent(const char* path) {
         // Un jeu GEMDOS sans programme évident : son dossier en C:, le bureau ouvert.
         if (!m.gemdos.setDirectory(content)) { notify("Cannot mount the archive as C:", 5000, RETRO_LOG_ERROR); return false; }
         what = "C: " + fs::path(original).filename().string();
-    } else if (ext == ".stc") {
+    } else if (ext == ".stc" || ext == ".cart") {
         if (!m.loadCart(content)) { notify("Cannot load the cartridge", 5000, RETRO_LOG_ERROR); return false; }
         what = "cartridge " + fs::path(content).filename().string();
     } else if (!content.empty()) {
         notify("Unknown content type " + ext, 5000, RETRO_LOG_ERROR);
         return false;
     }
-    if (!g_s.playlist.empty() && !g_s.playlist[g_s.diskIndex].cd) {
+    if (g_s.diskIndex < floppyCount) {
         const unsigned i = g_s.diskIndex;
         if (!mountDisk(g_s.playlist[i])) return false;
         g_s.ejected = false;
-        what = "A: " + diskLabel(i);
-        const std::string b = setupDriveB(i);
-        g_s.driveBLabel = b;
+        what += (what.empty() ? "A: " : " · A: ") + diskLabel(i);
         if (g_s.playlist.size() > 1)
             what += " (" + std::to_string(i + 1) + "/" + std::to_string(g_s.playlist.size()) + ", R3: next)";
-        if (!b.empty()) what += " · B: " + b;
         // Disquette qui ne s'amorce pas mais porte UN programme de jeu : le lancer depuis
         // le bureau, comme un double-clic (io/FloppyCatalog). TOS ≥ 1.04 ou EmuTOS.
-        if (optionValue("neost_autorun", "enabled") != "disabled") {
+        if (boot.program.empty() && optionValue("neost_autorun", "enabled") != "disabled") {
             neost::FloppyCatalog cat;
             const auto reader = [&m](int lsn, uint8_t* out) { return m.fdc.readLogicalSector(0, lsn, out); };
             const bool read = neost::readFloppyCatalog(reader, cat);
@@ -2351,6 +2773,18 @@ bool loadContent(const char* path) {
             g_s.bootExpected = i == 0 && prg.empty() && (cat.bootable || autoPrg) && !rootHasProgram(cat);
         }
     }
+    if (!setupDriveB(g_s.diskIndex, floppyCount, boot.driveB)) return false;
+    if (!g_s.driveBLabel.empty()) what += (what.empty() ? "B: " : " · B: ") + g_s.driveBLabel;
+    if (!boot.program.empty()) {
+        const auto prg = GemdosHd::normalizeAutoStartProgram(boot.program);
+        if (prg.empty() || !m.gemdos.setAutoStart(prg)) {
+            notify("Invalid playlist autostart program", 5000, RETRO_LOG_ERROR);
+            return false;
+        }
+        if (prg[0] == 'A' || prg[0] == 'B')
+            m.gemdos.setAutoStartFilter([&m](const std::string& p) { return floppyHasFile(m, p); });
+        what += (what.empty() ? "Starts " : " · starts ") + prg;
+    }
 
     if (!hdWhat.empty()) what += (what.empty() ? "" : " · ") + hdWhat;
     m.reset();
@@ -2363,7 +2797,7 @@ bool loadContent(const char* path) {
     // callbackKeys reste : ce que l'hôte tient ne change pas avec la Machine (redémarrage
     // automatique défait puis refait sous anticipation).
     g_s.keyHeld.fill(false);
-    neost::lr::oskReset(tos);
+    neost::lr::oskReset(m.bus.rom);
     g_s.mouseL = g_s.mouseR = false;
     g_s.mouseFracX = g_s.mouseFracY = 0;
     g_s.pointerQueue.clear();
@@ -2432,17 +2866,16 @@ bool checkBootFailed() {
     if (!m.desktopMousePosition(x, y, w, h)) { g_s.desktopSeen = 0; return false; }
     if (++g_s.desktopSeen < 2) return false;
     // Un autre TOS pour cette machine, jamais essayé : TosChoice, sur les seuls restants.
-    const std::string dir = systemNeostDir();
     std::vector<std::string> files;
     std::vector<neost::TosInfo> infos;
     for (const auto& f : g_tosFiles) {
-        const std::string p = (fs::path(dir) / f).string();
+        const std::string p = firmwarePath(f);
         neost::TosInfo t;
         if (std::find(g_s.triedTos.begin(), g_s.triedTos.end(), p) != g_s.triedTos.end()) continue;
         if (neost::readTosInfo(p, t)) { files.push_back(p); infos.push_back(t); }
     }
     neost::TosInfo cur;
-    const bool haveCur = neost::readTosInfo(g_s.tosPath, cur);
+    const bool haveCur = firmwareInfo(g_s.tosPath, cur);
     const int i = neost::pickTosForMachine(m.machineType(), haveCur ? &cur : nullptr, infos);
     Session::RestartUndo undo = restartSnapshot();
     g_s.bootExpected = false;                   // une décision par chargement
@@ -2462,6 +2895,7 @@ bool checkBootFailed() {
 
 bool loadContentOrDrop(const char* path) {
     g_s.undo = {};
+    g_s.diskControlOverride = -1;
     g_s.machine.reset();   // la Machine d'un contenu précédent rend ses disques avant
     g_s.hdBases.clear();
     g_s.callbackKeys = {};
@@ -2549,6 +2983,7 @@ RETRO_API void retro_set_environment(retro_environment_t cb) {
     const char* dir = nullptr;
     if (cb(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &dir) && dir) g_systemDir = dir;
     scanTosFiles();
+    scanInstalledDisks();
     lrinput::loadProfiles(systemNeostDir());
     buildOptions(0);
     buildOptions(1);
@@ -2589,7 +3024,7 @@ RETRO_API void retro_set_environment(retro_environment_t cb) {
 }
 
 RETRO_API void retro_set_video_refresh(retro_video_refresh_t cb) { g_video = cb; }
-RETRO_API void retro_set_audio_sample(retro_audio_sample_t) {}
+RETRO_API void retro_set_audio_sample(retro_audio_sample_t cb) { g_audioSample = cb; }
 RETRO_API void retro_set_audio_sample_batch(retro_audio_sample_batch_t cb) { g_audioBatch = cb; }
 RETRO_API void retro_set_input_poll(retro_input_poll_t cb) { g_inputPoll = cb; }
 RETRO_API void retro_set_input_state(retro_input_state_t cb) { g_inputState = cb; }
@@ -2603,6 +3038,7 @@ RETRO_API void retro_init(void) {
     if (g_env && g_systemDir.empty() && g_env(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &dir) && dir) {
         g_systemDir = dir;
         scanTosFiles();
+        scanInstalledDisks();
     }
     retro_led_interface led{};
     if (g_env && g_env(RETRO_ENVIRONMENT_GET_LED_INTERFACE, &led)) g_led = led.set_led_state;
@@ -2652,7 +3088,7 @@ RETRO_API void retro_get_system_info(retro_system_info* info) {
     std::memset(info, 0, sizeof *info);
     info->library_name = "NeoST";
     info->library_version = NEOST_VERSION_STR;
-    info->valid_extensions = "st|msa|dim|stx|ipf|m3u|prg|tos|ttp|app|gtp|stc|hd|vhd|raw|acsi|scsi|ide|iso|cue|zip|7z|gz";
+    info->valid_extensions = "st|msa|dim|stx|ipf|ctr|m3u|m3u8|prg|tos|ttp|app|gtp|stc|cart|hd|vhd|raw|acsi|ahd|scsi|shd|ide|gem|iso|cue|zip|zst|7z|gz";
     info->need_fullpath = true;
     // Les archives sont à nous (util/Archive) : RetroArch n'en extrairait qu'un fichier,
     // et les autres disquettes d'un jeu, ou les données d'un programme, seraient perdues.
@@ -2674,7 +3110,7 @@ RETRO_API void retro_get_system_av_info(retro_system_av_info* info) {
     // 313 de 512 à 50 Hz ; la mono garde la cadence de la Glue.
     int64_t fc = g_s.machine->frameCycles();
     neost::TosInfo t;
-    if (!machineHas68030(g_s.machine->machineType()) && g_s.machine->mfp.colorMonitor() && neost::readTosInfo(g_s.tosPath, t))
+    if (!machineHas68030(g_s.machine->machineType()) && g_s.machine->mfp.colorMonitor() && firmwareInfo(g_s.tosPath, t))
         fc = effectiveNtsc(t) ? int64_t(263) * 508 : int64_t(313) * 512;
     info->timing.fps = neost::pacing::cpuHz() / double(fc);
     g_s.announcedFc = fc;
@@ -2694,8 +3130,8 @@ RETRO_API void retro_set_controller_port_device(unsigned port, unsigned device) 
 
 RETRO_API void retro_reset(void) {
     if (!g_s.machine) return;
-    // « Restart » de RetroArch : une remise sous tension, comme l'interrupteur.
-    g_s.machine->hardReset();
+    if (optionValue("neost_reset", "cold") == "warm") g_s.machine->reset();
+    else g_s.machine->hardReset();
     g_s.latch.reset();
     neost::lr::oskForgetHeld();
     g_s.padKeys.fill(false);   // l'IKBD a tout oublié : un bouton encore tenu retape sa touche
@@ -2703,10 +3139,12 @@ RETRO_API void retro_reset(void) {
 }
 
 RETRO_API bool retro_load_game(const retro_game_info* game) {
-    retro_pixel_format fmt = RETRO_PIXEL_FORMAT_XRGB8888;
-    if (!g_env(RETRO_ENVIRONMENT_SET_PIXEL_FORMAT, &fmt)) {
-        logf(RETRO_LOG_ERROR, "XRGB8888 is not supported by the frontend\n");
-        return false;
+    g_pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;   // valeur implicite de l'API
+    for (auto fmt : {RETRO_PIXEL_FORMAT_XRGB8888, RETRO_PIXEL_FORMAT_RGB565}) {
+        if (g_env(RETRO_ENVIRONMENT_SET_PIXEL_FORMAT, &fmt)) {
+            g_pixelFormat = fmt;
+            break;
+        }
     }
     setInputDescriptors();
     // La taille d'un état peut croître dans la session : les redémarrages automatiques
@@ -2720,7 +3158,10 @@ RETRO_API bool retro_load_game(const retro_game_info* game) {
     g_env(RETRO_ENVIRONMENT_SET_SERIALIZATION_QUIRKS, &quirks);
     g_s.stateBound = 0;
     g_cheats.reset();
-    return loadContentOrDrop(game ? game->path : nullptr);
+    if (!loadContentOrDrop(game ? game->path : nullptr)) return false;
+    bool achievements = true;  // la RAM invitée est publiée par loadContentOrDrop
+    g_env(RETRO_ENVIRONMENT_SET_SUPPORT_ACHIEVEMENTS, &achievements);
+    return true;
 }
 
 RETRO_API bool retro_load_game_special(unsigned, const retro_game_info*, size_t) { return false; }
@@ -2850,6 +3291,10 @@ constexpr std::size_t kCrashRecordBytes = 0x3D0 - 0x380;
 constexpr std::size_t kHostPayload = 128 / 8 + 4 + 2 * sizeof(double) + 4 * 4 + 4 + kPointerQueueMax * 12
                                      + 8 + kCrashRecordBytes;
 constexpr std::size_t kHostBytes = sizeof(kHostTag) + kHostPayload;
+// Placé avant LRHOST1, pour conserver les offsets lus par les versions antérieures.
+constexpr char kDriveBTag[] = "LRB2";
+constexpr char kLegacyDriveBTag[] = "LRB1";
+constexpr std::size_t kDriveBBytes = sizeof(kDriveBTag) + 1 + 4;
 
 void put32le(uint8_t* p, uint32_t v) { for (int i = 0; i < 4; ++i) p[i] = uint8_t(v >> (8 * i)); }
 uint32_t get32le(const uint8_t* p) { return uint32_t(p[0]) | uint32_t(p[1]) << 8 | uint32_t(p[2]) << 16 | uint32_t(p[3]) << 24; }
@@ -2942,32 +3387,25 @@ void readHostBlock(const uint8_t* p) {
     if (p[0]) g_s.crashRecord.assign(p + 8, p + 8 + kCrashRecordBytes);
 }
 
-void restoreDiskControl(const uint8_t* data, std::size_t size) {
-    const unsigned count = diskCount();
-    unsigned selected = count;
-    bool open = true;   // un ancien état sans support ne précise pas la position du tiroir
-    if (size >= kTrayBytes) {
-        const uint8_t* tail = data + size - kTrayBytes;
-        if (std::memcmp(tail, kTrayTag, sizeof(kTrayTag) - 1) == 0) {
-            open = tail[sizeof(kTrayTag) - 1] != 0;
-            uint32_t index;
-            std::memcpy(&index, tail + sizeof(kTrayTag), sizeof(index));
-            selected = std::min(unsigned(index), count);
-        }
-    }
+void restoreTray(int drive, unsigned selected, bool open) {
+    const unsigned count = emptyTrayIndex();
+    selected = std::min(selected, count);
+    if (drive && selected < count && g_s.playlist[selected].cd) selected = count;
+    auto& index = trayIndex(drive);
+    auto& ejected = trayOpen(drive);
     // Disque compact choisi : il est dans le lecteur de CD-ROM (identité vérifiée par l'état).
     if (selected < count && g_s.playlist[selected].cd) {
-        g_s.diskIndex = selected;
-        g_s.ejected = open;
+        index = selected;
+        ejected = open;
         return;
     }
-    const std::string& mounted = g_s.machine->fdc.mountedPath(0);
+    const std::string& mounted = g_s.machine->fdc.mountedPath(drive);
     if (mounted.empty()) {
-        g_s.ejected = open;
-        g_s.diskIndex = open ? selected : count;
+        ejected = open;
+        index = open ? selected : count;
         return;
     }
-    g_s.ejected = false;
+    ejected = false;
     auto matches = [&](Disk& d) {
         if (d.mountedPath == mounted || d.path == mounted) return true;
         // État d'un autre poste : la disquette peut n'avoir jamais été montée
@@ -2984,17 +3422,53 @@ void restoreDiskControl(const uint8_t* data, std::size_t size) {
         return true;
     };
     if (selected < count && matches(g_s.playlist[selected])) {
-        g_s.diskIndex = selected;
+        index = selected;
         return;
     }
     const auto disk = std::find_if(g_s.playlist.begin(), g_s.playlist.end(), matches);
-    g_s.diskIndex = unsigned(disk - g_s.playlist.begin());
-    if (disk == g_s.playlist.end()) g_s.playlist.push_back(Disk{mounted, {}, mounted});
+    index = unsigned(disk - g_s.playlist.begin());
+    if (disk == g_s.playlist.end()) {
+        if (trayIndex(1 - drive) == count) ++trayIndex(1 - drive);
+        g_s.playlist.push_back(Disk{mounted, {}, mounted});
+    }
+}
+
+constexpr std::size_t kFrontendStateBytes = kDriveBBytes + kHostBytes + kInputBytes + kOskBytes + kPacerBytes + kTrayBytes;
+
+void restoreDiskControl(const uint8_t* data, std::size_t size) {
+    unsigned selected = UINT32_MAX;
+    bool open = true;   // un ancien état sans support ne précise pas la position du tiroir
+    if (size >= kTrayBytes) {
+        const uint8_t* tail = data + size - kTrayBytes;
+        if (std::memcmp(tail, kTrayTag, sizeof(kTrayTag) - 1) == 0) {
+            open = tail[sizeof(kTrayTag) - 1] != 0;
+            uint32_t index;
+            std::memcpy(&index, tail + sizeof(kTrayTag), sizeof(index));
+            selected = index;
+        }
+    }
+    restoreTray(0, selected, open);
+    unsigned selectedB = UINT32_MAX;
+    bool openB = true;
+    g_s.diskControlOptionB = optionValue("neost_disk_control_drive", "a") == "b";
+    g_s.diskControlOverride = -1;
+    if (size >= kFrontendStateBytes) {
+        const uint8_t* b = data + size - kFrontendStateBytes;
+        const bool current = std::memcmp(b, kDriveBTag, sizeof(kDriveBTag)) == 0;
+        if (current || std::memcmp(b, kLegacyDriveBTag, sizeof(kLegacyDriveBTag)) == 0) {
+            const uint8_t flags = b[sizeof(kDriveBTag)];
+            openB = (flags & 1) != 0;
+            if (current && (flags & 2)) g_s.diskControlOverride = (flags & 4) != 0;
+            selectedB = get32le(b + sizeof(kDriveBTag) + 1);
+        }
+    }
+    restoreTray(1, selectedB, openB);
+    g_s.driveBLabel = g_s.ejectedB ? std::string() : diskLabel(g_s.diskIndexB);
 }
 
 RETRO_API size_t retro_serialize_size(void) {
     if (!g_s.machine) return 0;
-    if (g_s.machine->saveStateWithMedia(g_s.state, Machine::StateBases::Deferred)) {
+    if (const std::size_t stateBytes = g_s.machine->measureStateWithMedia()) {
         // Borne FIXE pour la session : la taille d'un premier état plus une marge (GEMDOS
         // grandit au boot, une disquette plus grande peut être insérée). Relevée seulement
         // quand un état ne tient plus. Mesuré dans RetroArch 1.22.2 le 2026-12-03 : le retour
@@ -3004,8 +3478,7 @@ RETRO_API size_t retro_serialize_size(void) {
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
         const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || g_s.machine->bus.ttScsi.disks().anyImage()
                               || g_s.machine->ide.disks().anyImage();
-        std::size_t need = g_s.state.size() + g_s.machine->stateBasesBytes() + kTrayBytes + kPacerBytes + kOskBytes
-                           + kInputBytes + kHostBytes;
+        std::size_t need = stateBytes + kFrontendStateBytes;
         // Falcon : l'image du VIDEL est dans l'état (Videl::serialize) et sa taille suit le
         // mode vidéo ; un programme qui passe de 640×480 à un mode RGB avec bordures la fait
         // grandir. La borne réserve donc l'image la plus grande que le VIDEL présente.
@@ -3025,18 +3498,18 @@ RETRO_API size_t retro_serialize_size(void) {
 }
 
 RETRO_API bool retro_serialize(void* data, size_t size) {
-    if (!g_s.machine) return false;
+    constexpr auto hostBytes = kFrontendStateBytes;
+    if (!g_s.machine || !data || size <= hostBytes) return false;
     // Anticipation à une instance : l'état ne quitte pas la session, la base du disque dur
     // (ce que les sessions d'avant y ont installé) n'y est que nommée. Ailleurs (retour
     // arrière, emplacements, netplay) elle suit, copiée droit dans le tampon du frontend.
     unsigned ctx = RETRO_SAVESTATE_CONTEXT_UNKNOWN;
     const bool local = g_env(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &ctx)
                        && ctx == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_INSTANCE;
-    if (!g_s.machine->saveStateWithMedia(g_s.state, local ? Machine::StateBases::Reference : Machine::StateBases::Deferred))
-        return false;   // blit HOG garé : trame sautée
-    const std::size_t total = g_s.state.size() + (local ? 0 : g_s.machine->stateBasesBytes());
-    if (total + kHostBytes + kInputBytes + kOskBytes + kPacerBytes + kTrayBytes > size) {
-        logf(RETRO_LOG_WARN, "state of %zu bytes does not fit in %zu\n", total, size);
+    auto* bytes = static_cast<uint8_t*>(data);
+    const auto bases = local ? Machine::StateBases::Reference : Machine::StateBases::Inline;
+    const std::size_t total = g_s.machine->saveStateWithMedia(bytes, size - hostBytes, bases);
+    if (!total) {
         if (g_s.machine->fdc.acsiOverlayBytes() + g_s.machine->bus.ttScsi.overlayBytes()
                 + g_s.machine->ide.disks().overlayBytes() > kAcsiOverlayReserve && !g_s.overlayFullSaid) {
             g_s.overlayFullSaid = true;
@@ -3045,16 +3518,17 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
         }
         return false;
     }
-    std::memcpy(data, g_s.state.data(), g_s.state.size());
-    auto* bytes = static_cast<uint8_t*>(data);
     auto* tail = bytes + size - kTrayBytes;
     auto* pacer = tail - kPacerBytes;
-    if (!local) g_s.machine->writeStateBases(bytes + g_s.state.size());
     // Remplissage déterministe, inutile à un état qu'on ne compare ni n'écrit.
-    if (!local) std::memset(bytes + total, 0, size - total - kTrayBytes - kPacerBytes - kOskBytes - kInputBytes - kHostBytes);
+    if (!local) std::memset(bytes + total, 0, size - total - hostBytes);
     neost::lr::oskSave(pacer - kOskBytes);
     lrinput::saveState(pacer - kOskBytes - kInputBytes);
     writeHostBlock(pacer - kOskBytes - kInputBytes - kHostBytes);
+    auto* b = bytes + size - kFrontendStateBytes;
+    std::memcpy(b, kDriveBTag, sizeof(kDriveBTag));
+    b[sizeof(kDriveBTag)] = uint8_t(g_s.ejectedB) | (g_s.diskControlOverride < 0 ? 0 : g_s.diskControlOverride ? 6 : 2);
+    put32le(b + sizeof(kDriveBTag) + 1, g_s.diskIndexB < diskCount() ? g_s.diskIndexB : UINT32_MAX);
     const double carry = g_s.pacer.carry();
     std::memcpy(pacer, kPacerTag, sizeof(kPacerTag));
     std::memcpy(pacer + sizeof(kPacerTag), &carry, sizeof(carry));
@@ -3080,12 +3554,16 @@ bool loadWithListedCd(const uint8_t* raw, std::size_t size) {
         tried = true;
         if (m.loadStateWithMedia(raw, size)) return true;
     }
+    if (!before.empty() && changeCd({}, true)) {
+        tried = true;
+        if (m.loadStateWithMedia(raw, size)) return true;
+    }
     if (tried) changeCd(before, true);
     return false;
 }
 
 RETRO_API bool retro_unserialize(const void* data, size_t size) {
-    if (!g_s.machine) return false;
+    if (!g_s.machine || !data) return false;
     const auto* raw = static_cast<const uint8_t*>(data);
     if (!g_s.machine->loadStateWithMedia(raw, size)
         && !(undoRestartFor(raw, size) && g_s.machine->loadStateWithMedia(raw, size))

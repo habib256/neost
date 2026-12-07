@@ -2986,7 +2986,14 @@ bool GemdosHd::setAutoStart(const std::string& name) {
 
 void GemdosHd::clearAutoStart() {
     autoPrg_.clear();
-    if (active_ && mountedDirectory_.empty()) unmount();
+    if (active_ && mountedDirectory_.empty() && !deskResolution_) unmount();
+}
+
+bool GemdosHd::setDeskResolution(unsigned resolution) {
+    if (resolution < 1 || resolution > 6) return false;
+    deskResolution_ = resolution;
+    if (!active_) installSystemCart();
+    return true;
 }
 
 bool GemdosHd::infNameMatches(const std::string& name) const {
@@ -3041,7 +3048,8 @@ void GemdosHd::clearInfOverride() {
 // portent le mot Vsetmode du bureau. [C] TOS 4.04 : INF de la ROM en $E597DE ; le bureau
 // suit ce mot (exécuté sous NeoST, voir docs/FALCON_BRINGUP.md). Les autres valeurs sont
 // gardées ; une ligne trop courte est complétée de zéros.
-static std::string setDeskMode(const std::string& inf, uint16_t mode) {
+static std::string setDeskOptions(const std::string& inf, std::size_t first,
+                                  std::initializer_list<uint8_t> options, uint8_t preserve = 0) {
     size_t pos = 0;
     while (pos < inf.size()) {
         const size_t eol = inf.find_first_of("\r\n", pos);
@@ -3056,10 +3064,14 @@ static std::string setDeskMode(const std::string& inf, uint16_t mode) {
                 if (j > i) values.emplace_back(inf, i, j - i);
                 i = j;
             }
-            while (values.size() < 6) values.emplace_back("00");
-            char hex[3];
-            std::snprintf(hex, sizeof hex, "%02X", mode >> 8);  values[4] = hex;
-            std::snprintf(hex, sizeof hex, "%02X", mode & 0xFF); values[5] = hex;
+            while (values.size() < first + options.size()) values.emplace_back("00");
+            for (auto v : options) {
+                char hex[3];
+                v |= uint8_t(std::strtoul(values[first].c_str(), nullptr, 16)) & preserve;
+                std::snprintf(hex, sizeof hex, "%02X", unsigned(v));
+                values[first++] = hex;
+                preserve = 0;
+            }
             std::string line = "#E";
             for (const auto& v : values) line += " " + v;
             line += " ";
@@ -3070,9 +3082,27 @@ static std::string setDeskMode(const std::string& inf, uint16_t mode) {
     return inf;
 }
 
+// [D] Hatari inffile.c:808-873 @ 36a8acf0, format de l'INF virtuel selon le TOS.
+static std::string setDeskResolution(const std::string& inf, const Bus& bus, bool emuTos, unsigned res) {
+    if (bus.machine == MachineType::Falcon) {
+        static constexpr uint16_t rgb[] = {0, 0x0082, 0x0089, 0x0188, 0x010A, 0, 0x0103};
+        static constexpr uint16_t vga[] = {0, 0x0192, 0x0199, 0x0098, 0x001A, 0, 0x0013};
+        static constexpr uint8_t tos4Res[] = {0, 1, 2, 3, 3, 0, 6};
+        const bool onVga = bus.falconMonitorType() == Bus::FalconMonitor::Vga;
+        const uint16_t mode = (onVga ? vga : rgb)[res];
+        if (emuTos) return setDeskOptions(inf, 2, {uint8_t(mode >> 8), uint8_t(mode)});
+        const uint8_t legacy = onVga && res == 4 ? 4 : tos4Res[res];
+        return setDeskOptions(setDeskOptions(inf, 1, {legacy}), 4, {uint8_t(mode >> 8), uint8_t(mode)});
+    }
+    static constexpr uint8_t emu[] = {0, 0, 1, 2, 4, 6, 7};
+    return emuTos ? setDeskOptions(inf, 2, {0xFF, emu[res]})
+                  : setDeskOptions(inf, 1, {uint8_t(res)}, 0xF0);
+}
+
 void GemdosHd::createInfOverride() {
     clearInfOverride();
-    if (autoPrg_.empty() || (autoFilter_ && !autoFilter_(autoPrg_))) return;
+    const bool startProgram = !autoPrg_.empty() && (!autoFilter_ || autoFilter_(autoPrg_));
+    if (!startProgram && !deskResolution_) return;
     const uint16_t tos = bus_.tosVersion;
     const bool emuTos = romIsEmuTos();
     if (!emuTos && tos < 0x0104) {
@@ -3138,7 +3168,9 @@ void GemdosHd::createInfOverride() {
 
     // --desk-mode (TOS 4, hors EmuTOS) : mot Vsetmode posé aux 5ᵉ et 6ᵉ valeurs de #E, celles
     // que le bureau de TOS 4.04 suit (setDeskMode, plus haut).
-    if (deskMode_ >= 0 && tos >= 0x400 && !emuTos) inf = setDeskMode(inf, uint16_t(deskMode_));
+    if (deskMode_ >= 0 && tos >= 0x400 && !emuTos)
+        inf = setDeskOptions(inf, 4, {uint8_t(deskMode_ >> 8), uint8_t(deskMode_)});
+    if (deskResolution_) inf = ::setDeskResolution(inf, bus_, emuTos, deskResolution_);
 
     // write_inf_file : première ligne #Z remplacée (les suivantes sautées), ou
     // insérée juste avant #E ; #E recopiée telle quelle.
@@ -3153,12 +3185,12 @@ void GemdosHd::createInfOverride() {
         size_t next = eol == std::string::npos ? inf.size() : eol + 1;
         if (eol != std::string::npos && next < inf.size() && (inf[next] == '\r' || inf[next] == '\n')) ++next;
         const bool tag = inf[pos] == '#' && pos + 1 < inf.size();
-        if (!sawE && tag && inf[pos + 1] == 'Z') {
+        if (startProgram && !sawE && tag && inf[pos + 1] == 'Z') {
             if (!wroteZ) { out += zline; wroteZ = true; }
         } else {
             std::string line(inf, pos, next - pos);
             if (!sawE && tag && inf[pos + 1] == 'E') {
-                if (!wroteZ) { out += zline; wroteZ = true; }
+                if (startProgram && !wroteZ) { out += zline; wroteZ = true; }
                 sawE = true;
             }
             out += line;

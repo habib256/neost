@@ -1,16 +1,10 @@
 # Community 120
 
-> 27 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **Timing** (22 connections) — `src/core/VideoGlue.hpp`
-- **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **timing()** (5 connections) — `src/core/VideoGlue.hpp`
-- **.beginVidelFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.counter()** (2 connections) — `src/core/Videl.hpp`
-- **.cyclesPerPixel()** (2 connections) — `src/core/Videl.hpp`
-- **.divider()** (2 connections) — `src/core/Videl.hpp`
 - **Hbl_Pos_Hi** (1 connections) — `src/core/VideoGlue.hpp`
 - **Hbl_Pos_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
 - **Hbl_Pos_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
@@ -29,29 +23,22 @@
 - **Preload_Start_Hi** (1 connections) — `src/core/VideoGlue.hpp`
 - **Preload_Start_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
 - **Preload_Start_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- *... and 2 more nodes in this community*
+- **RemoveBottomBorder_Pos** (1 connections) — `src/core/VideoGlue.hpp`
+- **RemoveTopBorder_Pos** (1 connections) — `src/core/VideoGlue.hpp`
 
 ## Relationships
 
-- [Community 162](Community_162.md) (3 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
 - `src/core/VideoGlue.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (78%)
-- INFERRED: 8 (22%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

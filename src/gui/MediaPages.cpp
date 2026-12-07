@@ -23,6 +23,7 @@
 #include "gui/UiCommon.hpp"
 #include "io/MediaScan.hpp"
 #include "util/ArchiveDisks.hpp"
+#include "util/RomProbe.hpp"
 #include "util/Crc32.hpp"
 
 namespace fs = std::filesystem;
@@ -252,7 +253,7 @@ void drawFloppyPage(const std::string& disksDir,
                 };
                 const std::string path = e.path().string();
                 const std::string rel = e.path().lexically_relative(base).generic_string();
-                if (ext == ".st" || ext == ".msa" || ext == ".dim" || ext == ".stx" || ext == ".ipf") {
+                if (neost::romprobe::isFloppyImageExtension(ext)) {
                     add(path, rel, catalog ? catalog->find(path) : nullptr);
                 } else if (!archiveCache.empty() && neost::archive::isFloppyArchiveName(path)) {
                     // Archive : ses disquettes une fois extraites (« Jeu.zip > DISK2.ST »,

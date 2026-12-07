@@ -374,6 +374,310 @@ def case_playlist_edit(module, work):
     return "removal refused with the tray closed; remaining disk mounted after ejection"
 
 
+def case_playlist_hatarib(module, work):
+    """Un ZST/M3U8 reprend les lecteurs, l'auto et la résolution de la liste."""
+    import zipfile
+    c, media = core(module, work, {"neost_autorun": "disabled", "neost_tos": "etos192fr.img",
+                                   "neost_drive_b": "off", "neost_framing": "active"})
+    marker = b"PLAY"
+    program = media / "PLAY.PRG"
+    write_prg(program, SUPER + [0x21FC, 0x504C, 0x4159, 0x0604] + LOOP)
+    write_floppy(media / "Programs.st", {"PLAY.PRG": program.read_bytes(),
+                                         "OTHER.PRG": program.read_bytes()})
+    folder = media / "Games"
+    folder.mkdir()
+    shutil.copy(program, folder)
+    (media / "Games.gem").touch()
+    content = media / "Library.zst"
+    with zipfile.ZipFile(content, "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(media / "diskA.st", "Autre.st")
+        z.write(media / "Programs.st", "Programs.st")
+        z.writestr("Collection.m3u8", "\ufeff#EXTM3U\r\n#BOOTA:2\r\n#BOOTB:1\r\n#RES:med\r\n"
+                   "#AUTO:A:\\PLAY.PRG\r\nAutre.st | Autre\r\nPrograms.st | Démo\r\n")
+    assert c.load(content), c.messages
+    d = c.disk
+    assert d.get_num_images() == 2 and d.get_image_index() == 1 and not d.get_eject_state()
+    assert "B: Autre" in c.messages[0], c.messages
+    c.run(1200)
+    assert c.ram()[0x604:0x608] == marker, c.messages
+    assert c.frame[:2] == (640, 200), c.frame[:2]
+    state = c.save_state()
+    assert state and c.load_state(state) and d.get_image_index() == 1
+    c.lib.retro_unload_game()
+
+    content = media / "From GEMDOS.m3u8"
+    content.write_text("#BOOTA:0\n#BOOTB:1\n#AUTO:C:\\PLAY.PRG\nPrograms.st\nGames.gem\n")
+    assert c.load(content), c.messages
+    assert d.get_image_index() == d.get_num_images() == 1 and d.get_eject_state()
+    c.run(1200)
+    assert c.ram()[0x604:0x608] == marker, c.messages
+    assert "GEMDOS: Games" in c.messages[-1], c.messages
+    c.lib.retro_unload_game()
+    outside = media / "Outside.zip"
+    with zipfile.ZipFile(outside, "w") as z:
+        z.writestr("Outside.m3u", f"{media / 'Games.gem'}\n")
+    assert not c.load(outside), "an archived list mounted a GEMDOS folder outside the archive"
+    c.close()
+    return "ZST and UTF-8 M3U booted A:2, B:1 in ST medium; a second list started from GEMDOS with A empty"
+
+
+def case_shared_firmware(module, work):
+    """Le firmware system/tos.img déjà installé pour d'autres cœurs sert aussi à NeoST."""
+    from libretro_frontend import Core
+    system = work / "system"
+    system.mkdir()
+    shutil.copy(ROOT / "roms" / "etos192fr.img", system / "tos.img")
+    c = Core(module, system, work / "saves")
+    assert "system:tos.img" in c.option_defs["neost_tos"]
+    assert c.load(None), c.messages
+    assert "EmuTOS FR" in c.messages[0] and 50 < c.av[3] < 51, (c.messages, c.av)
+    c.run(30)
+    blob = c.save_state()
+    assert blob and c.load_state(blob)
+    c.close()
+    return "cold boot and state replay using only the frontend's existing system/tos.img"
+
+
+def case_embedded_firmware(module, work):
+    """Un module seul démarre chaque profil et écrit les mêmes états que la ROM externe."""
+    from libretro_frontend import Core
+    absent_system, absent_saves = work / "absent-system", work / "absent-saves"
+    models = (("st", "Atari ST", "etos192fr.img"), ("megast", "Mega ST", "etos192fr.img"),
+              ("ste", "Atari STE", "etos256fr.img"), ("megaste", "Mega STE", "etos256fr.img"),
+              ("tt", "Atari TT030", "etos512us.img"), ("falcon", "Atari Falcon030", "etos512us.img"))
+    for model, label, name in models:
+        c = Core(module, absent_system, absent_saves,
+                 {"neost_machine": model, "neost_clock": "fixed"})
+        assert c.load(None), c.messages
+        assert label in c.messages[0] and "(built-in)" in c.messages[0], c.messages
+        c.run(120)
+        state = c.save_state()
+        assert state and c.load_state(state), model
+        if model == "st":
+            c.pad[0] = {"L3"}
+            c.run(1)
+            c.pad[0].clear()
+            c.run(1)
+            assert osk_flags(c)[0], "the keyboard did not open with embedded firmware"
+        c.close()
+        if model in ("st", "ste", "falcon"):
+            external = work / model
+            (external / "neost").mkdir(parents=True)
+            shutil.copy(ROOT / "roms" / name, external / "neost" / name)
+            c = Core(module, external, absent_saves,
+                     {"neost_machine": model, "neost_clock": "fixed"})
+            assert c.load(None) and "(built-in)" not in c.messages[0], c.messages
+            assert c.load_state(state), model
+            c.close()
+    assert not absent_system.exists() and not absent_saves.exists()
+    return "ST, Mega ST, STE, Mega STE, TT and Falcon boot without system files; external ROMs resume embedded-ROM states"
+
+
+def case_reset_modes(module, work):
+    """Les succès voient la mémoire, que le reset chaud préserve et le reset froid efface."""
+    import ctypes as C
+    c, media = core(module, work)
+    assert c.load(media / "diskA.st")
+    ptr = c.lib.retro_get_memory_data(2)
+    assert c.achievements and c.memory_maps[-1] == (ptr, 1 << 20)
+    addr = 0x80000
+    c.set_option("neost_reset", "warm")
+    C.c_uint8.from_address(ptr + addr).value = 0xA5
+    c.lib.retro_reset()
+    assert c.ram()[addr] == 0xA5
+    c.set_option("neost_reset", "cold")
+    c.lib.retro_reset()
+    assert c.ram()[addr] == 0
+    c.close()
+    return "achievements get the ST-RAM map; warm boot retained RAM and cold boot cleared it"
+
+
+def case_playlist_empty_slot(module, work):
+    """Retirer le dernier disque sélectionné laisse le lecteur sans sélection."""
+    import ctypes as C
+    from libretro_frontend import Game
+    c, media = core(module, work)
+    assert c.load(media / "two.m3u")
+    d = c.disk
+    assert d.set_eject_state(True) and d.set_image_index(1)
+    bad = Game(str(media / "wrong.hd").encode(), None, 0, None)
+    assert not d.replace_image_index(1, C.byref(bad)), "hard disk accepted in the floppy playlist"
+    assert d.replace_image_index(1, None)
+    assert d.get_image_index() == d.get_num_images() == 1
+    assert d.set_eject_state(False)
+    saved = c.save_state()
+    assert saved and c.load_state(saved)
+    assert d.get_image_index() == 1 and not d.get_eject_state()
+    return "removing the selected last disk closes and restores an empty tray"
+
+
+def case_disk_control_drive_b(module, work):
+    """Les deux tiroirs et leurs sélections se reprennent indépendamment."""
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    assert c.load(media / "two.m3u")
+    d = c.disk
+    c.run(30)
+    assert d.get_image_index() == 0 and not d.get_eject_state()
+    c.set_option("neost_disk_control_drive", "b")
+    assert d.get_eject_state() and d.get_image_index() == 2
+    assert d.set_image_index(1) and d.set_eject_state(False)
+    both = c.save_state()
+    assert both and b"PDATS295.msa" in both
+    assert d.set_eject_state(True)
+    pending = c.save_state()
+    assert pending
+    assert d.set_image_index(0) and d.set_eject_state(False)
+    c.set_option("neost_disk_control_drive", "a")
+    assert d.get_image_index() == 2 and not d.get_eject_state(), "disk A was not moved to B"
+    assert c.load_state(pending)
+    assert d.get_image_index() == 0 and not d.get_eject_state(), "drive A lost its disk"
+    c.set_option("neost_disk_control_drive", "b")
+    assert d.get_image_index() == 1 and d.get_eject_state(), "drive B lost its pending selection"
+    assert c.load_state(both)
+    assert d.get_image_index() == 1 and not d.get_eject_state(), "drive B did not restore its mounted disk"
+    trailer = pending.rfind(b"LRB2\0")
+    assert trailer >= 0
+    legacy = pending[:trailer] + b"LRB1\0" + pending[trailer + 5:]
+    assert c.load_state(legacy)
+    assert d.get_image_index() == 1 and d.get_eject_state(), "LRB1 lost drive B's pending disk"
+    c.set_option("neost_disk_control_drive", "a")
+    assert d.get_image_index() == 0 and not d.get_eject_state()
+    c.close()
+    return "A and B switched independently; moving a disk ejects it from the other drive; both trays restore"
+
+
+def case_disk_control_pad_switch(module, work):
+    """Le bouton A/B est relu à son front, et le lecteur sélectionné survit à la reprise."""
+    opts = {"neost_drive_b": "next", "neost_p1_r2": "swap_disk_drives", "neost_clock": "fixed"}
+    c, media = core(module, work, opts)
+    assert c.load(media / "two.m3u")
+    d = c.disk
+    c.run(40)
+    assert d.get_image_index() == 0
+    c.pad[0] = {"R2"}
+    c.run(6)
+    assert d.get_image_index() == 1, "held toggle should switch only once"
+    selected_b = c.save_state()
+    c.pad[0].clear()
+    c.run(1)
+    c.pad[0] = {"R2"}
+    c.run(1)
+    assert d.get_image_index() == 0
+    assert c.load_state(selected_b)
+    c.run(4)
+    assert d.get_image_index() == 1, "restoring while held should preserve B"
+    c.set_option("neost_disk_control_drive", "b")
+    assert d.get_image_index() == 1
+    c.set_option("neost_disk_control_drive", "a")
+    assert d.get_image_index() == 0, "an explicit frontend drive change should win"
+    c.close()
+    return "pad toggles A/B once per press, rollback preserves the selected drive, and menu changes take precedence"
+
+
+def case_audio_sample_callback(module, work):
+    """Le rappel échantillon rend les mêmes paires PCM que le rappel par blocs."""
+    import ctypes as C
+    from array import array
+    from libretro_frontend import AUDIO, AUDIO_BATCH
+    c, media = core(module, work)
+    assert c.load(media / "diskA.st")
+    c.run(30)
+    state = c.save_state()
+    pcm = bytearray()
+
+    @AUDIO_BATCH
+    def batch(data, frames):
+        pcm.extend(C.string_at(data, frames * 4))
+        return frames
+
+    c.lib.retro_set_audio_sample_batch(batch)
+    c.run(5)
+    assert pcm and c.load_state(state)
+    samples = array("h")
+
+    @AUDIO
+    def sample(left, right):
+        samples.extend((left, right))
+
+    c.lib.retro_set_audio_sample(sample)
+    c.lib.retro_set_audio_sample_batch(AUDIO_BATCH())
+    c.run(5)
+    assert samples.tobytes() == pcm
+    return f"{len(samples) // 2} stereo frames identical through either audio callback"
+
+
+def case_video_formats(module, work):
+    """Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans duplication."""
+    import ctypes as C
+    from array import array
+    from libretro_frontend import Core, ENV
+
+    class VideoCore(Core):
+        accepted = 1
+
+        def _env(self, cmd, data):
+            if cmd == ENV["SET_PIXEL_FORMAT"]:
+                return C.cast(data, C.POINTER(C.c_int))[0] == self.accepted
+            if cmd == ENV["GET_CAN_DUPE"]:
+                return False
+            return super()._env(cmd, data)
+
+        def _video(self, data, width, height, pitch):
+            step = 4 if self.accepted == 1 else 2
+            assert pitch >= width * step
+            self.frame = (width, height, b"".join(
+                C.string_at(data + y * pitch, width * step) for y in range(height)))
+
+    system, saves, media = sandbox(work)
+    c = VideoCore(module, system, str(saves), {"neost_clock": "fixed"})
+
+    def frames(fmt):
+        c.accepted = fmt
+        assert c.load(media / "diskA.st")
+        c.av_enable = 3
+        c.pad[0].clear()
+        c.run(120)
+        c.pad[0] = {"L3"}
+        c.run(1)
+        c.pad[0].clear()
+        c.run(1)
+        visible = c.frame
+        c.av_enable = 0
+        c.run(1)
+        hidden = c.frame
+        c.lib.retro_unload_game()
+        return visible, hidden
+
+    normal = frames(1)
+    for fmt in (2, None):
+        fallback = frames(fmt)    # None : le frontend refuse les deux négociations
+        for (w, h, raw), (fw, fh, actual) in zip(normal, fallback):
+            assert (fw, fh) == (w, h)
+            green_bits = 6 if fmt == 2 else 5
+            pixels = array("I", raw)
+            expected = array("H", (((p >> 19) & 31) << (green_bits + 5)
+                                   | ((p >> (16 - green_bits)) & ((1 << green_bits) - 1)) << 5
+                                   | (p >> 3) & 31 for p in pixels))
+            assert actual == expected.tobytes()
+    return "RGB565 and default 0RGB1555 match quantized XRGB8888 on shown and hidden frames"
+
+
+def case_state_bounded_output(module, work):
+    """Le sérialiseur refuse un tampon court sans écrire au-delà de sa capacité."""
+    import ctypes as C
+    c, media = core(module, work)
+    assert c.load(media / "diskA.st")
+    c.run(20)
+    small = 64 * 1024
+    sentinel = b"\x91" * 64
+    buf = C.create_string_buffer(bytes(small) + sentinel)
+    assert not c.lib.retro_serialize(buf, small)
+    assert buf.raw[small:small + len(sentinel)] == sentinel
+    state = c.save_state()
+    assert state and c.load_state(state)
+    return "short frontend buffer rejected, guard bytes intact, full state reloaded"
+
+
 def case_state_replay(module, work):
     """Un état repris rejoue à l'identique (exécution anticipée, retour arrière, réseau)."""
     c, media = core(module, work)
@@ -778,7 +1082,7 @@ def case_blitter_ste(module, work):
 def case_blitter_megast_fallback(module, work):
     """Sans TOS pour STE dans le dossier système (EmuTOS 192 Ko seul), une faute du
     blitter redémarre en Mega ST, qui le porte aussi, au lieu d'échouer."""
-    c, media = core(module, work)
+    c, media = core(module, work, {"neost_embedded_tos": "disabled"})
     for t in ("etos256us.img", "etos256fr.img"):
         (work / "system" / "neost" / t).unlink()
     write_prg(media / "BLIT.PRG", SUPER + READ_BLITTER + LOOP)
@@ -1113,6 +1417,61 @@ def case_hard_disk_state(module, work):
     return f"state {len(after)} bytes; write undone by an earlier state, carried to another player"
 
 
+def case_hard_disks_write_back(module, work):
+    """Une cible sans copie privée ne change pas la persistance des autres cibles ACSI."""
+    pattern = (b"NEOST-PRIVATE-TARGET" * 27)[:512]
+    sector = (2 + 1000) * 512
+    for fallback in ("Data.hd", "Boot.hd"):
+        session = work / fallback
+        session.mkdir()
+        c, media = core(module, session)
+        write_prg(media / "HDW.PRG", hd_writer_prg(pattern))
+        boot = media / "Boot.hd"
+        write_hard_disk(boot, {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
+        write_hard_disk(media / "Data.hd", {"DATA.TXT": b"data"})
+        (media / "disks.m3u").write_text("Boot.hd\nData.hd\n")
+        copies = session / "saves" / "neost" / "harddisks" / "by-image"
+        copies.mkdir(parents=True)
+        (copies / fallback).touch()   # empêche de créer le répertoire de cette seule image
+        assert c.load(media / "disks.m3u"), c.messages
+        c.run(1500)
+        assert pattern in c.ram(), "the guest did not read its write back"
+        c.close()
+        assert boot.read_bytes()[sector:sector + 512] == bytes(512), "original image changed"
+        if fallback == "Data.hd":
+            copy, = (copies / "Boot.hd").glob("img-*/img-*.hd")
+            assert copy.read_bytes()[sector:sector + 512] == pattern, "write lost on the private copy"
+    return "a target without a private copy keeps writes in memory without disabling persistence on another target"
+
+
+def case_zip_hard_disk_state(module, work):
+    """Un disque dur zippé garde une base commune quand sa copie reçoit les écritures."""
+    import zipfile
+    c, media = core(module, work)
+    pattern = (b"NEOST-ZIPPED-HARD-DISK" * 25)[:512]
+    write_prg(media / "HDW.PRG", hd_writer_prg(pattern))
+    write_hard_disk(media / "Boot.hd", {"AUTO/HDW.PRG": (media / "HDW.PRG").read_bytes()})
+    content = media / "Hard disk.zip"
+    with zipfile.ZipFile(content, "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(media / "Boot.hd", "Boot.hd")
+    assert c.load(content), c.messages
+    before = c.save_state()
+    assert before
+    c.run(1500)
+    assert pattern in c.ram()
+    c.lib.retro_unload_game()
+    saves = work / "saves" / "neost"
+    extracted, = (saves / "archives").glob("img-*/*/Boot.hd")
+    copy, = (saves / "harddisks").glob("by-image/Boot.hd/img-*/img-*.hd")
+    assert extracted.read_bytes() == (media / "Boot.hd").read_bytes()
+    assert pattern in copy.read_bytes()
+    assert c.load(content)
+    assert c.load_state(before), "earlier state refused after saving over the archive's disk"
+    c.close()
+    assert copy.read_bytes() == extracted.read_bytes()
+    return "archive kept as the disk base; a state from before the write restored the private copy"
+
+
 # C:\AUTO\DRV.PRG : Drvmap() (BIOS 10) rangé en $600, puis « DRV! » en $604. Le banc lit
 # la RAM : C: (bit 2) et D: (bit 3) montés par EmuTOS depuis les disques durs.
 DRVMAP_PRG = (SUPER + [0x3F3C, 0x000A, 0x4E4D, 0x548F,          # Drvmap()
@@ -1124,6 +1483,83 @@ def drvmap(c):
     ram = c.ram()
     import struct
     return struct.unpack(">I", ram[0x600:0x604])[0] if ram[0x604:0x608] == b"DRV!" else None
+
+
+def case_installed_hard_disks(module, work):
+    """Deux images configurées, protection réelle du BIOS et copie privée persistante."""
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    disks = system / "neost" / "harddisks"
+    disks.mkdir()
+    pattern = (b"NEOST INSTALLED DISK" * 27)[:512]
+    head = SUPER + [0x3F3C, 2, 0x3F3C, 1000, 0x3F3C, 1, 0x487A]
+    tail = [0x3F3C, 1, 0x3F3C, 4, 0x4E4D, 0x4FEF, 14] + DRVMAP_PRG[len(SUPER):]
+    words = head + [2 * (1 + len(tail))] + tail + list(struct.unpack(">256H", pattern))
+    prg = media / "CHECK.PRG"
+    write_prg(prg, words)
+    boot = disks / "Work.ahd"
+    other = disks / "Data.hd"
+    write_hard_disk(boot, {"AUTO/CHECK.PRG": prg.read_bytes()})
+    write_hard_disk(other, {"DATA.TXT": b"data"})
+    (disks / "ignored.txt").touch()
+    opts = {"neost_system_disk_1": boot.name, "neost_system_disk_2": other.name,
+            "neost_system_disk_access": "protected", "neost_clock": "fixed"}
+    c = Core(module, system, saves, opts)
+    assert c.option_defs["neost_system_disk_1"] == ["none", other.name, boot.name]
+    source = boot.read_bytes()
+    far = (2 + 1000) * 512
+    for mode in ("protected", "auto"):
+        c.set_option("neost_system_disk_access", mode)
+        assert c.load(media / "diskA.st"), c.messages
+        assert "Work.ahd" in c.messages[-1] and "Data.hd (ID 1)" in c.messages[-1], c.messages
+        c.run(1500)
+        mounted = drvmap(c)
+        assert mounted is not None and mounted & 0xC == 0xC, c.messages
+        state = c.save_state()
+        assert state and c.load_state(state)
+        c.lib.retro_unload_game()
+        copy, = (saves / "neost" / "harddisks" / "by-image" / boot.name).glob("img-*/img-*.ahd")
+        assert copy.read_bytes()[far:far + 512] == (pattern if mode == "auto" else source[far:far + 512]), mode
+        assert boot.read_bytes() == source
+    c.set_option("neost_system_disk_2", boot.name)
+    assert not c.load(media / "diskA.st") and "selected twice" in c.messages[-1], c.messages
+    override = media / "Override.hd"
+    write_prg(prg, DRVMAP_PRG)
+    write_hard_disk(override, {"AUTO/CHECK.PRG": prg.read_bytes()})
+    assert c.load(override), c.messages
+    c.run(1500)
+    assert drvmap(c) & 0xC == 4, "content hard disk should take precedence over both installed disks"
+    c.close()
+    return "two configured disks coexist with floppies; protected writes leave the copy intact, writable copies persist, and content overrides them"
+
+
+def case_installed_gemdos(module, work):
+    """Un dossier installé est protégé par défaut, inscriptible sur option."""
+    from libretro_frontend import Core
+    system, saves, media = sandbox(work)
+    folder = system / "neost" / "harddisks" / "Workspace"
+    folder.mkdir(parents=True)
+    tail = [0x4267, 0x2F08, 0x3F3C, 0x003C, 0x4E41, 0x508F, 0x21C0, 0x0608,
+            0x21FC, 0x4346, 0x494C, 0x0604] + LOOP
+    name = b"C:\\WITNESS.TXT\0\0"
+    words = SUPER + [0x41FA, 2 * (1 + len(tail))] + tail + list(struct.unpack(">8H", name))
+    write_prg(folder / "MAKE.PRG", words)
+    content = media / "work.m3u8"
+    content.write_text("#BOOTA:0\n#AUTO:C:\\MAKE.PRG\ndiskA.st\n")
+    c = Core(module, system, saves, {"neost_system_disk_1": folder.name})
+    assert folder.name in c.option_defs["neost_system_disk_1"]
+    for mode in ("auto", "writable"):
+        c.set_option("neost_system_disk_access", mode)
+        assert c.load(content) and "GEMDOS: Workspace" in c.messages[-1], c.messages
+        c.run(1500)
+        ram = c.ram()
+        assert ram[0x604:0x608] == b"CFIL", c.messages
+        status, = struct.unpack(">i", ram[0x608:0x60C])
+        assert (status == -13) if mode == "auto" else (status >= 0), (mode, status)
+        c.lib.retro_unload_game()
+        assert (folder / "WITNESS.TXT").exists() == (mode == "writable")
+    c.close()
+    return "installed GEMDOS folder rejects Fcreate by default and writes through after explicit opt-in"
 
 
 def emutos512_core(module, work, machine, options=None):
@@ -1254,27 +1690,32 @@ def case_falcon_ide_order(module, work):
 
 
 def case_cdrom_iso(module, work):
-    """`.iso` : lecteur de CD-ROM SCSI sur l'ID 6. Seule, l'image demande le Falcon030 ; dans
-    une liste .m3u avec un disque `.scsi`, la machine est celle du disque (TT030), le disque
-    dur sur l'ID 0. L'état se reprend avec le lecteur. Un ST imposé refuse l'image."""
+    """CD seul, avec deux disques SCSI sur TT, ou sur ATAPI derrière un IDE Falcon."""
     from run_cdrom import iso_image, WITNESS
     iso, _ = iso_image(WITNESS + bytes(2000))
     seen = []
-    for name, machine in (("alone", "auto"), ("list", "auto"), ("st", "st")):
+    for name, machine in (("alone", "auto"), ("tt", "auto"), ("falcon", "auto"), ("st", "st")):
         w = work / name
         w.mkdir()
         if machine == "st":
             c, media = core(module, w, {"neost_machine": "st"})
         else:
-            c, media = emutos512_core(module, w, machine)
+            c, media = emutos512_core(module, w, machine, {"neost_cd_drive": "ide"} if name == "falcon" else None)
         if c is None:
             return "skipped: roms/etos512us.img absent"
         (media / "Disc.iso").write_bytes(iso)
         content = media / "Disc.iso"
-        if name == "list":
-            write_hard_disk(media / "Boot.scsi", {"DATA.TXT": b"data\r\n"})
-            content = media / "tt.m3u"
-            content.write_text("Boot.scsi\nDisc.iso\n")
+        if name in ("tt", "falcon"):
+            prg = media / "CHECK.PRG"
+            write_prg(prg, DRVMAP_PRG)
+            hd = "Boot.scsi" if name == "tt" else "Boot.ide"
+            write_hard_disk(media / hd, {"AUTO/CHECK.PRG": prg.read_bytes()})
+            content = media / "Hard disk and CD.m3u"
+            if name == "tt":
+                write_hard_disk(media / "Data.scsi", {"DATA.TXT": b"data\r\n"})
+                content.write_text(f"{hd}\nData.scsi\nDisc.iso\n")
+            else:
+                content.write_text(f"{hd}\nDisc.iso\n")
         if name == "st":
             assert not c.load(content), "an Atari ST accepted a CD-ROM image"
             assert any("TT030 or Falcon030" in m for m in c.messages), c.messages
@@ -1283,11 +1724,17 @@ def case_cdrom_iso(module, work):
             continue
         assert c.load(content), c.messages
         msg = c.messages[0]
-        want = "Falcon030" if name == "alone" else "TT030"
-        assert want in msg and "CD-ROM Disc.iso (SCSI ID 6)" in msg, msg
-        if name == "list":
-            assert "SCSI hard disk Boot.scsi" in msg, msg
-        c.run(300)
+        want = "TT030" if name == "tt" else "Falcon030"
+        cd_port = "IDE slave, ATAPI" if name == "falcon" else "SCSI ID 6"
+        assert want in msg and f"CD-ROM Disc.iso ({cd_port})" in msg, msg
+        if name == "tt":
+            assert "SCSI hard disk Boot.scsi" in msg and "SCSI hard disk Data.scsi (ID 1)" in msg, msg
+        if name in ("tt", "falcon"):
+            c.run(1500)
+            mask = drvmap(c)
+            assert mask is not None and mask & 0xC == (0xC if name == "tt" else 4), (name, mask)
+        else:
+            c.run(300)
         blob = c.save_state()
         assert blob and c.load_state(blob), "state with a CD-ROM drive refused"
         c.close()
@@ -1316,7 +1763,7 @@ def case_cdrom_disc_control(module, work):
         (media / "Disc1.cue").write_text('FILE "data.iso" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n'
                                          'FILE "audio.bin" BINARY\n  TRACK 02 AUDIO\n    INDEX 01 00:00:00\n')
         (media / "Disc2.iso").write_bytes(iso)
-        (media / "game.m3u").write_text("Disc1.cue\nDisc2.iso\n")
+        (media / "game.m3u").write_text("Disc1.cue\n  Disc2.iso | Data Disc\n")
         assert c.load(media / "game.m3u"), c.messages
         msg = c.messages[0]
         where = "(IDE master, ATAPI)" if name == "ide" else "(SCSI ID 6)"
@@ -1325,16 +1772,71 @@ def case_cdrom_disc_control(module, work):
         assert d.get_num_images() == 2 and d.get_image_index() == 0 and not d.get_eject_state(), \
             f"{d.get_num_images()} images, index {d.get_image_index()}, ejected {d.get_eject_state()}"
         out = C.create_string_buffer(64)
-        assert d.get_image_label(1, out, 64) and out.value == b"CD-ROM: Disc2.iso", out.value
+        assert d.get_image_label(1, out, 64) and out.value == b"CD-ROM: Data Disc", out.value
         c.run(200)
         first = c.save_state()
-        assert d.set_eject_state(True) and d.set_image_index(1) and d.set_eject_state(False), "disc change refused"
+        assert d.set_eject_state(True)
+        empty = c.save_state()
+        assert empty and empty != first
+        assert d.set_image_index(1) and d.set_eject_state(False), "disc change refused"
         c.run(20)
+        assert c.load_state(empty), "state with empty CD drive refused after insertion"
+        assert d.get_eject_state() and d.get_image_index() == 0
         assert c.load_state(first), "state taken with the first disc refused after the change"
         assert d.get_image_index() == 0, f"index {d.get_image_index()} after the reload"
         c.close()
         seen.append(f"{name}: {msg}")
     return " | ".join(seen) + " | disc changed, earlier state reloaded with its disc"
+
+
+def case_falcon_cd_audio_in(module, work):
+    """Une piste CD lue par le 68030, d'abord via Audio In, puis via le micro."""
+    import zipfile
+    from run_cdrom import (BASE, WITNESS, audio_body, audio_commands, audio_track,
+                           iso_image, judge_audio, scsi_cart)
+    c, media = emutos512_core(module, work, "auto", {"neost_cd_audio": "audioin"})
+    if c is None:
+        return "skipped: roms/etos512us.img absent"
+    assert "audioin" in c.option_defs["neost_cd_audio"]
+    iso, _ = iso_image(WITNESS + bytes(2000))
+    blocks = len(iso) // 2048
+    cmds = audio_commands(blocks)
+
+    def psg_adc(a):
+        a.byte(0x8938, 3)
+        a.byte(0x8921, 3)
+
+    code = scsi_cart(cmds, 6, True, audio_body(cmds), psg_adc)[4:]
+    write_prg(media / "PLAY.PRG", SUPER + list(struct.unpack(f">{len(code) // 2}H", code)))
+    write_floppy(media / "Boot.st", {"PLAY.PRG": (media / "PLAY.PRG").read_bytes()})
+    cue = ('FILE "data.iso" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n'
+           'FILE "audio.bin" BINARY\n  TRACK 02 AUDIO\n    INDEX 01 00:00:00\n')
+    content = media / "Audio test (STE).zip"
+    with zipfile.ZipFile(content, "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(media / "Boot.st", "Boot.st")
+        z.writestr("CD/data.iso", iso)
+        z.writestr("CD/audio.bin", audio_track(in_phase=True))
+        z.writestr("CD/Album.cue", cue)
+        z.writestr("CD/Play.m3u", "../Boot.st\nAlbum.cue | Test album\n")
+    assert c.load(content), c.messages
+    assert "Falcon030" in c.messages[0] and "Album.cue" in c.messages[0], c.messages
+    assert c.disk.get_num_images() == 2
+    c.measure_audio = True
+    for _ in range(120):
+        c.audio_energy = 0
+        c.run(15)
+        if c.audio_energy > 5_000_000:
+            break
+    assert c.audio_energy > 5_000_000, "no CD signal through Audio In at content load"
+    loud = c.audio_energy
+    c.set_option("neost_cd_audio", "mic")
+    c.audio_energy = 0
+    c.run(15)
+    assert c.audio_energy < loud / 10, "microphone signal leaked into the PSG input"
+    c.run(160)
+    errors = judge_audio(c.ram()[BASE:], iso, blocks, False)
+    assert not errors, errors
+    return "zipped mixed-mode CD played through Falcon Audio In; switching to microphone silenced the PSG input"
 
 
 def case_touch_pointer(module, work):
@@ -1740,6 +2242,39 @@ def osk_core(module, work, options=None):
     c.run(900)
     assert osk_typed(c) == b"", osk_typed(c)
     return c
+
+
+def case_osk_one_shot(module, work):
+    """La sélection seule est en pause et la frappe se ferme sans se répéter."""
+    c = osk_core(module, work, {"neost_p1_r3": "osk_one_shot"})
+    c.pad[0] = {"R3"}
+    c.run(1)
+    c.pad[0].clear()
+    before = c.save_state()
+    assert before and osk_flags(c)[0]
+    c.run(15)
+    assert osk_parts(c.save_state())[0] == osk_parts(before)[0], "selection did not pause the Atari"
+
+    c.pad[0] = {"Y"}
+    c.run(1)
+    pulse = c.save_state()
+    assert pulse and not osk_flags(c)[0], "the keyboard did not close on the key"
+    c.run(70)
+    assert osk_typed(c) == b" ", "the key repeated while the pad remained held"
+    direct = osk_parts(c.save_state())[0]
+    assert c.load_state(pulse)
+    c.run(70)
+    assert osk_parts(c.save_state())[0] == direct, "the release did not replay"
+
+    c.pad[0].clear()
+    c.run(1)
+    assert c.load_state(before)
+    c.run(1)
+    c.pad[0] = {"SELECT"}
+    c.run(1)
+    assert not osk_flags(c)[0] and osk_typed(c) == b"", "cancel sent a key"
+    c.close()
+    return "a single key during a paused selection, deterministic release, and cancel leaves the program untouched"
 
 
 def osk_script():
@@ -2636,6 +3171,50 @@ def case_floppy_writes_toggle(module, work):
         assert got[1439 * 512:1440 * 512] == p1 and got[1438 * 512:1439 * 512] == p2, f"drive {dev}: copy incomplete"
         assert got[1440 * 512 - 512 * 3:1440 * 512 - 1024] == bytes(512)
     return "discarded then saved: whole disk in the private copy, drives A and B"
+
+
+def case_ctr_floppy(module, work):
+    """La disquette CT Raw passe par le chargement, Disc Control et les états."""
+    import zipfile
+    from zlib import crc32
+
+    def record(tag, body=b""):
+        head = tag + struct.pack(">I", 12 + len(body))
+        return head + struct.pack(">I", crc32(head + bytes(4) + body)) + body
+
+    def pack(decoded, encoded):
+        head = struct.pack(">4s4I", b"PACK", len(decoded), crc32(decoded), len(encoded), crc32(encoded))
+        return head + struct.pack(">I", crc32(head + bytes(4))) + encoded
+
+    track = b"\x92\x54" * 6250
+    timing = pack(struct.pack(">I", 250), b"\xfa\0")
+    flux = pack(track, struct.pack(">BH", 1, len(track)) + track)
+    raw = struct.pack(">2I", len(timing), len(flux)) + timing + flux
+    image = (record(b"CAPS") + record(b"DATA", struct.pack(">4I", len(raw), len(raw) * 8, 0, 1))
+             + raw + record(b"TRCK", struct.pack(">4I", 0, 0, 0, 1)))
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    plain = media / "Track.ctr"
+    plain.write_bytes(image)
+    assert c.load(plain), c.messages
+    c.run(40)
+    first = c.save_state()
+    assert first and c.load_state(first)
+    c.lib.retro_unload_game()
+    with zipfile.ZipFile(media / "Track.zip", "w") as archive:
+        archive.writestr("Track.ctr", image)
+    playlist = media / "Raw.m3u"
+    playlist.write_text("diskA.st\nTrack.zip | CT Raw\n")
+    assert c.load(playlist), c.messages
+    assert c.disk.set_eject_state(True) and c.disk.set_image_index(1) and c.disk.set_eject_state(False)
+    second = c.save_state()
+    assert c.disk.set_eject_state(True) and c.load_state(second)
+    assert c.disk.get_image_index() == 1 and not c.disk.get_eject_state()
+    broken = media / "Broken.ctr"
+    broken.write_bytes(image[:-1])
+    c.lib.retro_unload_game()
+    assert not c.load(broken), "truncated CT Raw image was mounted"
+    c.close()
+    return "CT Raw mounted directly and from a zipped playlist entry; states restore it and truncated images are refused"
 
 
 def case_archive_as_disk(module, work):

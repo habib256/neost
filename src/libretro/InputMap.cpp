@@ -75,9 +75,11 @@ const ActionDef kActions[] = {
     {"mouse_l", "Mouse left button", "Bouton gauche de la souris", Act::MouseL, 0},
     {"mouse_r", "Mouse right button", "Bouton droit de la souris", Act::MouseR, 0},
     {"osk", "Virtual keyboard", "Clavier virtuel", Act::Osk, 0},
+    {"osk_one_shot", "Virtual keyboard (one key)", "Clavier virtuel (une touche)", Act::OskOneShot, 0},
     {"help", "Help screen", "Écran d'aide", Act::Help, 0},
     {"next_disk", "Next disk", "Disquette suivante", Act::NextDisk, 0},
     {"prev_disk", "Previous disk", "Disquette précédente", Act::PrevDisk, 0},
+    {"swap_disk_drives", "Select drive A/B", "Sélectionner le lecteur A/B", Act::SwapDiskDrives, 0},
     {"swap_ports", "Swap joystick ports", "Échanger les ports joystick", Act::SwapPorts, 0},
     {"turbo", "Fast forward (hold)", "Avance rapide (tenir)", Act::Turbo, 0},
     {"key_space", "Space", "Espace", Act::Key, 0x39},
@@ -691,9 +693,11 @@ Frame step(const PadState pads[kPorts]) {
             // Joueur 1 : bascules prises sur la manette brute (oskBindings), le clavier
             // ouvert ne lui laissant rien ; joueur 2 : ici, sur ses propres fronts.
             case Act::Osk: if (p != 0) f.actions |= kActOsk; break;
+            case Act::OskOneShot: if (p != 0) f.actions |= kActOskOneShot; break;
             case Act::Help: if (p != 0) f.actions |= kActHelp; break;
             case Act::NextDisk: f.actions |= kActNextDisk; break;
             case Act::PrevDisk: f.actions |= kActPrevDisk; break;
+            case Act::SwapDiskDrives: f.actions |= kActSwapDiskDrives; break;
             case Act::SwapPorts: f.actions |= kActSwapPorts; break;
             default: break;
             }
@@ -786,6 +790,7 @@ Frame step(const PadState pads[kPorts]) {
         f.mouseDy += stickToMouse(pads[0].ry);
     }
     if (f.actions & kActOsk) neost::lr::oskToggle();
+    if (f.actions & kActOskOneShot) neost::lr::oskOneShotToggle();
     if (f.actions & kActHelp) neost::lr::helpToggle();
     return f;
 }
@@ -803,7 +808,7 @@ void oskBindings(uint32_t raw0, bool uiWasOpen, bool uiChanged) {
         (1u << RETRO_DEVICE_ID_JOYPAD_SELECT) | (1u << RETRO_DEVICE_ID_JOYPAD_UP) |
         (1u << RETRO_DEVICE_ID_JOYPAD_DOWN) | (1u << RETRO_DEVICE_ID_JOYPAD_LEFT) |
         (1u << RETRO_DEVICE_ID_JOYPAD_RIGHT);
-    bool osk = false, help = false;
+    bool osk = false, help = false, oneShot = false;
     for (unsigned i = 0; i < kBindButtons; ++i) {
         const uint32_t bit = 1u << kButtons[i].id;
         if (!(pressed & bit) || (uiWasOpen && (kOwned & bit))) continue;
@@ -811,9 +816,11 @@ void oskBindings(uint32_t raw0, bool uiWasOpen, bool uiChanged) {
         if (i == kL3 && l3IsDefaultOsk()) continue;
         const Act a = resolvedBind(0, i).act;
         osk ^= a == Act::Osk;
+        oneShot ^= a == Act::OskOneShot;
         help ^= a == Act::Help;
     }
     if (osk) neost::lr::oskToggle();
+    if (oneShot) neost::lr::oskOneShotToggle();
     if (help) neost::lr::helpToggle();
 }
 

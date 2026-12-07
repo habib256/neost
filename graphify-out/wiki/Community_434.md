@@ -1,29 +1,31 @@
 # Community 434
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **RuntimeOptions** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **midiIn** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseSpeed** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
+- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
+- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
+- **dev** (1 connections) — `src/io/GemdosContent.hpp`
+- **ino** (1 connections) — `src/io/GemdosContent.hpp`
+- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
+- **ok** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 492](Community_492.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,29 +1,37 @@
 # Community 502
 
-> 6 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
-- **act** (1 connections) — `src/libretro/InputMap.cpp`
-- **arg** (1 connections) — `src/libretro/InputMap.cpp`
-- **en** (1 connections) — `src/libretro/InputMap.cpp`
-- **fr** (1 connections) — `src/libretro/InputMap.cpp`
-- **value** (1 connections) — `src/libretro/InputMap.cpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **quartzInfo()** (4 connections) — `src/core/Pacing.hpp`
+- **parseQuartz()** (3 connections) — `src/core/Pacing.hpp`
+- **setQuartzGlobal()** (3 connections) — `src/core/Pacing.hpp`
+- **quartz()** (2 connections) — `src/core/Pacing.hpp`
+- **Pal** (1 connections) — `src/core/Pacing.hpp`
+- **Q32042** (1 connections) — `src/core/Pacing.hpp`
+- **Q32216** (1 connections) — `src/core/Pacing.hpp`
+- **busHz** (1 connections) — `src/core/Pacing.hpp`
+- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
+- **label** (1 connections) — `src/core/Pacing.hpp`
+- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
+- **name** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 538](Community_538.md) (1 shared connections)
-- [Community 529](Community_529.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

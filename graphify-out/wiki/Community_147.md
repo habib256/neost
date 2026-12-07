@@ -1,67 +1,56 @@
 # Community 147
 
-> 56 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **time** (19 connections)
-- **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
-- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
-- **run_tt_probes.py** (15 connections) — `tools/run_tt_probes.py`
-- **socket** (15 connections)
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
-- **modem_check()** (10 connections) — `tools/run_tt_serial.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **make_tt_ram_probe.py** (9 connections) — `tools/make_tt_ram_probe.py`
-- **threading** (9 connections)
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **main()** (8 connections) — `tools/run_tt_lan.py`
-- **check()** (8 connections) — `tools/run_tt_probes.py`
-- **write_boot_rom()** (8 connections) — `tools/run_tt_probes.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **main()** (7 connections) — `tools/run_tt_serial.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **decode()** (6 connections) — `tools/make_tt_ram_probe.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **main()** (5 connections) — `tools/make_sting_test.py`
-- **handle()** (5 connections) — `tools/net_gateway80.py`
-- **features()** (5 connections) — `tools/run_closure_intro_guard.py`
-- *... and 31 more nodes in this community*
+- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
+- **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
+- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.setScheduler()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
+- **Scheduler** (2 connections)
+- **Blitter** (2 connections)
+- **Bus** (2 connections)
+- **Cpu68k** (2 connections)
+- **Scheduler** (2 connections)
+- **Mfp** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (20 shared connections)
-- [Community 3](Community_3.md) (18 shared connections)
-- [Community 204](Community_204.md) (17 shared connections)
-- [Community 18](Community_18.md) (11 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 191](Community_191.md) (7 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 372](Community_372.md) (5 shared connections)
-- [Community 291](Community_291.md) (4 shared connections)
-- [Community 151](Community_151.md) (3 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 37](Community_37.md) (6 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 383](Community_383.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_sting_test.py`
-- `tools/make_tt_ram_probe.py`
-- `tools/net_gateway80.py`
-- `tools/net_localdns.py`
-- `tools/run_closure_intro_guard.py`
-- `tools/run_nat_sting.py`
-- `tools/run_tt_lan.py`
-- `tools/run_tt_probes.py`
-- `tools/run_tt_serial.py`
+- `src/core/Cpu68k.hpp`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 193 (96%)
-- INFERRED: 7 (4%)
+- EXTRACTED: 40 (77%)
+- INFERRED: 12 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

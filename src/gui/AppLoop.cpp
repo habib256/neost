@@ -2402,7 +2402,7 @@ static void handleDrops(App& A, Frame& F) {
             if (fs::is_directory(d, ec)) { reqMountGemdos = d; continue; }
             std::string ext = fs::path(d).extension().string();
             for (auto& ch : ext) ch = (char)std::tolower((unsigned char)ch);
-            if (ext == ".st" || ext == ".msa" || ext == ".dim" || ext == ".stx" || ext == ".ipf") {
+            if (neost::romprobe::isFloppyImageExtension(ext)) {
                 addFloppy(d);
             } else if (neost::archive::isArchiveName(d)) {
                 // Archive : ses disquettes, extraites une fois, comme si on les avait

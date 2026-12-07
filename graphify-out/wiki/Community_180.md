@@ -1,17 +1,20 @@
 # Community 180
 
-> 23 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
 - **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
+- **.onVbl()** (6 connections) — `src/io/Fdc.hpp`
 - **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
 - **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
 - **.data()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.advance()** (4 connections) — `tests/fdc_media_change_logic.cpp`
 - **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
 - **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
 - **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_media_change_logic.cpp`
 - **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
 - **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
 - **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
@@ -26,24 +29,28 @@
 - **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
 - **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
 - **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 99](Community_99.md) (5 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 39](Community_39.md) (7 shared connections)
+- [Community 281](Community_281.md) (5 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/Fdc.hpp`
 - `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (79%)
-- INFERRED: 9 (21%)
+- EXTRACTED: 36 (69%)
+- INFERRED: 16 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

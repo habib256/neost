@@ -1,37 +1,50 @@
 # Community 610
 
-> 13 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **IpfImage.cpp** (23 connections) — `src/io/IpfImage.cpp`
-- **vector** (14 connections)
-- **toStx()** (12 connections) — `src/io/IpfImage.cpp`
+- **IpfImage.cpp** (30 connections) — `src/io/IpfImage.cpp`
+- **vector** (18 connections)
+- **toStx()** (15 connections) — `src/io/IpfImage.cpp`
+- **size_t** (9 connections)
+- **Pack** (8 connections) — `src/io/IpfImage.cpp`
+- **decode()** (8 connections) — `src/io/IpfImage.cpp`
+- **decodeCtRawTrack()** (8 connections) — `src/io/IpfImage.cpp`
 - **findSectors()** (8 connections) — `src/io/IpfImage.cpp`
-- **decode()** (6 connections) — `src/io/IpfImage.cpp`
-- **readDataField()** (6 connections) — `src/io/IpfImage.cpp`
+- **readDataField()** (7 connections) — `src/io/IpfImage.cpp`
+- **crc32()** (6 connections) — `src/io/IpfImage.cpp`
+- **decodeRevolutions()** (6 connections) — `src/io/IpfImage.cpp`
+- **expandCapture()** (6 connections) — `src/io/IpfImage.cpp`
+- **decodeDensity()** (5 connections) — `src/io/IpfImage.cpp`
+- **maskShortCaptureGaps()** (5 connections) — `src/io/IpfImage.cpp`
+- **.read()** (4 connections) — `src/io/IpfImage.cpp`
 - **crc16Ccitt()** (4 connections) — `src/io/IpfImage.cpp`
 - **put16le()** (4 connections) — `src/io/IpfImage.cpp`
 - **put32le()** (4 connections) — `src/io/IpfImage.cpp`
 - **readTrackDump()** (4 connections) — `src/io/IpfImage.cpp`
 - **set32le()** (4 connections) — `src/io/IpfImage.cpp`
-- **isIpf()** (3 connections) — `src/io/IpfImage.cpp`
+- **hasCapsHeader()** (3 connections) — `src/io/IpfImage.cpp`
+- **size** (3 connections) — `src/io/IpfImage.cpp`
 - **string** (2 connections)
+- **begin** (1 connections) — `src/io/IpfImage.cpp`
+- **crc** (1 connections) — `src/io/IpfImage.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 361](Community_361.md) (8 shared connections)
-- [Community 143](Community_143.md) (5 shared connections)
-- [Community 366](Community_366.md) (4 shared connections)
-- [Community 373](Community_373.md) (4 shared connections)
-- [Community 426](Community_426.md) (3 shared connections)
+- [Community 361](Community_361.md) (12 shared connections)
+- [Community 426](Community_426.md) (11 shared connections)
+- [Community 366](Community_366.md) (5 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
 - [Community 377](Community_377.md) (3 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 129](Community_129.md) (3 shared connections)
+- [Community 238](Community_238.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
 - [Community 444](Community_444.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 317](Community_317.md) (1 shared connections)
+- [Community 267](Community_267.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 64 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 107 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

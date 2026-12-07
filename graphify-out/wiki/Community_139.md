@@ -1,63 +1,68 @@
 # Community 139
 
-> 28 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **** (28 connections) — `src/io/JoystickInput.hpp`
-- **** (13 connections) — `src/io/StJoyBits.hpp`
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
-- **compose()** (7 connections) — `src/io/JoystickInput.hpp`
-- **debug()** (4 connections) — `src/io/JoystickInput.hpp`
-- **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
-- **resolveAssign()** (4 connections) — `src/io/JoystickInput.hpp`
-- **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
-- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
-- **composeAux()** (3 connections) — `src/io/JoystickInput.hpp`
-- **readStickRaw()** (3 connections) — `src/io/JoystickInput.hpp`
-- **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
-- **readAux()** (2 connections) — `src/io/JoystickInput.hpp`
-- **analogDirections()** (2 connections) — `src/io/StJoyBits.hpp`
-- **GLFWwindow** (2 connections)
-- **AUX_RETURN** (1 connections) — `src/io/JoystickInput.hpp`
-- **AUX_SPACE** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_AUTO** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_OFF** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_PORT0** (1 connections) — `src/io/JoystickInput.hpp`
-- **ROLE_PORT1** (1 connections) — `src/io/JoystickInput.hpp`
-- **DOWN** (1 connections) — `src/io/StJoyBits.hpp`
-- **FIRE** (1 connections) — `src/io/StJoyBits.hpp`
-- **LEFT** (1 connections) — `src/io/StJoyBits.hpp`
-- **RIGHT** (1 connections) — `src/io/StJoyBits.hpp`
-- *... and 3 more nodes in this community*
+- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
+- **.read8()** (9 connections) — `src/core/DmaSound.hpp`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.resbReset()** (6 connections) — `src/core/DmaSound.hpp`
+- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (5 connections) — `src/core/DmaSound.hpp`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **.liveCounter()** (4 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (4 connections) — `src/core/DmaSound.hpp`
+- **.onHbl()** (4 connections) — `src/core/DmaSound.hpp`
+- **.startNewFrame()** (4 connections) — `src/core/DmaSound.hpp`
+- **.reset()** (4 connections) — `src/io/Mfp.hpp`
+- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
+- **testTtDmaSoundClock()** (4 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
+- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
+- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
+- **2026-12-05 — DSP56001 : erreurs du SSI d'après le manuel, rustine d'Hatari retirée** (3 connections) — `CHANGELOG.md`
+- **Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Le compteur du son DMA** (3 connections) — `docs/STCPU_BENCH.md`
+- **.armFrameEnd()** (2 connections) — `src/core/DmaSound.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 129](Community_129.md) (7 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 13](Community_13.md) (13 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
+- [Community 28](Community_28.md) (6 shared connections)
+- [Community 97](Community_97.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 203](Community_203.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `src/io/GemdosHd.hpp`
-- `src/io/JoystickInput.hpp`
-- `src/io/StJoyBits.hpp`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `docs/STCPU_BENCH.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
+- `tests/tt_dmasound_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (86%)
-- INFERRED: 9 (14%)
+- EXTRACTED: 35 (32%)
+- INFERRED: 76 (68%)
 - AMBIGUOUS: 0 (0%)
 
 ---

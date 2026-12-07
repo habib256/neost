@@ -1,68 +1,65 @@
 # Community 23
 
-> 82 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **Fdc.cpp** (157 connections) — `src/io/Fdc.cpp`
-- **.loadImage()** (30 connections) — `src/io/Fdc.hpp`
+- **.loadImage()** (32 connections) — `src/io/Fdc.hpp`
+- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
 - **.restoreMediaPair()** (18 connections) — `src/io/Fdc.hpp`
 - **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
-- **.writeSectorST()** (13 connections) — `src/io/Fdc.hpp`
 - **string** (12 connections)
 - **vector** (12 connections)
-- **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
 - **.present()** (11 connections) — `src/io/Fdc.hpp`
+- **Écarts voulus — ne pas réaligner** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
+- **.eject()** (10 connections) — `src/io/Fdc.hpp`
 - **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
 - **.touchMedia()** (10 connections) — `src/io/Fdc.hpp`
-- **.eject()** (9 connections) — `src/io/Fdc.hpp`
-- **.readAddressST()** (9 connections) — `src/io/Fdc.hpp`
-- **.readSectorStx()** (9 connections) — `src/io/Fdc.hpp`
+- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
+- **.sameHostFile()** (9 connections) — `src/io/Fdc.hpp`
 - **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
-- **.sectorsCountView()** (9 connections) — `src/io/StxImage.hpp`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (9 connections) — `CHANGELOG.md`
-- **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
 - **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
-- **.readSectorST()** (8 connections) — `src/io/Fdc.hpp`
-- **.refreshImageGeometry()** (8 connections) — `src/io/Fdc.hpp`
-- **.sameHostFile()** (8 connections) — `src/io/Fdc.hpp`
-- **.stOverrideFound()** (8 connections) — `src/io/Fdc.hpp`
+- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
 - **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
+- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
 - **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- *... and 57 more nodes in this community*
+- **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
+- **MediaCopy** (8 connections)
+- **Refermés** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
+- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (86 shared connections)
-- [Community 44](Community_44.md) (50 shared connections)
-- [Community 117](Community_117.md) (12 shared connections)
-- [Community 95](Community_95.md) (11 shared connections)
-- [Community 317](Community_317.md) (11 shared connections)
-- [Community 224](Community_224.md) (10 shared connections)
-- [Community 223](Community_223.md) (8 shared connections)
+- [Community 12](Community_12.md) (96 shared connections)
+- [Community 54](Community_54.md) (9 shared connections)
 - [Community 130](Community_130.md) (6 shared connections)
+- [Community 82](Community_82.md) (6 shared connections)
+- [Community 95](Community_95.md) (6 shared connections)
+- [Community 175](Community_175.md) (5 shared connections)
 - [Community 171](Community_171.md) (5 shared connections)
-- [Community 332](Community_332.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 99](Community_99.md) (5 shared connections)
+- [Community 116](Community_116.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 276](Community_276.md) (4 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
-- `src/core/Machine.hpp`
-- `src/core/Rewind.cpp`
-- `src/io/Acsi.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 - `src/io/Mfp.hpp`
-- `src/io/Ncr5380.hpp`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 340 (71%)
-- INFERRED: 136 (29%)
+- EXTRACTED: 176 (57%)
+- INFERRED: 133 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

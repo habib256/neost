@@ -1,7 +1,7 @@
 # Software Information
-display_name = "Atari - ST/STE/Mega ST/Mega STE (NeoST)"
+display_name = "Atari - ST/STE/TT/Falcon (NeoST)"
 authors = "VERHILLE Arnaud"
-supported_extensions = "st|msa|dim|stx|ipf|m3u|prg|tos|ttp|app|gtp|stc|hd|vhd|raw|acsi|scsi|ide|iso|cue|zip|7z|gz"
+supported_extensions = "st|msa|dim|stx|ipf|ctr|m3u|m3u8|prg|tos|ttp|app|gtp|stc|cart|hd|vhd|raw|acsi|ahd|scsi|shd|ide|gem|iso|cue|zip|zst|7z|gz"
 corename = "NeoST"
 categories = "Emulator"
 license = "GPLv3"
@@ -10,7 +10,7 @@ display_version = "dev"
 
 # Hardware Information
 manufacturer = "Atari"
-systemname = "ST/STE/Mega ST/Mega STE"
+systemname = "ST/STE/Mega ST/Mega STE/TT030/Falcon030"
 systemid = "atari_st"
 
 # Libretro Features
@@ -21,7 +21,7 @@ savestate_features = "deterministic"
 cheats = "true"
 input_descriptors = "true"
 memory_descriptors = "true"
-libretro_saves = "false"
+libretro_saves = "true"
 core_options = "true"
 core_options_version = "2.0"
 load_subsystem = "false"
@@ -44,4 +44,4 @@ firmware2_opt = "true"
 
 notes = "(!) Put EmuTOS or your own TOS images in system/neost.|(!) Floppies are copied once to saves/neost/disks; the originals are never written."
 
-description = "NeoST emulates the Atari ST, STE, Mega ST and Mega STE with a cycle-exact 68000 and chips modelled against the silicon. It reads ST, MSA, DIM, Pasti STX and IPF floppies without any extra library, starts GEMDOS programs directly, frames the picture adaptively and keeps states small and deterministic for run-ahead and netplay."
+description = "NeoST emulates the Atari ST, STE, Mega ST and Mega STE with a cycle-exact 68000. It also offers experimental TT030 and Falcon030 profiles with hard disk and CD-ROM support. It reads ST, MSA, DIM, Pasti STX and IPF floppies, starts GEMDOS programs directly, frames the picture adaptively and supports save states, rewind, run-ahead and netplay."

@@ -1,62 +1,65 @@
 # Community 54
 
-> 50 nodes
+> 189 nodes
 
 ## Key Concepts
 
-- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
-- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
-- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
-- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
-- **w()** (5 connections) — `tools/make_vblank_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
-- **delay()** (4 connections) — `tools/make_vblank_test.py`
-- **relative()** (4 connections) — `tools/make_vblank_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
-- **w()** (3 connections) — `tools/make_freqswitch_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
-- **delay()** (3 connections) — `tools/make_rtl_screen.py`
-- **w()** (3 connections) — `tools/make_rtl_screen.py`
-- *... and 25 more nodes in this community*
+- **neost_libretro.cpp** (196 connections) — `src/libretro/neost_libretro.cpp`
+- **loadContent()** (80 connections) — `src/libretro/neost_libretro.cpp`
+- **MachineType** (78 connections) — `src/core/MachineType.hpp`
+- **string** (44 connections)
+- **machineIsSte()** (27 connections) — `src/core/MachineType.hpp`
+- **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_run()** (26 connections) — `src/libretro/neost_libretro.cpp`
+- **notify()** (23 connections) — `src/libretro/neost_libretro.cpp`
+- **optionValue()** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **unpackArchive()** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **applyLiveOptions()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **adoptStateMachine()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **mountDisk()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **Disk** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **logf()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **Machine** (15 connections)
+- **applyInput()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **extOf()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **.adjustMachineForTos()** (13 connections) — `src/core/Machine.hpp`
+- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyFile()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 164 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (53 shared connections)
-- [Community 70](Community_70.md) (11 shared connections)
-- [Community 108](Community_108.md) (4 shared connections)
-- [Community 408](Community_408.md) (4 shared connections)
-- [Community 410](Community_410.md) (4 shared connections)
-- [Community 478](Community_478.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 564](Community_564.md) (1 shared connections)
+- [Community 10](Community_10.md) (36 shared connections)
+- [Community 82](Community_82.md) (35 shared connections)
+- [Community 14](Community_14.md) (25 shared connections)
+- [Community 550](Community_550.md) (24 shared connections)
+- [Community 69](Community_69.md) (19 shared connections)
+- [Community 214](Community_214.md) (19 shared connections)
+- [Community 102](Community_102.md) (15 shared connections)
+- [Community 172](Community_172.md) (14 shared connections)
+- [Community 99](Community_99.md) (14 shared connections)
+- [Community 97](Community_97.md) (13 shared connections)
+- [Community 234](Community_234.md) (9 shared connections)
+- [Community 23](Community_23.md) (9 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
-- `tools/make_freqswitch_test.py`
-- `tools/make_poll_entry_test.py`
-- `tools/make_poll_test.py`
-- `tools/make_rtl_screen.py`
-- `tools/make_spec512_test.py`
-- `tools/make_vblank_test.py`
-- `tools/run_falcon_dsp.py`
+- `CHANGELOG.md`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/gui/App.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (54%)
-- INFERRED: 74 (46%)
+- EXTRACTED: 752 (80%)
+- INFERRED: 192 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

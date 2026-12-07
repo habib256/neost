@@ -1,53 +1,57 @@
 # Community 374
 
-> 18 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
-- **YM2149.hpp** (17 connections) — `src/core/YM2149.hpp`
-- **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **registry()** (5 connections) — `src/util/Unknowns.hpp`
-- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
-- **writeReport()** (3 connections) — `src/util/Unknowns.hpp`
-- **.Registrar()** (2 connections) — `src/util/Unknowns.hpp`
-- **repoPath()** (2 connections) — `src/util/Unknowns.hpp`
+- **DriveSoundMix** (21 connections) — `src/audio/DriveSoundMix.hpp`
+- **FdcSound** (12 connections) — `src/io/Fdc.hpp`
+- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
+- **.load()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.onEvent()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.mix()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **string** (2 connections)
+- **size_t** (2 connections)
+- **vector** (2 connections)
+- **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
 - **vector** (1 connections)
-- **ENV_DOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GODOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GOUP** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_UP** (1 connections) — `src/core/YM2149.cpp`
-- **site** (1 connections) — `src/util/Unknowns.hpp`
-- **file** (1 connections) — `src/util/Unknowns.hpp`
-- **hits** (1 connections) — `src/util/Unknowns.hpp`
-- **id** (1 connections) — `src/util/Unknowns.hpp`
-- **line** (1 connections) — `src/util/Unknowns.hpp`
+- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (7 shared connections)
-- [Community 129](Community_129.md) (6 shared connections)
-- [Community 223](Community_223.md) (6 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `src/util/Unknowns.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 53 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,56 +1,42 @@
 # Community 252
 
-> 44 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Videl.cpp** (60 connections) — `src/core/Videl.cpp`
-- **LineMode** (14 connections) — `src/core/Videl.hpp`
-- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
-- **.renderPixels()** (11 connections) — `src/core/Videl.hpp`
-- **.read8()** (10 connections) — `src/core/Videl.hpp`
-- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
-- **.currentMode()** (9 connections) — `src/core/Videl.hpp`
-- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
-- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
-- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
-- **.lineFetch()** (7 connections) — `src/core/Videl.hpp`
-- **.lineSpan()** (7 connections) — `src/core/Videl.hpp`
-- **fill()** (7 connections) — `src/core/Videl.cpp`
-- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
-- **.renderAll()** (6 connections) — `src/core/Videl.hpp`
-- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
-- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
-- **.lineDisplayed()** (5 connections) — `src/core/Videl.hpp`
-- **.locate()** (5 connections) — `src/core/Videl.hpp`
-- **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
-- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
-- **beam_** (5 connections) — `src/core/Videl.hpp`
-- **.falconArgb()** (4 connections) — `src/core/Videl.hpp`
-- **.logPalette()** (4 connections) — `src/core/Videl.hpp`
-- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
-- *... and 19 more nodes in this community*
+- **stx_raw_track_overlay_logic.cpp** (22 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **testStxRawTrackOverlay()** (9 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Checks** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **checkDump()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **writeImage()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **vector** (5 connections)
+- **dumpTrack()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **writeSector()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **main()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **path** (1 connections)
+- **count** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **failures** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 162](Community_162.md) (35 shared connections)
-- [Community 246](Community_246.md) (20 shared connections)
-- [Community 197](Community_197.md) (14 shared connections)
-- [Community 223](Community_223.md) (5 shared connections)
-- [Community 205](Community_205.md) (4 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 452](Community_452.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 359](Community_359.md) (8 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.cpp`
-- `src/core/Videl.hpp`
+- `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 138 (78%)
-- INFERRED: 40 (22%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

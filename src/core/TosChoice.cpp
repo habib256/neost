@@ -17,18 +17,24 @@ bool readTosInfo(const std::string& path, TosInfo& out) {
     uint8_t h[0x30] = {};
     f.read(reinterpret_cast<char*>(h), sizeof h);
     const std::size_t got = static_cast<std::size_t>(f.gcount());
-    if (got < 0x1E) return false;
+    if (!readTosInfo(h, got, out)) return false;
     std::error_code ec;
     const auto sz = std::filesystem::file_size(path, ec);
-    out.ver = tosHeaderVersion(h, got);
-    out.emuTos = tosHeaderIsEmuTos(h, got);
+    out.size = ec ? 0 : static_cast<std::size_t>(sz);
+    return true;
+}
+
+bool readTosInfo(const uint8_t* h, std::size_t size, TosInfo& out) {
+    if (size < 0x1E) return false;
+    out.ver = tosHeaderVersion(h, size);
+    out.emuTos = tosHeaderIsEmuTos(h, size);
     // [C] OSHEADER os_conf (mot à $1C) : bit 0 = PAL, bits 1-15 = pays (TOS 1.02+,
     // EmuTOS) ; relevé sur les images de roms/ (tos102uk $0007, tos102us $0000,
     // tos104de $0003, tos206.img $0011 = suisse). Même lecture que resolveQuartz.
     const uint16_t conf = uint16_t((h[0x1C] << 8) | h[0x1D]);
     out.ntsc = (conf & 1) == 0;
     out.country = conf >> 1;
-    out.size = ec ? 0 : static_cast<std::size_t>(sz);
+    out.size = size;
     return true;
 }
 

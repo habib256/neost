@@ -1,58 +1,51 @@
 # Community 44
 
-> 41 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **Fdc::updateReadTrack()** (16 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (16 connections) — `src/io/Fdc.cpp`
-- **.nextSectorID()** (15 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.readTrackStx()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (12 connections) — `src/io/Fdc.cpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
-- **.parseWrittenTrack()** (8 connections) — `src/io/Fdc.hpp`
-- **.stOverrideFromBuffer()** (8 connections) — `src/io/Fdc.hpp`
-- **.bytesPerTrack()** (7 connections) — `src/io/Fdc.hpp`
-- **.bufferReset()** (7 connections) — `src/io/Fdc.hpp`
-- **.wprt()** (7 connections) — `src/io/Fdc.hpp`
-- *... and 16 more nodes in this community*
+- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
+- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
+- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
+- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
+- **Bus** (4 connections)
+- **Scheduler** (4 connections)
+- **.send()** (3 connections) — `tests/selftest_logic.cpp`
+- **.run()** (3 connections) — `tests/selftest_logic.cpp`
+- **vector** (3 connections)
+- **Blitter** (3 connections)
+- **DmaSound** (3 connections)
+- **Fdc** (3 connections)
+- **Ikbd** (3 connections)
+- **Mfp** (3 connections)
+- **YM2149** (3 connections)
+- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
+- **initializer_list** (2 connections)
+- **.BlitRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **.poke16()** (1 connections) — `tests/selftest_logic.cpp`
+- **.peek16()** (1 connections) — `tests/selftest_logic.cpp`
+- **.program()** (1 connections) — `tests/selftest_logic.cpp`
+- **.SndRig()** (1 connections) — `tests/selftest_logic.cpp`
+- **.setStart()** (1 connections) — `tests/selftest_logic.cpp`
+- **.setEnd()** (1 connections) — `tests/selftest_logic.cpp`
+- **.FdcRig()** (1 connections) — `tests/selftest_logic.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (50 shared connections)
-- [Community 12](Community_12.md) (50 shared connections)
-- [Community 317](Community_317.md) (5 shared connections)
-- [Community 99](Community_99.md) (4 shared connections)
-- [Community 332](Community_332.md) (3 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 644](Community_644.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 24](Community_24.md) (13 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 183 (78%)
-- INFERRED: 52 (22%)
+- EXTRACTED: 68 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

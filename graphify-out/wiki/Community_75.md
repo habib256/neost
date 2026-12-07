@@ -1,6 +1,6 @@
 # Community 75
 
-> 22 nodes
+> 18 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **rootPrefixLen()** (6 connections) — `src/util/HostPath.cpp`
 - **hasDriveLetter()** (5 connections) — `src/util/HostPath.cpp`
 - **join()** (5 connections) — `src/util/HostPath.cpp`
-- **Precomp** (4 connections) — `src/util/HostPath.cpp`
 - **currentDir()** (4 connections) — `src/util/HostPath.cpp`
 - **makeAbsolute()** (4 connections) — `src/util/HostPath.cpp`
 - **stripTrailingSep()** (4 connections) — `src/util/HostPath.cpp`
@@ -21,21 +20,21 @@
 - **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
 - **direct** (2 connections)
 - **size_t** (1 connections)
-- **base** (1 connections) — `src/util/HostPath.cpp`
-- **comb** (1 connections) — `src/util/HostPath.cpp`
-- **pre** (1 connections) — `src/util/HostPath.cpp`
 - **Posix** (1 connections) — `src/util/HostPath.hpp`
 - **Windows** (1 connections) — `src/util/HostPath.hpp`
 
 ## Relationships
 
-- [Community 459](Community_459.md) (3 shared connections)
-- [Community 129](Community_129.md) (3 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 389](Community_389.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
+- [Community 422](Community_422.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 - [Community 291](Community_291.md) (1 shared connections)
+- [Community 446](Community_446.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 54 (93%)
+- EXTRACTED: 51 (93%)
 - INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 

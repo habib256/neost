@@ -1,41 +1,36 @@
 # Community 487
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
-- **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
-- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- **CSzArEx** (1 connections)
-- **UInt32** (1 connections)
-- **blockIndex** (1 connections) — `src/util/Archive.cpp`
-- **db** (1 connections) — `src/util/Archive.cpp`
-- **look** (1 connections) — `src/util/Archive.cpp`
-- **lookBuf** (1 connections) — `src/util/Archive.cpp`
-- **mem** (1 connections) — `src/util/Archive.cpp`
-- **outBuffer** (1 connections) — `src/util/Archive.cpp`
-- **outBufferSize** (1 connections) — `src/util/Archive.cpp`
+- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
+- **findAction()** (9 connections) — `src/libretro/InputMap.cpp`
+- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
+- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
+- **actionValue()** (3 connections) — `src/libretro/InputMap.cpp`
+- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.hpp`
+- **arg** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 376](Community_376.md) (3 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 425](Community_425.md) (10 shared connections)
+- [Community 146](Community_146.md) (6 shared connections)
+- [Community 529](Community_529.md) (2 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 576](Community_576.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zStream.c`
-- `extern/lzma/7zTypes.h`
-- `src/util/Archive.cpp`
+- `src/libretro/InputMap.cpp`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 31 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

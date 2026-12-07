@@ -1,61 +1,78 @@
 # Community 82
 
-> 38 nodes
+> 91 nodes
 
 ## Key Concepts
 
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **.pageSlots()** (10 connections) — `src/core/HeatMap.hpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **HeatMap** (2 connections)
-- *... and 13 more nodes in this community*
+- **La carte, point par point** (22 connections) — `docs/LIBRETRO.md`
+- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
+- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
+- **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
+- **FramingLatch** (15 connections) — `src/core/Framing.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **retro_serialize()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
+- **Règles de l'adaptateur** (10 connections) — `docs/LIBRETRO.md`
+- **.runFrame()** (9 connections) — `src/core/Machine.hpp`
+- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
+- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
+- **.armAudioClocks()** (8 connections) — `src/core/Machine.hpp`
+- **.Rig()** (7 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.mountedPath()** (7 connections) — `src/io/Ncr5380.hpp`
+- **Mesures : coût d'un état face à une trame** (7 connections) — `docs/LIBRETRO.md`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
+- **StateBases** (6 connections) — `src/core/Machine.hpp`
+- **.setMediaPathResolver()** (6 connections) — `src/io/Fdc.hpp`
+- **retro_load_game()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **setSink()** (6 connections) — `src/util/Log.cpp`
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
-- [Community 121](Community_121.md) (11 shared connections)
-- [Community 141](Community_141.md) (9 shared connections)
-- [Community 644](Community_644.md) (9 shared connections)
-- [Community 221](Community_221.md) (4 shared connections)
-- [Community 452](Community_452.md) (3 shared connections)
-- [Community 236](Community_236.md) (3 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
+- [Community 54](Community_54.md) (35 shared connections)
+- [Community 10](Community_10.md) (12 shared connections)
+- [Community 103](Community_103.md) (6 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 23](Community_23.md) (6 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 99](Community_99.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 158](Community_158.md) (3 shared connections)
+- [Community 332](Community_332.md) (3 shared connections)
+- [Community 454](Community_454.md) (3 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/LIBRETRO.md`
 - `src/core/Bus.hpp`
-- `src/core/HeatMap.hpp`
-- `tests/heatmap_logic.cpp`
+- `src/core/Framing.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Pacing.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
+- `tests/machine_timer_b_aer_logic.cpp`
+- `tests/shared_probe.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (64%)
-- INFERRED: 43 (36%)
+- EXTRACTED: 132 (48%)
+- INFERRED: 143 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

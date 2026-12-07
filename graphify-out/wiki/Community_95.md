@@ -1,17 +1,21 @@
 # Community 95
 
-> 49 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **FloppyDisk** (37 connections) — `src/io/Fdc.hpp`
 - **Fdc::MediaCopy** (12 connections) — `src/io/Fdc.cpp`
-- **StOverrideTrack** (9 connections) — `src/io/Fdc.hpp`
+- **string** (9 connections)
+- **StOverrideTrack** (8 connections) — `src/io/Fdc.hpp`
+- **.mountAcsi()** (5 connections) — `src/io/Fdc.hpp`
 - **ImgFormat** (4 connections) — `src/io/Fdc.hpp`
 - **TransitionPhase** (4 connections) — `src/io/Fdc.hpp`
 - **ImgType** (3 connections) — `src/io/Fdc.hpp`
+- **.setAcsiOverlayOrigin()** (3 connections) — `src/io/Fdc.hpp`
 - **Fdc::stOverrideHere()** (3 connections) — `src/io/Fdc.cpp`
 - **vector** (3 connections)
+- **.mountedCompanionPath()** (2 connections) — `src/io/Fdc.hpp`
 - **map** (1 connections)
 - **map** (1 connections)
 - **unique_ptr** (1 connections)
@@ -25,18 +29,19 @@
 - **FMT_MSA** (1 connections) — `src/io/Fdc.hpp`
 - **FMT_ST** (1 connections) — `src/io/Fdc.hpp`
 - **IMG_ST** (1 connections) — `src/io/Fdc.hpp`
-- **IMG_STX** (1 connections) — `src/io/Fdc.hpp`
-- **msaSides** (1 connections) — `src/io/Fdc.hpp`
-- **msaSpt** (1 connections) — `src/io/Fdc.hpp`
-- **path** (1 connections) — `src/io/Fdc.hpp`
-- *... and 24 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (11 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 12](Community_12.md) (14 shared connections)
+- [Community 23](Community_23.md) (6 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
 - [Community 117](Community_117.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 392](Community_392.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 67 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 77 (95%)
+- INFERRED: 4 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

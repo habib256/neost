@@ -172,6 +172,7 @@ public:
     // en repli (tosImageBase). Refuse une ROM incompatible avec le profil actif.
     bool loadTos(const std::string& path) { return loadTos(path, machine); }
     bool loadTos(const std::string& path, MachineType targetMachine);
+    bool loadTosImage(std::vector<uint8_t> image, MachineType targetMachine, const std::string& label);
 
     // Charge une image de cartouche (port $FA0000, 128 Ko max ; .STC = 4 octets
     // factices + 128 Ko, en-tête sauté) : ROM de

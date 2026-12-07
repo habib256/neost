@@ -79,6 +79,7 @@ public:
     // oscillateur : toute valeur connue y donne « 32216 ».
     static bool resolveQuartz(const std::string& spec, MachineType machine,
                               const std::string& romPath, neost::pacing::Quartz& out);
+    static neost::pacing::Quartz quartzForRegion(MachineType machine, bool ntsc);
 
     // --- Audio « push » (Phase C) : horloge pour dater les écritures registres -----
     // Durée de la trame courante en cycles CPU (lignes × cycles/ligne). Sert à calibrer
@@ -114,6 +115,7 @@ public:
     // sous TOS 1.0x → conservé. À appeler AVANT de construire la Machine (lit la
     // version dans l'en-tête ROM, mot big-endian à l'offset 2).
     static MachineType adjustMachineForTos(MachineType requested, const std::string& romPath);
+    static MachineType adjustMachineForTosVersion(MachineType requested, uint16_t version);
 
     bool loadTos(const std::string& path)  { return bus.loadTos(path); }
     // Change de TOS, la recette commune des frontends (bureau, web, Android, libretro) :
@@ -125,6 +127,7 @@ public:
     // hardReset(), ou le diffère (web : instruction garée). Le pays clavier du TOS
     // (stkeys::setCountryFromTos) reste au frontend, qui possède le clavier hôte.
     bool switchTos(const std::string& path, MachineType requested);
+    bool switchTosImage(std::vector<uint8_t> image, MachineType requested, const std::string& label);
     bool loadCart(const std::string& path) { return bus.loadCart(path); }
     void ejectCart() { bus.ejectCart(); }
     bool loadDisk(const std::string& path)  { return fdc.loadImage(path, 0); }   // lecteur A
@@ -455,6 +458,10 @@ public:
     // (refusé partout où la base nommée n'est plus connue).
     enum class StateBases { Inline, Deferred, Reference };
     bool saveStateWithMedia(std::vector<uint8_t>& out, StateBases bases = StateBases::Inline);
+    // Même format, directement dans le tampon de l'appelant. Rend sa taille, ou 0 en cas d'échec.
+    std::size_t saveStateWithMedia(uint8_t* out, std::size_t capacity, StateBases bases);
+    // Taille de l'état autonome, bases comprises, sans allocation du tampon ni CRC.
+    std::size_t measureStateWithMedia();
     std::size_t stateBasesBytes() const;           // ce que writeStateBases écrit après `out`
     void writeStateBases(uint8_t* out) const;
     bool loadStateWithMedia(const uint8_t* data, std::size_t n, bool recreateMissing = false);
@@ -823,7 +830,9 @@ private:
     bool loadStateBody_(const uint8_t* data, std::size_t n);   // en-tête déjà validé
     // saveState à la suite de `out` (offsets de l'état comptés depuis sa taille d'entrée) :
     // saveStateWithMedia y écrit l'état intérieur en place, sans le recopier.
-    bool appendState_(std::vector<uint8_t>& out);
+    bool appendState_(StateArchive& ar);
+    bool appendMediaState_(StateArchive& ar, StateBases bases);
+    void finishTosSwitch_(MachineType requested);
     std::size_t cpuSectionBegin_ = 0, cpuSectionEnd_ = 0;  // relevés au dernier save (archHash)
     std::size_t lastStateBytes_ = 0;      // taille du dernier saveState (réserve du suivant, hors état)
     const char* lastSaveReject_ = nullptr;   // dernier contrôle qui a refusé une sauvegarde (hors état)

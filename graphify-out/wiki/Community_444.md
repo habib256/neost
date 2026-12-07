@@ -1,10 +1,11 @@
 # Community 444
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Info** (10 connections) — `src/io/IpfImage.hpp`
+- **Info** (11 connections) — `src/io/IpfImage.hpp`
+- **ctRaw** (1 connections) — `src/io/IpfImage.hpp`
 - **encoder** (1 connections) — `src/io/IpfImage.hpp`
 - **maxCylinder** (1 connections) — `src/io/IpfImage.hpp`
 - **maxHead** (1 connections) — `src/io/IpfImage.hpp`
@@ -17,7 +18,7 @@
 
 - [Community 361](Community_361.md) (1 shared connections)
 - [Community 610](Community_610.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
@@ -25,7 +26,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

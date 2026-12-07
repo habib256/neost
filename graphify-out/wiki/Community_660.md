@@ -1,27 +1,25 @@
 # Community 660
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **OskInfo** (6 connections) — `src/libretro/Osk.hpp`
-- **string** (1 connections)
-- **machine** (1 connections) — `src/libretro/Osk.hpp`
-- **media** (1 connections) — `src/libretro/Osk.hpp`
-- **paused** (1 connections) — `src/libretro/Osk.hpp`
-- **tos** (1 connections) — `src/libretro/Osk.hpp`
+- **Checks** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_written_track_logic.cpp`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/Osk.hpp`
+- `tests/stx_written_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

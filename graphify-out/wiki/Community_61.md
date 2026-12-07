@@ -1,56 +1,66 @@
 # Community 61
 
-> 40 nodes
+> 93 nodes
 
 ## Key Concepts
 
-- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
-- **parse()** (12 connections) — `tools/trace_diff.py`
-- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
-- **Insn** (10 connections) — `tools/trace_diff.py`
-- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
-- **main()** (9 connections) — `tools/trace_diff.py`
-- **report_periods()** (9 connections) — `tools/trace_diff.py`
-- **run_cyclebench.py** (9 connections) — `tools/run_cyclebench.py`
-- **measure()** (7 connections) — `tools/run_cyclebench.py`
-- **collections** (7 connections)
-- **cycle_periods()** (5 connections) — `tools/trace_diff.py`
-- **detect_format()** (5 connections) — `tools/trace_diff.py`
-- **run_timed()** (4 connections) — `tools/run_cyclebench.py`
-- **color()** (4 connections) — `tools/trace_diff.py`
-- **show_window()** (4 connections) — `tools/trace_diff.py`
-- **main()** (3 connections) — `tools/run_cyclebench.py`
-- **.test_absent_pc_fails_periods()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_cycle_trace_can_start_after_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_hatari_old_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_missing_timestamp_breaks_consecutive_passages()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_neost_operand_does_not_consume_register_dump()** (3 connections) — `tools/test_timing_oracle.py`
-- **hatari_instruction()** (3 connections) — `tools/trace_diff.py`
-- **trim_to_pc()** (3 connections) — `tools/trace_diff.py`
-- **.test_detect_format_after_long_preamble()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_dump_preview_is_not_an_executed_instruction()** (2 connections) — `tools/test_timing_oracle.py`
-- *... and 15 more nodes in this community*
+- **argparse** (146 connections)
+- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
+- **compare_sound.py** (25 connections) — `tools/compare_sound.py`
+- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
+- **check_compare_titles.py** (19 connections) — `tools/check_compare_titles.py`
+- **midi_compare.py** (15 connections) — `tools/midi_compare.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
+- **build_parser()** (11 connections) — `tools/title_cmd.py`
+- **main()** (11 connections) — `tools/check_compare_titles.py`
+- **one()** (11 connections) — `tools/compare_titles.py`
+- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
+- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **compare()** (9 connections) — `tools/compare_sound.py`
+- **main()** (9 connections) — `tools/compare_titles.py`
+- **finish_args()** (8 connections) — `tools/title_cmd.py`
+- **neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
+- **main()** (8 connections) — `tools/trace_tos206_boot.py`
+- **Path** (8 connections)
+- **compare()** (7 connections) — `tools/midi_compare.py`
+- **parse_mem()** (7 connections) — `tools/title_cmd.py`
+- **swap_copy()** (6 connections) — `tools/title_cmd.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (7 shared connections)
-- [Community 151](Community_151.md) (7 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 26](Community_26.md) (70 shared connections)
+- [Community 79](Community_79.md) (23 shared connections)
+- [Community 275](Community_275.md) (19 shared connections)
+- [Community 151](Community_151.md) (18 shared connections)
+- [Community 36](Community_36.md) (10 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 204](Community_204.md) (8 shared connections)
+- [Community 247](Community_247.md) (7 shared connections)
+- [Community 34](Community_34.md) (7 shared connections)
+- [Community 74](Community_74.md) (6 shared connections)
+- [Community 30](Community_30.md) (6 shared connections)
+- [Community 149](Community_149.md) (6 shared connections)
 
 ## Source Files
 
-- `tools/run_cyclebench.py`
-- `tools/test_timing_oracle.py`
-- `tools/trace_diff.py`
+- `docs/CASE_STUDIES.md`
+- `tools/check_compare_titles.py`
+- `tools/compare_sound.py`
+- `tools/compare_titles.py`
+- `tools/make_selftest_cart.py`
+- `tools/midi_compare.py`
+- `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 100 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 401 (98%)
+- INFERRED: 10 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

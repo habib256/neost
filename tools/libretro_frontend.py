@@ -38,6 +38,7 @@ ENV = {
     "GET_VARIABLE": 15, "SET_VARIABLES": 16, "GET_VARIABLE_UPDATE": 17, "SET_SUPPORT_NO_GAME": 18,
     "GET_LOG_INTERFACE": 27, "GET_SAVE_DIRECTORY": 31, "SET_SYSTEM_AV_INFO": 32,
     "SET_CONTROLLER_INFO": 35, "SET_GEOMETRY": 37, "GET_LED_INTERFACE": 46 | EXP,
+    "SET_SUPPORT_ACHIEVEMENTS": 42 | EXP,
     "GET_AUDIO_VIDEO_ENABLE": 47 | EXP, "GET_INPUT_BITMASKS": 51 | EXP,
     "GET_CORE_OPTIONS_VERSION": 52, "GET_DISK_CONTROL_INTERFACE_VERSION": 57,
     "SET_DISK_CONTROL_EXT_INTERFACE": 58, "GET_MESSAGE_INTERFACE_VERSION": 59,
@@ -160,6 +161,7 @@ class Core:
         self.pointer = None                # (x, y) en -0x7FFF..0x7FFF tant que « touché »
         self.fingers = 1                   # doigts posés quand `pointer` est défini
         self.memory_maps = []              # (ptr, len) du 1er descripteur de chaque SET_MEMORY_MAPS
+        self.achievements = False
         self.keyboard = None
         self.disk = None
         self.led = {}
@@ -230,6 +232,9 @@ class Core:
             words = C.cast(descs, C.POINTER(C.c_uint64))              # flags, ptr, offset, start, select, disconnect, len
             self.memory_maps.append((words[1], words[6]))
             return True
+        if name == "SET_SUPPORT_ACHIEVEMENTS":
+            self.achievements = C.cast(data, C.POINTER(C.c_bool))[0]
+            return True
         if name == "GET_SAVESTATE_CONTEXT":
             if self.savestate_context is None:
                 return False
@@ -265,7 +270,10 @@ class Core:
         if name == "SET_CONTROLLER_INFO":
             self.controller_types = read_controller_info(data)
             return True
-        if name in ("SET_CORE_OPTIONS_V2", "SET_SUPPORT_NO_GAME", "SET_VARIABLES"):
+        if name == "SET_CORE_OPTIONS_V2":
+            self.option_defs = read_option_defs(data)
+            return True
+        if name in ("SET_SUPPORT_NO_GAME", "SET_VARIABLES"):
             return True
         if name == "GET_CAN_DUPE":
             C.cast(data, C.POINTER(C.c_bool))[0] = True

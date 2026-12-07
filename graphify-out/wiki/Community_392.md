@@ -1,17 +1,13 @@
 # Community 392
 
-> 33 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Dev** (23 connections) — `src/io/Acsi.hpp`
-- **OverlayState** (12 connections) — `src/io/Acsi.hpp`
-- **DiskBase** (5 connections) — `src/io/Acsi.hpp`
-- **.rememberBases()** (4 connections) — `src/io/Acsi.hpp`
-- **vector** (4 connections)
-- **BasePtr** (4 connections)
+- **Dev** (25 connections) — `src/io/Acsi.hpp`
+- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
+- **.acsiMountedPath()** (5 connections) — `src/io/Fdc.hpp`
 - **string** (2 connections)
-- **Overlay** (2 connections)
 - **map** (1 connections)
 - **base** (1 connections) — `src/io/Acsi.hpp`
 - **blockSize** (1 connections) — `src/io/Acsi.hpp`
@@ -24,27 +20,36 @@
 - **mountBase** (1 connections) — `src/io/Acsi.hpp`
 - **origin** (1 connections) — `src/io/Acsi.hpp`
 - **overlay** (1 connections) — `src/io/Acsi.hpp`
+- **overlayWriteBack** (1 connections) — `src/io/Acsi.hpp`
 - **path** (1 connections) — `src/io/Acsi.hpp`
 - **readOnly** (1 connections) — `src/io/Acsi.hpp`
 - **scsiVersion** (1 connections) — `src/io/Acsi.hpp`
 - **setLastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
 - **standalone** (1 connections) — `src/io/Acsi.hpp`
-- *... and 8 more nodes in this community*
+- **writeProtect** (1 connections) — `src/io/Acsi.hpp`
+- **FILE** (1 connections)
 
 ## Relationships
 
-- [Community 103](Community_103.md) (11 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 103](Community_103.md) (6 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 178](Community_178.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Acsi.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 29 (74%)
+- INFERRED: 10 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

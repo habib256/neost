@@ -66,6 +66,14 @@ public:
         overlayWriteBack_ = writeBack;
     }
     bool writeOverlay() const { return overlayMode_; }
+    // Règle hôte par image, indépendante des autres cibles du bus et des états.
+    void setDiskOverlayWriteBack(int target, bool keep) {
+        if (target >= 0 && target < MAX_DEVS) devs_[target].overlayWriteBack = keep;
+    }
+    // Protection demandée par le frontend, indépendante des droits du fichier hôte.
+    void setDiskWriteProtect(int target, bool protect) {
+        if (target >= 0 && target < MAX_DEVS) devs_[target].writeProtect = protect;
+    }
     // L'image montée sur `target` est une copie de `origin` (ou `origin` même) : la base est
     // ce qui les distingue (une lecture des deux fichiers, au montage). Faux si l'original
     // est illisible ou d'une autre taille.
@@ -183,7 +191,8 @@ public:
         return (target >= 0 && target < MAX_DEVS && devs_[target].fp) ? devs_[target].hdSize : 0;
     }
     bool readOnlyImage(int target) const {
-        return target >= 0 && target < MAX_DEVS && devs_[target].fp && devs_[target].readOnly;
+        return target >= 0 && target < MAX_DEVS && devs_[target].fp
+            && (devs_[target].readOnly || devs_[target].writeProtect);
     }
     bool readSectors(int target, uint32_t lba, uint32_t count, uint8_t* out);
     bool writeSectors(int target, uint32_t lba, uint32_t count, const uint8_t* src);
@@ -240,6 +249,8 @@ public:
 private:
     struct Dev {
         FILE*    fp = nullptr;
+        bool     overlayWriteBack = true;
+        bool     writeProtect = false;
         std::map<uint32_t, std::vector<uint8_t>> overlay;   // LBA → secteur (calque)
         BasePtr  base;                  // en service : celle du montage, ou d'un état repris
         BasePtr  mountBase;             // ce qui distingue le fichier monté de l'original

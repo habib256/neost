@@ -210,7 +210,11 @@ bool Bus::loadTos(const std::string& path, MachineType targetMachine) {
         neost::log::err("[Bus] cannot read complete TOS: %s\n", path.c_str());
         return false;
     }
+    return loadTosImage(std::move(img), targetMachine, path);
+}
 
+bool Bus::loadTosImage(std::vector<uint8_t> img, MachineType targetMachine, const std::string& path) {
+    if (img.empty() || img.size() > 1024u * 1024u) return false;
     const uint16_t ver = tosHeaderVersion(img.data(), img.size());
     if (const char* target = tosUnsupportedMachine(ver, tosHeaderIsEmuTos(img.data(), img.size()),
                                                    img.size(), targetMachine)) {

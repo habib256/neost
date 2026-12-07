@@ -246,6 +246,13 @@ if(NEOST_BUILD_LIBRETRO)
         "R\"NEOSTPROFILES(${NEOST_INPUT_PROFILES})NEOSTPROFILES\"\n")
     configure_file("${CMAKE_BINARY_DIR}/generated/libretro_generated/InputProfiles.inc.tmp"
         "${CMAKE_BINARY_DIR}/generated/libretro_generated/InputProfiles.inc" COPYONLY)
+    set(NEOST_EMBEDDED_TOS "${CMAKE_BINARY_DIR}/generated/libretro_generated/EmuTos.inc")
+    add_custom_command(OUTPUT "${NEOST_EMBEDDED_TOS}"
+        COMMAND "${CMAKE_COMMAND}" "-DROM_DIR=${CMAKE_CURRENT_SOURCE_DIR}/roms"
+                "-DOUTPUT=${NEOST_EMBEDDED_TOS}" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedEmuTOS.cmake"
+        DEPENDS cmake/EmbedEmuTOS.cmake roms/etos192fr.img roms/etos256fr.img roms/etos512us.img
+        VERBATIM)
+    target_sources(neost_libretro PRIVATE "${NEOST_EMBEDDED_TOS}")
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS data/libretro/input_profiles.txt)
     target_include_directories(neost_libretro PRIVATE "${CMAKE_BINARY_DIR}/generated")
     target_compile_definitions(neost_libretro PRIVATE NEOST_VERSION_STR="${NEOST_VERSION_STR}")
@@ -268,6 +275,11 @@ if(NEOST_BUILD_LIBRETRO)
     else()
         target_link_options(neost_libretro PRIVATE
             "-Wl,--version-script=${CMAKE_SOURCE_DIR}/src/libretro/link.T" "-Wl,--no-undefined")
+        if(ANDROID)
+            # Android 15+ peut utiliser des pages mémoire de 16 Kio.
+            target_link_options(neost_libretro PRIVATE
+                "-Wl,-z,max-page-size=16384" "-Wl,-z,common-page-size=16384")
+        endif()
     endif()
     # Le .info à côté du module, sa version d'affichage prise à NEOST_VERSION_STR (la
     # source garde « dev » pour tools/retroarch_try.sh).

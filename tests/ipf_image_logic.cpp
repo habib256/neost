@@ -77,7 +77,7 @@ struct Stream {
     void end() { d.push_back(0); }
 };
 
-enum Kind { NORMAL, BAD_DATA_CRC, BAD_ID_CRC, DELETED, NO_DAM, WEAK };
+enum Kind { NORMAL, BAD_DATA_CRC, BAD_ID_CRC, DELETED, NO_DAM, WEAK, WEAK_BYTE };
 
 uint8_t pattern(int sector, int i) { return uint8_t(sector * 37 + i * 5); }
 
@@ -103,11 +103,12 @@ Stream sectorStream(int track, int sector, Kind kind) {
     uint8_t hdr[4] = { 0xA1, 0xA1, 0xA1, mark };
     uint16_t dcrc = ipf::crc16Ccitt(data.data(), data.size(), ipf::crc16Ccitt(hdr, 4));
     if (kind == BAD_DATA_CRC) dcrc ^= 0x8000;
-    if (kind == WEAK) {                             // octets 100..103 faibles
+    if (kind == WEAK || kind == WEAK_BYTE) {
+        const int count = kind == WEAK ? 4 : 1;
         s.bytes({ mark });
         s.bytes(std::vector<uint8_t>(data.begin(), data.begin() + 100));
-        s.weak(4);
-        s.bytes(std::vector<uint8_t>(data.begin() + 104, data.end()));
+        s.weak(count);
+        s.bytes(std::vector<uint8_t>(data.begin() + 100 + count, data.end()));
         s.bytes({ uint8_t(dcrc >> 8), uint8_t(dcrc) });
     } else {
         std::vector<uint8_t> all = { mark };
@@ -160,6 +161,65 @@ std::vector<uint8_t> buildIpf(const std::vector<Kind>& kinds, uint32_t trackType
     return out;
 }
 
+std::vector<uint8_t> pack(const std::vector<uint8_t>& raw, const std::vector<uint8_t>& encoded) {
+    std::vector<uint8_t> out = {'P', 'A', 'C', 'K'};
+    for (uint32_t v : {uint32_t(raw.size()), ipf::crc32(raw.data(), raw.size()),
+                       uint32_t(encoded.size()), ipf::crc32(encoded.data(), encoded.size()), 0u})
+        be32(out, v);
+    setBe32(out, 20, ipf::crc32(out.data(), out.size()));
+    out.insert(out.end(), encoded.begin(), encoded.end());
+    return out;
+}
+
+std::vector<uint8_t> buildCtr(const ipf::CellTrack& track, bool badOffset = false, unsigned size = 12500,
+                              std::size_t changedCell = 0) {
+    // Un tour de 200 ms, un deuxième tour avec copie, décalage et littéraux.
+    std::vector<uint8_t> first(size, 0x92);
+    for (std::size_t i = 0; i < track.cells.size(); ++i) {
+        const unsigned mask = 1u << (7 - i % 8);
+        first[i / 8] = uint8_t((first[i / 8] & ~mask) | (track.cells[i] == ipf::CELL_1 ? mask : 0));
+    }
+    auto next = first;
+    next[16] = uint8_t((unsigned(first[16]) << 7) | (first[17] >> 1));
+    next[17] = 0xf0;
+    if (changedCell) next[changedCell / 8] ^= uint8_t(1u << (7 - changedCell % 8));
+    std::vector<uint8_t> revolutions = first;
+    revolutions.insert(revolutions.end(), next.begin(), next.end());
+    std::vector<uint8_t> encoded = {2, uint8_t(size >> 8), uint8_t(size), uint8_t(size >> 8), uint8_t(size)};
+    encoded.insert(encoded.end(), first.begin(), first.end());
+    encoded.insert(encoded.end(), {0x80, 16, uint8_t(badOffset ? 0xff : 0), 0,
+                                   0x90, 1, 0, 16, 0, 1, 0xf0});
+    for (unsigned i = 18; i < size;) {
+        if (next[i] != first[i]) {
+            encoded.insert(encoded.end(), {0, 1, next[i++]});
+            continue;
+        }
+        unsigned count = 1;
+        while (count < 4095 && i + count < size && next[i + count] == first[i + count]) ++count;
+        encoded.insert(encoded.end(), {uint8_t(0x80 | (count >> 8)), uint8_t(count), uint8_t(i >> 8), uint8_t(i)});
+        i += count;
+    }
+
+    std::vector<uint8_t> densities;
+    for (uint32_t t : {250u, 250u, 250u, 500u, 500u, 500u, 500u, 500u}) be32(densities, t);
+    const auto timing = pack(densities, {0, 0x05, 250, 0, 1, 0, 4, 3, 0xf4, 1, 0, 0, 4});
+    const auto flux = pack(revolutions, encoded);
+    std::vector<uint8_t> area;
+    be32(area, uint32_t(timing.size()));
+    be32(area, uint32_t(flux.size()));
+    area.insert(area.end(), timing.begin(), timing.end());
+    area.insert(area.end(), flux.begin(), flux.end());
+    std::vector<uint8_t> out, trck, data;
+    record(out, "CAPS", {});
+    for (uint32_t v : {0u, 0u, 0u, 1u}) be32(trck, v);
+    record(out, "TRCK", trck);
+    for (uint32_t v : {uint32_t(area.size()), uint32_t(area.size() * 8), ipf::crc32(area.data(), area.size()), 1u})
+        be32(data, v);
+    record(out, "DATA", data);
+    out.insert(out.end(), area.begin(), area.end());
+    return out;
+}
+
 // --- Banc FDC minimal (même câblage que Machine::Machine) ---------------------
 struct Rig {
     Bus bus{512 * 1024};
@@ -190,10 +250,18 @@ struct Rig {
         }
         return irq();
     }
-    void readSector(uint8_t sector) {
-        mode(0x90); mode(0x190); mode(0x90); data(1);
+    void dma(bool write, uint8_t count) {
+        mode(write ? 0x190 : 0x90); data(count);
         fdc.write8(0xFF860D, 0); fdc.write8(0xFF860B, 0x20); fdc.write8(0xFF8609, 0);
+    }
+    void readSector(uint8_t sector) {
+        mode(0x90); mode(0x190); dma(false, 1);
         reg(4, sector); reg(0, 0x80);
+    }
+    void readTrack() { dma(false, 16); reg(0, 0xE0); }
+    void writeSector(uint8_t sector, uint8_t value) {
+        std::fill_n(bus.ram.begin() + 0x2000, 512, value);
+        reg(4, sector); dma(true, 1); mode(0x180); data(0xA8);
     }
 };
 }  // namespace
@@ -208,7 +276,7 @@ int testIpfImage() {
     std::vector<ipf::CellTrack> tracks;
     ipf::Info info;
     std::string err;
-    c.equal("signature", ipf::isIpf(file.data(), file.size()), 1);
+    c.equal("signature", ipf::hasCapsHeader(file.data(), file.size()), 1);
     c.equal("decode", ipf::decode(file, tracks, &info, &err), 1);
     if (!err.empty()) std::fprintf(stderr, "[ipf] decode error: %s\n", err.c_str());
     c.equal("encoder SPS", info.encoder, 2);
@@ -342,6 +410,197 @@ int testIpfImage() {
     rig.readSector(3);                                       // CRC d'ID faux → RNF
     c.equal("READ SECTOR bad ID completes", rig.finish(), 1);
     c.equal("READ SECTOR bad ID = RNF", rig.reg(0) & 0x10, 0x10);
+
+    const auto weakFile = buildIpf({WEAK_BYTE});
+    const auto weakPath = dir / "weak.ipf";
+    { std::ofstream o(weakPath, std::ios::binary); o.write(reinterpret_cast<const char*>(weakFile.data()), std::streamsize(weakFile.size())); }
+    Rig weakRig;
+    c.equal("weak IPF mount", weakRig.fdc.loadImage(weakPath.string()), 1);
+    weakRig.select(5);
+    int observedCrc = 0;
+    bool crcMatchesDma = true;
+    for (int pass = 0; pass < 2048 && observedCrc != 3; ++pass) {
+        weakRig.readSector(1);
+        if (!weakRig.finish()) { crcMatchesDma = false; break; }
+        const auto status = weakRig.reg(0) & 0x3c;
+        // Un seul octet varie, donc le CRC mémorisé n'est correct que pour sa valeur originale.
+        const bool ok = weakRig.bus.ram[0x2000 + 100] == pattern(1, 100);
+        crcMatchesDma &= status == (ok ? 0 : 0x08);
+        observedCrc |= ok ? 1 : 2;
+    }
+    c.equal("IPF weak CRC is computed on DMA bytes", crcMatchesDma, 1);
+    c.equal("IPF weak CRC can pass or fail", observedCrc, 3);
+
+    weakRig.readTrack();
+    c.equal("weak IPF READ TRACK", weakRig.finish(), 1);
+    weakRig.reg(0);
+    const auto* weakDump = weakRig.bus.ram.data() + 0x2000;
+    const std::vector<uint8_t> prior(weakDump, weakDump + 600);
+    bool readTrackVaries = false;
+    for (int pass = 0; pass < 4 && !readTrackVaries; ++pass) {
+        weakRig.readTrack();
+        if (!weakRig.finish()) break;
+        weakRig.reg(0);
+        readTrackVaries = !std::equal(prior.begin(), prior.end(), weakDump);
+    }
+    c.equal("IPF READ TRACK reads new weak data", readTrackVaries, 1);
+
+    // CT Raw : les deux révolutions sont contrôlées par CRC et rejouées.
+    const auto ctr = buildCtr(tracks[0]);
+    std::vector<ipf::CellTrack> captured;
+    c.equal("CTR decode", ipf::decode(ctr, captured, &info, nullptr), 1);
+    c.equal("CTR format", info.ctRaw, 1);
+    if (captured.size() == 1) {
+        c.equal("CTR period from index", captured[0].totalNs(), 200000000);
+        c.equal("CTR sample density", captured[0].timeNs[1] < captured[0].timeNs[30], 1);
+    }
+    c.equal("CTR delta copy out of range", ipf::decode(buildCtr(tracks[0], true), captured), 0);
+    const auto ctrPath = dir / "captured.ctr";
+    { std::ofstream o(ctrPath, std::ios::binary); o.write(reinterpret_cast<const char*>(ctr.data()), std::streamsize(ctr.size())); }
+    Rig rawRig;
+    c.equal("CTR mount", rawRig.fdc.loadImage(ctrPath.string()), 1);
+    rawRig.select(5);
+    rawRig.readSector(4);
+    c.equal("CTR READ SECTOR completes", rawRig.finish(), 1);
+    c.equal("CTR READ SECTOR status", rawRig.reg(0) & 0x3C, 0x20);
+    same = true;
+    for (int b = 0; b < 512 && same; ++b) same = rawRig.bus.ram[0x2000 + std::size_t(b)] == pattern(4, b);
+    c.equal("CTR sector data through DMA", same, 1);
+
+    const auto hd = buildCtr(tracks[0], false, 25000);
+    c.equal("CTR HD decode", ipf::decode(hd, captured), 1);
+    std::vector<uint8_t> hdBlob;
+    std::vector<ipf::TrackRev> hdRevs;
+    c.equal("CTR HD convert", ipf::toStx(captured, hdBlob, &hdRevs), 1);
+    c.equal("CTR HD bytes per 200 ms revolution", hdRevs.empty() ? 0 : hdRevs[0].bytes, 12500);
+    c.equal("CTR HD density", hdRevs.empty() ? 0 : hdRevs[0].capturedDensity, 2);
+    const auto hdPath = dir / "captured-hd.ctr";
+    { std::ofstream o(hdPath, std::ios::binary); o.write(reinterpret_cast<const char*>(hd.data()), std::streamsize(hd.size())); }
+    Rig hdRig;
+    c.equal("CTR HD mount", hdRig.fdc.loadImage(hdPath.string()), 1);
+    hdRig.select(5);
+    hdRig.readSector(4);
+    c.equal("CTR HD READ SECTOR completes", hdRig.finish(), 1);
+    c.equal("CTR HD READ SECTOR status", hdRig.reg(0) & 0x3C, 0x20);
+    same = true;
+    for (int b = 0; b < 512 && same; ++b) same = hdRig.bus.ram[0x2000 + std::size_t(b)] == pattern(4, b);
+    c.equal("CTR HD sector data through DMA", same, 1);
+
+    // Le premier bit du secteur 4 diffère sur un seul passage. La capture
+    // conserve le mauvais CRC de ce passage, comme sur une lecture physique.
+    std::size_t changedCell = kIndexCells + 60 * 16 + 1;
+    for (int i = 0; i < 3; ++i) changedCell += sectorStream(0, i + 1, kinds[i]).cells + kGapCells;
+    auto shortGap = tracks[0];
+    shortGap.cells[changedCell + 17] = ipf::CELL_1;
+    std::fill_n(shortGap.cells.begin() + changedCell + 18, 8, ipf::CELL_0);
+    shortGap.cells[changedCell + 26] = ipf::CELL_1;
+    c.equal("CTR short gap decode", ipf::decode(buildCtr(shortGap), captured), 1);
+    std::vector<uint8_t> shortBlob;
+    std::vector<ipf::TrackRev> shortRevs;
+    c.equal("CTR short gap converted", ipf::toStx(captured, shortBlob, &shortRevs), 1);
+    StxImage shortImage;
+    c.equal("CTR short gap STX", shortImage.parse(std::move(shortBlob)), 1);
+    if (const auto* gapTrack = shortImage.findTrack(0, 0); gapTrack && gapTrack->sectors.size() >= 6) {
+        c.equal("CTR short gap in bad-CRC data is variable", gapTrack->sectors[3].pFuzzy != nullptr, 1);
+        c.equal("CTR long no-flux range remains fixed", gapTrack->sectors[5].pFuzzy == nullptr, 1);
+    } else c.equal("CTR gap test sectors present", 0, 1);
+    const auto variable = buildCtr(tracks[0], false, 12500, changedCell);
+    const auto variablePath = dir / "variable.ctr";
+    { std::ofstream o(variablePath, std::ios::binary); o.write(reinterpret_cast<const char*>(variable.data()), std::streamsize(variable.size())); }
+    Rig vr;
+    c.equal("CTR variable mount", vr.fdc.loadImage(variablePath.string()), 1);
+    vr.select(5);
+    int observed = 0;
+    for (int pass = 0; pass < 4; ++pass) {
+        vr.readSector(4);
+        c.equal("CTR variable READ SECTOR completes", vr.finish(), 1);
+        const auto value = vr.bus.ram[0x2000];
+        const auto status = vr.reg(0) & 0x3c;
+        if (value == pattern(4, 0) && status == 0x20) observed |= 1;
+        else if (value == (pattern(4, 0) ^ 0x80) && status == 0x28) observed |= 2;
+        else c.equal("CTR captured data and CRC agree", 0, 1);
+    }
+    c.equal("CTR both recorded outcomes reach DMA", observed, 3);
+
+    if (vr.bus.ram[0x2000] != pattern(4, 0)) {
+        vr.readSector(4);
+        c.equal("CTR sector from the first capture completes", vr.finish(), 1);
+        vr.reg(0);
+    }
+    vr.readSector(4);
+    // Arrêter entre le champ ID du tour variable et son champ données.
+    bool pending = false;
+    constexpr int64_t gapCycles = (22 + 12 + 3 + 1) * 256;
+    for (int i = 0; i < 16; ++i) {
+        const auto due = vr.sched.nextDue();
+        if (due < 0) break;
+        if (due - vr.live >= gapCycles - 32 && due - vr.live <= gapCycles + 32) { pending = true; break; }
+        vr.live = due;
+        vr.sched.runTo(due);
+    }
+    c.equal("CTR snapshot between ID and variable data", pending, 1);
+    std::vector<uint8_t> snapshot;
+    auto save = StateArchive::saver(snapshot);
+    vr.sched.serialize(save);
+    vr.fdc.serialize(save);
+    c.equal("CTR in-flight save", save.ok(), 1);
+    Rig restored;
+    c.equal("CTR restored media mount", restored.fdc.loadImage(variablePath.string()), 1);
+    restored.select(5);
+    restored.live = vr.live;
+    auto load = StateArchive::loader(snapshot.data(), snapshot.size());
+    restored.sched.serialize(load);
+    restored.fdc.serialize(load);
+    c.equal("CTR in-flight load", load.ok(), 1);
+    c.equal("CTR resumed command completes", restored.finish() && vr.finish(), 1);
+    c.equal("CTR resumed command status", restored.reg(0), vr.reg(0));
+    c.equal("CTR resumed command data", restored.bus.ram[0x2000], vr.bus.ram[0x2000]);
+    c.equal("CTR resumed the captured weak bit", restored.bus.ram[0x2000], pattern(4, 0) ^ 0x80);
+
+    const auto unwritten = vr.fdc.copyMedia(0);
+    vr.fdc.setHostWriteBack(true);
+    vr.writeSector(4, 0x5C);
+    c.equal("CTR WRITE SECTOR completes", vr.finish(), 1);
+    c.equal("CTR WRITE SECTOR status", vr.reg(0) & 0x3c, 0);
+    Rig remount;
+    c.equal("CTR reloads the companion", remount.fdc.loadImage(variablePath.string()), 1);
+    remount.select(5);
+    for (int turn = 0; turn < 3; ++turn) {
+        remount.readSector(4);
+        c.equal("CTR overlay READ SECTOR completes", remount.finish(), 1);
+        c.equal("CTR shared overlay follows every revolution", remount.bus.ram[0x2000], 0x5C);
+        c.equal("CTR overlay removes the captured CRC error", remount.reg(0) & 0x3c, 0);
+    }
+    c.equal("CTR restores a media state before the write", unwritten && vr.fdc.restoreMedia(0, *unwritten), 1);
+    unsigned restoredTurns = 0;
+    for (int turn = 0; turn < 3; ++turn) {
+        vr.readSector(4);
+        c.equal("CTR read after overlay rollback completes", vr.finish(), 1);
+        const auto status = vr.reg(0) & 0x3c;
+        if (status == 0x20 && vr.bus.ram[0x2000] == pattern(4, 0)) restoredTurns |= 1;
+        if (status == 0x28 && vr.bus.ram[0x2000] == (pattern(4, 0) ^ 0x80)) restoredTurns |= 2;
+    }
+    c.equal("CTR overlay rollback retains both original revolutions", restoredTurns, 3);
+
+    Rig trackReads;
+    c.equal("CTR READ TRACK image mount", trackReads.fdc.loadImage(ctrPath.string()), 1);
+    trackReads.select(5);
+    std::vector<uint8_t> firstDump;
+    bool different = false;
+    for (int turn = 0; turn < 4; ++turn) {
+        trackReads.readTrack();
+        c.equal("CTR READ TRACK completes", trackReads.finish(), 1);
+        trackReads.reg(0);
+        const auto begin = trackReads.bus.ram.begin() + 0x2000;
+        const std::vector<uint8_t> dump(begin, begin + 6200);
+        if (firstDump.empty()) firstDump = dump;
+        else different |= firstDump != dump;
+        // READ TRACK consomme un tour ; attendre un tour supplémentaire avant
+        // la commande suivante pour déplacer la phase de son prochain index.
+        trackReads.live += 1604249;
+        trackReads.sched.runTo(trackReads.live);
+    }
+    c.equal("CTR READ TRACK sees distinct captures", different, 1);
 
     std::fprintf(stderr, "[ipf] %d checks, %d FAIL\n", c.count, c.failures);
     return c.failures;

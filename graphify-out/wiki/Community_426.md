@@ -1,27 +1,38 @@
 # Community 426
 
-> 10 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **CellTrack** (15 connections) — `src/io/IpfImage.hpp`
+- **CellTrack** (21 connections) — `src/io/IpfImage.hpp`
+- **Stream** (16 connections) — `src/io/IpfImage.cpp`
+- **.wrap()** (4 connections) — `src/io/IpfImage.cpp`
+- **.cell()** (4 connections) — `src/io/IpfImage.cpp`
+- **.weak()** (3 connections) — `src/io/IpfImage.cpp`
+- **.byte()** (3 connections) — `src/io/IpfImage.cpp`
 - **.Stream()** (2 connections) — `src/io/IpfImage.cpp`
+- **.raw16()** (2 connections) — `src/io/IpfImage.cpp`
+- **.timeAt()** (2 connections) — `src/io/IpfImage.cpp`
 - **CellTrack::totalNs()** (2 connections) — `src/io/IpfImage.cpp`
 - **.totalNs()** (1 connections) — `src/io/IpfImage.hpp`
-- **vector** (1 connections)
+- **capturedDensity** (1 connections) — `src/io/IpfImage.hpp`
 - **cells** (1 connections) — `src/io/IpfImage.hpp`
 - **cylinder** (1 connections) — `src/io/IpfImage.hpp`
 - **head** (1 connections) — `src/io/IpfImage.hpp`
 - **noise** (1 connections) — `src/io/IpfImage.hpp`
+- **otherTurns** (1 connections) — `src/io/IpfImage.hpp`
+- **sampleDensity** (1 connections) — `src/io/IpfImage.hpp`
 - **timeNs** (1 connections) — `src/io/IpfImage.hpp`
+- **n** (1 connections) — `src/io/IpfImage.cpp`
+- **start** (1 connections) — `src/io/IpfImage.cpp`
 
 ## Relationships
 
-- [Community 610](Community_610.md) (3 shared connections)
-- [Community 143](Community_143.md) (2 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
+- [Community 610](Community_610.md) (11 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 267](Community_267.md) (1 shared connections)
+- [Community 361](Community_361.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
@@ -30,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 42 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

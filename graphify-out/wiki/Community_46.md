@@ -1,61 +1,61 @@
 # Community 46
 
-> 55 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **CdRom.cpp** (59 connections) — `src/io/CdRom.cpp`
-- **.executeCommand()** (27 connections) — `src/io/CdRom.hpp`
-- **.cmdReadSubChannel()** (18 connections) — `src/io/CdRom.hpp`
-- **.fail()** (18 connections) — `src/io/CdRom.hpp`
-- **.cmdReadCd()** (14 connections) — `src/io/CdRom.hpp`
-- **.cmdReadToc()** (13 connections) — `src/io/CdRom.hpp`
-- **.cmdReadHeader()** (12 connections) — `src/io/CdRom.hpp`
-- **.trackAt()** (11 connections) — `src/io/CdImage.hpp`
-- **.cmdPlay()** (11 connections) — `src/io/CdRom.hpp`
-- **.serialize()** (11 connections) — `src/io/CdRom.hpp`
-- **.cmdModeSense()** (10 connections) — `src/io/CdRom.hpp`
-- **.cmdRead()** (10 connections) — `src/io/CdRom.hpp`
-- **.ready()** (10 connections) — `src/io/CdRom.hpp`
-- **.reply()** (10 connections) — `src/io/CdRom.hpp`
-- **.blocks()** (10 connections) — `src/io/CdRom.hpp`
-- **be16()** (9 connections) — `src/io/CdRom.cpp`
-- **.advanceAudio()** (8 connections) — `src/io/CdRom.hpp`
-- **.cmdMechanismStatus()** (8 connections) — `src/io/CdRom.hpp`
-- **.cmdPlayTrackIndex()** (8 connections) — `src/io/CdRom.hpp`
-- **.stopAudio()** (8 connections) — `src/io/CdRom.hpp`
-- **.tracks()** (8 connections) — `src/io/CdImage.hpp`
-- **.audioLbaAt()** (7 connections) — `src/io/CdRom.hpp`
-- **.failIllegalMode()** (7 connections) — `src/io/CdRom.hpp`
-- **.putAddress()** (7 connections) — `src/io/CdRom.hpp`
-- **.audioFrame()** (6 connections) — `src/io/CdRom.hpp`
-- *... and 30 more nodes in this community*
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **P** (18 connections) — `tools/make_stcpu_rom.py`
+- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
+- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
+- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
+- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
+- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
+- **appimage_ls.py** (8 connections) — `tools/appimage_ls.py`
+- **build()** (7 connections) — `tools/make_stcpu_raster.py`
+- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
+- **names_of()** (6 connections) — `tools/appimage_ls.py`
+- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **main()** (6 connections) — `tools/run_vbl_entry_probe.py`
+- **program()** (6 connections) — `tools/run_vbl_entry_probe.py`
+- **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
+- **metadata()** (5 connections) — `tools/appimage_ls.py`
+- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
+- **build()** (5 connections) — `tools/make_stcpu_rom.py`
+- **build()** (5 connections) — `tools/make_stcpu_snd.py`
+- **analyse()** (5 connections) — `tools/run_gstmcu_bench.py`
+- **make_screen()** (5 connections) — `tools/run_gstmcu_bench.py`
+- **superblock()** (4 connections) — `tools/appimage_ls.py`
+- **.run_case()** (4 connections) — `tools/test_stcpu_driver.py`
+- **zlib** (4 connections)
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (44 shared connections)
-- [Community 131](Community_131.md) (31 shared connections)
-- [Community 223](Community_223.md) (5 shared connections)
-- [Community 224](Community_224.md) (2 shared connections)
-- [Community 369](Community_369.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 26](Community_26.md) (24 shared connections)
+- [Community 3](Community_3.md) (13 shared connections)
+- [Community 79](Community_79.md) (6 shared connections)
+- [Community 275](Community_275.md) (3 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.hpp`
-- `src/io/CdRom.cpp`
-- `src/io/CdRom.hpp`
+- `tools/appimage_ls.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_stcpu_raster.py`
+- `tools/make_stcpu_rom.py`
+- `tools/make_stcpu_snd.py`
+- `tools/run_gstmcu_bench.py`
+- `tools/run_vbl_entry_probe.py`
+- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 151 (56%)
-- INFERRED: 119 (44%)
+- EXTRACTED: 143 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

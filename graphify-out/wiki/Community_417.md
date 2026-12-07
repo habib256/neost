@@ -1,19 +1,21 @@
 # Community 417
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **** (6 connections) — `src/libretro/InputMap.hpp`
+- **** (8 connections) — `src/libretro/InputMap.hpp`
 - **kActHelp** (1 connections) — `src/libretro/InputMap.hpp`
 - **kActNextDisk** (1 connections) — `src/libretro/InputMap.hpp`
 - **kActOsk** (1 connections) — `src/libretro/InputMap.hpp`
+- **kActOskOneShot** (1 connections) — `src/libretro/InputMap.hpp`
 - **kActPrevDisk** (1 connections) — `src/libretro/InputMap.hpp`
+- **kActSwapDiskDrives** (1 connections) — `src/libretro/InputMap.hpp`
 - **kActSwapPorts** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
@@ -21,7 +23,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

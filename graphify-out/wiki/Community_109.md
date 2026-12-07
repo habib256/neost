@@ -1,12 +1,13 @@
 # Community 109
 
-> 117 nodes
+> 121 nodes
 
 ## Key Concepts
 
 - **StrWriter.h** (58 connections) — `extern/moira/Moira/StrWriter.h`
 - **Ea** (31 connections) — `extern/moira/Moira/StrWriter.h`
 - **Av** (9 connections) — `extern/moira/Moira/StrWriter.h`
+- **Imu** (6 connections) — `extern/moira/Moira/StrWriter.h`
 - **ImPacked** (5 connections) — `extern/moira/Moira/StrWriter.h`
 - **Sz** (4 connections) — `extern/moira/Moira/StrWriter.h`
 - **Szb** (4 connections) — `extern/moira/Moira/StrWriter.h`
@@ -28,17 +29,16 @@
 - **Dn** (3 connections) — `extern/moira/Moira/StrWriter.h`
 - **An** (3 connections) — `extern/moira/Moira/StrWriter.h`
 - **Rn** (3 connections) — `extern/moira/Moira/StrWriter.h`
-- **Scale** (3 connections) — `extern/moira/Moira/StrWriter.h`
-- *... and 92 more nodes in this community*
+- *... and 96 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (34 shared connections)
+- [Community 2](Community_2.md) (36 shared connections)
 - [Community 299](Community_299.md) (3 shared connections)
 - [Community 0](Community_0.md) (2 shared connections)
-- [Community 34](Community_34.md) (2 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
 - [Community 58](Community_58.md) (2 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 175 (100%)
+- EXTRACTED: 181 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
