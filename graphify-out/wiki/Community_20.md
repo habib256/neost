@@ -1,53 +1,55 @@
 # Community 20
 
-> 55 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
-- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
-- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
-- **M68** (17 connections) — `tools/run_falcon_dsp.py`
-- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
-- **main()** (15 connections) — `tools/run_falcon_sound.py`
-- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
-- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
-- **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **program_burst()** (9 connections) — `tools/run_falcon_dsp.py`
-- **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
-- **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (7 connections) — `tools/run_falcon_dsp.py`
-- **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
-- **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
-- **m68_exec_lod()** (6 connections) — `tools/run_falcon_dsp.py`
-- **.l()** (6 connections) — `tools/run_falcon_dsp.py`
-- **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
-- **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
-- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
-- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
-- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
-- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
-- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
-- *... and 30 more nodes in this community*
+- **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
+- **main()** (15 connections) — `tools/run_cdrom.py`
+- **iso_image()** (13 connections) — `tools/run_cdrom.py`
+- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **audio_track()** (7 connections) — `tools/run_cdrom.py`
+- **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **judge()** (6 connections) — `tools/run_cdrom.py`
+- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **judge_sound()** (5 connections) — `tools/run_cdrom.py`
+- **read_wav()** (5 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (5 connections) — `tools/run_libretro.py`
+- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
+- **both16()** (4 connections) — `tools/run_cdrom.py`
+- **both32()** (4 connections) — `tools/run_cdrom.py`
+- **dir_record()** (4 connections) — `tools/run_cdrom.py`
+- **commands()** (3 connections) — `tools/run_cdrom.py`
+- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **run()** (3 connections) — `tools/run_cdrom.py`
+- **send()** (2 connections) — `tools/run_cdrom.py`
+- **scsi_length()** (2 connections) — `tools/run_cdrom.py`
+- **Path** (2 connections)
+- **body()** (1 connections) — `tools/run_cdrom.py`
+- **put()** (1 connections) — `tools/run_cdrom.py`
+- **want()** (1 connections) — `tools/run_cdrom.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (25 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 247](Community_247.md) (5 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
+- [Community 204](Community_204.md) (13 shared connections)
+- [Community 247](Community_247.md) (10 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 36](Community_36.md) (5 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 126 (77%)
-- INFERRED: 37 (23%)
+- EXTRACTED: 94 (95%)
+- INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

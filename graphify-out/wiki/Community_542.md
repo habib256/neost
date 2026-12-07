@@ -1,28 +1,29 @@
 # Community 542
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_subsystem_info** (6 connections) — `src/libretro/libretro.h`
-- **desc** (1 connections) — `src/libretro/libretro.h`
-- **id** (1 connections) — `src/libretro/libretro.h`
-- **ident** (1 connections) — `src/libretro/libretro.h`
-- **num_roms** (1 connections) — `src/libretro/libretro.h`
-- **roms** (1 connections) — `src/libretro/libretro.h`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **HeatMap** (2 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

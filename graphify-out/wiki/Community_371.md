@@ -1,50 +1,31 @@
 # Community 371
 
-> 18 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
-- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
-- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
-- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
-- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
-- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **bg** (1 connections) — `src/core/HeatMapView.cpp`
+- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
+- **flash** (1 connections) — `src/core/HeatMapView.cpp`
+- **kind** (1 connections) — `src/core/HeatMapView.cpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (17 shared connections)
-- [Community 611](Community_611.md) (9 shared connections)
-- [Community 462](Community_462.md) (3 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `src/core/HeatMapView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (81%)
-- INFERRED: 12 (19%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

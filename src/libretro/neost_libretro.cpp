@@ -41,7 +41,6 @@
 #include <iterator>
 #include <memory>
 #include <optional>
-#include <optional>
 #include <string>
 #include <system_error>
 #include <vector>
@@ -88,12 +87,13 @@ bool                       g_haveMidi = false;
 bool                       g_canDupe = false;
 retro_pixel_format         g_pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
 
-constexpr uint32_t kSampleRate = 48000;
+constexpr uint32_t kDefaultSampleRate = 48000;
 // Le plus grand tampon du Shifter (geometryFor : mono 640 × 400 ; basse résolution
 // bordée 416 × 276 ; moyenne 640 × 200). Une géométrie hors de ce cadre forcerait
 // SET_SYSTEM_AV_INFO, qui réinitialise le pilote vidéo (docs/LIBRETRO.md, « Zoom
 // adaptatif : ce que libretro permet »).
-constexpr unsigned kMaxWidth = 640, kMaxHeight = 400;
+// Tampon ST couleur avec les bordures, doublé sur les deux axes (Shifter.hpp).
+constexpr unsigned kMaxWidth = 832, kMaxHeight = 552;
 // Trames émulées au plus par retro_run quand le lecteur tourne (« Fast floppy »).
 constexpr int kFastFloppyFrames = 8;
 
@@ -150,6 +150,7 @@ std::string extOf(const std::string& path) {
 // les propose par leur nom. Chaînes à durée de vie du processus (l'API garde les
 // pointeurs).
 std::vector<std::string> g_tosFiles;
+std::vector<std::string> g_cartFiles;
 std::string g_systemDir, g_saveDir;
 struct InstalledDisk {
     std::string name, path;
@@ -158,6 +159,7 @@ struct InstalledDisk {
 std::vector<InstalledDisk> g_installedDisks;
 constexpr const char* kInstalledDiskOptions[] = {"neost_system_disk_1", "neost_system_disk_2"};
 bool isHardDiskExt(const std::string& e);
+bool isCartridgeExt(const std::string& e) { return e == ".stc" || e == ".cart"; }
 
 #include "libretro_generated/EmuTos.inc"
 
@@ -228,6 +230,23 @@ void scanInstalledDisks() {
     });
     if (g_installedDisks.size() > RETRO_NUM_CORE_OPTION_VALUES_MAX - 2)
         g_installedDisks.resize(RETRO_NUM_CORE_OPTION_VALUES_MAX - 2);
+}
+
+void scanCartridgeFiles() {
+    g_cartFiles.clear();
+    if (g_systemDir.empty()) return;
+    std::error_code ec;
+    const auto root = fs::path(systemNeostDir()) / "cartridges";
+    for (const auto& entry : fs::directory_iterator(root, ec)) {
+        if (!entry.is_regular_file(ec)) continue;
+        const auto name = entry.path().filename().string();
+        const auto ext = extOf(name);
+        if (isCartridgeExt(ext) || ext == ".rom" || ext == ".bin" || ext == ".img")
+            g_cartFiles.push_back(name);
+    }
+    std::sort(g_cartFiles.begin(), g_cartFiles.end());
+    if (g_cartFiles.size() > RETRO_NUM_CORE_OPTION_VALUES_MAX - 2)
+        g_cartFiles.resize(RETRO_NUM_CORE_OPTION_VALUES_MAX - 2);
 }
 
 // Deux jeux de libellés : l'anglais est la référence (interface en anglais, CLAUDE.md),
@@ -307,8 +326,24 @@ void buildOptions(int lang) {
     defs.push_back(def("neost_ram", T("Memory (restart)", "Mémoire (redémarrage)"),
         T("ST-RAM size. Automatic: 1 MB, and a program that crashes after writing beyond it restarts with more.",
           "Taille de la ST-RAM. Automatique : 1 Mo, et un programme qui plante après avoir écrit au-delà redémarre avec plus."),
-        "system", {{"auto", T("Automatic", "Automatique")}, {"512k", T("512 KB", "512 Ko")}, {"1m", T("1 MB", "1 Mo")},
-                   {"2m", T("2 MB", "2 Mo")}, {"4m", T("4 MB", "4 Mo")}, {"10m", T("10 MB (TT)", "10 Mo (TT)")}, {"14m", T("14 MB (Falcon)", "14 Mo (Falcon)")}}, "auto"));
+        "system", {{"auto", T("Automatic", "Automatique")}, {"256k", T("256 KB", "256 Ko")},
+                   {"512k", T("512 KB", "512 Ko")}, {"1m", T("1 MB", "1 Mo")}, {"2m", T("2 MB", "2 Mo")},
+                   {"2176k", T("2 MB + 128 KB", "2 Mo + 128 Ko")}, {"2560k", T("2.5 MB", "2,5 Mo")},
+                   {"4m", T("4 MB", "4 Mo")}, {"10m", T("10 MB (TT)", "10 Mo (TT)")},
+                   {"14m", T("14 MB (Falcon)", "14 Mo (Falcon)")}}, "auto"));
+    {
+        auto d = def("neost_system_cartridge", T("Installed cartridge (reload)", "Cartouche installée (recharger)"),
+            T("Use a cartridge from system/neost/cartridges. A cartridge supplied by the content takes precedence.",
+              "Utilise une cartouche de system/neost/cartridges. Une cartouche fournie par le contenu est prioritaire."),
+            "media", {{"none", T("None", "Aucune")}}, "none");
+        std::size_t n = 1;
+        for (const auto& name : g_cartFiles) d.values[n++] = {name.c_str(), nullptr};
+        defs.push_back(d);
+    }
+    defs.push_back(def("neost_megaste_fpu", T("Mega STE coprocessor (reload)", "Coprocesseur du Mega STE (recharger)"),
+        T("Fit a Motorola MC68881 in the Mega STE's optional peripheral socket.",
+          "Installe un Motorola MC68881 dans le support de périphérique facultatif du Mega STE."),
+        "system", {{"disabled", off}, {"enabled", "MC68881"}}, "disabled"));
     defs.push_back(def("neost_tt_ram", T("TT-RAM (restart)", "TT-RAM (redémarrage)"),
         T("Fast RAM installed on the TT030. Atari boards: 4 or 16 MiB; beyond, third-party boards. "
           "Save states carry the whole TT-RAM.",
@@ -370,21 +405,88 @@ void buildOptions(int lang) {
         T("Use the power switch or the Atari's reset button. A warm reset keeps RAM.",
           "Utilise l'interrupteur ou le bouton de réinitialisation de l'Atari. Le reset à chaud conserve la RAM."),
         "system", {{"cold", T("Cold boot", "Démarrage à froid")}, {"warm", T("Warm reset", "Reset à chaud")}}, "cold"));
+    auto haltDelay = def("neost_halt_reset_delay", T("Restart after CPU halt (seconds)", "Redémarrage après arrêt CPU (secondes)"),
+        T("Cold boot after the processor has halted following a fatal fault. Delay in emulated seconds.",
+          "Redémarre à froid après un arrêt du processeur sur faute fatale. Délai en secondes émulées."),
+        "system", {{"0", off}}, "0");
+    const char* haltSeconds[] = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+                                 "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
+                                 "21", "22", "23", "24", "25", "30", "35", "40", "45", "50", "55", "60"};
+    for (std::size_t i = 0; i < std::size(haltSeconds); ++i) haltDelay.values[i + 1] = {haltSeconds[i], nullptr};
+    defs.push_back(haltDelay);
+    defs.push_back(def("neost_halt_reset_policy", T("CPU halt restart attempts", "Tentatives de redémarrage après arrêt CPU"),
+        T("Restart once until you reset or load content, or restart after every halt.",
+          "Redémarre une seule fois jusqu'à une réinitialisation manuelle ou un chargement, ou après chaque arrêt."),
+        "system", {{"once", T("Once", "Une fois")}, {"repeat", T("Every halt", "À chaque arrêt")}}, "once"));
     defs.push_back(def("neost_framing", T("Framing", "Cadrage"),
-        T("Adaptive: the active screen fills the picture, and opens to the borders when a demo draws in them. "
-          "Active area: never the borders. Full frame: always the borders.",
-          "Adaptatif : l'écran actif remplit l'image, et s'ouvre aux bordures quand une démo y dessine. "
-          "Zone active : jamais les bordures. Cadre entier : toujours les bordures."),
+        T("Adaptive opens to the borders when a demo draws in them. Fixed crops keep the full width "
+          "and cap the height in native ST scanlines.",
+          "Le cadrage adaptatif s'ouvre aux bordures quand une démo y dessine. Les recadrages fixes "
+          "conservent la largeur et limitent la hauteur en lignes natives du ST."),
         "video", {{"adaptive", T("Adaptive", "Adaptatif")}, {"active", T("Active area", "Zone active")},
+                  {"240", T("Crop to 240 lines", "Recadrer à 240 lignes")},
+                  {"270", T("Crop to 270 lines", "Recadrer à 270 lignes")},
                   {"full", T("Full frame", "Cadre entier")}}, "adaptive"));
+    defs.push_back(def("neost_overscan_margin", T("Minimum adaptive borders", "Bordures adaptatives minimales"),
+        T("Keep a fraction of the available border at all times in Adaptive mode. "
+          "The picture still opens farther when a demo draws outside that margin.",
+          "Conserve une fraction des bordures disponibles en cadrage adaptatif. "
+          "Le cadre s'ouvre davantage quand une démo dessine au-delà de cette marge."),
+        "video", {{"0", T("None", "Aucune")}, {"25", "25%"}, {"50", "50%"}, {"75", "75%"}}, "0"));
+    defs.push_back(def("neost_video_double", T("ST pixel doubling", "Doublement des pixels ST"),
+        T("Duplicate scanlines in medium resolution, or double low resolution on both axes as well. "
+          "Low and medium then share a 640 × 400 active picture. Monochrome, TT030 and Falcon030 are unchanged.",
+          "Duplique les lignes en moyenne résolution. La basse résolution peut aussi être doublée sur les deux axes. "
+          "La zone active des deux modes fait alors 640 × 400. La mono, le TT030 et le Falcon030 gardent leur définition."),
+        "video", {{"off", off}, {"medium", T("Medium resolution", "Moyenne résolution")},
+                  {"both", T("Low and medium resolution", "Basse et moyenne résolution")}}, "off"));
     defs.push_back(def("neost_mouse_stick", T("Mouse on the right stick", "Souris au stick droit"),
         T("The right analog stick moves the Atari mouse; L2 and R2 are its buttons.",
           "Le stick analogique droit déplace la souris de l'Atari ; L2 et R2 sont ses boutons."),
+        "input", {{"enabled", on}, {"disabled", off}}, "enabled"));
+    defs.push_back(def("neost_host_mouse", T("Host mouse", "Souris de l’hôte"),
+        T("Disable relative mouse input when a touch overlay also sends mouse events. "
+          "Gamepad mouse controls and the GEM touch pointer remain available.",
+          "Couper les entrées de la souris relative si un overlay tactile envoie aussi des événements souris. "
+          "La souris à la manette et le pointeur tactile GEM restent disponibles."),
+        "input", {{"enabled", on}, {"disabled", off}}, "enabled"));
+    defs.push_back(def("neost_host_keyboard", T("Host keyboard", "Clavier de l’hôte"),
+        T("Disable keyboard callbacks from this computer. The virtual keyboard, gamepad bindings "
+          "and the keyboard controller port remain available.",
+          "Couper les événements clavier de cet ordinateur. Le clavier virtuel, les raccourcis manette "
+          "et le port de contrôleur clavier restent disponibles."),
         "input", {{"enabled", on}, {"disabled", off}}, "enabled"));
     defs.push_back(def("neost_help_pause", T("Pause while help is shown", "Pause pendant l'aide"),
         T("Hold L3 for the help screen: joypad controls, mounted media, machine and TOS.",
           "Maintenir L3 pour l'écran d'aide : commandes de la manette, support monté, machine et TOS."),
         "input", {{"enabled", on}, {"disabled", off}}, "enabled"));
+    defs.push_back(def("neost_osk_press", T("Virtual keyboard minimum press", "Appui minimum au clavier virtuel"),
+        T("Minimum number of frames for a key typed with the gamepad, including one-shot selection.",
+          "Nombre minimal de trames pour une touche frappée à la manette, y compris en frappe unique."),
+        "input", {{"1", "1"}, {"2", "2"}, {"3", "3"}, {"4", "4"}, {"5", "5"}, {"6", "6"}, {"7", "7"},
+                  {"8", "8"}, {"9", "9"}, {"10", "10"}, {"15", "15"}, {"20", "20"}, {"25", "25"}, {"30", "30"},
+                  {"35", "35"}, {"40", "40"}, {"45", "45"}, {"50", "50"}, {"55", "55"}, {"60", "60"},
+                  {"65", "65"}, {"70", "70"}, {"71", "71"}}, "1"));
+    {
+        auto d = def("neost_osk_layout", T("Virtual keyboard legends (reload)", "Légendes du clavier virtuel (recharger)"),
+            T("Use the labels from another ROM if the guest uses a different key table at runtime. "
+              "The keys still send the scancodes for their Atari keyboard positions.",
+              "Affiche les légendes d'une autre ROM si l'Atari utilise une table clavier différente. "
+              "Les touches envoient les scancodes de leurs positions sur le clavier Atari."),
+            "input", {{"auto", T("Current TOS", "TOS en cours")}, {"builtin:st", T("French (built-in)", "Français (intégré)")},
+                      {"builtin:030", T("US English (built-in)", "Anglais US (intégré)")}}, "auto");
+        std::size_t n = 3;
+        for (const auto& name : g_tosFiles) d.values[n++] = {name.c_str(), name == "system:tos.img" ? "system/tos.img" : nullptr};
+        defs.push_back(d);
+    }
+    defs.push_back(def("neost_osk_repeat_delay", T("Virtual keyboard direction repeat delay", "Délai de répétition du déplacement"),
+        T("Frames before a held direction starts repeating.", "Trames avant qu'une direction tenue se répète."),
+        "input", {{"0", off}, {"3", "3"}, {"6", "6"}, {"12", "12"}, {"18", "18"}, {"24", "24"},
+                  {"30", "30"}, {"60", "60"}, {"90", "90"}, {"120", "120"}, {"180", "180"}}, "18"));
+    defs.push_back(def("neost_osk_repeat_period", T("Virtual keyboard direction repeat interval", "Intervalle de répétition du déplacement"),
+        T("Frames between repeats while holding a direction.", "Trames entre deux déplacements répétés."),
+        "input", {{"1", "1"}, {"2", "2"}, {"3", "3"}, {"4", "4"}, {"6", "6"}, {"12", "12"},
+                  {"18", "18"}, {"30", "30"}, {"60", "60"}, {"90", "90"}, {"120", "120"}, {"180", "180"}}, "4"));
     defs.push_back(def("neost_pointer", T("Touch moves the GEM pointer", "Le toucher déplace le pointeur GEM"),
         T("On the GEM desktop and in GEM programs, a touch (or a click on RetroArch's pointer) puts the "
           "mouse pointer there and clicks. Games keep the relative mouse.",
@@ -407,6 +509,22 @@ void buildOptions(int lang) {
         "media", {{"enabled", on}, {"disabled", off}}, "enabled"));
     defs.push_back(def("neost_drive_volume", T("Drive sound volume", "Volume des bruits du lecteur"), nullptr, "media",
         {{"25", "25 %"}, {"50", "50 %"}, {"75", "75 %"}, {"100", "100 %"}, {"150", "150 %"}, {"200", "200 %"}}, "75"));
+    defs.push_back(def("neost_audio_rate", T("Audio sample rate (reload)", "Débit audio (recharger)"),
+        T("Sample rate sent to the frontend, including the floppy drive sounds.",
+          "Débit envoyé au frontend, bruits du lecteur de disquettes compris."),
+        "audio", {{"11025", "11.025 kHz"}, {"16000", "16 kHz"}, {"22050", "22.05 kHz"},
+                  {"32000", "32 kHz"}, {"44100", "44.1 kHz"}, {"48000", "48 kHz"}, {"96000", "96 kHz"}}, "48000"));
+    defs.push_back(def("neost_audio_lowpass", T("Output low-pass filter", "Filtre passe-bas de sortie"),
+        T("Tame high frequencies in the emulated audio mix.", "Atténue les aigus dans le mixage du son émulé."),
+        "audio", {{"0", off}, {"3000", "3 kHz"}, {"6000", "6 kHz"}, {"10000", "10 kHz"}}, "0"));
+    defs.push_back(def("neost_audio_highpass", T("Output high-pass filter", "Filtre passe-haut de sortie"),
+        T("Remove DC and attenuate low frequencies in the emulated audio mix.",
+          "Retire la composante continue et atténue les graves dans le mixage du son émulé."),
+        "audio", {{"0", off}, {"20", "20 Hz"}, {"60", "60 Hz"}, {"120", "120 Hz"}}, "0"));
+    defs.push_back(def("neost_save_floppy", T("Personal save floppy (reload)", "Disquette de sauvegarde (recharger)"),
+        T("Add a formatted 720 KiB save floppy to Disc Control for floppy games, kept in the save directory.",
+          "Ajoute dans Disc Control une disquette de sauvegarde formatée de 720 Kio pour les jeux sur disquette."),
+        "media", {{"disabled", off}, {"enabled", on}}, "disabled"));
     defs.push_back(def("neost_autorun", T("Start the program (restart)", "Lancer le programme (redémarrage)"),
         T("A floppy that does not boot by itself but holds one game program: start it from the desktop, "
           "as a double-click would.",
@@ -463,9 +581,32 @@ std::string optionValue(const char* key, const char* dflt) {
     return dflt;
 }
 
+uint32_t audioRateOption() {
+    constexpr std::array<uint32_t, 7> rates{11025, 16000, 22050, 32000, 44100, 48000, 96000};
+    const std::string value = optionValue("neost_audio_rate", "48000");
+    const char* end = value.data() + value.size();
+    uint32_t rate = 0;
+    const auto parsed = std::from_chars(value.data(), end, rate);
+    if (parsed.ec == std::errc{} && parsed.ptr == end && std::find(rates.begin(), rates.end(), rate) != rates.end())
+        return rate;
+    return kDefaultSampleRate;
+}
+
+unsigned unsignedOption(const char* key, const char* fallback) {
+    const auto value = optionValue(key, fallback);
+    unsigned n = 0;
+    const auto end = value.data() + value.size();
+    const auto parsed = std::from_chars(value.data(), end, n);
+    return parsed.ec == std::errc{} && parsed.ptr == end ? n : unsigned(std::atoi(fallback));
+}
+
 struct RuntimeOptions {
-    enum class Framing { Adaptive, Active, Full } framing = Framing::Adaptive;
+    enum class Framing { Adaptive, Active, Crop240, Crop270, Full } framing = Framing::Adaptive;
+    enum class VideoDouble { Off, Medium, Both } videoDouble = VideoDouble::Off;
+    unsigned overscanMargin = 0;
     bool mouseStick = true;
+    bool hostMouse = true;
+    bool hostKeyboard = true;
 #if defined(__ANDROID__)
     bool pointer = true;
 #else
@@ -475,6 +616,9 @@ struct RuntimeOptions {
     bool fastFloppy = true;
     bool midiIn = false;
     bool driveSound = true;
+    unsigned lowPass = 0, highPass = 0;
+    unsigned haltResetSeconds = 0;
+    bool haltResetRepeat = false;
     float driveVolume = 0.75f;
 } g_opt;
 
@@ -482,6 +626,7 @@ struct RuntimeOptions {
 // écritures des disquettes. Définie après la session.
 bool g_aspectDirty = false;
 void applyLiveOptions();
+void updateHostKeyboard();
 int diskControlDrive();
 // Norme vidéo imposée au dernier chargement (option « Video standard », redémarrage).
 neost::lr::PlayerOptions::VideoStd g_videoStd = neost::lr::PlayerOptions::VideoStd::Auto;
@@ -494,9 +639,19 @@ bool effectiveNtsc(const neost::TosInfo& t) {
 void readRuntimeOptions() {
     const std::string f = optionValue("neost_framing", "adaptive");
     g_opt.framing = f == "active" ? RuntimeOptions::Framing::Active
+                  : f == "240"    ? RuntimeOptions::Framing::Crop240
+                  : f == "270"    ? RuntimeOptions::Framing::Crop270
                   : f == "full"   ? RuntimeOptions::Framing::Full
                                   : RuntimeOptions::Framing::Adaptive;
+    const std::string doubling = optionValue("neost_video_double", "off");
+    const auto videoDouble = doubling == "both" ? RuntimeOptions::VideoDouble::Both
+                           : doubling == "medium" ? RuntimeOptions::VideoDouble::Medium : RuntimeOptions::VideoDouble::Off;
+    if (videoDouble != g_opt.videoDouble) g_aspectDirty = true;
+    g_opt.videoDouble = videoDouble;
+    g_opt.overscanMargin = std::min(unsignedOption("neost_overscan_margin", "0"), 75u);
     g_opt.mouseStick = optionValue("neost_mouse_stick", "enabled") != "disabled";
+    g_opt.hostMouse = optionValue("neost_host_mouse", "enabled") != "disabled";
+    updateHostKeyboard();
     lrinput::readOptions(optionValue, g_opt.mouseStick);
     lrinput::publishDescriptors(g_env);
 #if defined(__ANDROID__)
@@ -508,11 +663,18 @@ void readRuntimeOptions() {
     g_opt.fastFloppy = optionValue("neost_fast_floppy", "enabled") != "disabled";
     g_opt.midiIn = optionValue("neost_midi_in", "disabled") == "enabled";
     g_opt.driveSound = optionValue("neost_drive_sound", "enabled") != "disabled";
+    g_opt.lowPass = std::min(unsignedOption("neost_audio_lowpass", "0"), 10000u);
+    g_opt.highPass = std::min(unsignedOption("neost_audio_highpass", "0"), 120u);
+    g_opt.haltResetSeconds = std::min(unsignedOption("neost_halt_reset_delay", "0"), 60u);
+    g_opt.haltResetRepeat = optionValue("neost_halt_reset_policy", "once") == "repeat";
     g_opt.driveVolume = float(std::atoi(optionValue("neost_drive_volume", "75").c_str())) / 100.0f;
     if (neost::lr::readPlayerOptions(&optionValue)) g_aspectDirty = true;
     applyLiveOptions();
     diskControlDrive();
     neost::lr::oskSetPauseOnHelp(optionValue("neost_help_pause", "enabled") != "disabled");
+    neost::lr::oskSetTiming(unsignedOption("neost_osk_press", "1"),
+                           unsignedOption("neost_osk_repeat_delay", "18"),
+                           unsignedOption("neost_osk_repeat_period", "4"));
 }
 
 // =============================================================================
@@ -524,16 +686,31 @@ struct Disk {
     std::string unpacked{};      // entrée d'archive : la disquette qui en sort, une fois extraite
     bool noFloppy = false;       // archive sans disquette : ne pas la rouvrir à chaque reprise d'état
     bool cd = false;             // disque compact (.iso, .cue) : il va au lecteur de CD-ROM
+    bool readOnly = false;       // languette déclarée dans la liste
 };
 
 struct Session {
     std::unique_ptr<Machine> machine;
+    uint32_t haltCycles = 0;
+    bool haltRestarted = false;
     neost::FramingLatch latch;
     neost::pacing::AvTracker av;
     neost::pacing::AudioPacer pacer;
+    uint32_t audioRate = kDefaultSampleRate;
+    struct OutputFilter {
+        unsigned lowHz = 0, highHz = 0;
+        std::array<float, 2> low{}, dc{};
+    } filter;
+    uint32_t driveAudioRate = 0;
+    bool saveFloppy = false;
+    bool megaSteFpu = false;
+    bool driveDoubleSided[2] = {true, true};
+    std::string cartridgeOption;
+    std::string oskLayout;
     neost::FrameMixBuffers mix;
     std::vector<int16_t> pcm;
     std::vector<uint16_t> video16;
+    std::vector<uint32_t> videoDouble;
     float aspect = 4.0f / 3.0f;            // dernier rapport d'aspect annoncé
     int rx = 0, ry = 0, rw = 0, rh = 0;    // dernier cadre envoyé (dans le tampon)
     std::vector<Disk> playlist;
@@ -698,6 +875,66 @@ std::string privateCopy(const std::string& original, bool hardDisk = false) {
     return dst.string();
 }
 
+// Image FAT12 720 Kio (même BPB que tools/make_floppy.py). Le numéro de série
+// déterministe varie avec le jeu pour que TOS puisse détecter l'échange.
+bool writeSaveFloppy(const fs::path& path, const std::string& key) {
+    std::vector<uint8_t> disk(1440 * 512, 0);
+    constexpr uint8_t boot[] = {
+        0x60, 0x1C, 'N', 'e', 'o', 'S', 'T', ' ', 0, 0, 0, // saut, OEM, série
+        0, 2, 2, 1, 0, 2, 112, 0, 0xA0, 0x05, 0xF9,      // secteur, cluster, FAT, taille
+        3, 0, 9, 0, 2, 0, 0, 0                              // FAT, piste, faces, secteurs cachés
+    };
+    std::copy(std::begin(boot), std::end(boot), disk.begin());
+    const uint64_t serial = hashImageBytes(kImageHashSeed, reinterpret_cast<const uint8_t*>(key.data()), key.size());
+    for (unsigned i = 0; i < 3; ++i) disk[8 + i] = uint8_t(serial >> (8 * i));
+    // Somme de boot Atari différente de $1234, quelle que soit la série.
+    uint16_t checksum = 0;
+    for (size_t i = 0; i < sizeof boot; i += 2)
+        checksum += uint16_t((disk[i] << 8) | disk[i + 1]);
+    checksum = uint16_t(~checksum);
+    disk[510] = uint8_t(checksum >> 8);
+    disk[511] = uint8_t(checksum);
+    for (unsigned offset : {512u, 4u * 512u}) {
+        disk[offset] = 0xF9;
+        disk[offset + 1] = disk[offset + 2] = 0xFF;
+    }
+    std::ofstream out(path, std::ios::binary);
+    out.write(reinterpret_cast<const char*>(disk.data()), disk.size());
+    out.close();
+    return bool(out);
+}
+
+std::string provisionSaveFloppy(const std::string& original, const std::string& playlistDisk) {
+    if (g_saveDir.empty()) return {};
+    auto key = fileImageKey(original);
+    if (key.empty()) return {};
+    // Deux M3U de même nom et de mêmes lignes peuvent référencer des jeux différents.
+    if (!playlistDisk.empty()) {
+        const auto diskKey = fileImageKey(playlistDisk);
+        if (diskKey.empty()) return {};
+        key += "-" + diskKey;
+    }
+    const auto base = neostSaveDir() / "savefloppies";
+    const auto dir = base / key;
+    constexpr const char* name = "Save Disk.st";
+    const auto path = dir / name;
+    std::error_code ec;
+    if (fs::is_regular_file(path, ec)) return path.string();
+    fs::create_directories(base, ec);
+    if (ec) return {};
+    // Publier l'image complète en une fois. Si une autre instance gagne, lire sa copie.
+    fs::path stage;
+    for (unsigned suffix = 0; ; ++suffix) {
+        stage = base / (key + ".tmp-" + std::to_string(suffix));
+        if (fs::create_directory(stage, ec)) break;
+        if (ec) return {};
+    }
+    if (writeSaveFloppy(stage / name, key)) fs::rename(stage, dir, ec);
+    std::error_code cleanup;
+    fs::remove_all(stage, cleanup);
+    return fs::is_regular_file(path, ec) ? path.string() : std::string{};
+}
+
 // Le fichier disquette d'une entrée de la liste : elle-même, ou celle d'une archive nommée
 // par une liste .m3u ou choisie dans Disc Control (la première, si elle en porte plusieurs).
 // Vide si l'archive n'a pas de disquette : montée telle quelle, elle passait pour une
@@ -735,6 +972,10 @@ unsigned& trayIndex(int drive) { return drive ? g_s.diskIndexB : g_s.diskIndex; 
 bool& trayOpen(int drive) { return drive ? g_s.ejectedB : g_s.ejected; }
 unsigned emptyTrayIndex() { return unsigned(g_s.playlist.size()); }
 
+void protectDrive(Fdc& fdc, int drive, bool readOnly) {
+    fdc.setDriveWriteProtect(drive, readOnly || neost::lr::g_player.writeProtectDrive[drive]);
+}
+
 bool changeCd(const std::string& path, bool quiet = false);
 bool mountDisk(Disk& disk, int drive = 0) {
     Machine& m = *g_s.machine;
@@ -763,6 +1004,7 @@ bool mountDisk(Disk& disk, int drive = 0) {
         return false;
     }
     m.fdc.setDiskHostWriteBack(drive, !copy.empty());
+    protectDrive(m.fdc, drive, disk.readOnly);
     disk.mountedPath = m.fdc.mountedPath(drive);
     return true;
 }
@@ -787,6 +1029,7 @@ bool setupDriveB(unsigned indexA, unsigned floppies, std::optional<unsigned> boo
         return !bootB;
     }
     m.fdc.setDiskHostWriteBack(1, !copy.empty());   // écritures jetées : réglage global (applyLiveOptions)
+    protectDrive(m.fdc, 1, g_s.playlist[i].readOnly);
     g_s.playlist[i].mountedPath = m.fdc.mountedPath(1);
     g_s.diskIndexB = i;
     g_s.ejectedB = false;
@@ -824,6 +1067,8 @@ void applyLiveOptions() {
     for (int d = 0; d < 2; ++d) before[d] = f.hostWriteBack() && f.diskHostWriteBack(d);
     f.setHostWriteBack(keepWrites);
     for (int d = 0; d < 2; ++d) {
+        const unsigned i = trayIndex(d);
+        protectDrive(f, d, f.inserted(d) && !trayOpen(d) && i < emptyTrayIndex() && g_s.playlist[i].readOnly);
         if (!f.inserted(d)) continue;
         f.setDiskHostWriteBack(d, insideSaveDir(f.mountedPath(d)));
         if (!before[d] && f.hostWriteBack() && f.diskHostWriteBack(d)) f.persistDisk(d);
@@ -831,7 +1076,7 @@ void applyLiveOptions() {
 }
 
 // Une reprise sur un autre poste retrouve la même copie à partir de sa position
-// sous neost/disks ou neost/archives. Le recours au nom seul est réservé aux
+// sous neost/disks, neost/archives ou neost/savefloppies. Le recours au nom seul est réservé aux
 // anciens états, et seulement si la liste du jeu fournit une réponse unique.
 std::string resolveForeignDisk(const std::string& foreign) {
     std::error_code ec;
@@ -846,7 +1091,7 @@ std::string resolveForeignDisk(const std::string& foreign) {
     for (auto it = saved.begin(); it != saved.end(); ++it) {
         if (*it != "neost") continue;
         auto child = std::next(it);
-        if (child == saved.end() || (*child != "archives" && *child != "disks")) continue;
+        if (child == saved.end() || (*child != "archives" && *child != "disks" && *child != "savefloppies")) continue;
         relative.clear();
         for (; child != saved.end(); ++child) relative /= *child;
         break;
@@ -879,7 +1124,9 @@ std::string resolveForeignDisk(const std::string& foreign) {
 std::string diskLabel(unsigned i) {
     if (i >= g_s.playlist.size()) return std::string();
     const Disk& d = g_s.playlist[i];
-    return d.label.empty() ? fs::path(d.path).filename().string() : d.label;
+    std::string label = d.label.empty() ? fs::path(d.path).filename().string() : d.label;
+    if (d.readOnly) label += neost::lr::L(" (write-protected)", " (protégée en écriture)");
+    return label;
 }
 
 bool isFloppyExt(const std::string& e) {
@@ -1010,7 +1257,7 @@ std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, 
     std::error_code archiveError;
     const auto root = archiveRoot.empty() ? fs::path() : fs::weakly_canonical(archiveRoot, archiveError);
     if (archiveError) return out;
-    bool first = true;
+    bool first = true, readOnly = false;
     while (std::getline(in, line)) {
         if (first && line.compare(0, 3, "\xEF\xBB\xBF") == 0) line.erase(0, 3);
         first = false;
@@ -1022,6 +1269,10 @@ std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, 
         const auto start = line.find_first_not_of(" \t");
         if (start == std::string::npos) continue;
         if (line[start] == '#') {
+            if (lower(line.substr(start)) == "#neost-readonly") {
+                readOnly = true;
+                continue;
+            }
             if (!boot) continue;
             const auto colon = line.find(':', start);
             if (colon == std::string::npos) continue;
@@ -1043,6 +1294,8 @@ std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, 
         }
         // Sous Windows, un nom qui n'est pas de l'UTF-8 (liste écrite en Latin-1) lance une
         // exception à la conversion en chemin : cette ligne seule est écartée.
+        const bool protect = readOnly;
+        readOnly = false;
         try {
             Disk d;
             // « | » sépare le libellé, sauf dans un nom de fichier qui existe tel quel.
@@ -1084,6 +1337,8 @@ std::vector<Disk> readM3u(const std::string& path, const fs::path& archiveRoot, 
                 }
             }
             d.path = p.lexically_normal().string();
+            const auto ext = extOf(d.path);
+            d.readOnly = protect && (isFloppyExt(ext) || isArchiveExt(ext));
             out.push_back(d);
         } catch (const std::system_error&) {
             logf(RETRO_LOG_WARN, "playlist entry ignored: not a UTF-8 file name\n");
@@ -1118,12 +1373,7 @@ bool contentWantsSte(const std::string& path) {
 
 std::size_t parseRam(const std::string& v) {
     if (v == "auto" && g_s.ramForced) return g_s.ramForced;     // mémoire automatique
-    if (v == "512k") return 512u * 1024u;
-    if (v == "2m") return 2u * 1024u * 1024u;
-    if (v == "4m") return 4u * 1024u * 1024u;
-    if (v == "10m") return 10u << 20;
-    if (v == "14m") return 14u << 20;
-    return 1024u * 1024u;
+    return parseRamBytes(v == "auto" || v.empty() ? "1m" : v);
 }
 
 // TOS et machine de la session. Faux (avec un message) si aucun TOS n'est utilisable.
@@ -1254,26 +1504,42 @@ std::string tosLabel(const std::string& path, MachineType machine) {
 // =============================================================================
 struct Rect { int x, y, w, h; };
 
-// Cadre de la trame selon l'option « Framing » (docs/LIBRETRO.md, « Zoom adaptatif ».
+// Cadre de la trame selon l'option « Framing » (docs/LIBRETRO.md, « Zoom adaptatif »).
 // L'hystérésis de stContentRegion se compte en trames : on ne l'appelle QUE sur les
 // trames montrées (`shown`).
 Rect frameRect(bool shown) {
     const Shifter& sh = g_s.machine->shifter;
     const int w = sh.width(), h = sh.height();
     Rect r{0, 0, w, h};
+    int cTop = 0, cH = h, cW = w;
+    if (shown || (g_opt.framing == RuntimeOptions::Framing::Adaptive && g_s.rw == 0))
+        neost::stContentRegion(sh, g_s.latch, cTop, cH, cW);
     switch (g_opt.framing) {
     case RuntimeOptions::Framing::Full:
-        if (shown) { int t, ch, cw; neost::stContentRegion(sh, g_s.latch, t, ch, cw); }   // latch tenu à jour
         break;
     case RuntimeOptions::Framing::Active:
-        if (shown) { int t, ch, cw; neost::stContentRegion(sh, g_s.latch, t, ch, cw); }
         r = {(w - sh.activeWidth()) / 2, sh.activeTop(), sh.activeWidth(), sh.activeHeight()};
+        break;
+    case RuntimeOptions::Framing::Crop240:
+    case RuntimeOptions::Framing::Crop270:
+        if (!machineHas68030(g_s.machine->machineType()) && sh.activeHeight() <= 200) {
+            r.h = std::min(h, g_opt.framing == RuntimeOptions::Framing::Crop240 ? 240 : 270);
+            r.y = sh.activeTop() - (r.h - sh.activeHeight()) / 2;
+        }
         break;
     case RuntimeOptions::Framing::Adaptive: {
         if (!shown && g_s.rw > 0) { r = {g_s.rx, g_s.ry, g_s.rw, g_s.rh}; break; }
-        int cTop = 0, cH = h, cW = w;
-        neost::stContentRegion(sh, g_s.latch, cTop, cH, cW);
         r = {(w - cW) / 2, cTop, cW, cH};
+        const int margin = int(g_opt.overscanMargin);
+        if (margin && !machineHas68030(g_s.machine->machineType())) {
+            const int activeTop = sh.activeTop(), activeBottom = activeTop + sh.activeHeight();
+            const int top = std::min(r.y, activeTop - activeTop * margin / 100);
+            const int bottom = std::max(r.y + r.h, activeBottom + (h - activeBottom) * margin / 100);
+            r.w = std::max(r.w, sh.activeWidth() + 2 * ((w - sh.activeWidth()) / 2 * margin / 100));
+            r.x = (w - r.w) / 2;
+            r.y = top;
+            r.h = bottom - top;
+        }
         break;
     }
     }
@@ -1284,6 +1550,18 @@ Rect frameRect(bool shown) {
     r.x = std::max(0, std::min(r.x, w - r.w));
     r.y = std::max(0, std::min(r.y, h - r.h));
     return r;
+}
+
+struct FrameScale { unsigned x = 1, y = 1; };
+
+FrameScale frameScale() {
+    if (g_opt.videoDouble == RuntimeOptions::VideoDouble::Off ||
+        machineHas68030(g_s.machine->machineType())) return {};
+    const Shifter& sh = g_s.machine->shifter;
+    // Dimensions du tampon de la dernière trame, indépendantes du cadrage et du registre live.
+    if (sh.height() > 300) return {};
+    if (sh.width() == 640) return {1, 2};
+    return g_opt.videoDouble == RuntimeOptions::VideoDouble::Both ? FrameScale{2, 2} : FrameScale{};
 }
 
 // Aspect du cadre (option « Aspect ratio », libretro/Aspect.hpp) : « moniteur », la règle
@@ -1303,7 +1581,10 @@ float aspectFor(const Rect& r) {
     in.sixtyHz = fc < 150000;
     in.stFamily = !machineHas68030(g_s.machine->machineType());
     in.cpuHz = neost::pacing::cpuHz();
-    return neost::lr::stAspect(in, neost::lr::g_player.aspect);
+    const auto mode = neost::lr::g_player.aspect;
+    const FrameScale scale = frameScale();
+    const float aspect = neost::lr::stAspect(in, mode);
+    return mode == neost::lr::AspectMode::Square ? aspect * float(scale.x) / float(scale.y) : aspect;
 }
 
 retro_game_geometry geometryFor(const Rect& r) {
@@ -1312,14 +1593,15 @@ retro_game_geometry geometryFor(const Rect& r) {
     const bool tt = model == MachineType::Tt;
     const unsigned maxWidth = falcon ? Shifter::kFalconMaxWidth : tt ? 1280u : kMaxWidth;
     const unsigned maxHeight = falcon ? Shifter::kFalconMaxHeight : tt ? 960u : kMaxHeight;
-    return {unsigned(r.w), unsigned(r.h), maxWidth, maxHeight, aspectFor(r)};
+    const FrameScale scale = frameScale();
+    return {unsigned(r.w) * scale.x, unsigned(r.h) * scale.y, maxWidth, maxHeight, aspectFor(r)};
 }
 
 void fillAvInfo(retro_system_av_info* info, const Rect& r) {
     info->geometry = geometryFor(r);
     const int64_t fc = g_s.machine->frameCycles();
     info->timing.fps = fc > 0 ? neost::pacing::cpuHz() / double(fc) : 50.0;
-    info->timing.sample_rate = double(kSampleRate);
+    info->timing.sample_rate = double(g_s.audioRate);
 }
 
 // Sans copie : pointeur dans le tampon du Shifter, pitch du tampon entier. Clavier
@@ -1329,36 +1611,55 @@ void sendFrame(const Rect& r, bool overlay = true) {
     const Shifter& sh = g_s.machine->shifter;
     std::size_t stride = sh.width();
     const uint32_t* px = sh.pixels() + std::size_t(r.y) * stride + r.x;
-    if (const uint32_t* o = overlay ? neost::lr::oskCompose(px, stride, r.w, r.h) : nullptr) {
+    const FrameScale scale = frameScale();
+    const unsigned w = unsigned(r.w) * scale.x, h = unsigned(r.h) * scale.y;
+    if (scale.y == 2) {
+        g_s.videoDouble.resize(std::size_t(w) * h);
+        for (int y = 0; y < r.h; ++y) {
+            const auto* src = px + std::size_t(y) * stride;
+            auto* dst = g_s.videoDouble.data() + std::size_t(2 * y) * w;
+            if (scale.x == 2) {
+                for (int x = 0; x < r.w; ++x) dst[2 * x] = dst[2 * x + 1] = src[x];
+            } else {
+                std::copy_n(src, w, dst);
+            }
+            std::copy_n(dst, w, dst + w);
+        }
+        px = g_s.videoDouble.data();
+        stride = w;
+    }
+    if (const uint32_t* o = overlay ? neost::lr::oskCompose(px, stride, w, h) : nullptr) {
         px = o;
-        stride = r.w;
+        stride = w;
     }
     if (g_pixelFormat == RETRO_PIXEL_FORMAT_XRGB8888) {
-        g_video(px, unsigned(r.w), unsigned(r.h), stride * sizeof(*px));
+        g_video(px, w, h, stride * sizeof(*px));
         return;
     }
     const bool rgb565 = g_pixelFormat == RETRO_PIXEL_FORMAT_RGB565;
     const unsigned redShift = rgb565 ? 8 : 9;
     const unsigned greenShift = rgb565 ? 5 : 6;
     const uint32_t greenMask = rgb565 ? 0xFC00 : 0xF800;
-    g_s.video16.resize(std::size_t(r.w) * r.h);
+    g_s.video16.resize(std::size_t(w) * h);
     uint16_t* dst = g_s.video16.data();
-    for (int y = 0; y < r.h; ++y) {
+    for (unsigned y = 0; y < h; ++y) {
         const uint32_t* row = px + std::size_t(y) * stride;
-        for (int x = 0; x < r.w; ++x) {
+        for (unsigned x = 0; x < w; ++x) {
             const uint32_t p = row[x];
             *dst++ = uint16_t(((p & 0xF80000) >> redShift) |
                               ((p & greenMask) >> greenShift) | ((p & 0xF8) >> 3));
         }
     }
-    g_video(g_s.video16.data(), unsigned(r.w), unsigned(r.h), std::size_t(r.w) * sizeof(*dst));
+    g_video(g_s.video16.data(), w, h, std::size_t(w) * sizeof(*dst));
 }
 
 void presentVideo(bool shown) {
     Machine& m = *g_s.machine;
     const Rect r = frameRect(shown);
+    const FrameScale scale = frameScale();
+    const unsigned w = unsigned(r.w) * scale.x, h = unsigned(r.h) * scale.y;
     if (!shown) {
-        if (g_canDupe) g_video(nullptr, unsigned(r.w), unsigned(r.h), 0);
+        if (g_canDupe) g_video(nullptr, w, h, 0);
         else sendFrame(r, false);
         return;
     }
@@ -1366,7 +1667,7 @@ void presentVideo(bool shown) {
     // Annonce après trois trames identiques (AvTracker) : un cadre franc par scène.
     // Un changement de cadence (50, 60, 71 Hz) réinitialise le pilote ; un changement de
     // cadre ne fait que recalculer la fenêtre de RetroArch.
-    const unsigned change = g_s.av.onFrame(r.w, r.h, m.frameCycles());
+    const unsigned change = g_s.av.onFrame(w, h, m.frameCycles());
     if (g_s.timingGrace > 0) --g_s.timingGrace;
     const int64_t settledFc = g_s.av.announced().frameCycles;
     if (g_s.timingGrace == 0 && settledFc > 0 && settledFc != g_s.announcedFc) {
@@ -1390,8 +1691,9 @@ void presentVideo(bool shown) {
 void presentPaused() {
     int av = 3;
     const Rect r = frameRect(false);
+    const FrameScale scale = frameScale();
     if (g_canDupe && g_env(RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE, &av) && !(av & 1))
-        g_video(nullptr, unsigned(r.w), unsigned(r.h), 0);
+        g_video(nullptr, unsigned(r.w) * scale.x, unsigned(r.h) * scale.y, 0);
     else sendFrame(r);
 }
 
@@ -1404,18 +1706,46 @@ void drainAudio() {
                             1.0f, 1.0f, m.falconAudio());
 }
 
+void filterAudio(float* stereo, int frames) {
+    auto& filter = g_s.filter;
+    if (filter.lowHz != g_opt.lowPass || filter.highHz != g_opt.highPass)
+        filter = {g_opt.lowPass, g_opt.highPass};
+    if (!filter.lowHz && !filter.highHz) return;
+    // Filtrage de sortie du frontend, après les circuits émulés. Le pôle est
+    // calculé au débit choisi. Limiter la coupure du passe-bas près de Nyquist.
+    constexpr float tau = 6.28318530718f;
+    const float rate = float(g_s.audioRate);
+    const float low = -std::expm1(-tau * std::min(float(filter.lowHz), rate * .45f) / rate);
+    const float high = -std::expm1(-tau * float(filter.highHz) / rate);
+    for (int i = 0; i < frames; ++i) {
+        for (unsigned ch = 0; ch < 2; ++ch) {
+            float& sample = stereo[2 * i + ch];
+            if (filter.lowHz) {
+                filter.low[ch] += low * (sample - filter.low[ch]);
+                sample = filter.low[ch];
+            }
+            if (filter.highHz) {
+                filter.dc[ch] += high * (sample - filter.dc[ch]);
+                sample -= filter.dc[ch];
+            }
+        }
+    }
+}
+
 void presentAudio(bool heard) {
     Machine& m = *g_s.machine;
     const int64_t fc = m.frameCycles();
     // Débit EXACT, sans asservissement : RetroArch rééchantillonne lui-même
     // (docs/LIBRETRO.md : AudioPacer avec coussin et file à 0).
-    const int n = g_s.pacer.samplesForFrame(fc, kSampleRate, 0, 0);
+    const int n = g_s.pacer.samplesForFrame(fc, g_s.audioRate, 0, 0);
     if (n <= 0) { drainAudio(); return; }
     const auto& po = neost::lr::g_player;   // volumes du mixeur (options « Sound »)
     float* st = neost::mixEmulatedFrame(m.psg, &m.dmasnd, machineHasDmaSound(m.bus.machine),
-                                        uint32_t(n), kSampleRate, fc, g_s.mix, po.ymGain, po.dmaGain,
+                                        uint32_t(n), g_s.audioRate, fc, g_s.mix, po.ymGain, po.dmaGain,
                                         m.falconAudio());
-    if (!st || !heard || (!g_audioBatch && !g_audioSample)) return;
+    if (!st) return;
+    filterAudio(st, n); // la phase avance aussi pendant les trames non entendues
+    if (!heard || (!g_audioBatch && !g_audioSample)) return;
     neost::lr::applyStereoSeparation(st, n, po.stereo);
     if (g_opt.driveSound && g_s.drive.loaded()) g_s.drive.mix(st, n, g_opt.driveVolume);
     g_s.pcm.resize(std::size_t(n) * 2);
@@ -1504,7 +1834,7 @@ void setKeyboardKey(uint8_t sc, bool down) {
 }
 
 void RETRO_CALLCONV onKeyboard(bool down, unsigned keycode, uint32_t, uint16_t) {
-    if (!g_s.machine || polledKeyboard()) return;
+    if (!g_s.machine || !g_opt.hostKeyboard || polledKeyboard()) return;
     uint8_t sc;
     if (down) {
         sc = scancodeFor(keycode);
@@ -1544,6 +1874,12 @@ void applyPolledKeys(Machine& m, const std::array<bool, 128>& pad) {
 void releaseKeyboard() {
     for (std::size_t sc = 1; sc < g_s.keyHeld.size(); ++sc) setKeyboardKey(uint8_t(sc), false);
     g_s.callbackKeys = {};
+}
+
+void updateHostKeyboard() {
+    const bool enabled = optionValue("neost_host_keyboard", "enabled") != "disabled";
+    if (g_opt.hostKeyboard && !enabled && !polledKeyboard()) releaseKeyboard();
+    g_opt.hostKeyboard = enabled;
 }
 
 // Clavier par rappel, après une reprise d'état : `saved`, les touches que le ST de l'état
@@ -1733,7 +2069,7 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
     if (mt == uint8_t(cur.machineType()) && ram == cur.bus.ram.size() && rom == cur.romFingerprint()) return false;
     // La RAM de l'en-tête vient du réseau, hors CRC : seulement une taille que ce module
     // sait donner à une machine (parseRam).
-    if (ram != (512u << 10) && ram != (1u << 20) && ram != (2u << 20) && ram != (4u << 20) && ram != (10u << 20))
+    if (parseRamBytes(ramLabel(ram)) != ram)
         return false;
     if (mt > uint8_t(MachineType::Falcon) || machineRamBytes(MachineType(mt), ram) != ram || optionValue("neost_machine", "auto") != "auto"
         || optionValue("neost_tos", "auto") != "auto" || optionValue("neost_ram", "auto") != "auto")
@@ -1893,6 +2229,21 @@ bool checkMissingMemory() {
     return true;
 }
 
+void resetAtari(bool warm) {
+    if (warm) g_s.machine->reset();
+    else g_s.machine->hardReset();
+    g_s.haltCycles = 0;
+    g_s.latch.reset();
+    neost::lr::oskForgetHeld();
+    g_s.padKeys.fill(false);   // l'IKBD a tout oublié : un bouton encore tenu retape sa touche
+    g_s.keyHeld.fill(false);
+}
+
+void manualReset(bool warm) {
+    g_s.haltRestarted = false;
+    resetAtari(warm);
+}
+
 // Manettes → Machine (liaisons, périphériques, tir automatique : InputMap).
 void applyInput() {
     Machine& m = *g_s.machine;
@@ -1917,6 +2268,8 @@ void applyInput() {
         pads[p].ry = int16_t(g_inputState(p, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_Y));
     }
     const lrinput::Frame f = lrinput::step(pads);
+    if (f.actions & (lrinput::kActWarmReset | lrinput::kActColdReset))
+        manualReset(!(f.actions & lrinput::kActColdReset));
     m.setJoysticks(f.ikbd[0], f.ikbd[1]);
     // DB15 du STE : après setJoysticks, qui y recopierait les DB9.
     m.setStePads(f.steWired, f.steDir[0], f.steDir[1], f.steBtn[0], f.steBtn[1]);
@@ -1935,10 +2288,14 @@ void applyInput() {
     // Souris : celle de l'hôte (ou du port 4 réglé pour le netplay), plus les manettes
     // (stick droit du joueur 1, périphérique « souris Atari », boutons liés).
     const unsigned mp = (g_portDevice[kMousePort] & RETRO_DEVICE_MASK) == RETRO_DEVICE_MOUSE ? kMousePort : 0;
-    double dx = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_X) + f.mouseDx;
-    double dy = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_Y) + f.mouseDy;
-    bool l = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT) != 0 || f.mouseL;
-    bool r = g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_RIGHT) != 0 || f.mouseR;
+    double dx = f.mouseDx, dy = f.mouseDy;
+    bool l = f.mouseL, r = f.mouseR;
+    if (g_opt.hostMouse || mp == kMousePort) {
+        dx += g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_X);
+        dy += g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_Y);
+        l |= g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT) != 0;
+        r |= g_inputState(mp, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_RIGHT) != 0;
+    }
     if (osk.pointerOwned) { l = r = false; dx = dy = 0; }
     const double k = g_opt.mouseSpeed / 100.0;
     g_s.mouseFracX += dx * k;
@@ -2180,7 +2537,7 @@ std::string unpackArchive(const std::string& archive, std::string& note, fs::pat
         else if (isHardDiskExt(e)) hardDisks.push_back({rel, i});
         else if (e == ".cue") sheets.push_back({rel, i});
         else if (e == ".iso") isos.push_back({rel, i});
-        else if (e == ".stc" || e == ".cart") carts.push_back({rel, i});
+        else if (isCartridgeExt(e)) carts.push_back({rel, i});
         else if (e == ".gem") gemDirs.push_back({rel, i});
         else if (isPlaylistExt(e)) lists.push_back({rel, i});
         else if (isProgramExt(e)) progs.push_back({rel, i});
@@ -2394,6 +2751,27 @@ bool contentHasHardDisk(const std::string& ext, const std::vector<Disk>& playlis
     });
 }
 
+bool selectCartridge(const std::string& content, const std::string& ext, const std::vector<Disk>& playlist,
+                     std::string& path) {
+    if (isCartridgeExt(ext)) path = content;
+    for (const auto& disk : playlist) {
+        if (!isCartridgeExt(extOf(disk.path))) continue;
+        if (!path.empty()) {
+            notify("Only one cartridge can be installed per playlist", 5000, RETRO_LOG_ERROR);
+            return false;
+        }
+        path = disk.path;
+    }
+    if (!path.empty() || g_s.cartridgeOption == "none") return true;
+    const auto it = std::find(g_cartFiles.begin(), g_cartFiles.end(), g_s.cartridgeOption);
+    if (it == g_cartFiles.end()) {
+        notify("Installed cartridge not found: " + g_s.cartridgeOption, 5000, RETRO_LOG_ERROR);
+        return false;
+    }
+    path = (fs::path(systemNeostDir()) / "cartridges" / *it).string();
+    return true;
+}
+
 bool selectInstalledDisks(std::vector<const InstalledDisk*>& selected) {
     bool hasFolder = false;
     for (const char* key : kInstalledDiskOptions) {
@@ -2513,8 +2891,25 @@ bool loadContent(const char* path) {
     std::string tos;
     PlaylistBoot boot;
     auto playlist = isPlaylistExt(ext) ? readM3u(content, archiveRoot, &boot) : std::vector<Disk>();
+    if (isPlaylistExt(ext) && playlist.empty()) {
+        notify("Empty playlist", 4000, RETRO_LOG_ERROR);
+        return false;
+    }
     std::vector<const InstalledDisk*> installed;
     if (!contentHasHardDisk(ext, playlist) && !selectInstalledDisks(installed)) return false;
+    std::string cartridge;
+    if (!selectCartridge(content, ext, playlist, cartridge)) return false;
+    if (!cartridge.empty()) {
+        const bool gemdos = ext == "/" || ext == ".gem" || isProgramExt(ext)
+            || std::any_of(playlist.begin(), playlist.end(), [](const Disk& d) { return extOf(d.path) == ".gem"; })
+            || std::any_of(installed.begin(), installed.end(), [](const InstalledDisk* d) { return d->directory; });
+        // Le pilote GEMDOS (dossier, #AUTO et #RES) utilise la même fenêtre cartouche.
+        if (gemdos || !boot.program.empty() || !boot.resolution.empty()) {
+            notify("The cartridge port is also required by GEMDOS folders, programs loaded directly, #AUTO or #RES",
+                   6000, RETRO_LOG_ERROR);
+            return false;
+        }
+    }
     // Le nom TOSEC de l'archive est un indice. Le contenu détermine les ports requis.
     if (!chooseTos(content, contentWantsSte(original) || contentWantsSte(content), playlist, installed, tos, machine))
         return false;
@@ -2544,6 +2939,7 @@ bool loadContent(const char* path) {
         for (auto& b : g_s.machine->ide.disks().bases()) g_s.hdBases.push_back(std::move(b));
     }
     g_s.machine = std::make_unique<Machine>(parseRam(optionValue("neost_ram", "auto")), CpuCore::Moira, machine);
+    g_s.haltCycles = 0;
     Machine& m = *g_s.machine;
     // Trame d'un seul tenant, sans coroutine (comme Android, le web et les builds ASan) :
     // un blit HOG à cheval sur la fin de trame finit son instruction avant que runFrame
@@ -2585,6 +2981,7 @@ bool loadContent(const char* path) {
         // passe dans la nouvelle machine à la première trame (cf. retro_run).
         ttNvramAttach(m);
     }
+    if (machine == MachineType::MegaSte) m.bus.setFpuPresent(g_s.megaSteFpu);
     if (machine == MachineType::Falcon) {
         // Moniteur (straps M1:M0 de $FF8006, relus par TOS) et coprocesseur facultatif :
         // les --monitor et --fpu du headless. Le monochrome reste l'option neost_monitor.
@@ -2600,6 +2997,8 @@ bool loadContent(const char* path) {
     // Un état d'un autre joueur (jeu en réseau) nomme SES copies privées : chercher ici
     // la copie de même nom, sinon la disquette de même nom de la liste (copiée alors).
     m.fdc.setMediaPathResolver([](const std::string& foreign) { return resolveForeignDisk(foreign); });
+    m.fdc.setDriveDoubleSided(0, g_s.driveDoubleSided[0]);
+    m.fdc.setDriveDoubleSided(1, g_s.driveDoubleSided[1]);
     // Disque dur : écritures dans un calque porté par l'état (retour arrière, anticipation,
     // netplay), rendues à la copie privée quand la Machine est détruite (fin du contenu,
     // redémarrage sur une autre machine). Cf. Acsi::setWriteOverlay.
@@ -2620,8 +3019,10 @@ bool loadContent(const char* path) {
     m.fdc.setSoundSink([](FdcSound e) { if (g_s.fdcEvents.size() < 256) g_s.fdcEvents.push_back(e); });
     g_s.fdcEvents.clear();
     g_s.drive.reset();
-    if (!g_s.drive.loaded() && !g_systemDir.empty())
-        g_s.drive.load((fs::path(systemNeostDir()) / "drivesound").string(), kSampleRate);
+    if ((!g_s.drive.loaded() || g_s.driveAudioRate != g_s.audioRate) && !g_systemDir.empty()) {
+        g_s.drive.load((fs::path(systemNeostDir()) / "drivesound").string(), g_s.audioRate);
+        g_s.driveAudioRate = g_s.audioRate;
+    }
     m.mfp.setColorMonitor(optionValue("neost_monitor", "color") != "mono");
     if (!boot.resolution.empty()) {
         unsigned res = playlistResolution(boot.resolution);
@@ -2643,6 +3044,13 @@ bool loadContent(const char* path) {
     g_s.bootExpected = false;
     g_s.driveBLabel.clear();
     std::string what;
+    if (!cartridge.empty()) {
+        if (!m.loadCart(cartridge)) {
+            notify("Cannot load cartridge " + fs::path(cartridge).filename().string(), 5000, RETRO_LOG_ERROR);
+            return false;
+        }
+        what = "Cartridge " + fs::path(cartridge).filename().string();
+    }
     HardDiskSlots slots;
     std::string hdWhat;                    // disques durs d'une liste .m3u
     if (!mountInstalledDisks(m, machine, installed, slots, hdWhat)) return false;
@@ -2656,6 +3064,7 @@ bool loadContent(const char* path) {
         std::string gem;
         for (auto& d : playlist) {
             const std::string entryExt = extOf(d.path);
+            if (isCartridgeExt(entryExt)) continue;
             if (isHardDiskExt(entryExt)) disks.push_back(d.path);
             else if (entryExt == ".gem" && gem.empty()) gem = std::move(d.path);
             else if (isCdExt(entryExt)) {
@@ -2667,10 +3076,6 @@ bool loadContent(const char* path) {
                 notify("Unsupported playlist entry: " + fs::path(d.path).filename().string(), 4000, RETRO_LOG_ERROR);
                 return false;
             }
-        }
-        if (floppies.empty() && disks.empty() && discs.empty() && gem.empty()) {
-            notify("Empty playlist", 4000, RETRO_LOG_ERROR);
-            return false;
         }
         floppyCount = unsigned(floppies.size());
         if ((boot.driveA && *boot.driveA > floppyCount) || (boot.driveB && *boot.driveB > floppyCount)) {
@@ -2719,10 +3124,7 @@ bool loadContent(const char* path) {
         // Un jeu GEMDOS sans programme évident : son dossier en C:, le bureau ouvert.
         if (!m.gemdos.setDirectory(content)) { notify("Cannot mount the archive as C:", 5000, RETRO_LOG_ERROR); return false; }
         what = "C: " + fs::path(original).filename().string();
-    } else if (ext == ".stc" || ext == ".cart") {
-        if (!m.loadCart(content)) { notify("Cannot load the cartridge", 5000, RETRO_LOG_ERROR); return false; }
-        what = "cartridge " + fs::path(content).filename().string();
-    } else if (!content.empty()) {
+    } else if (!content.empty() && !isCartridgeExt(ext)) {
         notify("Unknown content type " + ext, 5000, RETRO_LOG_ERROR);
         return false;
     }
@@ -2735,7 +3137,7 @@ bool loadContent(const char* path) {
             what += " (" + std::to_string(i + 1) + "/" + std::to_string(g_s.playlist.size()) + ", R3: next)";
         // Disquette qui ne s'amorce pas mais porte UN programme de jeu : le lancer depuis
         // le bureau, comme un double-clic (io/FloppyCatalog). TOS ≥ 1.04 ou EmuTOS.
-        if (boot.program.empty() && optionValue("neost_autorun", "enabled") != "disabled") {
+        if (cartridge.empty() && boot.program.empty() && optionValue("neost_autorun", "enabled") != "disabled") {
             neost::FloppyCatalog cat;
             const auto reader = [&m](int lsn, uint8_t* out) { return m.fdc.readLogicalSector(0, lsn, out); };
             const bool read = neost::readFloppyCatalog(reader, cat);
@@ -2775,6 +3177,17 @@ bool loadContent(const char* path) {
     }
     if (!setupDriveB(g_s.diskIndex, floppyCount, boot.driveB)) return false;
     if (!g_s.driveBLabel.empty()) what += (what.empty() ? "B: " : " · B: ") + g_s.driveBLabel;
+    if (g_s.saveFloppy && floppyCount) {
+        const bool externalList = isPlaylistExt(ext) && archiveRoot.empty();
+        const auto save = provisionSaveFloppy(original, externalList ? g_s.playlist.front().path : std::string{});
+        if (save.empty()) {
+            notify(neost::lr::L("Could not create the save floppy", "Impossible de créer la disquette de sauvegarde"),
+                   4000, RETRO_LOG_WARN);
+        } else {
+            diskAdd(); // conserve la sélection vide et laisse les indices existants en place
+            g_s.playlist.back() = Disk{save, neost::lr::L("Save floppy", "Disquette de sauvegarde")};
+        }
+    }
     if (!boot.program.empty()) {
         const auto prg = GemdosHd::normalizeAutoStartProgram(boot.program);
         if (prg.empty() || !m.gemdos.setAutoStart(prg)) {
@@ -2791,6 +3204,7 @@ bool loadContent(const char* path) {
     g_s.latch.reset();
     g_s.av.reset();
     g_s.pacer.reset();
+    g_s.filter = {};
     g_s.rw = 0;
     g_s.padKeys.fill(false);
     lrinput::resetRuntime();
@@ -2798,6 +3212,19 @@ bool loadContent(const char* path) {
     // automatique défait puis refait sous anticipation).
     g_s.keyHeld.fill(false);
     neost::lr::oskReset(m.bus.rom);
+    if (g_s.oskLayout != "auto") {
+        std::vector<uint8_t> legends;
+        const auto* embeddedLayout = embeddedTos(g_s.oskLayout);
+        if (embeddedLayout) {
+            legends.assign(embeddedLayout->bytes, embeddedLayout->bytes + embeddedLayout->size);
+        } else if (std::find(g_tosFiles.begin(), g_tosFiles.end(), g_s.oskLayout) != g_tosFiles.end()) {
+            const auto path = firmwarePath(g_s.oskLayout);
+            neost::TosInfo info;
+            if (firmwareInfo(path, info)) readFile(path, legends);
+        }
+        if (!neost::lr::oskSetLegends(legends))
+            notify("Virtual keyboard layout unavailable, using the current TOS", 4000, RETRO_LOG_WARN);
+    }
     g_s.mouseL = g_s.mouseR = false;
     g_s.mouseFracX = g_s.mouseFracY = 0;
     g_s.pointerQueue.clear();
@@ -2984,6 +3411,7 @@ RETRO_API void retro_set_environment(retro_environment_t cb) {
     if (cb(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &dir) && dir) g_systemDir = dir;
     scanTosFiles();
     scanInstalledDisks();
+    scanCartridgeFiles();
     lrinput::loadProfiles(systemNeostDir());
     buildOptions(0);
     buildOptions(1);
@@ -3039,6 +3467,7 @@ RETRO_API void retro_init(void) {
         g_systemDir = dir;
         scanTosFiles();
         scanInstalledDisks();
+        scanCartridgeFiles();
     }
     retro_led_interface led{};
     if (g_env && g_env(RETRO_ENVIRONMENT_GET_LED_INTERFACE, &led)) g_led = led.set_led_state;
@@ -3099,7 +3528,7 @@ RETRO_API void retro_get_system_av_info(retro_system_av_info* info) {
     std::memset(info, 0, sizeof *info);
     if (!g_s.machine) {
         info->geometry = {320, 200, kMaxWidth, kMaxHeight, 1.6f};
-        info->timing = {50.0, double(kSampleRate)};
+        info->timing = {50.0, double(g_s.audioRate)};
         return;
     }
     const Rect r = frameRect(false);
@@ -3116,7 +3545,8 @@ RETRO_API void retro_get_system_av_info(retro_system_av_info* info) {
     g_s.announcedFc = fc;
     info->geometry = geometryFor(r);           // aspect « téléviseur » : celui de la cadence annoncée
     g_s.aspect = info->geometry.aspect_ratio;
-    g_s.av.onFrame(r.w, r.h, g_s.machine->frameCycles());   // amorce : déjà annoncé
+    g_s.av.onFrame(info->geometry.base_width, info->geometry.base_height,
+                   g_s.machine->frameCycles());   // amorce : déjà annoncé
 }
 
 RETRO_API void retro_set_controller_port_device(unsigned port, unsigned device) {
@@ -3130,12 +3560,7 @@ RETRO_API void retro_set_controller_port_device(unsigned port, unsigned device) 
 
 RETRO_API void retro_reset(void) {
     if (!g_s.machine) return;
-    if (optionValue("neost_reset", "cold") == "warm") g_s.machine->reset();
-    else g_s.machine->hardReset();
-    g_s.latch.reset();
-    neost::lr::oskForgetHeld();
-    g_s.padKeys.fill(false);   // l'IKBD a tout oublié : un bouton encore tenu retape sa touche
-    g_s.keyHeld.fill(false);
+    manualReset(optionValue("neost_reset", "cold") == "warm");
 }
 
 RETRO_API bool retro_load_game(const retro_game_info* game) {
@@ -3157,6 +3582,14 @@ RETRO_API bool retro_load_game(const retro_game_info* game) {
     uint64_t quirks = RETRO_SERIALIZATION_QUIRK_CORE_VARIABLE_SIZE;
     g_env(RETRO_ENVIRONMENT_SET_SERIALIZATION_QUIRKS, &quirks);
     g_s.stateBound = 0;
+    g_s.haltRestarted = false;
+    g_s.audioRate = audioRateOption();
+    g_s.saveFloppy = optionValue("neost_save_floppy", "disabled") == "enabled";
+    g_s.megaSteFpu = optionValue("neost_megaste_fpu", "disabled") == "enabled";
+    g_s.driveDoubleSided[0] = optionValue("neost_drive_a_heads", "2") != "1";
+    g_s.driveDoubleSided[1] = optionValue("neost_drive_b_heads", "2") != "1";
+    g_s.cartridgeOption = optionValue("neost_system_cartridge", "none");
+    g_s.oskLayout = optionValue("neost_osk_layout", "auto");
     g_cheats.reset();
     if (!loadContentOrDrop(game ? game->path : nullptr)) return false;
     bool achievements = true;  // la RAM invitée est publiée par loadContentOrDrop
@@ -3202,15 +3635,30 @@ RETRO_API void retro_run(void) {
     if (neost::lr::oskPaused()) { presentPaused(); return; }
     // Règle 2 : une fois les entrées posées, l'IPL une fois, puis la trame.
     m.cpu.updateIpl();
-    applyCheats(m);
-    m.runFrame();
+    const uint32_t haltDeadline = g_opt.haltResetSeconds && (g_opt.haltResetRepeat || !g_s.haltRestarted)
+        ? uint32_t(g_opt.haltResetSeconds * neost::pacing::cpuHzInt()) : 0;
+    bool restartHalted = false;
+    auto runFrame = [&] {
+        const bool alreadyHalted = haltDeadline && m.cpu.halted();
+        const int64_t frameStart = m.sched.now();
+        applyCheats(m);
+        m.runFrame();
+        if (alreadyHalted && m.cpu.halted()) {
+            // Seules les trames entièrement passées à l'arrêt comptent.
+            g_s.haltCycles = uint32_t(std::min<uint64_t>(haltDeadline,
+                uint64_t(g_s.haltCycles) + uint64_t(m.sched.now() - frameStart)));
+            restartHalted = g_s.haltCycles >= haltDeadline;
+        } else {
+            g_s.haltCycles = 0;
+        }
+    };
+    runFrame();
     // Démarrage accéléré : même principe que le chargement accéléré ci-dessous, tant que le
     // TOS n'a pas encore vu ses lecteurs (bootPhase, lu dans l'état émulé seul).
     if (neost::lr::g_player.fastBoot && !g_s.inputHeld) {
-        for (int i = 1; i < kFastFloppyFrames && bootPhase(m); ++i) {
+        for (int i = 1; i < kFastFloppyFrames && !restartHalted && bootPhase(m); ++i) {
             drainAudio();
-            applyCheats(m);
-            m.runFrame();
+            runFrame();
         }
     }
     // Disquette en cours de lecture : des trames de plus, son drainé, image de la dernière
@@ -3221,15 +3669,21 @@ RETRO_API void retro_run(void) {
     //  · Aucune entrée tenue : une touche tenue une trame de l'hôte le serait huit
     //    trames de l'Atari, et le TOS la répéterait.
     if (g_opt.fastFloppy && !g_s.inputHeld) {
-        for (int i = 1; i < kFastFloppyFrames && m.fdc.floppyCommandActive(); ++i) {
+        for (int i = 1; i < kFastFloppyFrames && !restartHalted && m.fdc.floppyCommandActive(); ++i) {
             drainAudio();
-            applyCheats(m);
-            m.runFrame();
+            runFrame();
         }
     }
     // Redémarrée sur une autre machine : une trame de la nouvelle avant de montrer quoi
     // que ce soit (son tampon d'image n'existe qu'après sa première trame).
+    char haltAddress[10]{};
     if (checkMissingHardware() || (g_s.machine && checkMissingMemory()) || (g_s.machine && checkBootFailed())) {
+        g_s.machine->cpu.updateIpl();
+        g_s.machine->runFrame();
+    } else if (restartHalted && g_s.machine) {
+        std::snprintf(haltAddress, sizeof haltAddress, "$%06X", unsigned(g_s.machine->cpu.pc()));
+        g_s.haltRestarted = true;
+        resetAtari(false);
         g_s.machine->cpu.updateIpl();
         g_s.machine->runFrame();
     }
@@ -3238,6 +3692,9 @@ RETRO_API void retro_run(void) {
     const bool known = g_env(RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE, &av);
     const bool shown = !known || (av & 1);
     const bool heard = !known || (av & 2);
+    if (shown && haltAddress[0])
+        notify(neost::lr::L("Restarted after CPU halt at ", "Redémarrage après arrêt CPU à ") + haltAddress,
+               4000, RETRO_LOG_WARN);
     // Bruits du lecteur : seulement pour une trame entendue (l'exécution anticipée rejoue
     // les trames cachées sans les faire sonner deux fois). Lecteur vide : silence, choix
     // d'agrément — le vrai moteur, lui, tourne faute d'impulsion d'index.
@@ -3270,7 +3727,7 @@ constexpr std::size_t kPacerBytes = sizeof(kPacerTag) + sizeof(double);
 // anticipation, retour arrière et netplay. Un ancien état sans ce bloc les remet à zéro.
 constexpr std::size_t kInputBytes = lrinput::kStateBytes;
 // Le clavier virtuel et l'aide (Osk.hpp, « Pourquoi l'état est sérialisé ») : un bloc
-// « LROSK1 » de 32 octets juste avant la fraction d'échantillon. Les lecteurs plus
+// « LROSK2 » de 32 octets juste avant la fraction d'échantillon. Les lecteurs plus
 // anciens, qui ne cherchent que le tiroir et la fraction en fin de tampon, l'ignorent.
 constexpr std::size_t kOskBytes = neost::lr::kOskStateBytes;
 // Ce que l'adaptateur sait de l'hôte et qu'InputMap ne tient pas : touches du clavier
@@ -3434,6 +3891,47 @@ void restoreTray(int drive, unsigned selected, bool open) {
 }
 
 constexpr std::size_t kFrontendStateBytes = kDriveBBytes + kHostBytes + kInputBytes + kOskBytes + kPacerBytes + kTrayBytes;
+// Placé avant tous les blocs historiques afin de garder leurs offsets.
+constexpr char kAudioTag[] = "LRAUD1";
+constexpr std::size_t kAudioBytes = sizeof(kAudioTag) + 7 * sizeof(uint32_t);
+constexpr std::size_t kAudioOffset = kFrontendStateBytes + kAudioBytes;
+constexpr char kHaltTag[] = "LRHALT1";
+constexpr std::size_t kAdapterBytes = kAudioOffset + sizeof(kHaltTag) + sizeof(uint32_t) + 1;
+
+void writeAudioFilter(uint8_t* out) {
+    const auto& f = g_s.filter;
+    std::memset(out, 0, kAudioBytes);
+    if (!f.lowHz && !f.highHz) return;
+    std::memcpy(out, kAudioTag, sizeof(kAudioTag));
+    out += sizeof(kAudioTag);
+    put32le(out, g_s.audioRate);
+    put32le(out + 4, f.lowHz);
+    put32le(out + 8, f.highHz);
+    out += 12;
+    for (float sample : {f.low[0], f.low[1], f.dc[0], f.dc[1]}) {
+        uint32_t bits;
+        std::memcpy(&bits, &sample, sizeof(bits));
+        put32le(out, bits);
+        out += 4;
+    }
+}
+
+void restoreAudioFilter(const uint8_t* in) {
+    g_s.filter = {};
+    if (!in || std::memcmp(in, kAudioTag, sizeof(kAudioTag)) != 0) return;
+    in += sizeof(kAudioTag);
+    if (get32le(in) != g_s.audioRate || get32le(in + 4) != g_opt.lowPass || get32le(in + 8) != g_opt.highPass)
+        return;
+    Session::OutputFilter f{g_opt.lowPass, g_opt.highPass};
+    in += 12;
+    for (float* sample : {&f.low[0], &f.low[1], &f.dc[0], &f.dc[1]}) {
+        const uint32_t bits = get32le(in);
+        std::memcpy(sample, &bits, sizeof(bits));
+        if (!std::isfinite(*sample) || std::abs(*sample) > 16.f) return;
+        in += 4;
+    }
+    g_s.filter = f;
+}
 
 void restoreDiskControl(const uint8_t* data, std::size_t size) {
     unsigned selected = UINT32_MAX;
@@ -3478,7 +3976,7 @@ RETRO_API size_t retro_serialize_size(void) {
         // large pour des sauvegardes de jeu ; au-delà, l'état ne tient plus (dit une fois).
         const bool hardDisk = g_s.machine->fdc.acsiAnyImage() || g_s.machine->bus.ttScsi.disks().anyImage()
                               || g_s.machine->ide.disks().anyImage();
-        std::size_t need = stateBytes + kFrontendStateBytes;
+        std::size_t need = stateBytes + kAdapterBytes;
         // Falcon : l'image du VIDEL est dans l'état (Videl::serialize) et sa taille suit le
         // mode vidéo ; un programme qui passe de 640×480 à un mode RGB avec bordures la fait
         // grandir. La borne réserve donc l'image la plus grande que le VIDEL présente.
@@ -3498,7 +3996,7 @@ RETRO_API size_t retro_serialize_size(void) {
 }
 
 RETRO_API bool retro_serialize(void* data, size_t size) {
-    constexpr auto hostBytes = kFrontendStateBytes;
+    constexpr auto hostBytes = kAdapterBytes;
     if (!g_s.machine || !data || size <= hostBytes) return false;
     // Anticipation à une instance : l'état ne quitte pas la session, la base du disque dur
     // (ce que les sessions d'avant y ont installé) n'y est que nommée. Ailleurs (retour
@@ -3522,6 +4020,11 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
     auto* pacer = tail - kPacerBytes;
     // Remplissage déterministe, inutile à un état qu'on ne compare ni n'écrit.
     if (!local) std::memset(bytes + total, 0, size - total - hostBytes);
+    auto* halt = bytes + size - kAdapterBytes;
+    std::memcpy(halt, kHaltTag, sizeof(kHaltTag));
+    put32le(halt + sizeof(kHaltTag), g_s.haltCycles);
+    halt[sizeof(kHaltTag) + sizeof(uint32_t)] = g_s.haltRestarted;
+    writeAudioFilter(bytes + size - kAudioOffset);
     neost::lr::oskSave(pacer - kOskBytes);
     lrinput::saveState(pacer - kOskBytes - kInputBytes);
     writeHostBlock(pacer - kOskBytes - kInputBytes - kHostBytes);
@@ -3575,6 +4078,8 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
         return false;
     }
     const auto* bytes = static_cast<const uint8_t*>(data);
+    if (g_s.machine->machineType() == MachineType::MegaSte)
+        g_s.megaSteFpu = g_s.machine->bus.fpu.present;
     restoreDiskControl(bytes, size);
     applyLiveOptions();
     // Fautes et écritures perdues : diagnostics du Bus, hors état et cumulés. Celles des
@@ -3589,6 +4094,16 @@ RETRO_API bool retro_unserialize(const void* data, size_t size) {
             std::memcpy(&carry, pacer + sizeof(kPacerTag), sizeof(carry));
     }
     g_s.pacer.reset(carry);
+    g_s.haltCycles = 0;
+    g_s.haltRestarted = false;
+    if (size >= kAdapterBytes) {
+        const auto* halt = bytes + size - kAdapterBytes;
+        if (std::memcmp(halt, kHaltTag, sizeof(kHaltTag)) == 0) {
+            if (g_s.machine->cpu.halted()) g_s.haltCycles = get32le(halt + sizeof(kHaltTag));
+            g_s.haltRestarted = halt[sizeof(kHaltTag) + sizeof(uint32_t)] != 0;
+        }
+    }
+    restoreAudioFilter(size >= kAudioOffset ? bytes + size - kAudioOffset : nullptr);
     neost::lr::oskLoad(size >= kTrayBytes + kPacerBytes + kOskBytes ? bytes + size - kTrayBytes - kPacerBytes - kOskBytes
                                                                     : nullptr);
     // Entrées : le bloc d'InputMap s'il est là (avant celui du clavier virtuel) ; les

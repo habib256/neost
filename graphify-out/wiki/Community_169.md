@@ -1,49 +1,41 @@
 # Community 169
 
-> 24 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Reader** (15 connections) — `src/util/Archive.hpp`
-- **ZipMember** (12 connections) — `src/util/Archive.hpp`
-- **Member** (7 connections) — `src/util/Archive.hpp`
-- **.members()** (5 connections) — `src/util/Archive.hpp`
+- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
+- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
+- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
+- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
 - **string** (2 connections)
-- **vector** (2 connections)
-- **.Reader()** (1 connections) — `src/util/Archive.hpp`
-- **.operator=()** (1 connections) — `src/util/Archive.hpp`
-- **.directory()** (1 connections) — `src/util/Archive.hpp`
-- **unique_ptr** (1 connections)
-- **SevenZip** (1 connections)
-- **directory** (1 connections) — `src/util/Archive.hpp`
-- **name** (1 connections) — `src/util/Archive.hpp`
-- **size** (1 connections) — `src/util/Archive.hpp`
-- **data_** (1 connections) — `src/util/Archive.hpp`
-- **kMaxUnpacked** (1 connections) — `src/util/Archive.hpp`
-- **sz_** (1 connections) — `src/util/Archive.hpp`
-- **zip_** (1 connections) — `src/util/Archive.hpp`
-- **compressedSize** (1 connections) — `src/util/Archive.hpp`
-- **crc** (1 connections) — `src/util/Archive.hpp`
-- **localHeader** (1 connections) — `src/util/Archive.hpp`
-- **method** (1 connections) — `src/util/Archive.hpp`
-- **name** (1 connections) — `src/util/Archive.hpp`
-- **size** (1 connections) — `src/util/Archive.hpp`
+- **ROMImage** (2 connections)
+- **.showLCDMessage()** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **path** (1 connections)
+- **ReportHandler** (1 connections)
+- **va_list** (1 connections)
+- **foreignSysexSeen_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **last_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **repeats_** (1 connections) — `src/audio/Mt32Synth.cpp`
 
 ## Relationships
 
-- [Community 376](Community_376.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 129](Community_129.md) (6 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.hpp`
+- `src/audio/Mt32Synth.cpp`
+- `src/audio/Mt32Synth.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

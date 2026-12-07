@@ -1,34 +1,38 @@
 # Community 408
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **vector** (6 connections)
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 369](Community_369.md) (2 shared connections)
+- [Community 304](Community_304.md) (2 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

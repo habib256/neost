@@ -1,36 +1,47 @@
 # Community 272
 
-> 14 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
-- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
-- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
-- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
-- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
-- **None** (1 connections) — `src/io/PortDevices.hpp`
-- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
-- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
-- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
-- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
-- **Urc** (1 connections) — `src/io/PortDevices.hpp`
+- **Rect** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **frameScale()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **frameRect()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
+- **aspectFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **geometry** (1 connections) — `src/libretro/libretro.h`
+- **timing** (1 connections) — `src/libretro/libretro.h`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **h** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **w** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 150](Community_150.md) (2 shared connections)
+- [Community 54](Community_54.md) (15 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 49 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

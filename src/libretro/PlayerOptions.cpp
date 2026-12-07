@@ -61,12 +61,15 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
     defs.push_back(def("neost_aspect", T("Aspect ratio", "Rapport d'aspect"),
         T("Monitor: an Atari colour or mono monitor, every resolution at the same 16:10 (low resolution pixels "
           "twice as wide and tall as mono ones). Television: a 4:3 PAL or NTSC set, whose shape follows the "
-          "refresh rate: the same 320 x 200 picture is wider at 50 Hz (about 1.47) than at 60 Hz (about 1.23).",
+          "refresh rate: the same 320 x 200 picture is wider at 50 Hz (about 1.47) than at 60 Hz (about 1.23). "
+          "Square pixels follow the cropped image dimensions. Fixed 4:3 always fills a 4:3 frame.",
           "Moniteur : un moniteur Atari couleur ou mono, toutes les résolutions au même 16:10 (pixels de basse "
           "résolution deux fois plus larges et hauts que ceux de la mono). Téléviseur : un poste 4:3 PAL ou NTSC, "
           "dont la forme suit la fréquence : la même image 320 x 200 est plus large à 50 Hz (1,47 environ) qu'à "
-          "60 Hz (1,23 environ)."),
-        "video", {{"monitor", T("Monitor", "Moniteur")}, {"tv", T("Television", "Téléviseur")}}, "monitor"));
+          "60 Hz (1,23 environ). En pixels carrés, le rapport suit les dimensions de l'image cadrée. "
+          "Le mode 4:3 fixe conserve ce rapport quel que soit le cadrage."),
+        "video", {{"monitor", T("Monitor", "Moniteur")}, {"tv", T("Television", "Téléviseur")},
+                  {"square", T("Square pixels", "Pixels carrés")}, {"4:3", T("Fixed 4:3", "4:3 fixe")}}, "monitor"));
     defs.push_back(def("neost_osd", T("On-screen messages", "Messages à l'écran"),
         T("Start-up summary, disk changes and automatic restarts. Errors and warnings are always shown; "
           "everything stays in the log.",
@@ -126,6 +129,19 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
           "Pousse la languette de protection de chaque disquette : le programme le voit et ne peut pas écrire "
           "(certaines protections la testent ; les meilleurs scores ne sont pas gardés)."),
         "media", {{"disabled", off}, {"enabled", on}}, "disabled"));
+    for (unsigned drive = 0; drive < 2; ++drive) {
+        defs.push_back(def(drive ? "neost_drive_b_heads" : "neost_drive_a_heads",
+            drive ? T("Drive B heads (reload)", "Têtes du lecteur B (recharger)")
+                  : T("Drive A heads (reload)", "Têtes du lecteur A (recharger)"),
+            T("Use a single-sided drive such as the Atari SF354, or a double-sided drive.",
+              "Utilise un lecteur simple face comme l'Atari SF354, ou un lecteur double face."),
+            "media", {{"2", T("Double-sided", "Double face")}, {"1", T("Single-sided", "Simple face")}}, "2"));
+        defs.push_back(def(drive ? "neost_write_protect_b" : "neost_write_protect_a",
+            drive ? T("Write-protect drive B", "Protéger le lecteur B en écriture")
+                  : T("Write-protect drive A", "Protéger le lecteur A en écriture"),
+            T("Write-protect any floppy mounted in this drive.", "Protège toute disquette montée dans ce lecteur."),
+            "media", {{"disabled", off}, {"enabled", on}}, "disabled"));
+    }
     defs.push_back(def("neost_floppy_writes", T("Disk writes", "Écritures sur disque"),
         T("Saved: what the Atari writes goes to the private copy in saves/neost and is there next time. "
           "Discarded: writes last until the content is closed (floppies at once, hard disks at the next restart). "
@@ -139,7 +155,9 @@ void appendPlayerOptions(std::vector<retro_core_option_v2_definition>& defs, boo
 bool readPlayerOptions(OptionGetter get) {
     PlayerOptions& o = g_player;
     const AspectMode before = o.aspect;
-    o.aspect = get("neost_aspect", "monitor") == "tv" ? AspectMode::Tv : AspectMode::Monitor;
+    const auto aspect = get("neost_aspect", "monitor");
+    o.aspect = aspect == "tv" ? AspectMode::Tv : aspect == "square" ? AspectMode::Square
+                              : aspect == "4:3" ? AspectMode::FourThree : AspectMode::Monitor;
     o.osdAll = get("neost_osd", "all") != "errors";
     o.ymGain = percent(get("neost_ym_volume", "100"), 1.0f);
     o.dmaGain = percent(get("neost_dma_volume", "100"), 1.0f);
@@ -152,6 +170,8 @@ bool readPlayerOptions(OptionGetter get) {
     o.driveB = b == "off" ? PlayerOptions::DriveB::Off : b == "next" ? PlayerOptions::DriveB::Next
                                                                      : PlayerOptions::DriveB::Empty;
     o.writeProtect = get("neost_write_protect", "disabled") == "enabled";
+    o.writeProtectDrive[0] = get("neost_write_protect_a", "disabled") == "enabled";
+    o.writeProtectDrive[1] = get("neost_write_protect_b", "disabled") == "enabled";
     o.discardWrites = get("neost_floppy_writes", "save") == "discard";
     return o.aspect != before;
 }

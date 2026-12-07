@@ -1,29 +1,30 @@
 # Community 351
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
-- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **Domain** (10 connections) — `src/core/Crossbar.hpp`
+- **clock** (1 connections) — `src/core/Crossbar.hpp`
+- **den** (1 connections) — `src/core/Crossbar.hpp`
+- **epoch** (1 connections) — `src/core/Crossbar.hpp`
+- **n** (1 connections) — `src/core/Crossbar.hpp`
+- **num** (1 connections) — `src/core/Crossbar.hpp`
+- **slot** (1 connections) — `src/core/Crossbar.hpp`
+- **ticks** (1 connections) — `src/core/Crossbar.hpp`
+- **words** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/mfp_pulse_logic.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

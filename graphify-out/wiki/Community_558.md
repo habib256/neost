@@ -4,19 +4,19 @@
 
 ## Key Concepts
 
-- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **Kind** (5 connections) — `src/core/HeatMap.hpp`
+- **Exec** (1 connections) — `src/core/HeatMap.hpp`
+- **Master** (1 connections) — `src/core/HeatMap.hpp`
+- **Read** (1 connections) — `src/core/HeatMap.hpp`
+- **Write** (1 connections) — `src/core/HeatMap.hpp`
 
 ## Relationships
 
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.cpp`
+- `src/core/HeatMap.hpp`
 
 ## Audit Trail
 

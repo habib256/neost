@@ -1,36 +1,30 @@
 # Community 462
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.Ne2000()** (5 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
-- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
-- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
-- **.loadProm()** (2 connections) — `src/io/Ne2000.hpp`
-- **.powerUpConfig()** (2 connections) — `src/io/Ne2000.hpp`
-- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
-- **.nicReset()** (2 connections) — `src/net/NetBackend.hpp`
+- **HayesModem::DialJob** (9 connections) — `src/net/HayesModem.cpp`
+- **mutex** (1 connections)
+- **cancelled** (1 connections) — `src/net/HayesModem.cpp`
+- **done** (1 connections) — `src/net/HayesModem.cpp`
+- **err** (1 connections) — `src/net/HayesModem.cpp`
+- **fd** (1 connections) — `src/net/HayesModem.cpp`
+- **m** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (9 shared connections)
-- [Community 371](Community_371.md) (3 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
+- [Community 200](Community_200.md) (2 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
-- `src/net/NetBackend.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

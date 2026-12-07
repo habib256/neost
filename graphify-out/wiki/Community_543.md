@@ -4,20 +4,20 @@
 
 ## Key Concepts
 
-- **retro_video_decode_frame** (6 connections) — `src/libretro/libretro.h`
-- **hardware** (1 connections) — `src/libretro/libretro.h`
-- **height** (1 connections) — `src/libretro/libretro.h`
-- **planes** (1 connections) — `src/libretro/libretro.h`
-- **strides** (1 connections) — `src/libretro/libretro.h`
-- **width** (1 connections) — `src/libretro/libretro.h`
+- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 

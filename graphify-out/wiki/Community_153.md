@@ -1,53 +1,39 @@
 # Community 153
 
-> 34 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Png.cpp** (21 connections) — `src/util/Png.cpp`
-- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
-- **BitWriter** (9 connections) — `src/util/Png.cpp`
-- **encode()** (8 connections) — `src/util/Png.cpp`
-- **crc32()** (7 connections) — `src/util/Crc32.cpp`
-- **deflateFixed()** (7 connections) — `src/util/Png.cpp`
-- **vector** (7 connections)
-- **chunk()** (6 connections) — `src/util/Png.cpp`
-- **deflate()** (6 connections) — `src/util/Png.cpp`
-- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
-- **size_t** (5 connections)
-- **size_t** (5 connections)
-- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
-- **tables()** (4 connections) — `src/util/Crc32.cpp`
-- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
-- **deflateStored()** (4 connections) — `src/util/Png.cpp`
-- **literal()** (4 connections) — `src/util/Png.cpp`
-- **match()** (4 connections) — `src/util/Png.cpp`
-- **put32()** (4 connections) — `src/util/Png.cpp`
-- **Tables** (3 connections) — `src/util/Crc32.cpp`
-- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
-- **multModP()** (3 connections) — `src/util/Crc32.cpp`
-- **adler32()** (3 connections) — `src/util/Png.cpp`
-- **.bits()** (2 connections) — `src/util/Png.cpp`
-- **.huff()** (2 connections) — `src/util/Png.cpp`
-- *... and 9 more nodes in this community*
+- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **stb_image** (4 connections)
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
+- **StbImage.cpp** (1 connections) — `src/gui/StbImage.cpp`
 
 ## Relationships
 
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 449](Community_449.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Crc32.cpp`
-- `src/util/Png.cpp`
+- `src/gui/StbImage.cpp`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 33 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,37 @@
 # Community 385
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
-- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
-- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **Geo** (8 connections) — `src/libretro/Osk.cpp`
+- **Box** (6 connections) — `src/libretro/Osk.cpp`
+- **keyBox()** (6 connections) — `src/libretro/Osk.cpp`
+- **geometry()** (4 connections) — `src/libretro/Osk.cpp`
+- **x0** (1 connections) — `src/libretro/Osk.cpp`
+- **x1** (1 connections) — `src/libretro/Osk.cpp`
+- **y0** (1 connections) — `src/libretro/Osk.cpp`
+- **y1** (1 connections) — `src/libretro/Osk.cpp`
+- **kbW** (1 connections) — `src/libretro/Osk.cpp`
+- **sx** (1 connections) — `src/libretro/Osk.cpp`
+- **sy** (1 connections) — `src/libretro/Osk.cpp`
+- **top** (1 connections) — `src/libretro/Osk.cpp`
+- **x0** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 470](Community_470.md) (4 shared connections)
+- [Community 328](Community_328.md) (2 shared connections)
+- [Community 586](Community_586.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,33 +1,27 @@
 # Community 565
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **testMachineTimerBAer()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **main()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Options** (6 connections) — `src/net/NatBackend.hpp`
+- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
+- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
+- **forwards** (1 connections) — `src/net/NatBackend.hpp`
+- **restricted** (1 connections) — `src/net/NatBackend.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/machine_timer_b_aer_logic.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

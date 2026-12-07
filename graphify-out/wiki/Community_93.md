@@ -1,56 +1,67 @@
 # Community 93
 
-> 30 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **fuzz_diskimage.cpp** (42 connections) — `tests/fuzz_diskimage.cpp`
-- **main()** (16 connections) — `tests/fuzz_diskimage.cpp`
-- **vector** (16 connections)
-- **Rng** (8 connections) — `tests/fuzz_diskimage.cpp`
-- **seedWd1772()** (8 connections) — `tests/fuzz_diskimage.cpp`
-- **fuzzFdc()** (7 connections) — `tests/fuzz_diskimage.cpp`
-- **fuzzOne()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **repairIpfCrcs()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **seedCorpus()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **seedZip()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **writeBytes()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **deflateStored()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **formatStream()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **put16()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **put32()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **seedGzip()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **validStx()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **fail()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **mutate()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **readBytes()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **string** (4 connections)
-- **fuzzArchive()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- **fuzzIpf()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- **wrBe32()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- **rdBe32()** (2 connections) — `tests/fuzz_diskimage.cpp`
-- *... and 5 more nodes in this community*
+- **PortDevices** (60 connections) — `src/io/PortDevices.hpp`
+- **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
+- **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
+- **.at()** (14 connections) — `src/io/PortDevices.hpp`
+- **.fits()** (13 connections) — `src/io/PortDevices.hpp`
+- **.portsApply()** (12 connections) — `src/core/Machine.hpp`
+- **.label()** (9 connections) — `src/io/PortDevices.hpp`
+- **Port** (8 connections) — `src/io/PortDevices.hpp`
+- **.id()** (8 connections) — `src/io/PortDevices.hpp`
+- **Device** (8 connections)
+- **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
+- **.defaultPort()** (7 connections) — `src/io/PortDevices.hpp`
+- **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
+- **.plug()** (6 connections) — `src/io/PortDevices.hpp`
+- **.portId()** (6 connections) — `src/io/PortDevices.hpp`
+- **.setGpipReadHook()** (6 connections) — `src/io/Mfp.hpp`
+- **Port** (6 connections)
+- **Entry** (5 connections) — `src/io/PortDevices.cpp`
+- **.setPortBDac()** (5 connections) — `src/core/YM2149.hpp`
+- **di()** (5 connections) — `src/io/PortDevices.cpp`
+- **neost_port_device_label()** (5 connections) — `src/web/main_web.cpp`
+- **.joyOverlay()** (4 connections) — `src/io/PortDevices.hpp`
+- **.usesPortBDac()** (4 connections) — `src/io/PortDevices.hpp`
+- **.gpipRead()** (3 connections) — `src/io/PortDevices.hpp`
+- **.onJoystick()** (3 connections) — `src/io/PortDevices.hpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (8 shared connections)
-- [Community 359](Community_359.md) (7 shared connections)
-- [Community 264](Community_264.md) (3 shared connections)
-- [Community 376](Community_376.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
-- [Community 449](Community_449.md) (1 shared connections)
+- [Community 214](Community_214.md) (11 shared connections)
+- [Community 167](Community_167.md) (11 shared connections)
+- [Community 97](Community_97.md) (9 shared connections)
+- [Community 150](Community_150.md) (8 shared connections)
+- [Community 68](Community_68.md) (6 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 101](Community_101.md) (5 shared connections)
+- [Community 369](Community_369.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/fuzz_diskimage.cpp`
+- `CHANGELOG.md`
+- `docs/EXTENSIONS.md`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/PortDevices.cpp`
+- `src/io/PortDevices.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 151 (76%)
+- INFERRED: 47 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

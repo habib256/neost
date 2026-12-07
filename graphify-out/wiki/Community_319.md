@@ -1,36 +1,33 @@
 # Community 319
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Domain** (10 connections) — `src/core/Crossbar.hpp`
-- **.slotDate()** (5 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::nextEvent()** (3 connections) — `src/core/Crossbar.cpp`
-- **clock** (1 connections) — `src/core/Crossbar.hpp`
-- **den** (1 connections) — `src/core/Crossbar.hpp`
-- **epoch** (1 connections) — `src/core/Crossbar.hpp`
-- **n** (1 connections) — `src/core/Crossbar.hpp`
-- **num** (1 connections) — `src/core/Crossbar.hpp`
-- **slot** (1 connections) — `src/core/Crossbar.hpp`
-- **ticks** (1 connections) — `src/core/Crossbar.hpp`
-- **words** (1 connections) — `src/core/Crossbar.hpp`
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
+- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
+- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
+- **string** (3 connections)
+- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
+- **map** (1 connections)
+- **time_point** (1 connections)
+- **asked** (1 connections) — `src/net/NatBackend.cpp`
+- **on** (1 connections) — `src/net/NatBackend.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (3 shared connections)
-- [Community 137](Community_137.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
 - [Community 262](Community_262.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
+- `src/net/NatBackend.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

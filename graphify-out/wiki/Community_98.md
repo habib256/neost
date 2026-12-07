@@ -1,50 +1,61 @@
 # Community 98
 
-> 25 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
+- **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
+- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.setGain()** (2 connections) — `src/audio/GmSynth.hpp`
+- **.setGain()** (2 connections) — `src/audio/Mt32Synth.hpp`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.push()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.reset()** (2 connections) — `src/core/Pacing.hpp`
+- **dmaGate_** (2 connections) — `src/audio/Audio.hpp`
+- **falconSource_** (2 connections) — `src/audio/Audio.hpp`
+- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (2 connections) — `CHANGELOG.md`
+- **Son de la démo WASM : les samples redeviennent audibles (2026-08-11)** (2 connections) — `CHANGELOG.md`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
+- **vector** (1 connections)
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 281](Community_281.md) (5 shared connections)
-- [Community 252](Community_252.md) (4 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 94](Community_94.md) (5 shared connections)
+- [Community 185](Community_185.md) (4 shared connections)
+- [Community 38](Community_38.md) (4 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 158](Community_158.md) (3 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_overlay_logic.cpp`
+- `CHANGELOG.md`
+- `src/audio/Audio.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/Mt32Synth.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (78%)
-- INFERRED: 11 (22%)
+- EXTRACTED: 27 (51%)
+- INFERRED: 26 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

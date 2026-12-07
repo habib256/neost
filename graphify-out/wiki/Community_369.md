@@ -1,44 +1,77 @@
 # Community 369
 
-> 14 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **UltraSatan.cpp** (21 connections) — `src/io/UltraSatan.cpp`
-- **.toSecs()** (6 connections) — `src/io/UltraSatan.hpp`
-- **.fromSecs()** (5 connections) — `src/io/UltraSatan.hpp`
-- **.setDateTime()** (5 connections) — `src/io/UltraSatan.hpp`
-- **UltraSatan::getDateTime()** (5 connections) — `src/io/UltraSatan.cpp`
-- **.execute()** (4 connections) — `src/io/UltraSatan.hpp`
-- **DateTime** (4 connections)
-- **UltraSatan::initFromHostTime()** (3 connections) — `src/io/UltraSatan.cpp`
-- **.catchUp()** (2 connections) — `src/io/UltraSatan.hpp`
-- **UltraSatan::catchUp()** (2 connections) — `src/io/UltraSatan.cpp`
-- **civilFromDays()** (2 connections) — `src/io/UltraSatan.cpp`
-- **cmpn()** (2 connections) — `src/io/UltraSatan.cpp`
-- **daysFromCivil()** (2 connections) — `src/io/UltraSatan.cpp`
-- **UltraSatan::UltraSatan()** (1 connections) — `src/io/UltraSatan.cpp`
+- **runDueFrames()** (33 connections) — `src/gui/AppLoop.cpp`
+- **.mouseEvent()** (20 connections) — `src/core/Machine.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **InputCallbacks.cpp** (20 connections) — `src/gui/InputCallbacks.cpp`
+- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.keyEvent()** (15 connections) — `src/core/Machine.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 29](Community_29.md) (9 shared connections)
-- [Community 401](Community_401.md) (3 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 214](Community_214.md) (42 shared connections)
+- [Community 10](Community_10.md) (23 shared connections)
+- [Community 397](Community_397.md) (19 shared connections)
+- [Community 89](Community_89.md) (9 shared connections)
+- [Community 1](Community_1.md) (8 shared connections)
+- [Community 40](Community_40.md) (8 shared connections)
+- [Community 45](Community_45.md) (8 shared connections)
+- [Community 101](Community_101.md) (8 shared connections)
+- [Community 150](Community_150.md) (7 shared connections)
+- [Community 100](Community_100.md) (6 shared connections)
+- [Community 587](Community_587.md) (5 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
 
 ## Source Files
 
-- `src/io/UltraSatan.cpp`
-- `src/io/UltraSatan.hpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/audio/Audio.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Ne2000.hpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (93%)
-- INFERRED: 3 (7%)
+- EXTRACTED: 133 (36%)
+- INFERRED: 234 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

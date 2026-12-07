@@ -1,67 +1,78 @@
 # Community 36
 
-> 78 nodes
+> 197 nodes
 
 ## Key Concepts
 
-- **re** (98 connections)
-- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
-- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
-- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
-- **check_glsl.py** (13 connections) — `tools/check_glsl.py`
-- **main()** (11 connections) — `tools/render_shaders.py`
-- **main()** (10 connections) — `tools/check_glsl.py`
-- **expand()** (8 connections) — `tools/slang_to_glsl.py`
-- **generate()** (7 connections) — `tools/slang_to_glsl.py`
-- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
-- **Pass** (6 connections) — `tools/slang_to_glsl.py`
-- **read_preset()** (6 connections) — `tools/render_shaders.py`
-- **render_glsl()** (6 connections) — `tools/render_shaders.py`
-- **slang_program()** (6 connections) — `tools/render_shaders.py`
-- **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
-- **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
-- **check_licenses.py** (6 connections) — `tools/check_licenses.py`
-- **classify_selftests.py** (6 connections) — `tools/classify_selftests.py`
-- **compile_pass()** (5 connections) — `tools/check_glsl.py`
-- **cmap_codepoints()** (5 connections) — `tools/check_icon_glyphs.py`
-- **render_slang()** (5 connections) — `tools/render_shaders.py`
-- **translate_preset()** (5 connections) — `tools/slang_to_glsl.py`
-- **check_doc_anchors.py** (5 connections) — `tools/check_doc_anchors.py`
-- **check_release.py** (5 connections) — `tools/check_release.py`
-- **machine_etalons()** (4 connections) — `tools/check_doc_claims.py`
-- *... and 53 more nodes in this community*
+- **subprocess** (203 connections)
+- **tempfile** (138 connections)
+- **write_prg()** (71 connections) — `tools/run_libretro.py`
+- **write_floppy()** (36 connections) — `tools/run_libretro.py`
+- **run_falcon_demos.py** (31 connections) — `tools/run_falcon_demos.py`
+- **check_headless_options.py** (29 connections) — `tools/check_headless_options.py`
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
+- **main()** (17 connections) — `tools/check_headless_options.py`
+- **rc_of()** (16 connections) — `tools/check_headless_options.py`
+- **check()** (15 connections) — `tools/check_headless_options.py`
+- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
+- **run_selftests.py** (14 connections) — `tools/run_selftests.py`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **zipfile** (12 connections)
+- **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
+- **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
+- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
+- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **run_determinism.py** (10 connections) — `tools/run_determinism.py`
+- **main()** (9 connections) — `tools/run_tt_boot.py`
+- **test_fpu_arithmetic_oracle.py** (9 connections) — `tools/test_fpu_arithmetic_oracle.py`
+- *... and 172 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (55 shared connections)
-- [Community 79](Community_79.md) (11 shared connections)
-- [Community 61](Community_61.md) (10 shared connections)
-- [Community 275](Community_275.md) (8 shared connections)
-- [Community 151](Community_151.md) (7 shared connections)
-- [Community 247](Community_247.md) (5 shared connections)
-- [Community 30](Community_30.md) (4 shared connections)
-- [Community 74](Community_74.md) (3 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 34](Community_34.md) (2 shared connections)
+- [Community 26](Community_26.md) (104 shared connections)
+- [Community 247](Community_247.md) (74 shared connections)
+- [Community 204](Community_204.md) (44 shared connections)
+- [Community 4](Community_4.md) (42 shared connections)
+- [Community 333](Community_333.md) (34 shared connections)
+- [Community 471](Community_471.md) (30 shared connections)
+- [Community 3](Community_3.md) (23 shared connections)
+- [Community 34](Community_34.md) (22 shared connections)
+- [Community 149](Community_149.md) (19 shared connections)
+- [Community 80](Community_80.md) (15 shared connections)
+- [Community 71](Community_71.md) (14 shared connections)
+- [Community 8](Community_8.md) (13 shared connections)
 
 ## Source Files
 
-- `tools/check_doc_anchors.py`
-- `tools/check_doc_claims.py`
-- `tools/check_glsl.py`
-- `tools/check_icon_glyphs.py`
-- `tools/check_licenses.py`
-- `tools/check_release.py`
-- `tools/classify_selftests.py`
-- `tools/render_shaders.py`
-- `tools/slang_to_glsl.py`
+- `tools/check_disk_assets.py`
+- `tools/check_frame_grid.py`
+- `tools/check_gui_captures.py`
+- `tools/check_headless_options.py`
+- `tools/check_hog_park.py`
+- `tools/run_determinism.py`
+- `tools/run_falcon_boot.py`
+- `tools/run_falcon_demos.py`
+- `tools/run_falcon_state.py`
+- `tools/run_fpu_oracles.py`
+- `tools/run_hatari_suite.py`
+- `tools/run_libretro.py`
+- `tools/run_selftests.py`
+- `tools/run_sting_boot.py`
+- `tools/run_tt_boot.py`
+- `tools/test_fpu_arithmetic_oracle.py`
+- `tools/test_fpu_decimal_oracle.py`
+- `tools/test_fpu_next_oracle.py`
+- `tools/test_fpu_transcendental_oracle.py`
+- `tools/test_fpu_unary_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 254 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 895 (99%)
+- INFERRED: 9 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

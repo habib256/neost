@@ -1,27 +1,37 @@
 # Community 442
 
-> 4 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **Rig** (12 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.due()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Mfp** (1 connections)
+- **MidiAcia** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **live** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **midi** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **sourceAvailable** (1 connections) — `tests/midi_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `tests/midi_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,63 +1,53 @@
 # Community 172
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **TosInfo** (13 connections) — `src/core/TosChoice.hpp`
-- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
-- **tosRunsMachine()** (7 connections) — `src/core/TosChoice.cpp`
-- **geometryFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **presentVideo()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
-- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
-- **system_error** (5 connections)
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (4 connections) — `CHANGELOG.md`
-- **refillThreshold()** (3 connections) — `src/core/Pacing.hpp`
-- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
-- **fadeStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **country** (1 connections) — `src/core/TosChoice.hpp`
-- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
-- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
-- **size** (1 connections) — `src/core/TosChoice.hpp`
-- **ver** (1 connections) — `src/core/TosChoice.hpp`
-- **geometry** (1 connections) — `src/libretro/libretro.h`
-- **timing** (1 connections) — `src/libretro/libretro.h`
+- **Touch** (18 connections) — `src/android/main_android.cpp`
+- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
+- **Finger** (6 connections) — `src/android/main_android.cpp`
+- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
+- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
+- **SDL_FingerID** (3 connections)
+- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
+- **.promote()** (2 connections) — `src/android/main_android.cpp`
+- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
+- **SDL_Event** (1 connections)
+- **Uint64** (1 connections)
+- **active** (1 connections) — `src/android/main_android.cpp`
+- **count** (1 connections) — `src/android/main_android.cpp`
+- **f** (1 connections) — `src/android/main_android.cpp`
+- **id** (1 connections) — `src/android/main_android.cpp`
+- **used** (1 connections) — `src/android/main_android.cpp`
+- **x** (1 connections) — `src/android/main_android.cpp`
+- **y** (1 connections) — `src/android/main_android.cpp`
+- **kMax** (1 connections) — `src/android/main_android.cpp`
+- **mover** (1 connections) — `src/android/main_android.cpp`
+- **moverOk** (1 connections) — `src/android/main_android.cpp`
+- **peak** (1 connections) — `src/android/main_android.cpp`
+- **remX** (1 connections) — `src/android/main_android.cpp`
+- **remY** (1 connections) — `src/android/main_android.cpp`
+- **startMs** (1 connections) — `src/android/main_android.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (14 shared connections)
-- [Community 332](Community_332.md) (6 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 185](Community_185.md) (2 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Pacing.hpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `src/android/main_android.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

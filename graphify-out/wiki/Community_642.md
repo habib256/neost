@@ -1,25 +1,26 @@
 # Community 642
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_ALL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_LOG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_OSD** (1 connections) — `src/libretro/libretro.h`
+- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `extern/moira/Moira/FPU/FpuEnv.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,30 +1,61 @@
 # Community 538
 
-> 6 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **DacSample** (5 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::pendingDac()** (4 connections) — `src/core/Crossbar.cpp`
-- **vector** (1 connections)
-- **date** (1 connections) — `src/core/Crossbar.hpp`
-- **left** (1 connections) — `src/core/Crossbar.hpp`
-- **right** (1 connections) — `src/core/Crossbar.hpp`
+- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
+- **7zTypes.h** (42 connections) — `extern/lzma/7zTypes.h`
+- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
+- **ILookInStreamPtr** (9 connections)
+- **Z7_C_IFACE_DECL()** (8 connections) — `extern/lzma/7zTypes.h`
+- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
+- **memSeek()** (5 connections) — `src/util/Archive.cpp`
+- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
+- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
+- **ISeqInStreamPtr** (4 connections)
+- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
+- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
+- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
+- **memRead()** (3 connections) — `src/util/Archive.cpp`
+- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
+- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
+- **SecToLook_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
+- **SecToRead_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 137](Community_137.md) (1 shared connections)
+- [Community 349](Community_349.md) (25 shared connections)
+- [Community 285](Community_285.md) (8 shared connections)
+- [Community 400](Community_400.md) (7 shared connections)
+- [Community 376](Community_376.md) (5 shared connections)
+- [Community 531](Community_531.md) (2 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 126](Community_126.md) (2 shared connections)
+- [Community 526](Community_526.md) (1 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
+- `extern/lzma/7zStream.c`
+- `extern/lzma/7zTypes.h`
+- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 138 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

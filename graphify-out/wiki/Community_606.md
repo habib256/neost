@@ -4,10 +4,10 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **count** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
@@ -15,7 +15,7 @@
 
 ## Source Files
 
-- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 

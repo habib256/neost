@@ -1,34 +1,31 @@
 # Community 372
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (5 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

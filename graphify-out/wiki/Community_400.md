@@ -1,46 +1,72 @@
 # Community 400
 
-> 10 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **main()** (18 connections) — `tests/hayes_modem_logic.cpp`
-- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **dialCmd()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
+- **Precomp.h** (18 connections) — `extern/lzma/Precomp.h`
+- **CpuArch.h** (11 connections) — `extern/lzma/CpuArch.h`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
+- **Bra.c** (8 connections) — `extern/lzma/Bra.c`
+- **Z7_BRANCH_FUNC_MAIN()** (7 connections) — `extern/lzma/Bra.c`
+- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
+- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
+- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
+- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
+- **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
+- **7z.h** (4 connections) — `extern/lzma/7z.h`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
+- **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
+- **Bra.h** (4 connections) — `extern/lzma/Bra.h`
+- **stdlib** (4 connections)
+- **Z7_CRC_NUM_TABLES_USE()** (3 connections) — `extern/lzma/7zCrcOpt.c`
+- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
+- **7zCrcOpt.c** (3 connections) — `extern/lzma/7zCrcOpt.c`
+- **Ppmd.h** (3 connections) — `extern/lzma/Ppmd.h`
+- **BranchConv_ARM64()** (2 connections) — `extern/lzma/Bra.c`
+- **BranchConv_SPARC()** (2 connections) — `extern/lzma/Bra.c`
+- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **typedef()** (2 connections) — `extern/lzma/Ppmd.h`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (5 shared connections)
-- [Community 291](Community_291.md) (5 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 349](Community_349.md) (19 shared connections)
+- [Community 538](Community_538.md) (7 shared connections)
+- [Community 305](Community_305.md) (5 shared connections)
+- [Community 263](Community_263.md) (4 shared connections)
+- [Community 531](Community_531.md) (3 shared connections)
+- [Community 285](Community_285.md) (3 shared connections)
+- [Community 452](Community_452.md) (3 shared connections)
+- [Community 526](Community_526.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `extern/lzma/7z.h`
+- `extern/lzma/7zCrcOpt.c`
+- `extern/lzma/7zDec.c`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
+- `extern/lzma/Bra.c`
+- `extern/lzma/Bra.h`
+- `extern/lzma/Bra86.c`
+- `extern/lzma/BraIA64.c`
+- `extern/lzma/Compiler.h`
+- `extern/lzma/CpuArch.h`
+- `extern/lzma/Lzma2Dec.h`
+- `extern/lzma/LzmaDec.h`
+- `extern/lzma/Ppmd.h`
+- `extern/lzma/Precomp.h`
+- `extern/lzma/RotateDefs.h`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (48%)
-- INFERRED: 17 (52%)
+- EXTRACTED: 106 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

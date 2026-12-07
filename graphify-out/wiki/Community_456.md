@@ -1,25 +1,33 @@
 # Community 456
 
-> 4 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **count** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **Glyph** (6 connections) — `src/libretro/Osk.cpp`
+- **Special** (4 connections) — `src/libretro/Osk.cpp`
+- **Body** (4 connections) — `src/libretro/Osk.cpp`
+- **drawGlyph()** (4 connections) — `src/libretro/Osk.cpp`
+- **glyphFor()** (3 connections) — `src/libretro/Osk.cpp`
+- **r** (1 connections) — `src/libretro/Osk.cpp`
+- **accent** (1 connections) — `src/libretro/Osk.cpp`
+- **b** (1 connections) — `src/libretro/Osk.cpp`
+- **cedilla** (1 connections) — `src/libretro/Osk.cpp`
+- **b** (1 connections) — `src/libretro/Osk.cpp`
+- **cp** (1 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 470](Community_470.md) (5 shared connections)
+- [Community 328](Community_328.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fdc_media_change_logic.cpp`
+- `src/libretro/Osk.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

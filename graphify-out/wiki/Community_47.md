@@ -1,61 +1,59 @@
 # Community 47
 
-> 54 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **GemdosHd.cpp** (110 connections) — `src/io/GemdosHd.cpp`
-- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
-- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
-- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
-- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
-- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
-- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
-- *... and 29 more nodes in this community*
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **P** (18 connections) — `tools/make_stcpu_rom.py`
+- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
+- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
+- **test_stcpu_driver.py** (9 connections) — `tools/test_stcpu_driver.py`
+- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
+- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
+- **appimage_ls.py** (8 connections) — `tools/appimage_ls.py`
+- **build()** (7 connections) — `tools/make_stcpu_raster.py`
+- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
+- **names_of()** (6 connections) — `tools/appimage_ls.py`
+- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
+- **metadata()** (5 connections) — `tools/appimage_ls.py`
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
+- **build()** (5 connections) — `tools/make_stcpu_rom.py`
+- **build()** (5 connections) — `tools/make_stcpu_snd.py`
+- **analyse()** (5 connections) — `tools/run_gstmcu_bench.py`
+- **make_screen()** (5 connections) — `tools/run_gstmcu_bench.py`
+- **superblock()** (4 connections) — `tools/appimage_ls.py`
+- **.run_case()** (4 connections) — `tools/test_stcpu_driver.py`
+- **zlib** (4 connections)
+- **delay()** (3 connections) — `tools/make_rtl_screen.py`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (43 shared connections)
-- [Community 422](Community_422.md) (29 shared connections)
-- [Community 230](Community_230.md) (10 shared connections)
-- [Community 541](Community_541.md) (10 shared connections)
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 447](Community_447.md) (5 shared connections)
-- [Community 123](Community_123.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 313](Community_313.md) (3 shared connections)
-- [Community 129](Community_129.md) (3 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
+- [Community 26](Community_26.md) (14 shared connections)
+- [Community 3](Community_3.md) (14 shared connections)
+- [Community 333](Community_333.md) (7 shared connections)
+- [Community 204](Community_204.md) (5 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `tools/appimage_ls.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_stcpu_raster.py`
+- `tools/make_stcpu_rom.py`
+- `tools/make_stcpu_snd.py`
+- `tools/run_gstmcu_bench.py`
+- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 177 (77%)
-- INFERRED: 53 (23%)
+- EXTRACTED: 138 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

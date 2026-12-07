@@ -1,29 +1,25 @@
 # Community 576
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
-- **act** (1 connections) — `src/libretro/InputMap.cpp`
-- **arg** (1 connections) — `src/libretro/InputMap.cpp`
-- **en** (1 connections) — `src/libretro/InputMap.cpp`
-- **fr** (1 connections) — `src/libretro/InputMap.cpp`
-- **value** (1 connections) — `src/libretro/InputMap.cpp`
+- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
+- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 487](Community_487.md) (1 shared connections)
-- [Community 529](Community_529.md) (1 shared connections)
-- [Community 425](Community_425.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

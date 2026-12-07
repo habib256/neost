@@ -1,53 +1,47 @@
 # Community 128
 
-> 23 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 196](Community_196.md) (26 shared connections)
-- [Community 506](Community_506.md) (2 shared connections)
-- [Community 416](Community_416.md) (2 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 491](Community_491.md) (1 shared connections)
-- [Community 492](Community_492.md) (1 shared connections)
+- [Community 81](Community_81.md) (4 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 31 (84%)
+- INFERRED: 6 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

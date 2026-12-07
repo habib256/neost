@@ -1,60 +1,43 @@
 # Community 184
 
-> 23 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
-- **P2 — Datation d'événements localisée** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.flushIrqUpdate()** (3 connections) — `src/io/Mfp.hpp`
-- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **P4 — Audio (registre-exactitude et chaîne STE)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
-- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **✗ Candidats réfutés (mémo anti-faux-positifs)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (10 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 37](Community_37.md) (3 shared connections)
-- [Community 154](Community_154.md) (3 shared connections)
-- [Community 241](Community_241.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 415](Community_415.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 190](Community_190.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/io/Mfp.hpp`
+- `tests/scc_rx_stop_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (44%)
-- INFERRED: 36 (56%)
+- EXTRACTED: 23 (72%)
+- INFERRED: 9 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

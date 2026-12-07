@@ -1,29 +1,32 @@
 # Community 473
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **function** (4 connections)
-- **.setMediaRecreateFilter()** (3 connections) — `src/io/Fdc.hpp`
-- **2026-11-27 — Fuzz du chargement des états (A44) ; le web ne recrée plus hors de ses dossiers** (2 connections) — `CHANGELOG.md`
+- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
+- **Mono** (1 connections) — `src/core/Bus.hpp`
+- **Rgb** (1 connections) — `src/core/Bus.hpp`
+- **Tv** (1 connections) — `src/core/Bus.hpp`
+- **Vga** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

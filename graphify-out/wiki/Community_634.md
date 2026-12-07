@@ -1,29 +1,25 @@
 # Community 634
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
-- **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_DRAGONNELS** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_FROGGIES** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_IGNORE** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

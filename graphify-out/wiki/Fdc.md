@@ -1,6 +1,6 @@
 # Fdc
 
-> God node · 311 connections · `src/io/Fdc.hpp`
+> God node · 316 connections · `src/io/Fdc.hpp`
 
 **Community:** [Community 12](Community_12.md)
 
@@ -31,7 +31,7 @@
 - ttDiskChanged_ `EXTRACTED`
 - stepDir_ `EXTRACTED`
 - side_ `EXTRACTED`
-- *…and 36 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 38 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .write8() `EXTRACTED`
@@ -40,21 +40,21 @@
 - .loadImage() `EXTRACTED`
 - .setScheduler() `EXTRACTED`
 - .setHostWriteBack() `EXTRACTED`
-- .mountedPath() `EXTRACTED`
 - .restoreMediaPair() `EXTRACTED`
 - .writeAcsi() `EXTRACTED`
-- Fdc::onFdcEvent() `EXTRACTED`
-- Fdc::acsiDmaTransfer() `EXTRACTED`
 - Fdc::updateReadTrack() `EXTRACTED`
 - Fdc::updateWriteTrack() `EXTRACTED`
+- Fdc::onFdcEvent() `EXTRACTED`
+- Fdc::acsiDmaTransfer() `EXTRACTED`
+- .mountedPath() `EXTRACTED`
+- .nextSectorID() `EXTRACTED`
 - Fdc::updateReadSectors() `EXTRACTED`
 - Fdc::updateReadAddress() `EXTRACTED`
-- .nextSectorID() `EXTRACTED`
 - .nowCyc() `EXTRACTED`
-- .setSoundSink() `EXTRACTED`
 - Fdc::updateWriteSectors() `EXTRACTED`
 - .updateStr() `EXTRACTED`
-- *…and 196 more `method` connection(s) not listed (lowest-degree first to go)*
+- .writeSectorST() `EXTRACTED`
+- *…and 199 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - Acsi `EXTRACTED`

@@ -1,61 +1,70 @@
 # Community 4
 
-> 51 nodes
+> 97 nodes
 
 ## Key Concepts
 
-- **DmaSound.cpp** (51 connections) — `src/core/DmaSound.cpp`
-- **.write8()** (23 connections) — `src/core/DmaSound.hpp`
-- **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
-- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
-- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::fifoRefill()** (9 connections) — `src/core/DmaSound.cpp`
-- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
-- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
-- **.advanceMicrowire()** (7 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::onFetchEvent()** (7 connections) — `src/core/DmaSound.cpp`
-- **.armFrameEnd()** (6 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (6 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::catchUpMicrowire()** (6 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
-- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
-- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
-- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onMicrowireShift()** (5 connections) — `src/core/DmaSound.cpp`
-- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
-- *... and 26 more nodes in this community*
+- **re** (98 connections)
+- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
+- **midi_compare.py** (15 connections) — `tools/midi_compare.py`
+- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
+- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
+- **check_glsl.py** (13 connections) — `tools/check_glsl.py`
+- **main()** (11 connections) — `tools/render_shaders.py`
+- **main()** (10 connections) — `tools/check_glsl.py`
+- **check_slang.py** (10 connections) — `tools/check_slang.py`
+- **check_fmovecr_oracle.py** (9 connections) — `tools/check_fmovecr_oracle.py`
+- **expand()** (8 connections) — `tools/slang_to_glsl.py`
+- **main()** (7 connections) — `tools/check_slang.py`
+- **compare()** (7 connections) — `tools/midi_compare.py`
+- **generate()** (7 connections) — `tools/slang_to_glsl.py`
+- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
+- **Pass** (6 connections) — `tools/slang_to_glsl.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **read_preset()** (6 connections) — `tools/render_shaders.py`
+- **render_glsl()** (6 connections) — `tools/render_shaders.py`
+- **slang_program()** (6 connections) — `tools/render_shaders.py`
+- **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
+- **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
+- **check_licenses.py** (6 connections) — `tools/check_licenses.py`
+- **classify_selftests.py** (6 connections) — `tools/classify_selftests.py`
+- **compile_pass()** (5 connections) — `tools/check_glsl.py`
+- *... and 72 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (44 shared connections)
-- [Community 383](Community_383.md) (19 shared connections)
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 139](Community_139.md) (6 shared connections)
-- [Community 39](Community_39.md) (6 shared connections)
-- [Community 241](Community_241.md) (5 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
-- [Community 286](Community_286.md) (1 shared connections)
+- [Community 36](Community_36.md) (42 shared connections)
+- [Community 26](Community_26.md) (30 shared connections)
+- [Community 333](Community_333.md) (17 shared connections)
+- [Community 204](Community_204.md) (14 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 471](Community_471.md) (6 shared connections)
+- [Community 79](Community_79.md) (5 shared connections)
+- [Community 30](Community_30.md) (4 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `tools/check_compare_titles.py`
+- `tools/check_doc_claims.py`
+- `tools/check_fmovecr_oracle.py`
+- `tools/check_glsl.py`
+- `tools/check_icon_glyphs.py`
+- `tools/check_licenses.py`
+- `tools/check_release.py`
+- `tools/check_slang.py`
+- `tools/classify_selftests.py`
+- `tools/midi_compare.py`
+- `tools/render_shaders.py`
+- `tools/slang_to_glsl.py`
 
 ## Audit Trail
 
-- EXTRACTED: 129 (65%)
-- INFERRED: 69 (35%)
+- EXTRACTED: 306 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

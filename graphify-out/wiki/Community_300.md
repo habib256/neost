@@ -1,6 +1,6 @@
 # Community 300
 
-> 51 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -22,29 +22,29 @@
 - **alsaBusAddress()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **sameEndpoint()** (5 connections) — `src/audio/MidiEndpoint.hpp`
 - **vector** (5 connections)
-- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (5 connections) — `CHANGELOG.md`
 - **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
 - **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
 - **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
 - **.release()** (3 connections) — `src/gui/StKeys.hpp`
 - **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
-- **.closeDestinations()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- *... and 26 more nodes in this community*
+- **pair** (3 connections)
+- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (3 connections) — `CHANGELOG.md`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (18 shared connections)
-- [Community 24](Community_24.md) (8 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
+- [Community 397](Community_397.md) (18 shared connections)
+- [Community 415](Community_415.md) (8 shared connections)
 - [Community 220](Community_220.md) (3 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
 - [Community 330](Community_330.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 - [Community 134](Community_134.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,15 +52,14 @@
 - `docs/EXTENSIONS.md`
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiEndpoint.hpp`
-- `src/audio/MidiOutHost.hpp`
 - `src/gui/NavRepeat.hpp`
 - `src/gui/StKeys.hpp`
 - `tests/host_frontend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (78%)
-- INFERRED: 27 (22%)
+- EXTRACTED: 95 (79%)
+- INFERRED: 25 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

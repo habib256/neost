@@ -1,32 +1,32 @@
 # Community 350
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **MidiDeviceProfiles.hpp** (7 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **string** (1 connections)
-- **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.atcLines()** (4 connections) — `src/core/Cpu68k.hpp`
+- **busError** (1 connections) — `src/core/Cpu68k.hpp`
+- **ci** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **logical** (1 connections) — `src/core/Cpu68k.hpp`
+- **modified** (1 connections) — `src/core/Cpu68k.hpp`
+- **physical** (1 connections) — `src/core/Cpu68k.hpp`
+- **wp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiDeviceProfiles.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

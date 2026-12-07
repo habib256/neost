@@ -4,35 +4,37 @@
 
 ## Key Concepts
 
-- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
-- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
-- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
-- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
-- **.file()** (3 connections) — `tests/selftest_logic.cpp`
-- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
-- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
-- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
-- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
-- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
-- **img** (1 connections) — `tests/selftest_logic.cpp`
-- **kData** (1 connections) — `tests/selftest_logic.cpp`
-- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
-- **next** (1 connections) — `tests/selftest_logic.cpp`
-- **slot** (1 connections) — `tests/selftest_logic.cpp`
+- **retro_core_option_v2_definition** (12 connections) — `src/libretro/libretro.h`
+- **def()** (5 connections) — `src/libretro/PlayerOptions.cpp`
+- **retro_core_option_value** (4 connections) — `src/libretro/libretro.h`
+- **appendPlayerOptions()** (4 connections) — `src/libretro/PlayerOptions.cpp`
+- **vector** (1 connections)
+- **category_key** (1 connections) — `src/libretro/libretro.h`
+- **default_value** (1 connections) — `src/libretro/libretro.h`
+- **desc** (1 connections) — `src/libretro/libretro.h`
+- **desc_categorized** (1 connections) — `src/libretro/libretro.h`
+- **info** (1 connections) — `src/libretro/libretro.h`
+- **info_categorized** (1 connections) — `src/libretro/libretro.h`
+- **key** (1 connections) — `src/libretro/libretro.h`
+- **values** (1 connections) — `src/libretro/libretro.h`
+- **label** (1 connections) — `src/libretro/libretro.h`
+- **value** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
+- [Community 83](Community_83.md) (2 shared connections)
+- [Community 294](Community_294.md) (2 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 21 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

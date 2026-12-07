@@ -1,28 +1,31 @@
 # Community 472
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
+- **CdRequest** (10 connections) — `src/gui/ConfigWindow.hpp`
+- **.pending()** (2 connections) — `src/gui/ConfigWindow.hpp`
+- **string** (2 connections)
+- **drive** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **eject** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **force** (1 connections) — `src/gui/ConfigWindow.hpp`
+- **insert** (1 connections) — `src/gui/ConfigWindow.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/libretro_frontier_logic.cpp`
+- `src/gui/ConfigWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

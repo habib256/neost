@@ -1,24 +1,28 @@
 # Community 595
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_vr_frame_state** (3 connections) — `src/libretro/libretro.h`
-- **eyes** (1 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
+- **PadState** (7 connections) — `src/libretro/InputMap.hpp`
+- **buttons** (1 connections) — `src/libretro/InputMap.hpp`
+- **lx** (1 connections) — `src/libretro/InputMap.hpp`
+- **ly** (1 connections) — `src/libretro/InputMap.hpp`
+- **rx** (1 connections) — `src/libretro/InputMap.hpp`
+- **ry** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

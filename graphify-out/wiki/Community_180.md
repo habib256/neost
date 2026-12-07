@@ -4,53 +4,59 @@
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
-- **.onVbl()** (6 connections) — `src/io/Fdc.hpp`
-- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.advance()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **Fpu.cpp** (36 connections) — `src/io/Fpu.cpp`
+- **.command()** (17 connections) — `src/io/Fpu.hpp`
+- **.encodeFmt()** (10 connections) — `src/io/Fpu.hpp`
+- **.decodeFmt()** (9 connections) — `src/io/Fpu.hpp`
+- **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
+- **.completeInput()** (8 connections) — `src/io/Fpu.hpp`
+- **.sfFold()** (8 connections) — `src/io/Fpu.hpp`
+- **.write8()** (8 connections) — `src/io/Fpu.hpp`
+- **.checkException()** (7 connections) — `src/io/Fpu.hpp`
+- **.read8()** (7 connections) — `src/io/Fpu.hpp`
+- **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
+- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.reset()** (6 connections) — `src/io/Fpu.hpp`
+- **.startMoveOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
+- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
+- **.condition()** (4 connections) — `src/io/Fpu.hpp`
+- **.fmtLen()** (4 connections) — `src/io/Fpu.hpp`
+- **get32()** (4 connections) — `src/io/Fpu.cpp`
+- **put32()** (4 connections) — `src/io/Fpu.cpp`
+- **Le FPU arrondissait deux fois — et son banc de test ne voyait pas les tests qu'on lui ajoutait (2026-09-02)** (4 connections) — `CHANGELOG.md`
+- **.rdFpu()** (3 connections) — `src/core/Bus.hpp`
+- **.wrFpu()** (3 connections) — `src/core/Bus.hpp`
+- **get64()** (3 connections) — `src/io/Fpu.cpp`
+- **put64()** (3 connections) — `src/io/Fpu.cpp`
 - *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 39](Community_39.md) (7 shared connections)
-- [Community 281](Community_281.md) (5 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 74](Community_74.md) (19 shared connections)
+- [Community 226](Community_226.md) (18 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 15](Community_15.md) (4 shared connections)
+- [Community 537](Community_537.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 477](Community_477.md) (2 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
-- `tests/fdc_media_change_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/io/Fpu.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (69%)
-- INFERRED: 16 (31%)
+- EXTRACTED: 76 (61%)
+- INFERRED: 48 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

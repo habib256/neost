@@ -1,7 +1,7 @@
 // =============================================================================
 //  Aspect.hpp — Rapport d'aspect annoncé au frontend (option « Aspect ratio »).
 //
-//  Deux règles :
+//  Modes liés au matériel :
 //   · Moniteur (défaut) : celle du bureau (src/gui/StScreenView.cpp). Un pixel de basse
 //     résolution vaut 2 × 2 pixels mono ; zone active basse, moyenne et mono donnent le
 //     même 1,6. [F] Convention : un moniteur SC1224 se règle à la main (amplitudes
@@ -19,7 +19,7 @@
 
 namespace neost::lr {
 
-enum class AspectMode { Monitor, Tv };
+enum class AspectMode { Monitor, Tv, Square, FourThree };
 
 struct AspectInput {
     int  rectW = 0, rectH = 0;      // cadre envoyé (pixels du tampon)

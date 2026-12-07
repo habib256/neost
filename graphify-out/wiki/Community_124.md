@@ -1,6 +1,6 @@
 # Community 124
 
-> 63 nodes
+> 60 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
 - **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
 - **.connect()** (5 connections) — `src/io/TtRtc.hpp`
-- **.serialize()** (5 connections) — `src/io/TtRtc.hpp`
 - **.updating()** (5 connections) — `src/io/TtRtc.hpp`
 - **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
@@ -29,19 +28,23 @@
 - **.decode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.encode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
-- *... and 38 more nodes in this community*
+- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
 - [Community 52](Community_52.md) (6 shared connections)
-- [Community 118](Community_118.md) (5 shared connections)
-- [Community 383](Community_383.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
 - [Community 359](Community_359.md) (3 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 114 (84%)
-- INFERRED: 21 (16%)
+- EXTRACTED: 113 (86%)
+- INFERRED: 18 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

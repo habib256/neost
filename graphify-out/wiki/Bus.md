@@ -51,13 +51,13 @@
 - .wide32() `EXTRACTED`
 - .busFault() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
-- .ttRtc() `EXTRACTED`
 - .dmaWrite8() `EXTRACTED`
 - .peek8() `EXTRACTED`
 - Bus::peripheralReset() `EXTRACTED`
 - .serialize() `EXTRACTED`
 - .loadTosImage() `EXTRACTED`
 - .dmaRead8() `EXTRACTED`
+- .ttRtc() `EXTRACTED`
 - .read32() `EXTRACTED`
 - *…and 178 more `method` connection(s) not listed (lowest-degree first to go)*
 

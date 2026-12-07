@@ -1,67 +1,64 @@
 # Community 38
 
-> 71 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **Mt32Synth** (45 connections) — `src/audio/Mt32Synth.hpp`
-- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
+- **GmSynth** (40 connections) — `src/audio/GmSynth.hpp`
 - **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
-- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
-- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
-- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
-- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
 - **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
-- **MidiOutHost::synthAvailable()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
+- **.open()** (5 connections) — `src/audio/GmSynth.hpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (4 connections) — `src/audio/GmSynth.hpp`
 - **.isOpen()** (4 connections) — `src/audio/GmSynth.hpp`
-- **Mt32Synth::available()** (4 connections) — `src/audio/Mt32Synth.cpp`
-- **.isOpen()** (4 connections) — `src/audio/Mt32Synth.hpp`
-- **.lastError()** (4 connections) — `src/audio/Mt32Synth.hpp`
-- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
+- **.lastError()** (4 connections) — `src/audio/GmSynth.hpp`
 - **.byteAt()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
-- **.model()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **.soundFont()** (3 connections) — `src/audio/GmSynth.hpp`
 - **string** (3 connections)
-- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (3 connections) — `CHANGELOG.md`
-- **.portKindName()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- *... and 46 more nodes in this community*
+- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
+- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.close()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.close()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.panic()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.panic()** (1 connections) — `src/audio/GmSynth.hpp`
+- **string** (1 connections)
+- **vector** (1 connections)
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (10 shared connections)
-- [Community 370](Community_370.md) (8 shared connections)
-- [Community 42](Community_42.md) (6 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
+- [Community 214](Community_214.md) (11 shared connections)
+- [Community 334](Community_334.md) (8 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 253](Community_253.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
-- [Community 158](Community_158.md) (2 shared connections)
-- [Community 253](Community_253.md) (2 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
-- [Community 241](Community_241.md) (2 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/Audio.hpp`
+- `src/audio/GmSynth.cpp`
 - `src/audio/GmSynth.hpp`
-- `src/audio/MidiOutHost.cpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/Mt32Synth.cpp`
+- `src/audio/MidiMessageParser.hpp`
 - `src/audio/Mt32Synth.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (69%)
-- INFERRED: 49 (31%)
+- EXTRACTED: 60 (65%)
+- INFERRED: 32 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

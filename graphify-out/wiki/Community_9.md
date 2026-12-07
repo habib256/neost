@@ -1,6 +1,6 @@
 # Community 9
 
-> 77 nodes
+> 80 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **.latchDb()** (12 connections) — `src/core/Cpu68k.cpp`
 - **.read8()** (12 connections) — `src/core/Cpu68k.cpp`
 - **.write16()** (12 connections) — `src/core/Cpu68k.cpp`
+- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
 - **.write8()** (11 connections) — `src/core/Cpu68k.cpp`
 - **.write32Card040()** (10 connections) — `src/core/Cpu68k.cpp`
 - **.cpu32()** (9 connections) — `src/core/Cpu68k.cpp`
@@ -28,39 +29,36 @@
 - **.raiseBusError()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.readIrqVector()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.readMste16Mhz()** (8 connections) — `src/core/Cpu68k.cpp`
-- **.udsDone()** (8 connections) — `src/core/Cpu68k.cpp`
-- *... and 52 more nodes in this community*
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (46 shared connections)
-- [Community 166](Community_166.md) (13 shared connections)
-- [Community 27](Community_27.md) (11 shared connections)
-- [Community 16](Community_16.md) (11 shared connections)
-- [Community 116](Community_116.md) (9 shared connections)
+- [Community 166](Community_166.md) (14 shared connections)
 - [Community 284](Community_284.md) (9 shared connections)
+- [Community 16](Community_16.md) (7 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
 - [Community 112](Community_112.md) (4 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
 - [Community 66](Community_66.md) (2 shared connections)
 - [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/PERFORMANCE.md`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
 - `src/core/Crossbar.hpp`
-- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 262 (79%)
-- INFERRED: 69 (21%)
+- EXTRACTED: 270 (77%)
+- INFERRED: 79 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

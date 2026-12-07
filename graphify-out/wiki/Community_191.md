@@ -1,46 +1,51 @@
 # Community 191
 
-> 21 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **Rig** (26 connections) — `tests/fdc_selection_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_selection_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_selection_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_selection_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_selection_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_selection_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **bus** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **live** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_selection_logic.cpp`
 
 ## Relationships
 
-- [Community 281](Community_281.md) (5 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
+- [Community 176](Community_176.md) (5 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `tests/fdc_selection_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

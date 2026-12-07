@@ -1,12 +1,10 @@
 # Community 392
 
-> 24 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **Dev** (25 connections) — `src/io/Acsi.hpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **.acsiMountedPath()** (5 connections) — `src/io/Fdc.hpp`
 - **string** (2 connections)
 - **map** (1 connections)
 - **base** (1 connections) — `src/io/Acsi.hpp`
@@ -31,25 +29,17 @@
 
 ## Relationships
 
-- [Community 103](Community_103.md) (6 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 178](Community_178.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
+- [Community 103](Community_103.md) (4 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Acsi.hpp`
-- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (74%)
-- INFERRED: 10 (26%)
+- EXTRACTED: 26 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

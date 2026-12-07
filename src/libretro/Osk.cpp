@@ -307,8 +307,9 @@ Legends readLegends(const std::vector<uint8_t>& rom) {
 //  État
 // =============================================================================
 constexpr int kLongPressFrames = 36;      // L3 tenu ≈ 0,7 s à 50 Hz → aide
-constexpr int kRepeatDelay = 18;          // croix tenue : première répétition (≈ 0,36 s)
-constexpr int kRepeatPeriod = 4;          // puis toutes les 4 trames (≈ 12 par seconde)
+unsigned g_pressFrames = 1;
+unsigned g_repeatDelay = 18;              // croix tenue : première répétition (≈ 0,36 s)
+unsigned g_repeatPeriod = 4;              // puis toutes les 4 trames
 
 constexpr uint32_t bit(unsigned id) { return 1u << id; }
 
@@ -318,6 +319,7 @@ struct State {
     uint32_t swallow = 0;     // boutons cachés au jeu jusqu'à leur relâchement
     uint8_t padKey = 0;       // scancode tenu par la manette
     uint8_t padBtn = 0;       // bouton qui le tient (RETRO_DEVICE_ID_JOYPAD_*) + 1
+    uint8_t padHold = 0;      // trames restantes de l'appui minimum
     uint8_t ptrKey = 0;       // scancode tenu par le pointeur
     uint8_t sticky = 0;       // collants armés (bits de kStickySc)
     uint8_t repDir = 0;       // direction tenue (RETRO_DEVICE_ID_JOYPAD_* + 1)
@@ -384,7 +386,7 @@ void releaseHeld(uint8_t& holder) {
 
 void releaseAll() {
     setHeld(g.padKey, 0);
-    g.padBtn = 0;
+    g.padBtn = g.padHold = 0;
     setHeld(g.ptrKey, 0);
     releaseStickies();
 }
@@ -670,6 +672,11 @@ void oskUseDefaultBinding(bool on) { g_defaultBinding = on; }
 void oskSetHost(const OskHost& host) { g_host = host; }
 void oskSetHelpControls(std::vector<std::pair<std::string, std::string>> lines) { g_controls = std::move(lines); }
 void oskSetPauseOnHelp(bool on) { g_pauseOnHelp = on; }
+void oskSetTiming(unsigned pressFrames, unsigned repeatDelay, unsigned repeatPeriod) {
+    g_pressFrames = std::clamp(pressFrames, 1u, 71u);
+    g_repeatDelay = std::min(repeatDelay, 180u);
+    g_repeatPeriod = std::clamp(repeatPeriod, 1u, 180u);
+}
 bool oskPaused() { return (g.help && g_pauseOnHelp) || g.shot == State::Shot::Selecting; }
 
 void oskReset(const std::vector<uint8_t>& rom) {
@@ -679,8 +686,16 @@ void oskReset(const std::vector<uint8_t>& rom) {
     validateCursor();
 }
 
+bool oskSetLegends(const std::vector<uint8_t>& rom) {
+    const Legends legends = readLegends(rom);
+    if (!legends.fromRom) return false;
+    g_leg = legends;
+    validateCursor();
+    return true;
+}
+
 void oskForgetHeld() {
-    g.padKey = g.padBtn = g.ptrKey = g.sticky = 0;
+    g.padKey = g.padBtn = g.padHold = g.ptrKey = g.sticky = 0;
     if (g.shot == State::Shot::Release) g.shot = State::Shot::Off;
 }
 
@@ -690,7 +705,7 @@ bool oskKeyHeld(uint8_t sc) {
 
 OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
     OskFilter out;
-    if (g.shot == State::Shot::Release) {
+    if (g.shot == State::Shot::Release && !g.padHold) {
         releaseAll();
         g.shot = State::Shot::Off;
     }
@@ -755,7 +770,7 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
 
     // Bouton relâché : sa touche aussi, même aide ouverte (ouverte pendant une frappe,
     // l'aide avalait le relâchement et la touche restait tenue).
-    if (g.padBtn && (released & bit(g.padBtn - 1u))) {
+    if (g.padBtn && !g.padHold && !(pad & bit(g.padBtn - 1u))) {
         releaseHeld(g.padKey);
         g.padBtn = 0;
     }
@@ -772,8 +787,12 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
             if (pressed & bit(d)) dir = d + 1;
         if (dir) { move(dir - 1); g.repDir = uint8_t(dir); g.repCount = 0; }
         else if (g.repDir && (pad & bit(g.repDir - 1u))) {
-            ++g.repCount;
-            if (g.repCount >= kRepeatDelay && (g.repCount - kRepeatDelay) % kRepeatPeriod == 0) move(g.repDir - 1u);
+            if (g_repeatDelay && g.repCount < g_repeatDelay + g_repeatPeriod) ++g.repCount;
+            if (g_repeatDelay && (g.repCount == g_repeatDelay || g.repCount >= g_repeatDelay + g_repeatPeriod)) {
+                move(g.repDir - 1u);
+                // Garder la phase dans une fenêtre bornée, même après un appui très long.
+                g.repCount = uint16_t(g_repeatDelay);
+            }
         } else g.repDir = 0;
         // Frappe : A/B la touche du curseur, Y Espace, X Return ; tenue tant que le bouton l'est.
         for (unsigned b : {RETRO_DEVICE_ID_JOYPAD_A, RETRO_DEVICE_ID_JOYPAD_B, RETRO_DEVICE_ID_JOYPAD_Y,
@@ -782,7 +801,10 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
             const uint8_t sc = b == RETRO_DEVICE_ID_JOYPAD_Y ? 0x39 : b == RETRO_DEVICE_ID_JOYPAD_X ? 0x1C
                                                                     : kKeys[g.cursor].sc;
             pressScancode(sc, g.padKey);
-            if (!stickyBit(sc)) g.padBtn = uint8_t(b + 1);
+            if (!stickyBit(sc)) {
+                g.padBtn = uint8_t(b + 1);
+                g.padHold = uint8_t(g_pressFrames);
+            }
             if (!g.open) break;
         }
         if (g.open) {
@@ -799,6 +821,7 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
     g.swallow &= pad;      // un bouton relâché redevient au jeu
     if (g.open || g.help) out.pad = 0;
     out.busy = g.padKey || g.ptrKey || g.sticky;
+    if (g.padHold) --g.padHold;
     return out;
 }
 
@@ -817,9 +840,10 @@ const uint32_t* oskCompose(const uint32_t* src, std::size_t pitchPixels, int w, 
     return g_frame.data();
 }
 
-// --- État : « LROSK1\0 » + 24 octets, petit-boutiste -----------------------------------
+// --- État : « LROSK2\0 » + 24 octets, petit-boutiste -----------------------------------
 namespace {
-constexpr char kTag[8] = "LROSK1";
+constexpr char kTag[8] = "LROSK2";
+constexpr char kLegacyTag[8] = "LROSK1";
 void put16(uint8_t* p, uint16_t v) { p[0] = uint8_t(v); p[1] = uint8_t(v >> 8); }
 void put32(uint8_t* p, uint32_t v) { for (int i = 0; i < 4; ++i) p[i] = uint8_t(v >> (8 * i)); }
 uint16_t get16(const uint8_t* p) { return uint16_t(p[0] | p[1] << 8); }
@@ -833,13 +857,15 @@ void oskSave(uint8_t* out) {
     put32(p + 4, g.prev);
     put32(p + 8, g.swallow);
     p[12] = g.padKey; p[13] = g.padBtn; p[14] = g.ptrKey; p[15] = g.sticky;
-    p[16] = g.repDir; p[17] = g.l3Used; p[18] = g.ptrFlags; p[19] = uint8_t(g.shot);
+    p[16] = g.repDir; p[17] = uint8_t((g.padHold << 1) | g.l3Used);
+    p[18] = g.ptrFlags; p[19] = uint8_t(g.shot);
     put16(p + 20, g.repCount);
     put16(p + 22, g.l3Count);
 }
 
 bool oskLoad(const uint8_t* in) {
-    if (!in || std::memcmp(in, kTag, 8) != 0) {
+    const bool current = in && std::memcmp(in, kTag, 8) == 0;
+    if (!current && (!in || std::memcmp(in, kLegacyTag, 8) != 0)) {
         // Ancien état ou état sans bloc : clavier fermé, rien de tenu (l'Atari de l'état
         // ne tient rien du clavier virtuel). Aucune touche envoyée.
         const uint8_t bottom = g.bottom;
@@ -854,11 +880,14 @@ bool oskLoad(const uint8_t* in) {
     g.prev = get32(p + 4);
     g.swallow = get32(p + 8);
     g.padKey = p[12] & 0x7F; g.padBtn = p[13]; g.ptrKey = p[14] & 0x7F; g.sticky = p[15] & 0x0F;
-    g.repDir = p[16]; g.l3Used = p[17]; g.ptrFlags = p[18] & 7;
+    g.repDir = p[16]; g.l3Used = p[17] & 1; g.ptrFlags = p[18] & 7;
+    g.padHold = current && g.padKey ? std::min<uint8_t>(p[17] >> 1, 71) : 0;
     g.shot = (p[19] == uint8_t(State::Shot::Selecting) && g.open) ||
              (p[19] == uint8_t(State::Shot::Release) && !g.open)
              ? State::Shot(p[19]) : State::Shot::Off;
     g.repCount = get16(p + 20);
+    if (g_repeatDelay && g.repCount >= g_repeatDelay)
+        g.repCount = uint16_t(g_repeatDelay + (g.repCount - g_repeatDelay) % g_repeatPeriod);
     g.l3Count = get16(p + 22);
     if (g.padBtn > RETRO_DEVICE_ID_JOYPAD_R3 + 1) g.padBtn = 0;
     if (g.repDir > RETRO_DEVICE_ID_JOYPAD_RIGHT + 1) g.repDir = 0;

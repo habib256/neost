@@ -1,65 +1,78 @@
 # Community 23
 
-> 59 nodes
+> 91 nodes
 
 ## Key Concepts
 
-- **.loadImage()** (32 connections) — `src/io/Fdc.hpp`
-- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
-- **.restoreMediaPair()** (18 connections) — `src/io/Fdc.hpp`
-- **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
-- **string** (12 connections)
-- **vector** (12 connections)
-- **.present()** (11 connections) — `src/io/Fdc.hpp`
-- **Écarts voulus — ne pas réaligner** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
-- **.eject()** (10 connections) — `src/io/Fdc.hpp`
-- **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
-- **.touchMedia()** (10 connections) — `src/io/Fdc.hpp`
-- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
-- **.sameHostFile()** (9 connections) — `src/io/Fdc.hpp`
-- **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
-- **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
-- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
-- **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **MediaCopy** (8 connections)
-- **Refermés** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
-- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
-- *... and 34 more nodes in this community*
+- **.setCallback()** (95 connections) — `src/core/Scheduler.hpp`
+- **.write8()** (73 connections) — `src/io/Mfp.hpp`
+- **.setLiveClock()** (65 connections) — `src/core/Scheduler.hpp`
+- **.reset()** (40 connections) — `src/io/Fdc.hpp`
+- **.reset()** (34 connections) — `src/core/YM2149.hpp`
+- **.setScheduler()** (27 connections) — `src/io/Fdc.hpp`
+- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
+- **.write8()** (23 connections) — `src/io/Ikbd.hpp`
+- **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
+- **.setScheduler()** (23 connections) — `src/io/Mfp.hpp`
+- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
+- **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
+- **.receiveByte()** (16 connections) — `src/io/Mfp.hpp`
+- **.setScheduler()** (16 connections) — `src/io/Ikbd.hpp`
+- **testMfpClock()** (15 connections) — `tests/mfp_clock_logic.cpp`
+- **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
+- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
+- **.setSoundSink()** (14 connections) — `src/io/Fdc.hpp`
+- **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_live_media_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_media_change_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_selection_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (96 shared connections)
-- [Community 54](Community_54.md) (9 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 82](Community_82.md) (6 shared connections)
-- [Community 95](Community_95.md) (6 shared connections)
-- [Community 175](Community_175.md) (5 shared connections)
-- [Community 171](Community_171.md) (5 shared connections)
-- [Community 116](Community_116.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 276](Community_276.md) (4 shared connections)
-- [Community 183](Community_183.md) (4 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
+- [Community 176](Community_176.md) (89 shared connections)
+- [Community 6](Community_6.md) (65 shared connections)
+- [Community 12](Community_12.md) (35 shared connections)
+- [Community 7](Community_7.md) (27 shared connections)
+- [Community 359](Community_359.md) (15 shared connections)
+- [Community 81](Community_81.md) (14 shared connections)
+- [Community 13](Community_13.md) (13 shared connections)
+- [Community 415](Community_415.md) (12 shared connections)
+- [Community 28](Community_28.md) (11 shared connections)
+- [Community 37](Community_37.md) (7 shared connections)
+- [Community 160](Community_160.md) (6 shared connections)
+- [Community 88](Community_88.md) (6 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/io/Fdc.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/YM2149.hpp`
 - `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
 - `src/io/Mfp.hpp`
-- `src/io/StxImage.hpp`
+- `tests/acsi_transfer_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/dmasound_mono_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/fdc_live_media_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 176 (57%)
-- INFERRED: 133 (43%)
+- EXTRACTED: 134 (18%)
+- INFERRED: 625 (82%)
 - AMBIGUOUS: 0 (0%)
 
 ---

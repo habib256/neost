@@ -1,78 +1,78 @@
 # Community 359
 
-> 196 nodes
+> 219 nodes
 
 ## Key Concepts
 
 - **cstdio** (286 connections)
+- **vector** (264 connections)
 - **algorithm** (142 connections)
-- **Bus.hpp** (101 connections) — `src/core/Bus.hpp`
+- **Bus.cpp** (133 connections) — `src/core/Bus.cpp`
 - **Mfp.hpp** (101 connections) — `src/io/Mfp.hpp`
+- **cstring** (98 connections)
+- **Machine.hpp** (85 connections) — `src/core/Machine.hpp`
 - **filesystem** (83 connections)
+- **Pacing.hpp** (75 connections) — `src/core/Pacing.hpp`
+- **StateArchive.hpp** (66 connections) — `src/core/StateArchive.hpp`
 - **Scheduler.hpp** (66 connections) — `src/core/Scheduler.hpp`
+- **memory** (63 connections)
+- **functional** (55 connections)
+- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
+- **fstream** (51 connections)
 - **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
-- **Bus.hpp** (46 connections) — `src/core/Bus.hpp`
+- **Scc.hpp** (48 connections) — `src/io/Scc.hpp`
 - **YM2149.hpp** (41 connections) — `src/core/YM2149.hpp`
-- **Cpu68k.hpp** (31 connections) — `src/core/Cpu68k.hpp`
+- **Machine.hpp** (35 connections) — `src/core/Machine.hpp`
+- **ipf_image_logic.cpp** (28 connections) — `tests/ipf_image_logic.cpp`
 - **Ikbd.hpp** (28 connections) — `src/io/Ikbd.hpp`
 - **utility** (26 connections)
 - **MidiAcia.cpp** (21 connections) — `src/io/MidiAcia.cpp`
-- **DmaSound.hpp** (19 connections) — `src/core/DmaSound.hpp`
-- **Audio.cpp** (18 connections) — `src/audio/Audio.cpp`
-- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
-- **MidiAcia.hpp** (18 connections) — `src/io/MidiAcia.hpp`
-- **fdc_timing_logic.cpp** (17 connections) — `tests/fdc_timing_logic.cpp`
-- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
-- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **acsi_write_destination_logic.cpp** (15 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **stx_data_crc_write_logic.cpp** (15 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc_written_marks_logic.cpp** (15 connections) — `tests/fdc_written_marks_logic.cpp`
-- **initializer_list** (15 connections)
-- *... and 171 more nodes in this community*
+- **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
+- **libretro_frontier_logic.cpp** (20 connections) — `tests/libretro_frontier_logic.cpp`
+- *... and 194 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (275 shared connections)
-- [Community 415](Community_415.md) (76 shared connections)
-- [Community 129](Community_129.md) (61 shared connections)
-- [Community 39](Community_39.md) (50 shared connections)
-- [Community 14](Community_14.md) (30 shared connections)
-- [Community 24](Community_24.md) (22 shared connections)
-- [Community 225](Community_225.md) (22 shared connections)
-- [Community 230](Community_230.md) (17 shared connections)
-- [Community 25](Community_25.md) (14 shared connections)
-- [Community 27](Community_27.md) (13 shared connections)
-- [Community 291](Community_291.md) (13 shared connections)
-- [Community 12](Community_12.md) (11 shared connections)
+- [Community 397](Community_397.md) (299 shared connections)
+- [Community 415](Community_415.md) (140 shared connections)
+- [Community 550](Community_550.md) (93 shared connections)
+- [Community 129](Community_129.md) (88 shared connections)
+- [Community 176](Community_176.md) (41 shared connections)
+- [Community 185](Community_185.md) (32 shared connections)
+- [Community 14](Community_14.md) (31 shared connections)
+- [Community 19](Community_19.md) (26 shared connections)
+- [Community 103](Community_103.md) (21 shared connections)
+- [Community 304](Community_304.md) (20 shared connections)
+- [Community 13](Community_13.md) (17 shared connections)
+- [Community 111](Community_111.md) (17 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/audio/DriveSound.hpp`
+- `CHANGELOG.md`
+- `extern/moira/Moira/Moira.cpp`
 - `src/core/AudioMix.cpp`
 - `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Crossbar.hpp`
 - `src/core/DmaSound.hpp`
+- `src/core/EmuFiber.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/PsgAdcTap.hpp`
 - `src/core/Scheduler.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/Symbols.cpp`
+- `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
-- `src/io/FalconNvram.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.cpp`
-- `src/io/MidiAcia.hpp`
-- `src/io/StePads.hpp`
-- `tests/acia_odd_byte_logic.cpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_reset_retention_logic.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/io/Acsi.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1522 (99%)
-- INFERRED: 18 (1%)
+- EXTRACTED: 2536 (99%)
+- INFERRED: 15 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,33 +4,32 @@
 
 ## Key Concepts
 
-- **.serialize()** (9 connections) — `src/io/UltraSatan.hpp`
-- **Pending** (6 connections) — `src/io/UltraSatan.hpp`
-- **.setInquiryName()** (5 connections) — `src/io/UltraSatan.hpp`
-- **.writeData()** (4 connections) — `src/io/UltraSatan.hpp`
-- **string** (1 connections)
-- **StateArchive** (1 connections)
-- **Clock** (1 connections) — `src/io/UltraSatan.hpp`
-- **Name** (1 connections) — `src/io/UltraSatan.hpp`
-- **None** (1 connections) — `src/io/UltraSatan.hpp`
-- **Settings** (1 connections) — `src/io/UltraSatan.hpp`
+- **Rig** (11 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.start()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.due()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **live** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **sound** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 29](Community_29.md) (4 shared connections)
-- [Community 369](Community_369.md) (3 shared connections)
-- [Community 116](Community_116.md) (3 shared connections)
 - [Community 415](Community_415.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UltraSatan.hpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (62%)
-- INFERRED: 8 (38%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

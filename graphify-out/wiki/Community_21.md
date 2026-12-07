@@ -1,10 +1,14 @@
 # Community 21
 
-> 105 nodes
+> 116 nodes
 
 ## Key Concepts
 
 - **Config** (126 connections) — `src/gui/AppConfig.hpp`
+- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
+- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
+- **string** (4 connections)
+- **vector** (2 connections)
 - **time_t** (1 connections)
 - **acsi** (1 connections) — `src/gui/AppConfig.hpp`
 - **audioLatencyMs** (1 connections) — `src/gui/AppConfig.hpp`
@@ -25,24 +29,21 @@
 - **ethernec** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconCpu** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconCpuMhz** (1 connections) — `src/gui/AppConfig.hpp`
-- **falconMonitor** (1 connections) — `src/gui/AppConfig.hpp`
-- **falconNvram** (1 connections) — `src/gui/AppConfig.hpp`
-- **falconOutput** (1 connections) — `src/gui/AppConfig.hpp`
-- **fastfdc** (1 connections) — `src/gui/AppConfig.hpp`
-- *... and 80 more nodes in this community*
+- *... and 91 more nodes in this community*
 
 ## Relationships
 
-- [Community 140](Community_140.md) (9 shared connections)
-- [Community 228](Community_228.md) (4 shared connections)
-- [Community 99](Community_99.md) (2 shared connections)
+- [Community 137](Community_137.md) (8 shared connections)
+- [Community 11](Community_11.md) (3 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 330](Community_330.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 - [Community 43](Community_43.md) (1 shared connections)
-- [Community 11](Community_11.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 124 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 138 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

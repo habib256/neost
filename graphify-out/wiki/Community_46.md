@@ -1,61 +1,65 @@
 # Community 46
 
-> 54 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
-- **P** (18 connections) — `tools/make_stcpu_rom.py`
-- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
-- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
-- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
-- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
-- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
-- **appimage_ls.py** (8 connections) — `tools/appimage_ls.py`
-- **build()** (7 connections) — `tools/make_stcpu_raster.py`
-- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
-- **names_of()** (6 connections) — `tools/appimage_ls.py`
-- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **main()** (6 connections) — `tools/run_vbl_entry_probe.py`
-- **program()** (6 connections) — `tools/run_vbl_entry_probe.py`
-- **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
-- **metadata()** (5 connections) — `tools/appimage_ls.py`
-- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
-- **build()** (5 connections) — `tools/make_stcpu_rom.py`
-- **build()** (5 connections) — `tools/make_stcpu_snd.py`
-- **analyse()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **make_screen()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **superblock()** (4 connections) — `tools/appimage_ls.py`
-- **.run_case()** (4 connections) — `tools/test_stcpu_driver.py`
-- **zlib** (4 connections)
-- *... and 29 more nodes in this community*
+- **Moira — copie vendorisée (fork NeoST)** (35 connections) — `extern/moira/NEOST_VENDOR.md`
+- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
+- **.watchAccessRead()** (6 connections) — `extern/moira/Moira/Moira.h`
+- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.execute()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.executeUntil()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **Import pour la 0.7.0** (5 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (5 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Abort** (3 connections) — `src/core/EmuFiber.hpp`
+- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **.heatFetching()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Blit HOG : la trame continue, l'hôte reprend la main (2026-11-11)** (3 connections) — `CHANGELOG.md`
+- **Instruction garée (coroutine de `runFrame`)** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **Membres internes touchés** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **Patches de NeoST à vérifier à chaque import** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : STOP niveau-sensible (2026-07-03)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Méthodes surchargées** (2 connections) — `docs/CPU_SWAP_GATE.md`
+- **MC68030 : interruption en attente au RTE d'un cycle complété (2026-12-03)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : remise du cache de données selon la forme fiea (2026-12-05, lot fin)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : écriture partielle et write allocation (2026-11-28)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (24 shared connections)
-- [Community 3](Community_3.md) (13 shared connections)
-- [Community 79](Community_79.md) (6 shared connections)
-- [Community 275](Community_275.md) (3 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
+- [Community 16](Community_16.md) (8 shared connections)
+- [Community 134](Community_134.md) (6 shared connections)
+- [Community 166](Community_166.md) (6 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 256](Community_256.md) (2 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/appimage_ls.py`
-- `tools/make_rtl_screen.py`
-- `tools/make_stcpu_raster.py`
-- `tools/make_stcpu_rom.py`
-- `tools/make_stcpu_snd.py`
-- `tools/run_gstmcu_bench.py`
-- `tools/run_vbl_entry_probe.py`
-- `tools/test_stcpu_driver.py`
+- `CHANGELOG.md`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 143 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 71 (65%)
+- INFERRED: 39 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

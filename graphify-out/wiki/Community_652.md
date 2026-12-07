@@ -1,26 +1,27 @@
 # Community 652
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **count** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **failures** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **EM_JS()** (3 connections) — `src/web/main_web.cpp`
+- **r** (2 connections) — `src/core/HeatMapView.hpp`
+- **neost_jspi_start_loop** (1 connections)
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_microwire_timing_logic.cpp`
+- `src/core/HeatMapView.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

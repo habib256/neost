@@ -1,67 +1,37 @@
 # Community 353
 
-> 32 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Precomp.h** (18 connections) — `extern/lzma/Precomp.h`
-- **CpuArch.h** (11 connections) — `extern/lzma/CpuArch.h`
-- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
-- **Bra.c** (8 connections) — `extern/lzma/Bra.c`
-- **Z7_BRANCH_FUNC_MAIN()** (7 connections) — `extern/lzma/Bra.c`
-- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
-- **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
-- **Bra.h** (4 connections) — `extern/lzma/Bra.h`
-- **stdlib** (4 connections)
-- **Z7_CRC_NUM_TABLES_USE()** (3 connections) — `extern/lzma/7zCrcOpt.c`
-- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
-- **7zCrcOpt.c** (3 connections) — `extern/lzma/7zCrcOpt.c`
-- **Ppmd.h** (3 connections) — `extern/lzma/Ppmd.h`
-- **BranchConv_ARM64()** (2 connections) — `extern/lzma/Bra.c`
-- **BranchConv_SPARC()** (2 connections) — `extern/lzma/Bra.c`
-- **typedef()** (2 connections) — `extern/lzma/Ppmd.h`
-- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
-- **RotateDefs.h** (2 connections) — `extern/lzma/RotateDefs.h`
-- **BranchConv_ARM** (1 connections)
-- **BranchConv_ARMT** (1 connections)
-- **BranchConv_IA64** (1 connections)
-- **BranchConv_PPC** (1 connections)
-- **CRC_FUNC_PRE_BE** (1 connections)
-- **CRC_FUNC_PRE_LE** (1 connections)
-- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
-- *... and 7 more nodes in this community*
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 233](Community_233.md) (5 shared connections)
-- [Community 349](Community_349.md) (5 shared connections)
-- [Community 113](Community_113.md) (4 shared connections)
-- [Community 531](Community_531.md) (3 shared connections)
-- [Community 305](Community_305.md) (3 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 360](Community_360.md) (2 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zCrcOpt.c`
-- `extern/lzma/Bcj2.c`
-- `extern/lzma/Bcj2.h`
-- `extern/lzma/Bra.c`
-- `extern/lzma/Bra.h`
-- `extern/lzma/Bra86.c`
-- `extern/lzma/BraIA64.c`
-- `extern/lzma/Compiler.h`
-- `extern/lzma/CpuArch.h`
-- `extern/lzma/Ppmd.h`
-- `extern/lzma/Precomp.h`
-- `extern/lzma/RotateDefs.h`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

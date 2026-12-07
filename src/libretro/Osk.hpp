@@ -67,10 +67,14 @@ void oskSetHelpControls(std::vector<std::pair<std::string, std::string>> lines);
 
 // Option « Pause while help is shown ».
 void oskSetPauseOnHelp(bool on);
+// Trames d'entrée du frontend. Un délai nul désactive la répétition de la croix.
+void oskSetTiming(unsigned pressFrames, unsigned repeatDelay, unsigned repeatPeriod);
 
 // Nouveau contenu (ou nouvelle Machine) : clavier fermé, rien de tenu, légendes relues
 // dans la ROM du TOS (tables Keytbl, cf. Osk.cpp). Aucun événement envoyé.
 void oskReset(const std::vector<uint8_t>& rom);
+// Remplace les légendes par les tables d'une autre ROM reconnue.
+bool oskSetLegends(const std::vector<uint8_t>& rom);
 
 // Remise sous tension : l'IKBD a tout oublié, le clavier virtuel aussi (sans événement).
 void oskForgetHeld();
@@ -97,7 +101,7 @@ bool oskPaused();
 const uint32_t* oskCompose(const uint32_t* src, std::size_t pitchPixels, int w, int h);
 
 // --- État (fin du tampon de retro_serialize) ---------------------------------------
-constexpr std::size_t kOskStateBytes = 32;    // « LROSK1\0 » + 24 octets
+constexpr std::size_t kOskStateBytes = 32;    // « LROSK2\0 » + 24 octets
 void oskSave(uint8_t* out);                   // kOskStateBytes octets
 // Relit un bloc ; faux (et clavier fermé, rien de tenu) s'il est absent ou étranger.
 bool oskLoad(const uint8_t* in);

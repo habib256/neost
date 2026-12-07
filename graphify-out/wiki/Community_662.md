@@ -1,28 +1,24 @@
 # Community 662
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **PadState** (7 connections) — `src/libretro/InputMap.hpp`
-- **buttons** (1 connections) — `src/libretro/InputMap.hpp`
-- **lx** (1 connections) — `src/libretro/InputMap.hpp`
-- **ly** (1 connections) — `src/libretro/InputMap.hpp`
-- **rx** (1 connections) — `src/libretro/InputMap.hpp`
-- **ry** (1 connections) — `src/libretro/InputMap.hpp`
+- **retro_vfs_authorized_locations** (3 connections) — `src/libretro/libretro.h`
+- **count** (1 connections) — `src/libretro/libretro.h`
+- **locations** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 425](Community_425.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

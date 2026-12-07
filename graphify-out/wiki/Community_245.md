@@ -1,44 +1,37 @@
 # Community 245
 
-> 20 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **tt_mmu030_logic.cpp** (12 connections) — `tests/tt_mmu030_logic.cpp`
+- **Prog** (8 connections) — `tests/tt_mmu030_logic.cpp`
+- **testTtMmu030()** (5 connections) — `tests/tt_mmu030_logic.cpp`
+- **image()** (4 connections) — `tests/tt_mmu030_logic.cpp`
+- **targetImage()** (4 connections) — `tests/tt_mmu030_logic.cpp`
+- **.put()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **.store()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **testTtMmu030Targets()** (3 connections) — `tests/tt_mmu030_logic.cpp`
+- **vector** (3 connections)
+- **.putLong()** (2 connections) — `tests/tt_mmu030_logic.cpp`
+- **initializer_list** (2 connections)
+- **.pc()** (1 connections) — `tests/tt_mmu030_logic.cpp`
+- **w** (1 connections) — `tests/tt_mmu030_logic.cpp`
 
 ## Relationships
 
-- [Community 281](Community_281.md) (5 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `tests/tt_mmu030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

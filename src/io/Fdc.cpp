@@ -1236,7 +1236,7 @@ int Fdc::computeFloppyDensity(const FloppyDisk& dk, int track, int side) const {
 
 void Fdc::updateFloppyDensity(int drive) {
     FloppyDisk& dk = drive_[drive & 1];
-    dk.density = dk.present() ? computeFloppyDensity(dk, dk.headTrack, side_) : 1;
+    dk.density = dk.present() ? computeFloppyDensity(dk, dk.headTrack, driveDoubleSided_[drive & 1] ? side_ : 0) : 1;
 }
 
 // Facteur du lecteur sélectionné ; lecteur désélectionné en cours de transfert →
@@ -1362,7 +1362,7 @@ int64_t Fdc::busToFdcCycles(int64_t cycles) const {
 // Période d'un tour : constante pour .ST, dérivée de la longueur de piste pour STX
 // (au débit de la densité du média : une piste HD a 2× plus d'octets, 2× plus vite).
 int64_t Fdc::cyclesPerRev() const {
-    if (driveSel_ >= 0 && drive_[driveSel_].imgType == FloppyDisk::IMG_STX) {
+    if (selectedHeadPresent() && drive_[driveSel_].imgType == FloppyDisk::IMG_STX) {
         const int sz = bytesPerTrackStx(drive_[driveSel_].headTrack, side_);
         return fdcToBusCycles(int64_t(sz) * MFM_BYTE / densityFactor());
     }
@@ -1722,6 +1722,7 @@ void Fdc::registerWait() {
 //  Accès « bas niveau » à l'image .ST (cf. Hatari FDC_*_ST).
 // =============================================================================
 uint8_t Fdc::readSectorST(uint8_t track, uint8_t sector, uint8_t side, int* pSize) {
+    if (!selectedHeadPresent()) return STR_RNF;
     if (drive_[driveSel_].imgType == FloppyDisk::IMG_STX) return readSectorStx(pSize);
     if (auto* ov = stOverrideHere()) {
         // Le champ ID trouvé sous la tête par nextSectorID — pas le premier de même
@@ -1758,7 +1759,6 @@ uint8_t Fdc::readSectorST(uint8_t track, uint8_t sector, uint8_t side, int* pSiz
 }
 
 uint8_t Fdc::writeSectorST(uint8_t track, uint8_t sector, uint8_t side, int size) {
-    if (drive_[driveSel_].imgType == FloppyDisk::IMG_STX) return writeSectorStx(size);
     // WPRT n'est échantillonné qu'au démarrage de la commande : une sélection live d'un
     // lecteur protégé (PSG en plein transfert) ou une insertion à chaud d'une image en
     // lecture seule arrivait ici et altérait l'image en mémoire, écriture annoncée
@@ -1767,8 +1767,9 @@ uint8_t Fdc::writeSectorST(uint8_t track, uint8_t sector, uint8_t side, int size
     //     se termine avec le bit WRITE PROTECT — pas RNF.
     // [D] Hatari floppy.c:962 @ f0736b24 — Floppy_WriteSectors refuse aussi, mais sa
     //     convention d'échec (RNF) n'est pas un comportement de la puce : non portée.
-    if (!drive_[driveSel_].present())    return STR_RNF;
+    if (!selectedHeadPresent() || !drive_[driveSel_].present()) return STR_RNF;
     if (wprt(drive_[driveSel_]))  return STR_WPRT;
+    if (drive_[driveSel_].imgType == FloppyDisk::IMG_STX) return writeSectorStx(size);
     if (auto* ov = stOverrideHere()) {
         auto* s = stOverrideFound(ov);
         if (!s) return STR_RNF;
@@ -1811,6 +1812,7 @@ uint8_t Fdc::writeSectorST(uint8_t track, uint8_t sector, uint8_t side, int size
 // On ajoute au tampon les 6 octets utiles [TR..CRC2] (cf. FDC_ReadAddress_ST).
 // [B] WD177X-00 p. 1-13 (Read Address : six octets, CRC compris), p. 1-17 (format double densité).
 uint8_t Fdc::readAddressST(uint8_t track, uint8_t sector, uint8_t side) {
+    if (!selectedHeadPresent()) return STR_RNF;
     if (drive_[driveSel_].imgType == FloppyDisk::IMG_STX) return readAddressStx();
     if (auto* ov = stOverrideHere()) {
         // Octet de taille BRUT (nextID_LEN_ n'en garde que les bits 0-1).
@@ -1901,10 +1903,12 @@ uint8_t Fdc::readTrackST(uint8_t track, uint8_t side) {
 uint8_t Fdc::writeTrackBuffer() {
     if (driveSel_ < 0 || !drive_[driveSel_].present()) return STR_LOST;
     FloppyDisk& dk = drive_[driveSel_];
-    if (dk.imgType == FloppyDisk::IMG_STX) return writeTrackStx();
     // Même garde que writeSectorST : le lecteur a pu changer depuis le test WPRT du
     // démarrage de la commande. Rien n'est écrit sur un disque protégé.
     if (wprt(dk)) return STR_WPRT;   // [B] WD177X-00 p. 1-4 : terminé avec WRITE PROTECT
+    // Sans tête sur cette face, le flux DMA ne peut pas altérer le support.
+    if (!selectedHeadPresent()) return 0;
+    if (dk.imgType == FloppyDisk::IMG_STX) return writeTrackStx();
     const int n = bufferSize();
     // Piste non représentable dans le .st → piste volatile en mémoire.
     auto nonStandard = [&]() -> uint8_t {
@@ -2541,7 +2545,7 @@ int Fdc::nextSectorID(int* pFdcCycles) {
     // Densité du média ≠ mode $FF860E (Mega STE, TT AJAX) → aucun champ ID lisible : la
     // commande tourne à vide et finit en RNF après 5 tours ([B] WD177X-00 p. 1-10 ; cf. Hatari
     // FDC_NextSectorID_FdcCycles_ST, retour NO_DRIVE_FLOPPY, [D] fdc.c:5190-5191 @ f0736b24).
-    if (!canHandleDensity()) return RET_NO_DRIVE;
+    if (!selectedHeadPresent() || !canHandleDensity()) return RET_NO_DRIVE;
     if (drive_[driveSel_].imgType == FloppyDisk::IMG_STX) return nextSectorIDStx(pFdcCycles);
     const int curPos = indexCurrentPosBytes();
     if (curPos < 0) return RET_NO_DRIVE;                         // pas de lecteur/disque
@@ -2561,7 +2565,7 @@ int Fdc::nextSectorID(int* pFdcCycles) {
     }
     FloppyDisk& dk = drive_[driveSel_];
     // PAS de test des faces de l'IMAGE ici : Hatari teste NumberOfHeads du LECTEUR
-    // ([D] fdc.c:5184, 1165 @ f0736b24, = 2 par défaut — les lecteurs NeoST sont double face). Les champs
+    // ([D] fdc.c:5184, 1165 @ f0736b24, = 2 par défaut). Les champs
     // ID sont synthétisés depuis le BPB quelle que soit la face (FDC_GetSectorsPerTrack
     // ignore Side, [D] fdc.c:1795 @ f0736b24) ; c'est la lecture des DONNÉES qui échoue sur la face
     // absente ([D] floppy.c:908 @ f0736b24 Side >= nSides → RNF en < 1 tour, cf. readSectorST). Les
@@ -2636,7 +2640,7 @@ int Fdc::cmdComplete(bool doInt) {
 // [B] WD177X-00 p. 1-8 : TR comparé à la piste de l'ID, CRC vérifié. Le test de face vient
 // d'Hatari ([D] fdc.c:2499-2558 @ f0736b24) ; sur 1772 seule l'absence d'ID le justifierait (p. 1-6).
 bool Fdc::verifyTrack() {
-    if (driveSel_ < 0 || !drive_[driveSel_].present()) return false;
+    if (!selectedHeadPresent() || !drive_[driveSel_].present()) return false;
     if (nextID_TR_ != tr_) return false;
     // [B] WD177X-00 p. 1-6/7, p. 1-8 : piste juste mais CRC d'ID faux → le bit CRC est posé et l'ID suivant lu ;
     // un bon ID l'efface. Touche les seules images STX.
@@ -3219,7 +3223,7 @@ int Fdc::updateReadTrack() {
         if (driveSel_ < 0) { fdcCycles = WAIT_NO_DRIVE; break; }
         bufferReset();
         // Face inexistante OU densité non lisible ($FF860E, Mega STE) → bruit ([D] fdc.c:3855-3863 @ f0736b24).
-        if ((side_ == 1 && drive_[driveSel_].sides != 2) || !canHandleDensity()) {
+        if (!selectedHeadPresent() || (side_ == 1 && drive_[driveSel_].sides != 2) || !canHandleDensity()) {
             for (int i = 0; i < bytesPerTrack(); ++i) bufferAdd(uint8_t(rngNext()));
         } else {
             statusTemp_ = readTrackST(uint8_t(drive_[driveSel_].headTrack), side_);
@@ -3292,7 +3296,7 @@ int Fdc::updateWriteTrack() {
         bufferReset();
         // Longueur de piste : réelle pour une STX, standard × densité pour une .ST
         // (cf. Hatari FDC_GetBytesPerTrack qui dispatche selon le type d'image).
-        dmaBytesToTransfer_ = (drive_[driveSel_].imgType == FloppyDisk::IMG_STX)
+        dmaBytesToTransfer_ = (selectedHeadPresent() && drive_[driveSel_].imgType == FloppyDisk::IMG_STX)
                             ? bytesPerTrackStx(drive_[driveSel_].headTrack, side_)
                             : bytesPerTrack();
         commandState_ = RUN_WT_TRANSFER_LOOP;
@@ -4056,7 +4060,9 @@ std::shared_ptr<const Fdc::MediaCopy> Fdc::copyMedia(int drive) const {
 bool Fdc::readLogicalSector(int drive, int lsn, uint8_t* out512) const {
     const FloppyDisk& dk = drive_[drive & 1];
     if (lsn < 0 || !out512 || !dk.present()) return false;
+    const bool doubleSided = driveDoubleSided_[drive & 1];
     if (dk.imgType != FloppyDisk::IMG_STX) {
+        if (!doubleSided && dk.sides == 2 && (lsn / dk.spt) % 2) return false;
         const std::size_t off = std::size_t(lsn) * 512u;
         if (off + 512u > dk.image.size()) return false;
         std::memcpy(out512, dk.image.data() + off, 512);
@@ -4077,7 +4083,9 @@ bool Fdc::readLogicalSector(int drive, int lsn, uint8_t* out512) const {
     const int spt = boot[0x18] | (boot[0x19] << 8);
     const int heads = boot[0x1A] | (boot[0x1B] << 8);
     if (spt < 1 || spt > 40 || heads < 1 || heads > 2) return false;
-    const uint8_t* p = find(lsn / (spt * heads), (lsn / spt) % heads, lsn % spt + 1);
+    const int side = (lsn / spt) % heads;
+    if (side && !doubleSided) return false;
+    const uint8_t* p = find(lsn / (spt * heads), side, lsn % spt + 1);
     if (!p) return false;
     std::memcpy(out512, p, 512);
     return true;

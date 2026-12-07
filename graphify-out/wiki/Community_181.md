@@ -1,43 +1,51 @@
 # Community 181
 
-> 21 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **map** (1 connections)
-- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 289](Community_289.md) (3 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
+- [Community 176](Community_176.md) (5 shared connections)
+- [Community 252](Community_252.md) (4 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tests/stx_raw_track_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 38 (78%)
+- INFERRED: 11 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,63 +1,44 @@
 # Community 246
 
-> 45 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **videl_logic.cpp** (30 connections) — `tests/videl_logic.cpp`
-- **testVerticalLive()** (23 connections) — `tests/videl_logic.cpp`
-- **testScan()** (21 connections) — `tests/videl_logic.cpp`
-- **testBorders()** (19 connections) — `tests/videl_logic.cpp`
-- **program()** (18 connections) — `tests/videl_logic.cpp`
-- **.serializeVidelFrame()** (16 connections) — `src/core/Shifter.hpp`
-- **testGeometry()** (15 connections) — `tests/videl_logic.cpp`
-- **.beginFrame()** (14 connections) — `src/core/Videl.hpp`
-- **.renderLine()** (14 connections) — `src/core/Videl.hpp`
-- **.frameLayout()** (14 connections) — `src/core/Videl.hpp`
-- **testCounter()** (14 connections) — `tests/videl_logic.cpp`
-- **testRender()** (14 connections) — `tests/videl_logic.cpp`
-- **testSerialize()** (14 connections) — `tests/videl_logic.cpp`
-- **.write8()** (13 connections) — `src/core/Videl.hpp`
-- **.picture()** (12 connections) — `src/core/Videl.hpp`
-- **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
-- **.pictureWidth()** (11 connections) — `src/core/Videl.hpp`
-- **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
-- **testVidel()** (11 connections) — `tests/videl_logic.cpp`
-- **.serialize()** (10 connections) — `src/core/Videl.hpp`
-- **check()** (10 connections) — `tests/videl_logic.cpp`
-- **checkMode()** (10 connections) — `tests/videl_logic.cpp`
-- **w16()** (10 connections) — `tests/videl_logic.cpp`
-- **.frameTiming()** (9 connections) — `src/core/Videl.hpp`
-- **w8()** (9 connections) — `tests/videl_logic.cpp`
-- *... and 20 more nodes in this community*
+- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::read_memory()** (8 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
+- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
 
 ## Relationships
 
-- [Community 162](Community_162.md) (27 shared connections)
-- [Community 70](Community_70.md) (24 shared connections)
-- [Community 116](Community_116.md) (8 shared connections)
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 129](Community_129.md) (6 shared connections)
-- [Community 415](Community_415.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 597](Community_597.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 316](Community_316.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
+- [Community 31](Community_31.md) (17 shared connections)
+- [Community 77](Community_77.md) (4 shared connections)
+- [Community 119](Community_119.md) (1 shared connections)
+- [Community 386](Community_386.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
-- `tests/videl_logic.cpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 143 (52%)
-- INFERRED: 131 (48%)
+- EXTRACTED: 39 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

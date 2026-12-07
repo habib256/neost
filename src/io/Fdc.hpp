@@ -97,6 +97,9 @@ public:
     // [F] Sonde TOS non relue dans une ROM ici : tranché par son désassemblage.
     void setDriveEnabled(int drive, bool on) { driveEnabled_[drive & 1] = on; refreshDriveSide(); }
     bool driveEnabled(int drive) const { return driveEnabled_[drive & 1]; }
+    // [B] Atari SF354 Owner's Manual, « Connecting the Drive » : lecteur simple
+    // face. Ce réglage concerne la tête du lecteur, indépendamment de l'image.
+    void setDriveDoubleSided(int drive, bool on) { driveDoubleSided_[drive & 1] = on; }
 
     // Un appel par VBL réelle, indépendamment de la durée de la trame.
     void onVbl() { if (vblCounter_ < INT64_MAX - 36) ++vblCounter_; }
@@ -121,6 +124,7 @@ public:
     // commande d'écriture). Faux par défaut : aucun étalon ne change.
     void setForceWriteProtect(bool on) { forceWriteProtect_ = on; }
     bool forceWriteProtect() const { return forceWriteProtect_; }
+    void setDriveWriteProtect(int drive, bool on) { driveWriteProtect_[drive & 1] = on; }
     // Densité $FF860E posée par le dernier accès d'écriture (le registre est en écriture
     // seule sur Mega STE : cf. Fdc::read8) — pour les bancs.
     uint16_t densityMode() const { return densityMode_; }
@@ -209,7 +213,8 @@ public:
     // Secteur LOGIQUE `lsn` (512 octets) de la disquette montée, lu HORS émulation : ni
     // la tête, ni l'horloge, ni l'état ne bougent. Pour un frontend qui veut le
     // catalogue d'une image (io/FloppyCatalog). STX/IPF : géométrie tirée du BPB du
-    // secteur de boot, secteur trouvé par son champ ID. Faux si absent ou illisible.
+    // secteur de boot, secteur trouvé par son champ ID. Faux si absent, illisible
+    // ou sur une face sans tête, pour que l'autorun ne contourne pas le lecteur.
     bool readLogicalSector(int drive, int lsn, uint8_t* out512) const;
     const std::string& mountedPath(int drive = 0) const { return drive_[drive & 1].path; }
     const std::string& mountedCompanionPath(int drive = 0) const { return drive_[drive & 1].wd1772Path; }
@@ -716,8 +721,13 @@ private:
     int64_t  forceIntClock_ = INT64_MIN;
     int64_t  vblCounter_ = 0;                 // horloge Mediach, sauvegardée
     bool     driveEnabled_[2] = {true, true};   // cf. setDriveEnabled (config, pas d'état)
+    bool     driveDoubleSided_[2] = {true, true}; // nombre de têtes, pas de faces de l'image
+    bool     driveWriteProtect_[2] = {false, false}; // configuration de la session
     bool     forceWriteProtect_ = false;        // cf. setForceWriteProtect (config, pas d'état)
-    bool     wprt(const FloppyDisk& dk) const { return dk.writeProtect || forceWriteProtect_; }
+    bool     selectedHeadPresent() const { return driveSel_ >= 0 && (!side_ || driveDoubleSided_[driveSel_]); }
+    bool     wprt(const FloppyDisk& dk) const {
+        return dk.writeProtect || forceWriteProtect_ || (driveSel_ >= 0 && driveWriteProtect_[driveSel_]);
+    }
     bool     fastFloppy_ = false;     // « FDC rapide » (cf. setFastFdc) : délais /N
     bool     hostWriteBack_ = true;   // écrire les secteurs dans le FICHIER (cf. setHostWriteBack)
     bool     delayIndexPaced_ = false;// le délai courant est cadencé sur la rotation (non accéléré)

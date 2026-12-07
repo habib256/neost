@@ -49,6 +49,7 @@ enum class Act : uint8_t {
     Jag,         // arg = bouton StePads::JAG_* (manette complète seulement)
     OskOneShot,
     SwapDiskDrives,
+    WarmReset, ColdReset,
 };
 
 struct Bind {
@@ -65,6 +66,7 @@ enum : uint32_t {
     kActSwapPorts = 1u << 4,
     kActOskOneShot = 1u << 5,
     kActSwapDiskDrives = 1u << 6,
+    kActWarmReset = 1u << 7, kActColdReset = 1u << 8,
 };
 
 // État des manettes d'une trame, tel que lu chez le frontend.
@@ -144,7 +146,7 @@ void applyTurbo(retro_environment_t env, bool held);
 
 // --- État sérialisé (queue du tampon de retro_serialize) ---------------------------
 // « LRINPT1\0 », échange des ports, boutons de la trame précédente, compteurs du tir
-// automatique, manette brute du joueur 1. Taille fixe. Placé avant le bloc « LROSK1 » :
+// automatique, manette brute du joueur 1. Taille fixe. Placé avant le bloc « LROSK2 » :
 // un lecteur qui ne connaît que celui-ci (et LRPACE1, LRTRAY1) l'ignore.
 constexpr std::size_t kStateBytes = 8 + 4 + 4 * kPorts + 4 * kPorts + 4;
 void saveState(uint8_t* out);

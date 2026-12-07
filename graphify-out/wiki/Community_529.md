@@ -1,12 +1,14 @@
 # Community 529
 
-> 21 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Act** (24 connections) — `src/libretro/InputMap.hpp`
+- **Act** (26 connections) — `src/libretro/InputMap.hpp`
+- **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
 - **Auto** (1 connections) — `src/libretro/InputMap.hpp`
 - **AutoFire** (1 connections) — `src/libretro/InputMap.hpp`
+- **ColdReset** (1 connections) — `src/libretro/InputMap.hpp`
 - **Down** (1 connections) — `src/libretro/InputMap.hpp`
 - **Fire** (1 connections) — `src/libretro/InputMap.hpp`
 - **Help** (1 connections) — `src/libretro/InputMap.hpp`
@@ -25,20 +27,23 @@
 - **SwapPorts** (1 connections) — `src/libretro/InputMap.hpp`
 - **Turbo** (1 connections) — `src/libretro/InputMap.hpp`
 - **Up** (1 connections) — `src/libretro/InputMap.hpp`
+- **WarmReset** (1 connections) — `src/libretro/InputMap.hpp`
+- **act** (1 connections) — `src/libretro/InputMap.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 487](Community_487.md) (2 shared connections)
-- [Community 576](Community_576.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 425](Community_425.md) (4 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
+- `src/libretro/InputMap.cpp`
 - `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
+- EXTRACTED: 33 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,25 +1,32 @@
 # Community 455
 
-> 4 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **retro_savestate_lifetime** (4 connections) — `src/libretro/libretro.h`
-- **retro_savestate_release_t** (1 connections)
-- **release** (1 connections) — `src/libretro/libretro.h`
-- **version** (1 connections) — `src/libretro/libretro.h`
+- **Banc CPU + GSTMCU — ce que le 68000 voit du faisceau** (9 connections) — `docs/STCPU_BENCH.md`
+- **Audit contradictoire de la chaîne VBL (2026-11-05)** (3 connections) — `docs/STCPU_BENCH.md`
+- **Audit du témoin VBL (2026-11-04)** (1 connections) — `docs/STCPU_BENCH.md`
+- **Ce que ça ne dit pas** (1 connections) — `docs/STCPU_BENCH.md`
+- **Comment** (1 connections) — `docs/STCPU_BENCH.md`
+- **Contre-épreuves séparées** (1 connections) — `docs/STCPU_BENCH.md`
+- **Le pixel : une écriture du CPU, la trame qui sort** (1 connections) — `docs/STCPU_BENCH.md`
+- **Pourquoi** (1 connections) — `docs/STCPU_BENCH.md`
+- **Résultat (2026-11-04)** (1 connections) — `docs/STCPU_BENCH.md`
+- **Sources relues** (1 connections) — `docs/STCPU_BENCH.md`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `docs/STCPU_BENCH.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

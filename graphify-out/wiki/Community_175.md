@@ -1,68 +1,42 @@
 # Community 175
 
-> 84 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **main()** (98 connections) — `src/headless/main_headless.cpp`
-- **Rewind** (33 connections) — `src/core/Rewind.hpp`
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
-- **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
-- **testMediaState()** (12 connections) — `tests/libretro_frontier_logic.cpp`
-- **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
-- **Snap** (8 connections) — `src/core/Rewind.hpp`
-- **.setEnabled()** (7 connections) — `src/core/Rewind.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
-- **.count()** (7 connections) — `src/core/Rewind.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **Tracer.hpp** (7 connections) — `src/core/Tracer.hpp`
-- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
-- **.isStateWithMedia()** (5 connections) — `src/core/Machine.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **Cpu68k** (4 connections) — `src/core/Tracer.hpp`
-- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
-- *... and 59 more nodes in this community*
+- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
+- **string** (8 connections)
+- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **vector** (4 connections)
+- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **path** (3 connections)
+- **uintmax_t** (1 connections)
 
 ## Relationships
 
-- [Community 550](Community_550.md) (20 shared connections)
-- [Community 214](Community_214.md) (17 shared connections)
-- [Community 122](Community_122.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 220](Community_220.md) (6 shared connections)
-- [Community 41](Community_41.md) (6 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 150](Community_150.md) (5 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
+- [Community 376](Community_376.md) (5 shared connections)
+- [Community 359](Community_359.md) (5 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/core/Machine.hpp`
-- `src/core/Rewind.cpp`
-- `src/core/Rewind.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/gui/App.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Fdc.hpp`
-- `tests/libretro_frontier_logic.cpp`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 174 (61%)
-- INFERRED: 109 (39%)
+- EXTRACTED: 49 (83%)
+- INFERRED: 10 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---
