@@ -4,30 +4,31 @@
 
 ## Key Concepts
 
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
-- **raw()** (3 connections) — `tools/make_selftest_cart.py`
-- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
-- **main()** (3 connections) — `tools/make_selftest_cart.py`
-- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
-- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
-- **br()** (1 connections) — `tools/make_selftest_cart.py`
-- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
-- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **RouteDef** (7 connections) — `src/libretro/InputMap.cpp`
+- **findRoute()** (5 connections) — `src/libretro/InputMap.cpp`
+- **readOptions()** (5 connections) — `src/libretro/InputMap.cpp`
+- **resolvedPortsSwapped()** (4 connections) — `src/libretro/InputMap.cpp`
+- **resetRuntime()** (2 connections) — `src/libretro/InputMap.cpp`
+- **OptionGetter** (1 connections)
+- **en** (1 connections) — `src/libretro/InputMap.cpp`
+- **fr** (1 connections) — `src/libretro/InputMap.cpp`
+- **route** (1 connections) — `src/libretro/InputMap.cpp`
+- **value** (1 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 471](Community_471.md) (2 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
+- [Community 425](Community_425.md) (6 shared connections)
+- [Community 294](Community_294.md) (2 shared connections)
+- [Community 432](Community_432.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_selftest_cart.py`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,41 +1,40 @@
 # Community 294
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Mode** (3 connections)
-- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **string** (14 connections)
+- **parseProfiles()** (11 connections) — `src/libretro/InputMap.cpp`
+- **appendOptions()** (6 connections) — `src/libretro/InputMap.cpp`
+- **selectProfile()** (6 connections) — `src/libretro/InputMap.cpp`
+- **vector** (5 connections)
+- **devFromName()** (4 connections) — `src/libretro/InputMap.cpp`
+- **normalizeName()** (4 connections) — `src/libretro/InputMap.cpp`
+- **crc32File()** (3 connections) — `src/libretro/InputMap.cpp`
+- **keep()** (3 connections) — `src/libretro/InputMap.cpp`
+- **loadProfiles()** (3 connections) — `src/libretro/InputMap.cpp`
+- **stemOf()** (3 connections) — `src/libretro/InputMap.cpp`
+- **trim()** (3 connections) — `src/libretro/InputMap.cpp`
+- **validOn()** (3 connections) — `src/libretro/InputMap.cpp`
+- **profileTitle()** (2 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 166](Community_166.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
+- [Community 425](Community_425.md) (16 shared connections)
+- [Community 273](Community_273.md) (4 shared connections)
+- [Community 410](Community_410.md) (3 shared connections)
+- [Community 409](Community_409.md) (2 shared connections)
+- [Community 329](Community_329.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInfo_cpp.h`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 48 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

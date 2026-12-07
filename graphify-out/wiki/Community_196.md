@@ -1,26 +1,14 @@
 # Community 196
 
-> 28 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **DriveSoundMix** (21 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
 - **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **.load()** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **.onEvent()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.mix()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
 - **size_t** (2 connections)
 - **vector** (2 connections)
 - **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **vector** (1 connections)
 - **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 - **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 - **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
@@ -29,25 +17,25 @@
 - **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 - **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 - **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- *... and 3 more nodes in this community*
+- **pcm** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **pos** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **voices_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 
 ## Relationships
 
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 394](Community_394.md) (6 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
 - `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 26 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,63 +1,71 @@
 # Community 4
 
-> 47 nodes
+> 81 nodes
 
 ## Key Concepts
 
-- **.loadImage()** (30 connections) — `src/io/Fdc.hpp`
-- **.restoreMediaPair()** (18 connections) — `src/io/Fdc.hpp`
-- **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
-- **string** (12 connections)
-- **vector** (12 connections)
-- **.present()** (11 connections) — `src/io/Fdc.hpp`
-- **Écarts voulus — ne pas réaligner** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
-- **.touchMedia()** (10 connections) — `src/io/Fdc.hpp`
-- **.eject()** (9 connections) — `src/io/Fdc.hpp`
-- **.sameHostFile()** (9 connections) — `src/io/Fdc.hpp`
-- **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
-- **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
-- **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
-- **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **MediaCopy** (8 connections)
-- **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
-- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
-- **.transitionSetState()** (7 connections) — `src/io/Fdc.hpp`
-- **Fdc::msaSelfTest()** (7 connections) — `src/io/Fdc.cpp`
-- **decodeContainer()** (7 connections) — `src/io/Fdc.cpp`
-- **decodeDim()** (7 connections) — `src/io/Fdc.cpp`
-- **A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28)** (7 connections) — `CHANGELOG.md`
-- **.imageCompanionPath()** (6 connections) — `src/io/Fdc.hpp`
-- *... and 22 more nodes in this community*
+- **.read8()** (43 connections) — `src/io/Scc.hpp`
+- **.write8()** (39 connections) — `src/io/Scc.hpp`
+- **.onSerialEvent()** (28 connections) — `src/io/Scc.hpp`
+- **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
+- **.receiveByte()** (18 connections) — `src/io/Scc.hpp`
+- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
+- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
+- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
+- **.serialize()** (13 connections) — `src/io/Scc.hpp`
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
+- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
+- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **Rig** (11 connections) — `tests/selftest_scc.cpp`
+- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
+- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
+- **.serializeSdlc()** (9 connections) — `src/io/Scc.hpp`
+- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
+- **Bus::runTtSccDma()** (8 connections) — `src/core/Bus.cpp`
+- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccStatusModes()** (7 connections) — `tests/scc_status_modes_logic.cpp`
+- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
+- **testSccSync()** (6 connections) — `tests/scc_sync_logic.cpp`
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (75 shared connections)
-- [Community 189](Community_189.md) (8 shared connections)
-- [Community 117](Community_117.md) (6 shared connections)
-- [Community 95](Community_95.md) (6 shared connections)
-- [Community 101](Community_101.md) (5 shared connections)
-- [Community 130](Community_130.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 171](Community_171.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 571](Community_571.md) (3 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 560](Community_560.md) (2 shared connections)
+- [Community 212](Community_212.md) (51 shared connections)
+- [Community 176](Community_176.md) (38 shared connections)
+- [Community 359](Community_359.md) (23 shared connections)
+- [Community 264](Community_264.md) (8 shared connections)
+- [Community 270](Community_270.md) (7 shared connections)
+- [Community 228](Community_228.md) (7 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 46](Community_46.md) (7 shared connections)
+- [Community 299](Community_299.md) (6 shared connections)
+- [Community 242](Community_242.md) (6 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 262](Community_262.md) (4 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
+- `src/core/Bus.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_auto_echo_logic.cpp`
+- `tests/scc_break_status_logic.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
+- `tests/scc_eom_reset_logic.cpp`
+- `tests/scc_ext_status_logic.cpp`
+- `tests/scc_rx_error_mode_logic.cpp`
+- `tests/scc_rx_parity_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/scc_status_modes_logic.cpp`
+- `tests/scc_sync_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 150 (63%)
-- INFERRED: 89 (37%)
+- EXTRACTED: 136 (41%)
+- INFERRED: 198 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

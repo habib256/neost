@@ -1,27 +1,26 @@
 # Community 552
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (3 connections) — `src/web/main_web.cpp`
-- **r** (2 connections) — `src/core/HeatMapView.hpp`
-- **neost_jspi_start_loop** (1 connections)
+- **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
+- **b** (1 connections) — `src/core/HeatMapView.hpp`
+- **g** (1 connections) — `src/core/HeatMapView.hpp`
+- **r** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/HeatMapView.hpp`
-- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (75%)
-- INFERRED: 1 (25%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

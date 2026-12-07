@@ -1,55 +1,54 @@
 # Community 69
 
-> 34 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **check_headless_options.py** (29 connections) — `tools/check_headless_options.py`
-- **main()** (17 connections) — `tools/check_headless_options.py`
-- **rc_of()** (16 connections) — `tools/check_headless_options.py`
-- **check()** (15 connections) — `tools/check_headless_options.py`
-- **zipfile** (12 connections)
-- **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
-- **check_floppy_companion_destinations()** (8 connections) — `tools/check_headless_options.py`
-- **check_output_errors()** (8 connections) — `tools/check_headless_options.py`
-- **check_media_destinations()** (7 connections) — `tools/check_headless_options.py`
-- **check_state_file_writes()** (7 connections) — `tools/check_headless_options.py`
-- **lot_2026_12_03()** (7 connections) — `tools/check_headless_options.py`
-- **lot_2026_12_04_debug()** (7 connections) — `tools/check_headless_options.py`
-- **check_debugger_completion()** (6 connections) — `tools/check_headless_options.py`
-- **check_input_scripts()** (6 connections) — `tools/check_headless_options.py`
-- **check_libretro_runner()** (6 connections) — `tools/check_headless_options.py`
-- **lot_2026_12_04()** (6 connections) — `tools/check_headless_options.py`
-- **run_case()** (6 connections) — `tools/run_libretro.py`
-- **check_determinism_runner()** (5 connections) — `tools/check_headless_options.py`
-- **file_size_limit()** (5 connections) — `tools/check_headless_options.py`
-- **check_server_hardware_identity()** (4 connections) — `tools/check_headless_options.py`
-- **hashes()** (3 connections) — `tools/check_headless_options.py`
-- **run()** (3 connections) — `tools/check_headless_options.py`
-- **hz()** (2 connections) — `tools/check_headless_options.py`
-- **sleeping_libretro_case()** (2 connections) — `tools/check_headless_options.py`
-- **_worker()** (2 connections) — `tools/run_libretro.py`
-- *... and 9 more nodes in this community*
+- **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
+- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
+- **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
+- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
+- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
+- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
+- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
+- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
+- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
+- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **drvmap()** (4 connections) — `tools/run_libretro.py`
+- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
+- **alloc()** (2 connections) — `tools/run_libretro.py`
+- **fat()** (2 connections) — `tools/run_libretro.py`
+- **swap_pairs()** (2 connections) — `tools/run_libretro.py`
+- **copy_of()** (1 connections) — `tools/run_libretro.py`
+- **disk_copy()** (1 connections) — `tools/run_libretro.py`
+- **install()** (1 connections) — `tools/run_libretro.py`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (23 shared connections)
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 333](Community_333.md) (5 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
+- [Community 247](Community_247.md) (30 shared connections)
+- [Community 8](Community_8.md) (14 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_headless_options.py`
 - `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 124 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 112 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

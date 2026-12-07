@@ -1,27 +1,27 @@
 # Community 435
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **tag** (1 connections) — `src/core/HeatMapView.hpp`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **vector** (1 connections)
+- **path** (1 connections)
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 

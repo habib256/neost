@@ -1,10 +1,10 @@
 # Community 302
 
-> 46 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **media_writeback_logic.cpp** (32 connections) — `tests/media_writeback_logic.cpp`
+- **media_writeback_logic.cpp** (33 connections) — `tests/media_writeback_logic.cpp`
 - **path** (17 connections)
 - **Checks** (16 connections) — `tests/media_writeback_logic.cpp`
 - **Rig** (16 connections) — `tests/media_writeback_logic.cpp`
@@ -29,32 +29,31 @@
 - **testStateRecreateGeometry()** (7 connections) — `tests/media_writeback_logic.cpp`
 - **testStateSize()** (7 connections) — `tests/media_writeback_logic.cpp`
 - **testStateWriteBackRange()** (7 connections) — `tests/media_writeback_logic.cpp`
-- *... and 21 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
+- [Community 359](Community_359.md) (6 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 230](Community_230.md) (2 shared connections)
 - [Community 402](Community_402.md) (2 shared connections)
+- [Community 135](Community_135.md) (2 shared connections)
 - [Community 160](Community_160.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
 - `tests/media_writeback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 170 (93%)
-- INFERRED: 13 (7%)
+- EXTRACTED: 169 (94%)
+- INFERRED: 11 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

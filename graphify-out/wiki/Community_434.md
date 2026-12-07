@@ -1,32 +1,34 @@
 # Community 434
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `tests/scc_ack_priority_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

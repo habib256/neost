@@ -1,29 +1,33 @@
 # Community 482
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
+- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
+- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
+- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
+- **vector** (1 connections)
+- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (5 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
+- [Community 135](Community_135.md) (3 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `tests/blitter_share_gap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 10 (67%)
+- INFERRED: 5 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

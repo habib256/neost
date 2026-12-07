@@ -1,74 +1,63 @@
 # Community 44
 
-> 133 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **main()** (239 connections) — `tests/selftest_logic.cpp`
 - **selftest_logic.cpp** (120 connections) — `tests/selftest_logic.cpp`
 - **checkBool()** (50 connections) — `tests/selftest_logic.cpp`
 - **checkStr()** (25 connections) — `tests/selftest_logic.cpp`
+- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
 - **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
 - **checkInt()** (20 connections) — `tests/selftest_logic.cpp`
-- **testAndroidRoms()** (19 connections) — `tests/selftest_logic.cpp`
-- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **testCdRom()** (10 connections) — `tests/cdrom_logic.cpp`
+- **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
+- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
+- **testGmSynth()** (11 connections) — `tests/selftest_logic.cpp`
+- **testYmDacContinuity()** (11 connections) — `tests/selftest_logic.cpp`
+- **testYmEventDomain()** (11 connections) — `tests/selftest_logic.cpp`
 - **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
-- **testMidiZones()** (10 connections) — `tests/selftest_logic.cpp`
 - **testCompDisks()** (9 connections) — `tests/selftest_logic.cpp`
-- **testMidiInJitter()** (9 connections) — `tests/selftest_logic.cpp`
-- **testFalcon040Profile()** (8 connections) — `tests/selftest_logic.cpp`
-- **.tryPop()** (7 connections) — `src/audio/MidiInHost.hpp`
-- **testFalconIde()** (7 connections) — `tests/falcon_ide_logic.cpp`
+- **.serialize()** (8 connections) — `src/core/YM2149.hpp`
+- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
 - **testArchives()** (7 connections) — `tests/selftest_logic.cpp`
-- **testCartridgeKey()** (7 connections) — `tests/selftest_logic.cpp`
-- **testTosImageLoad()** (7 connections) — `tests/selftest_logic.cpp`
+- **.setCycleClock()** (6 connections) — `src/core/YM2149.hpp`
 - **testArchiveDisks()** (6 connections) — `tests/selftest_logic.cpp`
+- **testBitmapView()** (6 connections) — `tests/selftest_logic.cpp`
+- **testBlitterTruthTable()** (6 connections) — `tests/selftest_logic.cpp`
 - **testChannelMask()** (6 connections) — `tests/selftest_logic.cpp`
 - **testConfigWriteCreatesDir()** (6 connections) — `tests/selftest_logic.cpp`
-- *... and 108 more nodes in this community*
+- **testFloppyCatalog()** (6 connections) — `tests/selftest_logic.cpp`
+- **testJoyScript()** (6 connections) — `tests/selftest_logic.cpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 176](Community_176.md) (86 shared connections)
-- [Community 550](Community_550.md) (25 shared connections)
-- [Community 359](Community_359.md) (19 shared connections)
-- [Community 288](Community_288.md) (15 shared connections)
-- [Community 270](Community_270.md) (15 shared connections)
-- [Community 212](Community_212.md) (13 shared connections)
-- [Community 186](Community_186.md) (11 shared connections)
-- [Community 402](Community_402.md) (10 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 62](Community_62.md) (7 shared connections)
-- [Community 41](Community_41.md) (6 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
+- [Community 176](Community_176.md) (57 shared connections)
+- [Community 550](Community_550.md) (29 shared connections)
+- [Community 46](Community_46.md) (11 shared connections)
+- [Community 21](Community_21.md) (11 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
+- [Community 359](Community_359.md) (10 shared connections)
+- [Community 135](Community_135.md) (9 shared connections)
+- [Community 41](Community_41.md) (7 shared connections)
+- [Community 408](Community_408.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 186](Community_186.md) (6 shared connections)
+- [Community 160](Community_160.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
-- `src/gui/StKeysSymbolic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/falcon_ide_logic.cpp`
-- `tests/ikbd_clock_rate_logic.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
-- `tests/libretro_frontier_logic.cpp`
-- `tests/machine_mfp_tx_logic.cpp`
-- `tests/machine_midi_logic.cpp`
-- `tests/mfp_mode_change_logic.cpp`
-- `tests/mfp_pulse_logic.cpp`
-- `tests/scc_async_logic.cpp`
+- `docs/IMPLEMENTED.md`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
 - `tests/selftest_logic.cpp`
-- `tests/tt_fpu_model_logic.cpp`
-- `tests/tt_ring_indicator_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 400 (61%)
-- INFERRED: 255 (39%)
+- EXTRACTED: 297 (72%)
+- INFERRED: 117 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

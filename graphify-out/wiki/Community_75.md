@@ -1,6 +1,6 @@
 # Community 75
 
-> 34 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -28,21 +28,21 @@
 - **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
 - **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
 - **direct** (2 connections)
-- **string** (1 connections)
-- *... and 9 more nodes in this community*
+- **function** (1 connections)
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
 - [Community 550](Community_550.md) (6 shared connections)
 - [Community 36](Community_36.md) (2 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 29](Community_29.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 - [Community 44](Community_44.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 135](Community_135.md) (1 shared connections)
 - [Community 18](Community_18.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
 

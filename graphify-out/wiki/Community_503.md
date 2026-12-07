@@ -1,29 +1,28 @@
 # Community 503
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
-- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
-- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
-- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
-- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
+- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,45 +1,43 @@
 # Community 273
 
-> 18 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
+- **findAction()** (9 connections) — `src/libretro/InputMap.cpp`
+- **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
+- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
+- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
+- **actionValue()** (3 connections) — `src/libretro/InputMap.cpp`
+- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.cpp`
+- **arg** (1 connections) — `src/libretro/InputMap.cpp`
+- **en** (1 connections) — `src/libretro/InputMap.cpp`
+- **fr** (1 connections) — `src/libretro/InputMap.cpp`
+- **value** (1 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.hpp`
+- **arg** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 190](Community_190.md) (3 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 425](Community_425.md) (11 shared connections)
+- [Community 294](Community_294.md) (4 shared connections)
+- [Community 529](Community_529.md) (3 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 410](Community_410.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 409](Community_409.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `src/libretro/InputMap.cpp`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 38 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

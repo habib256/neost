@@ -1,39 +1,31 @@
 # Community 423
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
-- **testOptions()** (6 connections) — `tests/heatmapview_logic.cpp`
-- **optionsText()** (5 connections) — `src/core/HeatMapView.cpp`
-- **parseOptions()** (5 connections) — `src/core/HeatMapView.cpp`
-- **normalizeRowCells()** (4 connections) — `src/core/HeatMapView.cpp`
-- **optionsWordsValid()** (3 connections) — `src/core/HeatMapView.cpp`
-- **string** (3 connections)
-- **string_view** (3 connections)
-- **Options** (3 connections)
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
+- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
+- **path** (1 connections)
+- **file_time_type** (1 connections)
+- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
+- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
+- **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 114](Community_114.md) (7 shared connections)
-- [Community 141](Community_141.md) (7 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (83%)
-- INFERRED: 5 (17%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

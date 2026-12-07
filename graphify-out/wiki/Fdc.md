@@ -1,6 +1,6 @@
 # Fdc
 
-> God node · 318 connections · `src/io/Fdc.hpp`
+> God node · 319 connections · `src/io/Fdc.hpp`
 
 **Community:** [Community 12](Community_12.md)
 
@@ -40,20 +40,20 @@
 - .loadImage() `EXTRACTED`
 - .setScheduler() `EXTRACTED`
 - .setHostWriteBack() `EXTRACTED`
+- .mountedPath() `EXTRACTED`
 - .restoreMediaPair() `EXTRACTED`
 - .writeAcsi() `EXTRACTED`
 - Fdc::updateReadTrack() `EXTRACTED`
 - Fdc::updateWriteTrack() `EXTRACTED`
 - Fdc::onFdcEvent() `EXTRACTED`
 - Fdc::acsiDmaTransfer() `EXTRACTED`
-- .mountedPath() `EXTRACTED`
 - .nextSectorID() `EXTRACTED`
+- .setSoundSink() `EXTRACTED`
 - Fdc::updateReadSectors() `EXTRACTED`
 - Fdc::updateReadAddress() `EXTRACTED`
 - .nowCyc() `EXTRACTED`
 - Fdc::updateWriteSectors() `EXTRACTED`
 - .updateStr() `EXTRACTED`
-- .writeSectorST() `EXTRACTED`
 - *…and 200 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
@@ -77,7 +77,7 @@
 - .Rig() `INFERRED`
 - .Rig() `INFERRED`
 - .Rig() `INFERRED`
-- *…and 18 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 19 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

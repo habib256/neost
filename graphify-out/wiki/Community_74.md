@@ -4,10 +4,10 @@
 
 ## Key Concepts
 
-- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (11 connections) — `src/core/HeatMapView.hpp`
-- **Segment** (10 connections) — `src/core/HeatMapView.hpp`
-- **Column** (9 connections) — `src/core/HeatMapView.hpp`
+- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (10 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (9 connections) — `src/core/HeatMapView.hpp`
+- **Column** (8 connections) — `src/core/HeatMapView.hpp`
 - **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
 - **rows** (1 connections) — `src/core/HeatMapView.hpp`
 - **seg** (1 connections) — `src/core/HeatMapView.hpp`
@@ -33,8 +33,7 @@
 
 ## Relationships
 
-- [Community 288](Community_288.md) (5 shared connections)
-- [Community 62](Community_62.md) (4 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
 - [Community 141](Community_141.md) (4 shared connections)
 - [Community 114](Community_114.md) (3 shared connections)
 - [Community 236](Community_236.md) (2 shared connections)
@@ -48,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (100%)
+- EXTRACTED: 49 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

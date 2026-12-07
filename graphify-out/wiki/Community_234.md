@@ -1,44 +1,42 @@
 # Community 234
 
-> 13 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
+- **state_diff()** (14 connections) — `tools/run_libretro.py`
+- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
+- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
+- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
+- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
+- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
+- **state_tail()** (3 connections) — `tools/run_libretro.py`
+- **next_blocks()** (1 connections) — `tools/run_libretro.py`
+- **press()** (1 connections) — `tools/run_libretro.py`
+- **replay()** (1 connections) — `tools/run_libretro.py`
+- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
+- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
+- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
+- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
+- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
+- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
+- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (20 shared connections)
-- [Community 550](Community_550.md) (10 shared connections)
-- [Community 287](Community_287.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 247](Community_247.md) (12 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (86%)
-- INFERRED: 10 (14%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,38 +1,39 @@
 # Community 334
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- **unique_ptr** (2 connections)
+- **Ext** (14 connections) — `src/io/Fpu.hpp`
+- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
+- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
+- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
+- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
+- **.toE()** (5 connections) — `src/io/Fpu.hpp`
+- **.toF()** (4 connections) — `src/io/Fpu.hpp`
+- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
+- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
+- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
+- **man** (1 connections) — `src/io/Fpu.hpp`
+- **pad_** (1 connections) — `src/io/Fpu.hpp`
+- **se** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 288](Community_288.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 180](Community_180.md) (18 shared connections)
+- [Community 194](Community_194.md) (8 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/hog_rig.hpp`
-- `tests/state_refusal_logic.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (58%)
-- INFERRED: 15 (42%)
+- EXTRACTED: 30 (65%)
+- INFERRED: 16 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

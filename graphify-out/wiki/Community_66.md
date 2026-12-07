@@ -1,16 +1,15 @@
 # Community 66
 
-> 79 nodes
+> 78 nodes
 
 ## Key Concepts
 
 - **CpuState** (78 connections) — `src/core/Cpu68k.cpp`
 - **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
-- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
+- **A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)** (3 connections) — `CHANGELOG.md`
+- **.lastFault()** (2 connections) — `src/core/Cpu68k.hpp`
+- **Scheduler** (2 connections)
 - **trapObserver** (2 connections) — `src/core/Cpu68k.cpp`
-- **Tracer** (2 connections)
-- **A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)** (2 connections) — `CHANGELOG.md`
 - **unique_ptr** (1 connections)
 - **Cpu68k** (1 connections)
 - **appliedIpl** (1 connections) — `src/core/Cpu68k.cpp`
@@ -29,17 +28,16 @@
 - **bpRange** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpRangeAccess** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpRangeHi** (1 connections) — `src/core/Cpu68k.cpp`
-- *... and 54 more nodes in this community*
+- **bpRangeKind** (1 connections) — `src/core/Cpu68k.cpp`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
 - [Community 27](Community_27.md) (9 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 166](Community_166.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 224](Community_224.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
@@ -48,11 +46,10 @@
 - `CHANGELOG.md`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/Tracer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (98%)
+- EXTRACTED: 91 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

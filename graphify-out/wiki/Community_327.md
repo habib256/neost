@@ -1,10 +1,10 @@
 # Community 327
 
-> 109 nodes
+> 108 nodes
 
 ## Key Concepts
 
-- **.read8()** (24 connections) — `src/io/Ikbd.hpp`
+- **.read8()** (26 connections) — `src/io/Ikbd.hpp`
 - **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
 - **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
 - **Rig** (15 connections) — `tests/ikbd_pause_logic.cpp`
@@ -29,18 +29,18 @@
 - **.advance()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
 - **.advance()** (2 connections) — `tests/ikbd_pause_logic.cpp`
 - **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- *... and 84 more nodes in this community*
+- *... and 83 more nodes in this community*
 
 ## Relationships
 
-- [Community 176](Community_176.md) (26 shared connections)
+- [Community 176](Community_176.md) (29 shared connections)
 - [Community 359](Community_359.md) (13 shared connections)
 - [Community 7](Community_7.md) (12 shared connections)
 - [Community 46](Community_46.md) (10 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
 - [Community 213](Community_213.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 134 (75%)
-- INFERRED: 45 (25%)
+- EXTRACTED: 134 (74%)
+- INFERRED: 46 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

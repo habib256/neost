@@ -4,38 +4,36 @@
 
 ## Key Concepts
 
-- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
-- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **function** (3 connections)
-- **Scc** (3 connections)
-- **ring_** (3 connections) — `src/net/HayesModem.cpp`
-- **ch_** (1 connections) — `src/net/HayesModem.cpp`
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 111](Community_111.md) (8 shared connections)
-- [Community 212](Community_212.md) (4 shared connections)
-- [Community 354](Community_354.md) (3 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 4](Community_4.md) (6 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 176](Community_176.md) (3 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

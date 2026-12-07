@@ -1,37 +1,37 @@
 # Community 451
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **vector** (2 connections)
-- **path** (1 connections)
-- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **FdcSound** (12 connections) — `src/io/Fdc.hpp`
+- **.onEvent()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **Index** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
+- **Seek** (1 connections) — `src/io/Fdc.hpp`
+- **Step** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (7 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 135](Community_135.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 12 (86%)
+- INFERRED: 2 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

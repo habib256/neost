@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **** (34 connections) — `src/io/Fdc.cpp`
+- **** (30 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
 - **CMD_BIT_SPINUP** (1 connections) — `src/io/Fdc.cpp`
@@ -33,10 +33,7 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

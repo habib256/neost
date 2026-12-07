@@ -1,6 +1,6 @@
 # Community 487
 
-> 22 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -12,15 +12,16 @@
 - **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
 - **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
 - **.release()** (3 connections) — `src/gui/StKeys.hpp`
-- **array** (3 connections)
 - **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
 - **.physical()** (2 connections) — `src/gui/StKeys.hpp`
 - **.press()** (2 connections) — `src/gui/StKeys.hpp`
 - **.hold()** (2 connections) — `src/gui/StKeys.hpp`
 - **.keep()** (2 connections) — `src/gui/StKeys.hpp`
-- **pair** (2 connections)
 - **.held()** (1 connections) — `src/gui/StKeys.hpp`
 - **.release()** (1 connections) — `src/gui/StKeys.hpp`
+- **array** (1 connections)
+- **pair** (1 connections)
+- **vector** (1 connections)
 - **KeyCount** (1 connections)
 - **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
 - **held_** (1 connections) — `src/gui/StKeys.hpp`
@@ -31,14 +32,11 @@
 
 - [Community 550](Community_550.md) (5 shared connections)
 - [Community 300](Community_300.md) (3 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (74%)
-- INFERRED: 11 (26%)
+- EXTRACTED: 29 (72%)
+- INFERRED: 11 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

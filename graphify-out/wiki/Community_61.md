@@ -1,57 +1,59 @@
 # Community 61
 
-> 38 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
-- **D56** (28 connections) — `tools/run_falcon_dsp.py`
-- **main()** (20 connections) — `tools/run_falcon_dsp.py`
-- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
-- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
-- **.alu()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.to_htx()** (10 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
-- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.movei()** (7 connections) — `tools/run_falcon_dsp.py`
-- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
-- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
-- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
-- **run_case()** (4 connections) — `tools/run_falcon_dsp.py`
-- *... and 13 more nodes in this community*
+- **Core** (42 connections) — `tools/libretro_frontend.py`
+- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
+- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
+- **sandbox()** (12 connections) — `tools/run_libretro.py`
+- **.load()** (11 connections) — `tools/libretro_frontend.py`
+- **.run()** (11 connections) — `tools/libretro_frontend.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
+- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
+- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
+- **.close()** (7 connections) — `tools/libretro_frontend.py`
+- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
+- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
+- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
+- **child()** (6 connections) — `tools/libretro_fuzz.py`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **.ram()** (4 connections) — `tools/libretro_frontend.py`
+- **.key()** (3 connections) — `tools/libretro_frontend.py`
+- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
+- **.tap()** (3 connections) — `tools/libretro_frontend.py`
+- **.touch()** (3 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **classify()** (2 connections) — `tools/libretro_corpus.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 51](Community_51.md) (15 shared connections)
-- [Community 24](Community_24.md) (11 shared connections)
-- [Community 272](Community_272.md) (6 shared connections)
-- [Community 471](Community_471.md) (5 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 247](Community_247.md) (3 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 34](Community_34.md) (2 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
+- [Community 247](Community_247.md) (13 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
+- [Community 8](Community_8.md) (7 shared connections)
+- [Community 76](Community_76.md) (6 shared connections)
+- [Community 80](Community_80.md) (6 shared connections)
+- [Community 99](Community_99.md) (5 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_fuzz.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (53%)
-- INFERRED: 86 (47%)
+- EXTRACTED: 97 (67%)
+- INFERRED: 47 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

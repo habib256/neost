@@ -1,31 +1,35 @@
 # Community 413
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
-- **capW** (1 connections) — `src/core/DmaSound.hpp`
-- **cycle** (1 connections) — `src/core/DmaSound.hpp`
-- **end** (1 connections) — `src/core/DmaSound.hpp`
-- **kind** (1 connections) — `src/core/DmaSound.hpp`
-- **mode** (1 connections) — `src/core/DmaSound.hpp`
-- **repeat** (1 connections) — `src/core/DmaSound.hpp`
-- **start** (1 connections) — `src/core/DmaSound.hpp`
+- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **size_t** (1 connections)
+- **error_code** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 135](Community_135.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,52 @@
 # Community 81
 
-> 22 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
-- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
-- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
-- **cassert** (7 connections)
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **MoiraMacros.h** (5 connections) — `extern/moira/Moira/MoiraMacros.h`
-- **stdexcept** (5 connections)
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **type_traits** (4 connections)
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
-- **unordered_map** (3 connections)
-- **MoiraCore68000.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68000.cpp`
-- **MoiraCore68010.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68010.cpp`
-- **MoiraCore68020.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68020.cpp`
-- **extern_moira_moira_fpu_fpu** (1 connections)
+- **osk_core()** (17 connections) — `tools/run_libretro.py`
+- **osk_typed()** (17 connections) — `tools/run_libretro.py`
+- **play()** (10 connections) — `tools/run_libretro.py`
+- **osk_parts()** (9 connections) — `tools/run_libretro.py`
+- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
+- **osk_script()** (7 connections) — `tools/run_libretro.py`
+- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
+- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
+- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
+- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
+- **show_and_type()** (4 connections) — `tools/run_libretro.py`
+- **case_osk_pointer()** (4 connections) — `tools/run_libretro.py`
+- **after()** (2 connections) — `tools/run_libretro.py`
+- **block()** (2 connections) — `tools/run_libretro.py`
+- **hold()** (2 connections) — `tools/run_libretro.py`
+- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
+- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
+- **Machine (NSTM, sa taille est en tête) et bloc du clavier virtuel d'un état.** (1 connections) — `tools/run_libretro.py`
+- **EmuTOS US (légendes et codes QWERTY), programme témoin lancé depuis C:.** (1 connections) — `tools/run_libretro.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (18 shared connections)
-- [Community 359](Community_359.md) (17 shared connections)
-- [Community 134](Community_134.md) (16 shared connections)
-- [Community 284](Community_284.md) (9 shared connections)
-- [Community 550](Community_550.md) (8 shared connections)
-- [Community 391](Community_391.md) (7 shared connections)
-- [Community 370](Community_370.md) (6 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 166](Community_166.md) (4 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 112](Community_112.md) (3 shared connections)
+- [Community 247](Community_247.md) (18 shared connections)
+- [Community 99](Community_99.md) (6 shared connections)
+- [Community 234](Community_234.md) (3 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.cpp`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraConfig.h`
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
-- `extern/moira/Moira/MoiraDebugger.h`
-- `extern/moira/Moira/MoiraMacros.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `tests/stx_writetrack_test.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 154 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 91 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -10,24 +10,24 @@
 - **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
 - **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
 - **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **OptionGetter** (2 connections)
 - **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
 - **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
 - **string** (1 connections)
 - **string** (1 connections)
+- **OptionGetter** (1 connections)
 - **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (3 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 - [Community 368](Community_368.md) (2 shared connections)
 - [Community 329](Community_329.md) (2 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
+- [Community 135](Community_135.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 - [Community 638](Community_638.md) (1 shared connections)
-- [Community 425](Community_425.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
+- EXTRACTED: 24 (96%)
 - INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 

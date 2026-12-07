@@ -1,33 +1,43 @@
 # Community 353
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/HeatMap.hpp`
-- **Kind** (5 connections) — `src/core/HeatMap.hpp`
-- **Exec** (1 connections) — `src/core/HeatMap.hpp`
-- **Master** (1 connections) — `src/core/HeatMap.hpp`
-- **Read** (1 connections) — `src/core/HeatMap.hpp`
-- **Write** (1 connections) — `src/core/HeatMap.hpp`
-- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
-- **Disk** (1 connections) — `src/core/HeatMap.hpp`
-- **Host** (1 connections) — `src/core/HeatMap.hpp`
-- **None** (1 connections) — `src/core/HeatMap.hpp`
-- **Sound** (1 connections) — `src/core/HeatMap.hpp`
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **testStKeysCountries()** (6 connections) — `tests/selftest_logic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 221](Community_221.md) (2 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (79%)
+- INFERRED: 6 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

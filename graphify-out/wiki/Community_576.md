@@ -1,26 +1,26 @@
 # Community 576
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
-- **.Fresh()** (2 connections) — `tests/dsp56001_logic.cpp`
-- **d** (1 connections) — `tests/dsp56001_logic.cpp`
+- **retro_calendar_time** (4 connections) — `src/libretro/libretro.h`
+- **nsec** (1 connections) — `src/libretro/libretro.h`
+- **sec** (1 connections) — `src/libretro/libretro.h`
+- **utc_offset** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dsp56001_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

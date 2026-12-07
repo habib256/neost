@@ -1,32 +1,38 @@
 # Community 394
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
-- **w()** (4 connections) — `tools/make_respulse_test.py`
-- **dbra()** (3 connections) — `tools/make_respulse_test.py`
-- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
-- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
-- **l()** (2 connections) — `tools/make_respulse_test.py`
-- **label()** (2 connections) — `tools/make_respulse_test.py`
-- **wsum()** (2 connections) — `tools/make_respulse_test.py`
+- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **.load()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **.mix()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **string** (2 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
+- [Community 196](Community_196.md) (6 shared connections)
+- [Community 135](Community_135.md) (2 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_respulse_test.py`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 23 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

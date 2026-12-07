@@ -1,31 +1,26 @@
 # Community 563
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.attachUltraSatan()** (4 connections) — `src/io/Fdc.hpp`
-- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
-- **UltraSatan** (2 connections)
+- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
+- **click** (1 connections) — `src/android/AndroidMenu.hpp`
+- **label** (1 connections) — `src/android/AndroidMenu.hpp`
+- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/io/Fdc.hpp`
+- `src/android/AndroidMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (50%)
-- INFERRED: 4 (50%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

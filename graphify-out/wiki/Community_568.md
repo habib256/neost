@@ -4,23 +4,26 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.expect()** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **count** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (62%)
+- INFERRED: 3 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

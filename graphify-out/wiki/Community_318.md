@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Options** (18 connections) — `src/core/HeatMapView.hpp`
+- **Options** (17 connections) — `src/core/HeatMapView.hpp`
 - **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
 - **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
 - **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
@@ -24,8 +24,7 @@
 
 ## Relationships
 
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,7 +32,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

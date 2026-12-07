@@ -1,13 +1,12 @@
 # Community 232
 
-> 45 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **CLAUDE.md** (36 connections) — `CLAUDE.md`
 - **TODO.md** (28 connections) — `TODO.md`
 - **CHANGELOG.md** (21 connections) — `CHANGELOG.md`
-- **Dev** (17 connections)
 - **README.md** (16 connections) — `README.md`
 - **FALCON_BRINGUP.md** (15 connections) — `docs/FALCON_BRINGUP.md`
 - **TT_BRINGUP.md** (15 connections) — `docs/TT_BRINGUP.md`
@@ -16,6 +15,7 @@
 - **REFERENCE_LADDER.md** (12 connections) — `docs/REFERENCE_LADDER.md`
 - **CYCLE_ACCURACY.md** (11 connections) — `docs/CYCLE_ACCURACY.md`
 - **TEST_SOFTWARE.md** (10 connections) — `docs/TEST_SOFTWARE.md`
+- **DEV.md** (9 connections) — `DEV.md`
 - **CASE_STUDIES.md** (9 connections) — `docs/CASE_STUDIES.md`
 - **EXTENSIONS.md** (9 connections) — `docs/EXTENSIONS.md`
 - **FX68K_BENCH.md** (9 connections) — `docs/FX68K_BENCH.md`
@@ -29,27 +29,28 @@
 - **LIBRETRO.md** (6 connections) — `docs/LIBRETRO.md`
 - **STCPU_BENCH.md** (6 connections) — `docs/STCPU_BENCH.md`
 - **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
-- *... and 20 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 425](Community_425.md) (7 shared connections)
-- [Community 545](Community_545.md) (3 shared connections)
+- [Community 545](Community_545.md) (4 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
 - [Community 396](Community_396.md) (2 shared connections)
-- [Community 360](Community_360.md) (2 shared connections)
-- [Community 616](Community_616.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 411](Community_411.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 491](Community_491.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
 - [Community 154](Community_154.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `CLAUDE.md`
+- `DEV.md`
 - `README.md`
 - `TODO.md`
 - `docs/CASE_STUDIES.md`
@@ -67,11 +68,10 @@
 - `docs/HW_VALIDATION.md`
 - `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
-- `docs/KIOSK.md`
 
 ## Audit Trail
 
-- EXTRACTED: 210 (100%)
+- EXTRACTED: 200 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

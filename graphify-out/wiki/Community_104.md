@@ -1,46 +1,62 @@
 # Community 104
 
-> 20 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
+- **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
+- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
+- **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
+- **vector** (7 connections)
+- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
+- **DWORD** (6 connections) — `extern/lzma/7zTypes.h`
+- **InBuffer** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
+- **displayName()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
+- **size_t** (4 connections)
+- **Device** (4 connections)
+- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
+- **string** (3 connections)
+- **asoundlib** (3 connections)
+- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.readerLoop()** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.sortDevices()** (2 connections) — `src/audio/MidiInHost.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 190](Community_190.md) (3 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 220](Community_220.md) (17 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 300](Community_300.md) (3 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 416](Community_416.md) (2 shared connections)
+- [Community 126](Community_126.md) (2 shared connections)
+- [Community 408](Community_408.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `extern/lzma/7zTypes.h`
+- `src/audio/MidiInHost.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 93 (82%)
+- INFERRED: 20 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

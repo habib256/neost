@@ -1,65 +1,71 @@
 # Community 18
 
-> 34 nodes
+> 51 nodes
 
 ## Key Concepts
 
 - **MachineType** (79 connections) — `src/core/MachineType.hpp`
+- **machineIsSte()** (26 connections) — `src/core/MachineType.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
 - **TosInfo** (13 connections) — `src/core/TosChoice.hpp`
+- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
+- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
+- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
 - **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.quartzForRegion()** (7 connections) — `src/core/Machine.hpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
 - **tosRunsMachine()** (7 connections) — `src/core/TosChoice.cpp`
-- **mountCd()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
+- **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
 - **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
+- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
 - **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **tosAvailableFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (5 connections) — `CHANGELOG.md`
 - **system_error** (5 connections)
-- **machineIsMega()** (4 connections) — `src/core/MachineType.hpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
-- **.claimsRtc()** (2 connections) — `src/core/Bus.hpp`
-- **Inventaire des hypothèses ST dans le code (2026-11-10)** (2 connections) — `CHANGELOG.md`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
-- **Falcon** (1 connections) — `src/core/MachineType.hpp`
-- **MegaSt** (1 connections) — `src/core/MachineType.hpp`
-- *... and 9 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (19 shared connections)
-- [Community 187](Community_187.md) (10 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 57](Community_57.md) (6 shared connections)
-- [Community 62](Community_62.md) (5 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 161](Community_161.md) (4 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 186](Community_186.md) (3 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 41](Community_41.md) (22 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 57](Community_57.md) (11 shared connections)
+- [Community 550](Community_550.md) (9 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
+- [Community 160](Community_160.md) (7 shared connections)
+- [Community 187](Community_187.md) (6 shared connections)
+- [Community 402](Community_402.md) (5 shared connections)
+- [Community 396](Community_396.md) (4 shared connections)
+- [Community 321](Community_321.md) (4 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/android/AndroidRoms.hpp`
+- `docs/HYPOTHESES_ST.md`
+- `src/android/main_android.cpp`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
 - `src/core/TosChoice.cpp`
 - `src/core/TosChoice.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/gui/ConfigWindow.cpp`
 - `src/libretro/neost_libretro.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 124 (89%)
-- INFERRED: 16 (11%)
+- EXTRACTED: 160 (64%)
+- INFERRED: 91 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

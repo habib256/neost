@@ -1,69 +1,62 @@
 # Community 71
 
-> 33 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **.write8()** (23 connections) — `src/core/DmaSound.hpp`
-- **.read8()** (9 connections) — `src/core/DmaSound.hpp`
-- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
-- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.armFrameEnd()** (6 connections) — `src/core/DmaSound.hpp`
-- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
-- **.liveCounter()** (4 connections) — `src/core/DmaSound.hpp`
-- **testTtDmaSoundClock()** (4 connections) — `tests/tt_dmasound_clock_logic.cpp`
-- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
-- **.wrDmaSnd()** (3 connections) — `src/core/Bus.hpp`
-- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
-- **.decodeMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (3 connections) — `src/core/DmaSound.hpp`
-- **.reset()** (3 connections) — `src/io/Mfp.hpp`
-- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **P4 — Audio (registre-exactitude et chaîne STE)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Le compteur du son DMA** (3 connections) — `docs/STCPU_BENCH.md`
-- **.armFrameEnd()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
-- *... and 8 more nodes in this community*
+- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NBIT()** (18 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **ZERO()** (16 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **READ()** (11 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::execBitFieldEa()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::execMoveDisp()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (27 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 360](Community_360.md) (3 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 2](Community_2.md) (27 shared connections)
+- [Community 112](Community_112.md) (13 shared connections)
+- [Community 166](Community_166.md) (9 shared connections)
+- [Community 136](Community_136.md) (8 shared connections)
+- [Community 16](Community_16.md) (7 shared connections)
+- [Community 241](Community_241.md) (6 shared connections)
+- [Community 58](Community_58.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
+- [Community 129](Community_129.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
-- `docs/CYCLE_ACCURACY.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/STCPU_BENCH.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Mfp.hpp`
-- `tests/tt_dmasound_clock_logic.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (45%)
-- INFERRED: 60 (55%)
+- EXTRACTED: 147 (85%)
+- INFERRED: 26 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

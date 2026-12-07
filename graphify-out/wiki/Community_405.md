@@ -1,39 +1,39 @@
 # Community 405
 
-> 28 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **Regs030** (27 connections) — `src/core/Cpu68k.hpp`
-- **Regs030** (26 connections) — `src/core/Cpu68k.hpp`
 - **Cpu68k::regs030()** (2 connections) — `src/core/Cpu68k.cpp`
-- **caar** (2 connections) — `src/core/Cpu68k.hpp`
-- **cacr** (2 connections) — `src/core/Cpu68k.hpp`
-- **cpu030** (2 connections) — `src/core/Cpu68k.hpp`
-- **crp** (2 connections) — `src/core/Cpu68k.hpp`
-- **dfc** (2 connections) — `src/core/Cpu68k.hpp`
-- **fc** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpcr** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpiar** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpMantissa** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpSignExp** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpsr** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpu** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpu68881** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpValue** (2 connections) — `src/core/Cpu68k.hpp`
-- **isp** (2 connections) — `src/core/Cpu68k.hpp`
-- **mmuEnabled** (2 connections) — `src/core/Cpu68k.hpp`
-- **mmusr** (2 connections) — `src/core/Cpu68k.hpp`
-- **msp** (2 connections) — `src/core/Cpu68k.hpp`
-- **sfc** (2 connections) — `src/core/Cpu68k.hpp`
-- **srp** (2 connections) — `src/core/Cpu68k.hpp`
-- **tc** (2 connections) — `src/core/Cpu68k.hpp`
-- **tt0** (2 connections) — `src/core/Cpu68k.hpp`
-- *... and 3 more nodes in this community*
+- **caar** (1 connections) — `src/core/Cpu68k.hpp`
+- **cacr** (1 connections) — `src/core/Cpu68k.hpp`
+- **cpu030** (1 connections) — `src/core/Cpu68k.hpp`
+- **crp** (1 connections) — `src/core/Cpu68k.hpp`
+- **dfc** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpcr** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpiar** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpMantissa** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpSignExp** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpsr** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpu** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpu68881** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpValue** (1 connections) — `src/core/Cpu68k.hpp`
+- **isp** (1 connections) — `src/core/Cpu68k.hpp`
+- **mmuEnabled** (1 connections) — `src/core/Cpu68k.hpp`
+- **mmusr** (1 connections) — `src/core/Cpu68k.hpp`
+- **msp** (1 connections) — `src/core/Cpu68k.hpp`
+- **sfc** (1 connections) — `src/core/Cpu68k.hpp`
+- **srp** (1 connections) — `src/core/Cpu68k.hpp`
+- **tc** (1 connections) — `src/core/Cpu68k.hpp`
+- **tt0** (1 connections) — `src/core/Cpu68k.hpp`
+- **tt1** (1 connections) — `src/core/Cpu68k.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
@@ -42,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 54 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

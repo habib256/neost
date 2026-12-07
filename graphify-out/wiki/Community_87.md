@@ -1,18 +1,18 @@
 # Community 87
 
-> 57 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **Mt32Synth** (45 connections) — `src/audio/Mt32Synth.hpp`
+- **Mt32Synth** (41 connections) — `src/audio/Mt32Synth.hpp`
 - **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
 - **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
 - **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
 - **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
 - **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::available()** (4 connections) — `src/audio/Mt32Synth.cpp`
 - **.lastError()** (4 connections) — `src/audio/Mt32Synth.hpp`
 - **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
+- **.byteAt()** (3 connections) — `src/audio/Mt32Synth.hpp`
 - **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
 - **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
 - **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
@@ -27,19 +27,19 @@
 - **vector** (2 connections)
 - **ROMImage** (2 connections)
 - **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
 - **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- *... and 32 more nodes in this community*
+- **.close()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (7 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 128](Community_128.md) (3 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
+- [Community 214](Community_214.md) (9 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 135](Community_135.md) (2 shared connections)
 - [Community 359](Community_359.md) (2 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 87 (90%)
-- INFERRED: 10 (10%)
+- EXTRACTED: 80 (87%)
+- INFERRED: 12 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

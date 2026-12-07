@@ -1,6 +1,6 @@
 # Community 122
 
-> 31 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **seedCorpus()** (6 connections) — `tests/fuzz_diskimage.cpp`
 - **seedZip()** (6 connections) — `tests/fuzz_diskimage.cpp`
 - **writeBytes()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **DiskImageCodec.hpp** (6 connections) — `src/io/DiskImageCodec.hpp`
 - **deflateStored()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **formatStream()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **put16()** (5 connections) — `tests/fuzz_diskimage.cpp`
@@ -29,30 +28,28 @@
 - **fuzzArchive()** (3 connections) — `tests/fuzz_diskimage.cpp`
 - **fuzzIpf()** (3 connections) — `tests/fuzz_diskimage.cpp`
 - **wrBe32()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- *... and 6 more nodes in this community*
+- **rdBe32()** (2 connections) — `tests/fuzz_diskimage.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (7 shared connections)
-- [Community 62](Community_62.md) (6 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 190](Community_190.md) (3 shared connections)
+- [Community 135](Community_135.md) (7 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 359](Community_359.md) (4 shared connections)
+- [Community 201](Community_201.md) (3 shared connections)
 - [Community 376](Community_376.md) (2 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 - [Community 171](Community_171.md) (1 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/DiskImageCodec.hpp`
 - `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 109 (96%)
+- EXTRACTED: 104 (96%)
 - INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 

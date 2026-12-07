@@ -1,41 +1,43 @@
 # Community 235
 
-> 13 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
-- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
-- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
-- **.start()** (2 connections) — `src/audio/Audio.hpp`
-- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
-- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
-- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
-- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
-- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
-- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
-- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
-- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
+- **CompDiskCatalog** (23 connections) — `src/io/CompDisks.hpp`
+- **.size()** (5 connections) — `src/io/CompDisks.hpp`
+- **Key** (4 connections) — `src/io/CompDisks.hpp`
+- **string** (3 connections)
+- **size_t** (2 connections)
+- **unordered_map** (1 connections)
+- **vector** (1 connections)
+- **byNormalizedStem_** (1 connections) — `src/io/CompDisks.hpp`
+- **byNumber_** (1 connections) — `src/io/CompDisks.hpp`
+- **byStem_** (1 connections) — `src/io/CompDisks.hpp`
+- **entries_** (1 connections) — `src/io/CompDisks.hpp`
+- **fileKeys_** (1 connections) — `src/io/CompDisks.hpp`
+- **letters** (1 connections) — `src/io/CompDisks.hpp`
+- **number** (1 connections) — `src/io/CompDisks.hpp`
+- **lgdByPath_** (1 connections) — `src/io/CompDisks.hpp`
+- **teamKeys_** (1 connections) — `src/io/CompDisks.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 303](Community_303.md) (7 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 11](Community_11.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `packaging/raspberry/README.md`
-- `src/audio/Audio.hpp`
+- `src/io/CompDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 29 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

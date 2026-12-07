@@ -1,70 +1,66 @@
 # Community 491
 
-> 36 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **Scu** (17 connections) — `src/io/Scu.hpp`
-- **.runDma()** (14 connections) — `src/io/TtScsi.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
+- **Architecture** (8 connections) — `DEV.md`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
 - **1. Feuille de route du TT030** (6 connections) — `TODO.md`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
 - **.wrScu()** (4 connections) — `src/core/Bus.hpp`
 - **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
-- **Bus** (4 connections)
 - **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
-- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
-- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaBytesLeft()** (2 connections) — `src/io/Ncr5380.hpp`
-- **.dmaIn()** (2 connections) — `src/io/Ncr5380.hpp`
-- **.endOfProcess()** (2 connections) — `src/io/Ncr5380.hpp`
+- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
+- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.read8()** (3 connections) — `src/io/Scu.hpp`
+- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
 - **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
 - **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- *... and 11 more nodes in this community*
+- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **gpr1** (1 connections) — `src/io/Scu.hpp`
+- **gpr2** (1 connections) — `src/io/Scu.hpp`
+- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
+- **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (10 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 571](Community_571.md) (5 shared connections)
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 185](Community_185.md) (2 shared connections)
-- [Community 124](Community_124.md) (2 shared connections)
-- [Community 180](Community_180.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 194](Community_194.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 135](Community_135.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `DEV.md`
 - `TODO.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Bus.cpp`
+- `docs/HATARI_MAPPING.md`
 - `src/core/Bus.hpp`
+- `src/core/MmuGlue.hpp`
 - `src/io/GemdosHd.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ncr5380.hpp`
 - `src/io/Scu.hpp`
-- `src/io/TtRtc.cpp`
-- `src/io/TtScsi.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (50%)
-- INFERRED: 52 (50%)
+- EXTRACTED: 57 (66%)
+- INFERRED: 29 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

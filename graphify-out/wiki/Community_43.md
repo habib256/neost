@@ -1,6 +1,6 @@
 # Community 43
 
-> 68 nodes
+> 66 nodes
 
 ## Key Concepts
 
@@ -8,10 +8,8 @@
 - **CrtParams** (22 connections) — `src/gui/CrtParams.h`
 - **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
 - **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
 - **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
 - **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
-- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
@@ -29,17 +27,19 @@
 - **fbo** (1 connections) — `src/gui/CrtEffectStack.h`
 - **firstFrame** (1 connections) — `src/gui/CrtEffectStack.h`
 - **initialized** (1 connections) — `src/gui/CrtEffectStack.h`
-- *... and 43 more nodes in this community*
+- **outH** (1 connections) — `src/gui/CrtEffectStack.h`
+- **outputTex** (1 connections) — `src/gui/CrtEffectStack.h`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
 - [Community 550](Community_550.md) (5 shared connections)
-- [Community 283](Community_283.md) (5 shared connections)
+- [Community 283](Community_283.md) (4 shared connections)
 - [Community 177](Community_177.md) (3 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
-- [Community 270](Community_270.md) (2 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 - [Community 79](Community_79.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
 
@@ -51,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (86%)
-- INFERRED: 13 (14%)
+- EXTRACTED: 81 (89%)
+- INFERRED: 10 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

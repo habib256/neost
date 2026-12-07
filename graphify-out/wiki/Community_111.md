@@ -1,60 +1,55 @@
 # Community 111
 
-> 26 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (5 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 1 more nodes in this community*
+- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
+- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
+- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
+- **.send()** (4 connections) — `tests/selftest_logic.cpp`
+- **Scheduler** (4 connections)
+- **Bus** (3 connections)
+- **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
+- **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
+- **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
+- **Mfp** (2 connections)
+- **initializer_list** (1 connections)
+- **blit** (1 connections) — `tests/selftest_logic.cpp`
+- **bus** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **Blitter** (1 connections)
+- **Fdc** (1 connections)
+- **Ikbd** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/selftest_logic.cpp`
+- **fdc** (1 connections) — `tests/selftest_logic.cpp`
+- **mfp** (1 connections) — `tests/selftest_logic.cpp`
+- **psg** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (25 shared connections)
-- [Community 299](Community_299.md) (8 shared connections)
-- [Community 291](Community_291.md) (5 shared connections)
-- [Community 354](Community_354.md) (5 shared connections)
-- [Community 101](Community_101.md) (4 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 212](Community_212.md) (2 shared connections)
-- [Community 461](Community_461.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [Community 176](Community_176.md) (4 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (72%)
-- INFERRED: 36 (28%)
+- EXTRACTED: 42 (88%)
+- INFERRED: 6 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

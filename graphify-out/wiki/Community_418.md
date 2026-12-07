@@ -4,42 +4,35 @@
 
 ## Key Concepts
 
-- **.armAudioClocks()** (7 connections) — `src/core/Machine.hpp`
-- **testTtAudioLevel()** (7 connections) — `tests/tt_audio_level_logic.cpp`
-- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
-- **.setCycleClock()** (5 connections) — `src/core/DmaSound.hpp`
-- **.setCycleClock()** (4 connections) — `src/core/YM2149.hpp`
-- **function** (2 connections)
-- **cycle** (1 connections) — `src/core/YM2149.hpp`
-- **reg** (1 connections) — `src/core/YM2149.hpp`
-- **val** (1 connections) — `src/core/YM2149.hpp`
+- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **main()** (3 connections) — `tests/android_menu_preview.cpp`
+- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
+- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
+- **string** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 168](Community_168.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `tests/tt_audio_level_logic.cpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (48%)
-- INFERRED: 13 (52%)
+- EXTRACTED: 17 (77%)
+- INFERRED: 5 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

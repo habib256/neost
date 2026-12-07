@@ -1,35 +1,36 @@
 # Community 410
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
-- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
-- **displaySize()** (4 connections) — `src/web/main_web.cpp`
-- **syncCanvasSize()** (4 connections) — `src/web/main_web.cpp`
-- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
-- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_fullscreen()** (3 connections) — `src/web/main_web.cpp`
-- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
-- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
+- **Profile** (18 connections) — `src/libretro/InputMap.cpp`
+- **binds** (1 connections) — `src/libretro/InputMap.cpp`
+- **crcs** (1 connections) — `src/libretro/InputMap.cpp`
+- **device** (1 connections) — `src/libretro/InputMap.cpp`
+- **hasDevice** (1 connections) — `src/libretro/InputMap.cpp`
+- **labels** (1 connections) — `src/libretro/InputMap.cpp`
+- **names** (1 connections) — `src/libretro/InputMap.cpp`
+- **ports** (1 connections) — `src/libretro/InputMap.cpp`
+- **routes** (1 connections) — `src/libretro/InputMap.cpp`
+- **title** (1 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 283](Community_283.md) (4 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 294](Community_294.md) (3 shared connections)
+- [Community 425](Community_425.md) (3 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
+- [Community 432](Community_432.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (78%)
-- INFERRED: 6 (22%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

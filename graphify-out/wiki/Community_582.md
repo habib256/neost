@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **count** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **retro_vr_eye_state** (4 connections) — `src/libretro/libretro.h`
+- **fov_tan** (1 connections) — `src/libretro/libretro.h`
+- **orientation** (1 connections) — `src/libretro/libretro.h`
+- **position** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_timing_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

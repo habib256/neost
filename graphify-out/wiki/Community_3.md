@@ -1,78 +1,78 @@
 # Community 3
 
-> 190 nodes
+> 236 nodes
 
 ## Key Concepts
 
 - **struct** (204 connections)
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
+- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
 - **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
 - **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
 - **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.alu()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
 - **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
+- **.to_htx()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
 - **make_cycle_bench.py** (10 connections) — `tools/make_cycle_bench.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **main()** (8 connections) — `tools/run_netusbee_boot.py`
-- **appimage_ls.py** (8 connections) — `tools/appimage_ls.py`
-- **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
-- *... and 165 more nodes in this community*
+- *... and 211 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (51 shared connections)
-- [Community 24](Community_24.md) (47 shared connections)
-- [Community 333](Community_333.md) (29 shared connections)
-- [Community 204](Community_204.md) (18 shared connections)
-- [Community 47](Community_47.md) (10 shared connections)
-- [Community 30](Community_30.md) (8 shared connections)
-- [Community 226](Community_226.md) (7 shared connections)
+- [Community 350](Community_350.md) (29 shared connections)
+- [Community 51](Community_51.md) (25 shared connections)
+- [Community 30](Community_30.md) (25 shared connections)
+- [Community 471](Community_471.md) (19 shared connections)
+- [Community 47](Community_47.md) (19 shared connections)
+- [Community 226](Community_226.md) (15 shared connections)
+- [Community 204](Community_204.md) (13 shared connections)
+- [Community 207](Community_207.md) (10 shared connections)
+- [Community 34](Community_34.md) (9 shared connections)
+- [Community 39](Community_39.md) (9 shared connections)
+- [Community 108](Community_108.md) (7 shared connections)
 - [Community 149](Community_149.md) (7 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 34](Community_34.md) (6 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 207](Community_207.md) (4 shared connections)
 
 ## Source Files
 
 - `tools/appimage_ls.py`
-- `tools/check_disk_assets.py`
-- `tools/check_server_media.py`
 - `tools/fix_short_reloc.py`
+- `tools/make_blankline_test.py`
 - `tools/make_blitter_test.py`
 - `tools/make_cycle_bench.py`
 - `tools/make_digidrum_test.py`
 - `tools/make_dmasnd_poll_test.py`
 - `tools/make_dmasnd_test.py`
 - `tools/make_floppy.py`
-- `tools/make_gemdos_irq_test.py`
+- `tools/make_freqswitch_test.py`
 - `tools/make_mfp_iack_probe.py`
 - `tools/make_mfp_poll_test.py`
 - `tools/make_net_test.py`
 - `tools/make_netusbee_test.py`
+- `tools/make_overscan_lr.py`
 - `tools/make_overscan_test.py`
+- `tools/make_poll_entry_test.py`
+- `tools/make_poll_test.py`
 - `tools/make_reloc_probe.py`
-- `tools/make_scroll_test.py`
-- `tools/make_spec512_view.py`
-- `tools/make_sting_test.py`
+- `tools/make_respulse_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 563 (94%)
-- INFERRED: 39 (6%)
+- EXTRACTED: 612 (80%)
+- INFERRED: 151 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

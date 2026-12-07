@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **.initDrives()** (12 connections) — `src/io/GemdosHd.hpp`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (9 connections) — `CHANGELOG.md`
+- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
 - **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
 - **GemdosHd::unmount()** (7 connections) — `src/io/GemdosHd.cpp`
 - **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
@@ -26,14 +26,14 @@
 
 ## Relationships
 
+- [Community 36](Community_36.md) (14 shared connections)
 - [Community 17](Community_17.md) (8 shared connections)
-- [Community 118](Community_118.md) (8 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
 - [Community 230](Community_230.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
 - [Community 402](Community_402.md) (2 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 204](Community_204.md) (1 shared connections)
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 40 (62%)
-- INFERRED: 24 (38%)
+- EXTRACTED: 40 (60%)
+- INFERRED: 27 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

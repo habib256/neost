@@ -1,61 +1,64 @@
 # Community 79
 
-> 29 nodes
+> 49 nodes
 
 ## Key Concepts
 
+- **La carte, point par point** (22 connections) — `docs/LIBRETRO.md`
 - **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **FramingLatch** (15 connections) — `src/core/Framing.hpp`
-- **Règles de l'adaptateur** (8 connections) — `docs/LIBRETRO.md`
+- **FramingLatch** (14 connections) — `src/core/Framing.hpp`
+- **Règles de l'adaptateur** (10 connections) — `docs/LIBRETRO.md`
+- **.armAudioClocks()** (9 connections) — `src/core/Machine.hpp`
+- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
 - **Av** (6 connections) — `src/core/Pacing.hpp`
 - **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
 - **Change** (4 connections) — `src/core/Pacing.hpp`
+- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Principe** (4 connections) — `docs/LIBRETRO.md`
 - **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
+- **.freezeHostClocks()** (3 connections) — `src/core/Machine.hpp`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
 - **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
 - **.same()** (3 connections) — `src/core/Pacing.hpp`
+- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **.reset()** (2 connections) — `src/core/Framing.hpp`
 - **.announced()** (2 connections) — `src/core/Pacing.hpp`
-- **.reset()** (1 connections) — `src/core/Pacing.hpp`
-- **latchBot** (1 connections) — `src/core/Framing.hpp`
-- **latchTop** (1 connections) — `src/core/Framing.hpp`
-- **latchWide** (1 connections) — `src/core/Framing.hpp`
-- **openStreak** (1 connections) — `src/core/Framing.hpp`
-- **overscanLatch** (1 connections) — `src/core/Framing.hpp`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
-- **height** (1 connections) — `src/core/Pacing.hpp`
-- **width** (1 connections) — `src/core/Pacing.hpp`
-- **candidate_** (1 connections) — `src/core/Pacing.hpp`
-- **Geometry** (1 connections) — `src/core/Pacing.hpp`
-- **None** (1 connections) — `src/core/Pacing.hpp`
-- **Timing** (1 connections) — `src/core/Pacing.hpp`
-- *... and 4 more nodes in this community*
+- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 168](Community_168.md) (3 shared connections)
+- [Community 54](Community_54.md) (10 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 187](Community_187.md) (6 shared connections)
+- [Community 283](Community_283.md) (3 shared connections)
 - [Community 560](Community_560.md) (3 shared connections)
 - [Community 239](Community_239.md) (2 shared connections)
-- [Community 283](Community_283.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 168](Community_168.md) (2 shared connections)
+- [Community 155](Community_155.md) (2 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 632](Community_632.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/LIBRETRO.md`
 - `src/core/Framing.hpp`
+- `src/core/Machine.hpp`
 - `src/core/Pacing.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (67%)
-- INFERRED: 18 (33%)
+- EXTRACTED: 71 (57%)
+- INFERRED: 53 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

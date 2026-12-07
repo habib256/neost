@@ -1,24 +1,11 @@
 # Community 316
 
-> 34 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **Frame** (23 connections) — `src/core/Videl.hpp`
+- **Frame** (22 connections) — `src/core/Videl.hpp`
 - **Layout** (15 connections) — `src/core/Videl.hpp`
-- **Layout** (15 connections) — `src/core/Videl.hpp`
-- **bottom** (2 connections) — `src/core/Videl.hpp`
-- **bpp** (2 connections) — `src/core/Videl.hpp`
-- **dbl** (2 connections) — `src/core/Videl.hpp`
-- **height** (2 connections) — `src/core/Videl.hpp`
-- **interlace** (2 connections) — `src/core/Videl.hpp`
-- **left** (2 connections) — `src/core/Videl.hpp`
-- **right** (2 connections) — `src/core/Videl.hpp`
-- **top** (2 connections) — `src/core/Videl.hpp`
-- **valid** (2 connections) — `src/core/Videl.hpp`
-- **width** (2 connections) — `src/core/Videl.hpp`
-- **xsize** (2 connections) — `src/core/Videl.hpp`
-- **ysize** (2 connections) — `src/core/Videl.hpp`
 - **advance** (1 connections) — `src/core/Videl.hpp`
 - **base** (1 connections) — `src/core/Videl.hpp`
 - **busHz** (1 connections) — `src/core/Videl.hpp`
@@ -29,13 +16,26 @@
 - **prefetch** (1 connections) — `src/core/Videl.hpp`
 - **refClk25** (1 connections) — `src/core/Videl.hpp`
 - **refCpp** (1 connections) — `src/core/Videl.hpp`
-- *... and 9 more nodes in this community*
+- **refMargin** (1 connections) — `src/core/Videl.hpp`
+- **refStart** (1 connections) — `src/core/Videl.hpp`
+- **scroll** (1 connections) — `src/core/Videl.hpp`
+- **stride** (1 connections) — `src/core/Videl.hpp`
+- **timing** (1 connections) — `src/core/Videl.hpp`
+- **vbb** (1 connections) — `src/core/Videl.hpp`
+- **vbe** (1 connections) — `src/core/Videl.hpp`
+- **vdb** (1 connections) — `src/core/Videl.hpp`
+- **vde** (1 connections) — `src/core/Videl.hpp`
+- **bottom** (1 connections) — `src/core/Videl.hpp`
+- **bpp** (1 connections) — `src/core/Videl.hpp`
+- **dbl** (1 connections) — `src/core/Videl.hpp`
+- **height** (1 connections) — `src/core/Videl.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (3 shared connections)
-- [Community 155](Community_155.md) (2 shared connections)
+- [Community 162](Community_162.md) (2 shared connections)
 - [Community 205](Community_205.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (100%)
+- EXTRACTED: 36 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

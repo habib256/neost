@@ -1,72 +1,45 @@
 # Community 571
 
-> 76 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **consumeMediaRequests()** (49 connections) — `src/gui/AppLoop.cpp`
-- **TtScsi** (38 connections) — `src/io/TtScsi.hpp`
-- **.mount()** (14 connections) — `src/io/FalconIde.hpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **string** (12 connections)
-- **.resolvePath()** (11 connections) — `src/gui/App.hpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **consumeStorageRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
-- **.mount()** (10 connections) — `src/io/TtScsi.hpp`
-- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
-- **.changeScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.setByteOrder()** (7 connections) — `src/io/FalconIde.hpp`
-- **.cdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **.replaceAcsiImage()** (7 connections) — `src/io/Fdc.hpp`
-- **.connectScsiCdRom()** (7 connections) — `src/core/Machine.hpp`
-- *... and 51 more nodes in this community*
+- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
+- **Bus** (4 connections)
+- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (30 shared connections)
-- [Community 85](Community_85.md) (23 shared connections)
-- [Community 41](Community_41.md) (17 shared connections)
-- [Community 174](Community_174.md) (16 shared connections)
-- [Community 214](Community_214.md) (16 shared connections)
-- [Community 548](Community_548.md) (12 shared connections)
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 103](Community_103.md) (7 shared connections)
-- [Community 172](Community_172.md) (6 shared connections)
-- [Community 68](Community_68.md) (6 shared connections)
-- [Community 491](Community_491.md) (5 shared connections)
-- [Community 1](Community_1.md) (5 shared connections)
+- [Community 172](Community_172.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 135](Community_135.md) (3 shared connections)
+- [Community 185](Community_185.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.hpp`
 - `src/io/TtScsi.hpp`
-- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 154 (47%)
-- INFERRED: 177 (53%)
+- EXTRACTED: 22 (47%)
+- INFERRED: 25 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,13 +1,12 @@
 # Bus
 
-> God node · 316 connections · `src/core/Bus.hpp`
+> God node · 304 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
 ## Connections by Relation
 
 ### contains
-- Bus.hpp `EXTRACTED`
 - Bus.hpp `EXTRACTED`
 - MmioSlot `EXTRACTED`
 - IoBlock `EXTRACTED`
@@ -43,34 +42,35 @@
 - .write32() `EXTRACTED`
 - .write8() `EXTRACTED`
 - .read8() `EXTRACTED`
+- .read16() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
-- .read16() `EXTRACTED`
 - .videl() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
-- .wide32() `EXTRACTED`
 - .busFault() `EXTRACTED`
-- .mmioWrite8() `EXTRACTED`
+- .wide32() `EXTRACTED`
+- .read32() `EXTRACTED`
 - .dmaWrite8() `EXTRACTED`
+- .mmioWrite8() `EXTRACTED`
+- .ttRtc() `EXTRACTED`
+- .dmaRead8() `EXTRACTED`
 - .peek8() `EXTRACTED`
 - Bus::peripheralReset() `EXTRACTED`
 - .serialize() `EXTRACTED`
 - .loadTosImage() `EXTRACTED`
-- .dmaRead8() `EXTRACTED`
-- .ttRtc() `EXTRACTED`
-- .read32() `EXTRACTED`
-- *…and 178 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 166 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - main() `EXTRACTED`
 - MachineType `EXTRACTED`
 - .serializeState() `INFERRED`
-- TtRtc `EXTRACTED`
+- testTosImageLoad() `INFERRED`
 - Fpu `EXTRACTED`
 - StePads `EXTRACTED`
-- .hardReset() `INFERRED`
-- .reconfigure() `INFERRED`
 - .reset() `INFERRED`
+- .hardReset() `INFERRED`
+- TtRtc `EXTRACTED`
+- .reconfigure() `INFERRED`
 - FalconNvram `EXTRACTED`
 - TtScsi `EXTRACTED`
 - testMmuMapping() `INFERRED`
@@ -81,8 +81,7 @@
 - namedRanges() `INFERRED`
 - CartDevice `EXTRACTED`
 - machineSummary() `INFERRED`
-- MmuGlue `EXTRACTED`
-- *…and 26 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 27 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

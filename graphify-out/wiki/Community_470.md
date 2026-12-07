@@ -1,27 +1,29 @@
 # Community 470
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Discipline de release — NeoST** (6 connections) — `docs/RELEASE.md`
-- **Ce que la machine vérifie déjà** (1 connections) — `docs/RELEASE.md`
-- **Ce qui BLOQUE encore une release publique** (1 connections) — `docs/RELEASE.md`
-- **Dossiers des versions passées** (1 connections) — `docs/RELEASE.md`
-- **La procédure** (1 connections) — `docs/RELEASE.md`
-- **Pourquoi ce fichier** (1 connections) — `docs/RELEASE.md`
+- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
+- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
+- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
+- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/RELEASE.md`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

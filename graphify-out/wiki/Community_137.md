@@ -1,6 +1,6 @@
 # Community 137
 
-> 23 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
 - **.lineIsFrame()** (6 connections) — `src/core/Videl.hpp`
 - **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (5 connections) — `src/core/Videl.hpp`
 - **VIDEL** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **.linePixel()** (3 connections) — `src/core/Videl.hpp`
 - **.linePixels()** (2 connections) — `src/core/Videl.hpp`
@@ -30,13 +31,13 @@
 
 ## Relationships
 
-- [Community 183](Community_183.md) (14 shared connections)
-- [Community 162](Community_162.md) (7 shared connections)
-- [Community 155](Community_155.md) (3 shared connections)
+- [Community 183](Community_183.md) (13 shared connections)
+- [Community 162](Community_162.md) (8 shared connections)
+- [Community 155](Community_155.md) (4 shared connections)
+- [Community 205](Community_205.md) (3 shared connections)
 - [Community 113](Community_113.md) (1 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
 - [Community 179](Community_179.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 38 (70%)
-- INFERRED: 16 (30%)
+- EXTRACTED: 41 (71%)
+- INFERRED: 17 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

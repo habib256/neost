@@ -1,36 +1,28 @@
 # Community 504
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
-- **.setEnabled()** (3 connections) — `src/io/Ne2000.hpp`
-- **.irqAsserted()** (2 connections) — `src/io/Ne2000.hpp`
+- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
+- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 89](Community_89.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Ne2000.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (35%)
-- INFERRED: 13 (65%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,15 +1,14 @@
 # Community 510
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_power_state** (6 connections) — `src/libretro/libretro.h`
-- **RETRO_POWERSTATE_CHARGED** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_POWERSTATE_CHARGING** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_POWERSTATE_DISCHARGING** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_POWERSTATE_PLUGGED_IN** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_POWERSTATE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
+- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_callback_t** (1 connections)
+- **retro_audio_set_state_callback_t** (1 connections)
+- **callback** (1 connections) — `src/libretro/libretro.h`
+- **set_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
@@ -21,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

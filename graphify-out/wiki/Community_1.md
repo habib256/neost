@@ -1,62 +1,60 @@
 # Community 1
 
-> 223 nodes
+> 216 nodes
 
 ## Key Concepts
 
-- **App** (279 connections) — `src/gui/App.hpp`
-- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
+- **App** (263 connections) — `src/gui/App.hpp`
 - **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **.setFpu68881()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.setFpuPresent()** (3 connections) — `src/core/Bus.hpp`
-- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
-- **.applyConfig()** (1 connections) — `src/gui/App.hpp`
+- **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
+- **Audio** (2 connections) — `src/gui/App.hpp`
+- **DriveSound** (2 connections) — `src/gui/App.hpp`
+- **GLFWwindow** (2 connections) — `src/gui/App.hpp`
+- **GlScreen** (2 connections) — `src/gui/App.hpp`
+- **GmSynth** (2 connections) — `src/gui/App.hpp`
+- **HayesModem** (2 connections) — `src/gui/App.hpp`
+- **Ikbd** (2 connections) — `src/gui/App.hpp`
+- **Machine** (2 connections) — `src/gui/App.hpp`
+- **MidiInHost** (2 connections) — `src/gui/App.hpp`
+- **MidiOutHost** (2 connections) — `src/gui/App.hpp`
+- **MidiRing** (2 connections) — `src/gui/App.hpp`
+- **Mt32Synth** (2 connections) — `src/gui/App.hpp`
+- **NatBackend** (2 connections) — `src/gui/App.hpp`
+- **NetBackendNull** (2 connections) — `src/gui/App.hpp`
+- **Et les trois avertissements que personne ne voyait plus** (2 connections) — `CHANGELOG.md`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
-- **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
-- **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
 - **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
 - **.falconIdeApply()** (1 connections) — `src/gui/App.hpp`
-- **.falconIdeApply()** (1 connections) — `src/gui/App.hpp`
-- **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
 - **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
 - **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
-- **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
 - **.midiInApply()** (1 connections) — `src/gui/App.hpp`
-- **.midiInApply()** (1 connections) — `src/gui/App.hpp`
-- **.midiLearnUids()** (1 connections) — `src/gui/App.hpp`
-- **.midiLearnUids()** (1 connections) — `src/gui/App.hpp`
-- **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
-- **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
-- **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 198 more nodes in this community*
+- *... and 191 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (18 shared connections)
-- [Community 214](Community_214.md) (11 shared connections)
-- [Community 8](Community_8.md) (8 shared connections)
-- [Community 41](Community_41.md) (5 shared connections)
-- [Community 571](Community_571.md) (5 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 214](Community_214.md) (15 shared connections)
+- [Community 550](Community_550.md) (15 shared connections)
+- [Community 41](Community_41.md) (14 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
 - [Community 101](Community_101.md) (2 shared connections)
+- [Community 21](Community_21.md) (2 shared connections)
 - [Community 43](Community_43.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 90](Community_90.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/gui/App.cpp`
+- `CHANGELOG.md`
 - `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 277 (94%)
-- INFERRED: 18 (6%)
+- EXTRACTED: 270 (95%)
+- INFERRED: 14 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

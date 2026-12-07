@@ -1,45 +1,29 @@
 # Community 449
 
-> 13 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.runTo()** (11 connections) — `src/core/Crossbar.hpp`
-- **Domain** (10 connections) — `src/core/Crossbar.hpp`
-- **.slotDate()** (5 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::nextEvent()** (3 connections) — `src/core/Crossbar.cpp`
-- **.run()** (2 connections) — `tests/crossbar_logic.cpp`
-- **clock** (1 connections) — `src/core/Crossbar.hpp`
-- **den** (1 connections) — `src/core/Crossbar.hpp`
-- **epoch** (1 connections) — `src/core/Crossbar.hpp`
-- **n** (1 connections) — `src/core/Crossbar.hpp`
-- **num** (1 connections) — `src/core/Crossbar.hpp`
-- **slot** (1 connections) — `src/core/Crossbar.hpp`
-- **ticks** (1 connections) — `src/core/Crossbar.hpp`
-- **words** (1 connections) — `src/core/Crossbar.hpp`
+- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
+- **CPpmd7_Context_Ref** (1 connections)
+- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
+- **UInt16** (1 connections)
 
 ## Relationships
 
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
-- [Community 448](Community_448.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `tests/crossbar_logic.cpp`
+- `extern/lzma/Ppmd7.h`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (67%)
-- INFERRED: 9 (33%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

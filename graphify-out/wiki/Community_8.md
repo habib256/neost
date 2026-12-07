@@ -1,69 +1,59 @@
 # Community 8
 
-> 50 nodes
+> 72 nodes
 
 ## Key Concepts
 
-- **.mouseEvent()** (20 connections) — `src/core/Machine.hpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
-- **InputCallbacks.cpp** (20 connections) — `src/gui/InputCallbacks.cpp`
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **.keyEvent()** (15 connections) — `src/core/Machine.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **.desktopMouseMove()** (9 connections) — `src/core/Machine.hpp`
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **App::toggleFullscreen()** (7 connections) — `src/gui/App.cpp`
-- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
-- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- *... and 25 more nodes in this community*
+- **write_prg()** (75 connections) — `tools/run_libretro.py`
+- **write_floppy()** (39 connections) — `tools/run_libretro.py`
+- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
+- **setup()** (4 connections) — `tools/run_libretro.py`
+- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
+- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (27 shared connections)
-- [Community 550](Community_550.md) (17 shared connections)
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 1](Community_1.md) (8 shared connections)
-- [Community 40](Community_40.md) (8 shared connections)
-- [Community 41](Community_41.md) (7 shared connections)
-- [Community 101](Community_101.md) (7 shared connections)
-- [Community 45](Community_45.md) (7 shared connections)
-- [Community 150](Community_150.md) (5 shared connections)
-- [Community 93](Community_93.md) (5 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 504](Community_504.md) (4 shared connections)
+- [Community 247](Community_247.md) (65 shared connections)
+- [Community 69](Community_69.md) (14 shared connections)
+- [Community 471](Community_471.md) (10 shared connections)
+- [Community 34](Community_34.md) (8 shared connections)
+- [Community 61](Community_61.md) (7 shared connections)
+- [Community 48](Community_48.md) (6 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Ne2000.hpp`
-- `src/util/DesktopPointer.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 115 (42%)
-- INFERRED: 162 (58%)
+- EXTRACTED: 224 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

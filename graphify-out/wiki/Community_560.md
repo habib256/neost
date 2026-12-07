@@ -1,70 +1,63 @@
 # Community 560
 
-> 38 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
 - **retro_serialize()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
-- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
-- **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
-- **retro_serialize_size()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
 - **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
 - **Mesures : coût d'un état face à une trame** (7 connections) — `docs/LIBRETRO.md`
-- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
+- **Face à hatariB (2026-12-03)** (6 connections) — `docs/LIBRETRO.md`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
 - **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
-- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
-- **.desktopMousePosition()** (4 connections) — `src/core/Machine.hpp`
-- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
-- **.setForceWriteProtect()** (4 connections) — `src/io/Fdc.hpp`
 - **put32le()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **Face à hatariB (2026-12-03)** (4 connections) — `docs/LIBRETRO.md`
+- **string** (4 connections)
 - **Cœur libretro** (4 connections) — `TODO.md`
-- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
 - **writeAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **writeHostBlock()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-26 — Libretro : le disque dur dans l'état** (3 connections) — `CHANGELOG.md`
-- **2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders** (3 connections) — `CHANGELOG.md`
-- **1. Masques d'adresse 24 bits** (3 connections) — `docs/HYPOTHESES_ST.md`
-- **.voidWrites()** (2 connections) — `src/core/Bus.hpp`
-- *... and 13 more nodes in this community*
+- **diskCount()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **Bureau sur Mega STE, TT et Falcon** (1 connections) — `docs/LIBRETRO.md`
+- **Configuration matérielle par liste** (1 connections) — `docs/LIBRETRO.md`
+- **Jeu actif sur STE** (1 connections) — `docs/LIBRETRO.md`
+- **Mesure avec réglages rapprochés (2026-12-07)** (1 connections) — `docs/LIBRETRO.md`
+- **Mesure sur Atari ST** (1 connections) — `docs/LIBRETRO.md`
+- **Nouveau relevé au bureau GEM** (1 connections) — `docs/LIBRETRO.md`
+- **Récupération après arrêt du CPU** (1 connections) — `docs/LIBRETRO.md`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (9 shared connections)
-- [Community 187](Community_187.md) (8 shared connections)
-- [Community 117](Community_117.md) (4 shared connections)
-- [Community 168](Community_168.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 103](Community_103.md) (3 shared connections)
+- [Community 187](Community_187.md) (6 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
 - [Community 79](Community_79.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 462](Community_462.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 168](Community_168.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `TODO.md`
-- `docs/HYPOTHESES_ST.md`
 - `docs/LIBRETRO.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (48%)
-- INFERRED: 60 (52%)
+- EXTRACTED: 43 (67%)
+- INFERRED: 21 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

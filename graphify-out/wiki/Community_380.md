@@ -1,6 +1,6 @@
 # Community 380
 
-> 28 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -25,11 +25,11 @@
 - **.close()** (4 connections) — `tests/gemdos_names_logic.cpp`
 - **.trip()** (4 connections) — `tests/gemdos_names_logic.cpp`
 - **contents()** (4 connections) — `tests/gemdos_names_logic.cpp`
+- **path** (2 connections)
 - **initializer_list** (1 connections)
 - **unique_ptr** (1 connections)
 - **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- *... and 3 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
@@ -37,8 +37,7 @@
 - [Community 359](Community_359.md) (3 shared connections)
 - [Community 402](Community_402.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 94 (90%)
+- EXTRACTED: 95 (90%)
 - INFERRED: 11 (10%)
 - AMBIGUOUS: 0 (0%)
 
