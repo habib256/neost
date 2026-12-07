@@ -740,14 +740,11 @@ static void drawMenuBar(App& A, Frame& F) {
         if (ImGui::BeginMenu("Machine")) {
             if (ImGui::MenuItem(A.dbgPaused ? ICON_FA_PLAY " Resume" : ICON_FA_PAUSE " Pause", "Ctrl+Alt+P"))
                 toggleDesktopPause(A);
-            if (ImGui::MenuItem(ICON_FA_STEP_FORWARD " Step instruction", "Ctrl+Alt+N", false, A.dbgPaused))
-                A.dbgStepInstr = true;
-            if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
             if (ImGui::MenuItem(ICON_FA_REDO " Rewind", "Ctrl+Alt+R", false, A.rewind.count() > 0))
                 A.rewindReq = true;
             ImGui::Separator();
-            if (ImGui::MenuItem(ICON_FA_REDO " Reset")) reqReset = true;
-            if (ImGui::MenuItem(ICON_FA_POWER_OFF " Cold reset (clear RAM)"))
+            if (ImGui::MenuItem(ICON_FA_REDO " Warm reset (keep RAM)")) reqReset = true;
+            if (ImGui::MenuItem(ICON_FA_POWER_OFF " Hard reset (cold boot, clear RAM)"))
                 reqHardReset = F.userHardReset = true;
             ImGui::Separator();
             settings("Model...", kCfgMachine);
@@ -847,6 +844,19 @@ static void drawMenuBar(App& A, Frame& F) {
 #endif
             ImGui::EndMenu();
         }
+        if (ImGui::BeginMenu("Tools")) {
+            ImGui::MenuItem(ICON_FA_BUG " Debugger", nullptr, &A.showDbg);
+            if (ImGui::MenuItem(ICON_FA_STEP_FORWARD " Step instruction", "Ctrl+Alt+N", false, A.dbgPaused))
+                A.dbgStepInstr = true;
+            if (ImGui::MenuItem("Step frame", nullptr, false, A.dbgPaused)) A.dbgStepFrame = true;
+            ImGui::Separator();
+            ImGui::MenuItem(ICON_FA_MICROCHIP " CPU registers", nullptr, &A.showCpu);
+            ImGui::MenuItem(ICON_FA_MEMORY " Memory", nullptr, &A.showHex);
+            ImGui::MenuItem(ICON_FA_PALETTE " Bitmap", nullptr, &A.showBitmap);
+            ImGui::MenuItem(ICON_FA_SERVER " Chips", nullptr, &A.showChips);
+            ImGui::MenuItem(ICON_FA_FIRE " Heatmap", nullptr, &A.showHeat);
+            ImGui::EndMenu();
+        }
         if (ImGui::BeginMenu("Help")) {
             ImGui::TextDisabled("F1-F10 are sent to the Atari");
             ImGui::TextDisabled("Emulator shortcuts");
@@ -884,94 +894,134 @@ static void drawMenuBar(App& A, Frame& F) {
 // Dessin, chrome du bureau : barre de boutons.
 static void drawToolbar(App& A, Frame& F) {
     Machine& machine = *A.machine;
-    Config& cfg = A.cfg;
-    const std::string& exeDir = A.exeDir;
     Audio& audio = *A.audio;
-    bool& reqReset = F.reqReset;
-    // --- Barre de boutons (sous le menu) ---------------------------------
-    // Barre latérale de VIEWPORT (et non fenêtre positionnée à la main, depuis
-    // l'arrivée de l'ancrage) : BeginViewportSideBar RÉSERVE sa hauteur dans la
-    // zone de travail, donc le dockspace posé juste après commence dessous —
-    // aucun décalage codé en dur, et la réservation suit la hauteur réelle.
-    // Deux rangées : transport et son, puis outils nommés à accès direct.
-    const float toolPadY = ImGui::GetStyle().WindowPadding.y;
-    // Retour à la ligne des outils si la fenêtre ou la police change de taille.
-    const char* labels[] = { "Floppies", "Keyboard", "Joystick", "Debugger", "CPU", "Memory", "Bitmap", "Chips", "Heatmap", "Settings" };
-    bool* panels[] = { &A.showFloppy, &A.showKbd, &A.showJoy, &A.showDbg, &A.showCpu,
-                       &A.showHex, &A.showBitmap, &A.showChips, &A.showHeat, &A.showCfg };
     const auto& style = ImGui::GetStyle();
-    const float available = ImGui::GetMainViewport()->Size.x - style.WindowPadding.x * 2;
-    int rows = 1;
-    float used = 0;
-    for (const char* label : labels) {
-        const float width = ImGui::CalcTextSize(label).x + style.FramePadding.x * 2;
-        if (used > 0 && used + width > available) { ++rows; used = 0; }
-        used += width + style.ItemSpacing.x;
-    }
-    const float toolH = (rows + 1) * ImGui::GetFrameHeight() + rows * style.ItemSpacing.y + toolPadY * 2;
-    ImGui::BeginViewportSideBar("##toolbar", ImGui::GetMainViewport(), ImGuiDir_Up, toolH,
+    F.toolPadY = style.WindowPadding.y;
+
+    // Une seule bande réservée au-dessus de l'espace de travail.
+    const float h = ImGui::GetFrameHeight();
+    const float buttonWidth = h + 5.0f;
+    const float gap = 4.0f;
+    const float pad = 5.0f;
+    F.toolH = h + pad * 2;
+    const ImGuiViewport* viewport = ImGui::GetMainViewport();
+    const float width = viewport->Size.x;
+    const ImVec4 activeText(0.61f, 0.79f, 1.0f, 1.0f);
+    const ImVec4 powerText(1.0f, 0.39f, 0.41f, 1.0f);
+    const ImVec4 pauseText(1.0f, 0.71f, 0.30f, 1.0f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(pad, pad));
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(gap, style.ItemSpacing.y));
+    ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 4.0f);
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.05f, 0.05f, 0.065f, 1.0f));
+    ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.12f, 0.12f, 0.15f, 1.0f));
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.20f, 0.21f, 0.26f, 1.0f));
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.25f, 0.28f, 0.35f, 1.0f));
+    ImGui::BeginViewportSideBar("##toolbar", ImGui::GetMainViewport(), ImGuiDir_Up, F.toolH,
                  ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
                  ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollbar |
                  ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoDocking |
                  ImGuiWindowFlags_NoBringToFrontOnFocus);
-    auto separator = [] { ImGui::SameLine(); ImGui::TextDisabled("|"); ImGui::SameLine(); };
-    if (IconButton(A.dbgPaused ? ICON_FA_PLAY : ICON_FA_PAUSE, A.dbgPaused ? "Resume (Ctrl+Alt+P)" : "Pause (Ctrl+Alt+P)"))
-        toggleDesktopPause(A);
+
+    auto button = [&](const char* icon, const char* tip, const ImVec4* tint = nullptr) {
+        ImGui::PushID(tip);
+        if (tint) ImGui::PushStyleColor(ImGuiCol_Text, *tint);
+        const bool clicked = ImGui::Button(icon, ImVec2(buttonWidth, h));
+        if (tint) ImGui::PopStyleColor();
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip | ImGuiHoveredFlags_AllowWhenDisabled))
+            ImGui::SetTooltip("%s", tip);
+        ImGui::PopID();
+        return clicked;
+    };
+    auto panel = [&](const char* icon, const char* tip, bool& open) {
+        if (button(icon, tip, open ? &activeText : nullptr)) open = !open;
+    };
+
+    const char* model = machineLabel(machine.machineType());
+    const std::string modelLabel = std::string(ICON_FA_DESKTOP "  ") + model;
+    const float pitch = buttonWidth + gap;
+    const float transportWidth = 10 * pitch - gap;
+    const float modelWidth = ImGui::CalcTextSize(modelLabel.c_str()).x + style.FramePadding.x * 2;
+    const bool showModel = width >= pad * 2 + modelWidth + 4 * pitch + transportWidth + 2 * gap;
+
+    // À gauche, la machine et les périphériques les plus utilisés.
+    const bool machineClicked = showModel ? ImGui::Button(modelLabel.c_str(), ImVec2(0, h))
+                                          : button(ICON_FA_DESKTOP, "Machine settings");
+    if (showModel && ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
+        ImGui::SetTooltip("Machine settings");
+    if (machineClicked) { A.showCfg = true; A.cfgPage = kCfgMachine; }
     ImGui::SameLine();
-    ImGui::BeginDisabled(!A.dbgPaused);
-    if (IconButton(ICON_FA_STEP_FORWARD, "Step one instruction (Ctrl+Alt+N, paused)")) A.dbgStepInstr = true;
-    ImGui::EndDisabled();
+    panel(ICON_FA_COMPACT_DISC, "Floppies", A.showFloppy);
+    if (showModel) {
+        ImGui::SameLine();
+        panel(ICON_FA_KEYBOARD, "Atari keyboard", A.showKbd);
+        ImGui::SameLine();
+        panel(ICON_FA_GAMEPAD, "Joysticks", A.showJoy);
+    }
+    const float leftEnd = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x;
+    const float rightStart = width - pad - buttonWidth;
+    const float centerStart = std::clamp((width - transportWidth) * 0.5f,
+                                         leftEnd + gap,
+                                         std::max(leftEnd + gap, rightStart - transportWidth - gap));
+    ImGui::SameLine(centerStart);
+    if (button(ICON_FA_POWER_OFF, "Hard reset: cold boot, clears RAM", &powerText))
+        F.reqHardReset = F.userHardReset = true;
+    ImGui::SameLine();
+    if (button(ICON_FA_REDO, "Warm reset: keeps RAM")) F.reqReset = true;
     ImGui::SameLine();
     ImGui::BeginDisabled(A.rewind.count() == 0);
-    if (IconButton(ICON_FA_HISTORY, "Rewind (Ctrl+Alt+R)")) A.rewindReq = true;
+    if (button(ICON_FA_HISTORY, "Rewind (Ctrl+Alt+R)")) A.rewindReq = true;
     ImGui::EndDisabled();
-    separator();
-    if (IconButton(ICON_FA_SAVE, "Save state (Ctrl+Alt+F5)")) saveQuickState(A, "State saved");
     ImGui::SameLine();
-    if (IconButton(ICON_FA_FOLDER_OPEN, "Load state (Ctrl+Alt+F7)")) loadQuickState(A, "State restored");
-    separator();
-    if (IconButton(ICON_FA_REDO, "Reset")) reqReset = true;
-    separator();
-    // Volume : le seul réglage qu'on touche EN JOUANT, donc il reste ici (le
-    // reste du son est dans la page Son).
-    {
-        static float volBeforeMute = 1.0f;         // niveau restauré au dé-mute
-        const float  vol   = audio.masterVolume();
-        const bool   muted = vol <= 0.0f;
-        const char*  vicon = muted      ? ICON_FA_VOLUME_MUTE
-                           : vol < 0.5f ? ICON_FA_VOLUME_DOWN : ICON_FA_VOLUME_UP;
-        if (IconButton(vicon, muted ? "Unmute" : "Mute")) {
-            if (muted) audio.setMasterVolume(volBeforeMute > 0.0f ? volBeforeMute : 1.0f);
-            else     { volBeforeMute = vol; audio.setMasterVolume(0.0f); }
-            cfg.volume = audio.masterVolume(); saveConfig(A, exeDir, cfg, &machine);
-        }
-        ImGui::SameLine();
-        int pct = int(vol * 100.0f + 0.5f);
-        ImGui::SetNextItemWidth(110.0f);
-        if (ImGui::SliderInt("##volume", &pct, 0, 100, "%d %%"))
-            audio.setMasterVolume(float(pct) / 100.0f);
-        if (ImGui::IsItemDeactivatedAfterEdit()) {   // fin de glissé → persiste
-            cfg.volume = audio.masterVolume();
-            saveConfig(A, exeDir, cfg, &machine);
-        }
-    }
-    separator();
-    if (IconButton(ICON_FA_EXPAND, "Full screen (Alt+Enter)")) A.fullscreenToggleReq = true;
+    if (button(A.dbgPaused ? ICON_FA_PLAY : ICON_FA_PAUSE,
+               A.dbgPaused ? "Resume (Ctrl+Alt+P)" : "Pause (Ctrl+Alt+P)",
+               A.dbgPaused ? &activeText : &pauseText))
+        toggleDesktopPause(A);
     ImGui::SameLine();
-    if (IconButton(ICON_FA_DESKTOP, "Kiosk mode (Ctrl+Alt+F)")) A.kioskSwitchReq = 1;
-    used = 0;
-    for (int i = 0; i < IM_ARRAYSIZE(labels); ++i) {
-        const float width = ImGui::CalcTextSize(labels[i]).x + style.FramePadding.x * 2;
-        if (used > 0 && used + width > available) used = 0;
-        if (used > 0) ImGui::SameLine();
-        if (*panels[i]) ImGui::PushStyleColor(ImGuiCol_Button, style.Colors[ImGuiCol_ButtonActive]);
-        const bool clicked = ImGui::Button(labels[i]);
-        if (*panels[i]) ImGui::PopStyleColor();
-        if (clicked) *panels[i] = !*panels[i];
-        used += width + style.ItemSpacing.x;
+    if (button(ICON_FA_SAVE, "Save state (Ctrl+Alt+F5)")) saveQuickState(A, "State saved");
+    ImGui::SameLine();
+    if (button(ICON_FA_FOLDER_OPEN, "Load state (Ctrl+Alt+F7)")) loadQuickState(A, "State restored");
+    ImGui::SameLine();
+
+    static float volBeforeMute = 1.0f;
+    const float volume = audio.masterVolume();
+    const bool muted = volume <= 0.0f;
+    if (button(muted ? ICON_FA_VOLUME_MUTE : ICON_FA_VOLUME_UP, "Sound", muted ? &activeText : nullptr))
+        ImGui::OpenPopup("##toolbar-sound");
+    if (ImGui::BeginPopup("##toolbar-sound")) {
+        int percent = int(volume * 100.0f + 0.5f);
+        ImGui::SetNextItemWidth(h * 8);
+        if (ImGui::SliderInt("##volume", &percent, 0, 100, "%d %%"))
+            audio.setMasterVolume(float(percent) / 100.0f);
+        if (ImGui::IsItemDeactivatedAfterEdit()) {
+            A.cfg.volume = audio.masterVolume();
+            saveConfig(A, A.exeDir, A.cfg, &machine);
+        }
+        if (ImGui::MenuItem(muted ? "Unmute" : "Mute")) {
+            if (!muted) volBeforeMute = volume;
+            audio.setMasterVolume(muted ? volBeforeMute : 0.0f);
+            A.cfg.volume = audio.masterVolume();
+            saveConfig(A, A.exeDir, A.cfg, &machine);
+        }
+        ImGui::EndPopup();
     }
+    ImGui::SameLine();
+    const bool tt = machine.machineType() == MachineType::Tt;
+    if (button(ICON_FA_ADJUST, F.color ? (tt ? "Switch to ECL" : "Switch to monochrome")
+                                     : (tt ? "Switch to VGA" : "Switch to color"),
+               F.color ? nullptr : &activeText))
+        F.reqMonitor = F.color ? 0 : 1;
+    ImGui::SameLine();
+    if (button(ICON_FA_EXPAND, "Full screen (Alt+Enter)")) A.fullscreenToggleReq = true;
+
+    ImGui::SameLine();
+    if (button(ICON_FA_DESKTOP, "Kiosk mode (Ctrl+Alt+F)")) A.kioskSwitchReq = 1;
+
+    const float currentEnd = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x;
+    ImGui::SameLine(std::max(rightStart, currentEnd + gap));
+    panel(ICON_FA_COG, "Configuration", A.showCfg);
     ImGui::End();
-    F.toolPadY = toolPadY; F.toolH = toolH;
+    ImGui::PopStyleColor(4);
+    ImGui::PopStyleVar(3);
 }
 
 // Dessin, chrome du bureau : barre d'état.

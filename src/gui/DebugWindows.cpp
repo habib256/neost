@@ -49,7 +49,7 @@ void drawHexViewer(App& A, Bus& bus) {
     // `p_open` : c'est lui qui donne la CROIX de fermeture. Ces deux fenêtres
     // d'inspection étaient les seules du projet à l'omettre — Joystick, CRT,
     // Debugger, Floppies, Configuration et Keyboard le passent toutes —, donc les
-    // seules qu'on ne pouvait fermer que par la barre de menus. L'état est déjà
+    // seules qu'on ne pouvait fermer que par le menu Tools. L'état est déjà
     // persisté (cfg.showHex), la croix se comporte donc comme l'entrée de menu.
     ImGui::Begin("Memory (hex)", &A.showHex);
     if (jump) {
