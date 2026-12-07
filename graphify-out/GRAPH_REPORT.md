@@ -1,17 +1,17 @@
-# Graph Report - neost-menus-main-merge  (2026-12-07)
+# Graph Report - neost-compact-main-merge  (2026-12-07)
 
 ## Corpus Check
-- 842 files · ~2,332,131 words
+- 842 files · ~2,332,247 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 82 file(s) not represented in the graph (top: .ppm 12, (none) 9, .glslp 6)
 
 ## Summary
-- 22343 nodes · 52571 edges · 698 communities (632 shown, 66 thin omitted)
-- Extraction: 81% EXTRACTED · 19% INFERRED · 0% AMBIGUOUS · INFERRED: 9886 edges (avg confidence: 0.86)
+- 22343 nodes · 52572 edges · 698 communities (632 shown, 66 thin omitted)
+- Extraction: 81% EXTRACTED · 19% INFERRED · 0% AMBIGUOUS · INFERRED: 9887 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7eb79142`
+- Built from commit: `c3bf1bf5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

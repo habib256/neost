@@ -16,9 +16,9 @@
 - **.removalPrevented()** (6 connections) — `src/io/CdRom.hpp`
 - **drawFloppyCompatibility()** (6 connections) — `src/gui/MediaPages.cpp`
 - **floppyProfileRom()** (6 connections) — `src/gui/MediaPages.cpp`
-- **IconButton()** (6 connections) — `src/gui/UiCommon.cpp`
 - **cpuWindowTitle()** (5 connections) — `src/gui/DebugWindows.cpp`
 - **floppySearchKey()** (5 connections) — `src/gui/MediaPages.cpp`
+- **IconButton()** (5 connections) — `src/gui/UiCommon.cpp`
 - **drawCartPage()** (4 connections) — `src/gui/MediaPages.cpp`
 - **hardDiskDriveLetters()** (4 connections) — `src/gui/MediaPages.cpp`
 - **matchingFloppyGames()** (4 connections) — `src/gui/MediaPages.cpp`
@@ -33,7 +33,7 @@
 
 ## Relationships
 
-- [Community 214](Community_214.md) (18 shared connections)
+- [Community 214](Community_214.md) (17 shared connections)
 - [Community 550](Community_550.md) (14 shared connections)
 - [Community 548](Community_548.md) (6 shared connections)
 - [Community 53](Community_53.md) (5 shared connections)
@@ -58,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 75 (63%)
-- INFERRED: 44 (37%)
+- EXTRACTED: 75 (64%)
+- INFERRED: 43 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

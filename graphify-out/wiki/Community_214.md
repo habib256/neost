@@ -7,8 +7,8 @@
 - **appInit()** (80 connections) — `src/gui/AppInit.cpp`
 - **Frame** (72 connections) — `src/gui/AppLoop.cpp`
 - **.hardReset()** (55 connections) — `src/core/Machine.hpp`
+- **.machineType()** (49 connections) — `src/core/Machine.hpp`
 - **consumeMediaRequests()** (49 connections) — `src/gui/AppLoop.cpp`
-- **.machineType()** (48 connections) — `src/core/Machine.hpp`
 - **App** (47 connections)
 - **drawConfigWindow()** (43 connections) — `src/gui/ConfigWindow.cpp`
 - **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
@@ -44,7 +44,7 @@
 - [Community 57](Community_57.md) (23 shared connections)
 - [Community 48](Community_48.md) (20 shared connections)
 - [Community 44](Community_44.md) (19 shared connections)
-- [Community 91](Community_91.md) (18 shared connections)
+- [Community 292](Community_292.md) (17 shared connections)
 
 ## Source Files
 
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 540 (43%)
-- INFERRED: 730 (57%)
+- EXTRACTED: 540 (42%)
+- INFERRED: 731 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---
