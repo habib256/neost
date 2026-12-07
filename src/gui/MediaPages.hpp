@@ -39,7 +39,7 @@ struct FloppyCompatibility {
     const char* testedRomFile;
     uint16_t testedTos;
     int testedCountry;
-    const char* testedDescription;
+    const char* testedDescription;              // nul pour un constat sans profil de repli
     const char* verifiedUntil;
     bool problemEmuTos = false;
     bool testedMono = false;  // en couleur, proposer le moniteur du profil testé

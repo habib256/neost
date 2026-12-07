@@ -44,6 +44,10 @@ std::string floppySearchKey(std::string text) {
 // Constatations par image, pas de réglage implicite. Sources et périmètre des
 // essais dans CASE_STUDIES.md et CLOSURE_CHANTIER.md.
 constexpr FloppyCompatibility floppyProfiles[] = {
+    {"a_037.st", 737280, 0x5717580c, "Operation Wolf (Automation 37, LGD image)",
+     {}, 0, -1, 0, "Operation Wolf stalls at the Ocean logo. The loader requests tracks 80–82, "
+                   "which this 80-track disk image does not contain.",
+     0, 0, {}, nullptr, nullptr, 0, -1, nullptr, ""},
     {"a_069_2.st", 819200, 0xac67b8a2, "Barbarian II (Palace, Automation 69 Part 2)",
      MachineType::Ste, 0x0162, 3, 0, "Selecting Barbarian II returns to the desktop on STE with TOS 1.62 UK.",
      0, 0, MachineType::St, "1m", "tos104uk.img", 0x0104, 3, "ST, TOS 1.04 UK, 1 MB RAM",
@@ -143,6 +147,7 @@ bool drawFloppyCompatibility(const FloppyCompatibility& profile, const std::stri
                              bool allowRestart) {
     ImGui::TextWrapped("%s", profile.title);
     ImGui::TextWrapped("%s", profile.symptom);
+    if (!profile.testedDescription) return false;
     if (*profile.verifiedUntil) {
         ImGui::TextWrapped("Tested with %s. %s", profile.testedDescription, profile.verifiedUntil);
     } else {

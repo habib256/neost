@@ -92,10 +92,10 @@ void uploadTexture(GLuint& tex, int& tw, int& th, const uint32_t* px, int w, int
 }
 
 // Le segment d'une région dans la disposition, et sa colonne.
-const hv::Segment* segmentOf(const hv::Layout& l, Region r, int* column = nullptr) {
+const hv::Segment* segmentOf(const hv::Layout& l, Region r, uint32_t cell, int* column = nullptr) {
     for (std::size_t c = 0; c < l.columns.size(); ++c)
         for (int s = 0; s < l.columns[c].segs; ++s)
-            if (l.columns[c].seg[s].region == r) {
+            if (l.columns[c].seg[s].region == r && l.columns[c].seg[s].contains(cell)) {
                 if (column) *column = int(c);
                 return &l.columns[c].seg[s];
             }
@@ -177,13 +177,14 @@ uint64_t composeSet(HeatWindow& S, std::vector<HeatColumnCache>& cols, const Hea
 
 }  // namespace
 
-const char* heatRegionName(Region r) {
+const char* heatRegionName(Region r, const hv::MemoryMap& map) {
     switch (r) {
         case Region::StRam: return "ST-RAM";
-        case Region::TtRam: return "TT-RAM";
+        case Region::TtRam: return map.falconFastRam ? "Fast RAM" : "TT-RAM";
         case Region::Rom:   return "ROM";
         case Region::Cart:  return "Cartridge";
         case Region::Io:    return "I/O";
+        case Region::Ide:   return "IDE";
     }
     return "?";
 }
@@ -543,23 +544,25 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         const hv::ScreenGeometry g = hv::stScreenGeometry(sh.videoBase, mode, sh.lineWidth, sh.hwScrollCount,
                                                           sh.hwScrollPrefetch);
         const hv::CellSpan span = hv::screenCells(g, m.bus.ram.size());
-        int ci = -1;
-        const hv::Segment* seg = segmentOf(L, Region::StRam, &ci);
-        if (seg && span.end > span.first && span.first < seg->cells) {
-            const uint32_t last = std::min(span.end, seg->cells) - 1;
-            const hv::Column& col = L.columns[std::size_t(ci)];
-            const float y0 = SY(hv::rowEdge(L, seg->row0 + span.first / W));
-            const float y1 = SY(hv::rowEdge(L, seg->row0 + last / W + 1));
-            float x1 = SX(col.x - L.gutter * 0.12), x0 = SX(col.x - L.gutter * 0.35);
-            if (x1 - x0 < 3.0f) x0 = x1 - 3.0f;
-            dl->AddRectFilled(ImVec2(x0, std::min(y0, y1)), ImVec2(x1, std::max(y0, y1) + 1.0f), kVideo);
-            const auto poly = hv::rangeOutline(L, Region::StRam, span.first, last);
-            if (poly.size() >= 3) {
-                std::vector<ImVec2> pts;
-                for (const hv::CanvasPoint& q : poly) pts.emplace_back(SX(q.x), SY(q.y));
-                dl->AddPolyline(pts.data(), int(pts.size()), IM_COL32(242, 242, 242, 150), ImDrawFlags_Closed, 1.0f);
+        for (const hv::Column& col : L.columns)
+            for (int i = 0; i < col.segs && span.end > span.first; ++i) {
+                const hv::Segment& seg = col.seg[i];
+                if (seg.region != Region::StRam) continue;
+                const uint32_t first = std::max(span.first, seg.firstCell);
+                const uint32_t end = std::min(span.end, seg.firstCell + seg.cells);
+                if (end <= first) continue;
+                const float y0 = SY(hv::rowEdge(L, seg.row0 + (first - seg.firstCell) / W));
+                const float y1 = SY(hv::rowEdge(L, seg.row0 + (end - 1 - seg.firstCell) / W + 1));
+                float x1 = SX(col.x - L.gutter * 0.12), x0 = SX(col.x - L.gutter * 0.35);
+                if (x1 - x0 < 3.0f) x0 = x1 - 3.0f;
+                dl->AddRectFilled(ImVec2(x0, std::min(y0, y1)), ImVec2(x1, std::max(y0, y1) + 1.0f), kVideo);
+                const auto poly = hv::segmentOutline(L, col, seg, first, end - 1);
+                if (poly.size() >= 3) {
+                    std::vector<ImVec2> pts;
+                    for (const hv::CanvasPoint& q : poly) pts.emplace_back(SX(q.x), SY(q.y));
+                    dl->AddPolyline(pts.data(), int(pts.size()), IM_COL32(242, 242, 242, 150), ImDrawFlags_Closed, 1.0f);
+                }
             }
-        }
     }
 
     // Régions nommées : étiquettes discrètes au début de chaque plage, sans
@@ -570,13 +573,14 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         int takenCol = -1;
         for (const hv::NamedRange& n : S.ranges) {
             int ci = -1;
-            const hv::Segment* seg = segmentOf(L, n.region, &ci);
-            if (!seg || (n.lo >> HeatMap::kCellShift) >= seg->cells) continue;
+            const uint32_t first = n.lo >> HeatMap::kCellShift;
+            const hv::Segment* seg = segmentOf(L, n.region, first, &ci);
+            if (!seg) continue;
             if (ci != takenCol) { taken.clear(); takenCol = ci; }
             const hv::Column& col = L.columns[std::size_t(ci)];
-            const uint32_t cellLo = n.lo >> HeatMap::kCellShift;
+            const uint32_t cellLo = first - seg->firstCell;
             const uint32_t row = seg->row0 + cellLo / W;
-            const uint32_t rowHi = seg->row0 + std::min((n.hi >> HeatMap::kCellShift), seg->cells - 1) / W;
+            const uint32_t rowHi = seg->row0 + std::min((n.hi >> HeatMap::kCellShift) - seg->firstCell, seg->cells - 1) / W;
             const float ya = SY(hv::rowEdge(L, row)), yb = SY(hv::rowEdge(L, row + 1));
             const float yc = SY(hv::rowEdge(L, rowHi)), yd = SY(hv::rowEdge(L, rowHi + 1));
             // Le libellé s'appuie sur la frontière basse de la plage, du côté de la plage,
@@ -600,8 +604,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         }
         // Variables système du TOS, une à une, quand la cellule a la place d'un nom ;
         // un symbole chargé à la même adresse garde la priorité.
-        int stCol = -1;
-        const hv::Segment* stSeg = segmentOf(L, Region::StRam, &stCol);
+        const hv::Segment* stSeg = segmentOf(L, Region::StRam, 0);
         // Valeurs affichées (cf. plus bas) : le nom prend le haut de la cellule et la
         // valeur descend, seulement quand la cellule a la hauteur de deux lignes.
         const bool valuesToo = S.t.sx >= readable && S.t.sy >= double(lineH) + 2.0;
@@ -634,7 +637,10 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         const hv::CellRef focus = S.hover.valid() ? S.hover : S.sel;
         if (focus.valid())
             if (const hv::NamedRange* n = hv::rangeAt(S.ranges, focus.region, focus.cell << HeatMap::kCellShift)) {
-                const auto poly = hv::rangeOutline(L, n->region, n->lo >> HeatMap::kCellShift, n->hi >> HeatMap::kCellShift);
+                const hv::Column& col = L.columns[std::size_t(focus.column)];
+                const hv::Segment* seg = segmentOf(L, focus.region, focus.cell);
+                const auto poly = seg ? hv::segmentOutline(L, col, *seg, n->lo >> HeatMap::kCellShift,
+                                                           n->hi >> HeatMap::kCellShift) : std::vector<hv::CanvasPoint>{};
                 if (poly.size() >= 3) {
                     std::vector<ImVec2> pts;
                     for (const hv::CanvasPoint& q : poly) pts.emplace_back(SX(q.x), SY(q.y));
@@ -660,8 +666,9 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
                 const uint32_t r0 = std::max(v.row0, g.row0), r1 = std::min(v.row1, g.row0 + g.rows);
                 for (uint32_t row = r0; row < r1; ++row)
                     for (uint32_t x = v.cell0; x < v.cell1; ++x) {
-                        const uint64_t cell = uint64_t(row - g.row0) * W + x;
-                        if (cell >= g.cells || (cell << HeatMap::kCellShift) + 1 >= rs.dataBytes) continue;
+                        const uint64_t local = uint64_t(row - g.row0) * W + x;
+                        const uint64_t cell = g.firstCell + local;
+                        if (local >= g.cells || (cell << HeatMap::kCellShift) + 1 >= rs.dataBytes) continue;
                         const uint8_t* b = rs.data + (cell << HeatMap::kCellShift);
                         char txt[8];
                         std::snprintf(txt, sizeof txt, "%04X", unsigned((b[0] << 8) | b[1]));
@@ -697,8 +704,8 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
                 const hv::Segment& g = col.seg[s];
                 const uint32_t r0 = std::max(v.row0, g.row0), r1 = std::min(v.row1, g.row0 + g.rows);
                 if (r1 <= r0) continue;
-                const uint32_t lo = hv::cellAddress(mem, g.region, (r0 - g.row0) * W);
-                const uint32_t hi = hv::cellAddress(mem, g.region, std::min<uint64_t>(uint64_t(r1 - g.row0) * W, g.cells) - 1) + 2;
+                const uint32_t lo = hv::cellAddress(mem, g.region, g.firstCell + (r0 - g.row0) * W);
+                const uint32_t hi = hv::cellAddress(mem, g.region, g.firstCell + std::min<uint64_t>(uint64_t(r1 - g.row0) * W, g.cells) - 1) + 2;
                 auto it = std::lower_bound(syms.begin(), syms.end(), lo,
                                            [](const SymbolTable::Sym& a, uint32_t v2) { return a.addr < v2; });
                 float lastEnd = -1e9f, lastY = -1e9f;
@@ -732,17 +739,37 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         columnYs(col, yTop, yBot);
         const float x = SX(col.x);
         if (x > o1.x || SX(col.x + W) < o.x || yTop < o.y - 1.0f) continue;
-        std::string name = heatRegionName(col.seg[0].region);
-        if (col.segs == 2) name += std::string(" | ") + heatRegionName(col.seg[1].region);
-        const uint32_t bytes = mem[col.seg[0].region].bytes;
-        char sz[24] = "";
-        if (col.segs == 1)
-            std::snprintf(sz, sizeof sz, bytes >= (1u << 20) ? "  %u MB" : "  %u KB",
-                          bytes >= (1u << 20) ? bytes >> 20 : bytes >> 10);
-        name += sz;
+        const hv::Segment& first = col.seg[0];
+        std::string name;
+        if (first.region == Region::StRam) {
+            char bank[32];
+            if (mem[Region::StRam].bytes > hv::kStRamBlockBytes)
+                std::snprintf(bank, sizeof bank, "ST $%06X", first.firstCell << HeatMap::kCellShift);
+            else
+                std::snprintf(bank, sizeof bank, "ST-RAM");
+            name = bank;
+        } else {
+            for (int i = 0; i < col.segs; ++i) {
+                if (i) name += " | ";
+                name += heatRegionName(col.seg[L.bottomUp ? col.segs - 1 - i : i].region, mem);
+            }
+        }
+        if (col.segs == 1) {
+            const uint32_t bytes = first.cells << HeatMap::kCellShift;
+            char size[24];
+            if (bytes >= (1u << 20))
+                std::snprintf(size, sizeof size, "  %u MiB", bytes >> 20);
+            else if (bytes >= 1024)
+                std::snprintf(size, sizeof size, "  %u KiB", bytes >> 10);
+            else
+                std::snprintf(size, sizeof size, "  %u B", bytes);
+            if (ImGui::CalcTextSize((name + size).c_str()).x + 6 <= SX(col.x + W) - x) name += size;
+        }
         const float y = (yTop - lineH - 2.0f >= o.y) ? yTop - lineH - 2.0f : std::max(yTop, o.y) + 2.0f;
-        if (y + lineH > o1.y) continue;                   // jamais coupé en bas
+        if (y + lineH > o1.y) continue;
+        dl->PushClipRect(ImVec2(std::max(x, o.x), o.y), ImVec2(std::min(SX(col.x + W), o1.x), o1.y), true);
         labelBox(dl, ImVec2(std::max(x, o.x) + 3.0f, y), name.c_str(), kDimInk, IM_COL32(0, 0, 0, 120));
+        dl->PopClipRect();
     }
 
     // Règle des décalages dans la ligne (octets), en haut de la vue, dès qu'une cellule
@@ -771,15 +798,18 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
 
     // Plage (Maj + glisser) : contour vert d'eau, double pour rester visible sur
     // n'importe quelle chaleur.
-    if (S.range.valid) {
-        const auto poly = hv::rangeOutline(L, S.range.region, S.range.lo, S.range.hi);
-        if (poly.size() >= 3) {
-            std::vector<ImVec2> pts;
-            for (const hv::CanvasPoint& q : poly) pts.emplace_back(SX(q.x), SY(q.y));
-            dl->AddPolyline(pts.data(), int(pts.size()), IM_COL32(0, 0, 0, 190), ImDrawFlags_Closed, 4.0f);
-            dl->AddPolyline(pts.data(), int(pts.size()), kRange, ImDrawFlags_Closed, 2.0f);
-        }
-    }
+    if (S.range.valid)
+        for (const hv::Column& col : L.columns)
+            for (int i = 0; i < col.segs; ++i) {
+                const hv::Segment& seg = col.seg[i];
+                if (seg.region != S.range.region) continue;
+                const auto poly = hv::segmentOutline(L, col, seg, S.range.lo, S.range.hi);
+                if (poly.size() < 3) continue;
+                std::vector<ImVec2> pts;
+                for (const hv::CanvasPoint& q : poly) pts.emplace_back(SX(q.x), SY(q.y));
+                dl->AddPolyline(pts.data(), int(pts.size()), IM_COL32(0, 0, 0, 190), ImDrawFlags_Closed, 4.0f);
+                dl->AddPolyline(pts.data(), int(pts.size()), kRange, ImDrawFlags_Closed, 2.0f);
+            }
 
     // Survol : croix de visée et cadre ; sélection : cadre visible même minuscule.
     auto cellRect = [&](hv::CellRef c, ImVec2& a, ImVec2& b) {
@@ -879,10 +909,13 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         uint32_t focusRow = 0;
         if (focus.valid() && focus.column == focusCol)
             for (int s = 0; s < col.segs; ++s)
-                if (col.seg[s].region == focus.region) { focusSeg = s; focusRow = col.seg[s].row0 + focus.cell / W; }
+                if (col.seg[s].region == focus.region && col.seg[s].contains(focus.cell)) {
+                    focusSeg = s;
+                    focusRow = col.seg[s].row0 + (focus.cell - col.seg[s].firstCell) / W;
+                }
         for (const hv::AxisLabel& lb : hv::axisLabels(L, S.t, w, h, focusCol, double(lineH), focusSeg, focusRow)) {
             const hv::Segment& g = col.seg[lb.seg];
-            const uint32_t addr = hv::cellAddress(mem, g.region, (lb.row - g.row0) * W);
+            const uint32_t addr = hv::cellAddress(mem, g.region, g.firstCell + (lb.row - g.row0) * W);
             char txt[16];
             std::snprintf(txt, sizeof txt, "$%0*X", mem.addressDigits, addr);
             const ImU32 ink = lb.focus ? IM_COL32(255, 230, 140, 255) : kDimInk;
@@ -909,7 +942,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         if (c.valid()) {
             const uint32_t addr = hv::cellAddress(mem, c.region, c.cell);
             char head[48];
-            std::snprintf(head, sizeof head, "%s $%0*X", heatRegionName(c.region), mem.addressDigits, addr);
+            std::snprintf(head, sizeof head, "%s $%0*X", heatRegionName(c.region, mem), mem.addressDigits, addr);
             ImGui::TextDisabled("%s", head);
             ImGui::Separator();
             if (ImGui::MenuItem("Copy address")) {
@@ -923,7 +956,7 @@ void heatCanvas(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
             ImGui::Separator();
             // Les autres vues du débogueur, ouvertes si besoin. Une cellule d'E/S n'a
             // pas de code : pas de désassemblage (la vue mémoire la montre « -- »).
-            const bool code = c.region != Region::Io;
+            const bool code = !hv::registerRegion(c.region);
             if (ImGui::MenuItem("Show in memory view", "Enter")) heatOpenCell(A, S, heat, c, 1);
             rec("Show in memory view");
             if (ImGui::MenuItem("Show in disassembly", nullptr, false, code)) heatOpenCell(A, S, heat, c, 2);

@@ -263,17 +263,51 @@ void toolbar(App& A, HeatWindow& S, Machine& m) {
     }
     ImGui::EndGroup();
 
-    // Colonnes affichées (la ST-RAM l'est toujours).
+    // Filtre d'affichage : ne touche ni aux compteurs ni aux adresses physiques.
+    const uint32_t ramBytes = S.map[Region::StRam].bytes;
+    const unsigned banks = (ramBytes + hv::kStRamBlockBytes - 1) / hv::kStRamBlockBytes;
+    if (banks) {
+        const unsigned installed = (1u << banks) - 1;
+        const bool allShown = (o.stRamBanks & installed) == installed;
+        const char* label = allShown ? "ST-RAM" : "ST-RAM *";
+        f.next(buttonWidth(label));
+        if (toggleButton(allShown ? "ST-RAM###stram" : "ST-RAM *###stram", allShown,
+                         "Choose which 1 MiB blocks of ST-RAM to display"))
+            ImGui::OpenPopup("##stram-banks");
+        if (ImGui::BeginPopup("##stram-banks")) {
+            if (ImGui::MenuItem("Show all", nullptr, false, !allShown)) o.stRamBanks |= uint16_t(installed);
+            if (ImGui::MenuItem("Hide all", nullptr, false, (o.stRamBanks & installed) != 0))
+                o.stRamBanks &= uint16_t(~installed);
+            ImGui::Separator();
+            for (unsigned bank = 0; bank < banks; ++bank) {
+                const uint32_t first = bank * hv::kStRamBlockBytes;
+                const uint32_t end = std::min(first + hv::kStRamBlockBytes, ramBytes);
+                char name[48];
+                if (end - first == hv::kStRamBlockBytes)
+                    std::snprintf(name, sizeof name, "$%06X–$%06X  (1 MiB)", first, end - 1);
+                else
+                    std::snprintf(name, sizeof name, "$%06X–$%06X  (%u KiB)", first, end - 1, (end - first) >> 10);
+                const uint16_t bit = uint16_t(1u << bank);
+                ImGui::PushItemFlag(ImGuiItemFlags_AutoClosePopups, false);
+                if (ImGui::MenuItem(name, nullptr, (o.stRamBanks & bit) != 0)) o.stRamBanks ^= bit;
+                ImGui::PopItemFlag();
+            }
+            ImGui::EndPopup();
+        }
+    }
+
+    // Autres régions affichées.
     const bool hasTt = S.map[Region::TtRam].bytes != 0;
-    f.next((hasTt ? buttonWidth("TT-RAM") + 2 : 0) + buttonWidth("ROM") + 2 + buttonWidth("Cart/IO"));
+    const char* fastRam = heatRegionName(Region::TtRam, S.map);
+    f.next((hasTt ? buttonWidth(fastRam) + 2 : 0) + buttonWidth("ROM") + 2 + buttonWidth("Cart/IO"));
     ImGui::BeginGroup();
     if (hasTt) {
-        if (toggleButton("TT-RAM", o.showTtRam, "Show the TT-RAM column")) o.showTtRam = !o.showTtRam;
+        if (toggleButton(fastRam, o.showTtRam, "Show the fast memory column")) o.showTtRam = !o.showTtRam;
         ImGui::SameLine(0, 2);
     }
-    if (toggleButton("ROM", o.showRom, "Show the TOS ROM column")) o.showRom = !o.showRom;
+    if (toggleButton("ROM", o.showRom, "Show the TOS ROM region")) o.showRom = !o.showRom;
     ImGui::SameLine(0, 2);
-    if (toggleButton("Cart/IO", o.showCartIo, "Show the cartridge port and I/O registers column"))
+    if (toggleButton("Cart/IO", o.showCartIo, "Show the cartridge port and I/O registers below the ROM"))
         o.showCartIo = !o.showCartIo;
     ImGui::EndGroup();
 
@@ -506,7 +540,7 @@ void statusLine(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
         const uint32_t off = c.cell << HeatMap::kCellShift;
         const uint32_t addr = hv::cellAddress(mem, c.region, c.cell);
         if (!S.hover.valid()) ln.put("Selected", IM_COL32(255, 214, 64, 255));
-        std::string path = heatRegionName(c.region);
+        std::string path = heatRegionName(c.region, S.map);
         if (const hv::NamedRange* n = hv::rangeAt(S.ranges, c.region, off))
             path += std::string(" > ") + n->name;
         const hv::SystemVariable* sv = c.region == Region::StRam ? hv::systemVariableAt(off) : nullptr;
@@ -529,7 +563,7 @@ void statusLine(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t
             auto pr = [](uint8_t v) { return (v >= 0x20 && v < 0x7F) ? char(v) : '.'; };
             std::snprintf(b, sizeof b, "= $%04X '%c%c'", unsigned((hi << 8) | lo), pr(hi), pr(lo));
             ln.put(b);
-        } else if (c.region == Region::Io) {
+        } else if (hv::registerRegion(c.region)) {
             ln.put("(register not read: side effects)", dim);
         }
         // Position à l'écran (ST et STE : mémoire écran en plans entrelacés).
@@ -790,7 +824,7 @@ void inspector(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t 
         ImGui::TextColored(ImVec4(1.0f, 0.9f, 0.55f, 1.0f), "%s", b);
         const std::string sym = symbolText(A, addr);
         if (!sym.empty()) { ImGui::SameLine(); ImGui::TextColored(ImVec4(1.0f, 0.55f, 0.88f, 1.0f), "%s", sym.c_str()); }
-        std::string path = heatRegionName(c.region);
+        std::string path = heatRegionName(c.region, S.map);
         if (const hv::NamedRange* n = hv::rangeAt(S.ranges, c.region, off)) path += std::string(" > ") + n->name;
         if (c.region == Region::StRam)
             if (const hv::SystemVariable* sv = hv::systemVariableAt(off)) path += std::string(" > ") + sv->name;
@@ -799,10 +833,10 @@ void inspector(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t 
         ImGui::PopStyleColor();
         const hv::RegionSpan& rs = mem[c.region];
         if (rs.data && off + 1 < rs.dataBytes) ImGui::Text("value $%04X", unsigned((rs.data[off] << 8) | rs.data[off + 1]));
-        else if (c.region == Region::Io) ImGui::TextDisabled("register: not read (side effects)");
+        else if (hv::registerRegion(c.region)) ImGui::TextDisabled("register: not read (side effects)");
         if (ImGui::SmallButton("Memory view")) heatOpenCell(A, S, heat, c, 1);
         ImGui::SameLine();
-        ImGui::BeginDisabled(c.region == Region::Io);
+        ImGui::BeginDisabled(hv::registerRegion(c.region));
         if (ImGui::SmallButton("Disassembly")) heatOpenCell(A, S, heat, c, 2);
         ImGui::EndDisabled();
 
@@ -945,7 +979,7 @@ void inspector(App& A, HeatWindow& S, Machine& m, const HeatMap* heat, uint32_t 
                 if (ImGui::Selectable(b, selected) && cr.valid())
                     heatJump(S, cr, S.t.zoom);
                 if (ImGui::IsItemHovered()) {
-                    std::string tip = heatRegionName(h.region);
+                    std::string tip = heatRegionName(h.region, S.map);
                     if (const hv::NamedRange* n = hv::rangeAt(S.ranges, h.region, h.cell << HeatMap::kCellShift))
                         tip += std::string(" > ") + n->name;
                     heatTip("%s\nClick: centre the map here and select the cell.%s", tip.c_str(),
@@ -1111,9 +1145,9 @@ void heatOpenCell(App& A, HeatWindow& S, const HeatMap* heat, hv::CellRef c, int
     // Selon son type : une cellule exécutée est du code. Une cellule d'E/S n'en
     // contient jamais (la vue mémoire la montre sans la lire).
     if (how == 0)
-        how = (c.region != Region::Io && heat && heat->stamp(HeatMap::Exec, c.region, c.cell << HeatMap::kCellShift))
+        how = (!hv::registerRegion(c.region) && heat && heat->stamp(HeatMap::Exec, c.region, c.cell << HeatMap::kCellShift))
                   ? 2 : 1;
-    if (how == 2 && c.region == Region::Io) how = 1;
+    if (how == 2 && hv::registerRegion(c.region)) how = 1;
     if (how == 2) requestDisassembly(A, addr);
     else requestMemoryView(A, addr);
 }
@@ -1213,7 +1247,7 @@ void drawHeatMapWindow(App& A, Machine& m) {
     }
     uint64_t lsig = mix(rsig, uint64_t(S.opt.rowCells));
     lsig = mix(lsig, uint64_t(S.opt.bottomUp) | uint64_t(S.opt.showTtRam) << 1 | uint64_t(S.opt.showRom) << 2
-                     | uint64_t(S.opt.showCartIo) << 3);
+                     | uint64_t(S.opt.showCartIo) << 3 | uint64_t(S.opt.stRamBanks) << 4);
     if (lsig != S.layoutSig) {
         const bool rowChange = S.layoutSig && S.layout.rowCells != hv::normalizeRowCells(S.opt.rowCells);
         S.layout = hv::makeLayout(S.map, S.opt);
