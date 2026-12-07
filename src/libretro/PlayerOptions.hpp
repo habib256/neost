@@ -28,6 +28,7 @@ struct PlayerOptions {
     enum class VideoStd { Auto, Pal, Ntsc } videoStd = VideoStd::Auto;
     bool  fastBoot = true;
     enum class DriveB { Empty, Off, Next } driveB = DriveB::Empty;
+    bool autoInsertB = false;
     bool  writeProtect = false;
     bool  writeProtectDrive[2] = {false, false};
     bool  discardWrites = false;

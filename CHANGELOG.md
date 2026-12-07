@@ -20,6 +20,8 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 
 ## 2026-12-07 — Médias, sorties et états libretro
 
+- Une option monte la disquette suivante de la série dans le lecteur B libre
+  lorsque le joueur insère une disquette dans A.
 - Compteurs de performance facultatifs dans l'aide et dans l'image, avec
   mesures distinctes des appels affichés et masqués.
 - L'aide du cœur libretro ouvre une page Disc Control à la manette, avec

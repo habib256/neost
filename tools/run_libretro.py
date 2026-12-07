@@ -2703,6 +2703,61 @@ def case_sibling_disks(module, work):
     assert c.disk.get_num_images() == 1, c.disk.get_num_images()
     return "Disk 1/2 paired; original and crack kept apart"
 
+def case_auto_insert_b(module, work):
+    """La disquette sœur va dans B lors de l'insertion en A et se restaure avec l'état."""
+    c, media = core(module, work, {"neost_auto_insert_b": "enabled", "neost_clock": "fixed"})
+    names = ("Quest_a.st", "Quest_b.msa", "Demo (Disk 1 of 3).st", "Extra.st",
+             "Demo (Disk 3 of 3).st", "Demo (Disk 2 of 3).st")
+    for name in names:
+        original = "PDATS295.msa" if name.endswith(".msa") else "diskA.st"
+        shutil.copy(media / original, media / name)
+
+    def drive(name):
+        c.set_option("neost_disk_control_drive", name)
+        return c.disk
+
+    assert c.load(media / names[0])
+    assert not drive("a").get_eject_state()
+    assert drive("b").get_image_index() == 1 and not c.disk.get_eject_state()
+    c.lib.retro_unload_game()
+
+    playlist = media / "companions.m3u"
+    entries = "\n".join(names) + "\n"
+    playlist.write_text("#BOOTB:0\n" + entries)
+    assert c.load(playlist)
+    assert drive("b").get_eject_state() and c.disk.get_image_index() == len(names)
+    before = c.save_state()
+
+    def swap_in_a(index):
+        disk = drive("a")
+        assert disk.set_eject_state(True) and disk.set_image_index(index) and disk.set_eject_state(False)
+
+    swap_in_a(2)
+    assert drive("b").get_image_index() == 5 and not c.disk.get_eject_state()
+    paired = c.save_state()
+    swap_in_a(0)
+    assert drive("b").get_image_index() == 5 and not c.disk.get_eject_state()
+    assert c.load_state(before)
+    assert drive("b").get_eject_state()
+    swap_in_a(2)
+    drive("b")
+    assert paired and c.save_state() == paired
+
+    assert c.load_state(before)
+    assert drive("b").set_image_index(3)  # une sélection manuelle reste dans le tiroir ouvert
+    swap_in_a(0)
+    assert drive("b").get_image_index() == 3 and c.disk.get_eject_state()
+    c.lib.retro_unload_game()
+
+    # Deux images répondent au nom recherché. Le chargeur ne choisit pas entre elles.
+    (media / "other").mkdir()
+    shutil.copy(media / names[1], media / "other" / names[1])
+    playlist.write_text(entries + "other/Quest_b.msa\n")
+    assert c.load(playlist)
+    assert drive("b").get_eject_state() and c.disk.get_image_index() == len(names) + 1
+    c.close()
+    return "lettered and numbered companions, boot override, hot insertion, rollback and ambiguous matches"
+
 
 # --- lot A --- clavier virtuel et écran d'aide (src/libretro/Osk.cpp) ----------------------
 # Programme témoin : Cconin en boucle, chaque caractère rangé après la signature OSKBUF.
