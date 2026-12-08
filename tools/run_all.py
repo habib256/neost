@@ -139,6 +139,8 @@ FAST = [
      [sys.executable, str(TOOLS / "check_gemdos_ab.py")]),
     ("Verdicts Spectrum 512 (ROM absentes, couverture partielle, références préservées)",
      [sys.executable, str(TOOLS / "check_spec512_verdicts.py")]),
+    ("Verdicts du banc de débit (mesures simulées)",
+     [sys.executable, str(TOOLS / "check_perfbench.py")]),
     ("Comparateur de titres (pixels RGB, boutons et déplacements datés)",
      [sys.executable, str(TOOLS / "check_compare_titles.py")]),
     ("P1 verdicts série (cartouche diagnostic)",

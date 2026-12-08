@@ -48,7 +48,9 @@
 #
 #  (c) 2026 VERHILLE Arnaud — projet NeoST. Outil de test (domaine public).
 # =============================================================================
+import argparse
 import json
+import math
 import os
 import platform
 import re
@@ -68,7 +70,7 @@ _EXE = ".exe" if sys.platform == "win32" else ""
 # Les DONNÉES, elles, restent celles du dépôt : c'est le binaire qu'on compare, pas
 # le contenu du paquet.
 HEADLESS = Path(os.environ.get("NEOST_HEADLESS") or
-                (ROOT / "build" / ("neost-headless" + _EXE)))
+                (ROOT / "build" / ("neost-headless" + _EXE))).resolve()
 RATIOS = Path(__file__).resolve().parent / "perfbench_ratios.json"
 
 FRAMES = 600
@@ -148,16 +150,24 @@ def measure_load(args) -> tuple:
     Le Hz sort de la sortie de l'émulateur lui-même — c'est la seule source qui
     ne mente pas quand la ROM change (us → 60 Hz NTSC, fr/uk → 50 Hz PAL).
     """
-    ts, hz = [], 0
+    ts, hz = [], None
     for _ in range(REPS):
         t0 = time.perf_counter()
         pr = run_timed([str(HEADLESS)] + args + ["--frames", str(FRAMES)],
                        300, cwd=ROOT, capture_output=True)
-        ts.append(time.perf_counter() - t0)
+        elapsed = time.perf_counter() - t0
         out = (getattr(pr, "stdout", None) or b"") + (getattr(pr, "stderr", None) or b"")
-        m = _HZ_RE.search(out.decode("utf-8", "replace"))
-        if m:
-            hz = int(m.group(1))
+        log = out.decode("utf-8", "replace")
+        if pr.returncode or "[headless] CPU halted" in log:
+            raise ValueError(f"{args[0]}: headless rc={pr.returncode}, mesure interrompue\n{log[-1000:]}")
+        m = _HZ_RE.search(log)
+        if not m or int(m.group(1)) == 0:
+            raise ValueError(f"{args[0]}: fréquence de balayage absente ou nulle")
+        refresh = int(m.group(1))
+        if hz is not None and hz != refresh:
+            raise ValueError(f"{args[0]}: balayage passé de {hz} à {refresh} Hz")
+        hz = refresh
+        ts.append(elapsed)
     return FRAMES / min(ts), hz
 
 
@@ -181,9 +191,6 @@ def compare(measured: dict, ref: dict) -> list:
     print(f"\nRatios (indépendants de la vitesse machine, tolérance ±{TOLERANCE:.0%}) :")
     bad = []
     for k, v in measured.items():
-        if k not in ref:
-            print(f"  ⚠ {k}/boot = {v:.3f} — pas de référence (ajouter via --update-ratios)")
-            continue
         drift = (v - ref[k]) / ref[k]
         mark = "OK  " if abs(drift) <= TOLERANCE else "✗   "
         print(f"  {mark}{k}/boot = {v:.3f} (réf {ref[k]:.3f}, {drift:+.1%})")
@@ -242,16 +249,17 @@ def host_info() -> dict:
     except Exception:
         pass
     build_type = ""
-    cache = ROOT / "build" / "CMakeCache.txt"
+    cache = HEADLESS.resolve().parent / "CMakeCache.txt"
     if cache.exists():
         for line in cache.read_text(errors="replace").splitlines():
             if line.startswith("CMAKE_BUILD_TYPE:"):
                 build_type = line.split("=", 1)[1].strip()
     commit = ""
     try:
-        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
-                                capture_output=True, text=True,
-                                timeout=10).stdout.strip()
+        if HEADLESS.resolve() == (ROOT / "build" / ("neost-headless" + _EXE)).resolve():
+            commit = subprocess.run(
+                ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                capture_output=True, text=True, timeout=10).stdout.strip()
     except Exception:
         pass
     ram = _ram_bytes()
@@ -329,16 +337,29 @@ def budget(as_json: bool) -> int:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Banc de débit NeoST")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--budget", action="store_true")
+    modes.add_argument("--update-ratios", action="store_true")
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    if args.json and not args.budget:
+        parser.error("--json requires --budget")
+    try:
+        return run(args)
+    except (OSError, ValueError) as exc:
+        print(f"ÉCHEC : {exc}", file=sys.stderr)
+        return 2
+
+
+def run(args) -> int:
     if not HEADLESS.exists():
         print(f"neost-headless absent ({HEADLESS}) — bâtir d'abord.")
         return 1
-    if "--budget" in sys.argv:
-        return budget("--json" in sys.argv)
-    update = "--update-ratios" in sys.argv
-
-    measured = measure_all()
-
-    if update or not RATIOS.exists():
+    if args.budget:
+        return budget(args.json)
+    if args.update_ratios:
+        measured = measure_all()
         RATIOS.write_text(json.dumps(measured, indent=2) + "\n", encoding="utf-8")
         print(f"\nRatios de référence écrits dans {RATIOS.name} :")
         for k, v in measured.items():
@@ -346,6 +367,13 @@ def main() -> int:
         return 0
 
     ref = json.loads(RATIOS.read_text(encoding="utf-8"))
+    if not isinstance(ref, dict):
+        raise ValueError(f"{RATIOS}: objet JSON attendu")
+    for key, _, _ in LOADS:
+        value = ref.get(key)
+        if type(value) not in (float, int) or not 0 < value < math.inf:
+            raise ValueError(f"{RATIOS}: ratio {key} absent ou invalide")
+    measured = measure_all()
     bad = compare(measured, ref)
 
     # SECONDE PASSE avant de rougir (2026-08-28). Le message d'échec disait déjà
@@ -365,7 +393,8 @@ def main() -> int:
               "(une bouffée de charge fausse un ratio ; un vrai surcoût, non).")
         measured2 = measure_all()
         bad2 = compare(measured2, ref)
-        confirmed = [k for k in bad if k in bad2]
+        confirmed = [k for k in bad if k in bad2 and
+                     (measured[k] < ref[k]) == (measured2[k] < ref[k])]
         if not confirmed:
             print("\nDÉBIT OK (le 1ᵉʳ passage était bruité — écart NON reproduit)")
             return 0
