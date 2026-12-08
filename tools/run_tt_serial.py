@@ -16,15 +16,16 @@ from run_tt_probes import write_boot_rom
 ROOT = Path(__file__).resolve().parent.parent
 MFP2 = 0xFA81                     # GPIP du second MFP ; registres impairs à +2
 SCC_CONTROL, SCC_DATA, MARKER = 0x8C81, 0x8C83, 0x1000
-SERIAL1, SERIAL2, LAN = b"S1!", b"AB", b"XY"
+SCC_B_CONTROL, SCC_B_DATA = 0x8C85, 0x8C87
+SERIAL1, SERIAL2, LAN, MODEM2 = b"S1!", b"AB", b"XY", b"MODEM2"
 
 
 def program():
     a = Assembler()
 
-    def scc(reg, value):
-        a.byte(SCC_CONTROL, reg)
-        a.byte(SCC_CONTROL, value)
+    def scc(reg, value, control=SCC_CONTROL):
+        a.byte(control, reg)
+        a.byte(control, value)
 
     def psg_bit(reg, mask, high):
         a.byte(0x8800, reg)
@@ -32,15 +33,15 @@ def program():
         a.w(0x0000 if high else 0x0200, mask if high else 0xFF ^ mask)  # ORI.B / ANDI.B
         a.w(0x11C0, 0x8802)           # MOVE.B D0,PSG data
 
-    def scc_send(tag, payload):
+    def scc_send(tag, payload, control=SCC_CONTROL, data=SCC_DATA):
         for i, byte in enumerate(payload):
             a.label(f"{tag}{i}")
-            a.w(0x0838, 2, SCC_CONTROL)   # BTST #2,RR0 : tampon d'émission vide
+            a.w(0x0838, 2, control)   # BTST #2,RR0 : tampon d'émission vide
             a.branch(0x6700, f"{tag}{i}")
-            a.byte(SCC_DATA, byte)
+            a.byte(data, byte)
         a.label(f"{tag}_sent")
-        a.byte(SCC_CONTROL, 1)            # RR1
-        a.w(0x0838, 0, SCC_CONTROL)       # BTST #0 : All Sent
+        a.byte(control, 1)            # RR1
+        a.w(0x0838, 0, control)       # BTST #0 : All Sent
         a.branch(0x6700, f"{tag}_sent")
 
     a.w(0x46FC, 0x2700)
@@ -66,12 +67,16 @@ def program():
     scc_send("ser2_", SERIAL2)
     psg_bit(14, 0x80, False)              # PA7 bas : canal A sur la prise LAN
     scc_send("lan_", LAN)
+    psg_bit(14, 0x80, True)
+    for reg, value in [(9, 0x40), (4, 0x44), (5, 0x68), (11, 0x50),
+                       (12, 6), (13, 0), (14, 0x02), (14, 0x03)]:
+        scc(reg, value, SCC_B_CONTROL)
+    scc_send("modem2_", MODEM2, SCC_B_CONTROL, SCC_B_DATA)
     a.address(MARKER, 0x53455231)         # « SER1 »
     a.label("done"); a.w(0x4E72, 0x2700); a.branch(0x6000, "done")
     return a.finish()
 
 
-SCC_B_CONTROL, SCC_B_DATA = 0x8C85, 0x8C87
 RESULTS, BUFFER = 0x1000, 0x1100
 HELLO, PING, BYE = b"HELLO!", b"PING", b"BYE!"
 
@@ -260,9 +265,9 @@ def main():
         if result.returncode or marker.read_bytes() != b"SER1":
             raise SystemExit(f"TT serial FAIL: guest did not finish\n{log[-3000:]}")
         got = (s1.read_bytes(), sa.read_bytes(), sb.read_bytes())
-        if got != (SERIAL1, SERIAL2, b""):
+        if got != (SERIAL1, SERIAL2, MODEM2):
             raise SystemExit(f"TT serial FAIL: Serial 1 {got[0]!r}, Serial 2 {got[1]!r}, Modem 2 {got[2]!r}")
-    print("TT serial PASS: Serial 1 (MFP2 USART), Serial 2 with PA7 high, nothing captured with PA7 low")
+    print("TT serial PASS: Serial 1 (MFP2 USART), Serial 2 with PA7 high, LAN excluded, Modem 2 captured separately")
     if args.no_modem:
         return 0
     with tempfile.TemporaryDirectory(prefix="neost-tt-modem-") as tmp:

@@ -1,31 +1,25 @@
 # Community 491
 
-> 9 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **Checks** (4 connections) — `tests/fdc_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **count** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 105](Community_105.md) (3 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiTimecode.hpp`
+- `tests/fdc_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

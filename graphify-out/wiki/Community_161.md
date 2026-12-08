@@ -1,56 +1,65 @@
 # Community 161
 
-> 18 nodes
+> 28 nodes
 
 ## Key Concepts
 
+- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
 - **Machine::onHbl()** (21 connections) — `src/core/Machine.cpp`
-- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
+- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
+- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
 - **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
-- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
 - **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
+- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
 - **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
 - **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
 - **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
 - **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
-- **.frameTimingChanged()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
-- **.liveLineLength()** (5 connections) — `src/core/Shifter.hpp`
-- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
-- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
-- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
-- **Geometry** (1 connections)
+- **.firstEdgeSubAtOrAfter()** (5 connections) — `src/io/Mfp.hpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
+- **.tbiTracked()** (5 connections) — `src/io/Mfp.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (14 shared connections)
-- [Community 5](Community_5.md) (14 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 138](Community_138.md) (8 shared connections)
-- [Community 327](Community_327.md) (3 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
-- [Community 155](Community_155.md) (3 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 10](Community_10.md) (33 shared connections)
+- [Community 6](Community_6.md) (30 shared connections)
+- [Community 7](Community_7.md) (13 shared connections)
+- [Community 327](Community_327.md) (13 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
+- [Community 189](Community_189.md) (8 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 558](Community_558.md) (4 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 25](Community_25.md) (4 shared connections)
 
 ## Source Files
 
+- `DEV.md`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Shifter.cpp`
+- `src/core/Scheduler.hpp`
 - `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (57%)
-- INFERRED: 40 (43%)
+- EXTRACTED: 73 (33%)
+- INFERRED: 145 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

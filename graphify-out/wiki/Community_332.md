@@ -1,33 +1,33 @@
 # Community 332
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Action** (12 connections) — `src/io/FalconIde.hpp`
-- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
-- **Complete** (1 connections) — `src/io/FalconIde.hpp`
-- **None** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
-- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
+- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **size_t** (1 connections)
+- **error_code** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

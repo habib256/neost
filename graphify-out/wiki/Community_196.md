@@ -1,6 +1,6 @@
 # Community 196
 
-> 35 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **FdcSound** (12 connections) — `src/io/Fdc.hpp`
 - **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
 - **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix.hpp** (7 connections) — `src/audio/DriveSoundMix.hpp`
 - **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
 - **.load()** (5 connections) — `src/audio/DriveSoundMix.hpp`
 - **.onEvent()** (3 connections) — `src/audio/DriveSoundMix.hpp`
@@ -29,20 +28,19 @@
 - **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 - **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 - **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- *... and 10 more nodes in this community*
+- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (3 shared connections)
 - [Community 239](Community_239.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 - [Community 553](Community_553.md) (2 shared connections)
-- [Community 445](Community_445.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
 - [Community 406](Community_406.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
 - [Community 373](Community_373.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 53 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

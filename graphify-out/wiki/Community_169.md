@@ -1,45 +1,60 @@
 # Community 169
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
-- **random** (8 connections)
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
-- **.cmd()** (4 connections) — `tools/drive_explore.py`
-- **.fields()** (3 connections) — `tools/drive_explore.py`
-- **.close()** (2 connections) — `tools/drive_explore.py`
-- **.tail()** (2 connections) — `tools/drive_explore.py`
-- **key_of()** (1 connections) — `tools/drive_explore.py`
-- **score_of()** (1 connections) — `tools/drive_explore.py`
-- **.__init__()** (1 connections) — `tools/drive_explore.py`
-- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
-- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (5 connections) — `CHANGELOG.md`
+- **Cœur libretro** (5 connections) — `TODO.md`
+- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **1. Masques d'adresse 24 bits** (3 connections) — `docs/HYPOTHESES_ST.md`
+- **.claimsDmaSnd()** (2 connections) — `src/core/Bus.hpp`
+- **filterAudio()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
+- **4. Le 68000, hors du cœur** (1 connections) — `docs/HYPOTHESES_ST.md`
+- **6. Divers** (1 connections) — `docs/HYPOTHESES_ST.md`
 
 ## Relationships
 
-- [Community 471](Community_471.md) (5 shared connections)
-- [Community 73](Community_73.md) (3 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 175](Community_175.md) (8 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 496](Community_496.md) (3 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 172](Community_172.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 503](Community_503.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
-- `tools/make_blitter_programs.py`
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/HYPOTHESES_ST.md`
+- `src/android/main_android.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/libretro/neost_libretro.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 33 (40%)
+- INFERRED: 49 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

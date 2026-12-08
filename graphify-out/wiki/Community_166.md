@@ -1,66 +1,43 @@
 # Community 166
 
-> 86 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **MoiraDataflow_cpp.h** (69 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.getFC()** (14 connections) — `extern/moira/Moira/Moira.h`
-- **.addrMask()** (12 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **READ()** (11 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **.dsack()** (10 connections) — `src/core/Cpu68k.cpp`
-- **willAccessBus()** (9 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.didReachWatchpoint()** (6 connections) — `src/core/Cpu68k.cpp`
-- **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **isPrgMode()** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Mode** (6 connections)
 - **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **WRITE()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **.translate()** (4 connections) — `extern/moira/Moira/Moira.h`
-- *... and 61 more nodes in this community*
+- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Mode** (3 connections)
+- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (60 shared connections)
-- [Community 4](Community_4.md) (15 shared connections)
-- [Community 112](Community_112.md) (9 shared connections)
-- [Community 16](Community_16.md) (8 shared connections)
-- [Community 98](Community_98.md) (8 shared connections)
-- [Community 391](Community_391.md) (6 shared connections)
-- [Community 370](Community_370.md) (6 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 284](Community_284.md) (4 shared connections)
+- [Community 2](Community_2.md) (8 shared connections)
 - [Community 0](Community_0.md) (3 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraInfo_cpp.h`
-- `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 179 (66%)
-- INFERRED: 92 (34%)
+- EXTRACTED: 27 (82%)
+- INFERRED: 6 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

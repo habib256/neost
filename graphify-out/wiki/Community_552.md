@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_vr_reference_space** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_LOCAL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_REFERENCE_SPACE_STAGE** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **failed** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 

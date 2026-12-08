@@ -1,10 +1,11 @@
 # Community 376
 
-> 43 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **Archive.cpp** (31 connections) — `src/util/Archive.cpp`
+- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
 - **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
 - **.open()** (13 connections) — `src/util/Archive.hpp`
 - **.extract()** (11 connections) — `src/util/Archive.hpp`
@@ -28,23 +29,22 @@
 - **isZip()** (3 connections) — `src/util/Archive.cpp`
 - **size_t** (3 connections)
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- **.SevenZip()** (2 connections) — `src/util/Archive.cpp`
-- *... and 18 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 228](Community_228.md) (5 shared connections)
+- [Community 228](Community_228.md) (8 shared connections)
+- [Community 70](Community_70.md) (5 shared connections)
 - [Community 538](Community_538.md) (5 shared connections)
 - [Community 550](Community_550.md) (5 shared connections)
-- [Community 70](Community_70.md) (4 shared connections)
+- [Community 608](Community_608.md) (3 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
 - [Community 39](Community_39.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,11 +53,12 @@
 - `extern/lzma/7zTypes.h`
 - `src/util/Archive.cpp`
 - `src/util/Archive.hpp`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (85%)
-- INFERRED: 18 (15%)
+- EXTRACTED: 113 (84%)
+- INFERRED: 22 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

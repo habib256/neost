@@ -1,61 +1,53 @@
 # Community 158
 
-> 32 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **DmaSound.cpp** (51 connections) — `src/core/DmaSound.cpp`
-- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
-- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
-- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (6 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
-- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
-- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
-- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
-- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::onTaiRise()** (3 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::startNewFrame()** (3 connections) — `src/core/DmaSound.cpp`
-- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
-- **.syncAudioFromCpu()** (2 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::decodeMicrowire()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::fifoSetStereo()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::gainLeft()** (2 connections) — `src/core/DmaSound.cpp`
-- *... and 7 more nodes in this community*
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (10 connections)
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (25 shared connections)
-- [Community 81](Community_81.md) (13 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 248](Community_248.md) (3 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 621](Community_621.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
+- [Community 496](Community_496.md) (12 shared connections)
+- [Community 24](Community_24.md) (11 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 503](Community_503.md) (2 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (79%)
-- INFERRED: 24 (21%)
+- EXTRACTED: 55 (80%)
+- INFERRED: 14 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

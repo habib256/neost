@@ -1,17 +1,23 @@
 # Community 475
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
+- **midi_irq_timing_logic.cpp** (7 connections) — `tests/midi_irq_timing_logic.cpp`
 - **Checks** (4 connections) — `tests/midi_irq_timing_logic.cpp`
+- **testMidiIrqTiming()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **main()** (2 connections) — `tests/midi_irq_timing_logic.cpp`
 - **.equal()** (1 connections) — `tests/midi_irq_timing_logic.cpp`
 - **count** (1 connections) — `tests/midi_irq_timing_logic.cpp`
 - **failures** (1 connections) — `tests/midi_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 
 ## Source Files
 
@@ -19,8 +25,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

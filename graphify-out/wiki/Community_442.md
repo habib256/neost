@@ -1,33 +1,28 @@
 # Community 442
 
-> 11 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Reader** (13 connections) — `src/io/CompDisks.cpp`
-- **.skipValue()** (6 connections) — `src/io/CompDisks.cpp`
-- **.eat()** (5 connections) — `src/io/CompDisks.cpp`
-- **.str()** (5 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (4 connections) — `src/io/CompDisks.cpp`
-- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
-- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
-- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
-- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
-- **size_t** (1 connections)
-- **i_** (1 connections) — `src/io/CompDisks.cpp`
+- **GlueLine** (6 connections) — `src/core/Shifter.hpp`
+- **borderMask** (1 connections) — `src/core/Shifter.hpp`
+- **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
+- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 187](Community_187.md) (10 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

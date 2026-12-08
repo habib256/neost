@@ -205,7 +205,7 @@ void usage() {
         "                    guest still reads back what it wrote — this protects the\n"
         "                    FILE, not the disk, so emulation is unchanged\n"
         "  --loopback        \"plug in\" the RS232 and MIDI OUT->IN loopback connectors\n"
-        "  --reset-at N      warm reset (reset button) before frame N\n"
+        "  --reset-at N      warm reset (reset button) before frame N (repeatable)\n"
         "  --loopback-at N   same, plugged at frame N exactly (recipes with dated key\n"
         "                    injections: the automatic plug waits for the LAST injection,\n"
         "                    which can be too late for a test that starts on Return)\n"
@@ -341,7 +341,7 @@ void usage() {
         "                    (Falcon030: falcon_monitor=, fpu=/fpu_model=, ide=, ide2=, scsi=,\n"
         "                    ide_order=, ide2_order=, falcon_output=; TT030: tt_output=;\n"
         "                    modem: modem_port=, modem_listen=)\n"
-        "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F\n"
+        "  --dump-at N A L F raw dump of L bytes of RAM from $A (hex) after frame N → F (repeatable)\n"
         "  --inspect-at N V  after frame N, print debugger views to stdout (repeatable).\n"
         "                    V = comma list or 'all': cpu, mmu, fpu (68030), dsp, videl,\n"
         "                    crossbar, ide (Falcon), mfp, mfp2 (TT), scu, scc, scsi, rtc.\n"
@@ -1773,7 +1773,7 @@ int main(int argc, char** argv) {
     bool        loopback   = false;   // « branche » le connecteur de bouclage RS232 (test S)
     bool        midiLoopbackCfg = false;  // midi_loopback= de neost.cfg : fiche MIDI seule, dès le boot
     int         loopbackAt = -1;      // --loopback-at N : trame de branchement EXPLICITE (sinon auto)
-    int         resetAt = -1;         // --reset-at N : reset à chaud (bouton) avant la trame N
+    std::vector<int> resetFrames;     // --reset-at N : reset à chaud (bouton) avant la trame N
     bool        dmaFixture = false;   // boîtier de test DMA du kit Field Service (test D)
     bool        machineMono = false;
     int         falconMonitorArg = -1;  // --monitor (Falcon) : 0 mono, 1 RGB, 2 VGA, 3 TV
@@ -1797,7 +1797,7 @@ int main(int argc, char** argv) {
     bool        slirpSelfTestFlag = false;    // auto-test du backend Internet (ARP + DHCP)
     int         shotEvery   = 0;      // --shot-every N : dump une capture toutes les N trames
     std::string shotPrefix;           // --shot-every PREFIX : préfixe des captures périodiques
-    int         shotFrom    = 0;      // --shot-from N : ne capture qu'à partir de la trame N
+    int         shotFrom    = -1;      // --shot-from N : ne capture qu'à partir de la trame N
     // Injections DATÉES dans la boucle principale (≠ --keys/--joy qui agissent après/avant) :
     // indispensables pour piloter un menu de démo (intro → menu → déplacement) tout en
     // gardant --shot-every actif (calibration d'étalons, diagnostic scrolling).
@@ -1875,10 +1875,13 @@ int main(int argc, char** argv) {
     // --dump-at N ADDR LEN FILE : dump brut de LEN octets de RAM à partir d'ADDR
     // (hex) après la trame N — diff de buffers contre l'oracle Hatari (débogueur
     // « m addr len »). Lectures via bus.read8 (RAM : sans effet de bord).
-    int         dumpAtFrame = -1;
-    bool        dumpDone    = false;   // le --dump-at a-t-il RÉELLEMENT eu lieu ? (cf. fin de boucle)
-    uint32_t    dumpAddr = 0, dumpLen = 0;
-    std::string dumpPath;
+    struct RamDump {
+        int frame;
+        uint32_t addr, len;
+        std::string path;
+        bool attempted = false;
+    };
+    std::vector<RamDump> ramDumps;
     CpuCore     cpuCore    = CpuCore::Moira;   // seul cœur disponible (cycle-exact)
     MachineType machType   = MachineType::Ste;
     std::string falconNvram, ttNvram;
@@ -1985,13 +1988,9 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--auto"))       autoStart = next(a);
         else if (!std::strcmp(a, "--desk-mode")) {
             const char* v = next(a);
-            char* end = nullptr;
-            const unsigned long m = std::strtoul(v, &end, 16);
-            if (!*v || *end || m > 0x1FF) {
-                std::fprintf(stderr, "[headless] --desk-mode: Vsetmode word in hex, 0 to 1FF (got '%s')\n", v);
-                return 2;
-            }
-            deskMode = int(m);
+            const uint32_t mode = argHex(a, v);
+            if (mode > 0x1FF) badArg(a, v, "a Vsetmode word in hex, 0 to 1FF");
+            deskMode = int(mode);
         }
         else if (!std::strcmp(a, "--scsi")) {
             // « N:chemin » choisit la cible ; un chemin Windows « C:\… » n'a pas de chiffre.
@@ -2136,7 +2135,7 @@ int main(int argc, char** argv) {
         }
         else if (!std::strcmp(a, "--loopback"))   loopback  = true;
         else if (!std::strcmp(a, "--loopback-at")) { loopback = true; loopbackAt = argFrame(a, next(a)); }
-        else if (!std::strcmp(a, "--reset-at"))    resetAt = argFrame(a, next(a));
+        else if (!std::strcmp(a, "--reset-at"))    resetFrames.push_back(argFrame(a, next(a)));
         else if (!std::strcmp(a, "--dma-fixture")) dmaFixture = true;
         else if (!std::strcmp(a, "--mono"))       machineMono = true;
         else if (!std::strcmp(a, "--monitor")) {
@@ -2210,24 +2209,25 @@ int main(int argc, char** argv) {
             }
             keyHold = int(v);
         }
-        else if (!std::strcmp(a, "--scancode-at"))  { const int f = argFrame(a, next(a));
-                                                     std::vector<uint8_t> sc;
-                                                     const char* const list = next(a);
-                                                     for (const char* t = list; *t; ) {
-                                                         // 1 ou 2 chiffres hexa par scancode : « zz » valait 0 et
-                                                         // « 139 » valait $39, sans un mot.
-                                                         char* end = nullptr;
-                                                         const unsigned long v = std::strtoul(t, &end, 16);
-                                                         if (end == t || end - t > 2 || (*end && *end != ',') || v > 0xFF) {
-                                                             std::fprintf(stderr, "--scancode-at expects hex scancodes "
-                                                                                  "separated by commas (got '%s')\n", list);
-                                                             return 2;
-                                                         }
-                                                         sc.push_back(uint8_t(v));
-                                                         t = end;
-                                                         if (*t == ',') ++t;
-                                                     }
-                                                     scanAtList.emplace_back(f, std::move(sc)); }
+        else if (!std::strcmp(a, "--scancode-at")) {
+            const int f = argFrame(a, next(a));
+            const char* const list = next(a);
+            std::vector<uint8_t> codes;
+            for (const char* token = list;;) {
+                int value = neost::joyscript::hexDigit(*token);
+                if (value < 0) badArg(a, list, "hex scancodes separated by commas");
+                ++token;
+                const int nextDigit = neost::joyscript::hexDigit(*token);
+                if (nextDigit >= 0) {
+                    value = value * 16 + nextDigit;
+                    ++token;
+                }
+                codes.push_back(uint8_t(value));
+                if (!*token) break;
+                if (*token++ != ',') badArg(a, list, "hex scancodes separated by commas");
+            }
+            scanAtList.emplace_back(f, std::move(codes));
+        }
         else if (!std::strcmp(a, "--joy-at")) {
             const int f = argFrame(a, next(a));
             const std::string txt = next(a);
@@ -2241,6 +2241,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--mouse-at")) {
             const int f = argFrame(a, next(a));
             const std::string script = next(a);
+            if (script.empty()) badArg(a, script.c_str(), "a non-empty mouse script");
             const auto bad = script.find_first_not_of(".LRUDlrud123");
             if (bad != std::string::npos) {
                 std::fprintf(stderr, "--mouse-at: unknown mouse token '%c' at frame offset %zu\n",
@@ -2345,15 +2346,17 @@ int main(int argc, char** argv) {
             if (v > 4096)
                 std::fprintf(stderr, "[headless] --server-slots %ld clamped to %d\n", v, serverSlots);
         }
-        else if (!std::strcmp(a, "--dump-at"))     { dumpAtFrame = argFrame(a, next(a));
-                                                     dumpAddr = argHex(a, next(a));
-                                                     dumpLen  = argU32(a, next(a));
-                                                     dumpPath = next(a);
-                                                     // Borner la taille du fichier indépendamment de la largeur du bus.
-                                                     if (dumpLen > 0x1000000u) {
-                                                         std::fprintf(stderr, "--dump-at: LEN must be at most $1000000 (16 MB)\n");
-                                                         return 2;
-                                                     } }
+        else if (!std::strcmp(a, "--dump-at")) {
+            const int frame = argFrame(a, next(a));
+            const uint32_t addr = argHex(a, next(a));
+            const uint32_t len = argU32(a, next(a));
+            const char* path = next(a);
+            if (len > 0x1000000u) {
+                std::fprintf(stderr, "--dump-at: LEN must be at most $1000000 (16 MB)\n");
+                return 2;
+            }
+            ramDumps.push_back({frame, addr, len, path});
+        }
         else if (!std::strcmp(a, "--from-cfg")) {
             // P3 — pont GUI↔headless : rejoue la config exacte de neost.cfg — machine,
             // TOS, mem, cpu, mono, fastfdc, fpu, supports (disk, diskb, cart, gemdos,
@@ -2584,14 +2587,17 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--break"))      breakAddrs.push_back(argHex(a, next(a)));
         else if (!std::strcmp(a, "--inspect-at")) {
             const int f = argFrame(a, next(a));
+            const std::string views = next(a);
             std::vector<std::string> list;
-            std::string item;
-            for (const char* p = next(a);; ++p) {
-                if (*p == ',' || *p == '\0') { if (!item.empty()) list.push_back(item); item.clear(); if (!*p) break; }
-                else item.push_back(*p);
+            for (std::size_t start = 0;;) {
+                const auto comma = views.find(',', start);
+                std::string view = views.substr(start, comma - start);
+                if (view.empty()) badArg(a, views.c_str(), "a comma-separated list of non-empty views");
+                list.push_back(std::move(view));
+                if (comma == std::string::npos) break;
+                start = comma + 1;
             }
-            if (list.empty()) { std::fprintf(stderr, "--inspect-at: empty view list\n"); return 2; }
-            inspectAt.emplace_back(f, list);
+            inspectAt.emplace_back(f, std::move(list));
         }
         else if (!std::strcmp(a, "--translate"))  inspectTranslate.push_back(argHex(a, next(a)));
         else if (!std::strcmp(a, "--dsp-break")) {
@@ -2647,11 +2653,19 @@ int main(int argc, char** argv) {
         return 2;
     }
 
-    // Sondes et trace partagent stdout : trois lignes « probe » au milieu de 21 000
-    // lignes de trace, c'est un diff d'oracle faux. Le serveur refuse déjà ; ici aussi.
-    if (probeEvery > 0 && tracePath == "-") {
-        std::fprintf(stderr, "[headless] --probe-every and --trace - both write stdout; "
-                             "trace to a file instead\n");
+    if (shotFrom >= 0 && shotEvery <= 0) {
+        std::fprintf(stderr, "[headless] --shot-from requires --shot-every with a positive period\n");
+        return 2;
+    }
+    if (!saveStateTest && (stateTestSteps > 0 || !stateTestWhen.empty())) {
+        std::fprintf(stderr, "[headless] --state-test-steps/--state-test-when require --save-state-test\n");
+        return 2;
+    }
+
+    // Une trace envoyée à un outil externe doit garder son flux sans autre format.
+    if (!serverMode && tracePath == "-" &&
+        (probeEvery > 0 || stateHashEvery > 0 || archHashEvery > 0 || heatmapTop > 0 || !inspectAt.empty())) {
+        std::fprintf(stderr, "[headless] --trace - shares stdout with the requested report; trace to a file instead\n");
         return 2;
     }
 
@@ -2699,7 +2713,7 @@ int main(int argc, char** argv) {
         refuse(!joyScrList.empty(), "--joy-script/--joy-script-file");
         refuse(!mouseAtList.empty(), "--mouse-at");
         refuse(!diskAtList.empty(), "--disk-at");
-        refuse(resetAt >= 0, "--reset-at");
+        refuse(!resetFrames.empty(), "--reset-at");
         refuse(buttonAtFrame >= 0, "--button-at");
         refuse(loopback, "--loopback/--loopback-at");
         refuse(walkMouse, "--walk-mouse");
@@ -2742,8 +2756,6 @@ int main(int argc, char** argv) {
         auto refuse = [&](bool used, const char* opt) { if (used) refused += refused.empty() ? opt : std::string(", ") + opt; };
         refuse(serverMode, "--server");
         refuse(saveStateTest && rewindTest, "the other state test");
-        refuse(rewindTest && stateTestSteps > 0, "--state-test-steps");
-        refuse(rewindTest && !stateTestWhen.empty(), "--state-test-when");
         refuse(!shotPath.empty(), "--screenshot");
         refuse(shotEvery > 0, "--shot-every");
         refuse(!soundDumpPath.empty(), "--sound-dump");
@@ -2754,7 +2766,7 @@ int main(int argc, char** argv) {
         refuse(!serial1DumpPath.empty(), "--serial1-dump");
         refuse(!midiDumpPath.empty(), "--midi-dump");
         refuse(!unknownsPath.empty(), "--unknowns");
-        refuse(dumpAtFrame >= 0, "--dump-at");
+        refuse(!ramDumps.empty(), "--dump-at");
         refuse(!inspectAt.empty(), "--inspect-at");
         refuse(!dspBreaks.empty(), "--dsp-break");
         refuse(probeEvery > 0, "--probe-every");
@@ -2769,7 +2781,7 @@ int main(int argc, char** argv) {
         refuse(!joyScrList.empty(), "--joy-script/--joy-script-file");
         refuse(!mouseAtList.empty(), "--mouse-at");
         refuse(!diskAtList.empty(), "--disk-at");
-        refuse(resetAt >= 0, "--reset-at");
+        refuse(!resetFrames.empty(), "--reset-at");
         refuse(buttonAtFrame >= 0, "--button-at");
         refuse(loopback, "--loopback/--loopback-at");
         refuse(walkMouse, "--walk-mouse");
@@ -2826,11 +2838,13 @@ int main(int argc, char** argv) {
     if (!serverMode)
         outputs.insert(outputs.end(), {
             {"--save-state", saveStatePath}, {"--screenshot", shotPath},
-            {"--heatmap", heatmapPath}, {"--unknowns", unknownsPath}, {"--dump-at", dumpPath},
+            {"--heatmap", heatmapPath}, {"--unknowns", unknownsPath},
             {"--sound-dump", soundDumpPath}, {"--serial-dump", serialDumpPath},
             {"--serial1-dump", serial1DumpPath}, {"--scc-dump", sccDumpPath},
             {"--scc-a-dump", sccADumpPath}, {"--midi-dump", midiDumpPath},
         });
+    if (!serverMode)
+        for (const auto& dump : ramDumps) outputs.emplace_back("--dump-at", dump.path);
     auto archiveCache = [&] {
         namespace fs = std::filesystem;
         if (configFile.empty()) {
@@ -3674,10 +3688,12 @@ int main(int argc, char** argv) {
             sccModemTx = [m = modem.get()](uint8_t b) { m->onTx(b); };
 #endif
         machine.scc.setSerialSink([&sccDump, &sccADump, &machine, tt, sccModemTx](int ch, uint8_t b) {
-            if (ch == 1) sccDump.push_back(char(b));
-            if (ch == 1 && sccModemTx) sccModemTx(b);
-            else if (tt && !((machine.psg.regs_[7] & 0x40) && (machine.psg.portALines() & 0x80) == 0))
+            if (ch == 1) {
+                sccDump.push_back(char(b));
+                if (sccModemTx) sccModemTx(b);
+            } else if (tt && !((machine.psg.regs_[7] & 0x40) && (machine.psg.portALines() & 0x80) == 0)) {
                 sccADump.push_back(char(b));
+            }
         });
     }
     if (!serial1DumpPath.empty()) {
@@ -4048,7 +4064,7 @@ int main(int argc, char** argv) {
         // (Options d'entrée, d'arrêt et de pompe hôte : refusées dès l'analyse, plus haut.)
         if (!shotPath.empty() || !soundDumpPath.empty() || !saveStatePath.empty()
             || !serialDumpPath.empty() || !midiDumpPath.empty()
-            || shotEvery > 0 || dumpAtFrame >= 0 || probeEvery > 0)
+            || shotEvery > 0 || !ramDumps.empty() || probeEvery > 0)
             std::fprintf(stderr, "[server] ignoring end-of-run options (--screenshot, "
                                  "--sound-dump, --save-state, --serial-dump, --midi-dump, "
                                  "--shot-every, --dump-at, --probe-every): use the "
@@ -4295,7 +4311,7 @@ int main(int argc, char** argv) {
         // courante — ce que « voyait » la machine quand le pilote a décidé l'entrée.
         if (probeEvery > 0 && (frame % probeEvery) == 0)
             observe::emitProbeLine(frame, machine, probeSet);
-        if (frame == resetAt) {
+        if (std::find(resetFrames.begin(), resetFrames.end(), frame) != resetFrames.end()) {
             // Bouton reset : coupe aussi une instruction garée (blit HOG, cf.
             // Machine::parkedInInstruction).
             machine.reset();
@@ -4358,9 +4374,10 @@ int main(int argc, char** argv) {
                 else if (ph == keyHold) { machine.keyEvent(sl[idx], false); machine.cpu.updateIpl(); }
             }
         }
-        if (dumpAtFrame >= 0 && frame == dumpAtFrame && dumpLen) {
-            dumpDone = true;
-            std::FILE* df = std::fopen(dumpPath.c_str(), "wb");
+        for (auto& dump : ramDumps) {
+            if (dump.frame != frame || !dump.len) continue;
+            dump.attempted = true;
+            std::FILE* df = std::fopen(dump.path.c_str(), "wb");
             if (df) {
                 // Écriture VÉRIFIÉE, comme writePpm : un disque plein n'échoue souvent
                 // qu'au flush final, et un dump tronqué porte le même nom qu'un dump
@@ -4374,21 +4391,22 @@ int main(int argc, char** argv) {
                 // l'abandonne hors de execute() (bug hunt 11).
                 uint32_t written = 0;
                 Bus::HeatPause heatPause(machine.bus);   // observation : hors carte de chaleur
-                for (uint32_t k = 0; k < dumpLen; ++k) {
-                    const uint8_t b = machine.bus.read8(dumpAddr + k);
+                for (uint32_t k = 0; k < dump.len; ++k) {
+                    const uint8_t b = machine.bus.read8(dump.addr + k);
                     written += uint32_t(std::fwrite(&b, 1, 1, df));
                 }
-                const bool dumpOk = (written == dumpLen) && (std::fclose(df) == 0);
+                const bool closed = std::fclose(df) == 0;
+                const bool dumpOk = written == dump.len && closed;
                 if (dumpOk) {
                     std::fprintf(stderr, "[headless] RAM dump frame %d: $%06X+%u → %s\n",
-                                 frame, dumpAddr, dumpLen, dumpPath.c_str());
+                                 frame, dump.addr, dump.len, dump.path.c_str());
                 } else {
                     std::fprintf(stderr, "[headless] FAILED RAM dump %s — %u/%u bytes "
-                                 "written (disk full?)\n", dumpPath.c_str(), written, dumpLen);
+                                 "written (disk full?)\n", dump.path.c_str(), written, dump.len);
                     outFail = true;
                 }
             } else {
-                std::fprintf(stderr, "[headless] FAILED to open RAM dump %s\n", dumpPath.c_str());
+                std::fprintf(stderr, "[headless] FAILED to open RAM dump %s\n", dump.path.c_str());
                 outFail = true;
             }
         }
@@ -4565,7 +4583,7 @@ int main(int argc, char** argv) {
     for (const auto& e : keyDownList) late("--key-down", e.first);
     for (const auto& e : keyUpList)   late("--key-up", e.first);
     for (const auto& e : joyScrList)  late("--joy-script", e.first);
-    late("--reset-at", resetAt);
+    for (const int f : resetFrames) late("--reset-at", f);
     late("--button-at", buttonAtFrame);
     late(loopbackAt >= 0 ? "--loopback-at" : "--loopback", loopbackAtFrame);
 
@@ -4640,7 +4658,7 @@ int main(int argc, char** argv) {
 
     if (shotEvery > 0 && !periodicShotAttempted) {
         std::fprintf(stderr, "[headless] --shot-every: no capture frame reached "
-                             "(%d frames run, period %d, start %d)\n", framesRun, shotEvery, shotFrom);
+                             "(%d frames run, period %d, start %d)\n", framesRun, shotEvery, std::max(0, shotFrom));
         outFail = true;
     }
 
@@ -4845,9 +4863,10 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[headless] --inspect-at frame %d never reached\n", inspectAt[k].first);
             outFail = true;
         }
-    if (dumpAtFrame >= 0 && !dumpDone) {
+    for (const auto& dump : ramDumps) {
+        if (dump.attempted) continue;
         std::fprintf(stderr, "[headless] --dump-at frame %d never reached (LEN=%u) — "
-                     "no dump written\n", dumpAtFrame, dumpLen);
+                     "no dump written to %s\n", dump.frame, dump.len, dump.path.c_str());
         outFail = true;
     }
     // Une fenêtre non atteinte n'a jamais ouvert sa destination.

@@ -1,13 +1,12 @@
 # Community 237
 
-> 28 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (12 connections) — `TODO.md`
 - **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
 - **1. Feuille de route du TT030** (6 connections) — `TODO.md`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
 - **10. Suites du Falcon expérimental et travaux communs** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve** (3 connections) — `TODO.md`
@@ -29,20 +28,19 @@
 - **Monter l'échelle** (1 connections) — `TODO.md`
 - **Priorité actuelle — Atari TT030** (1 connections) — `TODO.md`
 - **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- *... and 3 more nodes in this community*
+- **Références du projet** (1 connections) — `TODO.md`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
 - [Community 579](Community_579.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
@@ -52,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (79%)
-- INFERRED: 8 (21%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

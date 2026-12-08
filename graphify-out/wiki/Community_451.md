@@ -1,23 +1,23 @@
 # Community 451
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_video_decode_frame** (6 connections) — `src/libretro/libretro.h`
-- **hardware** (1 connections) — `src/libretro/libretro.h`
-- **height** (1 connections) — `src/libretro/libretro.h`
-- **planes** (1 connections) — `src/libretro/libretro.h`
-- **strides** (1 connections) — `src/libretro/libretro.h`
-- **width** (1 connections) — `src/libretro/libretro.h`
+- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
+- **Next** (1 connections) — `src/libretro/Osk.hpp`
+- **Previous** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/libretro/Osk.hpp`
 
 ## Audit Trail
 

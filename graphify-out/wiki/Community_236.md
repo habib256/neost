@@ -1,15 +1,12 @@
 # Community 236
 
-> 74 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
 - **HotList** (21 connections) — `src/core/HeatMapView.hpp`
 - **NavHistory** (16 connections) — `src/core/HeatMapView.hpp`
-- **LevelTable** (15 connections) — `src/core/HeatMapView.hpp`
 - **NavSpot** (12 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (10 connections) — `src/core/HeatMapView.hpp`
 - **HotCell** (9 connections) — `src/core/HeatMapView.hpp`
 - **vector** (9 connections)
 - **Axis** (8 connections) — `src/core/HeatMapView.hpp`
@@ -25,21 +22,24 @@
 - **.passes()** (2 connections) — `src/core/HeatMapView.hpp`
 - **.ready()** (2 connections) — `src/core/HeatMapView.hpp`
 - **HotList::restart()** (2 connections) — `src/core/HeatMapView.cpp`
-- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
-- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
 - **.canBack()** (2 connections) — `src/core/HeatMapView.hpp`
 - **.canForward()** (2 connections) — `src/core/HeatMapView.hpp`
-- *... and 49 more nodes in this community*
+- **.restart()** (1 connections) — `src/core/HeatMapView.hpp`
+- **.HotList()** (1 connections) — `src/core/HeatMapView.hpp`
+- **.NavHistory()** (1 connections) — `src/core/HeatMapView.hpp`
+- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (21 shared connections)
-- [Community 114](Community_114.md) (9 shared connections)
-- [Community 74](Community_74.md) (8 shared connections)
-- [Community 60](Community_60.md) (3 shared connections)
+- [Community 141](Community_141.md) (13 shared connections)
+- [Community 114](Community_114.md) (7 shared connections)
+- [Community 74](Community_74.md) (5 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
 - [Community 121](Community_121.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
 - [Community 371](Community_371.md) (1 shared connections)
 - [Community 222](Community_222.md) (1 shared connections)
 
@@ -50,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 120 (91%)
-- INFERRED: 12 (9%)
+- EXTRACTED: 79 (89%)
+- INFERRED: 10 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---
