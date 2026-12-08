@@ -1,37 +1,31 @@
 # Community 407
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
-- **bitPos** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **dataMark** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
-- **used** (1 connections) — `src/io/StxImage.hpp`
+- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 149](Community_149.md) (2 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

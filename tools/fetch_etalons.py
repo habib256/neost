@@ -37,6 +37,28 @@ def download_zip_member(url: str, member: str, dest: Path) -> None:
     print(f"  → {dest.relative_to(ROOT)}")
 
 
+def images_in(folder: Path) -> set:
+    return {p for p in folder.glob("*") if p.is_file() and p.suffix.lower() in (".st", ".msa", ".stx")}
+
+
+def adopt_download(dest: Path, before: set) -> bool:
+    """Donne à l'image que fetch_disk.py vient d'écrire le nom attendu par le manifeste.
+    Seul un fichier absent de `before` est renommé : prendre la première image du dossier
+    renommait un AUTRE étalon, déjà présent, quand le téléchargement n'avait rien écrit
+    sous une extension reconnue."""
+    if dest.exists():
+        return True
+    new = sorted(images_in(dest.parent) - before)
+    if not new:
+        return False
+    new[0].rename(dest)
+    try:
+        print(f"  → renommé en {dest.relative_to(ROOT)}")
+    except ValueError:
+        print(f"  → renommé en {dest}")
+    return True
+
+
 def fetch_entry(entry: dict) -> bool:
     fetch = entry.get("fetch")
     if not fetch:
@@ -55,19 +77,14 @@ def fetch_entry(entry: dict) -> bool:
     # fallback : délègue à fetch_disk.py (planetemu / lien direct)
     import subprocess
     dest_dir = str(dest.parent)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    before = images_in(dest.parent)
     r = subprocess.run([sys.executable, str(ROOT / "tools" / "fetch_disk.py"),
                         "--dest", dest_dir, url], check=False)
     if r.returncode != 0:
         print(f"[échec] {entry['id']} — {fetch.get('hint', 'téléchargement manuel requis')}")
         return False
-    # renomme le 1er fichier récupéré si besoin
-    if not dest.exists():
-        for p in sorted(dest.parent.glob("*")):
-            if p.is_file() and p.suffix.lower() in (".st", ".msa", ".stx"):
-                p.rename(dest)
-                print(f"  → renommé en {dest.relative_to(ROOT)}")
-                break
-    return dest.exists()
+    return adopt_download(dest, before)
 
 
 def main() -> int:

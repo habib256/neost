@@ -1,30 +1,28 @@
 # Community 587
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
-- **cmap_codepoints()** (5 connections) — `tools/check_icon_glyphs.py`
-- **icon_macros()** (4 connections) — `tools/check_icon_glyphs.py`
-- **main()** (3 connections) — `tools/check_icon_glyphs.py`
-- **Path** (1 connections)
-- **Codepoints couverts par la table cmap (format 4) d'un .ttf.** (1 connections) — `tools/check_icon_glyphs.py`
-- **ICON_FA_* → codepoint, décodé depuis les octets UTF-8 littéraux.** (1 connections) — `tools/check_icon_glyphs.py`
+- **Options** (6 connections) — `src/net/NatBackend.hpp`
+- **string** (3 connections)
+- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
+- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
+- **forwards** (1 connections) — `src/net/NatBackend.hpp`
+- **restricted** (1 connections) — `src/net/NatBackend.hpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_icon_glyphs.py`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

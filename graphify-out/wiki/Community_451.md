@@ -1,41 +1,38 @@
 # Community 451
 
-> 13 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
-- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
-- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
-- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
-- **string** (4 connections)
-- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
-- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
-- **function** (1 connections)
-- **string** (1 connections)
-- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
-- **env** (1 connections) — `src/util/ConfigPath.hpp`
-- **exists** (1 connections) — `src/util/ConfigPath.hpp`
+- **FdcSound** (12 connections) — `src/io/Fdc.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **Index** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
+- **Seek** (1 connections) — `src/io/Fdc.hpp`
+- **Step** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 75](Community_75.md) (3 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ConfigPath.cpp`
-- `src/util/ConfigPath.hpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

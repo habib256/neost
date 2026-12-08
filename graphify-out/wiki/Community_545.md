@@ -1,37 +1,28 @@
 # Community 545
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
-- **coldBoot()** (3 connections) — `src/web/main_web.cpp`
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **function** (2 connections)
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (9 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 582](Community_582.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/GemdosHd.hpp`
-- `src/web/main_web.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

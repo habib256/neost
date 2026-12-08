@@ -1,27 +1,28 @@
 # Community 483
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
-- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
-- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **accepted** (1 connections) — `src/net/MidiRing.hpp`
+- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
+- **foreign** (1 connections) — `src/net/MidiRing.hpp`
+- **lost** (1 connections) — `src/net/MidiRing.hpp`
+- **malformed** (1 connections) — `src/net/MidiRing.hpp`
+- **overflow** (1 connections) — `src/net/MidiRing.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

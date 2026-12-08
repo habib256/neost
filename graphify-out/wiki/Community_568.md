@@ -1,34 +1,30 @@
 # Community 568
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **Run** (6 connections) — `src/io/Dsp56001.hpp`
+- **Dsp56001::runState()** (2 connections) — `src/io/Dsp56001.cpp`
+- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
+- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
+- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
+- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

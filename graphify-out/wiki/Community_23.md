@@ -1,55 +1,69 @@
 # Community 23
 
-> 72 nodes
+> 64 nodes
 
 ## Key Concepts
 
-- **MMU040** (40 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU040.cpp** (21 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
-- **MMU** (17 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **Atc040Entry** (13 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU.h** (8 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.peek()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.translate()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.peek()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.translate()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFind()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.testTT()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MMU040.h** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **optional** (5 connections)
-- **.atcFindFree()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcFindUnused()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcInsert()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.reset()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.test()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.walk()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.isEnabled()** (4 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **.atcFlushPage()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.atcTouch()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **.readDescriptor()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- *... and 47 more nodes in this community*
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (25 connections) — `src/core/Bus.hpp`
+- **.read8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.busFault()** (19 connections) — `src/core/Bus.hpp`
+- **.wide32()** (19 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.peek8()** (15 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (13 connections) — `src/core/Bus.hpp`
+- **.peekMapped8()** (12 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
+- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
+- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
+- **.addressMask()** (9 connections) — `src/core/Bus.hpp`
+- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
+- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
+- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
+- **7. Le 68030 du TT et du Falcon (2026-12-04)** (9 connections) — `docs/PERFORMANCE.md`
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (20 shared connections)
-- [Community 284](Community_284.md) (14 shared connections)
-- [Community 370](Community_370.md) (6 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
+- [Community 14](Community_14.md) (39 shared connections)
+- [Community 460](Community_460.md) (26 shared connections)
+- [Community 153](Community_153.md) (16 shared connections)
+- [Community 283](Community_283.md) (14 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
+- [Community 114](Community_114.md) (9 shared connections)
+- [Community 653](Community_653.md) (8 shared connections)
+- [Community 230](Community_230.md) (7 shared connections)
+- [Community 141](Community_141.md) (7 shared connections)
+- [Community 543](Community_543.md) (7 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU.h`
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/MMU/MMU040.cpp`
-- `extern/moira/Moira/MMU/MMU040.h`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 145 (94%)
-- INFERRED: 10 (6%)
+- EXTRACTED: 133 (36%)
+- INFERRED: 232 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

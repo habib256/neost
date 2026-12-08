@@ -1,66 +1,78 @@
 # Community 153
 
-> 34 nodes
+> 145 nodes
 
 ## Key Concepts
 
 - **MachineType** (79 connections) — `src/core/MachineType.hpp`
+- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
+- **MachineType.hpp** (48 connections) — `src/core/MachineType.hpp`
+- **machineHas68030()** (45 connections) — `src/core/MachineType.hpp`
+- **drawConfigWindow()** (43 connections) — `src/gui/ConfigWindow.cpp`
+- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
 - **machineIsSte()** (26 connections) — `src/core/MachineType.hpp`
+- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **machineName()** (16 connections) — `src/core/MachineType.hpp`
+- **parseRamBytes()** (16 connections) — `src/core/MachineType.hpp`
+- **.adjustMachineForTos()** (15 connections) — `src/core/Machine.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **machineRamBytes()** (14 connections) — `src/core/MachineType.hpp`
+- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **main()** (14 connections) — `src/web/main_web.cpp`
 - **TosInfo** (13 connections) — `src/core/TosChoice.hpp`
-- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
-- **.quartzForRegion()** (7 connections) — `src/core/Machine.hpp`
-- **tosRunsMachine()** (7 connections) — `src/core/TosChoice.cpp`
-- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
-- **tosAvailableFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **Cœur libretro** (5 connections) — `TODO.md`
-- **system_error** (5 connections)
-- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
-- **machineIsMega()** (4 connections) — `src/core/MachineType.hpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
-- **.claimsRtc()** (2 connections) — `src/core/Bus.hpp`
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **Falcon** (1 connections) — `src/core/MachineType.hpp`
-- **MegaSt** (1 connections) — `src/core/MachineType.hpp`
-- **MegaSte** (1 connections) — `src/core/MachineType.hpp`
-- **St** (1 connections) — `src/core/MachineType.hpp`
-- *... and 9 more nodes in this community*
+- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
+- **.resolveQuartz()** (12 connections) — `src/core/Machine.hpp`
+- **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **.setClocks()** (11 connections) — `src/core/Machine.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
+- *... and 120 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (21 shared connections)
-- [Community 14](Community_14.md) (17 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 175](Community_175.md) (10 shared connections)
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 332](Community_332.md) (4 shared connections)
-- [Community 396](Community_396.md) (4 shared connections)
-- [Community 113](Community_113.md) (4 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 613](Community_613.md) (3 shared connections)
+- [Community 136](Community_136.md) (49 shared connections)
+- [Community 10](Community_10.md) (43 shared connections)
+- [Community 496](Community_496.md) (30 shared connections)
+- [Community 550](Community_550.md) (22 shared connections)
+- [Community 27](Community_27.md) (19 shared connections)
+- [Community 14](Community_14.md) (18 shared connections)
+- [Community 58](Community_58.md) (18 shared connections)
+- [Community 653](Community_653.md) (18 shared connections)
+- [Community 6](Community_6.md) (17 shared connections)
+- [Community 23](Community_23.md) (16 shared connections)
+- [Community 189](Community_189.md) (15 shared connections)
+- [Community 184](Community_184.md) (13 shared connections)
 
 ## Source Files
 
-- `TODO.md`
+- `CHANGELOG.md`
+- `docs/HATARI_MAPPING.md`
 - `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
+- `src/core/Pacing.hpp`
 - `src/core/TosChoice.cpp`
 - `src/core/TosChoice.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/core/VideoGlue.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/MachineSummary.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 131 (74%)
-- INFERRED: 47 (26%)
+- EXTRACTED: 400 (49%)
+- INFERRED: 418 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

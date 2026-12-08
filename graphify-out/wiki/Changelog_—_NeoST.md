@@ -1,6 +1,6 @@
 # Changelog — NeoST
 
-> God node · 461 connections · `CHANGELOG.md`
+> God node · 462 connections · `CHANGELOG.md`
 
 **Community:** [Community 130](Community_130.md)
 
@@ -18,16 +18,16 @@
 - Chasse aux bugs multi-agents : 9 défauts trouvés et corrigés, dont un hors bornes qui ne visait que Windows (2026-09-01) `EXTRACTED`
 - 2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur `EXTRACTED`
 - Chasse aux P3 ; format d'état v67 (2026-11-12) `EXTRACTED`
+- A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28) `EXTRACTED`
 - Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27) `EXTRACTED`
 - Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07) `EXTRACTED`
 - Bug hunt multi-agents (2026-07-29) `EXTRACTED`
 - A9 — `main.cpp` passe de 5 100 lignes à 28 (2026-08-30) `EXTRACTED`
 - Évaluation d'architecture — regard extérieur après une journée dans le code (2026-08-28) `EXTRACTED`
 - A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28) `EXTRACTED`
-- A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28) `EXTRACTED`
 - Profils de réglages nommés (2026-08-10) `EXTRACTED`
 - Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02) `EXTRACTED`
-- *…and 441 more `contains` connection(s) not listed (lowest-degree first to go)*
+- *…and 442 more `contains` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

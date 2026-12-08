@@ -1,23 +1,25 @@
 # Community 689
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_set_video_refresh()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_video_refresh_t** (1 connections)
+- **case_disk_control_state()** (5 connections) — `tools/run_libretro.py`
+- **legacy()** (1 connections) — `tools/run_libretro.py`
+- **tray()** (1 connections) — `tools/run_libretro.py`
+- **Les états rétablissent le disque monté, le tiroir et la sélection en attente.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

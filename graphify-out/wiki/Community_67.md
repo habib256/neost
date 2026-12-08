@@ -1,25 +1,19 @@
 # Community 67
 
-> 36 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
 - **LegendCases** (14 connections) — `tools/check_atari_legend.py`
-- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
 - **.export()** (13 connections) — `tools/check_atari_legend.py`
 - **main()** (9 connections) — `tools/import_atari_legend.py`
-- **gzip** (8 connections)
 - **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
-- **main()** (7 connections) — `tools/import_demozoo.py`
-- **csv** (7 connections)
 - **read_export()** (6 connections) — `tools/import_atari_legend.py`
 - **recognise()** (5 connections) — `tools/import_atari_legend.py`
-- **read_export()** (5 connections) — `tools/import_demozoo.py`
 - **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
 - **game_label()** (4 connections) — `tools/import_atari_legend.py`
 - **label()** (4 connections) — `tools/import_atari_legend.py`
-- **decode()** (4 connections) — `tools/import_demozoo.py`
 - **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
 - **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
 - **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
@@ -29,28 +23,30 @@
 - **read_values()** (3 connections) — `tools/import_atari_legend.py`
 - **sql_tokens()** (3 connections) — `tools/import_atari_legend.py`
 - **.test_indented_tuple()** (2 connections) — `tools/check_atari_legend.py`
-- *... and 11 more nodes in this community*
+- **.test_inline_values()** (2 connections) — `tools/check_atari_legend.py`
+- **.test_space_before_quoted_comma()** (2 connections) — `tools/check_atari_legend.py`
+- **.test_two_rows_one_line()** (2 connections) — `tools/check_atari_legend.py`
+- **.setUp()** (1 connections) — `tools/check_atari_legend.py`
+- **add()** (1 connections) — `tools/import_atari_legend.py`
+- **Reconnaît les disquettes locales dans un export public Atari Legend (CC BY-NC-…** (1 connections) — `tools/import_atari_legend.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (12 shared connections)
-- [Community 226](Community_226.md) (10 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 - [Community 186](Community_186.md) (2 shared connections)
-- [Community 197](Community_197.md) (2 shared connections)
 
 ## Source Files
 
 - `tools/check_atari_legend.py`
-- `tools/check_demozoo.py`
 - `tools/import_atari_legend.py`
-- `tools/import_demozoo.py`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 69 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

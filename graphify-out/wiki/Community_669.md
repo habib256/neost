@@ -1,28 +1,27 @@
 # Community 669
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **testSccAsync()** (5 connections) — `tests/scc_async_logic.cpp`
-- **scc_async_logic.cpp** (4 connections) — `tests/scc_async_logic.cpp`
-- **main()** (2 connections) — `tests/scc_async_logic.cpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **file** (1 connections) — `src/android/AndroidRoms.hpp`
+- **label** (1 connections) — `src/android/AndroidRoms.hpp`
+- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 332](Community_332.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_async_logic.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (62%)
-- INFERRED: 3 (38%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

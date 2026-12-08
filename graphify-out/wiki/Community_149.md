@@ -4,44 +4,56 @@
 
 ## Key Concepts
 
-- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **Sector** (3 connections)
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
-- **unique_ptr** (1 connections)
+- **.reset()** (56 connections) — `src/core/Machine.hpp`
+- **.hardReset()** (55 connections) — `src/core/Machine.hpp`
+- **.reset()** (14 connections) — `src/core/Blitter.hpp`
+- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
+- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
+- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
+- **.setBlitterLine()** (10 connections) — `src/io/Mfp.hpp`
+- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
+- **.megaSteReset()** (5 connections) — `src/core/Bus.hpp`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.processIack()** (4 connections) — `src/io/Scc.hpp`
+- **.reset()** (4 connections) — `src/io/Scu.hpp`
+- **.setSpeakerGate()** (3 connections) — `src/core/Crossbar.hpp`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 551](Community_551.md) (15 shared connections)
-- [Community 117](Community_117.md) (10 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 445](Community_445.md) (4 shared connections)
-- [Community 407](Community_407.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
+- [Community 653](Community_653.md) (13 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 153](Community_153.md) (10 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 189](Community_189.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 281](Community_281.md) (6 shared connections)
+- [Community 306](Community_306.md) (5 shared connections)
+- [Community 402](Community_402.md) (5 shared connections)
+- [Community 627](Community_627.md) (5 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Blitter.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (67%)
-- INFERRED: 22 (33%)
+- EXTRACTED: 31 (17%)
+- INFERRED: 149 (83%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,51 +1,54 @@
 # Community 81
 
-> 25 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **HotList** (21 connections) — `src/core/HeatMapView.hpp`
+- **NavHistory** (16 connections) — `src/core/HeatMapView.hpp`
+- **NavSpot** (12 connections) — `src/core/HeatMapView.hpp`
+- **.back()** (4 connections) — `src/core/HeatMapView.hpp`
+- **.forward()** (4 connections) — `src/core/HeatMapView.hpp`
+- **.jumped()** (4 connections) — `src/core/HeatMapView.hpp`
+- **size_t** (4 connections)
+- **.pagesScanned()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.backSize()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.clear()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.passes()** (2 connections) — `src/core/HeatMapView.hpp`
+- **HotList::restart()** (2 connections) — `src/core/HeatMapView.cpp`
+- **.canBack()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.canForward()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.restart()** (1 connections) — `src/core/HeatMapView.hpp`
+- **.HotList()** (1 connections) — `src/core/HeatMapView.hpp`
+- **.NavHistory()** (1 connections) — `src/core/HeatMapView.hpp`
+- **epoch_** (1 connections) — `src/core/HeatMapView.hpp`
+- **heap_** (1 connections) — `src/core/HeatMapView.hpp`
+- **kDefault** (1 connections) — `src/core/HeatMapView.hpp`
+- **n_** (1 connections) — `src/core/HeatMapView.hpp`
+- **pub_** (1 connections) — `src/core/HeatMapView.hpp`
+- **region_** (1 connections) — `src/core/HeatMapView.hpp`
+- **scanned_** (1 connections) — `src/core/HeatMapView.hpp`
+- **slot_** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 276](Community_276.md) (5 shared connections)
-- [Community 627](Community_627.md) (5 shared connections)
-- [Community 135](Community_135.md) (3 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 141](Community_141.md) (11 shared connections)
+- [Community 82](Community_82.md) (6 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 146](Community_146.md) (2 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 55 (87%)
+- INFERRED: 8 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

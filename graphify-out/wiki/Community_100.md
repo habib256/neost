@@ -1,42 +1,47 @@
 # Community 100
 
-> 19 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Sector** (21 connections) — `src/io/StxImage.hpp`
-- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
-- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
-- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
-- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **pData** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **readTime** (1 connections) — `src/io/StxImage.hpp`
-- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
+- **fx68k_bench.cpp** (19 connections) — `tools/fx68k_bench.cpp`
+- **Access** (10 connections) — `tools/fx68k_bench.cpp`
+- **cpuCycle()** (6 connections) — `tools/fx68k_bench.cpp`
+- **main()** (6 connections) — `tools/fx68k_bench.cpp`
+- **observe()** (6 connections) — `tools/fx68k_bench.cpp`
+- **halfCycle()** (4 connections) — `tools/fx68k_bench.cpp`
+- **setIpl()** (4 connections) — `tools/fx68k_bench.cpp`
+- **IrqEv** (3 connections) — `tools/fx68k_bench.cpp`
+- **emit()** (3 connections) — `tools/fx68k_bench.cpp`
+- **size** (3 connections) — `tools/fx68k_bench.cpp`
+- **arbitrate()** (2 connections) — `tools/fx68k_bench.cpp`
+- **berrWindow()** (2 connections) — `tools/fx68k_bench.cpp`
+- **ramWord()** (2 connections) — `tools/fx68k_bench.cpp`
+- **data** (2 connections) — `tools/fx68k_bench.cpp`
+- **addr** (1 connections) — `tools/fx68k_bench.cpp`
+- **emitted** (1 connections) — `tools/fx68k_bench.cpp`
+- **fc** (1 connections) — `tools/fx68k_bench.cpp`
+- **read** (1 connections) — `tools/fx68k_bench.cpp`
+- **strobed** (1 connections) — `tools/fx68k_bench.cpp`
+- **t** (1 connections) — `tools/fx68k_bench.cpp`
+- **level** (1 connections) — `tools/fx68k_bench.cpp`
+- **t** (1 connections) — `tools/fx68k_bench.cpp`
+- **vfx68k** (1 connections)
 
 ## Relationships
 
-- [Community 470](Community_470.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tools/fx68k_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 44 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
