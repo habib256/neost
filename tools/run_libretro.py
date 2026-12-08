@@ -4776,6 +4776,157 @@ def case_hard_disk_standalone(module, work):
     return "state accepted over the same disk only"
 
 
+# Cas limites à la frontière du frontend.
+def case_playlist_remove_pending_middle(module, work):
+    c, media = core(module, work)
+    (media / "three.m3u").write_text("diskA.st\nPDATS295.msa\ndiskA.st|Third\n")
+    assert c.load(media / "three.m3u")
+    d = c.disk
+    assert d.set_eject_state(True) and d.set_image_index(1)
+    c.set_option("neost_disk_control_drive", "b")
+    assert d.set_image_index(1) and d.replace_image_index(1, None)
+    assert d.get_image_index() == d.get_num_images(), "B selected the successor of the deleted entry"
+    c.set_option("neost_disk_control_drive", "a")
+    assert d.get_image_index() == d.get_num_images(), "A selected the successor of the deleted entry"
+    assert d.set_eject_state(False)
+    state = c.save_state()
+    assert state and c.load_state(state) and d.get_image_index() == d.get_num_images()
+    return "a deleted middle entry clears both pending selections"
+
+
+def case_playlist_unassigned_slot(module, work):
+    import ctypes as C
+    from libretro_frontend import Game
+    c, media = core(module, work)
+    assert c.load(media / "two.m3u")
+    d = c.disk
+    assert d.set_eject_state(True) and d.add_image_index()
+    slot = d.get_num_images() - 1
+    assert not d.set_image_index(slot), "selected a slot before assigning an image"
+    out = C.create_string_buffer(1024)
+    assert not d.get_image_path(slot, out, len(out))
+    assert not d.get_image_label(slot, out, len(out))
+    game = Game(str(media / "diskA.st").encode(), None, 0, None)
+    assert d.replace_image_index(slot, C.byref(game))
+    assert d.set_image_index(slot) and d.set_eject_state(False)
+    return "an added slot becomes selectable after assignment"
+
+
+def case_playlist_short_buffers(module, work):
+    import ctypes as C
+    c, media = core(module, work)
+    assert c.load(media / "two.m3u")
+    for lookup, expected in ((c.disk.get_image_path, str(media / "diskA.st").encode()),
+                             (c.disk.get_image_label, b"Boot disk")):
+        out = C.create_string_buffer(len(expected) + 1)
+        assert not lookup(0, out, len(expected)), "truncated text reported as complete"
+        assert lookup(0, out, len(out)) and out.value == expected
+    return "both disk strings report a short buffer and fit at the exact size"
+
+
+def case_playlist_cd_without_drive(module, work):
+    import ctypes as C
+    from libretro_frontend import Game
+    from run_cdrom import iso_image, WITNESS
+    c, media = core(module, work, {"neost_machine": "st"})
+    assert c.load(media / "two.m3u")
+    path = media / "disc.iso"
+    path.write_bytes(iso_image(WITNESS + bytes(2000))[0])
+    game = Game(str(path).encode(), None, 0, None)
+    d = c.disk
+    assert d.set_eject_state(True)
+    assert not d.replace_image_index(0, C.byref(game)), "accepted a CD without a CD drive"
+    assert d.set_eject_state(False), "the previous image was lost"
+    return "a CD replacement is refused while the floppy remains selectable"
+
+
+def case_siblings_relative_path(module, work):
+    c, media = core(module, work)
+    shutil.copyfile(media / "diskA.st", media / "Game Disk 1.st")
+    shutil.copyfile(media / "PDATS295.msa", media / "Game Disk 2.msa")
+    old_cwd = Path.cwd()
+    try:
+        os.chdir(media)
+        assert c.load("Game Disk 2.msa")
+        assert c.disk.get_num_images() == 2, "relative path lost the sibling beside it"
+        assert c.disk.get_image_index() == 1
+    finally:
+        os.chdir(old_cwd)
+    return "a bare relative filename finds its siblings and keeps its selected index"
+
+
+def case_playlist_hotkey_single_image(module, work):
+    c, media = core(module, work, {"neost_p1_r3": "next_disk"})
+    (media / "empty-a.m3u").write_text("#BOOTA: 0\ndiskA.st\n")
+    assert c.load(media / "empty-a.m3u")
+    d = c.disk
+    assert d.get_image_index() == 1 and d.get_eject_state()
+    press(c, 0, {"R3"})
+    assert d.get_image_index() == 0 and not d.get_eject_state(), "hotkey ignored the only eligible disk"
+    return "the next-disk shortcut inserts the sole disk into an empty tray"
+
+
+def case_cheats_spaced_operators(module, work):
+    c, _ = core(module, work)
+    assert c.load(None)
+    c.run(300)
+    prev = c.ram()[0x600]
+    _cheat(c, 0, True, f"0x600 ? ${prev:02X} : $5A + $601 = $A5 602:FF")
+    c.run(2)
+    assert c.ram()[0x600:0x603] == b"\x5a\xa5\xff", c.messages
+    return "spaces around comparison and assignment operators preserve multi-code parsing"
+
+
+def case_av_query_after_frequency_change(module, work):
+    import ctypes as C
+    from libretro_frontend import AvInfo
+    c, media = core(module, work, {"neost_tos": "etos192fr.img", "neost_aspect": "tv"})
+    write_prg(media / "SYNC.PRG", SUPER + [0x11FC, 0, 0x820A] + LOOP)
+    assert c.load(media / "SYNC.PRG") and 49 < c.av[3] < 51
+    c.run(400)
+    assert c.av_infos and 59 < c.av_infos[-1][3] < 61, c.av_infos
+    info = AvInfo()
+    c.lib.retro_get_system_av_info(C.byref(info))
+    assert round(info.timing.fps, 4) == c.av_infos[-1][3], "query returned the boot frequency"
+    assert round(info.geometry.aspect, 4) == c.av_infos[-1][2], "query returned the boot TV aspect"
+    start = len(c.av_infos)
+    c.run(4)
+    assert len(c.av_infos) == start, "query triggered a duplicate timing announcement"
+    return "a GET after the program changes frequency preserves the announced timing and TV aspect"
+
+
+def case_mouse_held_across_reset(module, work):
+    c, _ = core(module, work, {"neost_clock": "fixed", "neost_fast_boot": "disabled",
+                              "neost_fast_floppy": "disabled"})
+    assert c.load(None)
+    c.run(300)
+    c.mouse[2] = True
+    c.run(1)
+    held = c.save_state()
+    machine = {}
+    for down in (False, True):
+        assert c.load_state(held)
+        c.mouse[2] = down
+        c.lib.retro_reset()
+        c.run(12)
+        machine[down], _ = osk_parts(c.save_state())
+    assert machine[True] != machine[False], "held and released mouse buttons produced identical guest states"
+    return "a stationary mouse button held across a reset reaches the guest"
+
+
+def case_playlist_retry_missing_floppy(module, work):
+    c, media = core(module, work, {"neost_clock": "fixed"})
+    (media / "retry.m3u").write_text("diskA.st\nmissing.st\n")
+    assert c.load(media / "retry.m3u")
+    d = c.disk
+    assert d.set_eject_state(True) and d.set_image_index(1)
+    assert not d.set_eject_state(False)
+    assert d.get_eject_state() and d.get_image_index() == 1
+    shutil.copyfile(media / "diskA.st", media / "missing.st")
+    assert d.set_eject_state(False) and d.get_image_index() == 1
+    return "a failed close preserves the pending selection for retry"
+
+
 CASES = {n[5:]: f for n, f in sorted(globals().items()) if n.startswith("case_")}
 
 

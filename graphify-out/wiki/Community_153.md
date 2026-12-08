@@ -1,11 +1,10 @@
 # Community 153
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
 - **2. Installation** (5 connections) — `packaging/raspberry/README.md`
 - **.start()** (3 connections) — `src/audio/Audio.hpp`
 - **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
@@ -27,13 +26,12 @@
 
 ## Relationships
 
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 87](Community_87.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (67%)
-- INFERRED: 10 (33%)
+- EXTRACTED: 19 (70%)
+- INFERRED: 8 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

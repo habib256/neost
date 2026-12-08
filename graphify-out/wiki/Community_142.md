@@ -1,32 +1,54 @@
 # Community 142
 
-> 8 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
+- **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
+- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
+- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
+- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
+- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
+- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
+- **alloc()** (2 connections) — `tools/run_libretro.py`
+- **fat()** (2 connections) — `tools/run_libretro.py`
+- **swap_pairs()** (2 connections) — `tools/run_libretro.py`
+- **copy_of()** (1 connections) — `tools/run_libretro.py`
+- **disk_copy()** (1 connections) — `tools/run_libretro.py`
+- **install()** (1 connections) — `tools/run_libretro.py`
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **disk_copy()** (1 connections) — `tools/run_libretro.py`
+- **entry()** (1 connections) — `tools/run_libretro.py`
+- **Volume FAT12 de 720 Kio ou 1 440 Kio, NON amorçable. `files` = {"NOM.EXT" ou…** (1 connections) — `tools/run_libretro.py`
+- **Image de disque dur (.hd) : montée en ACSI 0, EmuTOS lit sa partition et lance…** (1 connections) — `tools/run_libretro.py`
+- **Disque dur ACSI : secteur racine Atari (taille du disque à $1C2, table de…** (1 connections) — `tools/run_libretro.py`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 247](Community_247.md) (26 shared connections)
+- [Community 646](Community_646.md) (8 shared connections)
+- [Community 262](Community_262.md) (4 shared connections)
+- [Community 471](Community_471.md) (2 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_rx_overrun_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 85 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

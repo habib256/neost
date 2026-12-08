@@ -1,11 +1,10 @@
 # Community 264
 
-> 26 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
 - **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
 - **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
 - **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
@@ -13,7 +12,6 @@
 - **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
 - **.listen()** (8 connections) — `src/net/HayesModem.hpp`
 - **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
 - **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
 - **string** (7 connections)
@@ -21,30 +19,27 @@
 - **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
 - **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
 - **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
 - **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
 - **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
 - **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 1 more nodes in this community*
+- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (25 shared connections)
-- [Community 460](Community_460.md) (9 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
+- [Community 56](Community_56.md) (20 shared connections)
+- [Community 460](Community_460.md) (15 shared connections)
+- [Community 354](Community_354.md) (5 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 291](Community_291.md) (3 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
 - [Community 461](Community_461.md) (2 shared connections)
 - [Community 227](Community_227.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 92 (72%)
-- INFERRED: 36 (28%)
+- EXTRACTED: 79 (71%)
+- INFERRED: 33 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

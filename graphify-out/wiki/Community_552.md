@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_vr_reference_space** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_LOCAL** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_REFERENCE_SPACE_STAGE** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

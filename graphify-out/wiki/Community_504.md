@@ -1,29 +1,25 @@
 # Community 504
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
-- **addr** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc** (1 connections) — `src/core/Cpu68k.hpp`
-- **valid** (1 connections) — `src/core/Cpu68k.hpp`
-- **vector** (1 connections) — `src/core/Cpu68k.hpp`
-- **write** (1 connections) — `src/core/Cpu68k.hpp`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

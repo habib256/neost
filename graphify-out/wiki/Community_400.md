@@ -1,33 +1,38 @@
 # Community 400
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
-- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
-- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
-- **len** (1 connections) — `src/core/Cpu68k.cpp`
-- **pc** (1 connections) — `src/core/Cpu68k.cpp`
-- **pending** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

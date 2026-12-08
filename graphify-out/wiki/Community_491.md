@@ -1,28 +1,34 @@
 # Community 491
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **GlueLine** (6 connections) — `src/core/Shifter.hpp`
-- **borderMask** (1 connections) — `src/core/Shifter.hpp`
-- **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
-- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **MidiTimecode.hpp** (16 connections) — `src/audio/MidiTimecode.hpp`
+- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
+- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
+- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 105](Community_105.md) (7 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `src/audio/MidiTimecode.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 28 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

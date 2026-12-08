@@ -1,35 +1,34 @@
 # Community 402
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **drawCpuState()** (8 connections) — `src/gui/DebugWindows.cpp`
-- **App** (7 connections)
-- **cpuWindowTitle()** (5 connections) — `src/gui/DebugWindows.cpp`
-- **requestMemoryView()** (3 connections) — `src/gui/DebugWindows.cpp`
-- **Machine** (3 connections)
-- **Cpu68k** (1 connections)
+- **Rig** (10 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 473](Community_473.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.cpp`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (68%)
-- INFERRED: 7 (32%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

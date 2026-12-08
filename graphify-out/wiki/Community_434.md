@@ -1,36 +1,33 @@
 # Community 434
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **15. E/S : imprimante, joypads, joysticks — `Machine.cpp`, `StePads.hpp`, `JoystickInput.hpp` ↔ `psg.c`, `printer.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **run_case()** (6 connections) — `tools/run_libretro.py`
+- **asan_env()** (5 connections) — `tools/run_libretro.py`
+- **asan_python()** (5 connections) — `tools/run_libretro.py`
+- **main()** (4 connections) — `tools/run_libretro.py`
+- **_worker()** (2 connections) — `tools/run_libretro.py`
+- **L'interpréteur à lancer sous ASan (module bâti avec -fsanitize=address). Sous…** (1 connections) — `tools/run_libretro.py`
+- **L'environnement d'un enfant sous ASan : runtime du compilateur injecté au…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (5 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 247](Community_247.md) (5 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 471](Community_471.md) (2 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/StePads.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (82%)
-- INFERRED: 3 (18%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

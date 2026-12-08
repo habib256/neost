@@ -4,25 +4,24 @@
 
 ## Key Concepts
 
-- **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **string** (3 connections)
-- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
-- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
-- **forwards** (1 connections) — `src/net/NatBackend.hpp`
-- **restricted** (1 connections) — `src/net/NatBackend.hpp`
+- **retro_input_descriptor** (6 connections) — `src/libretro/libretro.h`
+- **description** (1 connections) — `src/libretro/libretro.h`
+- **device** (1 connections) — `src/libretro/libretro.h`
+- **id** (1 connections) — `src/libretro/libretro.h`
+- **index** (1 connections) — `src/libretro/libretro.h`
+- **port** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

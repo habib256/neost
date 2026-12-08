@@ -1,61 +1,54 @@
 # Community 104
 
-> 29 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **.synthesizeFrame()** (12 connections) — `src/core/YM2149.hpp`
-- **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
-- **.ym250Hz()** (7 connections) — `src/core/YM2149.hpp`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
-- **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
-- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
-- **.tapRaw()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **.dacTable()** (4 connections) — `src/core/YM2149.hpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
-- **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
-- **.tick250()** (3 connections) — `src/core/YM2149.hpp`
-- **.dacRaw()** (3 connections) — `src/core/YM2149.hpp`
-- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
-- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
-- **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
-- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
-- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
-- **rndCompute()** (2 connections) — `src/core/YM2149.cpp`
-- *... and 4 more nodes in this community*
+- **Fpu** (56 connections) — `src/io/Fpu.hpp`
+- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
+- **.trace()** (2 connections) — `src/io/Fpu.hpp`
+- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
+- **BASE** (1 connections) — `src/io/Fpu.hpp`
+- **buf_** (1 connections) — `src/io/Fpu.hpp`
+- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
+- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
+- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
+- **cmd_** (1 connections) — `src/io/Fpu.hpp`
+- **END** (1 connections) — `src/io/Fpu.hpp`
+- **excVector_** (1 connections) — `src/io/Fpu.hpp`
+- **fp_** (1 connections) — `src/io/Fpu.hpp`
+- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
+- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
+- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
+- **latch_** (1 connections) — `src/io/Fpu.hpp`
+- **pad0_** (1 connections) — `src/io/Fpu.hpp`
+- **pad1_** (1 connections) — `src/io/Fpu.hpp`
+- **pad2_** (1 connections) — `src/io/Fpu.hpp`
+- **pad3_** (1 connections) — `src/io/Fpu.hpp`
+- **present** (1 connections) — `src/io/Fpu.hpp`
+- **response_** (1 connections) — `src/io/Fpu.hpp`
+- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (21 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 433](Community_433.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 180](Community_180.md) (19 shared connections)
+- [Community 255](Community_255.md) (8 shared connections)
+- [Community 579](Community_579.md) (2 shared connections)
+- [Community 160](Community_160.md) (2 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (65%)
-- INFERRED: 34 (35%)
+- EXTRACTED: 54 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 129
 
-> 33 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
 - **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
 - **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.sync()** (2 connections) — `tools/moira_bare_bench.cpp`
 - **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
 - **vector** (1 connections)
 - **AUTO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
@@ -29,15 +28,16 @@
 - **done** (1 connections) — `tools/moira_bare_bench.cpp`
 - **level** (1 connections) — `tools/moira_bare_bench.cpp`
 - **t** (1 connections) — `tools/moira_bare_bench.cpp`
-- *... and 8 more nodes in this community*
+- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (14 shared connections)
-- [Community 284](Community_284.md) (5 shared connections)
-- [Community 166](Community_166.md) (2 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 - [Community 370](Community_370.md) (1 shared connections)
 
 ## Source Files
@@ -47,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 75 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 75 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

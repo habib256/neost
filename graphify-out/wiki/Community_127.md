@@ -1,62 +1,57 @@
 # Community 127
 
-> 36 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **VideoCounter** (29 connections) — `src/core/Shifter.hpp`
-- **.resizeFor()** (10 connections) — `src/core/Shifter.hpp`
-- **Shifter::beginFrame()** (10 connections) — `src/core/Shifter.cpp`
-- **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
-- **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
-- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
-- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
-- **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
-- **.beginTtFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.lineBorder336()** (2 connections) — `src/core/Shifter.hpp`
-- **.advanceLine()** (2 connections) — `src/core/Shifter.hpp`
-- **.baseWritten()** (2 connections) — `src/core/Shifter.hpp`
-- **.beginFrame()** (2 connections) — `src/core/Shifter.hpp`
-- **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
-- **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
-- **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
-- **.restart()** (2 connections) — `src/core/Shifter.hpp`
-- **Mode** (2 connections)
-- **.read()** (1 connections) — `src/core/Shifter.hpp`
-- **array** (1 connections)
+- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
+- **function** (8 connections)
+- **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
+- **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
+- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
+- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
+- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
+- **.setPortBSink()** (4 connections) — `src/core/YM2149.hpp`
+- **.setPrinterSink()** (4 connections) — `src/core/YM2149.hpp`
+- **TtLan::lanSelected()** (3 connections) — `src/headless/TtLan.cpp`
+- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
+- **.setPortReadHook()** (2 connections) — `src/core/YM2149.hpp`
+- **function** (2 connections)
 - **vector** (1 connections)
 - **Bus** (1 connections)
-- **delayedAddr** (1 connections) — `src/core/Shifter.hpp`
-- *... and 11 more nodes in this community*
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (10 shared connections)
-- [Community 161](Community_161.md) (8 shared connections)
-- [Community 138](Community_138.md) (6 shared connections)
-- [Community 293](Community_293.md) (6 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 219](Community_219.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 28](Community_28.md) (7 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/headless/TtLan.cpp`
+- `tests/psg_odd_write_logic.cpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (78%)
-- INFERRED: 18 (22%)
+- EXTRACTED: 30 (65%)
+- INFERRED: 16 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

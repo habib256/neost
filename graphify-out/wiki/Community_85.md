@@ -1,6 +1,6 @@
 # Community 85
 
-> 105 nodes
+> 104 nodes
 
 ## Key Concepts
 
@@ -10,11 +10,11 @@
 - **.mount()** (15 connections) — `src/io/FalconIde.hpp`
 - **.changeCdRom()** (13 connections) — `src/io/FalconIde.hpp`
 - **.updateIntrq()** (12 connections) — `src/io/FalconIde.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
 - **cycles()** (11 connections) — `src/io/FalconIde.cpp`
 - **.loadBlock()** (10 connections) — `src/io/FalconIde.hpp`
 - **.powerOnUnit()** (10 connections) — `src/io/FalconIde.hpp`
 - **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
+- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
 - **.mountCdRom()** (9 connections) — `src/io/FalconIde.hpp`
 - **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
 - **.dataLength()** (9 connections) — `src/io/CdRom.hpp`
@@ -29,29 +29,27 @@
 - **.abort()** (7 connections) — `src/io/FalconIde.hpp`
 - **.currentGeometry()** (7 connections) — `src/io/FalconIde.hpp`
 - **.readCycle()** (7 connections) — `src/io/FalconIde.hpp`
-- *... and 80 more nodes in this community*
+- *... and 79 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 103](Community_103.md) (12 shared connections)
-- [Community 214](Community_214.md) (11 shared connections)
-- [Community 548](Community_548.md) (10 shared connections)
+- [Community 103](Community_103.md) (11 shared connections)
+- [Community 214](Community_214.md) (10 shared connections)
 - [Community 147](Community_147.md) (9 shared connections)
+- [Community 548](Community_548.md) (9 shared connections)
 - [Community 53](Community_53.md) (8 shared connections)
 - [Community 292](Community_292.md) (8 shared connections)
-- [Community 359](Community_359.md) (7 shared connections)
-- [Community 23](Community_23.md) (6 shared connections)
-- [Community 174](Community_174.md) (5 shared connections)
-- [Community 217](Community_217.md) (4 shared connections)
-- [Community 46](Community_46.md) (4 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 172](Community_172.md) (7 shared connections)
+- [Community 248](Community_248.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
-- `src/android/main_android.cpp`
-- `src/core/EmuFiber.cpp`
-- `src/core/Machine.hpp`
+- `src/core/DebugReport.cpp`
 - `src/gui/App.cpp`
 - `src/io/Acsi.hpp`
 - `src/io/CdRom.hpp`
@@ -60,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 238 (62%)
-- INFERRED: 145 (38%)
+- EXTRACTED: 234 (62%)
+- INFERRED: 144 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

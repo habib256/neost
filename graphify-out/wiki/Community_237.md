@@ -1,25 +1,22 @@
 # Community 237
 
-> 34 nodes
+> 31 nodes
 
 ## Key Concepts
 
+- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
 - **TODO — NeoST** (12 connections) — `TODO.md`
 - **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
 - **1. Feuille de route du TT030** (6 connections) — `TODO.md`
-- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
-- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
-- **Questions du 68000** (4 connections) — `TODO.md`
-- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **10. Suites du Falcon expérimental et travaux communs** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
-- **9. 🔁 Validation du port et questions du 68000** (3 connections) — `TODO.md`
 - **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
-- **2026-11-30 — Moira amont : `67e7a468` → `57a7035f`** (2 connections) — `CHANGELOG.md`
+- **2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai** (2 connections) — `CHANGELOG.md`
+- **2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout** (2 connections) — `CHANGELOG.md`
+- **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
 - **8. 🧱 Dette d'architecture et de documentation** (2 connections) — `TODO.md`
-- **Dette de l'adaptateur CPU** (2 connections) — `TODO.md`
-- **Ce que la porte ne couvre pas, à rejouer à part** (1 connections) — `docs/CPU_SWAP_GATE.md`
 - **2. 🥅 Le filet de l'échange** (1 connections) — `TODO.md`
 - **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
 - **3.2 MFP 68901** (1 connections) — `TODO.md`
@@ -29,35 +26,38 @@
 - **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 - **Autres travaux du projet** (1 connections) — `TODO.md`
 - **Bugs ouverts** (1 connections) — `TODO.md`
-- *... and 9 more nodes in this community*
+- **Campagnes à mener** (1 connections) — `TODO.md`
+- **Garde-fous (à NE PAS faire)** (1 connections) — `TODO.md`
+- **Instruments** (1 connections) — `TODO.md`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 232](Community_232.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
+- [Community 178](Community_178.md) (2 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 - [Community 160](Community_160.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `TODO.md`
-- `docs/CPU_SWAP_GATE.md`
-- `src/core/Cpu68k.hpp`
+- `docs/TT_BRINGUP.md`
+- `src/core/MachineType.hpp`
 - `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (79%)
-- INFERRED: 10 (21%)
+- EXTRACTED: 35 (69%)
+- INFERRED: 16 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

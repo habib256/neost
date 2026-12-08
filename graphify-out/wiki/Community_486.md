@@ -1,22 +1,23 @@
 # Community 486
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **compileShader()** (4 connections) — `src/web/main_web.cpp`
-- **initGl()** (3 connections) — `src/web/main_web.cpp`
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
+- **Link** (6 connections) — `tests/dsp56001_logic.cpp`
+- **.dspSsiPlayRequest()** (1 connections) — `tests/dsp56001_logic.cpp`
+- **.dspSsiRecordFrame()** (1 connections) — `tests/dsp56001_logic.cpp`
+- **frames** (1 connections) — `tests/dsp56001_logic.cpp`
+- **play** (1 connections) — `tests/dsp56001_logic.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 

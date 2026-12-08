@@ -1,26 +1,27 @@
 # Community 533
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_frame_time_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_frame_time_callback_t** (1 connections)
-- **retro_usec_t** (1 connections)
-- **callback** (1 connections) — `src/libretro/libretro.h`
-- **reference** (1 connections) — `src/libretro/libretro.h`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
+- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
+- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

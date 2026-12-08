@@ -1,19 +1,17 @@
 # Community 195
 
-> 21 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
 - **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
 - **restartSnapshot()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.lastVoidWrite()** (3 connections) — `src/core/Bus.hpp`
-- **.lastMissingIoFault()** (2 connections) — `src/core/Bus.hpp`
-- **.lastMissingIoPc()** (2 connections) — `src/core/Bus.hpp`
-- **.lastMissingIoVector()** (2 connections) — `src/core/Bus.hpp`
-- **.lastVoidWritePc()** (2 connections) — `src/core/Bus.hpp`
-- **.missingIoFaults()** (2 connections) — `src/core/Bus.hpp`
+- **Cœur libretro** (5 connections) — `TODO.md`
+- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
+- **chip** (1 connections) — `src/core/MachineType.hpp`
+- **needs** (1 connections) — `src/core/MachineType.hpp`
 - **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -28,28 +26,29 @@
 
 ## Relationships
 
-- [Community 24](Community_24.md) (12 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
 - [Community 57](Community_57.md) (5 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 503](Community_503.md) (2 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
 - [Community 631](Community_631.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `TODO.md`
+- `src/core/MachineType.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (75%)
-- INFERRED: 14 (25%)
+- EXTRACTED: 38 (68%)
+- INFERRED: 18 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,78 +1,76 @@
 # Community 10
 
-> 282 nodes
+> 218 nodes
 
 ## Key Concepts
 
 - **Machine** (322 connections) — `src/core/Machine.hpp`
 - **Machine.cpp** (106 connections) — `src/core/Machine.cpp`
-- **.hardReset()** (55 connections) — `src/core/Machine.hpp`
-- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
 - **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
 - **.loadStateBody_()** (21 connections) — `src/core/Machine.hpp`
 - **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
 - **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
 - **.loadState()** (19 connections) — `src/core/Machine.hpp`
-- **.parkedInInstruction()** (18 connections) — `src/core/Machine.hpp`
 - **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
 - **size_t** (16 connections)
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **.adjustMachineForTos()** (15 connections) — `src/core/Machine.hpp`
 - **SessionConfig** (12 connections) — `src/core/Machine.hpp`
 - **.appendState_()** (12 connections) — `src/core/Machine.hpp`
-- **.falconNvram()** (12 connections) — `src/core/Bus.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
 - **string** (12 connections)
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **.setClocks()** (11 connections) — `src/core/Machine.hpp`
 - **.switchTos()** (11 connections) — `src/core/Machine.hpp`
-- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
-- *... and 257 more nodes in this community*
+- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
+- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
+- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
+- **.stateWithMediaConfig()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
+- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
+- **string** (9 connections)
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **.loadStateFile()** (8 connections) — `src/core/Machine.hpp`
+- **.setPrinterFile()** (8 connections) — `src/core/Machine.hpp`
+- *... and 193 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (75 shared connections)
-- [Community 23](Community_23.md) (64 shared connections)
-- [Community 292](Community_292.md) (43 shared connections)
-- [Community 214](Community_214.md) (39 shared connections)
-- [Community 44](Community_44.md) (30 shared connections)
-- [Community 212](Community_212.md) (30 shared connections)
-- [Community 14](Community_14.md) (24 shared connections)
-- [Community 160](Community_160.md) (21 shared connections)
-- [Community 587](Community_587.md) (17 shared connections)
-- [Community 27](Community_27.md) (15 shared connections)
-- [Community 24](Community_24.md) (14 shared connections)
-- [Community 93](Community_93.md) (13 shared connections)
+- [Community 6](Community_6.md) (42 shared connections)
+- [Community 44](Community_44.md) (37 shared connections)
+- [Community 292](Community_292.md) (33 shared connections)
+- [Community 214](Community_214.md) (31 shared connections)
+- [Community 175](Community_175.md) (28 shared connections)
+- [Community 172](Community_172.md) (20 shared connections)
+- [Community 327](Community_327.md) (16 shared connections)
+- [Community 59](Community_59.md) (15 shared connections)
+- [Community 40](Community_40.md) (14 shared connections)
+- [Community 27](Community_27.md) (12 shared connections)
+- [Community 445](Community_445.md) (11 shared connections)
+- [Community 503](Community_503.md) (11 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `docs/TT_BRINGUP.md`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/EmuFiber.cpp`
 - `src/core/EmuFiber.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/StateArchive.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/headless/TtLan.cpp`
-- `src/io/CdRom.hpp`
 - `src/io/Dsp56001.hpp`
 - `src/io/FalconIde.hpp`
 - `src/io/Fdc.hpp`
+- `src/util/Log.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
+- `tests/shared_probe.cpp`
+- `tests/shared_probe_run.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 644 (56%)
-- INFERRED: 504 (44%)
+- EXTRACTED: 552 (67%)
+- INFERRED: 267 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

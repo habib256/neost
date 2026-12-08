@@ -1,78 +1,63 @@
 # Community 46
 
-> 70 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **.setCallback()** (101 connections) — `src/core/Scheduler.hpp`
-- **.write8()** (74 connections) — `src/io/Mfp.hpp`
-- **.setLiveClock()** (67 connections) — `src/core/Scheduler.hpp`
-- **.reset()** (41 connections) — `src/io/Fdc.hpp`
-- **.reset()** (36 connections) — `src/core/YM2149.hpp`
-- **.setScheduler()** (28 connections) — `src/io/Fdc.hpp`
-- **.write8()** (26 connections) — `src/io/Ikbd.hpp`
-- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
-- **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
-- **.setScheduler()** (18 connections) — `src/io/Ikbd.hpp`
-- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
-- **.setSoundSink()** (16 connections) — `src/io/Fdc.hpp`
-- **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_live_media_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_media_change_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_selection_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_written_track_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.Rig()** (12 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.Rig()** (12 connections) — `tests/stx_read_address_crc_logic.cpp`
-- *... and 45 more nodes in this community*
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **make_hd_image.py** (23 connections) — `tools/make_hd_image.py`
+- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
+- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
+- **root_sector()** (11 connections) — `tools/make_hd_image.py`
+- **main()** (10 connections) — `tools/run_falcon_ide.py`
+- **main()** (9 connections) — `tools/make_hd_image.py`
+- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
+- **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **part_type()** (8 connections) — `tools/make_hd_image.py`
+- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
+- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
+- **run()** (6 connections) — `tools/make_hd_image.py`
+- **main()** (6 connections) — `tools/run_tt_scsi.py`
+- **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
+- **probed()** (5 connections) — `tools/run_falcon_ide.py`
+- **judge()** (5 connections) — `tools/run_falcon_state.py`
+- **main()** (5 connections) — `tools/run_falcon_state.py`
+- **find_donor()** (4 connections) — `tools/make_hd_image.py`
+- **run_batched()** (4 connections) — `tools/make_hd_image.py`
+- **word_sum()** (4 connections) — `tools/make_hd_image.py`
+- **swap_pairs()** (4 connections) — `tools/run_falcon_ide.py`
+- **media_args()** (4 connections) — `tools/run_falcon_state.py`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 327](Community_327.md) (76 shared connections)
-- [Community 6](Community_6.md) (53 shared connections)
-- [Community 12](Community_12.md) (36 shared connections)
-- [Community 7](Community_7.md) (27 shared connections)
-- [Community 212](Community_212.md) (16 shared connections)
-- [Community 82](Community_82.md) (12 shared connections)
-- [Community 44](Community_44.md) (9 shared connections)
-- [Community 23](Community_23.md) (8 shared connections)
-- [Community 13](Community_13.md) (7 shared connections)
-- [Community 37](Community_37.md) (6 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 28](Community_28.md) (5 shared connections)
+- [Community 471](Community_471.md) (18 shared connections)
+- [Community 247](Community_247.md) (14 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 350](Community_350.md) (10 shared connections)
+- [Community 8](Community_8.md) (8 shared connections)
+- [Community 169](Community_169.md) (5 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
+- [Community 226](Community_226.md) (4 shared connections)
+- [Community 207](Community_207.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 149](Community_149.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Scheduler.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/dmasound_microwire_byte_logic.cpp`
-- `tests/dmasound_microwire_timing_logic.cpp`
-- `tests/falcon_ide_logic.cpp`
-- `tests/fdc_acsi_logic.cpp`
-- `tests/fdc_force_interrupt_logic.cpp`
-- `tests/fdc_live_media_logic.cpp`
-- `tests/fdc_media_change_logic.cpp`
-- `tests/fdc_mount_guard_logic.cpp`
-- `tests/fdc_register_logic.cpp`
-- `tests/fdc_sector_size_switch_logic.cpp`
-- `tests/fdc_selection_logic.cpp`
+- `tools/make_hd_image.py`
+- `tools/run_falcon_ide.py`
+- `tools/run_falcon_scsi.py`
+- `tools/run_falcon_state.py`
+- `tools/run_tt_scsi.py`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (14%)
-- INFERRED: 559 (86%)
+- EXTRACTED: 184 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

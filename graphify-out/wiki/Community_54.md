@@ -1,61 +1,63 @@
 # Community 54
 
-> 41 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
-- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
-- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
-- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
-- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
-- **Mfp::updateTimers()** (5 connections) — `src/io/Mfp.cpp`
-- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
-- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
-- **function** (5 connections)
-- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
-- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
-- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
-- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
-- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
-- **Callback** (2 connections)
-- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
-- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
-- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
-- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
-- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
-- **array** (1 connections)
-- **armed_** (1 connections) — `src/core/Scheduler.hpp`
-- **cb_** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 16 more nodes in this community*
+- **string** (29 connections)
+- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
+- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
+- **stat** (7 connections) — `src/libretro/libretro.h`
+- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
+- **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
+- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
+- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
+- **closedir** (4 connections) — `src/libretro/libretro.h`
+- **opendir** (4 connections) — `src/libretro/libretro.h`
+- **readdir** (4 connections) — `src/libretro/libretro.h`
+- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
+- **clip_to_83()** (3 connections) — `src/io/GemdosHd.cpp`
+- **host2atari()** (3 connections) — `src/io/GemdosHd.cpp`
+- **hostAttrRead()** (3 connections) — `src/io/GemdosHd.cpp`
+- **access** (3 connections) — `src/io/Ncr5380.hpp`
+- **Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 327](Community_327.md) (15 shared connections)
-- [Community 23](Community_23.md) (11 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 37](Community_37.md) (5 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 128](Community_128.md) (22 shared connections)
+- [Community 17](Community_17.md) (10 shared connections)
+- [Community 466](Community_466.md) (6 shared connections)
+- [Community 211](Community_211.md) (4 shared connections)
+- [Community 242](Community_242.md) (3 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Scheduler.hpp`
-- `src/io/Mfp.cpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (79%)
-- INFERRED: 22 (21%)
+- EXTRACTED: 81 (76%)
+- INFERRED: 26 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

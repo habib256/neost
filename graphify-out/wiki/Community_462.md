@@ -1,40 +1,28 @@
 # Community 462
 
-> 17 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **PlaylistBoot** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **MeasureCall** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **optional** (6 connections)
-- **.MeasureCall()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **.~MeasureCall()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **start** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **target** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveA** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveAConnection** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveB** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **program** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **resolution** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ttRam** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **wake** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **time_point** (1 connections)
+- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 57](Community_57.md) (4 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

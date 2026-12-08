@@ -1,25 +1,21 @@
 # Community 58
 
-> 39 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **StrWriter::operator<<()** (20 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **StrWriter_cpp.h** (16 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **DasmNumberFormat** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
 - **sprintx()** (9 connections) — `extern/moira/Moira/StrWriter_cpp.h`
+- **.add()** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **sprintd()** (8 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
 - **sprint()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **sprint_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **sprintd_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **sprintx_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **decDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **hexDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **binDigits()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **uaeHex()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **uaeHexSigned()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
@@ -29,26 +25,28 @@
 - **Sfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
 - **.log10()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.log2()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- *... and 14 more nodes in this community*
+- **plainZero** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **prefix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **radix** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **upperCase** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 136](Community_136.md) (11 shared connections)
-- [Community 64](Community_64.md) (10 shared connections)
-- [Community 166](Community_166.md) (10 shared connections)
-- [Community 109](Community_109.md) (5 shared connections)
-- [Community 63](Community_63.md) (5 shared connections)
-- [Community 370](Community_370.md) (4 shared connections)
-- [Community 2](Community_2.md) (4 shared connections)
-- [Community 202](Community_202.md) (4 shared connections)
+- [Community 64](Community_64.md) (8 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
 - [Community 16](Community_16.md) (3 shared connections)
-- [Community 112](Community_112.md) (3 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
+- [Community 109](Community_109.md) (2 shared connections)
+- [Community 63](Community_63.md) (2 shared connections)
+- [Community 202](Community_202.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 - [Community 284](Community_284.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
 - `extern/moira/Moira/FPU/FpuEnv.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/Moira/StrWriter.h`
@@ -56,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 118 (90%)
-- INFERRED: 13 (10%)
+- EXTRACTED: 72 (83%)
+- INFERRED: 15 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

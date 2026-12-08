@@ -1,10 +1,11 @@
 # Community 1
 
-> 211 nodes
+> 215 nodes
 
 ## Key Concepts
 
 - **App** (264 connections) — `src/gui/App.hpp`
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
 - **GLFWwindow** (2 connections) — `src/gui/App.hpp`
@@ -19,7 +20,6 @@
 - **Mt32Synth** (2 connections) — `src/gui/App.hpp`
 - **NatBackend** (2 connections) — `src/gui/App.hpp`
 - **NetBackendNull** (2 connections) — `src/gui/App.hpp`
-- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
 - **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
@@ -29,22 +29,22 @@
 - **.midiInApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
 - **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 186 more nodes in this community*
+- *... and 190 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (19 shared connections)
+- [Community 214](Community_214.md) (21 shared connections)
 - [Community 550](Community_550.md) (16 shared connections)
-- [Community 587](Community_587.md) (6 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 40](Community_40.md) (8 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
 - [Community 43](Community_43.md) (2 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
 - [Community 87](Community_87.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
 - [Community 176](Community_176.md) (1 shared connections)
+- [Community 90](Community_90.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 267 (96%)
+- EXTRACTED: 270 (96%)
 - INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 

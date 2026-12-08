@@ -11,7 +11,7 @@
 - **.load()** (8 connections) — `src/core/Symbols.hpp`
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
-- **.count()** (6 connections) — `src/core/Symbols.hpp`
+- **sstream** (7 connections)
 - **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
 - **string** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
@@ -34,17 +34,17 @@
 ## Relationships
 
 - [Community 550](Community_550.md) (7 shared connections)
-- [Community 44](Community_44.md) (6 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 221](Community_221.md) (4 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
+- [Community 121](Community_121.md) (7 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 445](Community_445.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 - [Community 141](Community_141.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 70 (71%)
-- INFERRED: 29 (29%)
+- EXTRACTED: 76 (76%)
+- INFERRED: 24 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

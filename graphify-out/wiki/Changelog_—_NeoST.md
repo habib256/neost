@@ -1,6 +1,6 @@
 # Changelog — NeoST
 
-> God node · 452 connections · `CHANGELOG.md`
+> God node · 453 connections · `CHANGELOG.md`
 
 **Community:** [Community 130](Community_130.md)
 
@@ -27,7 +27,7 @@
 - A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28) `EXTRACTED`
 - Profils de réglages nommés (2026-08-10) `EXTRACTED`
 - Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02) `EXTRACTED`
-- *…and 432 more `contains` connection(s) not listed (lowest-degree first to go)*
+- *…and 433 more `contains` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

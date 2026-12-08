@@ -1,6 +1,6 @@
 # Community 196
 
-> 57 nodes
+> 58 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
 - **DriveSoundMix.hpp** (7 connections) — `src/audio/DriveSoundMix.hpp`
 - **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setEnabled()** (6 connections) — `src/audio/DriveSound.hpp`
 - **.init()** (5 connections) — `src/audio/DriveSound.hpp`
 - **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (5 connections) — `src/audio/DriveSound.hpp`
@@ -28,23 +29,22 @@
 - **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
 - **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
 - **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
-- *... and 32 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
+- [Community 248](Community_248.md) (6 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
 - [Community 239](Community_239.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
+- [Community 445](Community_445.md) (2 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 - [Community 87](Community_87.md) (1 shared connections)
 - [Community 291](Community_291.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 92 (88%)
-- INFERRED: 12 (12%)
+- EXTRACTED: 92 (86%)
+- INFERRED: 15 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---
