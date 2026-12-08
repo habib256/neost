@@ -1903,6 +1903,32 @@ static void testConfigParser() {
     using namespace neost::appconfig;
     std::printf("neost.cfg (analyse / écriture)\n");
     {
+        Config c;
+        parseConfigLine(c, "\xef\xbb\xbfmachine=tt\r");
+        checkStr("cfg audit : la première clé UTF-8 avec BOM est lue", c.machine, "tt");
+
+        Rtc::DateTime dt{11, 22, 3, 4, 5, 6, 26};
+        const bool rejectedRtc = !parseRtcConfig("1,2", dt) && dt.sec == 11 && dt.min == 22
+                              && !parseRtcConfig("1,2,3,4,5,6,26 extra", dt)
+                              && !parseRtcConfig("1,2,3,4,5,13,26", dt);
+        checkBool("cfg audit : RTC invalide refusée sans modification", rejectedRtc, true);
+
+        parseConfigLine(c, "volume=illisible");
+        parseConfigLine(c, "mix_ym=0.25suffixe");
+        parseConfigLine(c, "joydeadzone=");
+        parseConfigLine(c, "crt_gamma=2.2suffixe");
+        checkBool("cfg audit : flottants mal formés remplacés par leurs défauts",
+                  c.volume == 1.0f && c.mixYm == 1.0f && c.joydeadzone == 0.30f
+                  && c.crtParams.phosphorGamma == 1.0f, true);
+
+        parseConfigLine(c, "audio_latency_ms=illisible");
+        parseConfigLine(c, "midi_lead_ms=150ms");
+        parseConfigLine(c, "midi_in_devices=Piano|12abc|piano");
+        checkBool("cfg audit : entiers mal formés remplacés par leurs défauts",
+                  c.audioLatencyMs == 85 && c.midiLeadMs == 30 && c.midiInDevices.size() == 1
+                  && c.midiInDevices.front().channel == 0, true);
+    }
+    {
         Config cfg;
         cfg.falconNvram = std::string(100, 'a');
         std::ostringstream full, profile;
@@ -2050,8 +2076,8 @@ static void testConfigParser() {
         Config defaults;
         checkStr("cfg : pas de lecteur SCSI par défaut", std::to_string(defaults.scsiCdId), "-1");
         std::ostringstream none;
-        writeConfigKeys(none, defaults, false);
-        checkStr("cfg : aucune clé de CD-ROM sans lecteur",
+        writeConfigKeys(none, defaults, true);
+        checkStr("cfg complet : aucune clé de CD-ROM sans lecteur",
                  none.str().find("_cd=") == std::string::npos ? "none" : "written", "none");
         checkStr("cfg : cd_audio= absent par défaut (line)",
                  none.str().find("cd_audio=") == std::string::npos ? defaults.cdAudio : "written", "line");
@@ -5139,6 +5165,40 @@ static void testConfigWriteCreatesDir() {
     std::ofstream(base / "partiel.cfg") << "disk=profil.st";
     checkBool("profil partiel, dernière ligne sans LF", loadProfileInto(base.string(), "partiel", live), true);
     checkStr("le profil valide est appliqué", live.disk, "profil.st");
+
+    Config devices;
+    devices.scsiIds[3] = "data.scsi";
+    devices.ideCd = {true, true};
+    devices.ideCdIso[1] = "data.iso";
+    devices.scsiCdId = 6;
+    devices.scsiCdIso = "install.iso";
+    devices.cdAudio = "mic";
+    devices.dock = false;
+    const bool savedProfile = saveProfile(base.string(), "sans-CD", Config{}, err)
+                           && loadProfileInto(base.string(), "sans-CD", devices);
+    checkBool("cfg audit : profil sans cible SCSI secondaire", savedProfile && devices.scsiIds[3].empty(), true);
+    checkBool("cfg audit : profil sans CD ATAPI débranche maître et esclave",
+              savedProfile && !devices.ideCd[0] && !devices.ideCd[1]
+              && devices.ideCdIso[0].empty() && devices.ideCdIso[1].empty(), true);
+    checkBool("cfg audit : profil sans CD SCSI débranche le lecteur",
+              savedProfile && devices.scsiCdId == -1 && devices.scsiCdIso.empty(), true);
+    checkBool("cfg audit : profil de sortie CD rétablit line, disposition inchangée",
+              savedProfile && devices.cdAudio == "line" && !devices.dock, true);
+
+    {
+        std::ofstream legacy(base / "studio.cfg");
+        legacy << "midi_out_device=Synth A\nmidi_out_channels=3\nmidi_out_device=Synth B\n"
+               << "midi_in_device=Clavier\nmidi_in_channel=8\n";
+    }
+    devices.midiOutDevices = {{"ancien", 0xFFFF, "old-output"}};
+    devices.midiInDevices = {{"ancienne", 1, "old-input", {}}};
+    const bool legacyLoaded = loadProfileInto(base.string(), "studio", devices)
+                           && loadProfileInto(base.string(), "studio", devices);
+    checkBool("cfg audit : rappel d’un ancien studio MIDI sans accumulation",
+              legacyLoaded && devices.midiOutDevices.size() == 2 && devices.midiInDevices.size() == 1
+              && devices.midiOutDevices[0].name == "Synth A" && devices.midiOutDevices[0].channels == 4
+              && devices.midiOutDevices[1].name == "Synth B" && devices.midiInDevices[0].channel == 8,
+              true);
 
     // Tester le repli avec un répertoire courant isolé de l'arbre de travail.
     {

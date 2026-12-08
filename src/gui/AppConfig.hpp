@@ -56,7 +56,8 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 // Lecteurs de CD-ROM (--ide-cd / --scsi-cd du headless). ide_cd= / ide2_cd= :
                 // l'unité IDE du Falcon est un lecteur ATAPI, à la place de son disque ;
                 // scsi_cd=ID:ISO : lecteur sur la cible SCSI ID (0-6) du TT ou du Falcon.
-                // Clés écrites seulement quand le lecteur est branché ; ISO vide = sans disque.
+                // ISO vide = lecteur sans disque. Les profils écrivent ide_cd_off=1,
+                // ide2_cd_off=1 ou scsi_cd= pour débrancher les lecteurs de la session.
                 std::array<bool, 2> ideCd{};
                 std::array<std::string, 2> ideCdIso;
                 int scsiCdId = -1;     // -1 : pas de lecteur SCSI

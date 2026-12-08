@@ -9,6 +9,7 @@
 #include "util/MouseScale.hpp"   // bornes partagées avec le curseur
 #include "gui/AppConfig.hpp"
 
+#include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -16,6 +17,7 @@
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <ostream>
 #include <sstream>
 
@@ -46,26 +48,39 @@ std::string stateFilePath(const std::string& exeDir) {
     return resolved;
 }
 
-// Gain d'une voie du mixeur, borné comme le curseur de la page Sound (0..200 %).
-// Test EN POSITIF : NaN (fichier corrompu, « mix_ym=nan ») échoue toute comparaison
-// et passerait au travers d'un « if (v < 0) … if (v > 2) … ». Un gain NaN se propage
-// dans la synthèse et FIGE l'état des filtres (YM2149 hpfX1_/hpfY0_) : plus aucun son
-// jusqu'au reset machine, même après avoir remis le curseur en place.
-static float mixGain(const std::string& s) {
-    const float v = std::strtof(s.c_str(), nullptr);
-    return std::isnan(v) ? 1.0f : std::clamp(v, 0.0f, 2.0f);
+// Les espaces autour d'un nombre sont permis. Un préfixe suivi d'un suffixe
+// inconnu ou une valeur absente garde le défaut du champ.
+static bool completeNumber(const std::string& s, const char* end) {
+    if (end == s.c_str()) return false;
+    while (std::isspace(static_cast<unsigned char>(*end))) ++end;
+    return end == s.c_str() + s.size();
 }
 
-// Sensibilité de la souris émulée, bornée comme le curseur de la page Input.
-// MÊME leçon NaN que mixGain ci-dessus (test en POSITIF) : un « mousespeed=nan » d'un
-// fichier corrompu passerait au travers d'un bornage par comparaisons, et le delta
-// mis à l'échelle deviendrait NaN — `int(NaN)` est un comportement indéfini, et la
-// souris ST ne bougerait plus jamais. Le plancher n'est pas 0 : à 0 la souris serait
-// FIGÉE sans que rien ne le dise à l'utilisateur.
+static float configFloat(const std::string& s, float dflt) {
+    char* end = nullptr;
+    const float v = std::strtof(s.c_str(), &end);
+    return completeNumber(s, end) && !std::isnan(v) ? v : dflt;
+}
+
+static long long configDecimal(const std::string& s, long long dflt) {
+    char* end = nullptr;
+    // strtoll sature un entier hors plage avant le bornage propre à chaque champ.
+    const long long v = std::strtoll(s.c_str(), &end, 10);
+    return completeNumber(s, end) ? v : dflt;
+}
+
+static int configInt(const std::string& s, int dflt = 0) {
+    return int(std::clamp<long long>(configDecimal(s, dflt),
+                                   std::numeric_limits<int>::min(), std::numeric_limits<int>::max()));
+}
+
+static float mixGain(const std::string& s) {
+    return std::clamp(configFloat(s, 1.0f), 0.0f, 2.0f);
+}
+
 static float mouseSpeedOf(const std::string& s) {
-    const float v = std::strtof(s.c_str(), nullptr);
     namespace ms = neost::mousescale;
-    return std::isnan(v) ? ms::kDefault : std::clamp(v, ms::kMin, ms::kMax);
+    return std::clamp(configFloat(s, ms::kDefault), ms::kMin, ms::kMax);
 }
 
 // A24 (audit 2026-08-27) : les 14 clés crt_* étaient des strtof NUS — la leçon NaN
@@ -168,14 +183,30 @@ std::string formatChannelMask(uint16_t m) {
 }
 
 static float crtF(const std::string& s, float lo, float hi, float dflt) {
-    const float v = std::strtof(s.c_str(), nullptr);
-    return std::isnan(v) ? dflt : std::clamp(v, lo, hi);
+    return std::clamp(configFloat(s, dflt), lo, hi);
 }
 
 bool parseRtcConfig(const std::string& s, Rtc::DateTime& dt) {
-    return std::sscanf(s.c_str(), "%d,%d,%d,%d,%d,%d,%d",
-                       &dt.sec, &dt.min, &dt.hour, &dt.wday,
-                       &dt.day, &dt.month, &dt.year) == 7;
+    Rtc::DateTime parsed;
+    struct Field { int& value; int min, max; };
+    const Field fields[] = {{parsed.sec, 0, 59}, {parsed.min, 0, 59}, {parsed.hour, 0, 23},
+                            {parsed.wday, 0, 6}, {parsed.day, 1, 31}, {parsed.month, 1, 12},
+                            {parsed.year, 0, 99}};
+    const char* start = s.c_str();
+    for (const Field& field : fields) {
+        if (&field != fields) {
+            if (*start != ',') return false;
+            ++start;
+        }
+        char* end = nullptr;
+        const long long v = std::strtoll(start, &end, 10);
+        if (end == start || v < field.min || v > field.max) return false;
+        field.value = int(v);
+        start = end;
+    }
+    if (!completeNumber(s, start)) return false;
+    dt = parsed;
+    return true;
 }
 
 // Applique UNE ligne « clé=valeur » à `c`. Extrait de loadConfig pour être partagé
@@ -223,6 +254,7 @@ bool parseModemListen(const std::string& spec, int& port, bool& loopbackOnly) {
 }
 
 void trimConfigLine(std::string& line) {
+    if (line.rfind("\xef\xbb\xbf", 0) == 0) line.erase(0, 3);
     while (!line.empty() && line.back() == '\r') line.pop_back();
     if (isPathKey(line)) return;
     while (!line.empty() && (line.back() == '\r' || line.back() == ' ' || line.back() == '\t'))
@@ -251,6 +283,11 @@ void parseConfigLine(Config& c, std::string line) {
         const size_t unit = line[3] == '2' ? 1 : 0;
         c.ideCd[unit] = true;
         c.ideCdIso[unit] = line.substr(unit ? 8 : 7);
+    }
+    else if (line == "ide_cd_off=1" || line == "ide2_cd_off=1") {
+        const size_t unit = line[3] == '2' ? 1 : 0;
+        c.ideCd[unit] = false;
+        c.ideCdIso[unit].clear();
     }
     else if (line.rfind("scsi_cd=", 0) == 0) {
         // « ID:ISO » ; un ID hors de 0-6 débranche le lecteur (7 est l'ordinateur).
@@ -287,7 +324,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("midi_in_devices=", 0) == 0) {
         c.midiInDevices.clear();
         for (const auto& r : decodeRecords(line.substr(16))) {
-            const int ch = r.size() > 1 ? std::atoi(r[1].c_str()) : 0;
+            const int ch = r.size() > 1 ? configInt(r[1]) : 0;
             Config::MidiInDev d{r[0], (ch >= 1 && ch <= 16) ? ch : 0,
                                 r.size() > 2 ? r[2] : std::string(), {}};
             // 4e champ (splitter), absent des neost.cfg d'avant : aucune zone. Une
@@ -318,11 +355,11 @@ void parseConfigLine(Config& c, std::string line) {
         if (!c.midiOutDevices.empty()) c.midiOutDevices.back().channels = parseChannelMask(line.substr(18));
     }
     else if (line.rfind("midi_mtc=", 0) == 0) {
-        const int v = std::atoi(line.substr(9).c_str());
+        const int v = configInt(line.substr(9));
         c.midiMtc = neost::midi::mtc::validRate(v) ? v : 0;
     }
     else if (line.rfind("midi_lead_ms=", 0) == 0) {
-        const int v = std::atoi(line.substr(13).c_str());
+        const int v = configInt(line.substr(13), Config{}.midiLeadMs);
         c.midiLeadMs = (v < 0) ? 0 : (v > 200 ? 200 : v);
     }
     else if (line.rfind("midi_in_device=", 0) == 0) {
@@ -332,7 +369,7 @@ void parseConfigLine(Config& c, std::string line) {
     }
     else if (line.rfind("midi_in_channel=", 0) == 0) {
         if (!c.midiInDevices.empty()) {
-            const int ch = std::atoi(line.substr(16).c_str());
+            const int ch = configInt(line.substr(16));
             c.midiInDevices.back().channel = (ch >= 1 && ch <= 16) ? ch : 0;
         }
     }
@@ -421,26 +458,18 @@ void parseConfigLine(Config& c, std::string line) {
         // Bornée comme volume= : négative, > 0.95 ou NaN (fichier hostile/corrompu),
         // la valeur brute rendait le menu kiosque incontrôlable (padAxis compare
         // fabs(v) > deadzone sans re-borner).
-        c.joydeadzone = std::strtof(line.substr(12).c_str(), nullptr);
+        c.joydeadzone = configFloat(line.substr(12), Config{}.joydeadzone);
         if (!(c.joydeadzone >= 0.0f && c.joydeadzone <= 0.95f)) c.joydeadzone = 0.30f;
     }
     else if (line.rfind("fastfdc=", 0) == 0) c.fastfdc = (line.substr(8) == "1");
     else if (line.rfind("ste_pads=", 0) == 0) c.stePads = (line.substr(9) == "1");
-    else if (line.rfind("volume=", 0) == 0) {
-        // ⚠ Le NaN doit être écarté AVANT le bornage : « if (v < 0) … if (v > 1) … »
-        // le laissait passer intact (toute comparaison avec NaN est fausse). Un volume
-        // NaN se propage dans la synthèse et FIGE l'état des filtres audio (YM2149
-        // hpfX1_/hpfY0_) : plus aucun son jusqu'au reset machine. Hors NaN, on garde le
-        // bornage au plus proche (volume=-3 → 0, volume=42 → 1).
-        c.volume = std::strtof(line.substr(7).c_str(), nullptr);
-        if (std::isnan(c.volume)) c.volume = 1.0f;
-        else c.volume = std::clamp(c.volume, 0.0f, 1.0f);
-    }
+    else if (line.rfind("volume=", 0) == 0)
+        c.volume = std::clamp(configFloat(line.substr(7), 1.0f), 0.0f, 1.0f);
     // Borné à la LECTURE comme Audio::setLatencyMs ([20, 250] ms, audio/Audio.hpp) :
     // sans ça, « audio_latency_ms=99999 » (ou négatif) restait affiché et réécrit tel
     // quel, alors que le son tournait sur une autre valeur.
     else if (line.rfind("audio_latency_ms=", 0) == 0)
-        c.audioLatencyMs = clampAudioLatencyMs(std::atoi(line.substr(17).c_str()));
+        c.audioLatencyMs = clampAudioLatencyMs(configInt(line.substr(17), Config{}.audioLatencyMs));
     else if (line.rfind("drivesound=", 0) == 0) c.driveSound = (line.substr(11) == "1");
     else if (line.rfind("rewind=", 0) == 0) c.rewind = (line.substr(7) == "1");
     // showCart=/showHd= : clés d'anciennes fenêtres devenues des pages de la
@@ -456,13 +485,13 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("showKbd=", 0) == 0) c.showKbd = (line.substr(8) == "1");
     else if (line.rfind("showCfg=", 0) == 0) c.showCfg = (line.substr(8) == "1");
     else if (line.rfind("showFloppy=", 0) == 0) c.showFloppy = (line.substr(11) == "1");
-    else if (line.rfind("uiVersion=", 0) == 0) c.uiVersion = std::atoi(line.c_str() + 10);
+    else if (line.rfind("uiVersion=", 0) == 0) c.uiVersion = configInt(line.substr(10));
     else if (line.rfind("diskb=", 0)  == 0) c.diskb   = line.substr(6);
     else if (line.rfind("dock=", 0) == 0) c.dock = (line.substr(5) == "1");
     else if (line.rfind("autozoom=", 0) == 0) c.autoZoom = (line.substr(9) == "1");
     else if (line.rfind("mousespeed=", 0) == 0) c.mouseSpeed = mouseSpeedOf(line.substr(11));
     else if (line.rfind("desktop_mouse=", 0) == 0) c.desktopMouse = line.substr(14) == "1";
-    else if (line.rfind("rtc_saved=", 0) == 0) c.rtcSaved = std::strtoll(line.substr(10).c_str(), nullptr, 10);
+    else if (line.rfind("rtc_saved=", 0) == 0) c.rtcSaved = configDecimal(line.substr(10), 0);
     else if (line.rfind("rtc=", 0) == 0) c.rtc = line.substr(4);
     else if (line.rfind("tt_nvram=", 0) == 0) c.ttNvram = line.substr(9);
     else if (line.rfind("falcon_nvram=", 0) == 0) c.falconNvram = line.substr(13);
@@ -479,7 +508,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("crt_scanlines=", 0) == 0) c.crtParams.scanlines = crtF(line.substr(14), 0.0f, 1.0f, 0.25f);
     else if (line.rfind("crt_barrel=", 0)  == 0) c.crtParams.barrel      = crtF(line.substr(11), 0.0f, 0.30f, 0.025f);
     else if (line.rfind("crt_mask=", 0)    == 0) c.crtParams.shadowMask  = static_cast<neost::CrtParams::ShadowMask>(
-                              std::clamp(std::atoi(line.substr(9).c_str()), 0, 3));
+                              std::clamp(configInt(line.substr(9)), 0, 3));
     else if (line.rfind("crt_maskstr=", 0) == 0) c.crtParams.shadowMaskStrength = crtF(line.substr(12), 0.0f, 1.0f, 0.5f);
     else if (line.rfind("crt_lumgain=", 0) == 0) c.crtParams.luminanceGain = crtF(line.substr(12), 1.0f, 2.0f, 1.0f);
     else if (line.rfind("crt_center=", 0)  == 0) c.crtParams.centerLighting = crtF(line.substr(11), 0.5f, 1.0f, 1.0f);
@@ -522,14 +551,18 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
       << "\ngemdos=" << oneLine(w.gemdos) << "\ngemdos_ro=" << (w.gemdosRo ? 1 : 0) << "\nacsi=" << oneLine(w.acsi) << "\nscsi=" << oneLine(w.scsi)
       << "\nide=" << oneLine(w.ide) << "\nide2=" << oneLine(w.ide2)
       << "\nide_order=" << oneLine(w.ideOrder) << "\nide2_order=" << oneLine(w.ide2Order);
-    // Cibles SCSI 1 à 6 : écrites seulement si montées (une clé absente vaut « vide »).
+    // Un profil s'applique à une session déjà ouverte : signaler les lecteurs et
+    // les cibles absents pour qu'ils remplacent la configuration de cette session.
     for (size_t id = 1; id < w.scsiIds.size(); ++id)
-        if (!w.scsiIds[id].empty()) f << "\nscsi" << id << "=" << oneLine(w.scsiIds[id]);
-    // Lecteurs de CD-ROM : écrits seulement s'ils sont branchés (clé absente = pas de lecteur).
-    for (size_t unit = 0; unit < w.ideCd.size(); ++unit)
+        if (!full || !w.scsiIds[id].empty()) f << "\nscsi" << id << "=" << oneLine(w.scsiIds[id]);
+    for (size_t unit = 0; unit < w.ideCd.size(); ++unit) {
         if (w.ideCd[unit]) f << (unit ? "\nide2_cd=" : "\nide_cd=") << oneLine(w.ideCdIso[unit]);
+        else if (!full) f << (unit ? "\nide2_cd_off=1" : "\nide_cd_off=1");
+    }
     if (w.scsiCdId >= 0 && w.scsiCdId <= 6) f << "\nscsi_cd=" << w.scsiCdId << ":" << oneLine(w.scsiCdIso);
+    else if (!full) f << "\nscsi_cd=";
     if (w.cdAudio == "mic" || w.cdAudio == "off" || w.cdAudio == "audioin") f << "\ncd_audio=" << w.cdAudio;
+    else if (!full) f << "\ncd_audio=line";
     f
       << "\nmodem=" << (w.modem ? 1 : 0)
       << "\nmodem_port=" << oneLine(w.modemPort)
@@ -775,7 +808,25 @@ bool loadProfileInto(const std::string& dir, const std::string& name, Config& c)
     if (!f) return false;
     Config next = c;
     std::string line;
-    while (std::getline(f, line)) parseConfigLine(next, line);
+    bool inputDeclared = false, outputDeclared = false;
+    while (std::getline(f, line)) {
+        trimConfigLine(line);
+        // Les clés MIDI historiques sont répétables dans le fichier, mais le
+        // premier appareil d'un profil inaugure une nouvelle liste.
+        if (line.rfind("midi_in_devices=", 0) == 0) inputDeclared = true;
+        if (line.rfind("midi_out_devices=", 0) == 0) outputDeclared = true;
+        if (!inputDeclared && line.rfind("midi_in_device=", 0) == 0) {
+            next.midiInDevices.clear();
+            inputDeclared = true;
+        }
+        if (!outputDeclared && line.rfind("midi_out_device=", 0) == 0) {
+            next.midiOutDevices.clear();
+            outputDeclared = true;
+        }
+        if ((!inputDeclared && line.rfind("midi_in_channel=", 0) == 0) ||
+            (!outputDeclared && line.rfind("midi_out_channels=", 0) == 0)) continue;
+        parseConfigLine(next, std::move(line));
+    }
     if (!f.eof() || f.bad()) return false;
     c = std::move(next);
     return true;

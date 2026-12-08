@@ -18,6 +18,18 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Configurations et profils de session
+
+- Un profil mémorise les cibles SCSI et les lecteurs CD absents, ainsi que
+  la sortie ligne par défaut. Les anciens profils MIDI remplacent leurs
+  listes au rappel, comme les profils du format courant.
+- Le lecteur de configuration reconnaît le BOM UTF-8. Les nombres mal
+  formés reprennent leurs valeurs par défaut. Une date RTC incomplète ou
+  hors plage est refusée sans modifier la date déjà lue.
+- Le rejeu headless distingue une disquette omise d'un lecteur déclaré
+  vide. Les débranchements de lecteurs CD et de cibles SCSI d'un profil
+  remplacent aussi les choix précédents.
+
 ## 2026-12-08 — Verdicts des outils de mesure
 
 - Les outils de capture refusent les PPM à plusieurs images et les PNG

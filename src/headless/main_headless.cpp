@@ -29,6 +29,7 @@
 #include <functional>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <fstream>
 #include <iterator>
 #include <thread>
@@ -2412,19 +2413,35 @@ int main(int argc, char** argv) {
             // les clés de toute façon (writeConfigKeys full=true).
             fc.machine.clear(); fc.mem.clear(); fc.cpu.clear(); fc.quartz.clear();
             fc.ttRamMiB = -1;
+            bool diskADeclared = false, diskBDeclared = false, scsiCdDeclared = false;
+            std::array<bool, TtScsi::kInitiatorId> scsiDeclared{};
+            std::array<bool, 2> ideCdCleared{};
             std::string ln;
-            while (std::getline(cf, ln))
+            while (std::getline(cf, ln)) {
+                neost::appconfig::trimConfigLine(ln);
+                const auto eq = ln.find('=');
+                if (eq == std::string::npos) continue;
+                const auto key = std::string_view(ln).substr(0, eq);
+                diskADeclared |= key == "disk";
+                diskBDeclared |= key == "diskb";
+                scsiCdDeclared |= key == "scsi_cd";
+                scsiDeclared[0] |= key == "scsi";
+                if (key.size() == 5 && key.substr(0, 4) == "scsi" && key[4] >= '1' && key[4] <= '6')
+                    scsiDeclared[size_t(key[4] - '0')] = true;
+                ideCdCleared[0] |= ln == "ide_cd_off=1";
+                ideCdCleared[1] |= ln == "ide2_cd_off=1";
                 neost::appconfig::parseConfigLine(fc, std::move(ln));
+            }
             if (!fc.rom.empty())    romPath   = resolve(fc.rom);
-            if (!fc.disk.empty())   { diskPath  = resolve(fc.disk); diskRequested = true; }
-            if (!fc.diskb.empty())  diskBPath = resolve(fc.diskb);
+            if (diskADeclared) { diskPath = resolve(fc.disk); diskRequested = !diskPath.empty(); }
+            if (diskBDeclared) diskBPath = resolve(fc.diskb);
             if (!fc.cart.empty())   cartPath  = resolve(fc.cart);
             if (!fc.gemdos.empty()) gemdosDir = resolve(fc.gemdos);
             if (fc.gemdosRo)        gemdosRo = true;
             if (!fc.acsi.empty())   acsiImg = resolve(fc.acsi);
-            if (!fc.scsi.empty()) { configuredScsi = resolve(fc.scsi); scsiImg.clear(); }
+            if (scsiDeclared[0]) { configuredScsi = resolve(fc.scsi); scsiImg.clear(); }
             for (int id = 1; id < TtScsi::kInitiatorId; ++id)
-                if (!fc.scsiIds[id].empty()) { configuredScsiMore[id] = resolve(fc.scsiIds[id]); scsiMore[id].clear(); }
+                if (scsiDeclared[id]) { configuredScsiMore[id] = resolve(fc.scsiIds[id]); scsiMore[id].clear(); }
             modemFlag    = fc.modem;
             // Port et écoute du modem (page Network du GUI, App::modemApply). Le GUI branche
             // l'USART du MFP quand la machine n'a pas le port choisi ; ici aussi, avec un
@@ -2486,7 +2503,13 @@ int main(int argc, char** argv) {
             // --scsi-cd. Le GUI n'écrit pas un disque et un lecteur sur la même unité ; un cfg
             // édité à la main qui le fait garde le lecteur, comme le GUI au démarrage.
             for (int unit = 0; unit < 2; ++unit) {
-                if (!fc.ideCd[size_t(unit)]) continue;
+                if (!fc.ideCd[size_t(unit)]) {
+                    if (ideCdCleared[size_t(unit)]) {
+                        ideCdSet[size_t(unit)] = false;
+                        ideCd[size_t(unit)].clear();
+                    }
+                    continue;
+                }
                 ideCd[size_t(unit)] = resolve(fc.ideCdIso[size_t(unit)]);
                 ideCdSet[size_t(unit)] = true;
                 if (!ideImg[size_t(unit)].empty()) {
@@ -2495,7 +2518,7 @@ int main(int argc, char** argv) {
                     ideImg[size_t(unit)].clear();
                 }
             }
-            if (fc.scsiCdId >= 0) {
+            if (scsiCdDeclared) {
                 scsiCdId = fc.scsiCdId;
                 scsiCdIso = resolve(fc.scsiCdIso);
             }
