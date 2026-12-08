@@ -18,6 +18,15 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Moira amont `6fe85982`, format d’état v89
+
+- Le cœur suit le master de Dirk W. Hoffmann : ATC du 68040 à 16 ensembles de
+  4 voies, traduction d’un succès d’ATC en ligne, et timing de CHK du 68010.
+  Le 68000 et le 68030 ne changent pas.
+- Le format d’état passe à **v89** : les ATC du 68040 portent deux compteurs
+  de remplacement à la place du bit d’historique de chaque entrée. Un état
+  v88 se reprend avec le binaire qui l’a créé.
+
 ## 2026-12-08 — Onglets conservés à travers le plein écran
 
 - Au retour du plein écran, chaque groupe d’onglets retrouve la fenêtre qui

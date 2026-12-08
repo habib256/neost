@@ -1146,7 +1146,7 @@ processeur, la même fréquence et la même taille de RAM rapide.
 | Access error | trame format `$7`, SSW, FA ; WB3 = écriture fautive ; reprise par relance de l'instruction | [B] M68040UM § 8.4.6 p. 8-24 à 8-28 ; Moira `MoiraExceptions_cpp.h:138-176,486-491` |
 | Caches | non modélisés : cohérence parfaite, CINV/CPUSH sans effet | [F] limite (cf. `Cpu68k.cpp`, `selectMachineModel`) |
 | FPU | intégrée (68040) ; FSIN et les autres fonctions absentes du silicium prennent le vecteur 11, format `$2` ; aucune sur le 68LC040 | [B] M68040UM § 9.6 et Table 9-10 p. 9-21 |
-| États | format v88 : processeur et fréquence dans l'octet de configuration du Falcon, taille de la RAM rapide, MMU 040, FPU et trame UNIMP | `run_falcon040.py`, selftest |
+| États | format v89 (v88 jusqu'au Moira `6fe85982`, qui remplace le bit d'historique des ATC par deux compteurs de remplacement) : processeur et fréquence dans l'octet de configuration du Falcon, taille de la RAM rapide, MMU 040, FPU et trame UNIMP | `run_falcon040.py`, selftest |
 
 ### Ce que montre le banc (2026-12-05)
 

@@ -4,8 +4,8 @@ Le profil TT expérimental amorce TOS 3.06 UK et DE jusqu’au bureau GEM
 sur moniteur VGA ou ECL. Le choix du modèle et de la mémoire est aussi disponible
 dans la configuration graphique, dans les options du cœur libretro, dans la page ROM
 du menu Android et dans la page web (§ [Frontends et paquets](#frontends-et-paquets)).
-Le cœur CPU est le Moira officiel 6.0b1, épinglé à `b0c0c0f7` (import 0.7.0 à `c6fbb4ea`,
-mis à jour le 2026-12-06). Le 68030 et
+Le cœur CPU est le Moira officiel 6.0b1, épinglé à `6fe85982` (import 0.7.0 à `c6fbb4ea`,
+mis à jour le 2026-12-08). Le 68030 et
 la carte mère TT doivent être vérifiés ensemble. Les bancs autonomes de
 Moira couvrent le cœur CPU et sa MMU sans exercer la carte mère.
 

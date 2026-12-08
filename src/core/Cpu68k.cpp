@@ -1304,11 +1304,15 @@ public:
     void serialize040(StateArchive& ar) {
         auto& m = mmu.mmu040;
         ar(m.urp); ar(m.srp); ar(m.tc); ar(m.itt0); ar(m.itt1); ar(m.dtt0); ar(m.dtt1); ar(m.mmusr);
+        // v89 (Moira 6fe85982) : ATC à 16 ensembles de 4 voies, compteurs de remplacement de
+        // 2 bits à la place du bit d'historique de chaque entrée ([B] MC68040UM § 3.3).
+        ar(m.icounter); ar(m.dcounter);
+        ar.check(m.icounter <= 3 && m.dcounter <= 3, "68040 ATC replacement counters");
         ar.check(m.isEnabled() == bool(flags & moira::State::MMU), "68040 MMU enable");
         for (auto* atc : { m.iatc, m.datc })
             for (int i = 0; i < moira::ATC040_ENTRIES; ++i) {
                 auto& e = atc[i];
-                ar(e.logical); ar(e.physical); ar(e.super); ar(e.valid); ar(e.status); ar(e.history);
+                ar(e.logical); ar(e.physical); ar(e.super); ar(e.valid); ar(e.status);
             }
         serializeFpu(ar);
         ar(fpu.unimp.valid);
