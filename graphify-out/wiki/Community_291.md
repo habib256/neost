@@ -1,68 +1,57 @@
 # Community 291
 
-> 101 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **MidiRing** (40 connections) — `src/net/MidiRing.hpp`
-- **Socket.cpp** (28 connections) — `src/net/Socket.cpp`
-- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
-- **hayes_modem_logic.cpp** (22 connections) — `tests/hayes_modem_logic.cpp`
-- **SocketHandle** (17 connections) — `src/net/Socket.hpp`
-- **socket** (15 connections)
-- **TtLan** (14 connections) — `src/headless/TtLan.hpp`
-- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
-- **unistd** (13 connections)
 - **main()** (11 connections) — `tests/midi_ring_logic.cpp`
-- **Socket.hpp** (11 connections) — `src/net/Socket.hpp`
-- **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
-- **TtLan.hpp** (8 connections) — `src/headless/TtLan.hpp`
-- **limits** (8 connections)
 - **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
 - **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **socketValid()** (7 connections) — `src/net/Socket.hpp`
-- **tcpListen()** (7 connections) — `src/net/Socket.cpp`
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
 - **.ingest()** (6 connections) — `src/net/MidiRing.hpp`
 - **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
 - **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
 - **.encode()** (5 connections) — `src/net/MidiRing.hpp`
 - **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
-- *... and 76 more nodes in this community*
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
+- **.open()** (3 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
+- **vector** (1 connections)
+- **deque** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **fd_** (1 connections) — `src/net/MidiRing.hpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (31 shared connections)
-- [Community 248](Community_248.md) (13 shared connections)
+- [Community 47](Community_47.md) (9 shared connections)
 - [Community 48](Community_48.md) (6 shared connections)
-- [Community 56](Community_56.md) (5 shared connections)
-- [Community 204](Community_204.md) (5 shared connections)
-- [Community 504](Community_504.md) (4 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 61](Community_61.md) (4 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 264](Community_264.md) (3 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/headless/TtLan.cpp`
-- `src/headless/TtLan.hpp`
 - `src/net/MidiRing.cpp`
 - `src/net/MidiRing.hpp`
-- `src/net/Socket.cpp`
-- `src/net/Socket.hpp`
-- `tests/hayes_modem_logic.cpp`
 - `tests/midi_ring_logic.cpp`
-- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 247 (87%)
-- INFERRED: 38 (13%)
+- EXTRACTED: 67 (75%)
+- INFERRED: 22 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

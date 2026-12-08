@@ -42,46 +42,68 @@ CPU_HZ = 8021248.0
 # ---------------------------------------------------------------------------
 def read_log(path: str):
     """[(secondes, octets du message)] — canal, SysEx complets, temps réel."""
-    msgs, status, pending, t0, sysex = [], 0, bytearray(), 0.0, None
+    msgs, running, pending, t0, sysex = [], 0, bytearray(), 0.0, None
     need = 0
     hz = CPU_HZ
+    last_cycle = -1
     with open(path, encoding='utf-8', errors='replace') as fh:
-        for ln in fh:
-            if not ln.strip() or ln[0] == '#':
-                # Le producteur date ses octets en CYCLES : c'est son horloge qui
-                # convertit, pas la nôtre. Sans ça, changer kCpuHzInt d'un côté
-                # décalait silencieusement toutes les mesures de tempo de l'autre.
-                m = re.search(r"cpu_hz=(\d+)", ln)
+        for lineno, line in enumerate(fh, 1):
+            ln = line.strip()
+            if not ln or ln.startswith('#'):
+                # Le producteur annonce l'horloge de sa session.
+                m = re.search(r"cpu_hz=(-?\d+)", ln)
                 if m:
-                    hz = float(m.group(1))
+                    hz = int(m[1])
+                    if hz <= 0 or last_cycle >= 0:
+                        raise ValueError(f"{path}:{lineno}: horloge MIDI invalide ou tardive")
                 continue
-            cyc, hx = ln.split()
-            t, b = int(cyc) / hz, int(hx, 16)
+            try:
+                cyc, hx = ln.split()
+                cycle, b = int(cyc), int(hx, 16)
+            except ValueError as exc:
+                raise ValueError(f"{path}:{lineno}: ligne MIDI invalide") from exc
+            if cycle < 0 or cycle < last_cycle or not 0 <= b <= 255:
+                raise ValueError(f"{path}:{lineno}: cycle MIDI hors ordre ou octet invalide")
+            last_cycle = cycle
+            t = cycle / hz
             if b >= 0xF8:                                   # temps réel : hors-bande
                 msgs.append((t, bytes([b])))
                 continue
             if sysex is not None:
-                sysex.append(b)
+                if b < 0x80:
+                    sysex.append(b)
+                    continue
                 if b == 0xF7:
-                    msgs.append((t0, bytes(sysex))); sysex = None
-                continue
-            if b == 0xF0:
-                sysex, t0 = bytearray([b]), t
-                continue
+                    sysex.append(b)
+                    msgs.append((t0, bytes(sysex)))
+                    sysex = None
+                    continue
+                sysex = None
             if b & 0x80:
-                status, pending, t0 = b, bytearray([b]), t
+                # MIDI 1.0 Detailed Specification 4.2, A-3 : SysEx et System
+                # Common annulent le statut de canal, le temps réel le préserve.
+                running = b if b < 0xF0 else 0
+                t0 = t
+                pending.clear()
+                if b == 0xF0:
+                    sysex = bytearray([b])
+                    continue
+                pending.append(b)
                 hi = b & 0xF0
                 need = 1 if hi in (0xC0, 0xD0) else 2 if hi < 0xF0 else {0xF1: 1, 0xF2: 2, 0xF3: 1}.get(b, 0)
                 if need == 0:
-                    msgs.append((t, bytes(pending))); pending = bytearray()
+                    msgs.append((t, bytes(pending)))
+                    pending.clear()
                 continue
-            if not pending:                                  # statut courant
-                if not status:
+            if not pending:
+                if not running:
                     continue
-                pending, t0 = bytearray([status]), t
+                pending.append(running)
+                t0 = t
             pending.append(b)
             if len(pending) == 1 + need:
-                msgs.append((t0, bytes(pending))); pending = bytearray()
+                msgs.append((t0, bytes(pending)))
+                pending.clear()
     return msgs
 
 
@@ -90,48 +112,104 @@ def read_log(path: str):
 # ---------------------------------------------------------------------------
 def rd_vlq(b: bytes, i: int):
     v = 0
-    while True:
-        c = b[i]; i += 1
+    for _ in range(4):
+        if i >= len(b):
+            raise ValueError("entier de longueur variable MIDI tronqué")
+        c = b[i]
+        i += 1
         v = (v << 7) | (c & 0x7F)
         if not c & 0x80:
             return v, i
+    raise ValueError("entier de longueur variable MIDI sur plus de quatre octets")
+
+
+def _read_smf_track(track: bytes, raw: list, tempos: list) -> None:
+    j = tick = status = 0
+    while j < len(track):
+        dt, j = rd_vlq(track, j)
+        tick += dt
+        if j >= len(track):
+            raise ValueError("événement MIDI absent après son délai")
+        first = track[j]
+        if first in (0xF0, 0xF7, 0xFF):
+            meta = first == 0xFF
+            if meta and j + 1 >= len(track):
+                raise ValueError("méta-événement MIDI tronqué")
+            kind = track[j + 1] if meta else None
+            # La spec SMF § 2 annule aussi le statut après un méta-événement.
+            # Le corpus livré (blues/sweetho2.mid, piste 2) le réutilise après
+            # ses textes FF 01 « Tambourn » ; conserver cette lecture historique.
+            if kind != 0x01:
+                status = 0
+            length, start = rd_vlq(track, j + (2 if meta else 1))
+            j = start + length
+            if j > len(track):
+                raise ValueError("données d'événement MIDI tronquées")
+            if kind == 0x2F:
+                if length != 0 or j != len(track):
+                    raise ValueError("fin de piste MIDI invalide")
+                return
+            if kind == 0x51:
+                tempo = int.from_bytes(track[start:start + 3], 'big')
+                if length < 3 or not tempo:
+                    raise ValueError("tempo MIDI invalide")
+                tempos.append((tick, tempo))
+            continue
+        if first & 0x80:
+            if first >= 0xF0:
+                raise ValueError("statut système non encapsulé dans la piste MIDI")
+            status = first
+            j += 1
+        if not status:
+            raise ValueError("octet de données MIDI sans statut de canal")
+        n = 1 if (status & 0xF0) in (0xC0, 0xD0) else 2
+        fields = track[j:j + n]
+        if len(fields) != n or any(v & 0x80 for v in fields):
+            raise ValueError("données de canal MIDI invalides ou tronquées")
+        raw.append((tick, bytes([status]) + fields))
+        j += n
+    raise ValueError("fin de piste MIDI absente")
 
 
 def read_smf(path: str):
-    data = open(path, 'rb').read()
-    if data[:4] != b'MThd':
-        raise ValueError(f"{path}: pas un MThd")
-    hlen = struct.unpack('>I', data[4:8])[0]
-    _fmt, _n, div = struct.unpack('>HHh', data[8:14])
+    # Standard MIDI-File Format Spec. 1.1, § 2 : formats 0/1 sur une ligne de
+    # temps commune, pistes indépendantes en format 2, chunks bornés par leur en-tête.
+    with open(path, 'rb') as fh:
+        data = fh.read()
+    if len(data) < 14 or data[:4] != b'MThd':
+        raise ValueError(f"{path}: en-tête MThd absent ou tronqué")
+    hlen, fmt, ntracks, div = struct.unpack_from('>IHHh', data, 4)
+    if hlen < 6 or hlen + 8 > len(data):
+        raise ValueError(f"{path}: longueur MThd invalide")
+    if fmt not in (0, 1):
+        raise ValueError(f"{path}: format MIDI {fmt} non géré (attendu 0 ou 1)")
+    if ntracks == 0 or (fmt == 0 and ntracks != 1):
+        raise ValueError(f"{path}: nombre de pistes MIDI invalide")
     if div <= 0:
-        raise ValueError("division SMPTE non gérée")
-    raw, tempos, i = [], [], 8 + hlen            # raw: (tick, ordre, octets)
-    order = 0
-    while i + 8 <= len(data) and data[i:i + 4] == b'MTrk':
-        tlen = struct.unpack('>I', data[i + 4:i + 8])[0]
-        end, j, t, status = min(i + 8 + tlen, len(data)), i + 8, 0, 0
-        while j < end:
-            dt, j = rd_vlq(data, j); t += dt
-            b0 = data[j]
-            if b0 == 0xFF:
-                mt = data[j + 1]; ln, k = rd_vlq(data, j + 2)
-                if mt == 0x51:
-                    tempos.append((t, int.from_bytes(data[k:k + 3], 'big')))
-                j = k + ln
-            elif b0 in (0xF0, 0xF7):
-                ln, k = rd_vlq(data, j + 1); j = k + ln
-            else:
-                if b0 & 0x80:
-                    status = b0; j += 1
-                n = 1 if (status & 0xF0) in (0xC0, 0xD0) else 2
-                raw.append((t, order, bytes([status]) + data[j:j + n])); order += 1
-                j += n
-        i = end
-    raw.sort()
+        raise ValueError(f"{path}: division MIDI nulle ou SMPTE non gérée")
+    raw, tempos, i = [], [], 8 + hlen
+    seen = 0
+    while i < len(data):
+        if i + 8 > len(data):
+            raise ValueError(f"{path}: en-tête de chunk MIDI tronqué")
+        kind, length = struct.unpack_from('>4sI', data, i)
+        start = i + 8
+        i = start + length
+        if i > len(data):
+            raise ValueError(f"{path}: chunk MIDI tronqué ({kind!r})")
+        if kind == b'MTrk':
+            seen += 1
+            try:
+                _read_smf_track(data[start:i], raw, tempos)
+            except ValueError as exc:
+                raise ValueError(f"{path}: piste {seen}: {exc}") from exc
+    if seen != ntracks:
+        raise ValueError(f"{path}: {ntracks} pistes MIDI déclarées, {seen} présentes")
+    raw.sort(key=lambda event: event[0])
     # ticks → secondes, tempo par morceaux (défaut 120 bpm = 500 000 µs/noire)
     tempos.sort(key=lambda event: event[0])     # à tick égal, le dernier tempo de la piste prend effet
     out, cur_tick, cur_sec, cur_us, ti = [], 0, 0.0, 500000, 0
-    for tick, _o, msg in raw:
+    for tick, msg in raw:
         while ti < len(tempos) and tempos[ti][0] <= tick:
             cur_sec += (tempos[ti][0] - cur_tick) * cur_us / 1e6 / div
             cur_tick, cur_us = tempos[ti]; ti += 1
@@ -165,6 +243,8 @@ def notes_of(msgs):
 #  Journal → SMF format 0 (1 tick = 0,1 ms : tempo 1 s/noire, 10 000 ticks/noire)
 # ---------------------------------------------------------------------------
 def wr_vlq(v: int) -> bytes:
+    if not 0 <= v <= 0x0FFFFFFF:
+        raise ValueError(f"délai ou longueur MIDI hors plage : {v}")
     out = bytearray([v & 0x7F]); v >>= 7
     while v:
         out.append((v & 0x7F) | 0x80); v >>= 7
@@ -181,6 +261,8 @@ def to_smf(msgs, path: str):
         trk += wr_vlq(tick - last); last = tick
         if m[0] == 0xF0:
             trk += b'\xF0' + wr_vlq(len(m) - 1) + m[1:]
+        elif m[0] >= 0xF0:
+            trk += b'\xF7' + wr_vlq(len(m)) + m
         else:
             trk += m
     trk += b'\x00\xFF\x2F\x00'
@@ -252,12 +334,15 @@ def compare(log_path, smf_path, tol_ms, min_notes, max_notes, dur_tol_ms):
         observed = "note-off absent" if g[4] is None else f"{g[4] * 1000:.1f} ms"
         fails.append(f"{len(dur_bad)} durées hors tolérance ; ex. n{w[2]} attendu "
                      f"{w[4] * 1000:.1f} ms, émis {observed}")
-    # Pédale : bornée à la fenêtre [1re note, dernière note comparée] de chaque côté.
-    # Avant la 1re note, Cubase envoie son « reset » de Play (CC64=0, CC121… sur les
-    # 16 canaux) — ce n'est pas le morceau, on l'ignore.
+    # Avant la première note, ignorer le reset de lecture du séquenceur. En mode
+    # morceau entier, couvrir aussi la tenue des dernières notes. En mode préfixe,
+    # les événements suivants peuvent appartenir à des notes hors comparaison.
     if n:
         w0, w1 = want[0][0], want[n - 1][0]
         g0, g1 = got[0][0], got[n - 1][0]
+        if not max_notes:
+            w1 = max(note[0] + (note[4] or 0) for note in want[:n])
+            g1 = max(note[0] + (note[4] or 0) for note in got[:n])
         wp = [(c, v) for t, c, v in want_ped if w0 - 1e-3 <= t <= w1 + 1e-3]
         gp = [(c, v) for t, c, v in got_ped if g0 - 1e-3 <= t <= g1 + 1e-3]
         if wp != gp:
@@ -292,4 +377,8 @@ def main() -> int:
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as exc:
+        print(f"ERREUR : {exc}", file=sys.stderr)
+        sys.exit(2)

@@ -1,35 +1,47 @@
 # Community 415
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Checksummer** (6 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Moira::checksum()** (4 connections) — `extern/moira/Moira/Moira.cpp`
-- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.checksum()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **value** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **StateArchive** (1 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 111](Community_111.md) (4 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
+- [Community 104](Community_104.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
+- [Community 631](Community_631.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.cpp`
-- `extern/moira/Moira/MoiraSerialization.h`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/core/StateArchive.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 10 (37%)
+- INFERRED: 17 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -13,8 +13,9 @@
 #  décalage dans ±--window secondes.
 #
 #  Verdicts : silent (muet des deux côtés), neost-silent / hatari-silent, ok (corrélation
-#  >= --min-corr), diverge. Un « diverge » reste à écouter : un titre qui tire sa musique au
-#  hasard ou qui change d'écran à une autre date en donne aussi.
+#  >= --min-corr), diverge, inconclusive (corrélation indéfinie). Un « diverge » reste à
+#  écouter : un titre qui tire sa musique au hasard ou change d'écran à une autre date
+#  en donne aussi.
 #
 #  Usage : compare_sound.py SORTIE DISQUE... [--machine st] [--rom roms/etos192fr.img]
 #            [--mem 1m] [--frames 2500] [--window 12] [--min-corr 0.7] [--jobs 6] [--launch]
@@ -81,15 +82,15 @@ def correlation(a: list[float], b: list[float]) -> float | None:
     return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(va * vb)
 
 
-def best_shift(a: list[float], b: list[float], window_s: float) -> tuple[float, float]:
+def best_shift(a: list[float], b: list[float], window_s: float) -> tuple[float, float] | None:
     """Meilleure corrélation de a et b, b décalé d'au plus window_s secondes."""
     limit = int(window_s * RATE / WINDOW)
-    best, where = -2.0, 0
+    best = None
     for shift in range(-limit, limit + 1):
         c = correlation(a[shift:], b) if shift >= 0 else correlation(a, b[-shift:])
-        if c is not None and c > best:
-            best, where = c, shift
-    return best, where * WINDOW / RATE
+        if c is not None and (best is None or c > best[0]):
+            best = c, shift * WINDOW / RATE
+    return best
 
 
 def floppy_bytes(disk: Path) -> bytes | None:
@@ -140,10 +141,12 @@ def main_program(disk: Path) -> str | None:
 
 
 def run_neost(disk: Path, args, wav: Path) -> None:
-    subprocess.run([str(HEADLESS), args.rom, "--machine", args.machine, "--mem", args.mem,
-                    "--disk", str(disk), "--disk-ro", "--frames", str(args.frames), "--sound-dump", str(wav),
-                    *(["--auto", args.auto] if args.auto else [])],
-                   cwd=ROOT, capture_output=True, timeout=900, check=True)
+    proc = subprocess.run([str(HEADLESS), args.rom, "--machine", args.machine, "--mem", args.mem,
+                           "--disk", str(disk), "--disk-ro", "--frames", str(args.frames), "--sound-dump", str(wav),
+                           *(["--auto", args.auto] if args.auto else [])],
+                          cwd=ROOT, capture_output=True, timeout=900, check=True)
+    if b"CPU halted" in proc.stderr:
+        raise RuntimeError("NeoST CPU halted during audio capture")
 
 
 def run_hatari(disk: Path, args, work: Path, wav: Path) -> None:
@@ -201,7 +204,7 @@ def compare(disk: Path, args) -> dict:
             if not hatari_wav.exists():
                 return {**result, "verdict": "error", "detail": "no Hatari WAV"}
             a, b = envelope(neost_wav), envelope(hatari_wav)
-        except (OSError, subprocess.SubprocessError) as error:
+        except (OSError, RuntimeError, subprocess.SubprocessError) as error:
             return {**result, "verdict": "error", "detail": str(error)[:200]}
     for source, samples in (("NeoST", a), ("Hatari", b)):
         if not samples:
@@ -214,7 +217,10 @@ def compare(disk: Path, args) -> dict:
         verdict = ("silent" if active_a < MIN_ACTIVE and active_b < MIN_ACTIVE
                    else "neost-silent" if active_a < MIN_ACTIVE else "hatari-silent")
         return {**result, "verdict": verdict}
-    corr, shift = best_shift(a, b, args.window)
+    match = best_shift(a, b, args.window)
+    if match is None:
+        return {**result, "verdict": "inconclusive", "detail": "no varied envelopes over a common second"}
+    corr, shift = match
     loud_a = [v for v in a if v > SILENCE]
     loud_b = [v for v in b if v > SILENCE]
     result["level_ratio"] = round((sum(loud_a) / len(loud_a)) / (sum(loud_b) / len(loud_b)), 3)

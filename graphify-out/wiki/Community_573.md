@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **** (4 connections) — `src/io/IpfImage.hpp`
+- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
+- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_mmio_decode_logic.cpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 

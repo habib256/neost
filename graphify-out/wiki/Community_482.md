@@ -1,27 +1,29 @@
 # Community 482
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/Crossbar.hpp`
-- **Adc** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
-- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
+- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
+- **addr** (1 connections) — `src/core/Cpu68k.hpp`
+- **pc** (1 connections) — `src/core/Cpu68k.hpp`
+- **valid** (1 connections) — `src/core/Cpu68k.hpp`
+- **vector** (1 connections) — `src/core/Cpu68k.hpp`
+- **write** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

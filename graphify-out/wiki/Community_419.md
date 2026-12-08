@@ -1,30 +1,31 @@
 # Community 419
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
-- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
-- **dev** (1 connections) — `src/io/GemdosContent.hpp`
-- **ino** (1 connections) — `src/io/GemdosContent.hpp`
-- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
-- **ok** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
+- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
+- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
 
 ## Relationships
 
-- [Community 234](Community_234.md) (2 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 105](Community_105.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/audio/MidiTimecode.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

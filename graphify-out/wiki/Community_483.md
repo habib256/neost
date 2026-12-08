@@ -1,26 +1,35 @@
 # Community 483
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **string** (2 connections)
+- **App** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 301](Community_301.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

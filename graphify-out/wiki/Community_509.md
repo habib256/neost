@@ -1,34 +1,32 @@
 # Community 509
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
+- **Mono** (1 connections) — `src/core/Bus.hpp`
+- **Rgb** (1 connections) — `src/core/Bus.hpp`
+- **Tv** (1 connections) — `src/core/Bus.hpp`
+- **Vga** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,70 +1,77 @@
 # Community 26
 
-> 43 nodes
+> 103 nodes
 
 ## Key Concepts
 
+- **App** (47 connections)
+- **runDueFrames()** (33 connections) — `src/gui/AppLoop.cpp`
+- **appLoop()** (27 connections) — `src/gui/AppLoop.cpp`
 - **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
 - **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
+- **runKioskMenu()** (20 connections) — `src/gui/AppLoop.cpp`
 - **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
+- **.mountedPath()** (18 connections) — `src/io/Fdc.hpp`
+- **KioskNav** (16 connections) — `src/gui/AppLoop.cpp`
 - **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **appShutdown()** (16 connections) — `src/gui/AppLoop.cpp`
+- **.colorMonitor()** (14 connections) — `src/io/Mfp.hpp`
+- **applyRequests()** (14 connections) — `src/gui/AppLoop.cpp`
+- **loadQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
+- **cfgPath()** (10 connections) — `src/gui/AppConfig.cpp`
 - **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **pollMidiDevices()** (10 connections) — `src/gui/AppLoop.cpp`
+- **kioskScanDisks()** (10 connections) — `src/gui/KioskMenu.cpp`
 - **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
-- **drawCpuState()** (8 connections) — `src/gui/DebugWindows.cpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **App::toggleFullscreen()** (7 connections) — `src/gui/App.cpp`
-- **.mountedCartPath()** (7 connections) — `src/core/Bus.hpp`
-- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **GLFWwindow** (7 connections)
-- **.device()** (6 connections) — `src/io/Isp1160.hpp`
-- **finishInputs()** (6 connections) — `src/gui/AppLoop.cpp`
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **cpuWindowTitle()** (5 connections) — `src/gui/DebugWindows.cpp`
-- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- *... and 18 more nodes in this community*
+- **handleDrops()** (9 connections) — `src/gui/AppLoop.cpp`
+- **kioskPageList()** (9 connections) — `src/gui/AppLoop.cpp`
+- **kioskPageRomDirs()** (9 connections) — `src/gui/AppLoop.cpp`
+- **saveQuickState()** (9 connections) — `src/gui/AppLoop.cpp`
+- **joyResolveRoles()** (9 connections) — `src/gui/JoyMap.cpp`
+- **.lastStateError()** (8 connections) — `src/core/Machine.hpp`
+- *... and 78 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (24 shared connections)
-- [Community 550](Community_550.md) (21 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 230](Community_230.md) (5 shared connections)
-- [Community 587](Community_587.md) (5 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 45](Community_45.md) (4 shared connections)
-- [Community 91](Community_91.md) (4 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 114](Community_114.md) (4 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
+- [Community 214](Community_214.md) (63 shared connections)
+- [Community 550](Community_550.md) (53 shared connections)
+- [Community 91](Community_91.md) (17 shared connections)
+- [Community 48](Community_48.md) (9 shared connections)
+- [Community 18](Community_18.md) (8 shared connections)
+- [Community 101](Community_101.md) (8 shared connections)
+- [Community 1](Community_1.md) (6 shared connections)
+- [Community 248](Community_248.md) (6 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 87](Community_87.md) (6 shared connections)
+- [Community 182](Community_182.md) (5 shared connections)
+- [Community 496](Community_496.md) (5 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 - `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
+- `src/gui/AppConfig.cpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/DebugWindows.cpp`
-- `src/gui/HeatMapWindow.cpp`
 - `src/gui/InputCallbacks.cpp`
+- `src/gui/JoyMap.cpp`
 - `src/gui/KeyboardWindow.cpp`
+- `src/gui/KioskMenu.cpp`
 - `src/gui/KioskMenu.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Fdc.hpp`
 - `src/io/Isp1160.hpp`
+- `src/io/Mfp.hpp`
+- `src/main.cpp`
 - `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (44%)
-- INFERRED: 114 (56%)
+- EXTRACTED: 255 (51%)
+- INFERRED: 248 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -22,7 +22,7 @@
 
 ## Relationships
 
-- [Community 585](Community_585.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 - [Community 327](Community_327.md) (1 shared connections)
 - [Community 7](Community_7.md) (1 shared connections)

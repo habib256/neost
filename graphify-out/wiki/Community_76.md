@@ -1,6 +1,6 @@
 # Community 76
 
-> 106 nodes
+> 102 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **start_race()** (10 connections) — `tools/libretro_game_bench.py`
 - **main()** (9 connections) — `tools/run_closure_intro_guard.py`
 - **host_info()** (9 connections) — `tools/run_perfbench.py`
-- **threading** (9 connections)
 - **main()** (8 connections) — `tools/libretro_bench.py`
 - **ctypes** (8 connections)
 - **.run()** (7 connections) — `tools/libretro_bench.py`
@@ -29,36 +28,36 @@
 - **run_pass()** (6 connections) — `tools/libretro_bench.py`
 - **timed()** (6 connections) — `tools/libretro_bench.py`
 - **main()** (6 connections) — `tools/libretro_game_bench.py`
-- *... and 81 more nodes in this community*
+- **budget()** (6 connections) — `tools/run_perfbench.py`
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (31 shared connections)
+- [Community 471](Community_471.md) (38 shared connections)
 - [Community 350](Community_350.md) (21 shared connections)
-- [Community 186](Community_186.md) (12 shared connections)
 - [Community 207](Community_207.md) (11 shared connections)
-- [Community 41](Community_41.md) (11 shared connections)
-- [Community 8](Community_8.md) (8 shared connections)
+- [Community 226](Community_226.md) (10 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
 - [Community 30](Community_30.md) (7 shared connections)
 - [Community 67](Community_67.md) (6 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 69](Community_69.md) (5 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
 - [Community 204](Community_204.md) (5 shared connections)
+- [Community 8](Community_8.md) (5 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
 
 ## Source Files
 
 - `tools/libretro_bench.py`
 - `tools/libretro_frontend.py`
 - `tools/libretro_game_bench.py`
-- `tools/net_gateway80.py`
 - `tools/run_closure_intro_guard.py`
 - `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 351 (96%)
-- INFERRED: 13 (4%)
+- EXTRACTED: 338 (97%)
+- INFERRED: 12 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

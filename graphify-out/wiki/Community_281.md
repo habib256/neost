@@ -36,7 +36,7 @@
 - [Community 327](Community_327.md) (20 shared connections)
 - [Community 653](Community_653.md) (9 shared connections)
 - [Community 7](Community_7.md) (9 shared connections)
-- [Community 248](Community_248.md) (7 shared connections)
+- [Community 79](Community_79.md) (7 shared connections)
 - [Community 44](Community_44.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)

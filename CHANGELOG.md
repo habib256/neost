@@ -18,6 +18,19 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Verdicts des outils de mesure
+
+- Les outils de capture refusent les PPM à plusieurs images et les PNG
+  incomplets ou dont le CRC est invalide. En mode `full`, deux captures de
+  mêmes dimensions se comparent pixel par pixel à leur résolution native.
+- La comparaison MIDI refuse les journaux dont les cycles reculent ou dont
+  l'horloge est nulle. Elle respecte la fin du statut courant après un message
+  système, refuse les pistes SMF tronquées et signale les pistes indépendantes
+  du format 2. La pédale est comparée pendant la tenue des dernières notes.
+- Une capture audio avec un CPU arrêté échoue. Une enveloppe constante ou
+  une durée commune insuffisante donne un verdict non concluant, sans score
+  de corrélation artificiel.
+
 ## 2026-12-08 — Recettes et captures headless
 
 - Une commande accepte plusieurs `--reset-at` et plusieurs `--dump-at`.

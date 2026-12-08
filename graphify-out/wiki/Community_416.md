@@ -1,31 +1,33 @@
 # Community 416
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
-- **.HeatPause()** (2 connections) — `src/core/Bus.hpp`
-- **HeatMap** (2 connections)
-- **.~HeatPause()** (1 connections) — `src/core/Bus.hpp`
-- **saved** (1 connections) — `src/core/Bus.hpp`
+- **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
+- **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
+- **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
+- **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
+- **vector** (2 connections)
+- **string** (1 connections)
+- **snd_seq_t** (1 connections)
+- **client** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **ep** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **port** (1 connections) — `src/audio/MidiAlsa.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 300](Community_300.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `src/audio/MidiAlsa.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (73%)
-- INFERRED: 3 (27%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

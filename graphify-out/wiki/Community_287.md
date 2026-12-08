@@ -1,42 +1,45 @@
 # Community 287
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
-- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
-- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
-- **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
-- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
-- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
-- **FILE** (4 connections)
-- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
-- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
-- **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
-- **mix()** (3 connections) — `src/io/GemdosContent.cpp`
-- **size_t** (3 connections)
-- **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
-- **vector** (1 connections)
-- **fd_** (1 connections) — `src/io/GemdosContent.cpp`
-- **own_** (1 connections) — `src/io/GemdosContent.cpp`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **random** (8 connections)
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **key_of()** (1 connections) — `tools/drive_explore.py`
+- **score_of()** (1 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
 
 ## Relationships
 
-- [Community 234](Community_234.md) (9 shared connections)
-- [Community 248](Community_248.md) (7 shared connections)
-- [Community 299](Community_299.md) (2 shared connections)
+- [Community 471](Community_471.md) (3 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
+- [Community 73](Community_73.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.cpp`
-- `src/io/GemdosContent.hpp`
+- `tools/drive_explore.py`
+- `tools/make_blitter_programs.py`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

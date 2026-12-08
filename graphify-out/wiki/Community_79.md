@@ -1,61 +1,78 @@
 # Community 79
 
-> 28 nodes
+> 150 nodes
 
 ## Key Concepts
 
+- **Mfp.hpp** (107 connections) — `src/io/Mfp.hpp`
+- **Pacing.hpp** (64 connections) — `src/core/Pacing.hpp`
+- **Ikbd.hpp** (31 connections) — `src/io/Ikbd.hpp`
+- **utility** (24 connections)
+- **MidiAcia.hpp** (21 connections) — `src/io/MidiAcia.hpp`
 - **testPacing()** (16 connections) — `tests/selftest_logic.cpp`
+- **initializer_list** (15 connections)
 - **AudioPacer** (14 connections) — `src/core/Pacing.hpp`
+- **ikbd_monitor_logic.cpp** (12 connections) — `tests/ikbd_monitor_logic.cpp`
+- **ikbd_keycode_logic.cpp** (12 connections) — `tests/ikbd_keycode_logic.cpp`
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
 - **FramePacer** (10 connections) — `src/core/Pacing.hpp`
+- **ikbd_sci_framing_logic.cpp** (10 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **ikbd_response_logic.cpp** (10 connections) — `tests/ikbd_response_logic.cpp`
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- **ikbd_output_capacity_logic.cpp** (9 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **testAciaOddByte()** (8 connections) — `tests/acia_odd_byte_logic.cpp`
+- **ikbd_mouse_monitor_logic.cpp** (8 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **ikbd_pause_logic.cpp** (8 connections) — `tests/ikbd_pause_logic.cpp`
+- **midi_tx_phase_logic.cpp** (8 connections) — `tests/midi_tx_phase_logic.cpp`
 - **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
 - **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **.resync()** (6 connections) — `src/core/Pacing.hpp`
-- **.runDue()** (6 connections) — `src/core/Pacing.hpp`
-- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **.due()** (5 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
-- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.fps()** (3 connections) — `src/core/Pacing.hpp`
-- **.advance()** (3 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
-- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
-- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
-- **.carry()** (1 connections) — `src/core/Pacing.hpp`
-- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
-- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
-- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
-- *... and 3 more nodes in this community*
+- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
+- *... and 125 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (7 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 503](Community_503.md) (3 shared connections)
-- [Community 161](Community_161.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 550](Community_550.md) (66 shared connections)
+- [Community 44](Community_44.md) (63 shared connections)
+- [Community 553](Community_553.md) (51 shared connections)
+- [Community 327](Community_327.md) (37 shared connections)
+- [Community 248](Community_248.md) (27 shared connections)
+- [Community 293](Community_293.md) (10 shared connections)
+- [Community 281](Community_281.md) (7 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 7](Community_7.md) (6 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 25](Community_25.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/audio/Audio.cpp`
+- `src/audio/SampleRing.hpp`
 - `src/core/Pacing.hpp`
-- `tests/selftest_logic.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/PlayerOptions.hpp`
+- `tests/acia_odd_byte_logic.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
+- `tests/ikbd_autosend_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/ikbd_irq_timing_logic.cpp`
+- `tests/ikbd_keycode_logic.cpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_monitor_machine_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/ikbd_output_capacity_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (60%)
-- INFERRED: 31 (40%)
+- EXTRACTED: 541 (90%)
+- INFERRED: 59 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,56 @@
 # Community 161
 
-> 28 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
-- **Machine::onHbl()** (21 connections) — `src/core/Machine.cpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
-- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
-- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
-- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
-- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
-- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
-- **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
-- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
-- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
-- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
-- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
-- **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
-- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
-- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
-- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.firstEdgeSubAtOrAfter()** (5 connections) — `src/io/Mfp.hpp`
-- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
-- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
-- **.tbiTracked()** (5 connections) — `src/io/Mfp.hpp`
-- *... and 3 more nodes in this community*
+- **Observe.hpp** (20 connections) — `src/headless/Observe.hpp`
+- **JoyScript.hpp** (14 connections) — `src/util/JoyScript.hpp`
+- **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
+- **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
+- **probeFields()** (8 connections) — `src/headless/Observe.hpp`
+- **Machine** (6 connections)
+- **probeValue()** (5 connections) — `src/headless/Observe.hpp`
+- **read8()** (5 connections) — `src/headless/Observe.hpp`
+- **parse()** (5 connections) — `src/util/JoyScript.hpp`
+- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
+- **addProbe()** (4 connections) — `src/headless/Observe.hpp`
+- **emitProbeLine()** (4 connections) — `src/headless/Observe.hpp`
+- **ramHash()** (4 connections) — `src/headless/Observe.hpp`
+- **string** (4 connections)
+- **parseProbeSpec()** (3 connections) — `src/headless/Observe.hpp`
+- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
+- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
+- **vector** (1 connections)
+- **hashRam** (1 connections) — `src/headless/Observe.hpp`
+- **hashRamAddr** (1 connections) — `src/headless/Observe.hpp`
+- **hashRamLen** (1 connections) — `src/headless/Observe.hpp`
+- **probes** (1 connections) — `src/headless/Observe.hpp`
+- **addr** (1 connections) — `src/headless/Observe.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (33 shared connections)
-- [Community 6](Community_6.md) (30 shared connections)
-- [Community 7](Community_7.md) (13 shared connections)
-- [Community 327](Community_327.md) (13 shared connections)
-- [Community 5](Community_5.md) (11 shared connections)
-- [Community 189](Community_189.md) (8 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 558](Community_558.md) (4 shared connections)
-- [Community 37](Community_37.md) (4 shared connections)
-- [Community 25](Community_25.md) (4 shared connections)
+- [Community 550](Community_550.md) (14 shared connections)
+- [Community 314](Community_314.md) (3 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
-- `src/io/Mfp.hpp`
+- `src/headless/Observe.hpp`
+- `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (33%)
-- INFERRED: 145 (67%)
+- EXTRACTED: 71 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

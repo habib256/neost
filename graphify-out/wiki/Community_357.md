@@ -1,6 +1,6 @@
 # Community 357
 
-> 23 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -9,35 +9,38 @@
 - **videlBitmapPalette()** (10 connections) — `src/core/BitmapView.cpp`
 - **bitmapPlanes()** (8 connections) — `src/core/BitmapView.cpp`
 - **videlBitmapLayout()** (8 connections) — `src/core/BitmapView.cpp`
+- **.reg16()** (6 connections) — `src/core/Videl.hpp`
 - **screenBitmapLayout()** (6 connections) — `src/core/BitmapView.cpp`
 - **.stCompatible()** (5 connections) — `src/core/Videl.hpp`
 - **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
 - **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
+- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
 - **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
+- **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **.falconPaletteByte()** (3 connections) — `src/core/Videl.hpp`
 - **bitmapBytes()** (3 connections) — `src/core/BitmapView.cpp`
 - **bitmapGrayPalette()** (3 connections) — `src/core/BitmapView.cpp`
 - **bitmapPixelIndex()** (3 connections) — `src/core/BitmapView.cpp`
 - **ttBitmapLayout()** (3 connections) — `src/core/BitmapView.cpp`
 - **Interfaces** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **Bus** (2 connections)
 - **Videl** (2 connections)
 - **size_t** (1 connections)
 - **height** (1 connections) — `src/core/BitmapView.hpp`
 - **planes** (1 connections) — `src/core/BitmapView.hpp`
-- **strideBytes** (1 connections) — `src/core/BitmapView.hpp`
-- **Shifter** (1 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 155](Community_155.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
+- [Community 162](Community_162.md) (6 shared connections)
+- [Community 155](Community_155.md) (3 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
 - [Community 183](Community_183.md) (2 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 138](Community_138.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 101](Community_101.md) (1 shared connections)
 - [Community 179](Community_179.md) (1 shared connections)
@@ -52,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (75%)
-- INFERRED: 16 (25%)
+- EXTRACTED: 53 (72%)
+- INFERRED: 21 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

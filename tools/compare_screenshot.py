@@ -56,38 +56,62 @@ def _read_ppm(path: Path) -> tuple[int, int, bytes]:
         raise ValueError(f"{path} : {exc}") from exc
 
 
+class UnsupportedPng(ValueError):
+    """PNG valide hors du sous-ensemble décodé ici."""
+
+
 def _read_png(path: Path) -> tuple[int, int, bytes]:
     """Décodeur PNG en Python pur (zlib seulement) : 8 bits, gris/RGB/RGBA (± alpha),
     non entrelacé — ce que sont TOUTES les références (captures d'oracle Hatari).
     Repli quand ffmpeg manque OU plante (2026-09-23 : un ffmpeg Homebrew dont la
     bibliothèque x265 avait disparu abattait deux étalons du palier fast avec un
-    SIGABRT, et le palier accusait le rendu). Lève ValueError sur un PNG hors
-    contrat (palette, 16 bits, entrelacé) — l'appelant retombe alors sur ffmpeg."""
+    SIGABRT, et le palier accusait le rendu). UnsupportedPng permet le repli ffmpeg
+    pour les formats hors contrat (palette, 16 bits, entrelacé)."""
     import struct
     import zlib
 
     data = path.read_bytes()
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise ValueError(f"{path} : pas un PNG")
+    # W3C PNG 3e éd., § 5.3 et § 11.2 : chunks complets, CRC, IHDR et IEND.
     pos = 8
     w = h = 0
     ctype = depth = interlace = -1
     idat = bytearray()
-    while pos + 8 <= len(data):
-        length, kind = struct.unpack(">I4s", data[pos : pos + 8])
-        body = data[pos + 8 : pos + 8 + length]
-        pos += 12 + length
+    while pos + 12 <= len(data):
+        length, kind = struct.unpack_from(">I4s", data, pos)
+        end = pos + 8 + length
+        if end + 4 > len(data):
+            raise ValueError(f"{path} : chunk PNG tronqué ({kind!r})")
+        body = data[pos + 8:end]
+        crc, = struct.unpack_from(">I", data, end)
+        if zlib.crc32(body, zlib.crc32(kind)) != crc:
+            raise ValueError(f"{path} : CRC PNG invalide ({kind!r})")
+        if pos == 8 and kind != b"IHDR":
+            raise ValueError(f"{path} : IHDR doit ouvrir le PNG")
         if kind == b"IHDR":
-            w, h, depth, ctype, _c, _f, interlace = struct.unpack(">IIBBBBB", body)
+            if pos != 8 or length != 13:
+                raise ValueError(f"{path} : IHDR PNG invalide")
+            w, h, depth, ctype, compression, filtering, interlace = struct.unpack(">IIBBBBB", body)
+            if not w or not h or compression != 0 or filtering != 0 or interlace not in (0, 1):
+                raise ValueError(f"{path} : paramètres IHDR PNG invalides")
         elif kind == b"IDAT":
             idat += body
         elif kind == b"IEND":
+            if length or not idat:
+                raise ValueError(f"{path} : fin de PNG invalide")
             break
+        pos = end + 4
+    else:
+        raise ValueError(f"{path} : IEND PNG absent ou tronqué")
     channels = {0: 1, 2: 3, 4: 2, 6: 4}.get(ctype)
     if channels is None or depth != 8 or interlace != 0:
-        raise ValueError(f"{path} : PNG hors contrat (type {ctype}, {depth} bits, "
-                         f"entrelacé={interlace})")
-    raw = zlib.decompress(bytes(idat))
+        raise UnsupportedPng(f"{path} : PNG hors contrat (type {ctype}, {depth} bits, "
+                             f"entrelacé={interlace})")
+    try:
+        raw = zlib.decompress(idat)
+    except zlib.error as exc:
+        raise ValueError(f"{path} : données IDAT invalides") from exc
     stride = w * channels
     if len(raw) != h * (stride + 1):
         raise ValueError(f"{path} : données IDAT incohérentes")
@@ -138,8 +162,8 @@ def _load_image(path: Path) -> tuple[int, int, bytes]:
     if path.suffix.lower() == ".png":
         try:
             return _read_png(path)           # sans dépendance : d'abord
-        except ValueError:
-            pass                             # PNG hors contrat → ffmpeg ci-dessous
+        except UnsupportedPng:
+            pass                             # format non décodé ici → ffmpeg ci-dessous
     if path.suffix.lower() in (".png", ".jpg", ".jpeg"):
         # mkstemp rend un descripteur OUVERT : le refermer avant de laisser ffmpeg
         # écrire dans le fichier. Sous POSIX l'oubli ne se voyait pas (une simple
@@ -237,8 +261,9 @@ def compare(a_path: Path, b_path: Path, crop: str = "active",
             report: bool = False, zones=()) -> tuple[int, int, dict]:
     aw, ah, apx = _load_image(a_path)
     bw, bh, bpx = _load_image(b_path)
-    aw, ah, apx = _align_buffer(aw, ah, apx)
-    bw, bh, bpx = _align_buffer(bw, bh, bpx)
+    if crop != "full" or (aw, ah) != (bw, bh):
+        aw, ah, apx = _align_buffer(aw, ah, apx)
+        bw, bh, bpx = _align_buffer(bw, bh, bpx)
 
     if crop == "full":
         if (aw, ah) != (bw, bh):
