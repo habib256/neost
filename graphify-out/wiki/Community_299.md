@@ -1,45 +1,38 @@
 # Community 299
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
-- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
-- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **condition_variable** (1 connections)
+- **mutex** (1 connections)
+- **size_t** (1 connections)
+- **pthread_t** (1 connections)
+- **cv** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
+- **host** (1 connections) — `src/core/EmuFiber.cpp`
+- **m** (1 connections) — `src/core/EmuFiber.cpp`
+- **map** (1 connections) — `src/core/EmuFiber.cpp`
+- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
+- **quit** (1 connections) — `src/core/EmuFiber.cpp`
+- **thread** (1 connections) — `src/core/EmuFiber.cpp`
+- **ucontext_t** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 587](Community_587.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Machine.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (50%)
-- INFERRED: 18 (50%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

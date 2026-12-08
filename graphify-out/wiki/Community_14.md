@@ -1,63 +1,67 @@
 # Community 14
 
-> 165 nodes
+> 198 nodes
 
 ## Key Concepts
 
 - **Bus** (304 connections) — `src/core/Bus.hpp`
+- **.videl()** (21 connections) — `src/core/Bus.hpp`
+- **.write8()** (19 connections) — `src/core/Shifter.hpp`
 - **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
+- **.megaSteCacheFlushIfEnabled()** (9 connections) — `src/core/Bus.hpp`
 - **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
 - **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
 - **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
 - **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
-- **.read8()** (6 connections) — `src/io/MidiAcia.hpp`
+- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
 - **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
 - **.rdDsp()** (5 connections) — `src/core/Bus.hpp`
-- **.rdIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.rdMidi()** (5 connections) — `src/core/Bus.hpp`
-- **.rdScc()** (5 connections) — `src/core/Bus.hpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
-- **.wrDsp()** (5 connections) — `src/core/Bus.hpp`
-- **.wrIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMidi()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
-- **.wrScc()** (5 connections) — `src/core/Bus.hpp`
-- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
-- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
-- **HeatHostScope** (4 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheFlush()** (4 connections) — `src/core/Bus.hpp`
-- **.readTtSccDma()** (4 connections) — `src/core/Bus.hpp`
-- **.runTtSccDma()** (4 connections) — `src/core/Bus.hpp`
-- *... and 140 more nodes in this community*
+- *... and 173 more nodes in this community*
 
 ## Relationships
 
-- [Community 8](Community_8.md) (48 shared connections)
-- [Community 293](Community_293.md) (31 shared connections)
-- [Community 553](Community_553.md) (17 shared connections)
-- [Community 194](Community_194.md) (15 shared connections)
-- [Community 175](Community_175.md) (11 shared connections)
-- [Community 27](Community_27.md) (10 shared connections)
-- [Community 100](Community_100.md) (9 shared connections)
-- [Community 653](Community_653.md) (8 shared connections)
-- [Community 174](Community_174.md) (7 shared connections)
-- [Community 496](Community_496.md) (7 shared connections)
-- [Community 321](Community_321.md) (6 shared connections)
-- [Community 290](Community_290.md) (5 shared connections)
+- [Community 8](Community_8.md) (92 shared connections)
+- [Community 442](Community_442.md) (19 shared connections)
+- [Community 100](Community_100.md) (18 shared connections)
+- [Community 230](Community_230.md) (14 shared connections)
+- [Community 321](Community_321.md) (9 shared connections)
+- [Community 27](Community_27.md) (9 shared connections)
+- [Community 5](Community_5.md) (9 shared connections)
+- [Community 175](Community_175.md) (8 shared connections)
+- [Community 189](Community_189.md) (8 shared connections)
+- [Community 54](Community_54.md) (7 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 579](Community_579.md) (6 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/core/BitmapView.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/io/MidiAcia.hpp`
-- `src/io/TtRtc.hpp`
+- `src/core/CartDevice.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 361 (79%)
-- INFERRED: 98 (21%)
+- EXTRACTED: 413 (72%)
+- INFERRED: 158 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

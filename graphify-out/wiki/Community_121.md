@@ -1,6 +1,6 @@
 # Community 121
 
-> 80 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **drawHeatMapWindow()** (28 connections) — `src/gui/HeatMapWindow.cpp`
 - **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
 - **inspector()** (24 connections) — `src/gui/HeatMapWindow.cpp`
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
 - **toolbar()** (19 connections) — `src/gui/HeatMapWindow.cpp`
 - **HeatWindow** (18 connections)
 - **statusLine()** (17 connections) — `src/gui/HeatMapWindow.cpp`
@@ -29,22 +28,23 @@
 - **HeatMapWindow.hpp** (8 connections) — `src/gui/HeatMapWindow.hpp`
 - **heatRegionName()** (7 connections) — `src/gui/HeatMapCanvas.cpp`
 - **clearMap()** (7 connections) — `src/gui/HeatMapWindow.cpp`
-- *... and 55 more nodes in this community*
+- **heatWatchKind()** (7 connections) — `src/gui/HeatMapWindow.cpp`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 221](Community_221.md) (23 shared connections)
-- [Community 550](Community_550.md) (15 shared connections)
+- [Community 221](Community_221.md) (22 shared connections)
+- [Community 550](Community_550.md) (20 shared connections)
 - [Community 114](Community_114.md) (7 shared connections)
 - [Community 27](Community_27.md) (7 shared connections)
+- [Community 141](Community_141.md) (6 shared connections)
 - [Community 362](Community_362.md) (6 shared connections)
-- [Community 482](Community_482.md) (6 shared connections)
 - [Community 216](Community_216.md) (5 shared connections)
-- [Community 141](Community_141.md) (5 shared connections)
-- [Community 293](Community_293.md) (5 shared connections)
-- [Community 503](Community_503.md) (4 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
 - [Community 8](Community_8.md) (3 shared connections)
+- [Community 503](Community_503.md) (3 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 255 (77%)
-- INFERRED: 78 (23%)
+- EXTRACTED: 233 (75%)
+- INFERRED: 78 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

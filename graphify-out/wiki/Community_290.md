@@ -1,51 +1,42 @@
 # Community 290
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **.videl()** (21 connections) — `src/core/Bus.hpp`
-- **.serializeVidelFrame()** (16 connections) — `src/core/Shifter.hpp`
-- **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
-- **Shifter::videlFrameShown()** (8 connections) — `src/core/Shifter.cpp`
-- **.pictureHeight()** (5 connections) — `src/core/Videl.hpp`
-- **.hasPicture()** (4 connections) — `src/core/Videl.hpp`
-- **.rdVidel()** (3 connections) — `src/core/Bus.hpp`
-- **.wrVidel()** (3 connections) — `src/core/Bus.hpp`
-- **.blankVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
-- **.falconMonitorType()** (2 connections) — `src/core/Bus.hpp`
-- **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
-- **Videl** (2 connections)
-- **StateArchive** (2 connections)
+- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **.event()** (7 connections) — `tests/tt_sdlc_logic.cpp`
+- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
+- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **vector** (3 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
 
 ## Relationships
 
-- [Community 155](Community_155.md) (11 shared connections)
-- [Community 5](Community_5.md) (7 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 293](Community_293.md) (5 shared connections)
-- [Community 162](Community_162.md) (4 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (36%)
-- INFERRED: 44 (64%)
+- EXTRACTED: 28 (80%)
+- INFERRED: 7 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

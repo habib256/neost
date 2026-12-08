@@ -1,6 +1,6 @@
 # Community 68
 
-> 76 nodes
+> 65 nodes
 
 ## Key Concepts
 
@@ -9,8 +9,6 @@
 - **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
 - **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
 - **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
-- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
 - **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
 - **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
 - **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
@@ -29,21 +27,23 @@
 - **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
 - **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
 - **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
-- *... and 51 more nodes in this community*
+- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (8 shared connections)
+- [Community 508](Community_508.md) (12 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
 - [Community 93](Community_93.md) (6 shared connections)
-- [Community 175](Community_175.md) (5 shared connections)
+- [Community 503](Community_503.md) (5 shared connections)
 - [Community 408](Community_408.md) (5 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 622](Community_622.md) (3 shared connections)
-- [Community 503](Community_503.md) (3 shared connections)
+- [Community 442](Community_442.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
 - [Community 482](Community_482.md) (3 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 304](Community_304.md) (2 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
 - [Community 587](Community_587.md) (2 shared connections)
 
 ## Source Files
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 210 (87%)
-- INFERRED: 31 (13%)
+- EXTRACTED: 201 (89%)
+- INFERRED: 25 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,27 +1,43 @@
 # Community 192
 
-> 6 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
-- **busHz** (1 connections) — `src/core/Pacing.hpp`
-- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
-- **label** (1 connections) — `src/core/Pacing.hpp`
-- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
-- **name** (1 connections) — `src/core/Pacing.hpp`
+- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (2 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 158
 
-> 29 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **compare()** (8 connections) — `tools/midi_compare.py`
 - **read_smf()** (8 connections) — `tools/midi_compare.py`
 - **read_log()** (7 connections) — `tools/midi_compare.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
 - **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
 - **main()** (5 connections) — `tools/midi_compare.py`
 - **to_smf()** (5 connections) — `tools/midi_compare.py`
@@ -29,15 +28,14 @@
 - **wr_vlq()** (2 connections) — `tools/midi_compare.py`
 - **.setUp()** (1 connections) — `tools/check_compare_titles.py`
 - **hatari()** (1 connections) — `tools/check_compare_titles.py`
-- *... and 4 more nodes in this community*
+- **chunk()** (1 connections) — `tools/check_compare_titles.py`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (6 shared connections)
+- [Community 26](Community_26.md) (8 shared connections)
 - [Community 3](Community_3.md) (4 shared connections)
 - [Community 149](Community_149.md) (3 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
 - [Community 288](Community_288.md) (2 shared connections)
 
 ## Source Files
@@ -47,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 67 (97%)
+- EXTRACTED: 63 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

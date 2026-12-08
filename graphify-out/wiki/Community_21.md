@@ -1,15 +1,10 @@
 # Community 21
 
-> 123 nodes
+> 106 nodes
 
 ## Key Concepts
 
 - **Config** (126 connections) — `src/gui/AppConfig.hpp`
-- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
-- **string** (4 connections)
-- **vector** (2 connections)
 - **array** (1 connections)
 - **time_t** (1 connections)
 - **acsi** (1 connections) — `src/gui/AppConfig.hpp`
@@ -29,19 +24,24 @@
 - **dongle** (1 connections) — `src/gui/AppConfig.hpp`
 - **driveSound** (1 connections) — `src/gui/AppConfig.hpp`
 - **ethernec** (1 connections) — `src/gui/AppConfig.hpp`
-- *... and 98 more nodes in this community*
+- **falconCpu** (1 connections) — `src/gui/AppConfig.hpp`
+- **falconCpuMhz** (1 connections) — `src/gui/AppConfig.hpp`
+- **falconMonitor** (1 connections) — `src/gui/AppConfig.hpp`
+- **falconNvram** (1 connections) — `src/gui/AppConfig.hpp`
+- **falconOutput** (1 connections) — `src/gui/AppConfig.hpp`
+- *... and 81 more nodes in this community*
 
 ## Relationships
 
-- [Community 373](Community_373.md) (10 shared connections)
-- [Community 11](Community_11.md) (3 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
+- [Community 373](Community_373.md) (8 shared connections)
+- [Community 224](Community_224.md) (5 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 190](Community_190.md) (1 shared connections)
+- [Community 11](Community_11.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 146 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 124 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,24 +1,28 @@
 # Community 604
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_state_replay()** (4 connections) — `tools/run_libretro.py`
-- **scripted()** (1 connections) — `tools/run_libretro.py`
-- **Un état repris rejoue à l'identique (exécution anticipée, retour arrière,…** (1 connections) — `tools/run_libretro.py`
+- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 63](Community_63.md) (2 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `extern/moira/Moira/FPU/FPU.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

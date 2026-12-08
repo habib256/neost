@@ -1,24 +1,26 @@
 # Community 611
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_touch_pointer()** (4 connections) — `tools/run_libretro.py`
-- **white()** (1 connections) — `tools/run_libretro.py`
-- **Option « Touch moves the GEM pointer » : un double tap sur l'icône du lecteur A…** (1 connections) — `tools/run_libretro.py`
+- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_REPLAY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_RETAINED** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_SPECULATIVE** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

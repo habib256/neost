@@ -1,59 +1,64 @@
 # Community 127
 
-> 36 nodes
+> 69 nodes
 
 ## Key Concepts
 
+- **os** (80 connections)
 - **run_os_judges.py** (28 connections) — `tools/run_os_judges.py`
-- **import_atari_legend.py** (16 connections) — `tools/import_atari_legend.py`
+- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
+- **midi_simplify.py** (13 connections) — `tools/midi_simplify.py`
 - **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **import_demozoo.py** (10 connections) — `tools/import_demozoo.py`
 - **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **main()** (7 connections) — `tools/import_atari_legend.py`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **random** (8 connections)
+- **build()** (7 connections) — `tools/midi_simplify.py`
+- **build_per_channel()** (7 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (7 connections) — `tools/midi_simplify.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
 - **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
-- **csv** (7 connections)
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **parse()** (6 connections) — `tools/midi_simplify.py`
 - **mint_tree()** (6 connections) — `tools/run_os_judges.py`
 - **rom()** (6 connections) — `tools/run_os_judges.py`
-- **gzip** (6 connections)
-- **make_catalogue()** (5 connections) — `tools/import_atari_legend.py`
-- **read_export()** (5 connections) — `tools/import_atari_legend.py`
+- **main()** (6 connections) — `tools/run_server_equiv.py`
+- **audit_citations.py** (6 connections) — `tools/audit_citations.py`
+- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
+- **build()** (5 connections) — `tools/make_blitter_programs.py`
 - **headless()** (5 connections) — `tools/run_os_judges.py`
 - **judge_mint()** (5 connections) — `tools/run_os_judges.py`
 - **launcher()** (5 connections) — `tools/run_os_judges.py`
-- **main()** (5 connections) — `tools/run_os_judges.py`
-- **media()** (5 connections) — `tools/run_os_judges.py`
-- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
-- **recognise()** (4 connections) — `tools/import_atari_legend.py`
-- **main()** (4 connections) — `tools/import_demozoo.py`
-- **read_export()** (4 connections) — `tools/import_demozoo.py`
-- **make_image()** (4 connections) — `tools/run_os_judges.py`
-- **prg()** (4 connections) — `tools/run_os_judges.py`
-- **words()** (4 connections) — `tools/run_os_judges.py`
-- *... and 11 more nodes in this community*
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (16 shared connections)
-- [Community 186](Community_186.md) (13 shared connections)
-- [Community 288](Community_288.md) (7 shared connections)
-- [Community 76](Community_76.md) (3 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 26](Community_26.md) (32 shared connections)
+- [Community 3](Community_3.md) (19 shared connections)
+- [Community 186](Community_186.md) (12 shared connections)
+- [Community 20](Community_20.md) (11 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 76](Community_76.md) (6 shared connections)
+- [Community 44](Community_44.md) (6 shared connections)
+- [Community 288](Community_288.md) (5 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 34](Community_34.md) (4 shared connections)
+- [Community 73](Community_73.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/import_atari_legend.py`
-- `tools/import_demozoo.py`
+- `tools/audit_citations.py`
+- `tools/drive_explore.py`
+- `tools/make_blitter_programs.py`
+- `tools/midi_simplify.py`
 - `tools/run_os_judges.py`
+- `tools/run_server_equiv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 123 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 253 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

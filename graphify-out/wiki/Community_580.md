@@ -1,24 +1,30 @@
 # Community 580
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_rumble_interface** (3 connections) — `src/libretro/libretro.h`
-- **retro_set_rumble_state_t** (1 connections)
-- **set_rumble_state** (1 connections) — `src/libretro/libretro.h`
+- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/mfp_pulse_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

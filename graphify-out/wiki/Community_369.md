@@ -1,37 +1,41 @@
 # Community 369
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **ChipWindows.cpp** (16 connections) — `src/gui/ChipWindows.cpp`
-- **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
-- **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
-- **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
-- **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
-- **Machine** (4 connections)
-- **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
-- **string** (2 connections)
-- **App** (2 connections)
+- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
+- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **string** (4 connections)
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
+- **env** (1 connections) — `src/util/ConfigPath.hpp`
+- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 75](Community_75.md) (3 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 - [Community 293](Community_293.md) (1 shared connections)
 - [Community 482](Community_482.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/ChipWindows.cpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

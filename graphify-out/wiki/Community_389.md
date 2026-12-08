@@ -1,33 +1,38 @@
 # Community 389
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
-- **scan()** (6 connections) — `tools/fix_short_reloc.py`
-- **bpb()** (4 connections) — `tools/fix_short_reloc.py`
-- **read_file()** (4 connections) — `tools/fix_short_reloc.py`
-- **next_cluster()** (3 connections) — `tools/fix_short_reloc.py`
-- **entries()** (2 connections) — `tools/fix_short_reloc.py`
-- **main()** (2 connections) — `tools/fix_short_reloc.py`
-- **Taille d'un cluster en octets, début de la racine, entrées de la racine, début…** (1 connections) — `tools/fix_short_reloc.py`
-- **Le contenu suivi jusqu'à size + 4 octets, pour voir ce qui suit la fin du…** (1 connections) — `tools/fix_short_reloc.py`
+- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
+- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
+- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/fix_short_reloc.py`
+- `tests/scc_mie_ius_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

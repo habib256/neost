@@ -1,38 +1,43 @@
 # Community 371
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **drawFloppyPage()** (12 connections) — `src/gui/MediaPages.cpp`
-- **string** (8 connections)
-- **findFloppyCompatibility()** (7 connections) — `src/gui/MediaPages.cpp`
-- **drawFloppyCompatibility()** (6 connections) — `src/gui/MediaPages.cpp`
-- **floppyProfileRom()** (6 connections) — `src/gui/MediaPages.cpp`
-- **floppySearchKey()** (5 connections) — `src/gui/MediaPages.cpp`
-- **IconButton()** (5 connections) — `src/gui/UiCommon.cpp`
-- **drawCartPage()** (4 connections) — `src/gui/MediaPages.cpp`
-- **matchingFloppyGames()** (4 connections) — `src/gui/MediaPages.cpp`
+- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
+- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
+- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **path** (8 connections)
+- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (8 shared connections)
-- [Community 175](Community_175.md) (8 shared connections)
-- [Community 91](Community_91.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 482](Community_482.md) (10 shared connections)
+- [Community 201](Community_201.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
-- `src/gui/UiCommon.cpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (71%)
-- INFERRED: 12 (29%)
+- EXTRACTED: 64 (86%)
+- INFERRED: 10 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

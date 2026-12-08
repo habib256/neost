@@ -1,6 +1,6 @@
 # Community 12
 
-> 225 nodes
+> 215 nodes
 
 ## Key Concepts
 
@@ -23,42 +23,44 @@
 - **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
 - **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
 - **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
 - **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
 - **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
 - **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
 - **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
 - **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- *... and 200 more nodes in this community*
+- *... and 190 more nodes in this community*
 
 ## Relationships
 
-- [Community 39](Community_39.md) (77 shared connections)
-- [Community 627](Community_627.md) (38 shared connections)
-- [Community 88](Community_88.md) (28 shared connections)
-- [Community 241](Community_241.md) (25 shared connections)
-- [Community 117](Community_117.md) (19 shared connections)
-- [Community 496](Community_496.md) (13 shared connections)
-- [Community 553](Community_553.md) (13 shared connections)
+- [Community 39](Community_39.md) (80 shared connections)
+- [Community 627](Community_627.md) (36 shared connections)
+- [Community 88](Community_88.md) (26 shared connections)
+- [Community 442](Community_442.md) (15 shared connections)
+- [Community 25](Community_25.md) (13 shared connections)
+- [Community 241](Community_241.md) (12 shared connections)
 - [Community 292](Community_292.md) (12 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 95](Community_95.md) (10 shared connections)
-- [Community 103](Community_103.md) (9 shared connections)
-- [Community 87](Community_87.md) (6 shared connections)
+- [Community 95](Community_95.md) (11 shared connections)
+- [Community 87](Community_87.md) (10 shared connections)
+- [Community 464](Community_464.md) (10 shared connections)
+- [Community 91](Community_91.md) (8 shared connections)
+- [Community 103](Community_103.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `TODO.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
 - `src/core/Bus.hpp`
+- `src/io/Acsi.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 694 (75%)
-- INFERRED: 234 (25%)
+- EXTRACTED: 672 (76%)
+- INFERRED: 216 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,56 +1,51 @@
 # Community 136
 
-> 34 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (5 connections) — `tools/run_falcon_demos.py`
-- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
-- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
-- **main()** (4 connections) — `tools/run_falcon_demos.py`
-- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
-- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
-- **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **Path** (2 connections)
-- **one()** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
-- **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
-- **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
-- **Démos de la scène sur le STE, le Falcon030 et le TT030 : lancement par le…** (1 connections) — `tools/run_falcon_demos.py`
-- *... and 9 more nodes in this community*
+- **Rig** (26 connections) — `tests/fdc_selection_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_selection_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_selection_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_selection_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_selection_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_selection_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **live** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_selection_logic.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (10 shared connections)
-- [Community 646](Community_646.md) (7 shared connections)
-- [Community 186](Community_186.md) (6 shared connections)
-- [Community 288](Community_288.md) (5 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_demos.py`
+- `tests/fdc_selection_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---
