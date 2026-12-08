@@ -3,6 +3,19 @@
 > **Archive.** Extrait de [`../RELEASE.md`](../RELEASE.md) le 2026-11-10 : dossiers « jour J » et notes
 > publiques des versions déjà publiées. La procédure en vigueur est dans `RELEASE.md`.
 
+## Dossier 0.7.2 — 2026-12-08
+
+Le tag annoté `0.7.2` pointe sur `9179064d`. Avant le tag : palier complet local vert
+(93 étapes, médias privés compris), porte CPU en accord sur 436 scénarios entre le cœur
+d'avant et d'après la mise à jour de Moira (`7b31c5fd` contre `6fe85982`), et les deux
+workflows `Tests` et `Artefacts (release)` en succès sur ce commit. Le cœur libretro macOS
+a demandé une relance : GitHub ne lui avait attribué aucun runner.
+[Exécution du workflow du tag](https://github.com/habib256/neost/actions/runs/48125213810)
+
+La version ajoute le Falcon030 à 68040 générique, expérimental, et durcit les analyseurs
+d'entrées externes. Le format des états passe à v89.
+[Notes de version](../release-notes/0.7.2.md)
+
 ## Dossier 0.7.0 — 2026-11-29
 
 Le tag annoté `0.7.0` pointe sur `67996e20`. Le palier complet local a validé
