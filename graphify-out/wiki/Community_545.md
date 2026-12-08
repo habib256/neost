@@ -1,28 +1,42 @@
 # Community 545
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **GlueLine** (6 connections) — `src/core/Shifter.hpp`
-- **borderMask** (1 connections) — `src/core/Shifter.hpp`
-- **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
-- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
+- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
+- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
+- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
+- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (1 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 178](Community_178.md) (1 shared connections)
+- [Community 224](Community_224.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `DEV.md`
+- `docs/HATARI_MAPPING.md`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 9 (41%)
+- INFERRED: 13 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,32 @@
 # Community 551
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **WatchSpec.hpp** (12 connections) — `src/core/WatchSpec.hpp`
-- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
-- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
-- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
-- **string_view** (3 connections)
-- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
-- **hi** (1 connections) — `src/core/WatchSpec.hpp`
-- **kind** (1 connections) — `src/core/WatchSpec.hpp`
-- **lo** (1 connections) — `src/core/WatchSpec.hpp`
-- **range** (1 connections) — `src/core/WatchSpec.hpp`
+- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
+- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 315](Community_315.md) (1 shared connections)
+- [Community 68](Community_68.md) (9 shared connections)
+- [Community 297](Community_297.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/WatchSpec.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

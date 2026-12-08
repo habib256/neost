@@ -123,7 +123,7 @@ def rd_vlq(b: bytes, i: int):
     raise ValueError("entier de longueur variable MIDI sur plus de quatre octets")
 
 
-def _read_smf_track(track: bytes, raw: list, tempos: list) -> None:
+def smf_track_events(track: bytes):
     j = tick = status = 0
     while j < len(track):
         dt, j = rd_vlq(track, j)
@@ -148,12 +148,14 @@ def _read_smf_track(track: bytes, raw: list, tempos: list) -> None:
             if kind == 0x2F:
                 if length != 0 or j != len(track):
                     raise ValueError("fin de piste MIDI invalide")
-                return
             if kind == 0x51:
                 tempo = int.from_bytes(track[start:start + 3], 'big')
                 if length < 3 or not tempo:
                     raise ValueError("tempo MIDI invalide")
-                tempos.append((tick, tempo))
+            if meta:
+                yield tick, bytes([0xFF, kind]) + wr_vlq(length) + track[start:j]
+            if kind == 0x2F:
+                return
             continue
         if first & 0x80:
             if first >= 0xF0:
@@ -166,16 +168,14 @@ def _read_smf_track(track: bytes, raw: list, tempos: list) -> None:
         fields = track[j:j + n]
         if len(fields) != n or any(v & 0x80 for v in fields):
             raise ValueError("données de canal MIDI invalides ou tronquées")
-        raw.append((tick, bytes([status]) + fields))
+        yield tick, bytes([status]) + fields
         j += n
     raise ValueError("fin de piste MIDI absente")
 
 
-def read_smf(path: str):
+def smf_tracks(data: bytes, path: str):
     # Standard MIDI-File Format Spec. 1.1, § 2 : formats 0/1 sur une ligne de
     # temps commune, pistes indépendantes en format 2, chunks bornés par leur en-tête.
-    with open(path, 'rb') as fh:
-        data = fh.read()
     if len(data) < 14 or data[:4] != b'MThd':
         raise ValueError(f"{path}: en-tête MThd absent ou tronqué")
     hlen, fmt, ntracks, div = struct.unpack_from('>IHHh', data, 4)
@@ -187,8 +187,8 @@ def read_smf(path: str):
         raise ValueError(f"{path}: nombre de pistes MIDI invalide")
     if div <= 0:
         raise ValueError(f"{path}: division MIDI nulle ou SMPTE non gérée")
-    raw, tempos, i = [], [], 8 + hlen
-    seen = 0
+    i = 8 + hlen
+    tracks = []
     while i < len(data):
         if i + 8 > len(data):
             raise ValueError(f"{path}: en-tête de chunk MIDI tronqué")
@@ -198,13 +198,26 @@ def read_smf(path: str):
         if i > len(data):
             raise ValueError(f"{path}: chunk MIDI tronqué ({kind!r})")
         if kind == b'MTrk':
-            seen += 1
-            try:
-                _read_smf_track(data[start:i], raw, tempos)
-            except ValueError as exc:
-                raise ValueError(f"{path}: piste {seen}: {exc}") from exc
-    if seen != ntracks:
-        raise ValueError(f"{path}: {ntracks} pistes MIDI déclarées, {seen} présentes")
+            tracks.append(data[start:i])
+    if len(tracks) != ntracks:
+        raise ValueError(f"{path}: {ntracks} pistes MIDI déclarées, {len(tracks)} présentes")
+    return div, tracks
+
+
+def read_smf(path: str):
+    with open(path, 'rb') as fh:
+        div, tracks = smf_tracks(fh.read(), path)
+    raw, tempos = [], []
+    for number, track in enumerate(tracks, 1):
+        try:
+            for tick, ev in smf_track_events(track):
+                if ev[:2] == b'\xff\x51':
+                    _, start = rd_vlq(ev, 2)
+                    tempos.append((tick, int.from_bytes(ev[start:start + 3], 'big')))
+                elif ev[0] != 0xff:
+                    raw.append((tick, ev))
+        except ValueError as exc:
+            raise ValueError(f"{path}: piste {number}: {exc}") from exc
     raw.sort(key=lambda event: event[0])
     # ticks → secondes, tempo par morceaux (défaut 120 bpm = 500 000 µs/noire)
     tempos.sort(key=lambda event: event[0])     # à tick égal, le dernier tempo de la piste prend effet

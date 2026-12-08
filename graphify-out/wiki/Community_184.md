@@ -1,60 +1,55 @@
 # Community 184
 
-> 32 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
-- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
-- **.parse()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **vector** (5 connections)
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
-- **crc16()** (3 connections) — `src/io/StxImage.cpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
-- **Sector** (3 connections)
-- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- *... and 7 more nodes in this community*
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **** (5 connections) — `src/core/YM2149.cpp`
+- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
+- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
+- **tonePeriod()** (2 connections) — `src/core/YM2149.cpp`
+- **array** (2 connections)
+- **vector** (2 connections)
+- **ENV_DOWN** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_GODOWN** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_GOUP** (1 connections) — `src/core/YM2149.cpp`
+- **ENV_UP** (1 connections) — `src/core/YM2149.cpp`
+- **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 117](Community_117.md) (14 shared connections)
-- [Community 464](Community_464.md) (9 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 542](Community_542.md) (3 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 297](Community_297.md) (2 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 28](Community_28.md) (21 shared connections)
+- [Community 553](Community_553.md) (8 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 243](Community_243.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 542](Community_542.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (76%)
-- INFERRED: 28 (24%)
+- EXTRACTED: 62 (84%)
+- INFERRED: 12 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

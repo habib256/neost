@@ -1,19 +1,12 @@
 # Community 162
 
-> 75 nodes
+> 67 nodes
 
 ## Key Concepts
 
 - **Videl** (143 connections) — `src/core/Videl.hpp`
-- **.write8()** (14 connections) — `src/core/Videl.hpp`
-- **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.divider()** (6 connections) — `src/core/Videl.hpp`
-- **.cyclesPerPixel()** (5 connections) — `src/core/Videl.hpp`
 - **.bpp()** (4 connections) — `src/core/Videl.hpp`
-- **.counter()** (4 connections) — `src/core/Videl.hpp`
-- **Videl::divider()** (4 connections) — `src/core/Videl.cpp`
 - **Videl::finishFrame()** (4 connections) — `src/core/Videl.cpp`
-- **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
 - **BorderChange** (3 connections) — `src/core/Videl.hpp`
 - **.liveLinesPerFrame()** (3 connections) — `src/core/Videl.hpp`
 - **.writeSt8260()** (3 connections) — `src/core/Videl.hpp`
@@ -29,33 +22,39 @@
 - **vector** (2 connections)
 - **.base()** (1 connections) — `src/core/Videl.hpp`
 - **.finishFrame()** (1 connections) — `src/core/Videl.hpp`
-- *... and 50 more nodes in this community*
+- **.activeLeft()** (1 connections) — `src/core/Videl.hpp`
+- **.activeTop()** (1 connections) — `src/core/Videl.hpp`
+- **.decodes()** (1 connections) — `src/core/Videl.hpp`
+- **.field()** (1 connections) — `src/core/Videl.hpp`
+- **array** (1 connections)
+- **size_t** (1 connections)
+- **baseHi_** (1 connections) — `src/core/Videl.hpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 183](Community_183.md) (41 shared connections)
-- [Community 155](Community_155.md) (31 shared connections)
-- [Community 140](Community_140.md) (6 shared connections)
-- [Community 301](Community_301.md) (6 shared connections)
+- [Community 183](Community_183.md) (34 shared connections)
+- [Community 155](Community_155.md) (25 shared connections)
+- [Community 270](Community_270.md) (10 shared connections)
+- [Community 140](Community_140.md) (7 shared connections)
 - [Community 357](Community_357.md) (5 shared connections)
+- [Community 350](Community_350.md) (4 shared connections)
 - [Community 316](Community_316.md) (2 shared connections)
-- [Community 270](Community_270.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 - [Community 624](Community_624.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
 - `src/core/Videl.cpp`
 - `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 150 (79%)
-- INFERRED: 41 (21%)
+- EXTRACTED: 144 (88%)
+- INFERRED: 19 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

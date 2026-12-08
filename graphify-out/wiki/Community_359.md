@@ -1,45 +1,37 @@
 # Community 359
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 136](Community_136.md) (7 shared connections)
-- [Community 168](Community_168.md) (5 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 243](Community_243.md) (3 shared connections)
-- [Community 409](Community_409.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (58%)
-- INFERRED: 20 (42%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,29 @@
 # Community 508
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Dac** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
-- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
+- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
+- **Command** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Free** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Status** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

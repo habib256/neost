@@ -1,6 +1,6 @@
 # Community 61
 
-> 37 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -13,12 +13,10 @@
 - **Bus** (3 connections)
 - **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
 - **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
-- **.SndRig()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setStart()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setEnd()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
 - **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **.counter()** (2 connections) — `tests/selftest_logic.cpp`
 - **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
 - **Mfp** (2 connections)
 - **initializer_list** (1 connections)
@@ -29,17 +27,20 @@
 - **DmaSound** (1 connections)
 - **Fdc** (1 connections)
 - **Ikbd** (1 connections)
-- *... and 12 more nodes in this community*
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/selftest_logic.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
 - [Community 653](Community_653.md) (4 shared connections)
-- [Community 627](Community_627.md) (4 shared connections)
+- [Community 243](Community_243.md) (4 shared connections)
 - [Community 13](Community_13.md) (4 shared connections)
-- [Community 243](Community_243.md) (3 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
+- [Community 627](Community_627.md) (4 shared connections)
 - [Community 230](Community_230.md) (2 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (84%)
-- INFERRED: 10 (16%)
+- EXTRACTED: 51 (86%)
+- INFERRED: 8 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,53 +1,38 @@
 # Community 319
 
-> 29 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
-- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
-- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
-- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
-- **string** (3 connections)
-- **vector** (3 connections)
-- **vector** (3 connections)
-- **string** (2 connections)
-- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
-- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
-- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
-- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
-- **src** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- *... and 4 more nodes in this community*
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
 
 ## Relationships
 
-- [Community 220](Community_220.md) (7 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 243](Community_243.md) (3 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiZones.hpp`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

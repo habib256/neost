@@ -1,60 +1,57 @@
 # Community 496
 
-> 56 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **loadContent()** (96 connections) — `src/libretro/neost_libretro.cpp`
 - **string** (50 connections)
 - **unpackArchive()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
 - **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
 - **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
 - **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
 - **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
 - **vector** (12 connections)
+- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
 - **lower()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **siblingDisks()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
+- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **contentHasHardDisk()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **isFloppyExt()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **embeddedTos()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **machineLabel()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 31 more nodes in this community*
+- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
+- **isArchiveExt()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 91](Community_91.md) (68 shared connections)
-- [Community 649](Community_649.md) (46 shared connections)
-- [Community 87](Community_87.md) (19 shared connections)
-- [Community 428](Community_428.md) (13 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 178](Community_178.md) (6 shared connections)
-- [Community 196](Community_196.md) (5 shared connections)
-- [Community 314](Community_314.md) (4 shared connections)
+- [Community 649](Community_649.md) (92 shared connections)
+- [Community 91](Community_91.md) (19 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 376](Community_376.md) (4 shared connections)
 - [Community 239](Community_239.md) (3 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 172](Community_172.md) (3 shared connections)
+- [Community 99](Community_99.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
+- `CHANGELOG.md`
 - `src/libretro/neost_libretro.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 313 (84%)
-- INFERRED: 58 (16%)
+- EXTRACTED: 247 (95%)
+- INFERRED: 13 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

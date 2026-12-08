@@ -1,62 +1,59 @@
 # Community 136
 
-> 36 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
-- **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
-- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.updateClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **Ikbd::Ikbd()** (3 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
-- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
-- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
-- **.dispatchCommand()** (2 connections) — `src/io/Ikbd.hpp`
-- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
-- *... and 11 more nodes in this community*
+- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (5 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (26 shared connections)
-- [Community 168](Community_168.md) (23 shared connections)
-- [Community 327](Community_327.md) (14 shared connections)
-- [Community 409](Community_409.md) (8 shared connections)
-- [Community 359](Community_359.md) (7 shared connections)
-- [Community 542](Community_542.md) (4 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 243](Community_243.md) (3 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 213](Community_213.md) (2 shared connections)
+- [Community 56](Community_56.md) (24 shared connections)
+- [Community 242](Community_242.md) (9 shared connections)
+- [Community 189](Community_189.md) (5 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 556](Community_556.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 542](Community_542.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `tests/ikbd_monitor_logic.cpp`
-- `tests/ikbd_response_logic.cpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 138 (85%)
-- INFERRED: 24 (15%)
+- EXTRACTED: 91 (73%)
+- INFERRED: 34 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

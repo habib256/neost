@@ -1,67 +1,62 @@
 # Community 175
 
-> 65 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **consumeMediaRequests()** (49 connections) — `src/gui/AppLoop.cpp`
 - **FloppyCompatibility** (28 connections) — `src/gui/MediaPages.hpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **drawOverlays()** (13 connections) — `src/gui/AppLoop.cpp`
-- **.changeCdRom()** (12 connections) — `src/io/Ncr5380.hpp`
 - **drawFloppyPage()** (12 connections) — `src/gui/MediaPages.cpp`
-- **string** (12 connections)
-- **.loadTos()** (9 connections) — `src/core/Bus.hpp`
-- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
 - **drawHardDiskPage()** (9 connections) — `src/gui/MediaPages.cpp`
-- **floppyProfileAffected()** (9 connections) — `src/gui/MediaPages.cpp`
-- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
 - **string** (8 connections)
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.mountedCartPath()** (7 connections) — `src/core/Bus.hpp`
-- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
-- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
-- **.loadCart()** (7 connections) — `src/core/Machine.hpp`
 - **findFloppyCompatibility()** (7 connections) — `src/gui/MediaPages.cpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
 - **.hasImage()** (6 connections) — `src/io/CdRom.hpp`
 - **.removalPrevented()** (6 connections) — `src/io/CdRom.hpp`
-- **.loadDisk()** (6 connections) — `src/core/Machine.hpp`
-- **.loadTos()** (6 connections) — `src/core/Machine.hpp`
 - **drawFloppyCompatibility()** (6 connections) — `src/gui/MediaPages.cpp`
-- *... and 40 more nodes in this community*
+- **floppyProfileRom()** (6 connections) — `src/gui/MediaPages.cpp`
+- **floppySearchKey()** (5 connections) — `src/gui/MediaPages.cpp`
+- **IconButton()** (5 connections) — `src/gui/UiCommon.cpp`
+- **drawCartPage()** (4 connections) — `src/gui/MediaPages.cpp`
+- **hardDiskDriveLetters()** (4 connections) — `src/gui/MediaPages.cpp`
+- **matchingFloppyGames()** (4 connections) — `src/gui/MediaPages.cpp`
+- **pathEntryRow()** (3 connections) — `src/gui/MediaPages.cpp`
+- **size_t** (1 connections)
+- **optional** (1 connections)
+- **size_t** (1 connections)
+- **crc** (1 connections) — `src/gui/MediaPages.hpp`
+- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
+- **faultPc** (1 connections) — `src/gui/MediaPages.hpp`
+- **filename** (1 connections) — `src/gui/MediaPages.hpp`
+- **minimumRam** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemCountry** (1 connections) — `src/gui/MediaPages.hpp`
+- **problemEmuTos** (1 connections) — `src/gui/MediaPages.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (19 shared connections)
-- [Community 550](Community_550.md) (16 shared connections)
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 214](Community_214.md) (14 shared connections)
-- [Community 622](Community_622.md) (13 shared connections)
-- [Community 172](Community_172.md) (11 shared connections)
-- [Community 64](Community_64.md) (10 shared connections)
-- [Community 548](Community_548.md) (7 shared connections)
-- [Community 53](Community_53.md) (5 shared connections)
-- [Community 91](Community_91.md) (4 shared connections)
+- [Community 293](Community_293.md) (11 shared connections)
+- [Community 87](Community_87.md) (6 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
 - [Community 503](Community_503.md) (4 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
+- [Community 53](Community_53.md) (3 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
 - `src/gui/MediaPages.cpp`
 - `src/gui/MediaPages.hpp`
 - `src/gui/UiCommon.cpp`
 - `src/io/CdRom.hpp`
-- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 123 (49%)
-- INFERRED: 128 (51%)
+- EXTRACTED: 63 (72%)
+- INFERRED: 25 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

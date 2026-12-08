@@ -1,41 +1,64 @@
 # Community 101
 
-> 8 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
-- **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
+- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **main()** (2 connections) — `tests/scc_auto_echo_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Scheduler** (2 connections)
+- **vector** (1 connections)
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 162](Community_162.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
+- [Community 18](Community_18.md) (11 shared connections)
+- [Community 272](Community_272.md) (10 shared connections)
+- [Community 553](Community_553.md) (6 shared connections)
+- [Community 627](Community_627.md) (6 shared connections)
+- [Community 243](Community_243.md) (5 shared connections)
+- [Community 402](Community_402.md) (4 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
+- [Community 303](Community_303.md) (2 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Dsp56001.hpp`
-- `src/io/Fdc.hpp`
+- `src/io/Scc.hpp`
+- `tests/scc_auto_echo_logic.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (72%)
-- INFERRED: 5 (28%)
+- EXTRACTED: 47 (53%)
+- INFERRED: 42 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

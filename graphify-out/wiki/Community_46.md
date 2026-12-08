@@ -1,6 +1,6 @@
 # Community 46
 
-> 57 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **make_hd_image.py** (23 connections) — `tools/make_hd_image.py`
 - **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
 - **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
 - **root_sector()** (11 connections) — `tools/make_hd_image.py`
 - **main()** (10 connections) — `tools/run_falcon_ide.py`
 - **scenarios()** (10 connections) — `tools/run_falcon_state.py`
@@ -20,8 +19,6 @@
 - **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
 - **probe_donor()** (6 connections) — `tools/make_hd_image.py`
 - **run()** (6 connections) — `tools/make_hd_image.py`
-- **main()** (6 connections) — `tools/run_tt_scsi.py`
-- **native_boot()** (6 connections) — `tools/run_tt_scsi.py`
 - **probed()** (5 connections) — `tools/run_falcon_ide.py`
 - **judge()** (5 connections) — `tools/run_falcon_state.py`
 - **main()** (5 connections) — `tools/run_falcon_state.py`
@@ -29,22 +26,24 @@
 - **run_batched()** (4 connections) — `tools/make_hd_image.py`
 - **word_sum()** (4 connections) — `tools/make_hd_image.py`
 - **swap_pairs()** (4 connections) — `tools/run_falcon_ide.py`
-- *... and 32 more nodes in this community*
+- **media_args()** (4 connections) — `tools/run_falcon_state.py`
+- **Scenario** (3 connections) — `tools/run_falcon_state.py`
+- **_cmd_str()** (3 connections) — `tools/make_hd_image.py`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (24 shared connections)
-- [Community 3](Community_3.md) (11 shared connections)
-- [Community 204](Community_204.md) (10 shared connections)
-- [Community 26](Community_26.md) (9 shared connections)
+- [Community 20](Community_20.md) (18 shared connections)
+- [Community 204](Community_204.md) (11 shared connections)
 - [Community 23](Community_23.md) (8 shared connections)
-- [Community 299](Community_299.md) (5 shared connections)
-- [Community 186](Community_186.md) (5 shared connections)
-- [Community 226](Community_226.md) (3 shared connections)
+- [Community 226](Community_226.md) (7 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 299](Community_299.md) (3 shared connections)
 - [Community 646](Community_646.md) (3 shared connections)
-- [Community 446](Community_446.md) (3 shared connections)
 - [Community 149](Community_149.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,11 +51,10 @@
 - `tools/run_falcon_ide.py`
 - `tools/run_falcon_scsi.py`
 - `tools/run_falcon_state.py`
-- `tools/run_tt_scsi.py`
 
 ## Audit Trail
 
-- EXTRACTED: 191 (100%)
+- EXTRACTED: 170 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

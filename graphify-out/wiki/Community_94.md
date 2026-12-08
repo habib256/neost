@@ -1,63 +1,75 @@
 # Community 94
 
-> 76 nodes
+> 121 nodes
 
 ## Key Concepts
 
+- **appInit()** (80 connections) — `src/gui/AppInit.cpp`
 - **Audio** (59 connections) — `src/audio/Audio.hpp`
+- **appShutdown()** (16 connections) — `src/gui/AppLoop.cpp`
 - **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
 - **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
-- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
+- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
+- **.parseCore()** (10 connections) — `src/core/Cpu68k.hpp`
+- **consumeMachineRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
+- **.setFastFdc()** (8 connections) — `src/io/Fdc.hpp`
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **.coreName()** (7 connections) — `src/core/Cpu68k.hpp`
+- **A9 — `main.cpp` passe de 5 100 lignes à 28 (2026-08-30)** (7 connections) — `CHANGELOG.md`
 - **.render()** (6 connections) — `src/audio/Audio.hpp`
+- **.setEnabled()** (6 connections) — `src/audio/DriveSound.hpp`
+- **.core()** (6 connections) — `src/core/Cpu68k.hpp`
 - **Audio::Audio()** (5 connections) — `src/audio/Audio.cpp`
+- **.masterVolume()** (5 connections) — `src/audio/Audio.hpp`
+- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
+- **.setMasterVolume()** (5 connections) — `src/audio/Audio.hpp`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
 - **.setDmaGate()** (4 connections) — `src/audio/Audio.hpp`
 - **.setFalconSource()** (4 connections) — `src/audio/Audio.hpp`
 - **.setGm()** (4 connections) — `src/audio/Audio.hpp`
-- **.setMt32()** (4 connections) — `src/audio/Audio.hpp`
-- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **GmSynth** (3 connections) — `src/audio/Audio.hpp`
-- **Mt32Synth** (3 connections) — `src/audio/Audio.hpp`
-- **function** (3 connections)
-- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
-- **DmaSound** (2 connections) — `src/audio/Audio.hpp`
-- **DriveSound** (2 connections) — `src/audio/Audio.hpp`
-- **YM2149** (2 connections) — `src/audio/Audio.hpp`
-- **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **Audio::stop()** (2 connections) — `src/audio/Audio.cpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (2 connections) — `src/audio/SampleRing.hpp`
-- *... and 51 more nodes in this community*
+- **.setMixGains()** (4 connections) — `src/audio/Audio.hpp`
+- *... and 96 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (10 shared connections)
-- [Community 622](Community_622.md) (10 shared connections)
-- [Community 62](Community_62.md) (5 shared connections)
-- [Community 442](Community_442.md) (4 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 214](Community_214.md) (39 shared connections)
+- [Community 550](Community_550.md) (19 shared connections)
+- [Community 87](Community_87.md) (16 shared connections)
+- [Community 62](Community_62.md) (12 shared connections)
+- [Community 27](Community_27.md) (9 shared connections)
+- [Community 318](Community_318.md) (5 shared connections)
+- [Community 193](Community_193.md) (5 shared connections)
+- [Community 503](Community_503.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 373](Community_373.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `packaging/raspberry/README.md`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
+- `src/audio/DriveSound.hpp`
 - `src/audio/SampleRing.hpp`
 - `src/core/AudioMix.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Pacing.hpp`
+- `src/gui/App.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/HeatMapHarness.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/main.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 110 (87%)
-- INFERRED: 17 (13%)
+- EXTRACTED: 173 (55%)
+- INFERRED: 143 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---
