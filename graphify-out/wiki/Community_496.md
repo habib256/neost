@@ -1,6 +1,6 @@
 # Community 496
 
-> 75 nodes
+> 69 nodes
 
 ## Key Concepts
 
@@ -28,33 +28,33 @@
 - **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 50 more nodes in this community*
+- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 649](Community_649.md) (78 shared connections)
-- [Community 91](Community_91.md) (30 shared connections)
-- [Community 87](Community_87.md) (22 shared connections)
-- [Community 636](Community_636.md) (16 shared connections)
-- [Community 54](Community_54.md) (15 shared connections)
-- [Community 262](Community_262.md) (15 shared connections)
-- [Community 10](Community_10.md) (13 shared connections)
-- [Community 14](Community_14.md) (9 shared connections)
-- [Community 196](Community_196.md) (8 shared connections)
-- [Community 503](Community_503.md) (7 shared connections)
-- [Community 172](Community_172.md) (6 shared connections)
-- [Community 17](Community_17.md) (4 shared connections)
+- [Community 649](Community_649.md) (76 shared connections)
+- [Community 91](Community_91.md) (33 shared connections)
+- [Community 87](Community_87.md) (28 shared connections)
+- [Community 214](Community_214.md) (17 shared connections)
+- [Community 262](Community_262.md) (16 shared connections)
+- [Community 54](Community_54.md) (14 shared connections)
+- [Community 636](Community_636.md) (14 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 38](Community_38.md) (8 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 103](Community_103.md) (4 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
 - `src/libretro/neost_libretro.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 411 (82%)
-- INFERRED: 92 (18%)
+- EXTRACTED: 387 (81%)
+- INFERRED: 92 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

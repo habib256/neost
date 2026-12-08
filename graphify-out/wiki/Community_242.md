@@ -1,44 +1,36 @@
 # Community 242
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
-- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
-- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **function** (3 connections)
-- **Scc** (3 connections)
-- **ring_** (3 connections) — `src/net/HayesModem.cpp`
-- **ch_** (1 connections) — `src/net/HayesModem.cpp`
+- **Dossiers des releases passées (archive)** (7 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Le JOUR J 0.6.1 — dossier de la release précédente (préparé le 2026-09-01)** (6 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Ce que la 0.6.1 emporte, déjà dans `main`** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Le JOUR J 0.6.2 — dossier préparé le 2026-10-20** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Dossier 0.6.3 — préparé le 2026-11-10** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Dossier 0.6.4 — 2026-11-11** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Dossier 0.6.5 — 2026-11-13** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Dossier 0.7.0 — 2026-11-29** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **✅ Fait le 2026-09-02 — le dernier blocage est soldé** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Le numéro : `0.6.1`** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Les trois pas qu'on saute, dans l'ordre** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
 
 ## Relationships
 
-- [Community 69](Community_69.md) (9 shared connections)
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 56](Community_56.md) (3 shared connections)
-- [Community 313](Community_313.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
+- `docs/archive/RELEASES_PASSEES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (78%)
-- INFERRED: 9 (22%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

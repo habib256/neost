@@ -1,30 +1,34 @@
 # Community 460
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- **present** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 140](Community_140.md) (9 shared connections)
+- [Community 117](Community_117.md) (7 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_deleted_track_logic.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (76%)
+- INFERRED: 8 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

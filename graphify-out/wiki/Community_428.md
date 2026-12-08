@@ -1,30 +1,48 @@
 # Community 428
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
-- **focus** (1 connections) — `src/core/HeatMapView.hpp`
-- **moved** (1 connections) — `src/core/HeatMapView.hpp`
-- **row** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **tick** (1 connections) — `src/core/HeatMapView.hpp`
-- **y** (1 connections) — `src/core/HeatMapView.hpp`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
+- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
+- **Questions du 68000** (4 connections) — `TODO.md`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **9. 🔁 Validation du port et questions du 68000** (3 connections) — `TODO.md`
+- **2026-11-30 — Moira amont : `67e7a468` → `57a7035f`** (2 connections) — `CHANGELOG.md`
+- **Dette de l'adaptateur CPU** (2 connections) — `TODO.md`
+- **runtime_error** (1 connections)
+- **Ce que la porte ne couvre pas, à rejouer à part** (1 connections) — `docs/CPU_SWAP_GATE.md`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (61%)
+- INFERRED: 9 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

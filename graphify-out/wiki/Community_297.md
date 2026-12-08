@@ -1,37 +1,38 @@
 # Community 297
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
-- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
-- **run_server()** (4 connections) — `tools/run_server_equiv.py`
-- **check()** (2 connections) — `tools/run_server_equiv.py`
-- **md5()** (2 connections) — `tools/run_server_equiv.py`
-- **Exception** (1 connections)
-- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
-- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
-- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 627](Community_627.md) (3 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_server_equiv.py`
+- `tests/scc_echo_brg_config_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

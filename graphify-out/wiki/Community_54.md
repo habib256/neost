@@ -1,22 +1,17 @@
 # Community 54
 
-> 30 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
 - **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **size_t** (10 connections)
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
 - **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
 - **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.falconAudioIn()** (6 connections) — `src/core/Machine.hpp`
-- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
+- **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
 - **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
@@ -29,35 +24,36 @@
 - **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 5 more nodes in this community*
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (15 shared connections)
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 649](Community_649.md) (10 shared connections)
-- [Community 503](Community_503.md) (8 shared connections)
-- [Community 91](Community_91.md) (6 shared connections)
-- [Community 53](Community_53.md) (3 shared connections)
-- [Community 64](Community_64.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
+- [Community 496](Community_496.md) (14 shared connections)
+- [Community 649](Community_649.md) (11 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 91](Community_91.md) (5 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
 - [Community 239](Community_239.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
 - [Community 38](Community_38.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Ncr5380.hpp`
+- `src/core/MachineType.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (68%)
-- INFERRED: 37 (32%)
+- EXTRACTED: 64 (79%)
+- INFERRED: 17 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

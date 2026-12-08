@@ -1,44 +1,64 @@
 # Community 136
 
-> 7 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
-- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
-- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
-- **function** (2 connections)
-- **unique_ptr** (2 connections)
+- **runKioskMenu()** (20 connections) — `src/gui/AppLoop.cpp`
+- **.mountedPath()** (18 connections) — `src/io/Fdc.hpp`
+- **KioskNav** (16 connections) — `src/gui/AppLoop.cpp`
+- **kioskScanDisks()** (10 connections) — `src/gui/KioskMenu.cpp`
+- **kioskPageList()** (9 connections) — `src/gui/AppLoop.cpp`
+- **kioskPageRomDirs()** (9 connections) — `src/gui/AppLoop.cpp`
+- **joyResolveRoles()** (9 connections) — `src/gui/JoyMap.cpp`
+- **kioskPageBrowse()** (8 connections) — `src/gui/AppLoop.cpp`
+- **kioskPageJoy()** (7 connections) — `src/gui/AppLoop.cpp`
+- **JoyMap.cpp** (7 connections) — `src/gui/JoyMap.cpp`
+- **joymapSerialize()** (6 connections) — `src/gui/JoyMap.cpp`
+- **drawKioskDiskMenu()** (6 connections) — `src/gui/KioskMenu.cpp`
+- **joyGuid()** (5 connections) — `src/gui/JoyMap.cpp`
+- **joymapParse()** (5 connections) — `src/gui/JoyMap.cpp`
+- **kioskScanBrowse()** (5 connections) — `src/gui/KioskMenu.cpp`
+- **App** (5 connections)
+- **kioskPageQuit()** (4 connections) — `src/gui/AppLoop.cpp`
+- **kioskPruneRomDirs()** (4 connections) — `src/gui/KioskMenu.cpp`
+- **FPU transcendantes bit-exact, suite Hatari rejouée, nouveaux étalons et sondes (2026-10-20)** (4 connections) — `CHANGELOG.md`
+- **kioskComputeShortcuts()** (3 connections) — `src/gui/KioskMenu.cpp`
+- **string** (3 connections)
+- **string** (3 connections)
+- **App** (3 connections)
+- **.sin()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Paquet Android : premier APK qui tourne (2026-08-11)** (2 connections) — `CHANGELOG.md`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 242](Community_242.md) (2 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 214](Community_214.md) (27 shared connections)
+- [Community 550](Community_550.md) (15 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 91](Community_91.md) (3 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 158](Community_158.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `CHANGELOG.md`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `src/gui/AppLoop.cpp`
+- `src/gui/JoyMap.cpp`
+- `src/gui/KioskMenu.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (45%)
-- INFERRED: 17 (55%)
+- EXTRACTED: 69 (56%)
+- INFERRED: 54 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

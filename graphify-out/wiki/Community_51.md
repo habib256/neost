@@ -1,56 +1,53 @@
 # Community 51
 
-> 43 nodes
+> 125 nodes
 
 ## Key Concepts
 
+- **cstdio** (282 connections)
+- **vector** (238 connections)
 - **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
-- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
+- **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
+- **Ikbd.hpp** (31 connections) — `src/io/Ikbd.hpp`
+- **utility** (27 connections)
+- **MidiAcia.hpp** (21 connections) — `src/io/MidiAcia.hpp`
 - **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
 - **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
 - **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **StxImage.hpp** (15 connections) — `src/io/StxImage.hpp`
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **InputMap.hpp** (17 connections) — `src/libretro/InputMap.hpp`
+- **initializer_list** (15 connections)
 - **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **optional** (9 connections)
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **MMU.h** (8 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **MMU030.h** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
-- **cassert** (7 connections)
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **MMU040.h** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- **MoiraMacros.h** (5 connections) — `extern/moira/Moira/MoiraMacros.h`
-- **stdexcept** (5 connections)
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- *... and 18 more nodes in this community*
+- **ikbd_monitor_logic.cpp** (12 connections) — `tests/ikbd_monitor_logic.cpp`
+- **ikbd_keycode_logic.cpp** (12 connections) — `tests/ikbd_keycode_logic.cpp`
+- **FloppyCatalog.hpp** (11 connections) — `src/io/FloppyCatalog.hpp`
+- **ikbd_sci_framing_logic.cpp** (10 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **ikbd_response_logic.cpp** (10 connections) — `tests/ikbd_response_logic.cpp`
+- **rtc_long_phase_logic.cpp** (9 connections) — `tests/rtc_long_phase_logic.cpp`
+- **ikbd_output_capacity_logic.cpp** (9 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **moira_bare_bench.cpp** (9 connections) — `tools/moira_bare_bench.cpp`
+- **selftest_scc.cpp** (9 connections) — `tests/selftest_scc.cpp`
+- **CdImage.hpp** (9 connections) — `src/io/CdImage.hpp`
+- **limits** (9 connections)
+- **psg_reset_logic.cpp** (8 connections) — `tests/psg_reset_logic.cpp`
+- *... and 100 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (27 shared connections)
-- [Community 284](Community_284.md) (22 shared connections)
+- [Community 553](Community_553.md) (155 shared connections)
+- [Community 550](Community_550.md) (101 shared connections)
+- [Community 627](Community_627.md) (95 shared connections)
+- [Community 293](Community_293.md) (52 shared connections)
+- [Community 542](Community_542.md) (28 shared connections)
 - [Community 16](Community_16.md) (19 shared connections)
-- [Community 134](Community_134.md) (15 shared connections)
-- [Community 550](Community_550.md) (15 shared connections)
-- [Community 370](Community_370.md) (11 shared connections)
-- [Community 391](Community_391.md) (7 shared connections)
-- [Community 293](Community_293.md) (6 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 117](Community_117.md) (4 shared connections)
-- [Community 228](Community_228.md) (4 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
+- [Community 134](Community_134.md) (17 shared connections)
+- [Community 47](Community_47.md) (16 shared connections)
+- [Community 475](Community_475.md) (11 shared connections)
+- [Community 284](Community_284.md) (10 shared connections)
+- [Community 370](Community_370.md) (10 shared connections)
+- [Community 334](Community_334.md) (10 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU.h`
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/MMU/MMU040.h`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraConfig.h`
@@ -61,14 +58,21 @@
 - `extern/moira/Moira/MoiraDebugger.h`
 - `extern/moira/Moira/MoiraMacros.h`
 - `extern/moira/Moira/MoiraSerialization.h`
-- `src/io/StxImage.hpp`
-- `tests/stx_absent_track_logic.cpp`
-- `tests/stx_writetrack_test.cpp`
+- `src/io/CdImage.hpp`
+- `src/io/FloppyCatalog.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Scc.hpp`
+- `src/libretro/InputMap.hpp`
+- `src/util/Log.cpp`
+- `tests/acia_odd_byte_logic.cpp`
+- `tests/dmasound_mmio_state_logic.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 235 (98%)
-- INFERRED: 5 (2%)
+- EXTRACTED: 1068 (100%)
+- INFERRED: 3 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

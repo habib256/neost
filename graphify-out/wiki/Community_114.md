@@ -1,54 +1,70 @@
 # Community 114
 
-> 19 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
-- **windows** (5 connections)
-- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **7zWindows.h** (2 connections) — `extern/lzma/7zWindows.h`
-- **emscripten** (2 connections)
-- **Module** (1 connections)
-- **neost_jspi_park** (1 connections)
-- **neost_jspi_release** (1 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **.onSerialEvent()** (28 connections) — `src/io/Scc.hpp`
+- **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
+- **.receiveByte()** (18 connections) — `src/io/Scc.hpp`
+- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
+- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
+- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
+- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
+- **.serialize()** (13 connections) — `src/io/Scc.hpp`
+- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
+- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
+- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
+- **.serialPeriod()** (11 connections) — `src/io/Scc.hpp`
+- **.receiveAllowed()** (10 connections) — `src/io/Scc.hpp`
+- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
+- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
+- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
+- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
+- **.serialWriteByte()** (6 connections) — `src/io/Scc.hpp`
+- **.startRxFrame()** (6 connections) — `src/io/Scc.hpp`
+- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 59](Community_59.md) (9 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 263](Community_263.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
+- [Community 402](Community_402.md) (75 shared connections)
+- [Community 627](Community_627.md) (26 shared connections)
+- [Community 475](Community_475.md) (19 shared connections)
+- [Community 51](Community_51.md) (10 shared connections)
+- [Community 243](Community_243.md) (8 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 297](Community_297.md) (2 shared connections)
+- [Community 303](Community_303.md) (2 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zWindows.h`
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Scc.hpp`
+- `tests/scc_auto_echo_logic.cpp`
+- `tests/scc_break_status_logic.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
+- `tests/scc_eom_reset_logic.cpp`
+- `tests/scc_ext_status_logic.cpp`
+- `tests/scc_rx_parity_logic.cpp`
+- `tests/scc_rx_stop_logic.cpp`
+- `tests/scc_serial_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 79 (32%)
+- INFERRED: 165 (68%)
 - AMBIGUOUS: 0 (0%)
 
 ---

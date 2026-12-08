@@ -1,24 +1,27 @@
 # Community 625
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_get_proc_address_interface** (3 connections) — `src/libretro/libretro.h`
-- **retro_get_proc_address_t** (1 connections)
-- **get_proc_address** (1 connections) — `src/libretro/libretro.h`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
+- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
+- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

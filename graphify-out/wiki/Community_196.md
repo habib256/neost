@@ -1,70 +1,45 @@
 # Community 196
 
-> 27 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
-- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
-- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
-- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
-- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
-- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
-- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
-- **applyPointer()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.peek16()** (7 connections) — `src/core/Bus.hpp`
-- **.desktopLineABase_()** (6 connections) — `src/core/Machine.hpp`
-- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
-- **.setMediaPathResolver()** (6 connections) — `src/io/Fdc.hpp`
-- **.setForceWriteProtect()** (5 connections) — `src/io/Fdc.hpp`
-- **Cœur libretro** (5 connections) — `TODO.md`
-- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
-- **.mmuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
-- **.floppyCommandActive()** (4 connections) — `src/io/Fdc.hpp`
-- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
-- **.voidWrites()** (3 connections) — `src/core/Bus.hpp`
-- **.setAcsiOverlayOrigin()** (3 connections) — `src/io/Fdc.hpp`
-- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
-- **2026-11-26 — Libretro : le disque dur dans l'état** (3 connections) — `CHANGELOG.md`
-- **2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders** (3 connections) — `CHANGELOG.md`
-- **.setWriteOverlay()** (2 connections) — `src/io/FalconIde.hpp`
-- **.desktopMouseReady()** (2 connections) — `src/io/Ikbd.hpp`
-- *... and 2 more nodes in this community*
+- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
+- **main()** (8 connections) — `tools/run_glue_sweep.py`
+- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
+- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
+- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
+- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
+- **one()** (4 connections) — `tools/run_glue_sweep.py`
+- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
+- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
+- **compare()** (2 connections) — `tools/run_glue_sweep.py`
+- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
+- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
+- **Path** (1 connections)
+- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
+- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
+- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (8 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 103](Community_103.md) (6 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 318](Community_318.md) (4 shared connections)
-- [Community 636](Community_636.md) (4 shared connections)
-- [Community 649](Community_649.md) (4 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
+- [Community 226](Community_226.md) (6 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `docs/LIBRETRO.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ikbd.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tools/probe_vroom_intro_glue.py`
+- `tools/run_glue_sweep.py`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (38%)
-- INFERRED: 73 (62%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

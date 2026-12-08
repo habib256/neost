@@ -1,46 +1,38 @@
 # Community 303
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
-- **string** (4 connections)
-- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
-- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
-- **size_t** (1 connections)
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
 - **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 627](Community_627.md) (3 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `src/android/AndroidMenu.cpp`
-- `src/io/MediaScan.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (62%)
-- INFERRED: 12 (38%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

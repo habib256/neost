@@ -166,6 +166,8 @@ FAST = [
     # Disquette livrée dans TOUS les paquets : elle avait été écrasée par un test
     # d'écriture secteur et n'était plus lisible sous TOS (issue #38), sans qu'aucun
     # palier ne relise jamais cette image.
+    ("Import des catalogues de disquettes TOSEC et No-Intro",
+     [sys.executable, str(TOOLS / "check_floppy_dats.py")]),
     ("Contrôle structurel FAT12 (cas limites)",
      [sys.executable, str(TOOLS / "check_fat12_structure.py")]),
     ("Disquette livrée (disks/diskA.st : FAT12 valide, conforme au générateur)",

@@ -1,78 +1,73 @@
 # Community 653
 
-> 114 nodes
+> 75 nodes
 
 ## Key Concepts
 
-- **main()** (242 connections) — `tests/selftest_logic.cpp`
 - **selftest_logic.cpp** (121 connections) — `tests/selftest_logic.cpp`
 - **checkBool()** (50 connections) — `tests/selftest_logic.cpp`
+- **.run()** (33 connections) — `src/core/Cpu68k.hpp`
 - **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
-- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
+- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
 - **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
 - **checkInt()** (20 connections) — `tests/selftest_logic.cpp`
-- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
-- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
+- **.read32()** (17 connections) — `src/core/Bus.hpp`
 - **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
-- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
-- **testAciaResetHoldsTx()** (12 connections) — `tests/selftest_logic.cpp`
-- **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
+- **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
 - **testYmDacContinuity()** (11 connections) — `tests/selftest_logic.cpp`
 - **testYmEventDomain()** (11 connections) — `tests/selftest_logic.cpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **testCdRom()** (10 connections) — `tests/cdrom_logic.cpp`
-- *... and 89 more nodes in this community*
+- **.setBreakpoint()** (10 connections) — `src/core/Cpu68k.hpp`
+- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
+- **testTtCiin()** (10 connections) — `tests/tt_ciin_logic.cpp`
+- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
+- **testArchives()** (7 connections) — `tests/selftest_logic.cpp`
+- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
+- **.step()** (6 connections) — `tests/blitter_rmw_logic.cpp`
+- **.setCycleClock()** (6 connections) — `src/core/YM2149.hpp`
+- **testPsgOddWrite()** (6 connections) — `tests/psg_odd_write_logic.cpp`
+- **testArchiveDisks()** (6 connections) — `tests/selftest_logic.cpp`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 627](Community_627.md) (108 shared connections)
-- [Community 553](Community_553.md) (36 shared connections)
-- [Community 550](Community_550.md) (34 shared connections)
-- [Community 464](Community_464.md) (25 shared connections)
-- [Community 353](Community_353.md) (22 shared connections)
-- [Community 293](Community_293.md) (22 shared connections)
-- [Community 292](Community_292.md) (16 shared connections)
-- [Community 93](Community_93.md) (15 shared connections)
-- [Community 243](Community_243.md) (14 shared connections)
-- [Community 373](Community_373.md) (14 shared connections)
-- [Community 402](Community_402.md) (13 shared connections)
-- [Community 230](Community_230.md) (12 shared connections)
+- [Community 627](Community_627.md) (62 shared connections)
+- [Community 550](Community_550.md) (27 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 553](Community_553.md) (17 shared connections)
+- [Community 230](Community_230.md) (16 shared connections)
+- [Community 87](Community_87.md) (16 shared connections)
+- [Community 10](Community_10.md) (14 shared connections)
+- [Community 296](Community_296.md) (12 shared connections)
+- [Community 373](Community_373.md) (12 shared connections)
+- [Community 243](Community_243.md) (7 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 332](Community_332.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
-- `src/core/Machine.cpp`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
 - `src/core/YM2149.hpp`
 - `src/gui/KioskMenu.hpp`
-- `src/io/Rtc.hpp`
-- `src/io/TtRtc.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/falcon_ide_logic.cpp`
-- `tests/falcon_nvram_logic.cpp`
-- `tests/ikbd_clock_rate_logic.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
-- `tests/libretro_frontier_logic.cpp`
-- `tests/machine_mfp_tx_logic.cpp`
-- `tests/machine_midi_logic.cpp`
-- `tests/mfp_mode_change_logic.cpp`
-- `tests/mfp_pulse_logic.cpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
+- `src/gui/NavRepeat.hpp`
+- `src/gui/StKeysSymbolic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/psg_odd_write_logic.cpp`
+- `tests/selftest_logic.cpp`
+- `tests/tt_ciin_logic.cpp`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 431 (53%)
-- INFERRED: 384 (47%)
+- EXTRACTED: 323 (64%)
+- INFERRED: 183 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

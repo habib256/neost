@@ -1,11 +1,10 @@
 # Community 394
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
 - **Rig** (9 connections) — `tests/dmasound_microwire_byte_logic.cpp`
-- **.Rig()** (5 connections) — `tests/dmasound_microwire_byte_logic.cpp`
 - **Bus** (1 connections)
 - **DmaSound** (1 connections)
 - **Scheduler** (1 connections)
@@ -16,10 +15,8 @@
 
 ## Relationships
 
-- [Community 243](Community_243.md) (2 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
 
 ## Source Files
 
@@ -27,8 +24,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (69%)
-- INFERRED: 4 (31%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

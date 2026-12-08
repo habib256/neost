@@ -1,24 +1,25 @@
 # Community 628
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_vfs_interface_info** (3 connections) — `src/libretro/libretro.h`
-- **iface** (1 connections) — `src/libretro/libretro.h`
-- **required_interface_version** (1 connections) — `src/libretro/libretro.h`
+- **Direction** (4 connections) — `src/io/Ncr5380.hpp`
+- **None** (1 connections) — `src/io/Ncr5380.hpp`
+- **Receive** (1 connections) — `src/io/Ncr5380.hpp`
+- **Send** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
