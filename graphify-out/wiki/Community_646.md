@@ -1,6 +1,6 @@
 # Community 646
 
-> 143 nodes
+> 150 nodes
 
 ## Key Concepts
 
@@ -8,9 +8,11 @@
 - **core()** (118 connections) — `tools/run_libretro.py`
 - **_cheat()** (6 connections) — `tools/run_libretro.py`
 - **bconout_midi()** (5 connections) — `tools/run_libretro.py`
+- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
 - **case_cheats()** (5 connections) — `tools/run_libretro.py`
 - **case_cheats_unload()** (5 connections) — `tools/run_libretro.py`
 - **case_ctr_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_disk_control_state()** (5 connections) — `tools/run_libretro.py`
 - **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
 - **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
 - **case_midi_out()** (5 connections) — `tools/run_libretro.py`
@@ -27,24 +29,22 @@
 - **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
 - **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
 - **case_osd_errors_only()** (4 connections) — `tools/run_libretro.py`
-- **case_playlist_edit()** (4 connections) — `tools/run_libretro.py`
-- **case_playlist_empty_slot()** (4 connections) — `tools/run_libretro.py`
-- *... and 118 more nodes in this community*
+- *... and 125 more nodes in this community*
 
 ## Relationships
 
-- [Community 589](Community_589.md) (61 shared connections)
-- [Community 24](Community_24.md) (28 shared connections)
-- [Community 101](Community_101.md) (24 shared connections)
+- [Community 589](Community_589.md) (62 shared connections)
+- [Community 24](Community_24.md) (30 shared connections)
+- [Community 101](Community_101.md) (22 shared connections)
 - [Community 129](Community_129.md) (22 shared connections)
+- [Community 80](Community_80.md) (13 shared connections)
 - [Community 303](Community_303.md) (12 shared connections)
-- [Community 69](Community_69.md) (11 shared connections)
-- [Community 80](Community_80.md) (10 shared connections)
-- [Community 233](Community_233.md) (9 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 212](Community_212.md) (5 shared connections)
+- [Community 233](Community_233.md) (10 shared connections)
+- [Community 69](Community_69.md) (10 shared connections)
+- [Community 36](Community_36.md) (5 shared connections)
 - [Community 495](Community_495.md) (5 shared connections)
 - [Community 537](Community_537.md) (4 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 435 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 442 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

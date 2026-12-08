@@ -1,69 +1,71 @@
 # Community 142
 
-> 31 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
-- **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
-- **.fifoRefill()** (7 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (7 connections) — `src/core/DmaSound.hpp`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.liveCounter()** (6 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (6 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
-- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **.resbReset()** (5 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (5 connections) — `src/core/DmaSound.hpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
-- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
-- **.onHbl()** (4 connections) — `src/core/DmaSound.hpp`
-- **.reset()** (4 connections) — `src/io/Mfp.hpp`
-- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
-- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
-- **.fifoSetStereo()** (3 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::fifoPull()** (3 connections) — `src/core/DmaSound.cpp`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 6 more nodes in this community*
+- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **Ikbd.hpp** (17 connections) — `src/io/Ikbd.hpp`
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
+- **cassert** (7 connections)
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **MoiraMacros.h** (5 connections) — `extern/moira/Moira/MoiraMacros.h`
+- **stdexcept** (5 connections)
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **type_traits** (4 connections)
+- **Mfp** (3 connections) — `src/io/Ikbd.hpp`
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
+- **MoiraCore68000.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68000.cpp`
+- **MoiraCore68010.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68010.cpp`
+- **MoiraCore68020.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68020.cpp`
+- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (18 shared connections)
-- [Community 71](Community_71.md) (11 shared connections)
-- [Community 146](Community_146.md) (10 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 447](Community_447.md) (5 shared connections)
-- [Community 174](Community_174.md) (4 shared connections)
-- [Community 371](Community_371.md) (4 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 16](Community_16.md) (21 shared connections)
+- [Community 460](Community_460.md) (20 shared connections)
+- [Community 134](Community_134.md) (15 shared connections)
+- [Community 284](Community_284.md) (11 shared connections)
+- [Community 550](Community_550.md) (10 shared connections)
+- [Community 112](Community_112.md) (9 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
+- [Community 701](Community_701.md) (6 shared connections)
+- [Community 115](Community_115.md) (4 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
-- `docs/STCPU_BENCH.md`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Mfp.hpp`
-- `tests/selftest_logic.cpp`
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraConfig.h`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
+- `extern/moira/Moira/MoiraDebugger.h`
+- `extern/moira/Moira/MoiraMacros.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (44%)
-- INFERRED: 70 (56%)
+- EXTRACTED: 170 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

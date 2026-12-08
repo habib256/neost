@@ -11,44 +11,46 @@
 - **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
 - **stat** (7 connections) — `src/libretro/libretro.h`
 - **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
-- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
-- **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
+- **DWORD** (6 connections) — `extern/lzma/7zTypes.h`
 - **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
 - **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
 - **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
 - **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
-- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
 - **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
+- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
 - **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
 - **closedir** (4 connections) — `src/libretro/libretro.h`
 - **opendir** (4 connections) — `src/libretro/libretro.h`
 - **readdir** (4 connections) — `src/libretro/libretro.h`
-- **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
 - *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 111](Community_111.md) (27 shared connections)
+- [Community 111](Community_111.md) (28 shared connections)
 - [Community 17](Community_17.md) (12 shared connections)
-- [Community 482](Community_482.md) (5 shared connections)
+- [Community 482](Community_482.md) (6 shared connections)
+- [Community 401](Community_401.md) (4 shared connections)
 - [Community 211](Community_211.md) (4 shared connections)
-- [Community 401](Community_401.md) (3 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 470](Community_470.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 607](Community_607.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `extern/lzma/7zTypes.h`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
 - `src/io/Ncr5380.hpp`
@@ -56,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 87 (70%)
-- INFERRED: 37 (30%)
+- EXTRACTED: 85 (69%)
+- INFERRED: 39 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

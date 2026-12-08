@@ -1,26 +1,25 @@
 # Community 619
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **mapHovered** (1 connections) — `src/gui/App.hpp`
-- **popupOpen** (1 connections) — `src/gui/App.hpp`
-- **windowFocused** (1 connections) — `src/gui/App.hpp`
-- **windowHovered** (1 connections) — `src/gui/App.hpp`
+- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
+- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

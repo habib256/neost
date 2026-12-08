@@ -1,13 +1,12 @@
 # Community 167
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
 - **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
 - **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
 - **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
 - **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
 - **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
@@ -25,15 +24,12 @@
 ## Relationships
 
 - [Community 10](Community_10.md) (3 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 383](Community_383.md) (1 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -43,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (69%)
-- INFERRED: 11 (31%)
+- EXTRACTED: 24 (75%)
+- INFERRED: 8 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

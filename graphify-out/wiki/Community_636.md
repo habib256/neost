@@ -1,26 +1,27 @@
 # Community 636
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.earliestEligible()** (2 connections) — `src/io/Mfp.hpp`
-- **A43, MFP : élection par priorité fixe, Fuzion à l'appui (2026-11-10)** (2 connections) — `CHANGELOG.md`
+- **compileShader()** (4 connections) — `src/web/main_web.cpp`
+- **initGl()** (3 connections) — `src/web/main_web.cpp`
+- **GLenum** (1 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Mfp.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

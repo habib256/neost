@@ -1,6 +1,6 @@
 # Community 255
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **Mfp** (3 connections)
 - **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
 - **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
 - **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
 - **Mfp** (2 connections)
 - **.baud()** (1 connections) — `src/net/HayesModem.hpp`
@@ -29,7 +30,7 @@
 - [Community 550](Community_550.md) (2 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
 - [Community 93](Community_93.md) (2 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
@@ -39,8 +40,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 36 (90%)
+- INFERRED: 4 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

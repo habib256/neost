@@ -1,61 +1,48 @@
 # Community 104
 
-> 56 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **GmSynth** (42 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
 - **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
 - **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **.open()** (6 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (5 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
-- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **string** (3 connections)
-- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- **path** (2 connections)
-- **tsf** (2 connections)
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
-- *... and 31 more nodes in this community*
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (4 connections) — `CHANGELOG.md`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 62](Community_62.md) (9 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 220](Community_220.md) (3 shared connections)
 - [Community 44](Community_44.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
+- [Community 300](Community_300.md) (2 shared connections)
 - [Community 241](Community_241.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 383](Community_383.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
+- `CHANGELOG.md`
+- `src/audio/MidiInHost.hpp`
 - `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 86 (77%)
-- INFERRED: 25 (23%)
+- EXTRACTED: 24 (73%)
+- INFERRED: 9 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

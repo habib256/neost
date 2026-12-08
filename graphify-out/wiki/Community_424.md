@@ -1,33 +1,34 @@
 # Community 424
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
-- **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
-- **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
-- **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
-- **vector** (2 connections)
-- **string** (1 connections)
-- **snd_seq_t** (1 connections)
-- **client** (1 connections) — `src/audio/MidiAlsa.hpp`
-- **ep** (1 connections) — `src/audio/MidiAlsa.hpp`
-- **port** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **SystemVariable** (8 connections) — `src/core/HeatMapView.hpp`
+- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
+- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
+- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
+- **addr** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **what** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 300](Community_300.md) (3 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiAlsa.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 15 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

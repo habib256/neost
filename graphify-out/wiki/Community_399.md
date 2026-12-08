@@ -1,39 +1,46 @@
 # Community 399
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **follow()** (8 connections) — `tests/hog_rig.hpp`
-- **unpark()** (7 connections) — `tests/hog_rig.hpp`
-- **park()** (6 connections) — `tests/hog_rig.hpp`
-- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
-- **bare()** (5 connections) — `tests/hog_rig.hpp`
-- **boot()** (5 connections) — `tests/hog_rig.hpp`
-- **Machine** (5 connections)
-- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
-- **resign()** (3 connections) — `tests/hog_rig.hpp`
-- **vector** (3 connections)
-- **unique_ptr** (2 connections)
+- **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **falconCpuIs040()** (5 connections) — `src/core/MachineType.hpp`
+- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
+- **falconCpuName()** (4 connections) — `src/core/MachineType.hpp`
+- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
 
 ## Relationships
 
-- [Community 701](Community_701.md) (8 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 447](Community_447.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/hog_rig.hpp`
-- `tests/state_refusal_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (58%)
-- INFERRED: 15 (42%)
+- EXTRACTED: 20 (57%)
+- INFERRED: 15 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

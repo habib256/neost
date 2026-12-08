@@ -1,60 +1,39 @@
 # Community 194
 
-> 26 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
-- **AudioMix.hpp** (16 connections) — `src/core/AudioMix.hpp`
-- **AudioMix.hpp** (11 connections) — `src/core/AudioMix.hpp`
-- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
-- **compile()** (4 connections) — `src/android/main_android.cpp`
-- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
-- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
-- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
-- **initGl()** (3 connections) — `src/android/main_android.cpp`
-- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
-- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
-- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
-- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
-- **displaySize()** (2 connections) — `src/android/main_android.cpp`
-- **vector** (1 connections)
-- **SDL_Keysym** (1 connections)
-- **SDL_Scancode** (1 connections)
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
-- **st** (1 connections) — `src/core/AudioMix.hpp`
-- **ym** (1 connections) — `src/core/AudioMix.hpp`
-- **Uint8** (1 connections)
-- **imgui_impl_opengl3** (1 connections)
-- **imgui_impl_sdl2** (1 connections)
-- **sdl** (1 connections)
-- *... and 1 more nodes in this community*
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **size_t** (2 connections)
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 52](Community_52.md) (23 shared connections)
-- [Community 550](Community_550.md) (13 shared connections)
-- [Community 460](Community_460.md) (8 shared connections)
-- [Community 701](Community_701.md) (7 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 158](Community_158.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 643](Community_643.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
-- [Community 564](Community_564.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
+- [Community 332](Community_332.md) (9 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/main_android.cpp`
-- `src/core/AudioMix.hpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

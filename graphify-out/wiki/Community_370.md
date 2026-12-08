@@ -1,6 +1,6 @@
 # Community 370
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **Mode** (3 connections)
 - **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
@@ -24,8 +23,8 @@
 - [Community 0](Community_0.md) (3 shared connections)
 - [Community 16](Community_16.md) (2 shared connections)
 - [Community 4](Community_4.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +33,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (82%)
-- INFERRED: 6 (18%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

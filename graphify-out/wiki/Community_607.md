@@ -4,32 +4,24 @@
 
 ## Key Concepts
 
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
-- **.fifoRefill()** (3 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
-- **Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.startNewFrame()** (2 connections) — `src/core/DmaSound.hpp`
+- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_REPLAY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_RETAINED** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_SPECULATIVE** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 618](Community_618.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/DmaSound.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (28%)
-- INFERRED: 13 (72%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

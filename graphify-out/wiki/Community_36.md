@@ -1,68 +1,68 @@
 # Community 36
 
-> 81 nodes
+> 111 nodes
 
 ## Key Concepts
 
-- **argparse** (161 connections)
+- **shutil** (93 connections)
 - **compare_titles.py** (35 connections) — `tools/compare_titles.py`
+- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
 - **title_cmd.py** (20 connections) — `tools/title_cmd.py`
-- **run_selftests.py** (14 connections) — `tools/run_selftests.py`
+- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
+- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
+- **compare()** (13 connections) — `tools/compare_sound.py`
 - **main()** (12 connections) — `tools/check_compare_titles.py`
 - **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
 - **build_parser()** (11 connections) — `tools/title_cmd.py`
 - **one()** (11 connections) — `tools/compare_titles.py`
+- **main()** (11 connections) — `tools/run_stblitter_bench.py`
 - **hatari_shots()** (10 connections) — `tools/compare_titles.py`
 - **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **default_module()** (10 connections) — `tools/run_libretro.py`
 - **main()** (9 connections) — `tools/compare_titles.py`
-- **test_fpu_decimal_oracle.py** (9 connections) — `tools/test_fpu_decimal_oracle.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
 - **finish_args()** (8 connections) — `tools/title_cmd.py`
 - **best_match()** (8 connections) — `tools/compare_titles.py`
 - **neost_frames()** (8 connections) — `tools/compare_titles.py`
 - **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
-- **main()** (8 connections) — `tools/trace_tos206_boot.py`
-- **Path** (8 connections)
-- **run_one()** (7 connections) — `tools/run_selftests.py`
-- **parse_mem()** (7 connections) — `tools/title_cmd.py`
-- **swap_copy()** (6 connections) — `tools/title_cmd.py`
-- **pixel_difference()** (6 connections) — `tools/compare_titles.py`
-- **main()** (6 connections) — `tools/test_fpu_decimal_oracle.py`
-- *... and 56 more nodes in this community*
+- **main()** (8 connections) — `tools/libretro_netplay.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- *... and 86 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (69 shared connections)
-- [Community 54](Community_54.md) (34 shared connections)
-- [Community 186](Community_186.md) (18 shared connections)
-- [Community 226](Community_226.md) (15 shared connections)
-- [Community 46](Community_46.md) (15 shared connections)
-- [Community 204](Community_204.md) (9 shared connections)
-- [Community 30](Community_30.md) (6 shared connections)
-- [Community 34](Community_34.md) (6 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
-- [Community 113](Community_113.md) (6 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
-- [Community 212](Community_212.md) (6 shared connections)
+- [Community 20](Community_20.md) (52 shared connections)
+- [Community 54](Community_54.md) (43 shared connections)
+- [Community 204](Community_204.md) (16 shared connections)
+- [Community 226](Community_226.md) (13 shared connections)
+- [Community 186](Community_186.md) (13 shared connections)
+- [Community 46](Community_46.md) (9 shared connections)
+- [Community 34](Community_34.md) (9 shared connections)
+- [Community 193](Community_193.md) (7 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 76](Community_76.md) (7 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
 - `tools/check_compare_titles.py`
-- `tools/classify_selftests.py`
+- `tools/compare_sound.py`
 - `tools/compare_titles.py`
-- `tools/make_selftest_cart.py`
-- `tools/probe_video_load.py`
-- `tools/run_selftests.py`
-- `tools/test_fpu_decimal_oracle.py`
+- `tools/libretro_corpus.py`
+- `tools/libretro_netplay.py`
+- `tools/libretro_sync_campaign.py`
+- `tools/run_libretro.py`
+- `tools/run_stblitter_bench.py`
 - `tools/title_cmd.py`
 - `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 382 (97%)
+- EXTRACTED: 435 (97%)
 - INFERRED: 12 (3%)
 - AMBIGUOUS: 0 (0%)
 

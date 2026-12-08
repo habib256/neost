@@ -1,61 +1,65 @@
 # Community 43
 
-> 55 nodes
+> 74 nodes
 
 ## Key Concepts
 
 - **CrtEffectStack** (51 connections) — `src/gui/CrtEffectStack.h`
-- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
-- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
+- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
+- **Frontend & outillage** (17 connections) — `docs/IMPLEMENTED.md`
 - **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
-- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
+- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
 - **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
 - **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **composeAux()** (4 connections) — `src/io/JoystickInput.hpp`
+- **resolveAssign()** (4 connections) — `src/io/JoystickInput.hpp`
 - **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
+- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
 - **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **App** (3 connections)
-- **GlScreen** (3 connections)
+- **readAux()** (3 connections) — `src/io/JoystickInput.hpp`
+- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
 - **string** (2 connections)
 - **App** (2 connections)
+- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (2 connections) — `CHANGELOG.md`
 - **.initialize()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.CrtEffectStack()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.operator=()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.outputHeight()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.outputWidth()** (1 connections) — `src/gui/CrtEffectStack.h`
-- **errorMsg** (1 connections) — `src/gui/CrtEffectStack.h`
-- **failedH** (1 connections) — `src/gui/CrtEffectStack.h`
-- **failedW** (1 connections) — `src/gui/CrtEffectStack.h`
-- **fbo** (1 connections) — `src/gui/CrtEffectStack.h`
-- *... and 30 more nodes in this community*
+- **string** (1 connections)
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 164](Community_164.md) (5 shared connections)
-- [Community 701](Community_701.md) (5 shared connections)
-- [Community 287](Community_287.md) (4 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 123](Community_123.md) (5 shared connections)
+- [Community 434](Community_434.md) (4 shared connections)
 - [Community 177](Community_177.md) (3 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 447](Community_447.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 588](Community_588.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
 - `src/core/Shifter.hpp`
 - `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
 - `src/gui/CrtUi.cpp`
-- `src/gui/StScreenView.cpp`
+- `src/io/JoystickInput.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (79%)
-- INFERRED: 20 (21%)
+- EXTRACTED: 92 (77%)
+- INFERRED: 28 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---
