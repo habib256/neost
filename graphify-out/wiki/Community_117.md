@@ -1,6 +1,6 @@
 # Community 117
 
-> 102 nodes
+> 103 nodes
 
 ## Key Concepts
 
@@ -22,32 +22,33 @@
 - **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
 - **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
 - **string** (7 connections)
-- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
 - **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
 - **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
 - **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
 - **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
 - **vector** (6 connections)
 - **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- *... and 77 more nodes in this community*
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- *... and 78 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (20 shared connections)
+- [Community 12](Community_12.md) (14 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
 - [Community 152](Community_152.md) (5 shared connections)
 - [Community 39](Community_39.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 503](Community_503.md) (3 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 194](Community_194.md) (3 shared connections)
 - [Community 214](Community_214.md) (3 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
-- [Community 445](Community_445.md) (3 shared connections)
 - [Community 44](Community_44.md) (3 shared connections)
-- [Community 160](Community_160.md) (2 shared connections)
 - [Community 24](Community_24.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
 - `docs/LIBRETRO.md`
@@ -58,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 184 (69%)
-- INFERRED: 84 (31%)
+- EXTRACTED: 182 (68%)
+- INFERRED: 86 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

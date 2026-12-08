@@ -1,78 +1,78 @@
 # Community 248
 
-> 182 nodes
+> 138 nodes
 
 ## Key Concepts
 
 - **cstdio** (282 connections)
 - **vector** (237 connections)
-- **algorithm** (139 connections)
 - **Mfp.hpp** (107 connections) — `src/io/Mfp.hpp`
-- **Bus.hpp** (105 connections) — `src/core/Bus.hpp`
 - **Pacing.hpp** (64 connections) — `src/core/Pacing.hpp`
-- **Scheduler.hpp** (59 connections) — `src/core/Scheduler.hpp`
-- **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
 - **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
-- **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
-- **YM2149.hpp** (47 connections) — `src/core/YM2149.hpp`
-- **Cpu68k.hpp** (36 connections) — `src/core/Cpu68k.hpp`
-- **functional** (34 connections)
 - **Ikbd.hpp** (31 connections) — `src/io/Ikbd.hpp`
 - **utility** (24 connections)
-- **Shifter.hpp** (22 connections) — `src/core/Shifter.hpp`
-- **DmaSound.hpp** (22 connections) — `src/core/DmaSound.hpp`
 - **MidiAcia.hpp** (21 connections) — `src/io/MidiAcia.hpp`
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **GemdosHd.hpp** (19 connections) — `src/io/GemdosHd.hpp`
 - **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
 - **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **fdc_timing_logic.cpp** (17 connections) — `tests/fdc_timing_logic.cpp`
-- **Blitter.hpp** (17 connections) — `src/core/Blitter.hpp`
-- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
-- **acsi_write_destination_logic.cpp** (15 connections) — `tests/acsi_write_destination_logic.cpp`
-- *... and 157 more nodes in this community*
+- **InputMap.hpp** (16 connections) — `src/libretro/InputMap.hpp`
+- **initializer_list** (15 connections)
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **gemdos_dta_reuse_logic.cpp** (12 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **ikbd_monitor_logic.cpp** (12 connections) — `tests/ikbd_monitor_logic.cpp`
+- **ikbd_keycode_logic.cpp** (12 connections) — `tests/ikbd_keycode_logic.cpp`
+- **midi_ring_logic.cpp** (11 connections) — `tests/midi_ring_logic.cpp`
+- **FloppyCatalog.hpp** (11 connections) — `src/io/FloppyCatalog.hpp`
+- **ikbd_sci_reset_logic.cpp** (10 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **ikbd_sci_framing_logic.cpp** (10 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **ikbd_response_logic.cpp** (10 connections) — `tests/ikbd_response_logic.cpp`
+- **ikbd_output_capacity_logic.cpp** (9 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **selftest_scc.cpp** (9 connections) — `tests/selftest_scc.cpp`
+- *... and 113 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (200 shared connections)
-- [Community 445](Community_445.md) (176 shared connections)
-- [Community 327](Community_327.md) (119 shared connections)
-- [Community 212](Community_212.md) (41 shared connections)
-- [Community 44](Community_44.md) (37 shared connections)
-- [Community 293](Community_293.md) (34 shared connections)
-- [Community 14](Community_14.md) (33 shared connections)
-- [Community 553](Community_553.md) (16 shared connections)
-- [Community 12](Community_12.md) (15 shared connections)
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 134](Community_134.md) (13 shared connections)
+- [Community 553](Community_553.md) (125 shared connections)
+- [Community 550](Community_550.md) (121 shared connections)
+- [Community 327](Community_327.md) (101 shared connections)
+- [Community 445](Community_445.md) (72 shared connections)
+- [Community 293](Community_293.md) (40 shared connections)
+- [Community 23](Community_23.md) (33 shared connections)
+- [Community 44](Community_44.md) (21 shared connections)
 - [Community 281](Community_281.md) (13 shared connections)
+- [Community 134](Community_134.md) (12 shared connections)
+- [Community 182](Community_182.md) (11 shared connections)
+- [Community 291](Community_291.md) (8 shared connections)
+- [Community 16](Community_16.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
 - `extern/moira/Moira/MoiraDebugger.h`
 - `extern/moira/Moira/MoiraSerialization.h`
-- `src/core/AudioMix.cpp`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DmaSound.hpp`
 - `src/core/Pacing.hpp`
-- `src/core/Scheduler.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Fdc.hpp`
+- `src/io/CdImage.hpp`
+- `src/io/FloppyCatalog.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Scc.hpp`
+- `src/libretro/InputMap.hpp`
+- `tests/acia_odd_byte_logic.cpp`
+- `tests/fdc_timing_logic.cpp`
+- `tests/gemdos_dta_reuse_logic.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
+- `tests/ikbd_acia_init_logic.cpp`
+- `tests/ikbd_acia_reset_logic.cpp`
+- `tests/ikbd_autosend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1831 (99%)
-- INFERRED: 12 (1%)
+- EXTRACTED: 1177 (99%)
+- INFERRED: 8 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -30,11 +30,9 @@
 
 ## Relationships
 
+- [Community 293](Community_293.md) (3 shared connections)
 - [Community 248](Community_248.md) (2 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
 
 ## Source Files
 

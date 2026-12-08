@@ -1,6 +1,6 @@
 # Community 653
 
-> 88 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,21 @@
 - **.Rig()** (12 connections) — `tests/fdc_force_interrupt_logic.cpp`
 - **.Rig()** (12 connections) — `tests/fdc_written_marks_logic.cpp`
 - **.Rig()** (12 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- *... and 63 more nodes in this community*
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 327](Community_327.md) (75 shared connections)
-- [Community 6](Community_6.md) (65 shared connections)
-- [Community 12](Community_12.md) (37 shared connections)
-- [Community 7](Community_7.md) (29 shared connections)
-- [Community 44](Community_44.md) (22 shared connections)
-- [Community 281](Community_281.md) (11 shared connections)
-- [Community 248](Community_248.md) (10 shared connections)
-- [Community 23](Community_23.md) (10 shared connections)
-- [Community 37](Community_37.md) (7 shared connections)
-- [Community 230](Community_230.md) (6 shared connections)
-- [Community 28](Community_28.md) (6 shared connections)
+- [Community 327](Community_327.md) (72 shared connections)
+- [Community 6](Community_6.md) (64 shared connections)
+- [Community 12](Community_12.md) (33 shared connections)
+- [Community 7](Community_7.md) (21 shared connections)
+- [Community 44](Community_44.md) (20 shared connections)
+- [Community 23](Community_23.md) (12 shared connections)
+- [Community 28](Community_28.md) (11 shared connections)
+- [Community 281](Community_281.md) (10 shared connections)
+- [Community 88](Community_88.md) (9 shared connections)
+- [Community 37](Community_37.md) (6 shared connections)
+- [Community 170](Community_170.md) (6 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
 
 ## Source Files
@@ -59,7 +59,6 @@
 - `tests/acsi_transfer_logic.cpp`
 - `tests/acsi_write_destination_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
-- `tests/blitter_share_gap_logic.cpp`
 - `tests/cdrom_logic.cpp`
 - `tests/dmasound_microwire_byte_logic.cpp`
 - `tests/dmasound_microwire_timing_logic.cpp`
@@ -68,11 +67,12 @@
 - `tests/fdc_force_interrupt_logic.cpp`
 - `tests/fdc_live_media_logic.cpp`
 - `tests/fdc_media_change_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 123 (17%)
-- INFERRED: 591 (83%)
+- EXTRACTED: 112 (16%)
+- INFERRED: 584 (84%)
 - AMBIGUOUS: 0 (0%)
 
 ---

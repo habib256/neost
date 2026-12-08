@@ -1,13 +1,12 @@
 # Community 204
 
-> 153 nodes
+> 144 nodes
 
 ## Key Concepts
 
 - **Assembler** (38 connections) — `tools/timing_extended.py`
 - **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
 - **.w()** (23 connections) — `tools/timing_extended.py`
-- **timing_extended.py** (21 connections) — `tools/timing_extended.py`
 - **cart()** (20 connections) — `tools/run_tt_scsi.py`
 - **.branch()** (17 connections) — `tools/timing_extended.py`
 - **.label()** (17 connections) — `tools/timing_extended.py`
@@ -29,26 +28,26 @@
 - **program()** (13 connections) — `tools/run_tt_lan.py`
 - **.byte()** (13 connections) — `tools/timing_extended.py`
 - **program()** (12 connections) — `tools/run_falcon040.py`
-- *... and 128 more nodes in this community*
+- **program()** (12 connections) — `tools/run_tt_serial.py`
+- *... and 119 more nodes in this community*
 
 ## Relationships
 
-- [Community 69](Community_69.md) (20 shared connections)
+- [Community 471](Community_471.md) (35 shared connections)
+- [Community 69](Community_69.md) (22 shared connections)
 - [Community 262](Community_262.md) (20 shared connections)
-- [Community 8](Community_8.md) (19 shared connections)
-- [Community 471](Community_471.md) (19 shared connections)
-- [Community 350](Community_350.md) (14 shared connections)
-- [Community 46](Community_46.md) (12 shared connections)
-- [Community 226](Community_226.md) (8 shared connections)
-- [Community 41](Community_41.md) (7 shared connections)
-- [Community 247](Community_247.md) (6 shared connections)
+- [Community 3](Community_3.md) (13 shared connections)
+- [Community 226](Community_226.md) (7 shared connections)
+- [Community 46](Community_46.md) (6 shared connections)
+- [Community 41](Community_41.md) (6 shared connections)
+- [Community 247](Community_247.md) (4 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
 - [Community 291](Community_291.md) (4 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
 - [Community 20](Community_20.md) (2 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/make_timing_probe.py`
 - `tools/make_tt_ram_probe.py`
 - `tools/make_tt_timing_probe.py`
 - `tools/net_gateway80.py`
@@ -67,8 +66,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 384 (77%)
-- INFERRED: 113 (23%)
+- EXTRACTED: 354 (76%)
+- INFERRED: 113 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

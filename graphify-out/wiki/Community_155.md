@@ -1,6 +1,6 @@
 # Community 155
 
-> 44 nodes
+> 45 nodes
 
 ## Key Concepts
 
@@ -21,35 +21,36 @@
 - **.picture()** (12 connections) — `src/core/Videl.hpp`
 - **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
 - **.pictureWidth()** (11 connections) — `src/core/Videl.hpp`
+- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
 - **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
 - **testVidel()** (11 connections) — `tests/videl_logic.cpp`
-- **.read8()** (10 connections) — `src/core/Videl.hpp`
 - **check()** (10 connections) — `tests/videl_logic.cpp`
 - **checkMode()** (10 connections) — `tests/videl_logic.cpp`
 - **w16()** (10 connections) — `tests/videl_logic.cpp`
 - **.frameTiming()** (9 connections) — `src/core/Videl.hpp`
 - **w8()** (9 connections) — `tests/videl_logic.cpp`
-- *... and 19 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 183](Community_183.md) (24 shared connections)
-- [Community 162](Community_162.md) (24 shared connections)
+- [Community 162](Community_162.md) (31 shared connections)
+- [Community 183](Community_183.md) (16 shared connections)
 - [Community 292](Community_292.md) (9 shared connections)
-- [Community 248](Community_248.md) (7 shared connections)
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 357](Community_357.md) (6 shared connections)
+- [Community 5](Community_5.md) (7 shared connections)
 - [Community 327](Community_327.md) (6 shared connections)
+- [Community 293](Community_293.md) (5 shared connections)
 - [Community 14](Community_14.md) (5 shared connections)
-- [Community 161](Community_161.md) (4 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
 - [Community 44](Community_44.md) (3 shared connections)
 - [Community 205](Community_205.md) (3 shared connections)
-- [Community 597](Community_597.md) (3 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
+- [Community 161](Community_161.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/core/Bus.hpp`
+- `src/core/DebugReport.cpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/Videl.hpp`
@@ -57,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 143 (51%)
-- INFERRED: 138 (49%)
+- EXTRACTED: 146 (51%)
+- INFERRED: 139 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

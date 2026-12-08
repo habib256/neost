@@ -6,7 +6,7 @@
 
 - **ImGuiProbe.cpp** (15 connections) — `src/gui/ImGuiProbe.cpp`
 - **Item** (12 connections) — `src/gui/ImGuiProbe.hpp`
-- **cstdarg** (9 connections)
+- **ImGuiProbe.hpp** (6 connections) — `src/gui/ImGuiProbe.hpp`
 - **ImGuiTestEngineHook_ItemAdd()** (5 connections) — `src/gui/ImGuiProbe.cpp`
 - **ImGuiContext** (5 connections)
 - **find()** (4 connections) — `src/gui/ImGuiProbe.cpp`
@@ -34,15 +34,9 @@
 ## Relationships
 
 - [Community 550](Community_550.md) (3 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
 - [Community 248](Community_248.md) (2 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (100%)
+- EXTRACTED: 47 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

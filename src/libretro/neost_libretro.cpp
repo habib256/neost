@@ -2595,8 +2595,9 @@ bool RETRO_CALLCONV diskReplace(unsigned i, const retro_game_info* info) {
         g_s.playlist.erase(g_s.playlist.begin() + i);
         for (int d = 0; d < 2; ++d) {
             unsigned& index = trayIndex(d);
-            if (index == i) index = emptyTrayIndex();
-            else if (index > i) --index;
+            // Le tiroir édité avance comme avant. L’autre perd la sélection supprimée.
+            if (index > i) --index;
+            else if (index == i && (d != drive || !diskFits(i, d))) index = emptyTrayIndex();
         }
         return true;
     }

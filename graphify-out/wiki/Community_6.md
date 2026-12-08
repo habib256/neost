@@ -1,6 +1,6 @@
 # Community 6
 
-> 294 nodes
+> 280 nodes
 
 ## Key Concepts
 
@@ -24,27 +24,27 @@
 - **.storeStoppedCounter()** (15 connections) — `src/io/Mfp.hpp`
 - **.updatePulseGate()** (15 connections) — `src/io/Mfp.hpp`
 - **Mfp::mfpSelfTest()** (15 connections) — `src/io/Mfp.cpp`
+- **.reset()** (14 connections) — `src/core/Blitter.hpp`
 - **.timerCtrl()** (14 connections) — `src/io/Mfp.hpp`
 - **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
 - **.gpipInput()** (13 connections) — `src/io/Mfp.hpp`
 - **.readTimerData()** (13 connections) — `src/io/Mfp.hpp`
-- **.timerA_setLineInput()** (13 connections) — `src/io/Mfp.hpp`
-- *... and 269 more nodes in this community*
+- *... and 255 more nodes in this community*
 
 ## Relationships
 
-- [Community 327](Community_327.md) (88 shared connections)
-- [Community 653](Community_653.md) (65 shared connections)
-- [Community 10](Community_10.md) (42 shared connections)
-- [Community 7](Community_7.md) (41 shared connections)
-- [Community 44](Community_44.md) (23 shared connections)
+- [Community 327](Community_327.md) (77 shared connections)
+- [Community 653](Community_653.md) (64 shared connections)
+- [Community 10](Community_10.md) (46 shared connections)
+- [Community 44](Community_44.md) (20 shared connections)
+- [Community 37](Community_37.md) (20 shared connections)
 - [Community 23](Community_23.md) (19 shared connections)
-- [Community 37](Community_37.md) (18 shared connections)
-- [Community 25](Community_25.md) (17 shared connections)
-- [Community 161](Community_161.md) (15 shared connections)
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 81](Community_81.md) (14 shared connections)
-- [Community 93](Community_93.md) (13 shared connections)
+- [Community 170](Community_170.md) (18 shared connections)
+- [Community 25](Community_25.md) (16 shared connections)
+- [Community 81](Community_81.md) (16 shared connections)
+- [Community 161](Community_161.md) (14 shared connections)
+- [Community 242](Community_242.md) (13 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
 
 ## Source Files
 
@@ -56,6 +56,7 @@
 - `docs/IMPLEMENTED.md`
 - `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Blitter.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/DebugReport.cpp`
 - `src/core/DmaSound.cpp`
@@ -67,12 +68,11 @@
 - `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
 - `src/io/Mfp.cpp`
-- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 545 (45%)
-- INFERRED: 677 (55%)
+- EXTRACTED: 521 (44%)
+- INFERRED: 657 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

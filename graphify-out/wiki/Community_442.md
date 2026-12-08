@@ -1,6 +1,6 @@
 # Community 442
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **.skipValue()** (6 connections) — `src/io/CompDisks.cpp`
 - **.eat()** (5 connections) — `src/io/CompDisks.cpp`
 - **.str()** (5 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
 - **.ws()** (4 connections) — `src/io/CompDisks.cpp`
 - **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
 - **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
@@ -27,7 +26,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

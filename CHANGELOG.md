@@ -21,9 +21,9 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 ## 2026-12-08 — Cas limites du frontend libretro
 
 - Disc Control écarte les entrées sans image et les CD quand aucun lecteur CD
-  n'est installé. Supprimer une image en attente vide la sélection de chaque
-  tiroir concerné. Les requêtes de chemin et de libellé signalent un tampon trop
-  court.
+  n'est installé. Le tiroir édité avance à l’image suivante et l’autre tiroir
+  perd sa sélection si elle désignait l’image supprimée. Les requêtes de chemin
+  et de libellé signalent un tampon trop court.
 - Un nom de disquette relatif trouve les images voisines dans le dossier
   courant. Le raccourci de changement peut insérer l'unique disquette de la
   liste depuis un tiroir vide.

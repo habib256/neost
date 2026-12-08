@@ -15,10 +15,10 @@
 - **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
 - **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
 - **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
 - **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
 - **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
 - **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **App** (3 connections)
 - **GlScreen** (3 connections)
 - **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
@@ -30,16 +30,16 @@
 
 - [Community 5](Community_5.md) (11 shared connections)
 - [Community 314](Community_314.md) (7 shared connections)
-- [Community 503](Community_503.md) (6 shared connections)
-- [Community 214](Community_214.md) (5 shared connections)
 - [Community 43](Community_43.md) (5 shared connections)
+- [Community 194](Community_194.md) (4 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
 - [Community 550](Community_550.md) (4 shared connections)
 - [Community 10](Community_10.md) (3 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
+- [Community 138](Community_138.md) (2 shared connections)
+- [Community 503](Community_503.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 - [Community 44](Community_44.md) (1 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 46 (54%)
-- INFERRED: 39 (46%)
+- EXTRACTED: 47 (55%)
+- INFERRED: 38 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 314
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
 - **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **geometry** (1 connections) — `src/libretro/libretro.h`
 - **timing** (1 connections) — `src/libretro/libretro.h`
 - **x** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -30,7 +29,7 @@
 
 ## Relationships
 
-- [Community 57](Community_57.md) (12 shared connections)
+- [Community 24](Community_24.md) (14 shared connections)
 - [Community 116](Community_116.md) (7 shared connections)
 - [Community 214](Community_214.md) (5 shared connections)
 - [Community 18](Community_18.md) (4 shared connections)
@@ -39,9 +38,9 @@
 - [Community 182](Community_182.md) (2 shared connections)
 - [Community 159](Community_159.md) (2 shared connections)
 - [Community 68](Community_68.md) (2 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 631](Community_631.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 194](Community_194.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (64%)
-- INFERRED: 32 (36%)
+- EXTRACTED: 54 (63%)
+- INFERRED: 32 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,40 @@
 # Community 575
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
-- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
-- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
-- **restarts()** (1 connections) — `tools/run_libretro.py`
-- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
-- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
-- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
+- **.command()** (17 connections) — `src/io/Fpu.hpp`
+- **.encodeFmt()** (10 connections) — `src/io/Fpu.hpp`
+- **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
+- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.startMoveOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.fmtLen()** (4 connections) — `src/io/Fpu.hpp`
+- **put32()** (4 connections) — `src/io/Fpu.cpp`
+- **Le FPU arrondissait deux fois — et son banc de test ne voyait pas les tests qu'on lui ajoutait (2026-09-02)** (4 connections) — `CHANGELOG.md`
+- **put64()** (3 connections) — `src/io/Fpu.cpp`
+- **Status** (1 connections)
 
 ## Relationships
 
-- [Community 247](Community_247.md) (3 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 180](Community_180.md) (15 shared connections)
+- [Community 255](Community_255.md) (7 shared connections)
+- [Community 104](Community_104.md) (6 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 15](Community_15.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `src/io/Fpu.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (47%)
+- INFERRED: 25 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

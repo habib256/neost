@@ -1,33 +1,46 @@
 # Community 434
 
-> 7 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **run_case()** (6 connections) — `tools/run_libretro.py`
-- **asan_env()** (5 connections) — `tools/run_libretro.py`
-- **asan_python()** (5 connections) — `tools/run_libretro.py`
-- **main()** (4 connections) — `tools/run_libretro.py`
-- **_worker()** (2 connections) — `tools/run_libretro.py`
-- **L'interpréteur à lancer sous ASan (module bâti avec -fsanitize=address). Sous…** (1 connections) — `tools/run_libretro.py`
-- **L'environnement d'un enfant sous ASan : runtime du compilateur injecté au…** (1 connections) — `tools/run_libretro.py`
+- **Rig** (23 connections) — `tests/ipf_image_logic.cpp`
+- **.reg()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **.dma()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **.mode()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.data()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
+- **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
+- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
+- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
+- **live** (1 connections) — `tests/ipf_image_logic.cpp`
+- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
+- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
+- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 247](Community_247.md) (5 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 471](Community_471.md) (2 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 37 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

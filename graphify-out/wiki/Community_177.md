@@ -1,17 +1,19 @@
 # Community 177
 
-> 27 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **CrtEffectStack.cpp** (20 connections) — `src/gui/CrtEffectStack.cpp`
 - **OpenGLShader.cpp** (17 connections) — `src/gui/OpenGLShader.cpp`
 - **compileShaderProgram()** (6 connections) — `src/gui/OpenGLShader.cpp`
+- **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
 - **GlslDialect** (4 connections) — `src/gui/OpenGLShader.cpp`
 - **CrtEffectStack::initialize()** (4 connections) — `src/gui/CrtEffectStack.cpp`
 - **framebufferTexture2DCompat()** (4 connections) — `src/gui/CrtEffectStack.cpp`
 - **glslDialects()** (4 connections) — `src/gui/OpenGLShader.cpp`
 - **GLuint** (4 connections)
+- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **bindFramebufferCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
 - **deleteFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
 - **genFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
@@ -27,29 +29,29 @@
 - **gl3** (2 connections)
 - **CrtEffectStack::CrtEffectStack()** (1 connections) — `src/gui/CrtEffectStack.cpp`
 - **shaderRunningOnGLES()** (1 connections) — `src/gui/OpenGLShader.cpp`
-- **vector** (1 connections)
-- **GLint** (1 connections)
-- *... and 2 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (10 shared connections)
-- [Community 248](Community_248.md) (4 shared connections)
+- [Community 550](Community_550.md) (11 shared connections)
 - [Community 43](Community_43.md) (3 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 - [Community 299](Community_299.md) (1 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/CrtEffectStack.cpp`
+- `src/gui/CrtEffectStack.h`
 - `src/gui/OpenGLShader.cpp`
 - `src/gui/OpenGLShader.h`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 62 (93%)
+- INFERRED: 5 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

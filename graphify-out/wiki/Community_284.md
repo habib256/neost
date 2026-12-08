@@ -41,10 +41,10 @@
 - [Community 51](Community_51.md) (8 shared connections)
 - [Community 166](Community_166.md) (4 shared connections)
 - [Community 370](Community_370.md) (4 shared connections)
-- [Community 248](Community_248.md) (4 shared connections)
 - [Community 129](Community_129.md) (4 shared connections)
 - [Community 64](Community_64.md) (3 shared connections)
 - [Community 391](Community_391.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
 
 ## Source Files
 

@@ -29,10 +29,9 @@
 
 ## Relationships
 
-- [Community 88](Community_88.md) (3 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
 - [Community 327](Community_327.md) (3 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 

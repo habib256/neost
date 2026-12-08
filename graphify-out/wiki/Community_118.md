@@ -1,55 +1,63 @@
 # Community 118
 
-> 25 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
-- **main()** (11 connections) — `tools/cpu_swap_gate.py`
-- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
-- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
-- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
-- **run()** (5 connections) — `tools/cpu_swap_gate.py`
-- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
-- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
-- **build()** (4 connections) — `tools/cpu_swap_gate.py`
-- **build()** (4 connections) — `tools/cpu_swap_gate.py`
-- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
-- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
-- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
-- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
-- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
-- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
-- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
-- **dataclasses** (1 connections)
-- **typing** (1 connections)
+- **MidiRing** (40 connections) — `src/net/MidiRing.hpp`
+- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.encode()** (5 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
+- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **.open()** (3 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
+- **vector** (1 connections)
+- **deque** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **fd_** (1 connections) — `src/net/MidiRing.hpp`
+- **haveOldSession_** (1 connections) — `src/net/MidiRing.hpp`
+- **haveSrc_** (1 connections) — `src/net/MidiRing.hpp`
+- **jitter_** (1 connections) — `src/net/MidiRing.hpp`
+- **kDefaultListen** (1 connections) — `src/net/MidiRing.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 350](Community_350.md) (7 shared connections)
-- [Community 471](Community_471.md) (5 shared connections)
-- [Community 169](Community_169.md) (3 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 291](Community_291.md) (9 shared connections)
+- [Community 48](Community_48.md) (5 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/cpu_swap_gate.py`
+- `src/audio/MidiInHost.hpp`
+- `src/gui/App.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (85%)
-- INFERRED: 10 (15%)
+- EXTRACTED: 57 (68%)
+- INFERRED: 27 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

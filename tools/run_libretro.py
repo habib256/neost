@@ -4785,13 +4785,13 @@ def case_playlist_remove_pending_middle(module, work):
     assert d.set_eject_state(True) and d.set_image_index(1)
     c.set_option("neost_disk_control_drive", "b")
     assert d.set_image_index(1) and d.replace_image_index(1, None)
-    assert d.get_image_index() == d.get_num_images(), "B selected the successor of the deleted entry"
+    assert d.get_image_index() == 1, "the edited tray did not select the successor"
     c.set_option("neost_disk_control_drive", "a")
     assert d.get_image_index() == d.get_num_images(), "A selected the successor of the deleted entry"
     assert d.set_eject_state(False)
     state = c.save_state()
     assert state and c.load_state(state) and d.get_image_index() == d.get_num_images()
-    return "a deleted middle entry clears both pending selections"
+    return "the edited tray advances while the other tray drops the removed selection"
 
 
 def case_playlist_unassigned_slot(module, work):
