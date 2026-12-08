@@ -1,50 +1,66 @@
 # Community 136
 
-> 25 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_selection_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_selection_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_selection_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **live** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **.onSerialEvent()** (28 connections) — `src/io/Scc.hpp`
+- **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
+- **.receiveByte()** (18 connections) — `src/io/Scc.hpp`
+- **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
+- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
+- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
+- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
+- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
+- **.serialize()** (13 connections) — `src/io/Scc.hpp`
+- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
+- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
+- **.serialPeriod()** (11 connections) — `src/io/Scc.hpp`
+- **.receiveAllowed()** (10 connections) — `src/io/Scc.hpp`
+- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
+- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
+- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
+- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
+- **.updateRR0Clear()** (8 connections) — `src/io/Scc.hpp`
+- **.serialWriteByte()** (6 connections) — `src/io/Scc.hpp`
+- **.startRxFrame()** (6 connections) — `src/io/Scc.hpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.localLoopbackOnly()** (5 connections) — `src/io/Scc.hpp`
+- **.receiveSdlcFrame()** (5 connections) — `src/io/Scc.hpp`
+- **.pclkHz()** (5 connections) — `src/io/Scc.hpp`
+- **.sdlcRxPending()** (5 connections) — `src/io/Scc.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 627](Community_627.md) (6 shared connections)
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 18](Community_18.md) (82 shared connections)
+- [Community 627](Community_627.md) (17 shared connections)
+- [Community 23](Community_23.md) (16 shared connections)
+- [Community 192](Community_192.md) (10 shared connections)
+- [Community 553](Community_553.md) (10 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 509](Community_509.md) (4 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fdc_selection_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_auto_echo_logic.cpp`
+- `tests/scc_break_status_logic.cpp`
+- `tests/scc_eom_reset_logic.cpp`
+- `tests/scc_ext_status_logic.cpp`
+- `tests/scc_rx_parity_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 90 (37%)
+- INFERRED: 156 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

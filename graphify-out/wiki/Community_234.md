@@ -1,6 +1,6 @@
 # Community 234
 
-> 49 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -12,11 +12,13 @@
 - **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
 - **Cart** (9 connections) — `tools/run_cdrom.py`
 - **.copy()** (8 connections) — `tools/run_cdrom.py`
+- **audio_track()** (7 connections) — `tools/run_cdrom.py`
 - **.lea()** (7 connections) — `tools/run_cdrom.py`
 - **audio_body()** (6 connections) — `tools/run_cdrom.py`
 - **iso_walk()** (6 connections) — `tools/run_cdrom.py`
 - **judge()** (6 connections) — `tools/run_cdrom.py`
 - **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
 - **.mark()** (5 connections) — `tools/run_cdrom.py`
 - **default_body()** (5 connections) — `tools/run_cdrom.py`
 - **judge_sound()** (5 connections) — `tools/run_cdrom.py`
@@ -27,23 +29,21 @@
 - **.data()** (4 connections) — `tools/run_cdrom.py`
 - **dir_record()** (4 connections) — `tools/run_cdrom.py`
 - **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
-- **commands()** (3 connections) — `tools/run_cdrom.py`
-- **body()** (3 connections) — `tools/run_cdrom.py`
-- *... and 24 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 204](Community_204.md) (13 shared connections)
-- [Community 71](Community_71.md) (11 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 646](Community_646.md) (10 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
 - [Community 20](Community_20.md) (4 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
 - [Community 481](Community_481.md) (3 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 - [Community 80](Community_80.md) (1 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 121 (88%)
+- EXTRACTED: 129 (88%)
 - INFERRED: 17 (12%)
 - AMBIGUOUS: 0 (0%)
 

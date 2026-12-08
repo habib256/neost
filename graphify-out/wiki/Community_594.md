@@ -1,27 +1,31 @@
 # Community 594
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
+- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
+- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
+- **dev** (1 connections) — `src/io/GemdosContent.hpp`
+- **ino** (1 connections) — `src/io/GemdosContent.hpp`
+- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
+- **ok** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 42](Community_42.md) (2 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

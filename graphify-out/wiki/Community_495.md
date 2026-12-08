@@ -1,38 +1,39 @@
 # Community 495
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **.load()** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **.mix()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
 - **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 150](Community_150.md) (6 shared connections)
-- [Community 128](Community_128.md) (3 shared connections)
-- [Community 482](Community_482.md) (3 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 570](Community_570.md) (1 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 192](Community_192.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
+- `tests/scc_echo_brg_control_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (82%)
-- INFERRED: 5 (18%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

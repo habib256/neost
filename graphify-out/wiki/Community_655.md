@@ -1,24 +1,28 @@
 # Community 655
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **ma_device** (1 connections)
-- **ma_uint32** (1 connections)
+- **Options** (6 connections) — `src/net/NatBackend.hpp`
+- **string** (3 connections)
+- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
+- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
+- **forwards** (1 connections) — `src/net/NatBackend.hpp`
+- **restricted** (1 connections) — `src/net/NatBackend.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

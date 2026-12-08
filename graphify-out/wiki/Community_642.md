@@ -1,25 +1,29 @@
 # Community 642
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
-- **Data** (1 connections) — `src/core/Cpu68k.hpp`
-- **Fetch** (1 connections) — `src/core/Cpu68k.hpp`
-- **Outside** (1 connections) — `src/core/Cpu68k.hpp`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `TODO.md`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

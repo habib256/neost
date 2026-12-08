@@ -1,38 +1,38 @@
 # Community 461
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
-- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
-- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 587](Community_587.md) (3 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (70%)
-- INFERRED: 7 (30%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

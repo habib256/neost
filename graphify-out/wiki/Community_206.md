@@ -1,47 +1,51 @@
 # Community 206
 
-> 22 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **UsbDevice.cpp** (23 connections) — `src/io/UsbDevice.cpp`
+- **.bulk()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.report()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
+- **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
+- **.scsi()** (4 connections) — `src/io/UsbDevice.hpp`
+- **UsbDevice::setup()** (4 connections) — `src/io/UsbDevice.cpp`
+- **.control()** (3 connections) — `src/io/UsbDevice.hpp`
+- **le16()** (3 connections) — `src/io/UsbDevice.cpp`
+- **le32()** (3 connections) — `src/io/UsbDevice.cpp`
+- **Result** (3 connections)
+- **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
+- **.mouseEvent()** (2 connections) — `src/io/UsbDevice.hpp`
+- **UsbDevice::reset()** (2 connections) — `src/io/UsbDevice.cpp`
+- **UsbDevice::tick()** (2 connections) — `src/io/UsbDevice.cpp`
+- **be32()** (2 connections) — `src/io/UsbDevice.cpp`
+- **put32()** (2 connections) — `src/io/UsbDevice.cpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **Kind** (2 connections)
+- **UsbDevice::~UsbDevice()** (1 connections) — `src/io/UsbDevice.cpp`
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 627](Community_627.md) (4 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 22](Community_22.md) (12 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 442](Community_442.md) (2 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `src/io/UsbDevice.cpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 52 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

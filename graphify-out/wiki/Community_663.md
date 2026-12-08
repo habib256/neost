@@ -1,23 +1,25 @@
 # Community 663
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_set_audio_sample()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_audio_sample_t** (1 connections)
+- **Result** (4 connections) — `src/io/UsbDevice.hpp`
+- **Ack** (1 connections) — `src/io/UsbDevice.hpp`
+- **Nak** (1 connections) — `src/io/UsbDevice.hpp`
+- **Stall** (1 connections) — `src/io/UsbDevice.hpp`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 22](Community_22.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

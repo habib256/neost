@@ -1,37 +1,39 @@
 # Community 354
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
-- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **condition_variable** (1 connections)
+- **mutex** (1 connections)
+- **size_t** (1 connections)
+- **pthread_t** (1 connections)
+- **cv** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
+- **host** (1 connections) — `src/core/EmuFiber.cpp`
+- **m** (1 connections) — `src/core/EmuFiber.cpp`
+- **map** (1 connections) — `src/core/EmuFiber.cpp`
+- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
+- **quit** (1 connections) — `src/core/EmuFiber.cpp`
+- **thread** (1 connections) — `src/core/EmuFiber.cpp`
+- **ucontext_t** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 36](Community_36.md) (5 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 415](Community_415.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -17,7 +17,7 @@
 - [Community 180](Community_180.md) (4 shared connections)
 - [Community 553](Community_553.md) (4 shared connections)
 - [Community 191](Community_191.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 - [Community 296](Community_296.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)

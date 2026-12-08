@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **testPacing()** (16 connections) — `tests/selftest_logic.cpp`
+- **testPacing()** (15 connections) — `tests/selftest_logic.cpp`
 - **AudioPacer** (14 connections) — `src/core/Pacing.hpp`
 - **FramePacer** (10 connections) — `src/core/Pacing.hpp`
 - **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
@@ -34,16 +34,16 @@
 ## Relationships
 
 - [Community 553](Community_553.md) (7 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 438](Community_438.md) (3 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
 - [Community 38](Community_38.md) (2 shared connections)
 - [Community 503](Community_503.md) (2 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 - [Community 8](Community_8.md) (1 shared connections)
 
 ## Source Files
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 45 (60%)
-- INFERRED: 30 (40%)
+- EXTRACTED: 44 (59%)
+- INFERRED: 30 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,17 @@
 # Community 237
 
-> 28 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (12 connections) — `TODO.md`
-- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
 - **1. Feuille de route du TT030** (6 connections) — `TODO.md`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
-- **10. Suites du Falcon expérimental et travaux communs** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
 - **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
 - **8. 🧱 Dette d'architecture et de documentation** (2 connections) — `TODO.md`
 - **2. 🥅 Le filet de l'échange** (1 connections) — `TODO.md`
-- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
-- **3.2 MFP 68901** (1 connections) — `TODO.md`
-- **3.3 Blitter** (1 connections) — `TODO.md`
-- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
-- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (1 connections) — `TODO.md`
-- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
 - **Autres travaux du projet** (1 connections) — `TODO.md`
 - **Bugs ouverts** (1 connections) — `TODO.md`
 - **Campagnes à mener** (1 connections) — `TODO.md`
@@ -29,21 +20,19 @@
 - **Monter l'échelle** (1 connections) — `TODO.md`
 - **Priorité actuelle — Atari TT030** (1 connections) — `TODO.md`
 - **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- *... and 3 more nodes in this community*
+- **Références du projet** (1 connections) — `TODO.md`
+- **Réseau, stockage, ports** (1 connections) — `TODO.md`
+- **Station MIDI** (1 connections) — `TODO.md`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 317](Community_317.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
-- [Community 262](Community_262.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 - [Community 153](Community_153.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 642](Community_642.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (79%)
-- INFERRED: 8 (21%)
+- EXTRACTED: 23 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

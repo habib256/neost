@@ -1,6 +1,6 @@
 # Fdc
 
-> God node · 367 connections · `src/io/Fdc.hpp`
+> God node · 366 connections · `src/io/Fdc.hpp`
 
 **Community:** [Community 12](Community_12.md)
 
@@ -78,7 +78,7 @@
 - .Rig() `INFERRED`
 - .Rig() `INFERRED`
 - .Rig() `INFERRED`
-- *…and 19 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 18 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

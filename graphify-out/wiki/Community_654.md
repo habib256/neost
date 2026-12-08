@@ -1,26 +1,30 @@
 # Community 654
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
-- **early_frame()** (1 connections) — `tools/run_libretro.py`
-- **left_down()** (1 connections) — `tools/run_libretro.py`
-- **La souris relative reste disponible avant GEM et reprend le bouton au…** (1 connections) — `tools/run_libretro.py`
+- **NamedRange** (10 connections) — `src/core/HeatMapView.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **tag** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,35 +1,49 @@
 # Community 416
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Performance du cœur NeoST — profil, optimisations, recette de build** (8 connections) — `docs/PERFORMANCE.md`
-- **3. Les optimisations, et ce qu'elles paient** (6 connections) — `docs/PERFORMANCE.md`
-- **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
-- **5. La recette de build : PGO + LTO** (2 connections) — `docs/PERFORMANCE.md`
-- **1. Refaire le profil** (1 connections) — `docs/PERFORMANCE.md`
-- **3.3 `busFaultN` — sortie anticipée pour la RAM ordinaire** (1 connections) — `docs/PERFORMANCE.md`
-- **3.4 Shifter — deux tables au lieu de deux boucles** (1 connections) — `docs/PERFORMANCE.md`
-- **4. Résultat des optimisations de code** (1 connections) — `docs/PERFORMANCE.md`
-- **⚠ Le piège du PGO, qui coûte le gain sans rien dire** (1 connections) — `docs/PERFORMANCE.md`
+- **.hasNativeFrame()** (15 connections) — `src/core/Shifter.hpp`
+- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
+- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
+- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
+- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
+- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
+- **.snapLiveTop()** (6 connections) — `src/core/Shifter.hpp`
+- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
+- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **Shifter** (1 connections)
 
 ## Relationships
 
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
+- [Community 314](Community_314.md) (9 shared connections)
+- [Community 43](Community_43.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 253](Community_253.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
 - [Community 138](Community_138.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
+- `src/core/Framing.cpp`
+- `src/core/Shifter.hpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 35 (57%)
+- INFERRED: 26 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,54 +1,60 @@
 # Community 48
 
-> 53 nodes
+> 120 nodes
 
 ## Key Concepts
 
+- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
+- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
 - **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
 - **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
 - **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
 - **M68** (17 connections) — `tools/run_falcon_dsp.py`
 - **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
 - **main()** (15 connections) — `tools/run_falcon_sound.py`
 - **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
 - **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
-- **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **program_burst()** (9 connections) — `tools/run_falcon_dsp.py`
-- **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
-- **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (7 connections) — `tools/run_falcon_dsp.py`
-- **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
-- **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
-- **m68_exec_lod()** (6 connections) — `tools/run_falcon_dsp.py`
-- **.l()** (6 connections) — `tools/run_falcon_dsp.py`
-- **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
-- **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
-- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
-- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
-- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
-- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
-- **wave** (3 connections)
-- *... and 28 more nodes in this community*
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.alu()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- *... and 95 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (25 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 481](Community_481.md) (4 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 3](Community_3.md) (67 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
+- [Community 481](Community_481.md) (6 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [Community 108](Community_108.md) (4 shared connections)
+- [Community 645](Community_645.md) (2 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
+- `tools/make_blankline_test.py`
+- `tools/make_respulse_test.py`
+- `tools/make_vblank_test.py`
 - `tools/run_falcon_dsp.py`
 - `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 123 (77%)
-- INFERRED: 37 (23%)
+- EXTRACTED: 248 (57%)
+- INFERRED: 187 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

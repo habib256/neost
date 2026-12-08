@@ -1,30 +1,40 @@
 # Community 542
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **verilated** (4 connections)
+- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
+- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
+- **main()** (3 connections) — `tools/stcpu_bench.cpp`
+- **main()** (2 connections) — `tools/stblitter_bench.cpp`
+- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
+- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
+- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
+- **vstblitter_bench_top** (1 connections)
+- **vstcpu_bench_top** (1 connections)
 
 ## Relationships
 
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 132](Community_132.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

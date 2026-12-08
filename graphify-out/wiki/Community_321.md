@@ -1,44 +1,58 @@
 # Community 321
 
-> 8 nodes
+> 22 nodes
 
 ## Key Concepts
 
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
 - **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
 - **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
 - **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
 - **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.addMfpWaitCycles()** (3 connections) — `src/core/Cpu68k.hpp`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
 - **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 293](Community_293.md) (5 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 371](Community_371.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 241](Community_241.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/FALCON_BRINGUP.md`
+- `docs/HATARI_DIVERGENCES.md`
 - `docs/MAME_DIVERGENCES.md`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (56%)
-- INFERRED: 12 (44%)
+- EXTRACTED: 33 (45%)
+- INFERRED: 40 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,39 @@
 # Community 561
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
-- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
-- **Mono** (1 connections) — `src/core/Bus.hpp`
-- **Rgb** (1 connections) — `src/core/Bus.hpp`
-- **Tv** (1 connections) — `src/core/Bus.hpp`
-- **Vga** (1 connections) — `src/core/Bus.hpp`
+- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
+- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **main()** (3 connections) — `tests/android_menu_preview.cpp`
+- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
+- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
+- **string** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 92](Community_92.md) (4 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 332](Community_332.md) (2 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 19 (73%)
+- INFERRED: 7 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

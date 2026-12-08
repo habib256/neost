@@ -14,12 +14,15 @@
 
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <deque>
 #include <fstream>
 #include <iterator>
+#include <optional>
+#include <string_view>
 #include <sstream>
 
 #include "io/StJoyBits.hpp"
@@ -308,6 +311,14 @@ std::string trim(const std::string& s) {
     return s.substr(a, b - a + 1);
 }
 
+std::optional<int> decimalOption(std::string_view value) {
+    int number = 0;
+    const char* end = value.data() + value.size();
+    const auto parsed = std::from_chars(value.data(), end, number);
+    if (parsed.ec != std::errc{} || parsed.ptr != end) return std::nullopt;
+    return number;
+}
+
 Dev devFromName(const std::string& v, bool& ok) {
     ok = true;
     if (v == "joystick") return Dev::Joystick;
@@ -330,12 +341,19 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
     int n = 0;
     while (std::getline(in, line)) {
         ++n;
+        if (n == 1 && line.compare(0, 3, "\xEF\xBB\xBF") == 0) line.erase(0, 3);
         line = trim(line);
         if (line.empty() || line[0] == '#' || line[0] == ';') continue;
         if (line.front() == '[' && line.back() == ']') {
+            const std::string title = trim(line.substr(1, line.size() - 2));
+            if (title.empty()) {
+                cur = nullptr;
+                std::fprintf(stderr, "[NeoST] %s:%d: ignored unnamed profile\n", origin, n);
+                continue;
+            }
             out.emplace_back();
             cur = &out.back();
-            cur->title = trim(line.substr(1, line.size() - 2));
+            cur->title = title;
             continue;
         }
         const auto eq = line.find('=');
@@ -353,10 +371,20 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
         } else if (key == "crc32") {
             std::stringstream ss(val);
             std::string item;
-            while (ss >> item) cur->crcs.push_back(uint32_t(std::strtoul(item.c_str(), nullptr, 16)));
+            while (ss >> item) {
+                std::string_view digits = item;
+                if (digits.substr(0, 2) == "0x" || digits.substr(0, 2) == "0X") digits.remove_prefix(2);
+                uint32_t crc = 0;
+                const char* end = digits.data() + digits.size();
+                const auto parsed = std::from_chars(digits.data(), end, crc, 16);
+                if (parsed.ec == std::errc{} && parsed.ptr == end) cur->crcs.push_back(crc);
+                else std::fprintf(stderr, "[NeoST] %s:%d: ignored invalid CRC-32 %s\n", origin, n, item.c_str());
+            }
         } else if (key == "ports") {
-            cur->ports = val == "swapped" ? Options::Ports::Swapped : val == "normal" ? Options::Ports::Normal
-                                                                      : Options::Ports::Auto;
+            if (val == "swapped") cur->ports = Options::Ports::Swapped;
+            else if (val == "normal") cur->ports = Options::Ports::Normal;
+            else if (val == "auto") cur->ports = Options::Ports::Auto;
+            else std::fprintf(stderr, "[NeoST] %s:%d: ignored invalid ports setting %s\n", origin, n, val.c_str());
         } else if (key.size() == 7 && key.compare(0, 6, "device") == 0 && key[6] >= '1' && key[6] <= '4') {
             bool ok = false;
             const unsigned port = unsigned(key[6] - '1');
@@ -391,19 +419,18 @@ void parseProfiles(const std::string& text, const char* origin, std::vector<Prof
 }
 
 // CRC-32 (polynôme réfléchi EDB88320) : celui des fiches TOSEC et No-Intro.
-uint32_t crc32File(const std::string& path) {
-    static uint32_t table[256];
-    static bool ready = false;
-    if (!ready) {
-        for (uint32_t i = 0; i < 256; ++i) {
+std::optional<uint32_t> crc32File(const std::string& path) {
+    static const auto table = [] {
+        std::array<uint32_t, 256> values{};
+        for (uint32_t i = 0; i < values.size(); ++i) {
             uint32_t c = i;
             for (int k = 0; k < 8; ++k) c = (c & 1) ? 0xEDB88320u ^ (c >> 1) : c >> 1;
-            table[i] = c;
+            values[i] = c;
         }
-        ready = true;
-    }
+        return values;
+    }();
     std::ifstream f(path, std::ios::binary);
-    if (!f) return 0;
+    if (!f) return std::nullopt;
     uint32_t crc = 0xFFFFFFFFu;
     char buf[65536];
     std::size_t total = 0;
@@ -411,9 +438,10 @@ uint32_t crc32File(const std::string& path) {
         f.read(buf, sizeof buf);
         const std::size_t got = std::size_t(f.gcount());
         total += got;
-        if (total > (64u << 20)) return 0;            // pas une image de disquette
+        if (total > (64u << 20)) return std::nullopt;            // pas une image de disquette
         for (std::size_t i = 0; i < got; ++i) crc = table[(crc ^ uint8_t(buf[i])) & 0xFF] ^ (crc >> 8);
     }
+    if (!f.eof() || f.bad() || !total) return std::nullopt;
     return crc ^ 0xFFFFFFFFu;
 }
 
@@ -643,21 +671,24 @@ void readOptions(OptionGetter get, bool mouseStick) {
             const ActionDef* a = findAction(get(key.c_str(), "auto"));
             g_opt.binds[p][i] = a ? Bind{a->act, a->arg} : Bind{};
         }
+    const Options::Ports previousPorts = g_opt.ports;
     const std::string ports = get("neost_ports", "auto");
     g_opt.ports = ports == "normal" ? Options::Ports::Normal : ports == "swapped" ? Options::Ports::Swapped
                                                                                   : Options::Ports::Auto;
-    g_opt.autofirePeriod = std::max(2, std::min(60, std::atoi(get("neost_autofire_rate", "4").c_str())));
+    g_opt.autofirePeriod = std::clamp(decimalOption(get("neost_autofire_rate", "4")).value_or(4), 2, 60);
     g_opt.leftStick = get("neost_left_stick", "enabled") != "disabled";
-    g_opt.deadzone = std::max(0.0, std::min(0.9, std::atoi(get("neost_deadzone", "15").c_str()) / 100.0));
-    const std::string mouseDeadzone = get("neost_mouse_deadzone", "linked");
-    g_opt.mouseDeadzone = mouseDeadzone == "linked" ? g_opt.deadzone
-        : std::clamp(std::atoi(mouseDeadzone.c_str()), 0, 50) / 100.0;
+    g_opt.deadzone = std::clamp(decimalOption(get("neost_deadzone", "15")).value_or(15), 0, 90) / 100.0;
+    const auto mouseDeadzone = decimalOption(get("neost_mouse_deadzone", "linked"));
+    g_opt.mouseDeadzone = mouseDeadzone ? std::clamp(*mouseDeadzone, 0, 50) / 100.0 : g_opt.deadzone;
     g_opt.mouseRadial = get("neost_mouse_stick_shape", "axes") == "radial";
-    g_opt.accel = std::max(1, std::min(3, std::atoi(get("neost_mouse_accel", "2").c_str())));
+    g_opt.accel = std::clamp(decimalOption(get("neost_mouse_accel", "2")).value_or(2), 1, 3);
     g_opt.profiles = get("neost_input_profiles", "enabled") != "disabled";
     // L'option des ports (ou le profil) a changé : elle reprend la main sur l'échange à chaud.
     const bool want = resolvedPortsSwapped();
-    if (want != g_lastPortsResolved) { g_rt.swap = want; g_lastPortsResolved = want; }
+    if (g_opt.ports != previousPorts || want != g_lastPortsResolved) {
+        g_rt.swap = want;
+        g_lastPortsResolved = want;
+    }
 }
 
 const retro_controller_info* controllerInfo() {
@@ -761,10 +792,10 @@ std::string selectProfile(const std::vector<std::string>& contentPaths) {
     for (const auto& p : g_profiles) wantCrc |= !p.crcs.empty();
     if (wantCrc) {
         for (const auto& path : contentPaths) {
-            const uint32_t crc = crc32File(path);
+            const auto crc = crc32File(path);
             if (!crc) continue;
             for (std::size_t i = 0; i < g_profiles.size(); ++i)
-                if (std::find(g_profiles[i].crcs.begin(), g_profiles[i].crcs.end(), crc) != g_profiles[i].crcs.end()) {
+                if (std::find(g_profiles[i].crcs.begin(), g_profiles[i].crcs.end(), *crc) != g_profiles[i].crcs.end()) {
                     g_profile = int(i);
                     g_profileTitle = g_profiles[i].title;
                     return g_profileTitle;

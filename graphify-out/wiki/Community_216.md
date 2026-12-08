@@ -14,9 +14,9 @@
 - **GLFWwindow** (7 connections)
 - **injButton()** (6 connections) — `src/gui/HeatMapHarness.cpp`
 - **KeyName** (5 connections) — `src/gui/HeatMapHarness.cpp`
-- **heatHarnessFrame()** (5 connections) — `src/gui/HeatMapHarness.cpp`
 - **injModKeys()** (5 connections) — `src/gui/HeatMapHarness.cpp`
 - **windowNamed()** (5 connections) — `src/gui/HeatMapHarness.cpp`
+- **.watchRangeByIndex()** (4 connections) — `src/core/Cpu68k.hpp`
 - **dbgCentral()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **injPos()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **keyByName()** (4 connections) — `src/gui/HeatMapHarness.cpp`
@@ -33,25 +33,26 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 482](Community_482.md) (5 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 176](Community_176.md) (3 shared connections)
-- [Community 221](Community_221.md) (3 shared connections)
+- [Community 550](Community_550.md) (11 shared connections)
+- [Community 121](Community_121.md) (7 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
 - [Community 293](Community_293.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 173](Community_173.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Cpu68k.hpp`
 - `src/gui/HeatMapHarness.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 137 (92%)
+- EXTRACTED: 139 (92%)
 - INFERRED: 12 (8%)
 - AMBIGUOUS: 0 (0%)
 

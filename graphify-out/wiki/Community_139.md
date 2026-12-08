@@ -1,53 +1,62 @@
 # Community 139
 
-> 26 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **Touch** (18 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
-- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
-- **SDL_FingerID** (3 connections)
-- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
-- **.promote()** (2 connections) — `src/android/main_android.cpp`
-- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
-- **SDL_Event** (1 connections)
-- **Uint64** (1 connections)
-- **active** (1 connections) — `src/android/main_android.cpp`
-- **count** (1 connections) — `src/android/main_android.cpp`
-- **f** (1 connections) — `src/android/main_android.cpp`
-- **id** (1 connections) — `src/android/main_android.cpp`
-- **used** (1 connections) — `src/android/main_android.cpp`
-- **x** (1 connections) — `src/android/main_android.cpp`
-- **y** (1 connections) — `src/android/main_android.cpp`
-- **kMax** (1 connections) — `src/android/main_android.cpp`
-- **mover** (1 connections) — `src/android/main_android.cpp`
-- **moverOk** (1 connections) — `src/android/main_android.cpp`
-- **peak** (1 connections) — `src/android/main_android.cpp`
-- **remX** (1 connections) — `src/android/main_android.cpp`
-- **remY** (1 connections) — `src/android/main_android.cpp`
-- **startMs** (1 connections) — `src/android/main_android.cpp`
-- *... and 1 more nodes in this community*
+- **FpuEnv.cpp** (37 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **.raiseFlags()** (30 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.fromBits()** (22 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.zero()** (21 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.roundPack()** (20 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.scale()** (17 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.addSub()** (15 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.propagateNaN()** (15 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.mul()** (14 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Num** (13 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **.div()** (13 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.infinity()** (13 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.roundToInt()** (12 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.invalidOperation()** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.sqrt()** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.fromDouble()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.fromFloat()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.Num()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **.add()** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.eq()** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.fromDouble()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.fromSingle()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.le()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.lt()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.toInteger()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 275](Community_275.md) (2 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 63](Community_63.md) (66 shared connections)
+- [Community 98](Community_98.md) (37 shared connections)
+- [Community 264](Community_264.md) (28 shared connections)
+- [Community 202](Community_202.md) (28 shared connections)
+- [Community 2](Community_2.md) (9 shared connections)
+- [Community 58](Community_58.md) (7 shared connections)
+- [Community 588](Community_588.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/FPU/FpuFormats.h`
+- `extern/moira/Moira/FPU/MFloat80.h`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 187 (65%)
+- INFERRED: 102 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

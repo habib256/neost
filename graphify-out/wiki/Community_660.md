@@ -4,24 +4,23 @@
 
 ## Key Concepts
 
-- **retro_controller_info** (4 connections) — `src/libretro/libretro.h`
-- **controllerInfo()** (2 connections) — `src/libretro/InputMap.cpp`
-- **num_types** (1 connections) — `src/libretro/libretro.h`
-- **types** (1 connections) — `src/libretro/libretro.h`
+- **Line** (4 connections) — `src/gui/HeatMapWindow.cpp`
+- **.put()** (4 connections) — `src/gui/HeatMapWindow.cpp`
+- **first** (1 connections) — `src/gui/HeatMapWindow.cpp`
+- **right** (1 connections) — `src/gui/HeatMapWindow.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 425](Community_425.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
-- `src/libretro/libretro.h`
+- `src/gui/HeatMapWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

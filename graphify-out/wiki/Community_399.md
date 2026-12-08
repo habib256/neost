@@ -1,33 +1,44 @@
 # Community 399
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
-- **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
-- **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
-- **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
-- **vector** (2 connections)
-- **string** (1 connections)
-- **snd_seq_t** (1 connections)
-- **client** (1 connections) — `src/audio/MidiAlsa.hpp`
-- **ep** (1 connections) — `src/audio/MidiAlsa.hpp`
-- **port** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **string** (3 connections)
+- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
+- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
+- **files_** (1 connections) — `src/io/GemdosContent.hpp`
+- **path_** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 300](Community_300.md) (3 shared connections)
+- [Community 508](Community_508.md) (8 shared connections)
+- [Community 360](Community_360.md) (2 shared connections)
+- [Community 201](Community_201.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
+- [Community 430](Community_430.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiAlsa.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

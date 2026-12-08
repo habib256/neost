@@ -1,6 +1,6 @@
 # Community 97
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **StrWriter_cpp.h** (16 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **DasmNumberFormat** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **sprintx()** (9 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **.add()** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **sprintd()** (8 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **sprint()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
 - **sprint_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
@@ -32,18 +31,18 @@
 
 ## Relationships
 
-- [Community 98](Community_98.md) (8 shared connections)
+- [Community 98](Community_98.md) (6 shared connections)
 - [Community 4](Community_4.md) (5 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 264](Community_264.md) (3 shared connections)
+- [Community 370](Community_370.md) (3 shared connections)
 - [Community 2](Community_2.md) (3 shared connections)
-- [Community 370](Community_370.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
 - [Community 109](Community_109.md) (2 shared connections)
-- [Community 63](Community_63.md) (2 shared connections)
-- [Community 202](Community_202.md) (2 shared connections)
+- [Community 264](Community_264.md) (2 shared connections)
 - [Community 58](Community_58.md) (2 shared connections)
 - [Community 284](Community_284.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
+- [Community 266](Community_266.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (83%)
-- INFERRED: 15 (17%)
+- EXTRACTED: 69 (86%)
+- INFERRED: 11 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 31
 
-> 441 nodes
+> 438 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::opcode8h_0()** (12 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::read_memory()** (8 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::dsp_pm_2()** (5 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_pm_4()** (4 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_update_rn()** (4 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
@@ -24,26 +23,27 @@
 - **.dsp_enddo()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_illegal()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_nop()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_pm_2_2()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_pm_3()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_pm_4x()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_pm_5()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_reset()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- *... and 416 more nodes in this community*
+- **.dsp_rti()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_rts()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- *... and 413 more nodes in this community*
 
 ## Relationships
 
-- [Community 33](Community_33.md) (214 shared connections)
-- [Community 119](Community_119.md) (91 shared connections)
-- [Community 77](Community_77.md) (86 shared connections)
+- [Community 33](Community_33.md) (213 shared connections)
+- [Community 119](Community_119.md) (93 shared connections)
+- [Community 77](Community_77.md) (84 shared connections)
 - [Community 19](Community_19.md) (58 shared connections)
 - [Community 386](Community_386.md) (29 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
+- [Community 289](Community_289.md) (3 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
 - [Community 293](Community_293.md) (1 shared connections)
 - [Community 393](Community_393.md) (1 shared connections)
 - [Community 310](Community_310.md) (1 shared connections)
 - [Community 421](Community_421.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 958 (100%)
+- EXTRACTED: 954 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

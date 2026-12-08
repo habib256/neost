@@ -1,6 +1,6 @@
 # Community 161
 
-> 39 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -10,8 +10,6 @@
 - **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
 - **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
 - **probeFields()** (8 connections) — `src/headless/Observe.hpp`
-- **Server.hpp** (7 connections) — `src/headless/Server.hpp`
-- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
 - **parse()** (6 connections) — `src/util/JoyScript.hpp`
 - **Machine** (6 connections)
 - **probeValue()** (5 connections) — `src/headless/Observe.hpp`
@@ -29,20 +27,20 @@
 - **vector** (1 connections)
 - **function** (1 connections)
 - **string** (1 connections)
-- *... and 14 more nodes in this community*
+- **vector** (1 connections)
+- **hashRam** (1 connections) — `src/headless/Observe.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (10 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 482](Community_482.md) (3 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 553](Community_553.md) (5 shared connections)
+- [Community 442](Community_442.md) (4 shared connections)
+- [Community 314](Community_314.md) (3 shared connections)
 - [Community 118](Community_118.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
 - [Community 8](Community_8.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
+- [Community 697](Community_697.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
@@ -53,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 88 (94%)
-- INFERRED: 6 (6%)
+- EXTRACTED: 83 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

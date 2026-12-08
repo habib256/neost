@@ -1,6 +1,6 @@
 # Community 177
 
-> 28 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **framebufferTexture2DCompat()** (4 connections) — `src/gui/CrtEffectStack.cpp`
 - **glslDialects()** (4 connections) — `src/gui/OpenGLShader.cpp`
 - **GLuint** (4 connections)
-- **gl** (4 connections)
 - **bindFramebufferCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
 - **deleteFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
 - **genFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
@@ -29,16 +28,17 @@
 - **CrtEffectStack::CrtEffectStack()** (1 connections) — `src/gui/CrtEffectStack.cpp`
 - **shaderRunningOnGLES()** (1 connections) — `src/gui/OpenGLShader.cpp`
 - **vector** (1 connections)
-- *... and 3 more nodes in this community*
+- **GLint** (1 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
 - [Community 550](Community_550.md) (9 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
 - [Community 43](Community_43.md) (3 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
 - [Community 430](Community_430.md) (1 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 62 (97%)
+- EXTRACTED: 60 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

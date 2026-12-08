@@ -1,12 +1,11 @@
 # Community 43
 
-> 54 nodes
+> 53 nodes
 
 ## Key Concepts
 
 - **CrtEffectStack** (51 connections) — `src/gui/CrtEffectStack.h`
 - **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
-- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
 - **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
 - **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
 - **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
@@ -29,15 +28,16 @@
 - **failedW** (1 connections) — `src/gui/CrtEffectStack.h`
 - **fbo** (1 connections) — `src/gui/CrtEffectStack.h`
 - **firstFrame** (1 connections) — `src/gui/CrtEffectStack.h`
-- *... and 29 more nodes in this community*
+- **initialized** (1 connections) — `src/gui/CrtEffectStack.h`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
 - [Community 190](Community_190.md) (5 shared connections)
-- [Community 214](Community_214.md) (4 shared connections)
-- [Community 314](Community_314.md) (4 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 416](Community_416.md) (4 shared connections)
 - [Community 177](Community_177.md) (3 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 87](Community_87.md) (1 shared connections)
 - [Community 422](Community_422.md) (1 shared connections)
@@ -51,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (78%)
-- INFERRED: 20 (22%)
+- EXTRACTED: 71 (83%)
+- INFERRED: 15 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

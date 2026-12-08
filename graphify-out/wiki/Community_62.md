@@ -1,41 +1,62 @@
 # Community 62
 
-> 12 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Mode** (3 connections)
-- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Mt32Synth** (46 connections) — `src/audio/Mt32Synth.hpp`
+- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
+- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **.lastError()** (4 connections) — `src/audio/Mt32Synth.hpp`
+- **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **.model()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **string** (3 connections)
+- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (3 connections) — `CHANGELOG.md`
+- **.portKindName()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.setGain()** (2 connections) — `src/audio/Mt32Synth.hpp`
+- **vector** (2 connections)
+- **dmaGate_** (2 connections) — `src/audio/Audio.hpp`
+- **falconSource_** (2 connections) — `src/audio/Audio.hpp`
+- **Son de la démo WASM : les samples redeviennent audibles (2026-08-11)** (2 connections) — `CHANGELOG.md`
+- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.close()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.close()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.panic()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.panic()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **data_** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **error_** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **cycle** (1 connections) — `src/audio/Mt32Synth.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
+- [Community 205](Community_205.md) (7 shared connections)
+- [Community 87](Community_87.md) (7 shared connections)
+- [Community 214](Community_214.md) (7 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInfo_cpp.h`
+- `CHANGELOG.md`
+- `src/audio/Audio.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/Mt32Synth.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 54 (63%)
+- INFERRED: 32 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

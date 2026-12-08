@@ -1,6 +1,6 @@
 # Community 538
 
-> 50 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **Int64** (3 connections) — `extern/lzma/7zTypes.h`
 - **SecToLook_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
 - **SecToRead_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
-- *... and 25 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (17 shared connections)
-- [Community 223](Community_223.md) (11 shared connections)
-- [Community 285](Community_285.md) (10 shared connections)
+- [Community 349](Community_349.md) (18 shared connections)
+- [Community 223](Community_223.md) (10 shared connections)
+- [Community 285](Community_285.md) (8 shared connections)
 - [Community 376](Community_376.md) (5 shared connections)
 - [Community 159](Community_159.md) (4 shared connections)
 - [Community 531](Community_531.md) (2 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 592](Community_592.md) (1 shared connections)
+- [Community 409](Community_409.md) (1 shared connections)
 - [Community 52](Community_52.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 305](Community_305.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 138 (99%)
+- EXTRACTED: 139 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
