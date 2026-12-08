@@ -1,15 +1,13 @@
 # Community 362
 
-> 27 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **SymbolTable** (23 connections) — `src/core/Symbols.hpp`
-- **.nameFor()** (9 connections) — `src/core/Symbols.hpp`
 - **.load()** (8 connections) — `src/core/Symbols.hpp`
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
-- **.count()** (6 connections) — `src/core/Symbols.hpp`
 - **string** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
 - **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
@@ -29,19 +27,20 @@
 - **addressMask_** (1 connections) — `src/core/Symbols.hpp`
 - **byName_** (1 connections) — `src/core/Symbols.hpp`
 - **addr** (1 connections) — `src/core/Symbols.hpp`
-- *... and 2 more nodes in this community*
+- **name** (1 connections) — `src/core/Symbols.hpp`
+- **syms_** (1 connections) — `src/core/Symbols.hpp`
 
 ## Relationships
 
 - [Community 482](Community_482.md) (10 shared connections)
 - [Community 121](Community_121.md) (6 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 128](Community_128.md) (4 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 190](Community_190.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 50 (68%)
-- INFERRED: 24 (32%)
+- EXTRACTED: 49 (78%)
+- INFERRED: 14 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

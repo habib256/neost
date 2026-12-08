@@ -454,7 +454,8 @@ enum class ExportType : uint8_t { Png, Ppm, Unknown };
 ExportType exportType(std::string& path);
 // Déplacement d'une sélection au clavier, dans sa région : dx = ±1 cellule ;
 // dy = ±1 ligne À L'ÉCRAN (−1 = vers le haut), donc vers les adresses hautes quand
-// l'adresse basse est en bas. Hors de la région : la sélection ne bouge pas.
+// l'adresse basse est en bas. Une ligne finale incomplète borne le mouvement
+// vertical à sa dernière cellule. Hors de la région, la sélection ne bouge pas.
 CellRef stepCell(const Layout& l, CellRef c, int dx, int dy);
 // Ordonnée canevas de la FRONTIÈRE basse d'adresse de la ligne `row` d'une colonne
 // (la ligne `row` occupe l'intervalle entre rowEdge(row) et rowEdge(row + 1)).
@@ -512,7 +513,7 @@ public:
     bool step(const HeatMap& heat, std::size_t pageBudget);
     void restart();
     const std::vector<HotCell>& top(int kind) const { return pub_[kind & 3]; }
-    bool     ready() const { return passes_ > 0; }   // au moins un parcours publié
+    bool     ready() const { return ready_; }   // un parcours publié depuis l'invalidation
     uint64_t passes() const { return passes_; }
     std::size_t pagesScanned() const { return scanned_; }   // instrumentation (tests)
 private:
@@ -522,6 +523,7 @@ private:
     std::size_t slot_ = 0;
     uint64_t epoch_ = ~uint64_t(0);
     uint64_t passes_ = 0;
+    bool ready_ = false;
     std::size_t scanned_ = 0;
 };
 // Parcours complet d'un coup (headless, tests) : les N plus comptées d'un type.

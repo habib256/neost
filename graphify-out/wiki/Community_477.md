@@ -1,47 +1,32 @@
 # Community 477
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
+- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 191](Community_191.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/StateArchive.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/StePads.hpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (37%)
-- INFERRED: 17 (63%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,29 +4,35 @@
 
 ## Key Concepts
 
-- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
-- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
-- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
-- **file_time_type** (1 connections)
-- **path** (1 connections)
-- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
-- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
-- **time_** (1 connections) — `src/io/GemdosHd.cpp`
+- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
+- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
+- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
+- **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
+- **NetUSBee — NE2000 + hôte USB ISP1160 sur le port cartouche (`--netusbee`, GUI Network)** (1 connections) — `docs/EXTENSIONS.md`
+- **Oracle : trace de référence et rejeu (`--key-log`, `--key-replay`)** (1 connections) — `docs/EXTENSIONS.md`
+- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
 
 ## Relationships
 
-- [Community 111](Community_111.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 300](Community_300.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
+- `docs/EXTENSIONS.md`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (75%)
+- INFERRED: 4 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

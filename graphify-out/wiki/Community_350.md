@@ -1,42 +1,37 @@
 # Community 350
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
+- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
 - **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
+- [Community 442](Community_442.md) (4 shared connections)
 - [Community 653](Community_653.md) (3 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 72](Community_72.md) (2 shared connections)
+- [Community 482](Community_482.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_stop_logic.cpp`
+- `tests/stx_sector_rewrite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (72%)
-- INFERRED: 9 (28%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

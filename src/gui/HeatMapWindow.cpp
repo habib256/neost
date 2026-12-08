@@ -1290,11 +1290,11 @@ void drawHeatMapWindow(App& A, Machine& m) {
 
     // ---- Inspecteur : les plus sollicitées, quelques pages par trame -----------------------
     if (S.opt.inspector && shown) {
-        if (S.hotSrc != shown || S.hotFrozen != S.frozen || S.hotEpoch != shown->epoch()) {
+        if (S.hotSrc != shown || S.hotFrozen != S.frozen || S.hotEpoch != shown->countEpoch()) {
             if (S.hotSrc != shown || S.hotFrozen != S.frozen) S.hot = hv::HotList();
             S.hotSrc = shown;
             S.hotFrozen = S.frozen;
-            S.hotEpoch = shown->epoch();
+            S.hotEpoch = shown->countEpoch();
             S.hotWait = 0;
         }
         if (S.hotWait > 0) --S.hotWait;

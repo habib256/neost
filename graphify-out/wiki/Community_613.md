@@ -4,24 +4,24 @@
 
 ## Key Concepts
 
-- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
-- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **Dest** (6 connections) — `src/core/Crossbar.hpp`
+- **Dac** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
+- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (2 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

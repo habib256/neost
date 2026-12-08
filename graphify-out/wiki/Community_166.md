@@ -1,53 +1,49 @@
 # Community 166
 
-> 22 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
-- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
-- **ILookInStreamPtr** (9 connections)
-- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
-- **memSeek()** (5 connections) — `src/util/Archive.cpp`
-- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
-- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
-- **ISeqInStreamPtr** (4 connections)
-- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
-- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
-- **memRead()** (3 connections) — `src/util/Archive.cpp`
-- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
-- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
-- **ISeekInStreamPtr** (2 connections)
+- **Reader** (15 connections) — `src/util/Archive.hpp`
+- **ZipMember** (12 connections) — `src/util/Archive.hpp`
+- **Member** (7 connections) — `src/util/Archive.hpp`
+- **.members()** (5 connections) — `src/util/Archive.hpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **.Reader()** (1 connections) — `src/util/Archive.hpp`
+- **.operator=()** (1 connections) — `src/util/Archive.hpp`
+- **.directory()** (1 connections) — `src/util/Archive.hpp`
+- **unique_ptr** (1 connections)
+- **SevenZip** (1 connections)
+- **directory** (1 connections) — `src/util/Archive.hpp`
+- **name** (1 connections) — `src/util/Archive.hpp`
+- **size** (1 connections) — `src/util/Archive.hpp`
+- **data_** (1 connections) — `src/util/Archive.hpp`
+- **kMaxUnpacked** (1 connections) — `src/util/Archive.hpp`
+- **sz_** (1 connections) — `src/util/Archive.hpp`
+- **zip_** (1 connections) — `src/util/Archive.hpp`
+- **compressedSize** (1 connections) — `src/util/Archive.hpp`
+- **crc** (1 connections) — `src/util/Archive.hpp`
+- **localHeader** (1 connections) — `src/util/Archive.hpp`
+- **method** (1 connections) — `src/util/Archive.hpp`
+- **name** (1 connections) — `src/util/Archive.hpp`
+- **size** (1 connections) — `src/util/Archive.hpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (14 shared connections)
-- [Community 285](Community_285.md) (8 shared connections)
-- [Community 223](Community_223.md) (7 shared connections)
-- [Community 538](Community_538.md) (6 shared connections)
 - [Community 376](Community_376.md) (4 shared connections)
-- [Community 159](Community_159.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zStream.c`
-- `extern/lzma/7zTypes.h`
-- `src/util/Archive.cpp`
+- `src/util/Archive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 33 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

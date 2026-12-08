@@ -98,6 +98,8 @@ public:
     // Désactivée : les détails sont libérés.
     void setDetail(bool on);
     bool detail() const { return detail_; }
+    // Invalidation des comptes, y compris si le détail est réactivé aussitôt.
+    uint64_t countEpoch() const { return countEpoch_; }
 
     // ---- Enregistrement --------------------------------------------------------------
     // Date toutes les cellules recouvertes par [off, off+len) dans la région.
@@ -146,5 +148,6 @@ private:
     int64_t  lastClock_   = 0;
     uint32_t lastStamp_   = 0;
     uint64_t epoch_       = 0;
+    uint64_t countEpoch_  = 0;
     bool     detail_      = false;
 };

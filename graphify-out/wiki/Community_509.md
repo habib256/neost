@@ -1,29 +1,34 @@
 # Community 509
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
-- **until()** (1 connections) — `tools/run_libretro.py`
-- **Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à…** (1 connections) — `tools/run_libretro.py`
-- **Écritures jetées puis gardées en cours de partie, en A puis en B : la copie…** (1 connections) — `tools/run_libretro.py`
+- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
+- **.serializeFpu()** (7 connections) — `src/core/Cpu68k.cpp`
+- **.serialize030()** (6 connections) — `src/core/Cpu68k.cpp`
+- **StateArchive** (6 connections)
+- **.serialize040()** (5 connections) — `src/core/Cpu68k.cpp`
+- **.serializeRegisters()** (5 connections) — `src/core/Cpu68k.cpp`
+- **.irqDeliverable()** (2 connections) — `src/core/Cpu68k.cpp`
+- **.is040()** (2 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
+- [Community 9](Community_9.md) (9 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 235](Community_235.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
+- [Community 190](Community_190.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (74%)
+- INFERRED: 8 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

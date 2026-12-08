@@ -1,41 +1,61 @@
 # Community 52
 
-> 14 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **MidiOutHost.cpp** (50 connections) — `src/audio/MidiOutHost.cpp`
+- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
+- **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
+- **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **DWORD** (6 connections) — `extern/lzma/7zTypes.h`
+- **.parse()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.releasePort_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeDestinations()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **vector** (5 connections)
+- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::workerLoop()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeVirtualPort()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::destinationsAvailable()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::panic()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::portKindName()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 42](Community_42.md) (29 shared connections)
+- [Community 300](Community_300.md) (5 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 105](Community_105.md) (4 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 482](Community_482.md) (2 shared connections)
+- [Community 592](Community_592.md) (2 shared connections)
 - [Community 25](Community_25.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_mouse_monitor_logic.cpp`
+- `extern/lzma/7zTypes.h`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (79%)
-- INFERRED: 4 (21%)
+- EXTRACTED: 110 (83%)
+- INFERRED: 23 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,53 +1,53 @@
 # Community 139
 
-> 36 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
-- **press()** (13 connections) — `tools/run_libretro.py`
-- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
-- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
-- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
-- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
-- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
-- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
-- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
-- **joy_log()** (6 connections) — `tools/run_libretro.py`
-- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
-- **osk_flags()** (6 connections) — `tools/run_libretro.py`
-- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
-- **descriptor()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
-- **fire()** (4 connections) — `tools/run_libretro.py`
-- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
-- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
-- **show_performance()** (2 connections) — `tools/run_libretro.py`
-- **shift()** (1 connections) — `tools/run_libretro.py`
-- **text_mask()** (1 connections) — `tools/run_libretro.py`
-- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
-- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
-- **Le Shift du clavier virtuel est indépendant de la touche physique.** (1 connections) — `tools/run_libretro.py`
-- *... and 11 more nodes in this community*
+- **Touch** (18 connections) — `src/android/main_android.cpp`
+- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
+- **Finger** (6 connections) — `src/android/main_android.cpp`
+- **2026-11-18 — Web : commandes tactiles et plein écran sur iPhone** (4 connections) — `CHANGELOG.md`
+- **.slotOf()** (3 connections) — `src/android/main_android.cpp`
+- **SDL_FingerID** (3 connections)
+- **.freeSlot()** (2 connections) — `src/android/main_android.cpp`
+- **.promote()** (2 connections) — `src/android/main_android.cpp`
+- **Chasse round 3 : trois axes rendent ZÉRO, et la lentille de régression démolit deux de mes correctifs (2026-09-01)** (2 connections) — `CHANGELOG.md`
+- **SDL_Event** (1 connections)
+- **Uint64** (1 connections)
+- **active** (1 connections) — `src/android/main_android.cpp`
+- **count** (1 connections) — `src/android/main_android.cpp`
+- **f** (1 connections) — `src/android/main_android.cpp`
+- **id** (1 connections) — `src/android/main_android.cpp`
+- **used** (1 connections) — `src/android/main_android.cpp`
+- **x** (1 connections) — `src/android/main_android.cpp`
+- **y** (1 connections) — `src/android/main_android.cpp`
+- **kMax** (1 connections) — `src/android/main_android.cpp`
+- **mover** (1 connections) — `src/android/main_android.cpp`
+- **moverOk** (1 connections) — `src/android/main_android.cpp`
+- **peak** (1 connections) — `src/android/main_android.cpp`
+- **remX** (1 connections) — `src/android/main_android.cpp`
+- **remY** (1 connections) — `src/android/main_android.cpp`
+- **startMs** (1 connections) — `src/android/main_android.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (22 shared connections)
-- [Community 71](Community_71.md) (6 shared connections)
-- [Community 64](Community_64.md) (5 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
+- [Community 503](Community_503.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `src/android/main_android.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 33 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,54 +1,46 @@
 # Community 184
 
-> 19 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **TtLan** (14 connections) — `src/headless/TtLan.hpp`
-- **.open()** (6 connections) — `src/headless/TtLan.hpp`
-- **.send()** (5 connections) — `src/headless/TtLan.hpp`
-- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
-- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
-- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
-- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
-- **Scc** (3 connections) — `src/headless/TtLan.hpp`
-- **YM2149** (3 connections) — `src/headless/TtLan.hpp`
-- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
-- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
-- **TtLan::lanSelected()** (3 connections) — `src/headless/TtLan.cpp`
-- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
-- **function** (2 connections)
-- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
-- **.operator=()** (1 connections) — `src/headless/TtLan.hpp`
-- **vector** (1 connections)
-- **sockaddr_in** (1 connections)
-- **socket_** (1 connections) — `src/headless/TtLan.hpp`
+- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 293](Community_293.md) (5 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 627](Community_627.md) (3 shared connections)
+- [Community 629](Community_629.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/headless/TtLan.cpp`
-- `src/headless/TtLan.hpp`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (71%)
-- INFERRED: 13 (29%)
+- EXTRACTED: 31 (84%)
+- INFERRED: 6 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

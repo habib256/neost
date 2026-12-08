@@ -1,35 +1,39 @@
 # Community 332
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **cpu_stop_irq_logic.cpp** (10 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **Result** (5 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **runProbe()** (4 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **probeRom()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **testCpuStopIrq()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **array** (1 connections)
-- **vector** (1 connections)
-- **data** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **halted** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **vector** (3 connections)
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **longName** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 482](Community_482.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_stop_irq_logic.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

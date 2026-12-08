@@ -38,8 +38,10 @@ uint32_t HeatMap::syncClock() {
 }
 
 void HeatMap::setDetail(bool on) {
+    if (detail_ == on) return;
     detail_ = on;
     if (on) return;
+    ++countEpoch_;
     for (auto& region : pages_)
         for (auto& p : region)
             if (p) p->detail.reset();
@@ -53,6 +55,7 @@ void HeatMap::clear() {
     lastClock_ = 0;
     lastStamp_ = 0;
     ++epoch_;
+    ++countEpoch_;
 }
 
 HeatMap::Page* HeatMap::pageFor(Region r, uint32_t off) {
@@ -141,6 +144,7 @@ void HeatMap::freezeClockFrom(const HeatMap& src) {
     lastClock_ = src.lastClock_;
     lastStamp_ = src.lastStamp_;
     epoch_ = src.epoch_;
+    countEpoch_ = src.countEpoch_;
     detail_ = src.detail_;
 }
 

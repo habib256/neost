@@ -1,65 +1,59 @@
 # Community 7
 
-> 255 nodes
+> 154 nodes
 
 ## Key Concepts
 
-- **Ikbd** (259 connections) — `src/io/Ikbd.hpp`
-- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
-- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
-- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
-- **.keyEvent()** (10 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- *... and 230 more nodes in this community*
+- **Ikbd** (286 connections) — `src/io/Ikbd.hpp`
+- **.setJoystickProbe()** (3 connections) — `src/io/Ikbd.hpp`
+- **.onResetResponse()** (2 connections) — `src/io/Ikbd.hpp`
+- **.clockBcd()** (2 connections) — `src/io/Ikbd.hpp`
+- **function** (2 connections)
+- **Scheduler** (2 connections)
+- **.aciaFrameBits()** (1 connections) — `src/io/Ikbd.hpp`
+- **.armCommonBootForTest()** (1 connections) — `src/io/Ikbd.hpp`
+- **.armCommonBootForTest()** (1 connections) — `src/io/Ikbd.hpp`
+- **.armFroggiesForTest()** (1 connections) — `src/io/Ikbd.hpp`
+- **.armFroggiesForTest()** (1 connections) — `src/io/Ikbd.hpp`
+- **.bootRom()** (1 connections) — `src/io/Ikbd.hpp`
+- **.chaosRead()** (1 connections) — `src/io/Ikbd.hpp`
+- **.checkPressedKey()** (1 connections) — `src/io/Ikbd.hpp`
+- **.customReadDispatch()** (1 connections) — `src/io/Ikbd.hpp`
+- **.dispatchCommand()** (1 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (1 connections) — `src/io/Ikbd.hpp`
+- **.initClockFromHostTime()** (1 connections) — `src/io/Ikbd.hpp`
+- **.irqActive()** (1 connections) — `src/io/Ikbd.hpp`
+- **.irqActive()** (1 connections) — `src/io/Ikbd.hpp`
+- **.liftPause()** (1 connections) — `src/io/Ikbd.hpp`
+- **.lineFree()** (1 connections) — `src/io/Ikbd.hpp`
+- **.onAutoSend()** (1 connections) — `src/io/Ikbd.hpp`
+- **.onAutoSend()** (1 connections) — `src/io/Ikbd.hpp`
+- **.onJoystickMonitor()** (1 connections) — `src/io/Ikbd.hpp`
+- *... and 129 more nodes in this community*
 
 ## Relationships
 
-- [Community 25](Community_25.md) (46 shared connections)
-- [Community 627](Community_627.md) (28 shared connections)
-- [Community 281](Community_281.md) (10 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 213](Community_213.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 118](Community_118.md) (3 shared connections)
-- [Community 442](Community_442.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
+- [Community 36](Community_36.md) (54 shared connections)
+- [Community 627](Community_627.md) (20 shared connections)
+- [Community 193](Community_193.md) (15 shared connections)
+- [Community 333](Community_333.md) (11 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 354](Community_354.md) (5 shared connections)
+- [Community 383](Community_383.md) (4 shared connections)
+- [Community 213](Community_213.md) (3 shared connections)
+- [Community 442](Community_442.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
-- `tests/ikbd_output_capacity_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 442 (73%)
-- INFERRED: 162 (27%)
+- EXTRACTED: 267 (92%)
+- INFERRED: 24 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

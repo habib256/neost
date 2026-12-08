@@ -1,78 +1,78 @@
 # Community 482
 
-> 107 nodes
+> 118 nodes
 
 ## Key Concepts
 
-- **Machine.hpp** (99 connections) — `src/core/Machine.hpp`
-- **cstring** (98 connections)
+- **algorithm** (143 connections)
+- **Machine.hpp** (97 connections) — `src/core/Machine.hpp`
 - **filesystem** (84 connections)
-- **StateArchive.hpp** (55 connections) — `src/core/StateArchive.hpp`
-- **memory** (55 connections)
+- **memory** (63 connections)
 - **fstream** (51 connections)
-- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **chrono** (28 connections)
-- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **cmath** (41 connections)
+- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
+- **HeatMapWindowState.hpp** (22 connections) — `src/gui/HeatMapWindowState.hpp`
 - **libretro_frontier_logic.cpp** (22 connections) — `tests/libretro_frontier_logic.cpp`
+- **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
+- **iterator** (20 connections)
+- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
 - **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
 - **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
-- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
-- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
-- **Acsi.hpp** (17 connections) — `src/io/Acsi.hpp`
+- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
 - **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
-- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
-- **FalconIde.hpp** (16 connections) — `src/io/FalconIde.hpp`
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
+- **HeatMap.hpp** (14 connections) — `src/core/HeatMap.hpp`
 - **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
 - **Dsp56001.hpp** (13 connections) — `src/io/Dsp56001.hpp`
 - **unistd** (13 connections)
-- **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
-- **gemdos_dta_reuse_logic.cpp** (12 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- *... and 82 more nodes in this community*
+- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **acsi_capacity_limit_logic.cpp** (12 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **acsi_large_bounds_logic.cpp** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
+- *... and 93 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (120 shared connections)
-- [Community 553](Community_553.md) (96 shared connections)
-- [Community 442](Community_442.md) (85 shared connections)
-- [Community 653](Community_653.md) (25 shared connections)
-- [Community 293](Community_293.md) (20 shared connections)
-- [Community 103](Community_103.md) (16 shared connections)
-- [Community 10](Community_10.md) (15 shared connections)
-- [Community 289](Community_289.md) (15 shared connections)
-- [Community 45](Community_45.md) (14 shared connections)
-- [Community 51](Community_51.md) (14 shared connections)
-- [Community 371](Community_371.md) (10 shared connections)
+- [Community 550](Community_550.md) (126 shared connections)
+- [Community 553](Community_553.md) (88 shared connections)
+- [Community 442](Community_442.md) (70 shared connections)
+- [Community 293](Community_293.md) (36 shared connections)
+- [Community 653](Community_653.md) (28 shared connections)
+- [Community 121](Community_121.md) (16 shared connections)
+- [Community 201](Community_201.md) (15 shared connections)
+- [Community 221](Community_221.md) (11 shared connections)
+- [Community 557](Community_557.md) (11 shared connections)
 - [Community 362](Community_362.md) (10 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
+- [Community 128](Community_128.md) (7 shared connections)
 
 ## Source Files
 
+- `src/core/HeatMap.hpp`
+- `src/core/HeatSession.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/StateArchive.hpp`
 - `src/core/Symbols.cpp`
-- `src/headless/Server.cpp`
-- `src/io/Acsi.hpp`
+- `src/core/TosChoice.cpp`
+- `src/gui/HeatMapCanvas.cpp`
+- `src/gui/HeatMapWindowState.hpp`
+- `src/headless/HeatReport.hpp`
 - `src/io/Dsp56001.hpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Disasm.cpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Ne2000.hpp`
-- `src/io/StePads.hpp`
-- `src/io/UltraSatan.hpp`
-- `src/io/UsbDevice.hpp`
+- `src/io/GemdosContent.cpp`
+- `src/util/DesktopPointer.hpp`
+- `src/util/MouseScale.hpp`
 - `tests/acsi_capacity_limit_logic.cpp`
 - `tests/acsi_large_bounds_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/cpu_stop_irq_logic.cpp`
+- `tests/desktop_mouse_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
+- `tests/falcon_scsi_logic.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 927 (99%)
-- INFERRED: 7 (1%)
+- EXTRACTED: 914 (99%)
+- INFERRED: 10 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

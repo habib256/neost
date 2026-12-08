@@ -4,56 +4,58 @@
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
-- **timing()** (6 connections) — `src/core/VideoGlue.hpp`
-- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **neostUpdateIpl()** (14 connections) — `src/core/Cpu68k.cpp`
+- **.activate()** (12 connections) — `src/core/Cpu68k.hpp`
+- **.disassemble()** (10 connections) — `src/core/Cpu68k.hpp`
+- **Machine::rollFrameInInstruction_()** (8 connections) — `src/core/Machine.cpp`
+- **Cpu68k::raiseHbl()** (7 connections) — `src/core/Cpu68k.cpp`
+- **Cpu68k::raiseVbl()** (7 connections) — `src/core/Cpu68k.cpp`
+- **recomputePinNextDue()** (7 connections) — `src/core/Cpu68k.cpp`
+- **.armHblPinAt()** (6 connections) — `src/core/Cpu68k.hpp`
+- **pinsAtCycle()** (6 connections) — `src/core/Cpu68k.cpp`
+- **.armVblPinAt()** (5 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::Cpu68k()** (5 connections) — `src/core/Cpu68k.cpp`
+- **Cpu68k::updateIplNow()** (5 connections) — `src/core/Cpu68k.cpp`
+- **Le CPU (Moira, cycle-exact)** (5 connections) — `DEV.md`
+- **.resumeFromHost()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.translate()** (4 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::updateIpl()** (4 connections) — `src/core/Cpu68k.cpp`
+- **raiseWindowDefers()** (4 connections) — `src/core/Cpu68k.cpp`
+- **.initCore()** (3 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k::initCore()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Cpu68k::reset()** (3 connections) — `src/core/Cpu68k.cpp`
+- **.onFiber()** (2 connections) — `src/core/EmuFiber.hpp`
+- **Bus** (2 connections)
+- **Autostart `--auto`, EMail 1.56, chasse aux bugs (2026-10-24)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (13 shared connections)
-- [Community 451](Community_451.md) (9 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 91](Community_91.md) (5 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 27](Community_27.md) (31 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 438](Community_438.md) (3 shared connections)
+- [Community 66](Community_66.md) (3 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 172](Community_172.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/MachineType.hpp`
-- `src/core/VideoGlue.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `DEV.md`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/EmuFiber.hpp`
+- `src/core/Machine.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (71%)
-- INFERRED: 24 (29%)
+- EXTRACTED: 66 (69%)
+- INFERRED: 30 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

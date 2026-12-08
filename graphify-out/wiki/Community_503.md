@@ -1,65 +1,64 @@
 # Community 503
 
-> 90 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
 - **main()** (54 connections) — `src/android/main_android.cpp`
-- **.machineType()** (49 connections) — `src/core/Machine.hpp`
-- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
-- **Touch** (18 connections) — `src/android/main_android.cpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **2026-12-04 — TT030 et Falcon030 : restes des lots** (18 connections) — `CHANGELOG.md`
+- **.plugPort()** (12 connections) — `src/core/Machine.hpp`
 - **string** (12 connections)
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
 - **prepareData()** (9 connections) — `src/android/main_android.cpp`
 - **applyOutput()** (8 connections) — `src/android/main_android.cpp`
 - **loadDongles()** (8 connections) — `src/android/main_android.cpp`
 - **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
 - **currentDongles()** (7 connections) — `src/android/main_android.cpp`
 - **Machine** (7 connections)
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **.unmount()** (6 connections) — `src/io/TtScsi.hpp`
 - **saveDongles()** (6 connections) — `src/android/main_android.cpp`
 - **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
 - **copyAsset()** (5 connections) — `src/android/main_android.cpp`
 - **injectClick()** (5 connections) — `src/android/main_android.cpp`
 - **readAsset()** (5 connections) — `src/android/main_android.cpp`
 - **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
-- *... and 65 more nodes in this community*
+- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
+- **saveHw()** (4 connections) — `src/android/main_android.cpp`
+- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
+- **.ciin()** (3 connections) — `src/core/Cpu68k.cpp`
+- **cancelPendingInput()** (3 connections) — `src/android/main_android.cpp`
+- **fileSize()** (3 connections) — `src/android/main_android.cpp`
+- **importDir()** (3 connections) — `src/android/main_android.cpp`
+- **readPad()** (3 connections) — `src/android/main_android.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (16 shared connections)
-- [Community 10](Community_10.md) (15 shared connections)
-- [Community 214](Community_214.md) (11 shared connections)
-- [Community 550](Community_550.md) (10 shared connections)
-- [Community 172](Community_172.md) (10 shared connections)
-- [Community 496](Community_496.md) (9 shared connections)
+- [Community 275](Community_275.md) (24 shared connections)
+- [Community 214](Community_214.md) (13 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
 - [Community 93](Community_93.md) (9 shared connections)
-- [Community 175](Community_175.md) (7 shared connections)
-- [Community 291](Community_291.md) (6 shared connections)
-- [Community 622](Community_622.md) (5 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 68](Community_68.md) (5 shared connections)
+- [Community 587](Community_587.md) (6 shared connections)
+- [Community 128](Community_128.md) (4 shared connections)
+- [Community 622](Community_622.md) (4 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
+- [Community 139](Community_139.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/android/main_android.cpp`
-- `src/core/DebugReport.cpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 197 (59%)
-- INFERRED: 137 (41%)
+- EXTRACTED: 99 (60%)
+- INFERRED: 66 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

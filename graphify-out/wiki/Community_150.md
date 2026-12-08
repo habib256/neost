@@ -24,11 +24,10 @@
 
 ## Relationships
 
-- [Community 495](Community_495.md) (5 shared connections)
+- [Community 495](Community_495.md) (6 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
 - [Community 570](Community_570.md) (1 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
 
 ## Source Files
 
