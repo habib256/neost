@@ -1,25 +1,24 @@
 # Community 697
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **case_touch_pointer()** (4 connections) — `tools/run_libretro.py`
+- **white()** (1 connections) — `tools/run_libretro.py`
+- **Option « Touch moves the GEM pointer » : un double tap sur l'icône du lecteur A…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 171](Community_171.md) (2 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

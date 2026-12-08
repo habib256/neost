@@ -1,13 +1,12 @@
 # Shifter
 
-> God node · 287 connections · `src/core/Shifter.hpp`
+> God node · 267 connections · `src/core/Shifter.hpp`
 
 **Community:** [Community 5](Community_5.md)
 
 ## Connections by Relation
 
 ### contains
-- Shifter.hpp `EXTRACTED`
 - Shifter.hpp `EXTRACTED`
 - GlueProbe `EXTRACTED`
 - FrameGeometry `EXTRACTED`
@@ -52,16 +51,16 @@
 - .serialize() `EXTRACTED`
 - .width() `EXTRACTED`
 - Shifter::endVideoLine() `EXTRACTED`
-- .geometryFor() `EXTRACTED`
 - Shifter::renderGlueFrame() `EXTRACTED`
 - .pixels() `EXTRACTED`
 - .height() `EXTRACTED`
+- .geometryFor() `EXTRACTED`
 - Shifter::finishVidelFrame() `EXTRACTED`
 - .nativeTiming() `EXTRACTED`
 - Shifter::beginFrame() `EXTRACTED`
 - .resizeFor() `EXTRACTED`
 - .videoCounter() `EXTRACTED`
-- *…and 157 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 139 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - loadContent() `INFERRED`
@@ -84,7 +83,7 @@
 - .timerBPosLine() `INFERRED`
 - .wireDmaFetchWindow() `INFERRED`
 - vector `EXTRACTED`
-- *…and 5 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 4 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

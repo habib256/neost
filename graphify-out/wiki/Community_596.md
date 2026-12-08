@@ -15,8 +15,9 @@
 
 ## Relationships
 
-- [Community 364](Community_364.md) (2 shared connections)
 - [Community 304](Community_304.md) (1 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
 
 ## Source Files
 

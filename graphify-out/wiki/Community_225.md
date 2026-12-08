@@ -1,40 +1,44 @@
 # Community 225
 
-> 15 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **checksum()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **vector** (3 connections)
-- **.equal()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **main()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **path** (1 connections)
-- **count** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **failures** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (8 shared connections)
-- [Community 701](Community_701.md) (3 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_read_address_crc_logic.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

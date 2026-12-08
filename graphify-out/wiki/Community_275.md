@@ -1,54 +1,49 @@
 # Community 275
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **run()** (26 connections) — `src/headless/Server.cpp`
-- **Slot** (8 connections) — `src/headless/Server.cpp`
-- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **string** (5 connections)
-- **words()** (4 connections) — `src/headless/Server.cpp`
-- **parseLong()** (3 connections) — `src/headless/Server.cpp`
-- **reply()** (3 connections) — `src/headless/Server.cpp`
-- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
-- **vector** (3 connections)
-- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
-- **Machine** (2 connections)
-- **data** (2 connections) — `src/headless/Server.cpp`
-- **size_t** (1 connections)
-- **Options** (1 connections)
-- **frame** (1 connections) — `src/headless/Server.cpp`
-- **joy0** (1 connections) — `src/headless/Server.cpp`
-- **joy1** (1 connections) — `src/headless/Server.cpp`
-- **joyKnown** (1 connections) — `src/headless/Server.cpp`
-- **used** (1 connections) — `src/headless/Server.cpp`
+- **CellRef** (17 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
+- **Column** (9 connections) — `src/core/HeatMapView.hpp`
+- **.valid()** (8 connections) — `src/core/HeatMapView.hpp`
+- **stepCell()** (8 connections) — `src/core/HeatMapView.cpp`
+- **relocateCell()** (6 connections) — `src/core/HeatMapView.cpp`
+- **.contains()** (3 connections) — `src/core/HeatMapView.hpp`
+- **cell** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **segs** (1 connections) — `src/core/HeatMapView.hpp`
+- **x** (1 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **row0** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 701](Community_701.md) (8 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 510](Community_510.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
+- [Community 82](Community_82.md) (12 shared connections)
+- [Community 141](Community_141.md) (8 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/Server.cpp`
-- `src/io/Ikbd.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (64%)
-- INFERRED: 19 (36%)
+- EXTRACTED: 41 (77%)
+- INFERRED: 12 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

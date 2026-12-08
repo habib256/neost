@@ -1,45 +1,52 @@
 # Community 276
 
-> 18 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
-- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
-- **one()** (4 connections) — `tools/run_glue_sweep.py`
-- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
-- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
-- **compare()** (2 connections) — `tools/run_glue_sweep.py`
-- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
-- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
-- **Path** (1 connections)
-- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
-- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
-- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
+- **Machine::onHbl()** (21 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
+- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.liveLineLength()** (5 connections) — `src/core/Shifter.hpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 204](Community_204.md) (4 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 5](Community_5.md) (12 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 74](Community_74.md) (3 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 371](Community_371.md) (2 shared connections)
+- [Community 447](Community_447.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_glue_sweep.py`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 46 (53%)
+- INFERRED: 41 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

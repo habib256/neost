@@ -23,38 +23,40 @@
 - **testControl()** (17 connections) — `tests/dsp56001_logic.cpp`
 - **testFalconWiring()** (17 connections) — `tests/dsp56001_logic.cpp`
 - **testSciTimer()** (17 connections) — `tests/dsp56001_logic.cpp`
+- **.cycles()** (16 connections) — `src/io/Dsp56001.hpp`
 - **.setReg()** (16 connections) — `src/io/Dsp56001.hpp`
 - **testSciTransfer()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testSpinSkip()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
-- **.cycles()** (15 connections) — `src/io/Dsp56001.hpp`
 - **testNormLua()** (14 connections) — `tests/dsp56001_logic.cpp`
 - *... and 53 more nodes in this community*
 
 ## Relationships
 
+- [Community 298](Community_298.md) (34 shared connections)
 - [Community 32](Community_32.md) (33 shared connections)
-- [Community 298](Community_298.md) (33 shared connections)
-- [Community 289](Community_289.md) (14 shared connections)
-- [Community 292](Community_292.md) (11 shared connections)
-- [Community 18](Community_18.md) (10 shared connections)
-- [Community 653](Community_653.md) (10 shared connections)
+- [Community 230](Community_230.md) (17 shared connections)
+- [Community 289](Community_289.md) (15 shared connections)
 - [Community 77](Community_77.md) (9 shared connections)
-- [Community 58](Community_58.md) (5 shared connections)
-- [Community 133](Community_133.md) (5 shared connections)
-- [Community 230](Community_230.md) (5 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 179](Community_179.md) (3 shared connections)
+- [Community 18](Community_18.md) (9 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 447](Community_447.md) (6 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 118](Community_118.md) (4 shared connections)
 
 ## Source Files
 
+- `src/core/Scheduler.hpp`
+- `src/core/StateArchive.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 305 (58%)
-- INFERRED: 220 (42%)
+- EXTRACTED: 308 (58%)
+- INFERRED: 226 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

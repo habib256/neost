@@ -18,9 +18,8 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 - [Community 315](Community_315.md) (1 shared connections)
 
 ## Source Files

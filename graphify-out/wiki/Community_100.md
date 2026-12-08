@@ -1,73 +1,71 @@
 # Community 100
 
-> 68 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **cstdlib** (67 connections)
+- **cstdlib** (68 connections)
 - **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
-- **Cpu68k.hpp** (35 connections) — `src/core/Cpu68k.hpp`
 - **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
-- **Shifter.hpp** (21 connections) — `src/core/Shifter.hpp`
-- **YM2149.hpp** (15 connections) — `src/core/YM2149.hpp`
-- **StScreenView.cpp** (13 connections) — `src/gui/StScreenView.cpp`
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Unknowns.hpp** (23 connections) — `src/util/Unknowns.hpp`
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
 - **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
 - **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
-- **glue_bare_bench.cpp** (8 connections) — `tools/glue_bare_bench.cpp`
 - **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **Framing.hpp** (7 connections) — `src/core/Framing.hpp`
-- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
-- **Framing.cpp** (6 connections) — `src/core/Framing.cpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
+- **** (5 connections) — `src/core/YM2149.cpp`
 - **registry()** (5 connections) — `src/util/Unknowns.hpp`
 - **Registrar** (4 connections) — `src/util/Unknowns.hpp`
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **stContentRegion()** (4 connections) — `src/gui/StScreenView.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- *... and 43 more nodes in this community*
+- **verilated** (4 connections)
+- **SpreadTable** (3 connections) — `src/core/ShifterInternal.hpp`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
+- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (49 shared connections)
-- [Community 550](Community_550.md) (26 shared connections)
-- [Community 701](Community_701.md) (23 shared connections)
-- [Community 28](Community_28.md) (18 shared connections)
-- [Community 74](Community_74.md) (14 shared connections)
-- [Community 88](Community_88.md) (11 shared connections)
+- [Community 460](Community_460.md) (47 shared connections)
+- [Community 28](Community_28.md) (20 shared connections)
+- [Community 550](Community_550.md) (19 shared connections)
+- [Community 74](Community_74.md) (13 shared connections)
+- [Community 289](Community_289.md) (13 shared connections)
 - [Community 5](Community_5.md) (9 shared connections)
-- [Community 123](Community_123.md) (6 shared connections)
-- [Community 396](Community_396.md) (6 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
-- [Community 177](Community_177.md) (4 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
+- [Community 177](Community_177.md) (5 shared connections)
+- [Community 701](Community_701.md) (5 shared connections)
+- [Community 396](Community_396.md) (5 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
+- [Community 447](Community_447.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `src/core/Framing.cpp`
-- `src/core/Framing.hpp`
-- `src/core/Shifter.hpp`
 - `src/core/ShifterInternal.hpp`
+- `src/core/Tracer.cpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 - `src/core/VideoGlue.hpp`
 - `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `src/gui/StScreenView.cpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/PlayerOptions.hpp`
 - `src/util/Unknowns.hpp`
-- `tests/gemdos_directory_entries_logic.cpp`
-- `tests/machine_timer_b_aer_logic.cpp`
-- `tools/glue_bare_bench.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/dsp_lockstep/snap.hpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 339 (99%)
-- INFERRED: 4 (1%)
+- EXTRACTED: 302 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

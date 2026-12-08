@@ -1,15 +1,13 @@
 # Community 24
 
-> 46 nodes
+> 36 nodes
 
 ## Key Concepts
 
 - **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
 - **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
 - **fat12_volume()** (10 connections) — `tools/run_libretro.py`
 - **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
-- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
 - **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
 - **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
 - **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
@@ -17,38 +15,41 @@
 - **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
 - **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
 - **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
-- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
 - **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
 - **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
-- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
-- **drvmap()** (4 connections) — `tools/run_libretro.py`
-- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
+- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
 - **alloc()** (2 connections) — `tools/run_libretro.py`
 - **fat()** (2 connections) — `tools/run_libretro.py`
 - **swap_pairs()** (2 connections) — `tools/run_libretro.py`
 - **copy_of()** (1 connections) — `tools/run_libretro.py`
 - **disk_copy()** (1 connections) — `tools/run_libretro.py`
 - **install()** (1 connections) — `tools/run_libretro.py`
-- *... and 21 more nodes in this community*
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **disk_copy()** (1 connections) — `tools/run_libretro.py`
+- **entry()** (1 connections) — `tools/run_libretro.py`
+- **Volume FAT12 de 720 Kio ou 1 440 Kio, NON amorçable. `files` = {"NOM.EXT" ou…** (1 connections) — `tools/run_libretro.py`
+- **Image de disque dur (.hd) : montée en ACSI 0, EmuTOS lit sa partition et lance…** (1 connections) — `tools/run_libretro.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (30 shared connections)
-- [Community 589](Community_589.md) (14 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 233](Community_233.md) (3 shared connections)
+- [Community 646](Community_646.md) (34 shared connections)
+- [Community 69](Community_69.md) (5 shared connections)
 - [Community 140](Community_140.md) (2 shared connections)
 - [Community 101](Community_101.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 112 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 86 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

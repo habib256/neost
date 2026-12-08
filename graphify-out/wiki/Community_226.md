@@ -1,56 +1,48 @@
 # Community 226
 
-> 72 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
-- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
-- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
-- **read_smf()** (10 connections) — `tools/midi_compare.py`
-- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
-- **parse()** (10 connections) — `tools/midi_simplify.py`
-- **.smf()** (9 connections) — `tools/check_compare_titles.py`
-- **build()** (9 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
-- **compare()** (8 connections) — `tools/midi_compare.py`
-- **read_log()** (7 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
-- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
-- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
-- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
-- **main()** (5 connections) — `tools/midi_compare.py`
-- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
-- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
-- **to_smf()** (5 connections) — `tools/midi_compare.py`
-- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
-- **short_name()** (5 connections) — `tools/midi_simplify.py`
-- *... and 47 more nodes in this community*
+- **Tracer** (23 connections) — `src/core/Tracer.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.close()** (4 connections) — `src/core/Tracer.hpp`
+- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
+- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
+- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
+- **.~Tracer()** (2 connections) — `src/core/Tracer.hpp`
+- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
+- **string** (1 connections)
+- **FILE** (1 connections)
+- **count_** (1 connections) — `src/core/Tracer.hpp`
+- **cpu_** (1 connections) — `src/core/Tracer.hpp`
+- **f_** (1 connections) — `src/core/Tracer.hpp`
+- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
+- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
+- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
+- **ownsFile_** (1 connections) — `src/core/Tracer.hpp`
 
 ## Relationships
 
-- [Community 36](Community_36.md) (13 shared connections)
-- [Community 54](Community_54.md) (10 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 204](Community_204.md) (4 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
+- [Community 447](Community_447.md) (6 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 662](Community_662.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_compare.py`
-- `tools/midi_simplify.py`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 177 (97%)
-- INFERRED: 6 (3%)
+- EXTRACTED: 27 (77%)
+- INFERRED: 8 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

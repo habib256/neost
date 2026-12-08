@@ -4,8 +4,8 @@
 
 ## Key Concepts
 
-- **Isp1160** (82 connections) — `src/io/Isp1160.hpp`
-- **.setClock()** (3 connections) — `src/io/Isp1160.hpp`
+- **Isp1160** (83 connections) — `src/io/Isp1160.hpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
 - **.poll()** (2 connections) — `src/io/Isp1160.hpp`
 - **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
@@ -33,15 +33,16 @@
 
 ## Relationships
 
-- [Community 149](Community_149.md) (21 shared connections)
-- [Community 189](Community_189.md) (6 shared connections)
+- [Community 149](Community_149.md) (23 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 276](Community_276.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 81 (93%)
-- INFERRED: 6 (7%)
+- EXTRACTED: 81 (91%)
+- INFERRED: 8 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

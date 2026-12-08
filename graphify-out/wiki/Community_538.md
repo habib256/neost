@@ -1,6 +1,6 @@
 # Community 538
 
-> 52 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
 - **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
 - **Int64** (3 connections) — `extern/lzma/7zTypes.h`
-- *... and 27 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (17 shared connections)
-- [Community 283](Community_283.md) (10 shared connections)
-- [Community 285](Community_285.md) (10 shared connections)
-- [Community 376](Community_376.md) (4 shared connections)
+- [Community 349](Community_349.md) (19 shared connections)
+- [Community 283](Community_283.md) (9 shared connections)
+- [Community 285](Community_285.md) (8 shared connections)
+- [Community 376](Community_376.md) (5 shared connections)
 - [Community 223](Community_223.md) (4 shared connections)
 - [Community 531](Community_531.md) (2 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
 - [Community 159](Community_159.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 313](Community_313.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 140 (99%)
+- EXTRACTED: 141 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

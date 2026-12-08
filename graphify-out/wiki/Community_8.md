@@ -8,7 +8,6 @@
 - **compare_screenshot.py** (25 connections) — `tools/compare_screenshot.py`
 - **main()** (15 connections) — `tools/run_falcon_video.py`
 - **_read_ppm()** (14 connections) — `tools/compare_screenshot.py`
-- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
 - **_load_image()** (9 connections) — `tools/compare_screenshot.py`
 - **check_vscan()** (9 connections) — `tools/run_falcon_video.py`
 - **compare()** (8 connections) — `tools/compare_screenshot.py`
@@ -16,7 +15,7 @@
 - **program()** (8 connections) — `tools/run_falcon_video.py`
 - **raster_program()** (8 connections) — `tools/run_falcon_video.py`
 - **scan_program()** (8 connections) — `tools/run_falcon_video.py`
-- **main()** (7 connections) — `tools/run_falcon_boot.py`
+- **parse_p6()** (7 connections) — `tools/check_ppm_nonuniform.py`
 - **check_raster()** (7 connections) — `tools/run_falcon_video.py`
 - **expected()** (7 connections) — `tools/run_falcon_video.py`
 - **image_bytes()** (7 connections) — `tools/run_falcon_video.py`
@@ -29,31 +28,28 @@
 - **main()** (5 connections) — `tools/compare_screenshot.py`
 - **_read_png()** (5 connections) — `tools/compare_screenshot.py`
 - **UnsupportedPng** (4 connections) — `tools/compare_screenshot.py`
+- **raster_image()** (4 connections) — `tools/run_falcon_video.py`
 - *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (16 shared connections)
-- [Community 54](Community_54.md) (10 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 204](Community_204.md) (6 shared connections)
-- [Community 589](Community_589.md) (6 shared connections)
+- [Community 20](Community_20.md) (24 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
 - [Community 46](Community_46.md) (5 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 646](Community_646.md) (3 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/check_compare_titles.py`
+- `tools/check_ppm_nonuniform.py`
 - `tools/compare_screenshot.py`
-- `tools/run_falcon_boot.py`
 - `tools/run_falcon_video.py`
 
 ## Audit Trail
 
-- EXTRACTED: 197 (99%)
+- EXTRACTED: 185 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

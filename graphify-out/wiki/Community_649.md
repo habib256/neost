@@ -1,33 +1,29 @@
 # Community 649
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
-- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
+- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
+- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
+- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
+- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
+- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/io/StePads.hpp`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (17%)
-- INFERRED: 10 (83%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

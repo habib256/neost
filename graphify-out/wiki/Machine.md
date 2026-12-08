@@ -72,10 +72,10 @@
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
 - adoptStateMachine() `INFERRED`
-- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
+- FalconAudio `EXTRACTED`
 - testFalconHostBusCycles() `INFERRED`
 - testTtCback() `INFERRED`
 - *…and 52 more `references` connection(s) not listed (lowest-degree first to go)*

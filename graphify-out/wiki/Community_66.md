@@ -1,13 +1,15 @@
 # Community 66
 
-> 77 nodes
+> 70 nodes
 
 ## Key Concepts
 
 - **CpuState** (78 connections) — `src/core/Cpu68k.cpp`
-- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **.setTrapObserver()** (3 connections) — `src/core/Cpu68k.hpp`
 - **A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)** (3 connections) — `CHANGELOG.md`
 - **.lastFault()** (2 connections) — `src/core/Cpu68k.hpp`
+- **function** (2 connections)
+- **Scheduler** (2 connections)
 - **trapObserver** (2 connections) — `src/core/Cpu68k.cpp`
 - **unique_ptr** (1 connections)
 - **Cpu68k** (1 connections)
@@ -27,17 +29,18 @@
 - **bpRange** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpRangeAccess** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpRangeHi** (1 connections) — `src/core/Cpu68k.cpp`
-- **bpRangeKind** (1 connections) — `src/core/Cpu68k.cpp`
-- **bpRangeLo** (1 connections) — `src/core/Cpu68k.cpp`
-- *... and 52 more nodes in this community*
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (9 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 247](Community_247.md) (3 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
 - [Community 115](Community_115.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
@@ -49,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 90 (98%)
+- EXTRACTED: 84 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

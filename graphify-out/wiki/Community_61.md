@@ -1,65 +1,63 @@
 # Community 61
 
-> 29 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
-- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **size_t** (10 connections)
-- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
-- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
-- **machineSummary()** (9 connections) — `src/gui/MachineSummary.hpp`
-- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
-- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
-- **regWriteMask()** (6 connections) — `src/core/Blitter.cpp`
-- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
-- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
-- **tosImageBase()** (4 connections) — `src/core/MachineType.hpp`
-- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
-- **string** (3 connections)
-- **1. Masques d'adresse 24 bits** (3 connections) — `docs/HYPOTHESES_ST.md`
-- **.seedResetVectors()** (2 connections) — `src/core/Bus.hpp`
-- **string** (2 connections)
-- **2026-11-18 — Web : save-states, TOS déposé, capture d'écran** (2 connections) — `CHANGELOG.md`
-- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
-- **string** (1 connections)
-- **chip** (1 connections) — `src/core/MachineType.hpp`
-- *... and 4 more nodes in this community*
+- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
+- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
+- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **w()** (5 connections) — `tools/make_vblank_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (4 connections) — `tools/make_blankline_test.py`
+- **w()** (4 connections) — `tools/make_poll_entry_test.py`
+- **w()** (4 connections) — `tools/make_poll_test.py`
+- **delay()** (4 connections) — `tools/make_vblank_test.py`
+- **relative()** (4 connections) — `tools/make_vblank_test.py`
+- **label()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
+- **w()** (3 connections) — `tools/make_freqswitch_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
+- **delay()** (3 connections) — `tools/make_rtl_screen.py`
+- **w()** (3 connections) — `tools/make_rtl_screen.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 447](Community_447.md) (14 shared connections)
-- [Community 23](Community_23.md) (13 shared connections)
-- [Community 550](Community_550.md) (8 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 170](Community_170.md) (3 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 632](Community_632.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
+- [Community 3](Community_3.md) (47 shared connections)
+- [Community 125](Community_125.md) (11 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 108](Community_108.md) (4 shared connections)
+- [Community 571](Community_571.md) (4 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 649](Community_649.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HYPOTHESES_ST.md`
-- `src/core/Blitter.cpp`
-- `src/core/Bus.hpp`
-- `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/MachineSummary.hpp`
+- `tools/make_blankline_test.py`
+- `tools/make_freqswitch_test.py`
+- `tools/make_poll_entry_test.py`
+- `tools/make_poll_test.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_spec512_test.py`
+- `tools/make_vblank_test.py`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (51%)
-- INFERRED: 57 (49%)
+- EXTRACTED: 87 (54%)
+- INFERRED: 74 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -19,10 +19,10 @@
 
 ## Relationships
 
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 - [Community 36](Community_36.md) (2 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
 - [Community 15](Community_15.md) (1 shared connections)
