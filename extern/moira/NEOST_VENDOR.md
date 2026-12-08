@@ -35,15 +35,14 @@ contenu, mais la version est commune à toutes les machines.
 
 Aucun patch local ajouté ni retiré.
 
-Vérifications du 2026-12-08, médias publics seulement (worktree sans TOS Atari ni jeux) :
-la porte CPU compare à `7b31c5fd` et retrouve les mêmes empreintes pour 46 étalons et
-41 sondes Mega STE ; `run_falcon040.py` passe, reprise d'état MMU actif comprise ; le
-palier `fast` refuse un état v88. Le banc Moira réussit six suites sur sept, comme à
-l'épingle précédente : dans `Unit` (191 cas sur 192), seul le sous-cas « 68030 pipe
-stages » échoue, sur les deux mêmes assertions. Les parcours de jeu et la collection de
-la porte, qui demandent les médias privés, n'ont pas été rejoués. `tools/run_moira_runner.sh`
-suit la restructuration amont (`Musashi/` → `Adapters/Musashi`, `Tests/Facade` →
-`Tests/Adapters`).
+Vérifications du 2026-12-08. La porte CPU compare à `7b31c5fd`, médias privés compris,
+et retrouve les mêmes empreintes pour les 436 scénarios : 70 étalons, 30 parcours de jeu,
+294 scénarios de collection et 42 sondes Mega STE. `run_falcon040.py` passe, reprise
+d'état MMU actif comprise ; le palier `full` est vert (93 étapes) et le palier `fast`
+refuse un état v88. Le banc Moira réussit six suites sur sept, comme à l'épingle
+précédente : dans `Unit` (191 cas sur 192), seul le sous-cas « 68030 pipe stages » échoue,
+sur les deux mêmes assertions. `tools/run_moira_runner.sh` suit la restructuration amont
+(`Musashi/` → `Adapters/Musashi`, `Tests/Facade` → `Tests/Adapters`).
 
 ### Mise à jour amont du 2026-12-06 : `5011f37f` → `b0c0c0f7`
 
