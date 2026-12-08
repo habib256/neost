@@ -1,31 +1,28 @@
 # Community 575
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
-- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
-- **dev** (1 connections) — `src/io/GemdosContent.hpp`
-- **ino** (1 connections) — `src/io/GemdosContent.hpp`
-- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
-- **ok** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.cpp`
+- **arg** (1 connections) — `src/libretro/InputMap.cpp`
+- **en** (1 connections) — `src/libretro/InputMap.cpp`
+- **fr** (1 connections) — `src/libretro/InputMap.cpp`
+- **value** (1 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 201](Community_201.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 294](Community_294.md) (2 shared connections)
+- [Community 529](Community_529.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

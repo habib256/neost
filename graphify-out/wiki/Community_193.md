@@ -1,44 +1,48 @@
 # Community 193
 
-> 18 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
-- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
-- **one()** (4 connections) — `tools/run_glue_sweep.py`
-- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
-- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
-- **compare()** (2 connections) — `tools/run_glue_sweep.py`
-- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
-- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
-- **Path** (1 connections)
-- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
-- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
-- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 226](Community_226.md) (8 shared connections)
-- [Community 36](Community_36.md) (7 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 677](Community_677.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 667](Community_667.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_glue_sweep.py`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

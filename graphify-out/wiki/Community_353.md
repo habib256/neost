@@ -20,8 +20,7 @@
 
 ## Relationships
 
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 74](Community_74.md) (3 shared connections)
+- [Community 42](Community_42.md) (7 shared connections)
 
 ## Source Files
 

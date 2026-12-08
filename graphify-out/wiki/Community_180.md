@@ -1,45 +1,39 @@
 # Community 180
 
-> 16 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **run_all.py** (19 connections) — `tools/run_all.py`
-- **main()** (7 connections) — `tools/run_all.py`
-- **run_tier()** (5 connections) — `tools/run_all.py`
-- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
-- **gui_available()** (4 connections) — `tools/run_all.py`
-- **report_guards()** (4 connections) — `tools/run_all.py`
-- **run_step()** (4 connections) — `tools/run_all.py`
-- **check_guard_registry()** (3 connections) — `tools/run_all.py`
-- **install_hook()** (3 connections) — `tools/run_all.py`
-- **Quatre bugs d'outillage que Windows a mis au jour** (3 connections) — `CHANGELOG.md`
-- **fast_tier_proprietary()** (2 connections) — `tools/run_all.py`
-- **Path** (1 connections)
-- **None si le boot GUI peut tourner, sinon la raison du SKIP (recensée).** (1 connections) — `tools/run_all.py`
-- **Mur du palier, puis les contrôles à rejustifier (information, jamais un échec).** (1 connections) — `tools/run_all.py`
-- **Lance une étape en recopiant sa sortie ; rend (code, couverture partielle…** (1 connections) — `tools/run_all.py`
-- **datetime** (1 connections)
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **size_t** (2 connections)
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 226](Community_226.md) (6 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
+- [Community 332](Community_332.md) (9 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/run_all.py`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 24 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

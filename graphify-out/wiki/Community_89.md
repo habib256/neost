@@ -1,12 +1,13 @@
 # Community 89
 
-> 44 nodes
+> 45 nodes
 
 ## Key Concepts
 
 - **Ne2000** (91 connections) — `src/io/Ne2000.hpp`
 - **NetBackend** (4 connections) — `src/io/Ne2000.hpp`
 - **.backend()** (2 connections) — `src/io/Ne2000.hpp`
+- **.irqAsserted()** (2 connections) — `src/io/Ne2000.hpp`
 - **.poll()** (1 connections) — `src/io/Ne2000.hpp`
 - **.powerCycle()** (1 connections) — `src/io/Ne2000.hpp`
 - **.mac()** (1 connections) — `src/io/Ne2000.hpp`
@@ -28,20 +29,19 @@
 - **isr_** (1 connections) — `src/io/Ne2000.hpp`
 - **kDefaultMac** (1 connections) — `src/io/Ne2000.hpp`
 - **kMemSize** (1 connections) — `src/io/Ne2000.hpp`
-- **kPromSize** (1 connections) — `src/io/Ne2000.hpp`
-- *... and 19 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
 - [Community 272](Community_272.md) (17 shared connections)
 - [Community 325](Community_325.md) (12 shared connections)
+- [Community 189](Community_189.md) (8 shared connections)
 - [Community 435](Community_435.md) (7 shared connections)
-- [Community 189](Community_189.md) (7 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
 - [Community 291](Community_291.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 149](Community_149.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 89 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 89 (94%)
+- INFERRED: 6 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,61 +1,53 @@
 # Community 54
 
-> 42 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
-- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
-- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
-- **.updateClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.addOcfDelay()** (3 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- *... and 17 more nodes in this community*
+- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
+- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
+- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
+- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
+- **download()** (9 connections) — `tools/fetch_disk.py`
+- **main()** (6 connections) — `tools/fetch_disk.py`
+- **adopt_download()** (6 connections) — `tools/fetch_etalons.py`
+- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
+- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
+- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
+- **download_zip_member()** (5 connections) — `tools/fetch_etalons.py`
+- **fetch_entry()** (5 connections) — `tools/fetch_etalons.py`
+- **images_in()** (5 connections) — `tools/fetch_etalons.py`
+- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
+- **.test_only_a_new_file_is_adopted()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
+- **image_name()** (3 connections) — `tools/fetch_disk.py`
+- **is_http()** (3 connections) — `tools/fetch_disk.py`
+- **write_new()** (3 connections) — `tools/fetch_disk.py`
+- **main()** (3 connections) — `tools/fetch_etalons.py`
+- **Path** (3 connections)
+- **EtalonCases** (2 connections) — `tools/check_fetch_disk.py`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (34 shared connections)
-- [Community 65](Community_65.md) (25 shared connections)
-- [Community 304](Community_304.md) (16 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 212](Community_212.md) (11 shared connections)
-- [Community 460](Community_460.md) (5 shared connections)
-- [Community 318](Community_318.md) (4 shared connections)
-- [Community 306](Community_306.md) (4 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 334](Community_334.md) (2 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
+- [Community 20](Community_20.md) (14 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tools/check_fetch_disk.py`
+- `tools/fetch_disk.py`
+- `tools/fetch_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 153 (78%)
-- INFERRED: 44 (22%)
+- EXTRACTED: 96 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

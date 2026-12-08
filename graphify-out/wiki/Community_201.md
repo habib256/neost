@@ -1,41 +1,38 @@
 # Community 201
 
-> 17 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **deque** (1 connections)
-- **vector** (1 connections)
-- **unordered_set** (1 connections)
-- **File** (1 connections)
-- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
-- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **known** (1 connections) — `src/io/GemdosContent.hpp`
-- **last** (1 connections) — `src/io/GemdosContent.hpp`
-- **meta** (1 connections) — `src/io/GemdosContent.hpp`
-- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
-- **order** (1 connections) — `src/io/GemdosContent.hpp`
-- **seen** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
-- **sum** (1 connections) — `src/io/GemdosContent.hpp`
-- **used** (1 connections) — `src/io/GemdosContent.hpp`
+- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
+- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
+- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
 
 ## Relationships
 
-- [Community 350](Community_350.md) (2 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
+- [Community 402](Community_402.md) (4 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `tests/scc_mie_ius_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

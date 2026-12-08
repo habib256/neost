@@ -1,40 +1,32 @@
 # Community 383
 
-> 15 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.first()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **initializer_list** (1 connections)
-- **pair** (1 connections)
+- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
 - **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **ikbd** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
 
 ## Relationships
 
 - [Community 460](Community_460.md) (1 shared connections)
 - [Community 306](Community_306.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 318](Community_318.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_keycode_logic.cpp`
+- `tests/psg_odd_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

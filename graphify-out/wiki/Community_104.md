@@ -1,41 +1,45 @@
 # Community 104
 
-> 13 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **time_t** (3 connections)
-- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 111](Community_111.md) (10 shared connections)
-- [Community 17](Community_17.md) (9 shared connections)
-- [Community 91](Community_91.md) (3 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 276](Community_276.md) (5 shared connections)
+- [Community 306](Community_306.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (71%)
-- INFERRED: 11 (29%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

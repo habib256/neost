@@ -1,27 +1,27 @@
 # Community 644
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (1 connections)
+- **Sector** (1 connections)
 
 ## Relationships
 
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/headless/Observe.hpp`
+- `src/io/WrittenTrack.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

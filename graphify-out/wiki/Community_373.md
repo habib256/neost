@@ -1,6 +1,6 @@
 # Community 373
 
-> 41 nodes
+> 47 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **writeConfigKeys()** (13 connections) — `src/gui/AppConfig.cpp`
 - **writeConfigAtomic()** (11 connections) — `src/gui/AppConfig.cpp`
 - **cfgPath()** (10 connections) — `src/gui/AppConfig.cpp`
+- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
 - **loadProfileInto()** (8 connections) — `src/gui/AppConfig.cpp`
 - **configFloat()** (7 connections) — `src/gui/AppConfig.cpp`
 - **trimConfigLine()** (7 connections) — `src/gui/AppConfig.cpp`
@@ -28,34 +29,34 @@
 - **crtF()** (4 connections) — `src/gui/AppConfig.cpp`
 - **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
 - **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
-- **listProfiles()** (4 connections) — `src/gui/AppConfig.cpp`
-- *... and 16 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
 - [Community 653](Community_653.md) (15 shared connections)
-- [Community 136](Community_136.md) (11 shared connections)
+- [Community 136](Community_136.md) (14 shared connections)
 - [Community 21](Community_21.md) (9 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 153](Community_153.md) (7 shared connections)
+- [Community 130](Community_130.md) (5 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
 - [Community 293](Community_293.md) (3 shared connections)
-- [Community 636](Community_636.md) (2 shared connections)
-- [Community 332](Community_332.md) (2 shared connections)
-- [Community 564](Community_564.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/gui/AppConfig.cpp`
+- `src/gui/AppConfig.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 125 (67%)
-- INFERRED: 62 (33%)
+- EXTRACTED: 133 (69%)
+- INFERRED: 61 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 101
 
-> 45 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **osk_typed()** (17 connections) — `tools/run_libretro.py`
 - **osk_parts()** (10 connections) — `tools/run_libretro.py`
 - **play()** (10 connections) — `tools/run_libretro.py`
-- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
 - **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
 - **osk_script()** (7 connections) — `tools/run_libretro.py`
 - **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
@@ -19,7 +18,6 @@
 - **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
 - **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
 - **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
 - **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
 - **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
 - **show_and_type()** (4 connections) — `tools/run_libretro.py`
@@ -28,16 +26,17 @@
 - **after()** (2 connections) — `tools/run_libretro.py`
 - **block()** (2 connections) — `tools/run_libretro.py`
 - **hold()** (2 connections) — `tools/run_libretro.py`
-- **disk_copy()** (1 connections) — `tools/run_libretro.py`
-- *... and 20 more nodes in this community*
+- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
+- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
+- **Machine (NSTM, sa taille est en tête) et bloc du clavier virtuel d'un état.** (1 connections) — `tools/run_libretro.py`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (24 shared connections)
+- [Community 646](Community_646.md) (21 shared connections)
 - [Community 129](Community_129.md) (6 shared connections)
 - [Community 297](Community_297.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 106 (100%)
+- EXTRACTED: 94 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

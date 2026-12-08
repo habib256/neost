@@ -1,6 +1,6 @@
 # Community 68
 
-> 41 nodes
+> 77 nodes
 
 ## Key Concepts
 
@@ -9,52 +9,53 @@
 - **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
 - **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
 - **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (6 connections) — `CHANGELOG.md`
+- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
+- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
+- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
+- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
+- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
 - **announceDriveA()** (5 connections) — `src/web/main_web.cpp`
 - **neost_load_state()** (5 connections) — `src/web/main_web.cpp`
 - **neost_load_tos()** (5 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
 - **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
 - **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
-- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
-- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_dongles()** (4 connections) — `src/web/main_web.cpp`
-- **neost_cart_key_label()** (3 connections) — `src/web/main_web.cpp`
-- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
-- **neost_get_dongles()** (3 connections) — `src/web/main_web.cpp`
-- **neost_get_port_device()** (3 connections) — `src/web/main_web.cpp`
-- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
-- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_volume()** (3 connections) — `src/web/main_web.cpp`
-- **neost_audio_close()** (2 connections) — `src/web/main_web.cpp`
-- *... and 16 more nodes in this community*
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 423](Community_423.md) (10 shared connections)
-- [Community 545](Community_545.md) (9 shared connections)
-- [Community 550](Community_550.md) (9 shared connections)
-- [Community 588](Community_588.md) (9 shared connections)
-- [Community 481](Community_481.md) (9 shared connections)
-- [Community 582](Community_582.md) (9 shared connections)
+- [Community 550](Community_550.md) (8 shared connections)
 - [Community 93](Community_93.md) (6 shared connections)
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 184](Community_184.md) (3 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
+- [Community 423](Community_423.md) (5 shared connections)
+- [Community 153](Community_153.md) (4 shared connections)
+- [Community 184](Community_184.md) (4 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
 - [Community 189](Community_189.md) (2 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/io/GemdosHd.hpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 170 (91%)
-- INFERRED: 17 (9%)
+- EXTRACTED: 210 (86%)
+- INFERRED: 34 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

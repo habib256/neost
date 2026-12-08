@@ -7,17 +7,17 @@
 - **run()** (26 connections) — `src/headless/Server.cpp`
 - **Server.cpp** (18 connections) — `src/headless/Server.cpp`
 - **Slot** (8 connections) — `src/headless/Server.cpp`
+- **.setJoystick()** (7 connections) — `src/io/Ikbd.hpp`
 - **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
+- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
 - **applyJoy()** (6 connections) — `src/headless/Server.cpp`
 - **arity()** (5 connections) — `src/headless/Server.cpp`
 - **string** (5 connections)
-- **.setStePads()** (4 connections) — `src/core/Machine.hpp`
 - **words()** (4 connections) — `src/headless/Server.cpp`
 - **parseLong()** (3 connections) — `src/headless/Server.cpp`
 - **reply()** (3 connections) — `src/headless/Server.cpp`
 - **splitFirst()** (3 connections) — `src/headless/Server.cpp`
 - **vector** (3 connections)
-- **.setStePadButtons()** (2 connections) — `src/core/Bus.hpp`
 - **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
 - **Machine** (2 connections)
 - **data** (2 connections) — `src/headless/Server.cpp`
@@ -32,18 +32,18 @@
 
 ## Relationships
 
-- [Community 136](Community_136.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
+- [Community 136](Community_136.md) (8 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
 - [Community 161](Community_161.md) (2 shared connections)
 - [Community 47](Community_47.md) (2 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 47 (65%)
-- INFERRED: 25 (35%)
+- EXTRACTED: 48 (62%)
+- INFERRED: 30 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

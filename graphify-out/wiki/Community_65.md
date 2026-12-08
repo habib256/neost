@@ -1,62 +1,55 @@
 # Community 65
 
-> 32 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
-- **.setAciaLineKbdAt()** (5 connections) — `src/io/Mfp.hpp`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sciFramingError()** (4 connections) — `src/io/Ikbd.cpp`
-- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
-- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
-- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
-- **joyProbe_** (3 connections) — `src/io/Ikbd.hpp`
-- *... and 7 more nodes in this community*
+- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
+- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
+- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
+- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
+- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
+- **run()** (7 connections) — `tools/run_falcon_demos.py`
+- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
+- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
+- **run_title()** (5 connections) — `tools/run_falcon_demos.py`
+- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
+- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
+- **main()** (4 connections) — `tools/run_falcon_demos.py`
+- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
+- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
+- **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **Path** (2 connections)
+- **one()** (1 connections) — `tools/run_falcon_demos.py`
+- **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
+- **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
+- **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
+- **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
+- **Démos de la scène sur le STE, le Falcon030 et le TT030 : lancement par le…** (1 connections) — `tools/run_falcon_demos.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (25 shared connections)
-- [Community 7](Community_7.md) (24 shared connections)
-- [Community 6](Community_6.md) (14 shared connections)
-- [Community 304](Community_304.md) (8 shared connections)
-- [Community 212](Community_212.md) (5 shared connections)
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 318](Community_318.md) (2 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 20](Community_20.md) (13 shared connections)
+- [Community 646](Community_646.md) (7 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 34](Community_34.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
+- `tools/run_falcon_demos.py`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (70%)
-- INFERRED: 40 (30%)
+- EXTRACTED: 83 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

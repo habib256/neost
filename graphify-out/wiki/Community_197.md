@@ -1,6 +1,6 @@
 # Community 197
 
-> 20 nodes
+> 21 nodes
 
 ## Key Concepts
 
@@ -21,30 +21,32 @@
 - **words()** (4 connections) — `tools/run_os_judges.py`
 - **mget()** (3 connections) — `tools/run_os_judges.py`
 - **sha256()** (3 connections) — `tools/run_os_judges.py`
+- **run()** (3 connections) — `tools/run_tt_probes.py`
 - **typed()** (2 connections) — `tools/run_os_judges.py`
 - **Mxalloc(16 Kio, ST) ; [Mfree] ; lecture du bloc ; Cconws ; Pterm0.** (1 connections) — `tools/run_os_judges.py`
 - **PRG d'AUTO : Mshrink à 2 Kio, puis Pexec(0, path, args) et Pterm0.** (1 connections) — `tools/run_os_judges.py`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (13 shared connections)
-- [Community 36](Community_36.md) (5 shared connections)
+- [Community 20](Community_20.md) (12 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
 - [Community 46](Community_46.md) (3 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
 - [Community 186](Community_186.md) (3 shared connections)
 - [Community 3](Community_3.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 - [Community 226](Community_226.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/run_os_judges.py`
+- `tools/run_tt_probes.py`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 75 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

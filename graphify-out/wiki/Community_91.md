@@ -1,63 +1,62 @@
 # Community 91
 
-> 35 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **string** (29 connections)
-- **.setDirectory()** (17 connections) — `src/io/GemdosHd.hpp`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
-- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
-- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
-- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
-- **stat** (7 connections) — `src/libretro/libretro.h`
-- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
-- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
-- **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
-- **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
-- **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
-- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
-- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
+- **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
+- **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
+- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
+- **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
+- **vector** (7 connections)
+- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
+- **DWORD** (6 connections) — `extern/lzma/7zTypes.h`
+- **InBuffer** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
+- **displayName()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
-- **closedir** (4 connections) — `src/libretro/libretro.h`
-- **opendir** (4 connections) — `src/libretro/libretro.h`
-- **readdir** (4 connections) — `src/libretro/libretro.h`
-- **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
-- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 10 more nodes in this community*
+- **size_t** (4 connections)
+- **Device** (4 connections)
+- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
+- **string** (3 connections)
+- **asoundlib** (3 connections)
+- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.readerLoop()** (2 connections) — `src/audio/MidiInHost.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 111](Community_111.md) (26 shared connections)
-- [Community 17](Community_17.md) (12 shared connections)
-- [Community 400](Community_400.md) (6 shared connections)
-- [Community 230](Community_230.md) (5 shared connections)
-- [Community 211](Community_211.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 184](Community_184.md) (2 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
+- [Community 220](Community_220.md) (19 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 111](Community_111.md) (3 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
+- [Community 126](Community_126.md) (2 shared connections)
+- [Community 300](Community_300.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `extern/lzma/7zTypes.h`
+- `src/audio/MidiInHost.cpp`
+- `src/audio/MidiInHost.hpp`
 - `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (60%)
-- INFERRED: 56 (40%)
+- EXTRACTED: 95 (83%)
+- INFERRED: 20 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

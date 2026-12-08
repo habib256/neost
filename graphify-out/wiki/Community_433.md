@@ -1,36 +1,42 @@
 # Community 433
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pre** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **preSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **valid** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
+- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
+- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
+- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
+- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
+- `DEV.md`
+- `docs/HATARI_MAPPING.md`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (41%)
+- INFERRED: 13 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

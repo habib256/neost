@@ -1,23 +1,25 @@
 # Community 687
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_set_input_poll()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_input_poll_t** (1 connections)
+- **case_ctr_floppy()** (5 connections) — `tools/run_libretro.py`
+- **pack()** (1 connections) — `tools/run_libretro.py`
+- **record()** (1 connections) — `tools/run_libretro.py`
+- **La disquette CT Raw passe par le chargement, Disc Control et les états.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

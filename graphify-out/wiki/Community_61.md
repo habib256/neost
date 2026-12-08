@@ -1,58 +1,61 @@
 # Community 61
 
-> 35 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **HeatMap** (2 connections)
-- **Kind** (2 connections)
-- **Machine** (2 connections)
-- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
-- *... and 10 more nodes in this community*
+- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
+- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
+- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
+- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
+- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
+- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
+- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
+- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
+- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
+- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
+- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
+- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
+- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
+- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
+- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
+- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 230](Community_230.md) (8 shared connections)
-- [Community 221](Community_221.md) (7 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 133](Community_133.md) (36 shared connections)
+- [Community 495](Community_495.md) (16 shared connections)
+- [Community 182](Community_182.md) (13 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
+- [Community 617](Community_617.md) (4 shared connections)
+- [Community 604](Community_604.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 153](Community_153.md) (3 shared connections)
+- [Community 163](Community_163.md) (3 shared connections)
+- [Community 298](Community_298.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.hpp`
-- `tests/heatmap_logic.cpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (79%)
-- INFERRED: 19 (21%)
+- EXTRACTED: 108 (64%)
+- INFERRED: 62 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,61 +1,58 @@
 # Community 40
 
-> 64 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **NatBackend** (38 connections) — `src/net/NatBackend.hpp`
 - **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
-- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
 - **main()** (8 connections) — `tests/nat_backend_test.cpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **.persistedDomains()** (6 connections) — `src/gui/App.hpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
-- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
-- **.lastError()** (6 connections) — `src/net/NatBackend.hpp`
 - **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
 - **.recv()** (4 connections) — `src/net/NatBackend.hpp`
-- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
 - **App::neBackend()** (4 connections) — `src/gui/App.cpp`
 - **impl_** (4 connections) — `src/net/NatBackend.hpp`
 - **.send()** (3 connections) — `src/net/NatBackend.hpp`
-- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
-- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
-- **string** (3 connections)
-- **string** (3 connections)
-- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
 - **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
 - **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
 - **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
-- *... and 39 more nodes in this community*
+- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **check()** (2 connections) — `tests/nat_backend_test.cpp`
+- **natallowlist** (2 connections)
+- **.available()** (1 connections) — `src/net/NatBackend.hpp`
+- **.close()** (1 connections) — `src/net/NatBackend.hpp`
+- **.isOpen()** (1 connections) — `src/net/NatBackend.hpp`
+- **.nicReset()** (1 connections) — `src/net/NatBackend.hpp`
+- **.poll()** (1 connections) — `src/net/NatBackend.hpp`
+- **.rxFrames()** (1 connections) — `src/net/NatBackend.hpp`
+- **.txFrames()** (1 connections) — `src/net/NatBackend.hpp`
+- **.NatBackend()** (1 connections) — `src/net/NatBackend.hpp`
+- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (9 shared connections)
-- [Community 189](Community_189.md) (6 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
+- [Community 189](Community_189.md) (10 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 233](Community_233.md) (4 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
-- [Community 313](Community_313.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 - [Community 399](Community_399.md) (1 shared connections)
 - [Community 137](Community_137.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/App.cpp`
-- `src/gui/App.hpp`
 - `src/net/NatBackend.cpp`
 - `src/net/NatBackend.hpp`
 - `tests/nat_backend_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (84%)
-- INFERRED: 19 (16%)
+- EXTRACTED: 71 (90%)
+- INFERRED: 8 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---
