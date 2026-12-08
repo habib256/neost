@@ -1,31 +1,26 @@
 # Community 571
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
-- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
-- **string** (3 connections)
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
 
 ## Relationships
 
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `tests/acsi_capacity_limit_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,40 @@
 # Community 273
 
-> 6 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
-- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
-- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
-- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
-- **act** (1 connections) — `src/libretro/InputMap.hpp`
-- **arg** (1 connections) — `src/libretro/InputMap.hpp`
+- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
+- **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
+- **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
+- **.setPortBSink()** (4 connections) — `src/core/YM2149.hpp`
+- **.setPrinterSink()** (4 connections) — `src/core/YM2149.hpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
 
 ## Relationships
 
-- [Community 294](Community_294.md) (6 shared connections)
-- [Community 425](Community_425.md) (4 shared connections)
-- [Community 529](Community_529.md) (2 shared connections)
-- [Community 616](Community_616.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
-- `src/libretro/InputMap.hpp`
+- `src/core/YM2149.hpp`
+- `tests/psg_odd_write_logic.cpp`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (65%)
+- INFERRED: 8 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

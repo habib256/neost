@@ -1,29 +1,24 @@
 # Community 605
 
-> 7 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
-- **focus** (1 connections) — `src/core/HeatMapView.hpp`
-- **moved** (1 connections) — `src/core/HeatMapView.hpp`
-- **row** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **tick** (1 connections) — `src/core/HeatMapView.hpp`
-- **y** (1 connections) — `src/core/HeatMapView.hpp`
+- **IoSpan** (3 connections) — `src/core/Bus.cpp`
+- **addr** (1 connections) — `src/core/Bus.cpp`
+- **span** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

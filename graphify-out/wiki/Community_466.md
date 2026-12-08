@@ -1,31 +1,32 @@
 # Community 466
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **w()** (4 connections) — `tools/make_poll_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
+- **bra_s()** (2 connections) — `tools/make_poll_test.py`
+- **l()** (2 connections) — `tools/make_poll_test.py`
+- **label()** (2 connections) — `tools/make_poll_test.py`
+- **wsum()** (2 connections) — `tools/make_poll_test.py`
 
 ## Relationships
 
-- [Community 247](Community_247.md) (9 shared connections)
-- [Community 117](Community_117.md) (6 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
+- [Community 645](Community_645.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tools/make_poll_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,23 @@
 # Community 618
 
-> 7 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
-- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
-- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
-- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **EM_JS()** (2 connections) — `src/web/main_web.cpp`
+- **neost_jspi_start_loop** (1 connections)
 
 ## Relationships
 
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

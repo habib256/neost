@@ -1,6 +1,6 @@
 # Community 93
 
-> 111 nodes
+> 122 nodes
 
 ## Key Concepts
 
@@ -26,28 +26,29 @@
 - **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
 - **.defaultPort()** (7 connections) — `src/io/PortDevices.hpp`
 - **.fromId()** (7 connections) — `src/io/PortDevices.hpp`
+- **.pressButton()** (7 connections) — `src/io/PortDevices.hpp`
 - **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
 - **string** (7 connections)
-- **.plug()** (6 connections) — `src/io/PortDevices.hpp`
-- *... and 86 more nodes in this community*
+- *... and 97 more nodes in this community*
 
 ## Relationships
 
-- [Community 587](Community_587.md) (14 shared connections)
-- [Community 292](Community_292.md) (10 shared connections)
+- [Community 587](Community_587.md) (20 shared connections)
+- [Community 503](Community_503.md) (16 shared connections)
 - [Community 87](Community_87.md) (10 shared connections)
-- [Community 550](Community_550.md) (9 shared connections)
-- [Community 291](Community_291.md) (9 shared connections)
-- [Community 503](Community_503.md) (8 shared connections)
-- [Community 633](Community_633.md) (7 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
 - [Community 68](Community_68.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 214](Community_214.md) (4 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 442](Community_442.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
 - [Community 1](Community_1.md) (3 shared connections)
 - [Community 561](Community_561.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
@@ -57,12 +58,13 @@
 - `src/io/Mfp.hpp`
 - `src/io/PortDevices.cpp`
 - `src/io/PortDevices.hpp`
+- `src/net/HayesModem.cpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 252 (83%)
-- INFERRED: 53 (17%)
+- EXTRACTED: 265 (80%)
+- INFERRED: 68 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

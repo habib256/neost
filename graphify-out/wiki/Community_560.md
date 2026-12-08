@@ -1,29 +1,25 @@
 # Community 560
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
-- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
-- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
-- **restarts()** (1 connections) — `tools/run_libretro.py`
-- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
-- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
-- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
+- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
+- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

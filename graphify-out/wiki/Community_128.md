@@ -1,58 +1,51 @@
 # Community 128
 
-> 50 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **MidiRing** (42 connections) — `src/net/MidiRing.hpp`
-- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **.ingest()** (6 connections) — `src/net/MidiRing.hpp`
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.encode()** (5 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
-- **.open()** (3 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
-- **vector** (1 connections)
-- **deque** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- *... and 25 more nodes in this community*
+- **Rig** (26 connections) — `tests/fdc_selection_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_selection_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_selection_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_selection_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_selection_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_selection_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **live** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_selection_logic.cpp`
 
 ## Relationships
 
-- [Community 47](Community_47.md) (9 shared connections)
-- [Community 633](Community_633.md) (6 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 627](Community_627.md) (5 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 - [Community 36](Community_36.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `tests/fdc_selection_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (76%)
-- INFERRED: 22 (24%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

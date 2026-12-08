@@ -1,6 +1,6 @@
 # Community 29
 
-> 56 nodes
+> 55 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **.writeData()** (4 connections) — `src/io/UltraSatan.hpp`
 - **.inquiryName()** (4 connections) — `src/io/UltraSatan.hpp`
 - **DateTime** (4 connections)
-- **.buildInquiry()** (3 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan::initFromHostTime()** (3 connections) — `src/io/UltraSatan.cpp`
 - **.catchUp()** (2 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan::catchUp()** (2 connections) — `src/io/UltraSatan.cpp`
@@ -29,11 +28,12 @@
 - **.readBuffer()** (2 connections) — `src/io/UltraSatan.hpp`
 - **.reset()** (2 connections) — `src/io/UltraSatan.hpp`
 - **.setClock()** (2 connections) — `src/io/UltraSatan.hpp`
-- *... and 31 more nodes in this community*
+- **civilFromDays()** (2 connections) — `src/io/UltraSatan.cpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (5 shared connections)
+- [Community 103](Community_103.md) (6 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
 - [Community 293](Community_293.md) (3 shared connections)
 - [Community 442](Community_442.md) (2 shared connections)
@@ -55,7 +55,7 @@
 ## Audit Trail
 
 - EXTRACTED: 88 (85%)
-- INFERRED: 16 (15%)
+- INFERRED: 15 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

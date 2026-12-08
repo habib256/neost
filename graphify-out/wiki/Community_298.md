@@ -1,6 +1,6 @@
 # Community 298
 
-> 37 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -26,38 +26,41 @@
 - **movepReg()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
+- **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
 - **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
 - **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
-- **checkNear()** (4 connections) — `tests/crossbar_logic.cpp`
-- *... and 12 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
 - [Community 163](Community_163.md) (33 shared connections)
+- [Community 553](Community_553.md) (6 shared connections)
 - [Community 133](Community_133.md) (6 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
 - [Community 32](Community_32.md) (5 shared connections)
-- [Community 553](Community_553.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 293](Community_293.md) (4 shared connections)
 - [Community 289](Community_289.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
 - [Community 627](Community_627.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
+- `src/core/Bus.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/MachineType.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
 - `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 127 (60%)
-- INFERRED: 85 (40%)
+- EXTRACTED: 134 (60%)
+- INFERRED: 88 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

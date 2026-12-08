@@ -46,18 +46,17 @@ constexpr char SEP = '/';        // séparateur interne (accepté par Win32 auss
 // « C: », « c:/… » — préfixe de lecteur Windows.
 bool hasDriveLetter(const std::string& p);
 
-// Chemin ABSOLU ? Unix : commence par '/'. Windows : lettre de lecteur ou racine
-// UNC ; un simple '/' de tête y est un chemin RELATIF au lecteur courant, donc
-// ambigu — on le traite comme absolu (c'est ce que fait le CRT) mais il ne doit
-// pas servir de forme canonique.
+// Chemin à ouvrir directement, sans préfixer un dossier de recherche. Sous Windows
+// cela inclut les chemins qualifiés par un lecteur (« C:jeu.st ») et ceux ancrés
+// à la racine du lecteur courant (« /jeu.st »).
 bool isAbsolute(const std::string& p, Style style = kNative);
 
 // '\' → '/' (sans effet en style Posix, où '\' est un caractère de nom LÉGAL —
 // convertir y casserait les noms de fichiers, d'où le paramètre).
 std::string normalizeSeparators(std::string p, Style style = kNative);
 
-// Retire les séparateurs de fin (File_CleanFileName). Préserve « C:/ » sous
-// Windows : rabattu en « C: », il désignerait le dossier COURANT du lecteur.
+// Normalise les séparateurs puis retire ceux de fin (File_CleanFileName).
+// Préserve « C:/ » sous Windows : « C: » désigne le dossier courant du lecteur.
 std::string stripTrailingSep(std::string p, Style style = kNative);
 
 // Concatène en garantissant un séparateur unique. Un `tail` absolu écrase `base`
@@ -66,9 +65,9 @@ std::string stripTrailingSep(std::string p, Style style = kNative);
 std::string join(const std::string& base, const std::string& tail, Style style = kNative);
 
 // Résolution LEXICALE : normalise les séparateurs, préfixe `cwd` si le chemin est
-// relatif, puis résout « . » et « .. » sans toucher au disque (donc sans résoudre
-// les liens symboliques — c'est le travail de physicalCanon côté GemdosHd).
-// Port de File_MakeAbsoluteName d'Hatari, rendu conscient de Windows.
+// relatif, puis résout « . » et « .. » sans toucher au disque. Sous Windows,
+// un chemin qualifié mais relatif à un autre lecteur garde son préfixe : seul
+// l'hôte connaît le répertoire courant de cet autre lecteur.
 std::string lexicalAbsolute(const std::string& p, const std::string& cwd,
                             Style style = kNative);
 

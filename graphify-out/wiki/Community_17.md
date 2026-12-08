@@ -1,13 +1,12 @@
 # Community 17
 
-> 128 nodes
+> 127 nodes
 
 ## Key Concepts
 
 - **GemdosHd** (229 connections) — `src/io/GemdosHd.hpp`
 - **.reg()** (5 connections) — `src/io/GemdosHd.hpp`
 - **function** (5 connections)
-- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::partitionCount()** (3 connections) — `src/io/GemdosHd.cpp`
 - **.setAutoStartFilter()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setClockProvider()** (3 connections) — `src/io/GemdosHd.hpp`
@@ -29,22 +28,23 @@
 - **.currentBasepage()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.currentDrive()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.driveMask()** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 103 more nodes in this community*
+- **.findFreeFileHandle()** (1 connections) — `src/io/GemdosHd.hpp`
+- *... and 102 more nodes in this community*
 
 ## Relationships
 
 - [Community 111](Community_111.md) (44 shared connections)
-- [Community 212](Community_212.md) (13 shared connections)
 - [Community 104](Community_104.md) (12 shared connections)
-- [Community 400](Community_400.md) (8 shared connections)
+- [Community 400](Community_400.md) (10 shared connections)
+- [Community 212](Community_212.md) (9 shared connections)
 - [Community 160](Community_160.md) (7 shared connections)
 - [Community 230](Community_230.md) (6 shared connections)
 - [Community 550](Community_550.md) (4 shared connections)
-- [Community 496](Community_496.md) (3 shared connections)
+- [Community 353](Community_353.md) (4 shared connections)
 - [Community 87](Community_87.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
+- [Community 607](Community_607.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 233 (95%)
+- EXTRACTED: 231 (95%)
 - INFERRED: 13 (5%)
 - AMBIGUOUS: 0 (0%)
 

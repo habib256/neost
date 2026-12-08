@@ -1,6 +1,6 @@
 # Community 183
 
-> 47 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **.bppOf()** (7 connections) — `src/core/Videl.hpp`
 - **.lineFetch()** (7 connections) — `src/core/Videl.hpp`
 - **.lineSpan()** (7 connections) — `src/core/Videl.hpp`
-- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
 - **fill()** (7 connections) — `src/core/Videl.cpp`
 - **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
 - **.renderAll()** (6 connections) — `src/core/Videl.hpp`
@@ -29,18 +28,21 @@
 - **beam_** (5 connections) — `src/core/Videl.hpp`
 - **.falconArgb()** (4 connections) — `src/core/Videl.hpp`
 - **.logPalette()** (4 connections) — `src/core/Videl.hpp`
-- *... and 22 more nodes in this community*
+- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
 - [Community 162](Community_162.md) (39 shared connections)
-- [Community 155](Community_155.md) (17 shared connections)
-- [Community 140](Community_140.md) (14 shared connections)
-- [Community 270](Community_270.md) (7 shared connections)
-- [Community 293](Community_293.md) (4 shared connections)
+- [Community 155](Community_155.md) (16 shared connections)
+- [Community 140](Community_140.md) (12 shared connections)
+- [Community 215](Community_215.md) (4 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
 - [Community 357](Community_357.md) (2 shared connections)
 - [Community 442](Community_442.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 145 (78%)
-- INFERRED: 42 (22%)
+- EXTRACTED: 137 (78%)
+- INFERRED: 39 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

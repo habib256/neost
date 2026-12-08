@@ -1,43 +1,42 @@
 # Community 195
 
-> 20 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **midi_simplify.py** (13 connections) — `tools/midi_simplify.py`
-- **build()** (7 connections) — `tools/midi_simplify.py`
-- **build_per_channel()** (7 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (7 connections) — `tools/midi_simplify.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **parse()** (6 connections) — `tools/midi_simplify.py`
-- **clamp_tempo()** (4 connections) — `tools/midi_simplify.py`
-- **wr_vlq()** (4 connections) — `tools/midi_simplify.py`
-- **short_name()** (3 connections) — `tools/midi_simplify.py`
-- **mtrk()** (2 connections) — `tools/midi_simplify.py`
-- **is_off()** (2 connections) — `tools/midi_simplify.py`
-- **rank()** (2 connections) — `tools/midi_simplify.py`
-- **rd_vlq()** (2 connections) — `tools/midi_simplify.py`
-- **is_on()** (1 connections) — `tools/midi_simplify.py`
-- **Rend le flux de notes « monophonique par hauteur », comme le jouait un…** (1 connections) — `tools/midi_simplify.py`
-- **Ramène tout tempo > MAX_BPM dans la plage du séquenceur en doublant les durées.…** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 0, division `ppqn`, statut courant, une seule piste.** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 1, une piste PAR CANAL MIDI (+ une piste de tempo). Pourquoi cette…** (1 connections) — `tools/midi_simplify.py`
-- **Nom 8.3 majuscule, unique — le GEMDOS ne montre rien d'autre. Un « préfixe…** (1 connections) — `tools/midi_simplify.py`
-- **(division, [(temps_absolu, ordre, octets_de_l_événement)]) — SysEx exclus.** (1 connections) — `tools/midi_simplify.py`
+- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (5 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 299](Community_299.md) (2 shared connections)
+- [Community 289](Community_289.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/midi_simplify.py`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

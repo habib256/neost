@@ -21,11 +21,11 @@
 - **.setDcdInput()** (8 connections) — `src/io/Scc.hpp`
 - **.transmitAllowed()** (8 connections) — `src/io/Scc.hpp`
 - **.updateRR3Bit()** (8 connections) — `src/io/Scc.hpp`
+- **.updateRR0Clear()** (8 connections) — `src/io/Scc.hpp`
 - **.copyTdrTsr()** (7 connections) — `src/io/Scc.hpp`
 - **.doIACK()** (7 connections) — `src/io/Scc.hpp`
 - **.updateRR0Set()** (7 connections) — `src/io/Scc.hpp`
 - **SCC — générateur de débit (actualisé le 2026-10-18)** (7 connections) — `docs/HATARI_MAPPING.md`
-- **.asyncBaud()** (6 connections) — `src/io/Scc.hpp`
 - **.intSourcesChange()** (6 connections) — `src/io/Scc.hpp`
 - **.readDataReg()** (6 connections) — `src/io/Scc.hpp`
 - **.resetFull()** (6 connections) — `src/io/Scc.hpp`
@@ -33,17 +33,17 @@
 
 ## Relationships
 
-- [Community 136](Community_136.md) (82 shared connections)
+- [Community 136](Community_136.md) (77 shared connections)
+- [Community 607](Community_607.md) (12 shared connections)
 - [Community 23](Community_23.md) (9 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 192](Community_192.md) (8 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
-- [Community 293](Community_293.md) (4 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 662](Community_662.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 242](Community_242.md) (2 shared connections)
+- [Community 662](Community_662.md) (7 shared connections)
+- [Community 290](Community_290.md) (4 shared connections)
+- [Community 192](Community_192.md) (4 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 242](Community_242.md) (3 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 - [Community 296](Community_296.md) (2 shared connections)
 
 ## Source Files
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 210 (59%)
-- INFERRED: 144 (41%)
+- EXTRACTED: 212 (60%)
+- INFERRED: 141 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

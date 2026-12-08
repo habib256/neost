@@ -21,9 +21,10 @@
 
 ## Relationships
 
-- [Community 496](Community_496.md) (22 shared connections)
+- [Community 496](Community_496.md) (16 shared connections)
 - [Community 91](Community_91.md) (6 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
+- [Community 196](Community_196.md) (6 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
 - [Community 255](Community_255.md) (4 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 

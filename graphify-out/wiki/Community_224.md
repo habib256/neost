@@ -1,10 +1,9 @@
 # Community 224
 
-> 17 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
 - **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
 - **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
 - **string** (4 connections)
@@ -16,20 +15,13 @@
 - **channels** (1 connections) — `src/gui/AppConfig.hpp`
 - **name** (1 connections) — `src/gui/AppConfig.hpp`
 - **uid** (1 connections) — `src/gui/AppConfig.hpp`
-- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
-- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
 
 ## Relationships
 
 - [Community 21](Community_21.md) (4 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
 - [Community 319](Community_319.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
@@ -37,7 +29,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

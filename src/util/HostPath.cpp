@@ -5,6 +5,9 @@
 #include "util/HostPath.hpp"
 
 #include <cctype>
+#include <string_view>
+#include <utility>
+#include <vector>
 
 #if defined(_WIN32)
 #include <direct.h>              // _getcwd
@@ -39,86 +42,93 @@ std::string normalizeSeparators(std::string p, Style style) {
 }
 
 std::string stripTrailingSep(std::string p, Style style) {
-    if (style == Style::Windows && p.size() == 3 && hasDriveLetter(p) && p[2] == SEP)
-        return p;                                   // « C:/ » = racine du lecteur
-    while (p.size() > 2 && p.back() == SEP) p.pop_back();
+    p = normalizeSeparators(std::move(p), style);
+    // Garder les racines (et le préfixe double, qui peut avoir un sens sous POSIX).
+    const bool doubleRoot = p.compare(0, 2, "//") == 0 && (p.size() == 2 || p[2] != SEP);
+    std::size_t keep = doubleRoot ? 2 : 1;
+    if (style == Style::Windows && p.size() >= 3 && hasDriveLetter(p) && p[2] == SEP)
+        keep = 3;
+    while (p.size() > keep && p.back() == SEP) p.pop_back();
     return p;
 }
 
 std::string join(const std::string& base, const std::string& tail, Style style) {
     if (base.empty() || isAbsolute(tail, style)) return normalizeSeparators(tail, style);
     if (tail.empty()) return normalizeSeparators(base, style);
-    std::string out = normalizeSeparators(base, style);
-    if (out.back() != SEP) out.push_back(SEP);
-    const std::string t = normalizeSeparators(tail, style);
-    out += (t.front() == SEP) ? t.substr(1) : t;
+    std::string out = stripTrailingSep(base, style);
+    const bool bareDrive = style == Style::Windows && out.size() == 2 && hasDriveLetter(out);
+    if (!bareDrive && out.back() != SEP) out.push_back(SEP);
+    out += normalizeSeparators(tail, style);
     return out;
 }
 
-// Longueur de la RACINE d'un chemin DÉJÀ normalisé (séparateur « / »). C'est le
-// plancher au-dessous duquel un « .. » ne doit jamais remonter.
-//   Posix   : « / »                        → 1
-//   Windows : « C:/ » → 3, « C: » → 2, et la racine UNC « //serveur/partage/ »
-//             jusqu'au séparateur qui suit le partage.
-// Hatari n'en a pas besoin (son analyseur est purement Unix, où la racine est
-// toujours « / »), et c'est justement ce que le port avait gardé de trop : sous
-// Windows « / » désigne la racine du lecteur COURANT du processus — un AUTRE
-// lecteur en général —, donc y retomber ne clampe pas, ça déplace.
-static std::size_t rootPrefixLen(const std::string& p, Style style) {
+// Frontière de la racine (ou du préfixe de lecteur relatif) dans un chemin
+// dont les séparateurs sont déjà normalisés.
+static std::size_t rootPrefixLen(const std::string& path, Style style) {
     if (style == Style::Windows) {
-        if (p.size() >= 2 && p[0] == SEP && p[1] == SEP) {       // UNC //serveur/partage
-            const std::size_t srv = p.find(SEP, 2);
-            if (srv == std::string::npos) return p.size();
-            const std::size_t shr = p.find(SEP, srv + 1);
-            return (shr == std::string::npos) ? p.size() : shr + 1;
+        if (path.compare(0, 2, "//") == 0) {
+            const std::size_t serverEnd = path.find(SEP, 2);
+            if (serverEnd == std::string::npos) return path.size();
+            const std::size_t share = path.find_first_not_of(SEP, serverEnd);
+            if (share == std::string::npos) return path.size();
+            const std::size_t shareEnd = path.find(SEP, share);
+            return shareEnd == std::string::npos ? path.size() : shareEnd + 1;
         }
-        if (hasDriveLetter(p)) return (p.size() >= 3 && p[2] == SEP) ? 3 : 2;
+        if (hasDriveLetter(path)) return path.size() >= 3 && path[2] == SEP ? 3 : 2;
     }
-    return (!p.empty() && p[0] == SEP) ? 1 : 0;
+    if (path.compare(0, 2, "//") == 0 && (path.size() == 2 || path[2] != SEP)) return 2;
+    return !path.empty() && path.front() == SEP ? 1 : 0;
 }
 
-// Port de File_MakeAbsoluteName (Hatari, src/file.c), avec deux corrections :
-// la détection d'absolu passe par isAbsolute (Windows compris) et l'entrée est
-// normalisée. Le corps de l'analyse — copie composant par composant, « ./ » sauté,
-// « ../ » qui remonte d'un cran — reste celui d'Hatari.
 std::string lexicalAbsolute(const std::string& p, const std::string& cwd, Style style) {
-    const std::string src = normalizeSeparators(p, style);
-    std::string out;
-    if (!isAbsolute(src, style) && !cwd.empty()) {
-        out = normalizeSeparators(cwd, style);
-        if (out.back() != SEP) out.push_back(SEP);
-    }
-    const char* in = src.c_str();
-    int i = 0;
-    while (in[i]) {
-        if (in[i] == '.' && in[i + 1] == SEP) {
-            i += 2;
-        } else if (in[i] == '.' && in[i + 1] == 0) {
-            i += 1;
-            // Le plancher est la racine, pas « 1 » : sur « C:/. » un pop_back nu
-            // donnerait « C: », qui sous Windows désigne le répertoire COURANT du
-            // lecteur C et non sa racine.
-            { const std::size_t root = rootPrefixLen(out, style);
-              if (out.size() > (root ? root : 1)) out.pop_back(); }   // retire le '/' final
-        } else if (in[i] == '.' && in[i + 1] == '.'
-                   && (in[i + 2] == SEP || in[i + 2] == 0)) {
-            i += 2;
-            // Remonter d'un cran, SANS jamais franchir la racine. Le corps d'Hatari
-            // retombait sur « / » dès que rfind ne trouvait plus de séparateur : sur
-            // « C:/../X » cela jetait la lettre de lecteur et rendait « /X », un chemin
-            // relatif au lecteur courant. Même perte sur « //srv/share/../../X ».
-            const std::size_t root = rootPrefixLen(out, style);
-            if (out.size() > root) out.pop_back();       // retire le '/' final
-            const std::size_t s = out.rfind(SEP);
-            if (s != std::string::npos && s + 1 >= root) out.resize(s + 1);
-            else if (root)                               out.resize(root);
-            else                                         out = std::string(1, SEP);
-            if (in[i] == SEP) i += 1;
-            else if (out.size() > (root ? root : 1)) out.pop_back();
-        } else {
-            while (in[i]) { out.push_back(in[i++]); if (in[i - 1] == SEP) break; }
+    std::string src = normalizeSeparators(p, style);
+    const std::string base = normalizeSeparators(cwd, style);
+    // Win32 distingue le chemin ancré sur le lecteur courant ("/jeu.st") de
+    // celui qui part du répertoire courant d'un lecteur donné ("C:jeu.st").
+    // https://learn.microsoft.com/dotnet/standard/io/file-path-formats
+    if (style == Style::Windows && base.size() >= 3 && hasDriveLetter(base) && base[2] == SEP) {
+        if (!src.empty() && src.front() == SEP && src.compare(0, 2, "//") != 0) {
+            src.insert(0, base, 0, 2);
+        } else if (hasDriveLetter(src) && (src.size() == 2 || src[2] != SEP)
+                   && std::tolower(static_cast<unsigned char>(src[0])) ==
+                      std::tolower(static_cast<unsigned char>(base[0]))) {
+            src = join(base, src.substr(2), style);
         }
     }
+    if (!isAbsolute(src, style) && !base.empty()) src = join(base, src, style);
+    if (src.empty()) return src;
+
+    const std::size_t prefix = rootPrefixLen(src, style);
+    const bool driveRelative = style == Style::Windows && prefix == 2 && hasDriveLetter(src);
+    const bool rooted = prefix != 0 && !driveRelative;
+    const std::string_view path(src);
+    std::vector<std::string_view> components;
+    std::size_t pos = prefix;
+    while ((pos = path.find_first_not_of(SEP, pos)) != std::string_view::npos) {
+        const std::size_t end = path.find(SEP, pos);
+        const std::string_view part = path.substr(pos, end == std::string_view::npos ? end : end - pos);
+        pos = end;
+        if (part == ".") continue;
+        if (part == "..") {
+            if (!components.empty() && components.back() != "..") {
+                components.pop_back();
+                continue;
+            }
+            if (rooted) continue;
+        }
+        components.push_back(part);
+    }
+
+    std::string out = src.substr(0, prefix);
+    out.reserve(src.size());
+    for (const auto part : components) {
+        if (!out.empty() && out.back() != SEP && !(driveRelative && out.size() == prefix))
+            out.push_back(SEP);
+        out += part;
+    }
+    if (out.empty()) out = ".";
+    if (src.back() == SEP && out.back() != SEP && !(driveRelative && out.size() == prefix))
+        out.push_back(SEP);
     return out;
 }
 

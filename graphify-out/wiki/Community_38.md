@@ -1,12 +1,14 @@
 # Community 38
 
-> 64 nodes
+> 75 nodes
 
 ## Key Concepts
 
 - **La carte, point par point** (22 connections) — `docs/LIBRETRO.md`
 - **AvTracker** (17 connections) — `src/core/Pacing.hpp`
 - **FramingLatch** (15 connections) — `src/core/Framing.hpp`
+- **retro_serialize()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
 - **Règles de l'adaptateur** (10 connections) — `docs/LIBRETRO.md`
 - **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
 - **.armAudioClocks()** (9 connections) — `src/core/Machine.hpp`
@@ -20,31 +22,29 @@
 - **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
 - **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
 - **Change** (4 connections) — `src/core/Pacing.hpp`
+- **put32le()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **Principe** (4 connections) — `docs/LIBRETRO.md`
 - **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
 - **.freezeHostClocks()** (3 connections) — `src/core/Machine.hpp`
 - **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
-- **.fps()** (3 connections) — `src/core/Pacing.hpp`
-- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
-- **.same()** (3 connections) — `src/core/Pacing.hpp`
-- *... and 39 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (13 shared connections)
+- [Community 196](Community_196.md) (16 shared connections)
 - [Community 10](Community_10.md) (11 shared connections)
-- [Community 253](Community_253.md) (10 shared connections)
+- [Community 253](Community_253.md) (9 shared connections)
+- [Community 496](Community_496.md) (7 shared connections)
+- [Community 91](Community_91.md) (3 shared connections)
+- [Community 120](Community_120.md) (3 shared connections)
 - [Community 239](Community_239.md) (2 shared connections)
 - [Community 416](Community_416.md) (2 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
 - [Community 103](Community_103.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
 - [Community 87](Community_87.md) (2 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 155](Community_155.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
 
 ## Source Files
 
@@ -61,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 87 (55%)
-- INFERRED: 70 (45%)
+- EXTRACTED: 107 (58%)
+- INFERRED: 77 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---
