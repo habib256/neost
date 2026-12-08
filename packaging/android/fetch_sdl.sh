@@ -5,8 +5,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 TAG="release-2.30.9"
+COMMIT="c98c4fbff6d8f3016a3ce6685bf8f43433c3efcc"   # git ls-remote du 2026-12-08, refs/tags/release-2.30.9
+# Une étiquette git se déplace : le commit présent ou cloné doit être celui relevé pour
+# cette étiquette, sinon un autre code partirait en libSDL2.so dans l'APK publié.
+pinned() {
+    local have
+    have=$(git -C extern/SDL2 rev-parse HEAD 2>/dev/null || echo absent)
+    [ "$have" = "$COMMIT" ] || { echo "SDL2 : commit $have inattendu (attendu $COMMIT pour $TAG)" >&2; return 1; }
+}
 if [ -d extern/SDL2/.git ]; then
-    echo "SDL2 déjà présent ($(git -C extern/SDL2 describe --tags 2>/dev/null || echo '?'))"
+    pinned || exit 1
+    echo "SDL2 déjà présent ($TAG, ${COMMIT:0:12})"
     exit 0
 fi
 # REPRISE (2026-09-02) : second téléchargement sans filet du job android, après
@@ -23,4 +32,5 @@ for try in 1 2 3; do
     sleep $(( try * 10 ))
 done
 [ "$ok" = 1 ] || { echo "clone SDL2 échoué 3 fois de suite — ce n'est plus un aléa" >&2; exit 1; }
+pinned || exit 1
 echo "OK : SDL2 $TAG dans extern/SDL2"

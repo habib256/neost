@@ -1,6 +1,6 @@
 # Community 15
 
-> 153 nodes
+> 148 nodes
 
 ## Key Concepts
 
@@ -29,20 +29,21 @@
 - **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
 - **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
 - **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
-- *... and 128 more nodes in this community*
+- *... and 123 more nodes in this community*
 
 ## Relationships
 
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
+- [Community 319](Community_319.md) (6 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
 - [Community 25](Community_25.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 197](Community_197.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 191](Community_191.md) (1 shared connections)
 
 ## Source Files
@@ -56,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 864 (94%)
-- INFERRED: 56 (6%)
+- EXTRACTED: 859 (94%)
+- INFERRED: 55 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

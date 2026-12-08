@@ -1,38 +1,36 @@
 # Community 398
 
-> 13 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
-- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
+- **Profile** (18 connections) — `src/libretro/InputMap.cpp`
+- **binds** (1 connections) — `src/libretro/InputMap.cpp`
+- **crcs** (1 connections) — `src/libretro/InputMap.cpp`
+- **device** (1 connections) — `src/libretro/InputMap.cpp`
+- **hasDevice** (1 connections) — `src/libretro/InputMap.cpp`
+- **labels** (1 connections) — `src/libretro/InputMap.cpp`
+- **names** (1 connections) — `src/libretro/InputMap.cpp`
+- **ports** (1 connections) — `src/libretro/InputMap.cpp`
+- **routes** (1 connections) — `src/libretro/InputMap.cpp`
+- **title** (1 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 650](Community_650.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 294](Community_294.md) (4 shared connections)
+- [Community 425](Community_425.md) (2 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 432](Community_432.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_channel_reset_logic.cpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (86%)
-- INFERRED: 4 (14%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

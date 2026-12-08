@@ -144,7 +144,10 @@ public:
         // normalisation existe pour fermer.
         for (auto& ch : chn_) {
             ar.fixBools(ch.rr0Latched, ch.breakRaw, ch.txIpLatched, ch.tsrFull, ch.txActive, ch.txInterrupted, ch.rtsAsserted, ch.rxFirstArmed, ch.rxFirstPending, ch.rxLocked, ch.rxEchoStarted, ch.rxEchoEligible, ch.rxReceiveEligible);
-            ar.check(ch.txRemaining >= 0 && ch.txRemaining <= 64 * neost::pacing::cpuHzInt(),
+            // Sur le TT, /RTxCB = TCCLK peut être très lent : un caractère y dure jusqu'à
+            // 2^46 cycles (borne de Scc::serialPeriod). Ailleurs, 64 secondes.
+            ar.check(ch.txRemaining >= 0
+                         && ch.txRemaining <= (ttClock_ ? (int64_t(1) << 46) : 64 * neost::pacing::cpuHzInt()),
                      "Scc::BREAK TX remainder out of range");
             ar.check(!ch.txInterrupted || ch.txActive, "Scc::interrupted TX without active frame");
             ar.check(!ch.txRemaining || (ch.txInterrupted && ch.txActive), "Scc::BREAK remainder without active frame");
@@ -187,7 +190,11 @@ public:
             ar(period);
             // [B] UM0109 p.72-73 : un chargement de plus, d'où l'intervalle ZC de TC+2.
             // La borne « au moins deux cycles, au plus une seconde » est une garde de NeoST.
-            ar.check((period == 0 || period >= 2) && period <= neost::pacing::cpuHzInt(),
+            // Sur le TT elle refusait un état légitime : TCCLK (Timer C du MFP-TT en /200,
+            // donnée 0) porte la période du BRG à 2 × 65 537 × 102 400 / 2 457 600 s, environ
+            // 5 462 s, et toute sauvegarde échouait. Borne du TT : 8 192 s.
+            ar.check((period == 0 || period >= 2)
+                         && period <= (ttClock_ ? 8192 : 1) * neost::pacing::cpuHzInt(),
                      "Scc::BRG period out of range");
         }
         // writeControl fait « ch.WR[activeReg_] = value » : un état forgé passant le CRC

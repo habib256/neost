@@ -23,6 +23,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 VERSION="${NEOST_VERSION:-dev}"
 GLFW_TAG="3.4"
+GLFW_COMMIT="7b6aead9fb88b3623e3b3725ebb42670cbe4c579"   # git ls-remote du 2026-12-08, refs/tags/3.4^{}
 ARCHS="arm64;x86_64"                     # Universal 2
 # Plancher macOS. SANS lui, clang estampille le binaire avec la version de l'OS du
 # runner (macOS 15) : le .dmg refusait alors de se lancer sur Ventura/Sonoma et sur
@@ -50,6 +51,11 @@ fi
 if [ ! -f build-deps/glfw/lib/libglfw3.a ]; then
     rm -rf build-deps/glfw-src
     git clone --depth 1 --branch "$GLFW_TAG" https://github.com/glfw/glfw.git build-deps/glfw-src
+    # Une étiquette git se déplace : le commit cloné doit être celui relevé pour cette
+    # étiquette, sinon un autre code serait lié en statique dans le paquet publié.
+    GLFW_HAVE=$(git -C build-deps/glfw-src rev-parse HEAD)
+    [ "$GLFW_HAVE" = "$GLFW_COMMIT" ] || {
+        echo "[macos] GLFW $GLFW_TAG : commit $GLFW_HAVE inattendu (attendu $GLFW_COMMIT)" >&2; exit 1; }
     cmake -S build-deps/glfw-src -B build-deps/glfw-build \
         -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
         -DCMAKE_OSX_ARCHITECTURES="$ARCHS" -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOS_MIN" \

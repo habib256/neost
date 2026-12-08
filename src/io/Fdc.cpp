@@ -2142,7 +2142,10 @@ int Fdc::nextSectorIDStx(int* pFdcCycles) {
         const auto* capture = dk.stx->capturedTrack(*t, turn);
         if (!capture) continue;
         const auto& secs = capture->sectorsView();
-        for (std::size_t i = 0; i < secs.size(); ++i) {
+        // 256 champs ID au plus par tour : stxNextSector_ code le secteur sur l'octet bas
+        // (turn * 256 + i). Au-delà, l'index replié désignait un AUTRE secteur de la piste
+        // (flux WRITE TRACK ou image forgés) ; le champ devient introuvable, sans confusion.
+        for (std::size_t i = 0; i < secs.size() && i < 256; ++i) {
             delay = int(ahead) * period + int(secs[i].bitPosition) * mfmBit - 4 * mfmByte - curPos;
             if (delay <= 0 && (turns > 1 || ahead == 0)) continue;
             if (turns > 1 && ahead && indexCounter_ >= IP_ADDRESS_ID - int(ahead)) return RET_NO_DRIVE;

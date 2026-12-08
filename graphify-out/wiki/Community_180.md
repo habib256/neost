@@ -1,15 +1,13 @@
 # Community 180
 
-> 27 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
 - **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
 - **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.setScheduler()** (6 connections) — `src/core/Cpu68k.hpp`
 - **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Scheduler** (2 connections)
 - **Blitter** (2 connections)
 - **Bus** (2 connections)
 - **Cpu68k** (2 connections)
@@ -29,31 +27,30 @@
 - **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
 - **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
 - **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- *... and 2 more nodes in this community*
+- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
 
 ## Relationships
 
 - [Community 37](Community_37.md) (6 shared connections)
 - [Community 230](Community_230.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
 - [Community 467](Community_467.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
 - `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (75%)
-- INFERRED: 13 (25%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

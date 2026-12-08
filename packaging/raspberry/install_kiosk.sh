@@ -277,8 +277,11 @@ EOF
 
     install -m 755 "$HERE/neost-bt.sh" "$PREFIX/bin/" 2>/dev/null || {
         install -d "$PREFIX/bin"; install -m 755 "$HERE/neost-bt.sh" "$PREFIX/bin/"; }
-    install -m 644 "$HERE/neost-bt-connect.service" "$HERE/neost-bt-connect.timer" \
-        /etc/systemd/system/
+    # L'unité nomme /opt/neost en dur : sous un autre NEOST_PREFIX elle lançait un script
+    # absent. Le préfixe y est réécrit à l'installation.
+    sed "s|/opt/neost|$PREFIX|g" "$HERE/neost-bt-connect.service" > /etc/systemd/system/neost-bt-connect.service
+    chmod 644 /etc/systemd/system/neost-bt-connect.service
+    install -m 644 "$HERE/neost-bt-connect.timer" /etc/systemd/system/
     systemctl daemon-reload
     systemctl enable neost-bt-connect.timer >/dev/null 2>&1 || true
 
@@ -442,7 +445,9 @@ grep -q '^NEOST_KIOSK_USER=' /etc/neost-kiosk.conf \
 # ---------------------------------------------------------------------------
 #  7. Le service
 # ---------------------------------------------------------------------------
-install -m 644 "$HERE/neost-kiosk@.service" /etc/systemd/system/
+# Même réécriture du préfixe que pour neost-bt-connect.service (NEOST_PREFIX).
+sed "s|/opt/neost|$PREFIX|g" "$HERE/neost-kiosk@.service" > "/etc/systemd/system/neost-kiosk@.service"
+chmod 644 "/etc/systemd/system/neost-kiosk@.service"
 systemctl daemon-reload
 systemctl enable "neost-kiosk@${KIOSK_USER}.service" >/dev/null
 

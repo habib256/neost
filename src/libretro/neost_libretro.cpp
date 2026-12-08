@@ -2253,6 +2253,7 @@ bool adoptStateMachine(const uint8_t* data, std::size_t size) {
     uint32_t ram, rom;
     uint16_t tos;
     if (!Machine::stateWithMediaConfig(data, size, mt, ram, tos, rom)) return false;
+    if (!g_s.machine) return false;              // cf. loadWithListedCd
     const Machine& cur = *g_s.machine;
     if (mt == uint8_t(cur.machineType()) && ram == cur.bus.ram.size() && rom == cur.romFingerprint()) return false;
     // La RAM de l'en-tête vient du réseau, hors CRC : seulement une taille que ce module
@@ -4421,6 +4422,10 @@ RETRO_API bool retro_serialize(void* data, size_t size) {
 // est vérifiée par l'état (CdRom::serializeIdentity), qui refuse un autre disque. Chaque
 // disque compact de la liste est essayé ; sans succès, le disque d'avant revient.
 bool loadWithListedCd(const uint8_t* raw, std::size_t size) {
+    // undoRestartFor détruit la Machine quand le contenu d'avant ne se recharge plus
+    // (archive devenue illisible, options changées) : retro_unserialize arrivait ici avec
+    // un pointeur nul.
+    if (!g_s.machine) return false;
     Machine& m = *g_s.machine;
     const CdRom* cd = g_s.cdIde >= 0 ? &m.ide.cdRom(g_s.cdIde)
                     : m.bus.ttScsi.cdRomId() >= 0 ? &m.bus.ttScsi.cdRom() : nullptr;

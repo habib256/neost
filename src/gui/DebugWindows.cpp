@@ -669,7 +669,11 @@ void drawBitmapExplorer(App& A, Machine& machine) {
     ImGui::EndDisabled();
 
     S.planes = neost::bitmapPlanes(S.planes);
-    S.stride = std::clamp(S.stride, S.planes == 16 ? 2 : 2 * S.planes, kMaxStride);
+    // Bornée aussi en PIXELS : 4096 octets en 1 plan faisaient 32 768 px de large, soit
+    // 128 Mio remplis et décodés à chaque trame de l'interface.
+    constexpr int kMaxWidthPx = 4096;
+    const int strideCap = S.planes == 16 ? kMaxWidthPx * 2 : kMaxWidthPx / 16 * 2 * S.planes;
+    S.stride = std::clamp(S.stride, S.planes == 16 ? 2 : 2 * S.planes, std::min(kMaxStride, strideCap));
     S.height = std::clamp(S.height, 1, kMaxHeight);
 
     ImGui::SetNextItemWidth(140.0f);

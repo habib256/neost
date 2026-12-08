@@ -1,37 +1,47 @@
 # Community 201
 
-> 12 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
-- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Gen** (18 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.below()** (15 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.chance()** (9 connections) — `tools/dsp_lockstep/gen.hpp`
+- **Rng** (8 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.ea6()** (7 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.random_state()** (7 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.data24()** (6 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.u32()** (5 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.addr_p()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.addr_xy()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.alu_op()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.pp()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.reg_any()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.reg_movec()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.ea5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.fill_program()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.reg5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.Gen()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.Rng()** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **vector** (1 connections)
+- **opt** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **s** (1 connections) — `tools/dsp_lockstep/gen.hpp`
 
 ## Relationships
 
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 650](Community_650.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 188](Community_188.md) (15 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
+- [Community 458](Community_458.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_mie_ius_logic.cpp`
+- `tools/dsp_lockstep/gen.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (83%)
-- INFERRED: 5 (17%)
+- EXTRACTED: 43 (65%)
+- INFERRED: 23 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -17,8 +17,8 @@
 - **dimUsedCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **DiskImageCodec.hpp** (6 connections) — `src/io/DiskImageCodec.hpp`
 - **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mediaCopyGeneration()** (5 connections) — `src/io/Fdc.hpp`
 - **readFile()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **bareMachine()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
@@ -33,26 +33,26 @@
 
 ## Relationships
 
-- [Community 460](Community_460.md) (10 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 399](Community_399.md) (4 shared connections)
-- [Community 650](Community_650.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 650](Community_650.md) (6 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 574](Community_574.md) (1 shared connections)
 - [Community 299](Community_299.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 122](Community_122.md) (1 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/DiskImageCodec.hpp`
+- `src/io/Fdc.hpp`
 - `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (97%)
+- EXTRACTED: 98 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

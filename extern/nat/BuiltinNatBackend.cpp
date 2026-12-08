@@ -416,8 +416,12 @@ private:
                 // therefore see that port, rather than an ephemeral one.
                 for (auto& f : forwards_) {
                     if (!f.rule.tcp && f.rule.guestPort == datagram.sourcePort && !host.isIpv6) {
-                        f.socket->sendTo(host, datagram.payload.data, datagram.payload.size);
-                        return;
+                        // NeoST: a forward bound to 127.0.0.1 cannot reach a routable
+                        // host. The send fails and the datagram used to be dropped
+                        // silently; it now falls back to the ordinary relay below.
+                        if (f.socket->sendTo(host, datagram.payload.data, datagram.payload.size))
+                            return;
+                        break;
                     }
                 }
                 udp_.sendFromGuest(datagram.sourcePort, host, packet.destination,

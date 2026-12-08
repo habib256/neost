@@ -16,7 +16,7 @@
 - **.seek()** (3 connections) — `tests/stx_absent_track_logic.cpp`
 - **.seekVerify()** (3 connections) — `tests/stx_absent_track_logic.cpp`
 - **.irq()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **.select()** (2 connections) — `tests/stx_absent_track_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
@@ -31,11 +31,12 @@
 
 ## Relationships
 
-- [Community 114](Community_114.md) (4 shared connections)
-- [Community 157](Community_157.md) (3 shared connections)
 - [Community 650](Community_650.md) (3 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (88%)
-- INFERRED: 7 (12%)
+- EXTRACTED: 49 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

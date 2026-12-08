@@ -40,6 +40,22 @@ def parts(v: str) -> tuple[int, ...]:
     return tuple(int(x) for x in v.split("."))
 
 
+SKIPPED_TITLE = "## Numéros de version sautés"
+
+
+def undocumented(holes: list[str], chlog: str) -> list[str]:
+    """Trous de numérotation que la section « Numéros de version sautés » ne nomme pas.
+
+    La seule PRÉSENCE de la section suffisait : créée pour 0.5.3, elle excusait ensuite
+    tout numéro sauté, et ce contrôle ne pouvait plus échouer. Chaque trou doit y figurer."""
+    start = chlog.find(SKIPPED_TITLE)
+    if start < 0:
+        return list(holes)
+    end = chlog.find("\n## ", start + len(SKIPPED_TITLE))
+    section = chlog[start:end if end >= 0 else len(chlog)]
+    return [h for h in holes if not re.search(r"(?<![\d.])" + re.escape(h) + r"(?![\d])", section)]
+
+
 def main() -> int:
     verbose = "--verbose" in sys.argv
     cmake = CMAKE.read_text(encoding="utf-8")
@@ -71,7 +87,7 @@ def main() -> int:
 
     # Trous de numérotation : 0.5.2 → 0.5.4 est LÉGITIME s'il est expliqué, et une
     # faute s'il ne l'est pas. C'est le cas exact relevé par l'audit.
-    skipped_note = "## Numéros de version sautés" in chlog
+    skipped_note = SKIPPED_TITLE in chlog
     ordered = sorted({r for r in releases}, key=parts)
     holes = []
     for a, b in zip(ordered, ordered[1:]):
@@ -79,10 +95,11 @@ def main() -> int:
         if len(pa) == 3 and len(pb) == 3 and pa[:2] == pb[:2] and pb[2] - pa[2] > 1:
             holes += [f"{a}.{n}" if False else f"{pa[0]}.{pa[1]}.{n}"
                       for n in range(pa[2] + 1, pb[2])]
-    if holes and not skipped_note:
+    missing = undocumented(holes, chlog)
+    if missing:
         errors.append("numéro(s) de version SAUTÉ(S) sans explication : "
-                      + ", ".join(holes)
-                      + " — ajouter une section « ## Numéros de version sautés » au CHANGELOG")
+                      + ", ".join(missing)
+                      + " — les nommer dans la section « ## Numéros de version sautés » du CHANGELOG")
 
     if verbose:
         print(f"  CMakeLists           {cmake_ver}")

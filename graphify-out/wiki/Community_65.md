@@ -1,62 +1,54 @@
 # Community 65
 
-> 39 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NBIT()** (18 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **ZERO()** (16 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **READ()** (11 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::execBitFieldEa()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::execMoveDisp()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVUL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- *... and 14 more nodes in this community*
+- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **Moira::setUndefinedCHK()** (2 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedCHK2()** (2 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (26 shared connections)
-- [Community 112](Community_112.md) (13 shared connections)
-- [Community 18](Community_18.md) (9 shared connections)
-- [Community 98](Community_98.md) (8 shared connections)
-- [Community 97](Community_97.md) (8 shared connections)
-- [Community 16](Community_16.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 613](Community_613.md) (3 shared connections)
-- [Community 134](Community_134.md) (2 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 202](Community_202.md) (2 shared connections)
+- [Community 139](Community_139.md) (8 shared connections)
+- [Community 63](Community_63.md) (6 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 264](Community_264.md) (4 shared connections)
+- [Community 202](Community_202.md) (4 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 97](Community_97.md) (2 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/FPU/FPU.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 144 (86%)
-- INFERRED: 24 (14%)
+- EXTRACTED: 56 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

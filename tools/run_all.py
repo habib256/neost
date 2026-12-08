@@ -190,6 +190,9 @@ FAST = [
     # absente) ; private_assets.sh extrayait n'importe quel chemin dans le dépôt.
     ("Scripts shell : flicker Spectrum 512, traces beam-sync et restauration des médias privés",
      [sys.executable, str(TOOLS / "check_shell_tools.py")]),
+    # check_release.py excusait tout numéro sauté dès que la section existait.
+    ("Contrôle de version : un numéro sauté doit être nommé au CHANGELOG",
+     [sys.executable, str(TOOLS / "check_release_cases.py")]),
     ("Disquette livrée (disks/diskA.st : FAT12 valide, conforme au générateur)",
      [sys.executable, str(TOOLS / "check_disk_assets.py")]),
     # Détecteur de wakestate de Troed : longueur d'une ligne composée, sans Hatari ni disque privé.

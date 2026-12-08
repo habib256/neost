@@ -1,6 +1,6 @@
 # Community 76
 
-> 96 nodes
+> 94 nodes
 
 ## Key Concepts
 
@@ -29,27 +29,25 @@
 - **measure_load()** (6 connections) — `tools/run_perfbench.py`
 - **run()** (6 connections) — `tools/run_perfbench.py`
 - **.frames()** (5 connections) — `tools/libretro_bench.py`
-- *... and 71 more nodes in this community*
+- *... and 69 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (25 shared connections)
-- [Community 226](Community_226.md) (11 shared connections)
-- [Community 69](Community_69.md) (7 shared connections)
+- [Community 20](Community_20.md) (23 shared connections)
+- [Community 226](Community_226.md) (20 shared connections)
+- [Community 26](Community_26.md) (7 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
 - [Community 46](Community_46.md) (5 shared connections)
-- [Community 123](Community_123.md) (5 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 36](Community_36.md) (5 shared connections)
-- [Community 192](Community_192.md) (2 shared connections)
 - [Community 589](Community_589.md) (2 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 192](Community_192.md) (2 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 484](Community_484.md) (1 shared connections)
 - [Community 371](Community_371.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 - [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HW_VALIDATION.md`
-- `tools/check_perfbench.py`
 - `tools/libretro_bench.py`
 - `tools/libretro_frontend.py`
 - `tools/libretro_game_bench.py`
@@ -57,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 240 (96%)
+- EXTRACTED: 238 (96%)
 - INFERRED: 11 (4%)
 - AMBIGUOUS: 0 (0%)
 

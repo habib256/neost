@@ -55,6 +55,25 @@ int testTtSccClock() {
         Rig other(8);
         auto load = StateArchive::loader(state.data(), state.size()); other.s.serialize(load);
         check(load.ok(), "TCCLK BRG state reloads");
+        {
+            // Chasse du 2026-12-08 : TCCLK le plus lent (Timer C /200, donnée 0 : diviseur
+            // 102 400) et constante $FFFF. La période du BRG dépasse une seconde : la garde
+            // de serialize refusait cet état, donc toute sauvegarde. Le caractère (×64,
+            // 11 bits) dure environ 3,1e13 cycles ; le produit débordait 2^63 et l'émettait
+            // vers 8,2e11. Les deux cas échouent sans leur correctif.
+            Rig slow(102400);
+            slow.wr(1, 4, 0xCC); slow.wr(1, 11, 0x50); slow.wr(1, 12, 0xFF); slow.wr(1, 13, 0xFF);
+            slow.wr(1, 5, 0x68); slow.wr(1, 14, 0x01);
+            std::vector<uint8_t> blob;
+            auto saver = StateArchive::saver(blob); slow.s.serialize(saver);
+            check(saver.ok(), "slowest TCCLK BRG state saves");
+            Rig back(102400);
+            auto loader = StateArchive::loader(blob.data(), blob.size()); back.s.serialize(loader);
+            check(loader.ok(), "slowest TCCLK BRG state reloads");
+            slow.tx(1, 0x55);
+            slow.sched.runTo(int64_t(2) * 1000 * 1000 * 1000 * 1000);
+            check(slow.out.empty(), "slowest TCCLK character not sent 38 times too early");
+        }
         // Timer C arrêté : plus d'horloge sur /RTxCB, le BRG ne compte plus.
         r.timerDiv = 0; r.s.updateTtClock();
         check(r.s.asyncBaud(1) == 0, "stopped Timer C leaves RTxCB without a clock");

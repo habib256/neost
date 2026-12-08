@@ -1,30 +1,28 @@
 # Community 508
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **MapKey** (8 connections) — `src/core/HeatMapView.hpp`
+- **Clear** (1 connections) — `src/core/HeatMapView.hpp`
+- **GoTo** (1 connections) — `src/core/HeatMapView.hpp`
+- **None** (1 connections) — `src/core/HeatMapView.hpp`
+- **ZoomIn** (1 connections) — `src/core/HeatMapView.hpp`
+- **ZoomOut** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

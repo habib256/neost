@@ -1,25 +1,28 @@
 # Community 533
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **KioskKey** (4 connections) — `src/gui/KioskMenu.hpp`
-- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
-- **label** (1 connections) — `src/gui/KioskMenu.hpp`
-- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
+- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
+- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
+- **array** (4 connections)
+- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
+- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 294](Community_294.md) (5 shared connections)
+- [Community 425](Community_425.md) (4 shared connections)
 
 ## Source Files
 
-- `src/gui/KioskMenu.hpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

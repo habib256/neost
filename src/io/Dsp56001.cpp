@@ -349,7 +349,12 @@ unsigned Dsp56001::Core::stepOne() {
             dsp_postexecute_interrupts();               // arme (compte 5)
         }
         while (S.interrupt_state == DSP_INTERRUPT_DISABLED && S.interrupt_pipeline_count > 3) {
+            const auto before = S.interrupt_pipeline_count;
             dsp_postexecute_interrupts();               // 5 → 4, puis saut au vecteur
+            // Sous REP (WAIT cible d'un REP, interruption déjà armée), l'appel rend la main
+            // sans rien avancer : la boucle ne finissait jamais et gelait l'émulateur. Le
+            // préchargement reprend alors aux instructions suivantes, comme hors de WAIT.
+            if (S.interrupt_pipeline_count == before) break;
         }
         // [F] Durée de la sortie de WAIT : la fig. 8-15 la dit variable ; deux cycles.
         return 2;
@@ -2322,6 +2327,8 @@ void Dsp56001::serialize(StateArchive& ar) {
         // rejouer des millions de trames. L'origine du générateur n'est jamais devant.
         constexpr uint64_t never = Core::kSciNever, far = uint64_t(1) << 32;
         auto ok = [&](uint64_t t) { return t == never || (t <= s.cycles + far && t + 65536 >= s.cycles); };
+        // Même borne pour l'horloge interne du SSI : ssiIntRun rattrape mot par mot.
+        ar.check(ok(q.intNext), "Dsp56001: SSI internal clock schedule");
         ar.check(k.anchor <= s.cycles && ok(k.timerNext) && ok(k.txTdreAt) && ok(k.txEndAt)
                  && ok(k.rxIdleAt) && k.rxQuietFrom <= s.cycles + far
                  && k.next == std::min({k.timerNext, k.txTdreAt, k.txEndAt, k.rxIdleAt}),

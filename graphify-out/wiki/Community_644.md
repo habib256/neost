@@ -1,32 +1,23 @@
 # Community 644
 
-> 6 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (1 connections)
-- **Sector** (1 connections)
+- **stContentRegion()** (4 connections) — `src/gui/StScreenView.cpp`
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 436](Community_436.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
-- `src/io/WrittenTrack.hpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

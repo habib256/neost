@@ -19,9 +19,9 @@
 - [Community 23](Community_23.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 300](Community_300.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 - [Community 189](Community_189.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 

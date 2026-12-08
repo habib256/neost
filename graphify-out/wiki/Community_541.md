@@ -1,45 +1,34 @@
 # Community 541
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **2026-12-04 — TT030 et Falcon030 : restes des lots** (18 connections) — `CHANGELOG.md`
-- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
-- **timing()** (6 connections) — `src/core/VideoGlue.hpp`
-- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
-- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
-- **.ciin()** (3 connections) — `src/core/Cpu68k.cpp`
-- **.sleeping()** (2 connections) — `src/core/Cpu68k.hpp`
+- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
+- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
+- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.hpp`
+- **arg** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 496](Community_496.md) (3 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 294](Community_294.md) (6 shared connections)
+- [Community 425](Community_425.md) (4 shared connections)
+- [Community 529](Community_529.md) (2 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 398](Community_398.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/VideoGlue.hpp`
-- `src/gui/App.cpp`
+- `src/libretro/InputMap.cpp`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (29%)
-- INFERRED: 27 (71%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

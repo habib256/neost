@@ -1,32 +1,35 @@
 # Community 542
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **testMachineTimerBAer()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **main()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
+- **.fifoRefill()** (3 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
+- **Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **.startNewFrame()** (2 connections) — `src/core/DmaSound.hpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 399](Community_399.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 419](Community_419.md) (2 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 197](Community_197.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_timer_b_aer_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/DmaSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 5 (28%)
+- INFERRED: 13 (72%)
 - AMBIGUOUS: 0 (0%)
 
 ---

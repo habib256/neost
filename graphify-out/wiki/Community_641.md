@@ -1,31 +1,23 @@
 # Community 641
 
-> 5 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **steps** (6 connections) — `.github/workflows/release.yml`
-- **pi400** (5 connections) — `.github/workflows/release.yml`
-- **needs** (1 connections) — `.github/workflows/release.yml`
-- **runs-on** (1 connections) — `.github/workflows/release.yml`
-- **timeout-minutes** (1 connections) — `.github/workflows/release.yml`
+- **retro_set_audio_sample_batch()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_audio_sample_batch_t** (1 connections)
 
 ## Relationships
 
-- [Community 269](Community_269.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
-- [Community 210](Community_210.md) (1 shared connections)
-- [Community 144](Community_144.md) (1 shared connections)
-- [Community 148](Community_148.md) (1 shared connections)
-- [Community 469](Community_469.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `.github/workflows/release.yml`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -4,26 +4,26 @@
 
 ## Key Concepts
 
-- **MidiRing** (41 connections) — `src/net/MidiRing.hpp`
+- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
 - **main()** (12 connections) — `tests/midi_ring_logic.cpp`
 - **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
 - **Stats** (7 connections) — `src/net/MidiRing.hpp`
 - **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
 - **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
 - **.encode()** (6 connections) — `src/net/MidiRing.hpp`
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
 - **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
 - **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
 - **.poll()** (5 connections) — `src/net/MidiRing.hpp`
-- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
 - **.flush()** (4 connections) — `src/net/MidiRing.hpp`
 - **.open()** (4 connections) — `src/net/MidiRing.hpp`
 - **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
 - **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
 - **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
 - **string** (3 connections)
+- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
 - **be32()** (2 connections) — `src/net/MidiRing.cpp`
 - **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
 - **.close()** (1 connections) — `src/net/MidiRing.hpp`
 - **.ok()** (1 connections) — `src/net/MidiRing.hpp`
 - **vector** (1 connections)
@@ -33,27 +33,27 @@
 
 ## Relationships
 
-- [Community 47](Community_47.md) (13 shared connections)
-- [Community 58](Community_58.md) (7 shared connections)
+- [Community 47](Community_47.md) (8 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 58](Community_58.md) (4 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
 - [Community 25](Community_25.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
+- `docs/EXTENSIONS.md`
 - `src/net/MidiRing.cpp`
 - `src/net/MidiRing.hpp`
 - `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (71%)
-- INFERRED: 29 (29%)
+- EXTRACTED: 72 (73%)
+- INFERRED: 26 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

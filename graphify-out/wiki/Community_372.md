@@ -1,34 +1,38 @@
 # Community 372
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
-- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
-- **.event()** (5 connections) — `src/gui/StKeys.hpp`
-- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
-- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
-- **.press()** (2 connections) — `src/gui/StKeys.hpp`
-- **.held()** (1 connections) — `src/gui/StKeys.hpp`
-- **.release()** (1 connections) — `src/gui/StKeys.hpp`
-- **array** (1 connections)
-- **KeyCount** (1 connections)
-- **held_** (1 connections) — `src/gui/StKeys.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **vector** (3 connections)
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **longName** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,45 +1,58 @@
 # Community 237
 
-> 15 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (12 connections) — `TODO.md`
+- **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
+- **1. Feuille de route du TT030** (6 connections) — `TODO.md`
 - **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
+- **10. Suites du Falcon expérimental et travaux communs** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
+- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
 - **8. 🧱 Dette d'architecture et de documentation** (2 connections) — `TODO.md`
 - **2. 🥅 Le filet de l'échange** (1 connections) — `TODO.md`
+- **3.1 GLUE, MMU, Shifter — vidéo et bus** (1 connections) — `TODO.md`
+- **3.2 MFP 68901** (1 connections) — `TODO.md`
+- **3.3 Blitter** (1 connections) — `TODO.md`
+- **3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI** (1 connections) — `TODO.md`
+- **3.7 Mega STE — SCC Z85C30, RTC RP5C15, cache** (1 connections) — `TODO.md`
+- **3.8 TOS, GEMDOS, cartouche** (1 connections) — `TODO.md`
+- **Autres travaux du projet** (1 connections) — `TODO.md`
 - **Bugs ouverts** (1 connections) — `TODO.md`
 - **Campagnes à mener** (1 connections) — `TODO.md`
 - **Garde-fous (à NE PAS faire)** (1 connections) — `TODO.md`
 - **Instruments** (1 connections) — `TODO.md`
 - **Monter l'échelle** (1 connections) — `TODO.md`
 - **Priorité actuelle — Atari TT030** (1 connections) — `TODO.md`
-- **Réseau, stockage, ports** (1 connections) — `TODO.md`
-- **Station MIDI** (1 connections) — `TODO.md`
+- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 205](Community_205.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 447](Community_447.md) (2 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
 - [Community 428](Community_428.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 563](Community_563.md) (1 shared connections)
 
 ## Source Files
 
 - `TODO.md`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 31 (79%)
+- INFERRED: 8 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

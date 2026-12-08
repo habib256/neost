@@ -1,34 +1,33 @@
 # Community 461
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **path** (2 connections)
-- **tsf** (2 connections)
-- **GmSynth::GmSynth()** (1 connections) — `src/audio/GmSynth.cpp`
-- **vector** (1 connections)
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
+- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
+- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
+- **CBuf** (3 connections)
+- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
+- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 104](Community_104.md) (9 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

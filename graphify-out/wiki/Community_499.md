@@ -4,26 +4,30 @@
 
 ## Key Concepts
 
-- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **Blitter** (1 connections)
-- **Bus** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
+- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
+- **argKey()** (3 connections) — `src/headless/main_headless.cpp`
+- **badKeyChar()** (2 connections) — `src/headless/main_headless.cpp`
+- **Headless : `--joy-at`, `--joy-script` et `--mouse-at` deviennent répétables (`OUTIL-1`) (2026-08-25)** (2 connections) — `CHANGELOG.md`
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_reset_retention_logic.cpp`
+- `CHANGELOG.md`
+- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

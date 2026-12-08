@@ -25,9 +25,10 @@
 ## Relationships
 
 - [Community 94](Community_94.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 104](Community_104.md) (2 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files

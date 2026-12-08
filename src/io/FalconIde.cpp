@@ -391,6 +391,10 @@ void FalconIde::onEvent() {
             u.phase = Phase::DataOut;
             u.pos = 0;
             u.len = uint16_t(u.block * 512u);
+            // Le tampon suit len dès que DRQ monte. Agrandi seulement au premier mot reçu,
+            // il laissait len > buf.size() entre les deux : un état pris là (WRITE MULTIPLE
+            // de plus d'un secteur) était refusé par l'invariant de serialize.
+            if (u.buf.size() < u.len) u.buf.resize(u.len);
             break;
         case Action::BlockWritten: {
             bool ok = true;
@@ -973,6 +977,8 @@ void FalconIde::writeData(uint16_t v) {
     }
     if (u.phase != Phase::DataOut || u.pos >= u.len) return;
     if (u.buf.size() < u.len) u.buf.resize(u.len);
+    // Même garde que readData : un état forgé à len impair écrivait un octet après le tampon.
+    if (std::size_t(u.pos) + 1 >= u.buf.size()) return;
     u.buf[u.pos] = uint8_t(v);
     u.buf[u.pos + 1u] = uint8_t(v >> 8);
     u.pos = uint16_t(u.pos + 2);
@@ -1217,7 +1223,7 @@ void FalconIde::serialize(StateArchive& ar) {
             : packetData ? (u.len <= 0xFFFE && u.pos <= u.len && ((u.pos & 1) == 0 || u.pos == u.len)
                             && uint64_t(u.xfer) + u.len <= cd_[i].dataLength()
                             && cd_[i].dataOut() == (u.phase == Phase::DataOut))
-            : (u.len <= u.buf.size() && u.pos <= u.len && (u.pos & 1) == 0);
+            : (u.len <= u.buf.size() && u.pos <= u.len && (u.pos & 1) == 0 && (u.len & 1) == 0);
         ar.check(u.phase <= Phase::Packet && u.action <= Action::PacketDone
                      && (atapi_[size_t(i)] || (!packetIn && u.action < Action::PacketReady))
                      && (!packetIn || atapi_[size_t(i)])

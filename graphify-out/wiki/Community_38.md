@@ -1,58 +1,73 @@
 # Community 38
 
-> 28 nodes
+> 46 nodes
 
 ## Key Concepts
 
-- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **FramingLatch** (14 connections) — `src/core/Framing.hpp`
-- **Av** (6 connections) — `src/core/Pacing.hpp`
-- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
-- **Change** (4 connections) — `src/core/Pacing.hpp`
-- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
-- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
-- **.same()** (3 connections) — `src/core/Pacing.hpp`
-- **.reset()** (2 connections) — `src/core/Framing.hpp`
-- **.announced()** (2 connections) — `src/core/Pacing.hpp`
-- **.reset()** (1 connections) — `src/core/Pacing.hpp`
-- **latchBot** (1 connections) — `src/core/Framing.hpp`
-- **latchTop** (1 connections) — `src/core/Framing.hpp`
-- **latchWide** (1 connections) — `src/core/Framing.hpp`
-- **openStreak** (1 connections) — `src/core/Framing.hpp`
-- **overscanLatch** (1 connections) — `src/core/Framing.hpp`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
-- **height** (1 connections) — `src/core/Pacing.hpp`
-- **width** (1 connections) — `src/core/Pacing.hpp`
-- **candidate_** (1 connections) — `src/core/Pacing.hpp`
-- **Geometry** (1 connections) — `src/core/Pacing.hpp`
-- **None** (1 connections) — `src/core/Pacing.hpp`
-- **Timing** (1 connections) — `src/core/Pacing.hpp`
-- **kStable** (1 connections) — `src/core/Pacing.hpp`
-- *... and 3 more nodes in this community*
+- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
+- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
+- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
+- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
+- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
+- **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
+- **.fifoRefill()** (7 connections) — `src/core/DmaSound.hpp`
+- **.updateDac()** (7 connections) — `src/core/DmaSound.hpp`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.liveCounter()** (6 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (6 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
+- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
+- **.resbReset()** (5 connections) — `src/core/DmaSound.hpp`
+- **.startNewFrame()** (5 connections) — `src/core/DmaSound.hpp`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
+- **.onHbl()** (4 connections) — `src/core/DmaSound.hpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 609](Community_609.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 374](Community_374.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 13](Community_13.md) (22 shared connections)
+- [Community 6](Community_6.md) (13 shared connections)
+- [Community 115](Community_115.md) (12 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Community 539](Community_539.md) (5 shared connections)
+- [Community 467](Community_467.md) (4 shared connections)
+- [Community 371](Community_371.md) (4 shared connections)
+- [Community 150](Community_150.md) (3 shared connections)
+- [Community 191](Community_191.md) (3 shared connections)
+- [Community 334](Community_334.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/core/Framing.hpp`
-- `src/core/Pacing.hpp`
+- `docs/CASE_STUDIES.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/IMPLEMENTED.md`
+- `docs/STCPU_BENCH.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Mfp.hpp`
+- `tests/selftest_logic.cpp`
+- `tests/tt_dmasound_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (73%)
-- INFERRED: 13 (27%)
+- EXTRACTED: 84 (45%)
+- INFERRED: 102 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

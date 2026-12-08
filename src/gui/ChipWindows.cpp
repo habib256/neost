@@ -157,6 +157,7 @@ void dspTab(App& A, Machine& m) {
 // ---------------------------------------------------------------------------------------
 void nvramTab(Machine& m) {
     static dr::NvramImage img{};
+    static dr::NvramImage shadow{};          // la NVRAM telle que lue pour `img`
     static bool loaded = false;
     static MachineType loadedFor = MachineType::St;
     static std::string msg;
@@ -165,14 +166,27 @@ void nvramTab(Machine& m) {
     // NVRAM du Falcon l'image lue sur le TT (relecture du 2026-12-04).
     if (!loaded || reload || loadedFor != m.machineType()) {
         loaded = dr::nvramLoad(m, img);
+        shadow = img;
         loadedFor = m.machineType();
         msg.clear();
     }
+    // Tant que rien n'est modifié ici, les champs suivent la NVRAM vivante : lue une seule
+    // fois, l'image datait de la première ouverture de l'onglet alors que l'invité, un état
+    // rechargé ou un retour arrière l'avaient changée depuis.
+    dr::NvramImage live{};
+    const bool haveLive = dr::nvramLoad(m, live);
+    if (haveLive && img == shadow) img = shadow = live;
     ImGui::SameLine();
     if (ImGui::Button("Write to NVRAM")) {
-        msg = dr::nvramStore(m, img) ? "Written (checksum updated). TOS reads it at the next reset."
+        // Seuls les octets modifiés ici sont reportés sur la NVRAM vivante : réécrire les
+        // 50 octets effaçait ce qu'elle avait reçu depuis la lecture.
+        dr::NvramImage out = haveLive ? live : img;
+        for (std::size_t i = 0; i < out.size(); ++i)
+            if (img[i] != shadow[i]) out[i] = img[i];
+        msg = dr::nvramStore(m, out) ? "Written (checksum updated). TOS reads it at the next reset."
                                      : "This machine has no NVRAM.";
         dr::nvramLoad(m, img);
+        shadow = img;
     }
     if (!msg.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", msg.c_str()); }
     // Indices = adresse de l'horloge − 14. [D] Hatari src/falcon/nvram.h @ 36a8acf0.

@@ -1,6 +1,6 @@
 # Community 520
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
@@ -8,22 +8,23 @@
 - **steps** (5 connections) — `.github/workflows/release.yml`
 - **NEOST_VERSION** (4 connections) — `.github/workflows/release.yml`
 - **env** (3 connections) — `.github/workflows/release.yml`
+- **env** (3 connections) — `.github/workflows/release.yml`
 - **env** (2 connections) — `.github/workflows/release.yml`
 - **NEOST_ANDROID_NDK** (1 connections) — `.github/workflows/release.yml`
+- **PYTHONUTF8** (1 connections) — `.github/workflows/release.yml`
 - **needs** (1 connections) — `.github/workflows/release.yml`
 - **runs-on** (1 connections) — `.github/workflows/release.yml`
 - **timeout-minutes** (1 connections) — `.github/workflows/release.yml`
 
 ## Relationships
 
+- [Community 469](Community_469.md) (2 shared connections)
 - [Community 148](Community_148.md) (1 shared connections)
-- [Community 615](Community_615.md) (1 shared connections)
 - [Community 269](Community_269.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
 - [Community 144](Community_144.md) (1 shared connections)
-- [Community 469](Community_469.md) (1 shared connections)
 - [Community 210](Community_210.md) (1 shared connections)
 - [Community 637](Community_637.md) (1 shared connections)
+- [Community 615](Community_615.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,7 +32,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -333,6 +333,35 @@ int testFalconIde() {
     check("état : second secteur, INTRQ", q.ide.intrq(), 1);
     q.rd(Rig::CMD);
     check("état : second secteur", q.rdw(Rig::DATA), pattern(101, 0) | pattern(101, 1) << 8);
+    {
+        // Chasse du 2026-12-08 : état pris à la montée de DRQ d'un WRITE MULTIPLE de 16
+        // secteurs, avant le premier mot. len (8192) dépassait le tampon, agrandi seulement
+        // à l'écriture : l'état, légitime, était refusé au chargement. Aucune donnée n'est
+        // écrite ici. Échoue sans le correctif.
+        Rig w;
+        w.ide.mount(0, img.string());
+        w.ide.setResetLine(false);
+        w.run(460000);
+        w.wr(Rig::HEAD, 0xE0); w.wr(Rig::CNT, 16);
+        w.wr(Rig::CMD, 0xC6);
+        w.run(100);
+        w.rd(Rig::CMD);
+        w.wr(Rig::CYL_LO, 0); w.wr(Rig::CYL_HI, 0); w.wr(Rig::SEC, 40); w.wr(Rig::CNT, 16);
+        w.wr(Rig::CMD, 0xC5);
+        w.run(100);
+        check("WRITE MULTIPLE 16 : DRQ avant le premier mot", w.rd(Rig::CMD) & 0x08, 0x08);
+        std::vector<uint8_t> at;
+        {
+            StateArchive ar = StateArchive::saver(at);
+            w.ide.serialize(ar);
+        }
+        Rig v;
+        v.live = w.live;
+        v.ide.mount(0, img.string());
+        StateArchive ar = StateArchive::loader(at.data(), at.size());
+        v.ide.serialize(ar);
+        check("WRITE MULTIPLE 16 : état pris à DRQ relu", ar.ok(), 1);
+    }
     std::vector<uint8_t> bad = blob;
     {
         // Phase de l'unité 0 hors domaine : refusée. Octets : contrôle, DRV, RESET-,

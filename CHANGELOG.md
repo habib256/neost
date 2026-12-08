@@ -18,6 +18,32 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Chasse à seize agents : puces du Falcon et du TT, libretro, interface, livraison
+
+- DSP56001 : un `WAIT` placé sous un `REP`, interruption déjà armée, gelait
+  l’émulateur. Trois mots de programme DSP suffisaient.
+- SCC du TT : avec l’horloge TCCLK la plus lente, la sauvegarde d’état était
+  refusée et la durée d’un caractère débordait 64 bits.
+- IDE du Falcon : un état pris à la montée de DRQ d’un `WRITE MULTIPLE` se
+  recharge. Un état forgé à longueur impaire n’écrit plus hors du tampon.
+- États forgés : l’horloge interne du SSI du DSP et celle du Crossbar sont
+  bornées au chargement.
+- Disquettes STX : au-delà du 256e champ ID d’une piste, le secteur n’est plus
+  confondu avec un autre.
+- NAT : un datagramme UDP sortant d’un port publié sur 127.0.0.1 n’est plus
+  perdu.
+- Cœur libretro : la reprise d’un état d’avant un redémarrage automatique ne
+  plante plus quand le contenu ne se recharge pas.
+- Interface : l’éditeur de NVRAM suit la NVRAM vivante et n’écrit que les
+  octets modifiés. Une image de disque dur ne se monte plus sur deux unités,
+  ni sur l’ID SCSI du lecteur de CD. L’explorateur de bitmaps borne sa
+  largeur à 4096 pixels.
+- Livraison : le contrôle du plancher macOS du paquet acceptait tout plancher
+  supérieur à 11.0, soit l’inverse de son but. Un numéro de version sauté
+  doit être nommé au CHANGELOG. Seul le job de publication peut écrire dans
+  le dépôt. GLFW et SDL2 sont vérifiés par commit. Les unités systemd de la
+  borne suivent `NEOST_PREFIX`.
+
 ## 2026-12-08 — Lanceurs et rapatriement des documents sous le bash de macOS
 
 - `./run.sh` et `./setup.sh` s’arrêtaient sous le bash 3.2 de macOS en locale
