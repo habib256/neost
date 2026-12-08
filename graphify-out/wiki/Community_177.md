@@ -36,9 +36,8 @@
 - [Community 550](Community_550.md) (10 shared connections)
 - [Community 460](Community_460.md) (4 shared connections)
 - [Community 43](Community_43.md) (3 shared connections)
-- [Community 399](Community_399.md) (2 shared connections)
+- [Community 399](Community_399.md) (3 shared connections)
 - [Community 430](Community_430.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 

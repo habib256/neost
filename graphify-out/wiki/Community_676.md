@@ -1,26 +1,26 @@
 # Community 676
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
-- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
+- **.Fresh()** (2 connections) — `tests/dsp56001_logic.cpp`
+- **d** (1 connections) — `tests/dsp56001_logic.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

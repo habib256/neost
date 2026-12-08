@@ -1,54 +1,49 @@
 # Community 313
 
-> 16 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
-- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.serialBaud()** (3 connections) — `src/io/Mfp.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **function** (2 connections)
-- **unique_ptr** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
+- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
+- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
+- **charconv** (6 connections)
+- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
+- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
+- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
+- **FalconNvram::batteryImage()** (3 connections) — `src/io/FalconNvram.cpp`
+- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
+- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
+- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.encode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.setBootVideoMode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **FalconNvram::reset()** (2 connections) — `src/io/FalconNvram.cpp`
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 137](Community_137.md) (5 shared connections)
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 255](Community_255.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
+- [Community 116](Community_116.md) (11 shared connections)
+- [Community 369](Community_369.md) (9 shared connections)
+- [Community 613](Community_613.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
+- [Community 294](Community_294.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/io/FalconNvram.cpp`
+- `src/io/FalconNvram.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (54%)
-- INFERRED: 22 (46%)
+- EXTRACTED: 52 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

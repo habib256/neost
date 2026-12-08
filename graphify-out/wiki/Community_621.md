@@ -1,27 +1,27 @@
 # Community 621
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Kind** (5 connections) — `src/core/HeatMap.hpp`
-- **Exec** (1 connections) — `src/core/HeatMap.hpp`
-- **Master** (1 connections) — `src/core/HeatMap.hpp`
-- **Read** (1 connections) — `src/core/HeatMap.hpp`
-- **Write** (1 connections) — `src/core/HeatMap.hpp`
+- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
+- **cycle** (1 connections) — `src/core/YM2149.hpp`
+- **reg** (1 connections) — `src/core/YM2149.hpp`
+- **val** (1 connections) — `src/core/YM2149.hpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

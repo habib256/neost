@@ -1,48 +1,50 @@
 # Community 187
 
-> 67 nodes
+> 43 nodes
 
 ## Key Concepts
 
 - **CompDiskCatalog** (33 connections) — `src/io/CompDisks.hpp`
 - **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
 - **string** (22 connections)
-- **Reader** (17 connections) — `src/io/CompDisks.cpp`
 - **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
 - **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
 - **CompDiskInfo** (9 connections) — `src/io/CompDisks.hpp`
 - **.find()** (9 connections) — `src/io/CompDisks.hpp`
 - **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
 - **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
 - **.load()** (7 connections) — `src/io/CompDisks.hpp`
 - **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
 - **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
 - **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
 - **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
-- **.str()** (6 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
 - **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
 - **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
 - **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
 - **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
 - **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- *... and 42 more nodes in this community*
+- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
+- **Key** (4 connections) — `src/io/CompDisks.hpp`
+- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
+- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
+- **readText()** (4 connections) — `src/io/CompDisks.cpp`
+- **string** (3 connections)
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (6 shared connections)
+- [Community 287](Community_287.md) (11 shared connections)
 - [Community 550](Community_550.md) (5 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
+- [Community 94](Community_94.md) (5 shared connections)
+- [Community 650](Community_650.md) (5 shared connections)
+- [Community 451](Community_451.md) (4 shared connections)
 - [Community 175](Community_175.md) (2 shared connections)
 - [Community 293](Community_293.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 313](Community_313.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 156 (88%)
-- INFERRED: 21 (12%)
+- EXTRACTED: 120 (85%)
+- INFERRED: 21 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

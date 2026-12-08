@@ -1,26 +1,27 @@
 # Community 673
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **Ikbd::Ikbd()** (3 connections) — `src/io/Ikbd.cpp`
+- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_mmio_decode_logic.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

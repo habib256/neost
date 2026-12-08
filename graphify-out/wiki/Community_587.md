@@ -1,29 +1,29 @@
 # Community 587
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **string** (3 connections)
-- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
-- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
-- **forwards** (1 connections) — `src/net/NatBackend.hpp`
-- **restricted** (1 connections) — `src/net/NatBackend.hpp`
+- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
+- **.sel()** (4 connections) — `src/io/StePads.hpp`
+- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
+- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
+- **.stickData()** (2 connections) — `src/io/StePads.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 106](Community_106.md) (5 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (82%)
+- INFERRED: 2 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

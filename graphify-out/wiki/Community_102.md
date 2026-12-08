@@ -1,10 +1,9 @@
 # Community 102
 
-> 34 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
 - **testPacing()** (16 connections) — `tests/selftest_logic.cpp`
 - **AudioPacer** (14 connections) — `src/core/Pacing.hpp`
 - **FramePacer** (10 connections) — `src/core/Pacing.hpp`
@@ -13,53 +12,50 @@
 - **.resync()** (6 connections) — `src/core/Pacing.hpp`
 - **.runDue()** (6 connections) — `src/core/Pacing.hpp`
 - **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
-- **.firstEdgeSubAtOrAfter()** (5 connections) — `src/io/Mfp.hpp`
 - **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
 - **.due()** (5 connections) — `src/core/Pacing.hpp`
 - **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
 - **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
 - **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
 - **.fps()** (3 connections) — `src/core/Pacing.hpp`
 - **.advance()** (3 connections) — `src/core/Pacing.hpp`
 - **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
 - **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
-- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
-- **.lastRunFrames()** (2 connections) — `src/core/Machine.hpp`
 - **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
 - **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
-- *... and 9 more nodes in this community*
+- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
+- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- **.carry()** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
+- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
+- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
 - [Community 460](Community_460.md) (7 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 650](Community_650.md) (5 shared connections)
 - [Community 38](Community_38.md) (3 shared connections)
-- [Community 153](Community_153.md) (3 shared connections)
+- [Community 371](Community_371.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
 - [Community 52](Community_52.md) (2 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 59](Community_59.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.hpp`
 - `src/core/Pacing.hpp`
-- `src/io/Mfp.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (52%)
-- INFERRED: 49 (48%)
+- EXTRACTED: 46 (60%)
+- INFERRED: 31 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

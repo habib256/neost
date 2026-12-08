@@ -1,47 +1,38 @@
 # Community 287
 
-> 10 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
+- **Reader** (17 connections) — `src/io/CompDisks.cpp`
+- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
+- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
+- **.str()** (6 connections) — `src/io/CompDisks.cpp`
+- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
+- **.take()** (4 connections) — `src/io/CompDisks.cpp`
+- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
+- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
+- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
+- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
+- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
+- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
+- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
+- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
+- **size_t** (1 connections)
+- **i_** (1 connections) — `src/io/CompDisks.cpp`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
+- [Community 187](Community_187.md) (11 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/StateArchive.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/StePads.hpp`
+- `src/io/CompDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (37%)
-- INFERRED: 17 (63%)
+- EXTRACTED: 40 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

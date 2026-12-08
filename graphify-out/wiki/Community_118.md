@@ -1,71 +1,77 @@
 # Community 118
 
-> 121 nodes
+> 153 nodes
 
 ## Key Concepts
 
+- **subprocess** (208 connections)
 - **re** (106 connections)
 - **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
 - **render_shaders.py** (25 connections) — `tools/render_shaders.py`
 - **main()** (19 connections) — `tools/check_headless_options.py`
+- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
 - **zipfile** (19 connections)
 - **rc_of()** (18 connections) — `tools/check_headless_options.py`
 - **check()** (17 connections) — `tools/check_headless_options.py`
 - **import_floppy_dats.py** (16 connections) — `tools/import_floppy_dats.py`
 - **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
+- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
 - **check_glsl.py** (13 connections) — `tools/check_glsl.py`
+- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
 - **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
 - **main()** (11 connections) — `tools/render_shaders.py`
+- **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
 - **main()** (10 connections) — `tools/check_glsl.py`
 - **main()** (10 connections) — `tools/import_floppy_dats.py`
 - **check_slang.py** (10 connections) — `tools/check_slang.py`
-- **stat** (10 connections)
+- **run_determinism.py** (10 connections) — `tools/run_determinism.py`
+- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
+- **main()** (9 connections) — `tools/run_tt_boot.py`
+- **check_fmovecr_oracle.py** (9 connections) — `tools/check_fmovecr_oracle.py`
 - **check_floppy_companion_destinations()** (8 connections) — `tools/check_headless_options.py`
-- **check_output_errors()** (8 connections) — `tools/check_headless_options.py`
-- **expand()** (8 connections) — `tools/slang_to_glsl.py`
-- **check_media_destinations()** (7 connections) — `tools/check_headless_options.py`
-- **check_state_file_writes()** (7 connections) — `tools/check_headless_options.py`
-- **lot_2026_12_03()** (7 connections) — `tools/check_headless_options.py`
-- **lot_2026_12_04_debug()** (7 connections) — `tools/check_headless_options.py`
-- **main()** (7 connections) — `tools/check_slang.py`
-- **generate()** (7 connections) — `tools/slang_to_glsl.py`
-- *... and 96 more nodes in this community*
+- *... and 128 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (83 shared connections)
-- [Community 226](Community_226.md) (13 shared connections)
-- [Community 36](Community_36.md) (11 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 34](Community_34.md) (9 shared connections)
-- [Community 186](Community_186.md) (7 shared connections)
-- [Community 65](Community_65.md) (5 shared connections)
-- [Community 197](Community_197.md) (5 shared connections)
-- [Community 54](Community_54.md) (5 shared connections)
-- [Community 30](Community_30.md) (4 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
+- [Community 20](Community_20.md) (100 shared connections)
+- [Community 36](Community_36.md) (68 shared connections)
+- [Community 226](Community_226.md) (35 shared connections)
+- [Community 46](Community_46.md) (23 shared connections)
+- [Community 186](Community_186.md) (16 shared connections)
+- [Community 34](Community_34.md) (14 shared connections)
+- [Community 204](Community_204.md) (10 shared connections)
+- [Community 197](Community_197.md) (9 shared connections)
+- [Community 26](Community_26.md) (8 shared connections)
+- [Community 8](Community_8.md) (8 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 65](Community_65.md) (7 shared connections)
 
 ## Source Files
 
-- `tools/check_doc_anchors.py`
+- `tools/audit_citations.py`
+- `tools/check_doc_claims.py`
+- `tools/check_fmovecr_oracle.py`
+- `tools/check_frame_grid.py`
 - `tools/check_glsl.py`
 - `tools/check_headless_options.py`
-- `tools/check_icon_glyphs.py`
 - `tools/check_licenses.py`
 - `tools/check_release.py`
 - `tools/check_slang.py`
 - `tools/classify_selftests.py`
+- `tools/drive.py`
 - `tools/import_floppy_dats.py`
-- `tools/net_gateway80.py`
 - `tools/render_shaders.py`
+- `tools/run_closure_intro_guard.py`
 - `tools/run_determinism.py`
+- `tools/run_fpu_oracles.py`
+- `tools/run_tt_boot.py`
 - `tools/slang_to_glsl.py`
+- `tools/test_fpu_transcendental_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 431 (99%)
-- INFERRED: 5 (1%)
+- EXTRACTED: 705 (99%)
+- INFERRED: 6 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

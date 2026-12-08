@@ -1,78 +1,68 @@
 # Community 653
 
-> 86 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **main()** (242 connections) — `tests/selftest_logic.cpp`
-- **selftest_logic.cpp** (121 connections) — `tests/selftest_logic.cpp`
-- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
-- **checkBool()** (50 connections) — `tests/selftest_logic.cpp`
-- **.run()** (33 connections) — `src/core/Cpu68k.hpp`
-- **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
-- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
-- **checkInt()** (20 connections) — `tests/selftest_logic.cpp`
-- **testFalcon040Profile()** (19 connections) — `tests/selftest_logic.cpp`
-- **.read32()** (17 connections) — `src/core/Bus.hpp`
-- **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
-- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
-- **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
-- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
-- **testMfpMmioDecode()** (12 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
-- **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
+- **GmSynth** (37 connections) — `src/audio/GmSynth.hpp`
+- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
+- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
+- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
+- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
 - **testGmSynth()** (11 connections) — `tests/selftest_logic.cpp`
-- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
-- **testYmDacContinuity()** (11 connections) — `tests/selftest_logic.cpp`
-- **testYmEventDomain()** (11 connections) — `tests/selftest_logic.cpp`
-- **.setBreakpoint()** (10 connections) — `src/core/Cpu68k.hpp`
-- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
-- **testTtCiin()** (10 connections) — `tests/tt_ciin_logic.cpp`
-- *... and 61 more nodes in this community*
+- **.open()** (6 connections) — `src/audio/GmSynth.hpp`
+- **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
+- **.byteAt()** (5 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
+- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
+- **.isOpen()** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.lastError()** (4 connections) — `src/audio/Mt32Synth.hpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **string** (3 connections)
+- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (3 connections) — `CHANGELOG.md`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 650](Community_650.md) (56 shared connections)
-- [Community 460](Community_460.md) (35 shared connections)
-- [Community 627](Community_627.md) (34 shared connections)
-- [Community 550](Community_550.md) (28 shared connections)
-- [Community 306](Community_306.md) (24 shared connections)
-- [Community 293](Community_293.md) (21 shared connections)
-- [Community 283](Community_283.md) (20 shared connections)
-- [Community 27](Community_27.md) (20 shared connections)
-- [Community 10](Community_10.md) (19 shared connections)
-- [Community 153](Community_153.md) (18 shared connections)
-- [Community 373](Community_373.md) (15 shared connections)
-- [Community 230](Community_230.md) (14 shared connections)
+- [Community 62](Community_62.md) (11 shared connections)
+- [Community 136](Community_136.md) (9 shared connections)
+- [Community 94](Community_94.md) (6 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 241](Community_241.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 650](Community_650.md) (3 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 242](Community_242.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/KioskMenu.hpp`
-- `src/gui/StKeysSymbolic.cpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/blitter_share_gap_logic.cpp`
-- `tests/ikbd_clock_rate_logic.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
-- `tests/libretro_frontier_logic.cpp`
-- `tests/machine_mfp_tx_logic.cpp`
-- `tests/machine_midi_logic.cpp`
-- `tests/mfp_mmio_decode_logic.cpp`
-- `tests/mfp_mode_change_logic.cpp`
-- `tests/mfp_pulse_logic.cpp`
-- `tests/psg_odd_write_logic.cpp`
+- `CHANGELOG.md`
+- `src/audio/Audio.hpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/Mt32Synth.hpp`
+- `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
 - `tests/selftest_logic.cpp`
-- `tests/tt_audio_level_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 352 (44%)
-- INFERRED: 454 (56%)
+- EXTRACTED: 87 (55%)
+- INFERRED: 72 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

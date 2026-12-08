@@ -23,8 +23,8 @@
 ## Relationships
 
 - [Community 376](Community_376.md) (8 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
 - [Community 572](Community_572.md) (1 shared connections)
 

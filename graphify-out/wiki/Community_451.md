@@ -1,38 +1,30 @@
 # Community 451
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **FdcSound** (12 connections) — `src/io/Fdc.hpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **Index** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
-- **Seek** (1 connections) — `src/io/Fdc.hpp`
-- **Step** (1 connections) — `src/io/Fdc.hpp`
+- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
+- **.size()** (4 connections) — `src/io/CompDisks.hpp`
+- **size_t** (2 connections)
+- **size** (2 connections) — `src/io/CompDisks.hpp`
+- **file_time_type** (1 connections)
+- **uintmax_t** (1 connections)
+- **checksum** (1 connections) — `src/io/CompDisks.hpp`
+- **modified** (1 connections) — `src/io/CompDisks.hpp`
 
 ## Relationships
 
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 228](Community_228.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 187](Community_187.md) (4 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.hpp`
-- `src/io/Fdc.hpp`
+- `src/io/CompDisks.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

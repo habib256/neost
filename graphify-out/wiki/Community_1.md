@@ -1,11 +1,12 @@
 # Community 1
 
-> 219 nodes
+> 216 nodes
 
 ## Key Concepts
 
 - **App** (264 connections) — `src/gui/App.hpp`
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **archiveFloppies()** (7 connections) — `src/gui/App.cpp`
+- **mountableFloppy()** (6 connections) — `src/gui/App.cpp`
 - **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
 - **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
@@ -28,23 +29,22 @@
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
 - **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
 - **.falconIdeApply()** (1 connections) — `src/gui/App.hpp`
-- **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 194 more nodes in this community*
+- *... and 191 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (21 shared connections)
-- [Community 550](Community_550.md) (17 shared connections)
-- [Community 189](Community_189.md) (7 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 184](Community_184.md) (2 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
+- [Community 136](Community_136.md) (19 shared connections)
+- [Community 550](Community_550.md) (19 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 184](Community_184.md) (4 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
 - [Community 90](Community_90.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 275 (95%)
-- INFERRED: 14 (5%)
+- EXTRACTED: 277 (94%)
+- INFERRED: 17 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

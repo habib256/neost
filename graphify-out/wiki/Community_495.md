@@ -1,10 +1,13 @@
 # Community 495
 
-> 31 nodes
+> 51 nodes
 
 ## Key Concepts
 
+- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
+- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
 - **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
+- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
 - **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
 - **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
 - **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
@@ -13,47 +16,47 @@
 - **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
 - **.rate()** (8 connections) — `src/core/Crossbar.hpp`
 - **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
+- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
 - **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
 - **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Source** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
 - **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
+- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
 - **Source** (6 connections)
 - **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
 - **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::dspSlots()** (5 connections) — `src/core/Crossbar.cpp`
-- **.dspXmitConnected()** (4 connections) — `src/core/Crossbar.hpp`
-- **gcd64()** (3 connections) — `src/core/Crossbar.cpp`
-- **Clock** (3 connections)
-- **.dspSlots()** (2 connections) — `src/core/Crossbar.hpp`
-- **.playTracks()** (2 connections) — `src/core/Crossbar.hpp`
-- **Dac** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
-- *... and 6 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (21 shared connections)
-- [Community 61](Community_61.md) (16 shared connections)
-- [Community 182](Community_182.md) (10 shared connections)
+- [Community 133](Community_133.md) (49 shared connections)
+- [Community 61](Community_61.md) (15 shared connections)
+- [Community 617](Community_617.md) (7 shared connections)
 - [Community 163](Community_163.md) (6 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 617](Community_617.md) (1 shared connections)
+- [Community 604](Community_604.md) (5 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 448](Community_448.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 218](Community_218.md) (1 shared connections)
 - [Community 630](Community_630.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/HATARI_DIVERGENCES.md`
 - `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (57%)
-- INFERRED: 49 (43%)
+- EXTRACTED: 134 (61%)
+- INFERRED: 87 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

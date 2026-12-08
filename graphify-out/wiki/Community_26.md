@@ -1,56 +1,58 @@
 # Community 26
 
-> 69 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
-- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
-- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
-- **read_smf()** (10 connections) — `tools/midi_compare.py`
-- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
-- **parse()** (10 connections) — `tools/midi_simplify.py`
-- **.smf()** (9 connections) — `tools/check_compare_titles.py`
-- **build()** (9 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
-- **compare()** (8 connections) — `tools/midi_compare.py`
-- **read_log()** (7 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
-- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
-- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
-- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
-- **main()** (5 connections) — `tools/midi_compare.py`
-- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
-- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
-- **to_smf()** (5 connections) — `tools/midi_compare.py`
-- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
-- **short_name()** (5 connections) — `tools/midi_simplify.py`
-- *... and 44 more nodes in this community*
+- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
+- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **threading** (12 connections)
+- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
+- **main()** (9 connections) — `tools/run_nat_sting.py`
+- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
+- **handle()** (8 connections) — `tools/net_gateway80.py`
+- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
+- **build_prg()** (6 connections) — `tools/make_sting_test.py`
+- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
+- **build_code()** (5 connections) — `tools/make_sting_test.py`
+- **main()** (5 connections) — `tools/make_sting_test.py`
+- **local_peer()** (5 connections) — `tools/net_gateway80.py`
+- **read_head()** (5 connections) — `tools/net_gateway80.py`
+- **serve()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_address()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_host()** (5 connections) — `tools/net_gateway80.py`
+- **local_peer()** (5 connections) — `tools/net_localdns.py`
+- **ipaddress** (5 connections)
+- **reply()** (4 connections) — `tools/net_localdns.py`
+- **serve()** (4 connections) — `tools/net_localdns.py`
+- **.test_only_loopback_peers_are_served()** (3 connections) — `tools/check_net_helpers.py`
+- **.test_this_machine_is_never_the_upstream()** (3 connections) — `tools/check_net_helpers.py`
+- **main()** (3 connections) — `tools/net_gateway80.py`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (17 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
+- [Community 20](Community_20.md) (13 shared connections)
+- [Community 204](Community_204.md) (9 shared connections)
+- [Community 118](Community_118.md) (8 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_compare.py`
-- `tools/midi_simplify.py`
+- `tools/check_net_helpers.py`
+- `tools/make_sting_test.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
+- `tools/run_nat_sting.py`
 
 ## Audit Trail
 
-- EXTRACTED: 174 (97%)
-- INFERRED: 6 (3%)
+- EXTRACTED: 116 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 46
 
-> 74 nodes
+> 85 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
 - **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
 - **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
+- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
 - **root_sector()** (12 connections) — `tools/make_hd_image.py`
 - **main()** (10 connections) — `tools/run_falcon_ide.py`
 - **scenarios()** (10 connections) — `tools/run_falcon_state.py`
@@ -28,38 +29,37 @@
 - **find_donor()** (6 connections) — `tools/make_hd_image.py`
 - **probe_donor()** (6 connections) — `tools/make_hd_image.py`
 - **run_batched()** (6 connections) — `tools/make_hd_image.py`
-- **main()** (6 connections) — `tools/run_tt_scsi.py`
-- *... and 49 more nodes in this community*
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (53 shared connections)
-- [Community 3](Community_3.md) (19 shared connections)
-- [Community 36](Community_36.md) (18 shared connections)
-- [Community 34](Community_34.md) (12 shared connections)
-- [Community 646](Community_646.md) (12 shared connections)
-- [Community 204](Community_204.md) (9 shared connections)
-- [Community 226](Community_226.md) (7 shared connections)
-- [Community 186](Community_186.md) (7 shared connections)
+- [Community 20](Community_20.md) (31 shared connections)
+- [Community 36](Community_36.md) (29 shared connections)
+- [Community 118](Community_118.md) (23 shared connections)
+- [Community 3](Community_3.md) (16 shared connections)
+- [Community 204](Community_204.md) (13 shared connections)
+- [Community 226](Community_226.md) (10 shared connections)
+- [Community 589](Community_589.md) (8 shared connections)
 - [Community 30](Community_30.md) (7 shared connections)
 - [Community 8](Community_8.md) (5 shared connections)
+- [Community 186](Community_186.md) (5 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
 - [Community 48](Community_48.md) (4 shared connections)
-- [Community 125](Community_125.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/check_hd_image.py`
 - `tools/drive_explore.py`
 - `tools/make_blitter_programs.py`
 - `tools/make_hd_image.py`
 - `tools/run_falcon_ide.py`
 - `tools/run_falcon_scsi.py`
 - `tools/run_falcon_state.py`
+- `tools/run_server_equiv.py`
 - `tools/run_tt_scsi.py`
 
 ## Audit Trail
 
-- EXTRACTED: 320 (100%)
+- EXTRACTED: 345 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

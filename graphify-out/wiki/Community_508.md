@@ -1,49 +1,31 @@
 # Community 508
 
-> 13 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.videl()** (21 connections) — `src/core/Bus.hpp`
-- **.serializeVidelFrame()** (16 connections) — `src/core/Shifter.hpp`
-- **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
-- **Shifter::videlFrameShown()** (8 connections) — `src/core/Shifter.cpp`
-- **.pictureHeight()** (5 connections) — `src/core/Videl.hpp`
-- **.hasPicture()** (4 connections) — `src/core/Videl.hpp`
-- **.rdVidel()** (3 connections) — `src/core/Bus.hpp`
-- **.wrVidel()** (3 connections) — `src/core/Bus.hpp`
-- **.blankVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
-- **.falconMonitorType()** (2 connections) — `src/core/Bus.hpp`
-- **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
-- **Videl** (2 connections)
-- **StateArchive** (2 connections)
+- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
+- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
+- **string** (3 connections)
+- **Png** (1 connections) — `src/core/HeatMapView.hpp`
+- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
+- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 155](Community_155.md) (11 shared connections)
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 162](Community_162.md) (4 shared connections)
-- [Community 399](Community_399.md) (3 shared connections)
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (35%)
-- INFERRED: 42 (65%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

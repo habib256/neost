@@ -1,6 +1,6 @@
 # Community 8
 
-> 70 nodes
+> 69 nodes
 
 ## Key Concepts
 
@@ -29,17 +29,18 @@
 - **UnsupportedPng** (4 connections) — `tools/compare_screenshot.py`
 - **raster_image()** (4 connections) — `tools/run_falcon_video.py`
 - **raster_index()** (4 connections) — `tools/run_falcon_video.py`
-- *... and 45 more nodes in this community*
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (23 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
+- [Community 20](Community_20.md) (15 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 118](Community_118.md) (8 shared connections)
 - [Community 46](Community_46.md) (5 shared connections)
 - [Community 36](Community_36.md) (4 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
+- [Community 589](Community_589.md) (2 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 178 (99%)
+- EXTRACTED: 177 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
