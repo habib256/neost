@@ -1,33 +1,63 @@
 # Community 111
 
-> 7 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
+- **string** (29 connections)
+- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
+- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
+- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
+- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
+- **stat** (7 connections) — `src/libretro/libretro.h`
+- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
+- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
+- **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
+- **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
+- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
+- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
+- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
+- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
+- **closedir** (4 connections) — `src/libretro/libretro.h`
+- **opendir** (4 connections) — `src/libretro/libretro.h`
+- **readdir** (4 connections) — `src/libretro/libretro.h`
+- **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 482](Community_482.md) (2 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 64](Community_64.md) (33 shared connections)
+- [Community 17](Community_17.md) (16 shared connections)
+- [Community 400](Community_400.md) (5 shared connections)
+- [Community 211](Community_211.md) (4 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 537](Community_537.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_writetrack_test.cpp`
+- `CHANGELOG.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 99 (71%)
+- INFERRED: 41 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

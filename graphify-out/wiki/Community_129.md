@@ -1,54 +1,62 @@
 # Community 129
 
-> 32 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **BareMoira** (28 connections) — `tools/moira_bare_bench.cpp`
-- **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
-- **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
-- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
-- **vector** (1 connections)
-- **AUTO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **SPURIOUS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UNINITIALIZED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **USER** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **done** (1 connections) — `tools/moira_bare_bench.cpp`
-- **level** (1 connections) — `tools/moira_bare_bench.cpp`
-- **t** (1 connections) — `tools/moira_bare_bench.cpp`
-- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
-- *... and 7 more nodes in this community*
+- **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
+- **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
+- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
+- **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
+- **vector** (7 connections)
+- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
+- **InBuffer** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
+- **displayName()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
+- **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **size_t** (4 connections)
+- **Device** (4 connections)
+- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **.portAvailable()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
+- **string** (3 connections)
+- **asoundlib** (3 connections)
+- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.readerLoop()** (2 connections) — `src/audio/MidiInHost.hpp`
+- **.sortDevices()** (2 connections) — `src/audio/MidiInHost.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (14 shared connections)
-- [Community 284](Community_284.md) (4 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 220](Community_220.md) (17 shared connections)
+- [Community 42](Community_42.md) (7 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 291](Community_291.md) (3 shared connections)
+- [Community 300](Community_300.md) (3 shared connections)
+- [Community 482](Community_482.md) (3 shared connections)
+- [Community 184](Community_184.md) (2 shared connections)
+- [Community 126](Community_126.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
-- `tools/moira_bare_bench.cpp`
+- `CHANGELOG.md`
+- `src/audio/MidiInHost.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 93 (82%)
+- INFERRED: 20 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

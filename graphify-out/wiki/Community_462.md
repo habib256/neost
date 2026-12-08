@@ -1,38 +1,34 @@
 # Community 462
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **MidiOutHost::MidiOutHost()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (5 connections) — `CHANGELOG.md`
-- **.closeDestinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
-- **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
-- **.closeSynth()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **.closeVirtualPort()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **.workerLoop()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **Et les trois avertissements que personne ne voyait plus** (2 connections) — `CHANGELOG.md`
+- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
 
 ## Relationships
 
-- [Community 42](Community_42.md) (6 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 631](Community_631.md) (3 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/MidiOutHost.cpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/gui/App.hpp`
+- `tests/scc_ack_priority_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (44%)
-- INFERRED: 10 (56%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

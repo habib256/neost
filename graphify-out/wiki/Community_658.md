@@ -4,22 +4,23 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/blitter_rmw_logic.cpp`
-- **.equal()** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **count** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **failures** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

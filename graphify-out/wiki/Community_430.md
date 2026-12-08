@@ -12,13 +12,13 @@
 - **.write()** (9 connections) — `tests/gemdos_content_logic.cpp`
 - **.text()** (8 connections) — `tests/gemdos_content_logic.cpp`
 - **.read()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **.Rig()** (7 connections) — `tests/gemdos_content_logic.cpp`
 - **.create()** (7 connections) — `tests/gemdos_content_logic.cpp`
 - **.rename()** (7 connections) — `tests/gemdos_content_logic.cpp`
 - **.seek()** (7 connections) — `tests/gemdos_content_logic.cpp`
 - **Arg** (6 connections) — `tests/gemdos_content_logic.cpp`
 - **.open()** (6 connections) — `tests/gemdos_content_logic.cpp`
 - **.remove()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.close()** (5 connections) — `tests/gemdos_content_logic.cpp`
 - **initializer_list** (1 connections)
 - **unique_ptr** (1 connections)
 - **Bus** (1 connections)
@@ -31,10 +31,12 @@
 
 ## Relationships
 
-- [Community 350](Community_350.md) (20 shared connections)
-- [Community 230](Community_230.md) (10 shared connections)
+- [Community 350](Community_350.md) (22 shared connections)
+- [Community 230](Community_230.md) (12 shared connections)
 - [Community 582](Community_582.md) (2 shared connections)
 - [Community 482](Community_482.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 82 (90%)
-- INFERRED: 9 (10%)
+- EXTRACTED: 81 (85%)
+- INFERRED: 14 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,49 @@
 # Community 160
 
-> 9 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
-- **.atcLines()** (4 connections) — `src/core/Cpu68k.hpp`
-- **busError** (1 connections) — `src/core/Cpu68k.hpp`
-- **ci** (1 connections) — `src/core/Cpu68k.hpp`
-- **fc** (1 connections) — `src/core/Cpu68k.hpp`
-- **logical** (1 connections) — `src/core/Cpu68k.hpp`
-- **modified** (1 connections) — `src/core/Cpu68k.hpp`
-- **physical** (1 connections) — `src/core/Cpu68k.hpp`
-- **wp** (1 connections) — `src/core/Cpu68k.hpp`
+- **FileHandle** (14 connections) — `src/io/GemdosHd.hpp`
+- **InternalDta** (10 connections) — `src/io/GemdosHd.hpp`
+- **EmuDrive** (6 connections) — `src/io/GemdosHd.hpp`
+- **string** (6 connections)
+- **.autoStartProgram()** (2 connections) — `src/io/GemdosHd.hpp`
+- **vector** (2 connections)
+- **FILE** (2 connections)
+- **driveNumber** (1 connections) — `src/io/GemdosHd.hpp`
+- **fsCurrPath** (1 connections) — `src/io/GemdosHd.hpp`
+- **hdEmuDir** (1 connections) — `src/io/GemdosHd.hpp`
+- **used** (1 connections) — `src/io/GemdosHd.hpp`
+- **actualName** (1 connections) — `src/io/GemdosHd.hpp`
+- **aliasOf** (1 connections) — `src/io/GemdosHd.hpp`
+- **basepage** (1 connections) — `src/io/GemdosHd.hpp`
+- **datime** (1 connections) — `src/io/GemdosHd.hpp`
+- **datimeSet** (1 connections) — `src/io/GemdosHd.hpp`
+- **deleted** (1 connections) — `src/io/GemdosHd.hpp`
+- **fp** (1 connections) — `src/io/GemdosHd.hpp`
+- **mode** (1 connections) — `src/io/GemdosHd.hpp`
+- **readOnly** (1 connections) — `src/io/GemdosHd.hpp`
+- **used** (1 connections) — `src/io/GemdosHd.hpp`
+- **written** (1 connections) — `src/io/GemdosHd.hpp`
+- **addr** (1 connections) — `src/io/GemdosHd.hpp`
+- **atari** (1 connections) — `src/io/GemdosHd.hpp`
+- **centry** (1 connections) — `src/io/GemdosHd.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
+- [Community 17](Community_17.md) (7 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 36 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

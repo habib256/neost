@@ -1,24 +1,26 @@
 # Community 667
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **IoSpan** (3 connections) — `src/core/Bus.cpp`
-- **addr** (1 connections) — `src/core/Bus.cpp`
-- **span** (1 connections) — `src/core/Bus.cpp`
+- **How** (5 connections) — `tests/state_lost_logic.cpp`
+- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
+- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
+- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 54
 
-> 37 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
 - **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
 - **.dspXmitConnected()** (4 connections) — `src/core/Crossbar.hpp`
-- *... and 12 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (36 shared connections)
+- [Community 133](Community_133.md) (37 shared connections)
 - [Community 116](Community_116.md) (23 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
 - [Community 325](Community_325.md) (5 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 617](Community_617.md) (4 shared connections)
 - [Community 371](Community_371.md) (4 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 163](Community_163.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
 - [Community 448](Community_448.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 - [Community 298](Community_298.md) (2 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 119 (65%)
-- INFERRED: 65 (35%)
+- EXTRACTED: 120 (65%)
+- INFERRED: 66 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

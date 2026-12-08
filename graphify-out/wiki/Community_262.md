@@ -1,57 +1,53 @@
 # Community 262
 
-> 37 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **audio_track()** (7 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **judge()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **press()** (13 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
 - **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **judge_sound()** (5 connections) — `tools/run_cdrom.py`
-- **read_wav()** (5 connections) — `tools/run_cdrom.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **both16()** (4 connections) — `tools/run_cdrom.py`
-- **both32()** (4 connections) — `tools/run_cdrom.py`
-- **dir_record()** (4 connections) — `tools/run_cdrom.py`
-- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
-- **commands()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **run()** (3 connections) — `tools/run_cdrom.py`
-- **send()** (2 connections) — `tools/run_cdrom.py`
-- **scsi_length()** (2 connections) — `tools/run_cdrom.py`
-- **Path** (2 connections)
-- **body()** (1 connections) — `tools/run_cdrom.py`
-- **put()** (1 connections) — `tools/run_cdrom.py`
-- *... and 12 more nodes in this community*
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **joy_log()** (6 connections) — `tools/run_libretro.py`
+- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
+- **fire()** (4 connections) — `tools/run_libretro.py`
+- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
+- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **shift()** (1 connections) — `tools/run_libretro.py`
+- **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Disques compacts dans Disc Control : une liste .m3u de deux disques (`.cue`…** (1 connections) — `tools/run_libretro.py`
+- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (13 shared connections)
-- [Community 204](Community_204.md) (11 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 646](Community_646.md) (24 shared connections)
+- [Community 8](Community_8.md) (9 shared connections)
+- [Community 127](Community_127.md) (6 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
 - `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 100 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 89 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -9,8 +9,8 @@
 - **compose()** (7 connections) — `src/io/JoystickInput.hpp`
 - **debug()** (4 connections) — `src/io/JoystickInput.hpp`
 - **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
-- **readStickRaw()** (4 connections) — `src/io/JoystickInput.hpp`
 - **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
+- **readStickRaw()** (3 connections) — `src/io/JoystickInput.hpp`
 - **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
 - **analogDirections()** (2 connections) — `src/io/StJoyBits.hpp`
 - **GLFWwindow** (2 connections)
@@ -28,11 +28,11 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (8 shared connections)
-- [Community 248](Community_248.md) (4 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
+- [Community 550](Community_550.md) (9 shared connections)
+- [Community 561](Community_561.md) (4 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 - [Community 425](Community_425.md) (1 shared connections)
 - [Community 52](Community_52.md) (1 shared connections)
 - [Community 38](Community_38.md) (1 shared connections)
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 46 (88%)
-- INFERRED: 6 (12%)
+- EXTRACTED: 46 (90%)
+- INFERRED: 5 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

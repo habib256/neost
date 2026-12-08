@@ -1,13 +1,17 @@
 # Community 122
 
-> 31 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **fuzz_diskimage.cpp** (42 connections) — `tests/fuzz_diskimage.cpp`
 - **main()** (16 connections) — `tests/fuzz_diskimage.cpp`
+- **Crc32.hpp** (16 connections) — `src/util/Crc32.hpp`
 - **vector** (16 connections)
+- **Archive.hpp** (14 connections) — `src/util/Archive.hpp`
+- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
 - **Rng** (8 connections) — `tests/fuzz_diskimage.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
 - **seedWd1772()** (8 connections) — `tests/fuzz_diskimage.cpp`
 - **fuzzFdc()** (7 connections) — `tests/fuzz_diskimage.cpp`
 - **fuzzOne()** (6 connections) — `tests/fuzz_diskimage.cpp`
@@ -22,38 +26,38 @@
 - **put32()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **seedGzip()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **validStx()** (5 connections) — `tests/fuzz_diskimage.cpp`
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
 - **fail()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **mutate()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **readBytes()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **string** (4 connections)
-- **fuzzArchive()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- **fuzzIpf()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- **wrBe32()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- *... and 6 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (8 shared connections)
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 482](Community_482.md) (4 shared connections)
+- [Community 550](Community_550.md) (12 shared connections)
+- [Community 553](Community_553.md) (11 shared connections)
+- [Community 482](Community_482.md) (8 shared connections)
+- [Community 376](Community_376.md) (4 shared connections)
+- [Community 70](Community_70.md) (4 shared connections)
 - [Community 167](Community_167.md) (3 shared connections)
-- [Community 376](Community_376.md) (2 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 - [Community 39](Community_39.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
 - [Community 293](Community_293.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 302](Community_302.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/DiskImageCodec.hpp`
+- `src/util/Archive.hpp`
+- `src/util/Crc32.hpp`
+- `tests/archive_total_logic.cpp`
 - `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 109 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 158 (97%)
+- INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

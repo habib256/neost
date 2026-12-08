@@ -747,8 +747,9 @@ struct FatImage {
         const uint16_t w = uint16_t(0x1234 - sum);
         img[510] = uint8_t(w >> 8); img[511] = uint8_t(w);
     }
-    bool catalog(neost::FloppyCatalog& cat) const {
-        const auto rd = [this](int lsn, uint8_t* out) {
+    bool catalog(neost::FloppyCatalog& cat, int unreadable = -1) const {
+        const auto rd = [this, unreadable](int lsn, uint8_t* out) {
+            if (lsn == unreadable) return false;
             if (std::size_t(lsn + 1) * 512 > img.size()) return false;
             std::memcpy(out, img.data() + std::size_t(lsn) * 512, 512);
             return true;
@@ -1067,6 +1068,40 @@ static void testFloppyCatalog() {
         checkInt("seize dossiers ordinaires conservés", int(cat.folders.size()), 16);
         checkStr("AUTO en dix-huitième position", cat.autoFolder.size() == 1 ? cat.autoFolder[0].name : "", "START.PRG");
         checkStr("dossiers au-delà du plafond : programme unique incertain", neost::pickAutoStartProgram(cat), "");
+    }
+
+    {
+        FatImage f;
+        f.file("GAME", "PRG");
+        for (int i = 1; i < 16; ++i) f.file("README", "TXT");
+        f.file("OTHER", "PRG");
+        neost::FloppyCatalog cat;
+        checkBool("racine illisible après le premier secteur : catalogue incomplet",
+                  f.catalog(cat, FatImage::kRoot / 512 + 1), false);
+    }
+    {
+        FatImage f;
+        f.folder("GAME", "PLAY");
+        for (int i = 3; i < 16; ++i) f.img[FatImage::kData + i * 32] = 0xE5;
+        neost::FloppyCatalog cat;
+        const bool read = f.catalog(cat, FatImage::kData / 512 + 1);
+        checkBool("second secteur du dossier illisible : aucun lancement automatique",
+                  read && neost::pickAutoStartProgram(cat).empty(), true);
+    }
+    {
+        FatImage f;
+        f.folder("GOOD", "PLAY");
+        const int cluster = f.next;
+        f.folder("OTHER", "OTHER");
+        const int off = FatImage::kData + (cluster - 2) * 1024;
+        for (int i = 0; i < 32; ++i) f.img[off + i * 32] = 0xE5;
+        f.fat(cluster, cluster);
+        checkStr("dossier à chaîne FAT cyclique : unicité invérifiable", f.pick(), "");
+        f.fat(cluster, 0xFF7);
+        checkStr("marqueur de cluster défectueux : unicité invérifiable", f.pick(), "");
+        f.fat(cluster, 0xFF8);
+        checkStr("marqueur de fin de chaîne valide : le programme est unique",
+                 f.pick(), "A:\\GOOD\\PLAY.PRG");
     }
     { FatImage f; f.file("INSTALL", "PRG"); f.file("GAME", "TOS");
       checkStr("utilitaire écarté → le jeu", f.pick(), "A:\\GAME.TOS"); }
@@ -6209,6 +6244,25 @@ static void testCompDisks() {
     checkInt("compdisks: deux candidats (12, 12b) → aucun", (name("medway 12.st") == "-") ? 1 : 0, 1);
     checkStr("compdisks: variantes de séparateurs ambiguës → aucun", name("PP-01.st"), "-");
     checkInt("compdisks: forme inattendue refusée", (!c.loadFromText("[1,2]")) ? 1 : 0, 1);
+
+    {
+        neost::CompDiskCatalog parsed;
+        checkBool("JSON : signature UTF-8 d'un catalogue Windows",
+                  parsed.loadFromText("\xEF\xBB\xBF" R"({"Title":{"File":"disk.st"}})")
+                      && parsed.find("disk.st"), true);
+        checkBool("JSON : texte après l'objet refusé sans remplacer le catalogue",
+                  !c.loadFromText(std::string(json) + " leftover") && c.size() == 6, true);
+        checkBool("JSON : échappement inconnu refusé",
+                  !parsed.loadFromText(R"({"Title":{"Games":"bad\q"}})"), true);
+        checkBool("JSON : substitut UTF-16 sans paire refusé",
+                  !parsed.loadFromText(R"({"Title":{"Games":"\uD83D\u0041"}})"), true);
+        checkBool("JSON : champ inconnu sans valeur refusé",
+                  !parsed.loadFromText(R"({"Title":{"File":"new.st","Extra":}})"), true);
+        checkBool("JSON : chaînes Unicode et nombres avec exposant dans les métadonnées",
+                  parsed.loadFromText(R"({"Title":{"File":"disk.st","Games":"\uD83C\uDFAE","Extra":[-0.25E+2,true,null]}})")
+                      && parsed.find("disk.st")
+                      && parsed.find("disk.st")->games == "\xF0\x9F\x8E\xAE", true);
+    }
     // Le vrai catalogue, s'il est là (dépôt) : 4 515 entrées, Fuzion 77 retrouvé depuis fuzcd077.
     neost::CompDiskCatalog real;
     if (real.load("data/compdisks/CompDisks.json")) {
@@ -6299,6 +6353,12 @@ static void testCompDisks() {
     checkBool("compdisks: charge l'index Atari Legend local", c.loadLegendIndex(legend.string()), true);
     const auto* local = c.find(renamed.string());
     checkStr("compdisks: utilise le chemin vérifié par Atari Legend", local ? local->name : "", "Édition locale");
+
+    std::ofstream(legend) << "wrong header\n";
+    const bool reloaded = c.loadLegendIndex(legend.string());
+    local = c.find(renamed.string());
+    checkBool("compdisks : index local conservé si le rechargement échoue",
+              !reloaded && local && local->name == "Édition locale", true);
     fs::remove_all(directory);
 }
 

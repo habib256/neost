@@ -1,6 +1,6 @@
 # Community 292
 
-> 122 nodes
+> 115 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **.check()** (45 connections) — `src/core/StateArchive.hpp`
 - **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
 - **.loading()** (35 connections) — `src/core/StateArchive.hpp`
+- **.ok()** (32 connections) — `src/core/StateArchive.hpp`
 - **.vec()** (21 connections) — `src/core/StateArchive.hpp`
 - **.serialize()** (15 connections) — `src/core/Shifter.hpp`
 - **.raw()** (15 connections) — `src/core/StateArchive.hpp`
@@ -19,32 +20,31 @@
 - **.serialize()** (12 connections) — `src/io/Ikbd.hpp`
 - **.serialize()** (11 connections) — `src/core/Cpu68k.hpp`
 - **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
-- **.falcon040()** (11 connections) — `src/core/Bus.hpp`
 - **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
-- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
 - **.serialize()** (10 connections) — `src/io/CdRom.hpp`
 - **.serialize()** (10 connections) — `src/io/FalconIde.hpp`
 - **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
 - **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
 - **.serialize()** (10 connections) — `src/io/Fdc.hpp`
 - **.serialize()** (10 connections) — `src/io/MidiAcia.hpp`
-- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
-- *... and 97 more nodes in this community*
+- **.podVec()** (10 connections) — `src/core/StateArchive.hpp`
+- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
+- *... and 90 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (29 shared connections)
-- [Community 653](Community_653.md) (21 shared connections)
-- [Community 548](Community_548.md) (15 shared connections)
-- [Community 38](Community_38.md) (13 shared connections)
-- [Community 12](Community_12.md) (13 shared connections)
-- [Community 103](Community_103.md) (11 shared connections)
-- [Community 445](Community_445.md) (10 shared connections)
-- [Community 587](Community_587.md) (10 shared connections)
-- [Community 85](Community_85.md) (9 shared connections)
+- [Community 10](Community_10.md) (34 shared connections)
+- [Community 653](Community_653.md) (33 shared connections)
+- [Community 548](Community_548.md) (14 shared connections)
+- [Community 163](Community_163.md) (12 shared connections)
+- [Community 103](Community_103.md) (12 shared connections)
+- [Community 93](Community_93.md) (12 shared connections)
+- [Community 12](Community_12.md) (12 shared connections)
+- [Community 155](Community_155.md) (9 shared connections)
 - [Community 9](Community_9.md) (9 shared connections)
-- [Community 248](Community_248.md) (8 shared connections)
-- [Community 553](Community_553.md) (7 shared connections)
+- [Community 482](Community_482.md) (8 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 53](Community_53.md) (7 shared connections)
 
 ## Source Files
 
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 249 (46%)
-- INFERRED: 295 (54%)
+- EXTRACTED: 245 (44%)
+- INFERRED: 308 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

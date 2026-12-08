@@ -1,36 +1,46 @@
 # Community 297
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **UnitView** (14 connections) — `src/io/FalconIde.hpp`
-- **command** (1 connections) — `src/io/FalconIde.hpp`
-- **count** (1 connections) — `src/io/FalconIde.hpp`
-- **cylHi** (1 connections) — `src/io/FalconIde.hpp`
-- **cylLo** (1 connections) — `src/io/FalconIde.hpp`
-- **error** (1 connections) — `src/io/FalconIde.hpp`
-- **feature** (1 connections) — `src/io/FalconIde.hpp`
-- **head** (1 connections) — `src/io/FalconIde.hpp`
-- **irq** (1 connections) — `src/io/FalconIde.hpp`
-- **lba** (1 connections) — `src/io/FalconIde.hpp`
-- **phase** (1 connections) — `src/io/FalconIde.hpp`
-- **remaining** (1 connections) — `src/io/FalconIde.hpp`
-- **sector** (1 connections) — `src/io/FalconIde.hpp`
-- **status** (1 connections) — `src/io/FalconIde.hpp`
+- **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
+- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
+- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
+- **h** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
+- **px** (1 connections) — `src/core/HeatMapView.hpp`
+- **w** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **x1** (1 connections) — `src/core/HeatMapView.hpp`
+- **y0** (1 connections) — `src/core/HeatMapView.hpp`
+- **y1** (1 connections) — `src/core/HeatMapView.hpp`
+- **bg** (1 connections) — `src/core/HeatMapView.hpp`
+- **flags** (1 connections) — `src/core/HeatMapView.hpp`
+- **k** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 114](Community_114.md) (4 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

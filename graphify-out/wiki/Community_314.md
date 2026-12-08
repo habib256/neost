@@ -1,11 +1,12 @@
 # Community 314
 
-> 41 nodes
+> 59 nodes
 
 ## Key Concepts
 
 - **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
 - **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
+- **FramingLatch** (14 connections) — `src/core/Framing.hpp`
 - **.width()** (14 connections) — `src/core/Shifter.hpp`
 - **.height()** (12 connections) — `src/core/Shifter.hpp`
 - **.pixels()** (12 connections) — `src/core/Shifter.hpp`
@@ -19,6 +20,7 @@
 - **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
 - **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
 - **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
@@ -27,28 +29,28 @@
 - **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
 - **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
-- **stContentRegion()** (5 connections) — `src/gui/StScreenView.cpp`
-- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 16 more nodes in this community*
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
 - [Community 52](Community_52.md) (14 shared connections)
-- [Community 5](Community_5.md) (13 shared connections)
+- [Community 5](Community_5.md) (14 shared connections)
 - [Community 214](Community_214.md) (6 shared connections)
-- [Community 161](Community_161.md) (6 shared connections)
-- [Community 168](Community_168.md) (4 shared connections)
-- [Community 408](Community_408.md) (4 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
 - [Community 503](Community_503.md) (4 shared connections)
-- [Community 174](Community_174.md) (4 shared connections)
-- [Community 175](Community_175.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
 - [Community 68](Community_68.md) (4 shared connections)
-- [Community 291](Community_291.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 243](Community_243.md) (3 shared connections)
+- [Community 161](Community_161.md) (3 shared connections)
 
 ## Source Files
 
+- `docs/LIBRETRO.md`
 - `src/core/Framing.cpp`
+- `src/core/Framing.hpp`
 - `src/core/Shifter.hpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/StScreenView.cpp`
@@ -59,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 99 (61%)
-- INFERRED: 63 (39%)
+- EXTRACTED: 118 (62%)
+- INFERRED: 71 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,50 +1,50 @@
 # Community 20
 
-> 248 nodes
+> 212 nodes
 
 ## Key Concepts
 
 - **subprocess** (204 connections)
-- **argparse** (154 connections)
 - **tempfile** (144 connections)
+- **pathlib** (117 connections)
 - **re** (108 connections)
-- **os** (80 connections)
-- **write_floppy()** (39 connections) — `tools/run_libretro.py`
+- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
 - **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
-- **run_os_judges.py** (28 connections) — `tools/run_os_judges.py`
-- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
 - **main()** (19 connections) — `tools/check_headless_options.py`
 - **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
 - **rc_of()** (18 connections) — `tools/check_headless_options.py`
 - **check()** (17 connections) — `tools/check_headless_options.py`
-- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
-- **import_atari_legend.py** (16 connections) — `tools/import_atari_legend.py`
-- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
 - **zipfile** (16 connections)
-- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
 - **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
+- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
 - **check_glsl.py** (13 connections) — `tools/check_glsl.py`
 - **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
-- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
 - **import_floppy_dats.py** (12 connections) — `tools/import_floppy_dats.py`
 - **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
-- **main()** (11 connections) — `tools/drive_oracle.py`
-- *... and 223 more nodes in this community*
+- **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
+- **main()** (10 connections) — `tools/check_glsl.py`
+- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
+- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
+- **check_slang.py** (10 connections) — `tools/check_slang.py`
+- **run_determinism.py** (10 connections) — `tools/run_determinism.py`
+- *... and 187 more nodes in this community*
 
 ## Relationships
 
-- [Community 186](Community_186.md) (173 shared connections)
-- [Community 26](Community_26.md) (61 shared connections)
-- [Community 69](Community_69.md) (47 shared connections)
-- [Community 204](Community_204.md) (44 shared connections)
-- [Community 646](Community_646.md) (37 shared connections)
-- [Community 46](Community_46.md) (30 shared connections)
-- [Community 76](Community_76.md) (27 shared connections)
-- [Community 30](Community_30.md) (26 shared connections)
-- [Community 57](Community_57.md) (23 shared connections)
-- [Community 149](Community_149.md) (21 shared connections)
-- [Community 44](Community_44.md) (18 shared connections)
+- [Community 26](Community_26.md) (108 shared connections)
+- [Community 195](Community_195.md) (57 shared connections)
+- [Community 186](Community_186.md) (43 shared connections)
+- [Community 102](Community_102.md) (38 shared connections)
+- [Community 69](Community_69.md) (31 shared connections)
+- [Community 62](Community_62.md) (31 shared connections)
+- [Community 46](Community_46.md) (24 shared connections)
+- [Community 18](Community_18.md) (21 shared connections)
+- [Community 226](Community_226.md) (20 shared connections)
+- [Community 149](Community_149.md) (18 shared connections)
 - [Community 3](Community_3.md) (16 shared connections)
+- [Community 76](Community_76.md) (14 shared connections)
 
 ## Source Files
 
@@ -56,23 +56,23 @@
 - `tools/check_glsl.py`
 - `tools/check_gui_captures.py`
 - `tools/check_headless_options.py`
+- `tools/check_licenses.py`
+- `tools/check_release.py`
 - `tools/check_slang.py`
 - `tools/classify_selftests.py`
-- `tools/drive_oracle.py`
-- `tools/import_atari_legend.py`
-- `tools/import_demozoo.py`
 - `tools/import_floppy_dats.py`
 - `tools/probe_video_load.py`
-- `tools/rank_unknowns.py`
 - `tools/render_shaders.py`
 - `tools/run_closure_intro_guard.py`
 - `tools/run_determinism.py`
+- `tools/run_falcon_boot.py`
 - `tools/run_falcon_demos.py`
+- `tools/run_fpu_oracles.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1277 (99%)
-- INFERRED: 10 (1%)
+- EXTRACTED: 1040 (99%)
+- INFERRED: 12 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

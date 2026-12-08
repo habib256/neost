@@ -1,11 +1,14 @@
 # Community 1
 
-> 216 nodes
+> 220 nodes
 
 ## Key Concepts
 
 - **App** (264 connections) — `src/gui/App.hpp`
+- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
 - **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **.setFpuPresent()** (5 connections) — `src/core/Bus.hpp`
+- **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
 - **GLFWwindow** (2 connections) — `src/gui/App.hpp`
@@ -20,40 +23,40 @@
 - **Mt32Synth** (2 connections) — `src/gui/App.hpp`
 - **NatBackend** (2 connections) — `src/gui/App.hpp`
 - **NetBackendNull** (2 connections) — `src/gui/App.hpp`
-- **.usatanApply()** (2 connections) — `src/gui/App.hpp`
+- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
+- **Et les trois avertissements que personne ne voyait plus** (2 connections) — `CHANGELOG.md`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
 - **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
 - **.falconIdeApply()** (1 connections) — `src/gui/App.hpp`
-- **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
-- **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
-- **.midiInApply()** (1 connections) — `src/gui/App.hpp`
-- **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 191 more nodes in this community*
+- *... and 195 more nodes in this community*
 
 ## Relationships
 
+- [Community 87](Community_87.md) (20 shared connections)
 - [Community 550](Community_550.md) (15 shared connections)
-- [Community 87](Community_87.md) (14 shared connections)
-- [Community 214](Community_214.md) (12 shared connections)
-- [Community 587](Community_587.md) (7 shared connections)
+- [Community 214](Community_214.md) (10 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
 - [Community 291](Community_291.md) (2 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 - [Community 90](Community_90.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/gui/App.cpp`
 - `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 270 (95%)
-- INFERRED: 13 (5%)
+- EXTRACTED: 274 (93%)
+- INFERRED: 22 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

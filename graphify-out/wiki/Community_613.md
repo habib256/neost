@@ -19,13 +19,12 @@
 
 ## Relationships
 
-- [Community 553](Community_553.md) (9 shared connections)
-- [Community 482](Community_482.md) (4 shared connections)
+- [Community 553](Community_553.md) (8 shared connections)
+- [Community 482](Community_482.md) (5 shared connections)
 - [Community 86](Community_86.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
 - [Community 117](Community_117.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 

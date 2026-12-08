@@ -1,47 +1,44 @@
 # Community 288
 
-> 11 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **.write8()** (19 connections) — `src/core/Shifter.hpp`
-- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
-- **Shifter::writeVideoCounterByte()** (7 connections) — `src/core/VideoCounter.cpp`
-- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
-- **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
-- **.beamPos()** (4 connections) — `src/core/Shifter.hpp`
-- **Shifter::beforeTtPaletteChange()** (4 connections) — `src/core/Shifter.cpp`
-- **.beamLineActive()** (3 connections) — `src/core/Shifter.hpp`
-- **.writeVideoCounterByte()** (3 connections) — `src/core/Shifter.hpp`
-- **.baseWritten()** (2 connections) — `src/core/Shifter.hpp`
-- **hblShorten_** (2 connections) — `src/core/Shifter.hpp`
+- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
+- **main()** (11 connections) — `tools/render_shaders.py`
+- **read_preset()** (6 connections) — `tools/render_shaders.py`
+- **render_glsl()** (6 connections) — `tools/render_shaders.py`
+- **render_slang()** (5 connections) — `tools/render_shaders.py`
+- **pass_sizes()** (4 connections) — `tools/render_shaders.py`
+- **glsl_program()** (3 connections) — `tools/render_shaders.py`
+- **set_uniform()** (3 connections) — `tools/render_shaders.py`
+- **test_card()** (3 connections) — `tools/render_shaders.py`
+- **pil** (3 connections)
+- **make_context()** (2 connections) — `tools/render_shaders.py`
+- **next_pow2()** (2 connections) — `tools/render_shaders.py`
+- **preset_paths()** (2 connections) — `tools/render_shaders.py`
+- **pot_tex()** (2 connections) — `tools/render_shaders.py`
+- **dim()** (1 connections) — `tools/render_shaders.py`
+- **Rendu hors écran des chaînes de shaders de NeoST, slang ET GLSL, sans…** (1 connections) — `tools/render_shaders.py`
+- **Mires synthétiques, aux tailles exactes du tampon du cœur (docs/LIBRETRO.md).** (1 connections) — `tools/render_shaders.py`
+- **moderngl** (1 connections)
+- **numpy** (1 connections)
 
 ## Relationships
 
-- [Community 5](Community_5.md) (9 shared connections)
-- [Community 293](Community_293.md) (4 shared connections)
-- [Community 189](Community_189.md) (4 shared connections)
-- [Community 558](Community_558.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 154](Community_154.md) (2 shared connections)
-- [Community 137](Community_137.md) (2 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 446](Community_446.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 20](Community_20.md) (13 shared connections)
+- [Community 26](Community_26.md) (5 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
+- `tools/render_shaders.py`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (43%)
-- INFERRED: 29 (57%)
+- EXTRACTED: 51 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -12,10 +12,10 @@
 - **string** (3 connections)
 - **size_t** (2 connections)
 - **size** (2 connections) — `src/io/CompDisks.hpp`
+- **vector** (1 connections)
 - **file_time_type** (1 connections)
 - **uintmax_t** (1 connections)
 - **unordered_map** (1 connections)
-- **vector** (1 connections)
 - **byNormalizedStem_** (1 connections) — `src/io/CompDisks.hpp`
 - **byNumber_** (1 connections) — `src/io/CompDisks.hpp`
 - **byStem_** (1 connections) — `src/io/CompDisks.hpp`
