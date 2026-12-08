@@ -1,16 +1,17 @@
 # Community 90
 
-> 29 nodes
+> 30 nodes
 
 ## Key Concepts
 
 - **DesktopPointer** (26 connections) — `src/util/DesktopPointer.hpp`
-- **Action** (5 connections) — `src/util/DesktopPointer.hpp`
+- **Action** (6 connections) — `src/util/DesktopPointer.hpp`
 - **testDesktopMouse()** (5 connections) — `tests/desktop_mouse_logic.cpp`
 - **.button()** (3 connections) — `src/util/DesktopPointer.hpp`
 - **.point()** (3 connections) — `src/util/DesktopPointer.hpp`
 - **deque** (1 connections)
 - **left** (1 connections) — `src/util/DesktopPointer.hpp`
+- **positioned** (1 connections) — `src/util/DesktopPointer.hpp`
 - **right** (1 connections) — `src/util/DesktopPointer.hpp`
 - **x** (1 connections) — `src/util/DesktopPointer.hpp`
 - **y** (1 connections) — `src/util/DesktopPointer.hpp`
@@ -28,16 +29,14 @@
 - **u1** (1 connections) — `src/util/DesktopPointer.hpp`
 - **v0** (1 connections) — `src/util/DesktopPointer.hpp`
 - **v1** (1 connections) — `src/util/DesktopPointer.hpp`
-- **width** (1 connections) — `src/util/DesktopPointer.hpp`
-- *... and 4 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (2 shared connections)
+- [Community 482](Community_482.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (89%)
+- EXTRACTED: 33 (89%)
 - INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 

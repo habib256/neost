@@ -4,10 +4,10 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.expect()** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **count** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
 
 ## Relationships
 
@@ -15,7 +15,7 @@
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `tests/mfp_mmio_decode_logic.cpp`
 
 ## Audit Trail
 

@@ -1,24 +1,30 @@
 # Community 542
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **ma_device** (1 connections)
-- **ma_uint32** (1 connections)
+- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
+- **cmap_codepoints()** (5 connections) — `tools/check_icon_glyphs.py`
+- **icon_macros()** (4 connections) — `tools/check_icon_glyphs.py`
+- **main()** (3 connections) — `tools/check_icon_glyphs.py`
+- **Path** (1 connections)
+- **Codepoints couverts par la table cmap (format 4) d'un .ttf.** (1 connections) — `tools/check_icon_glyphs.py`
+- **ICON_FA_* → codepoint, décodé depuis les octets UTF-8 littéraux.** (1 connections) — `tools/check_icon_glyphs.py`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
+- `tools/check_icon_glyphs.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

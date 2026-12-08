@@ -1,50 +1,40 @@
 # Community 195
 
-> 24 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **run_spec512_truth.py** (16 connections) — `tools/run_spec512_truth.py`
+- **main()** (13 connections) — `tools/run_spec512_truth.py`
+- **Fat** (6 connections) — `tools/run_spec512_truth.py`
+- **.walk()** (5 connections) — `tools/run_spec512_truth.py`
+- **finish_results()** (5 connections) — `tools/run_spec512_truth.py`
+- **screen_area()** (4 connections) — `tools/run_spec512_truth.py`
+- **decode_spc()** (3 connections) — `tools/run_spec512_truth.py`
+- **decode_spu()** (3 connections) — `tools/run_spec512_truth.py`
+- **.read()** (3 connections) — `tools/run_spec512_truth.py`
+- **read_ppm()** (3 connections) — `tools/run_spec512_truth.py`
+- **render()** (3 connections) — `tools/run_spec512_truth.py`
+- **Path** (2 connections)
+- **.__init__()** (1 connections) — `tools/run_spec512_truth.py`
+- **Couleur RVB 3 bits par pixel (une valeur par composante), décalée de `shift`…** (1 connections) — `tools/run_spec512_truth.py`
+- **Comparer uniquement les machines exécutées, sans masquer leurs régressions.** (1 connections) — `tools/run_spec512_truth.py`
+- **FAT12 d'une disquette .ST, en lecture.** (1 connections) — `tools/run_spec512_truth.py`
 
 ## Relationships
 
-- [Community 37](Community_37.md) (4 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 186](Community_186.md) (7 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `tools/run_spec512_truth.py`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 41 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

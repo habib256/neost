@@ -1,77 +1,76 @@
 # Community 293
 
-> 84 nodes
+> 102 nodes
 
 ## Key Concepts
 
-- **cstring** (98 connections)
 - **cstdlib** (67 connections)
 - **Log.hpp** (53 connections) — `src/util/Log.hpp`
 - **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
+- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
 - **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
 - **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
 - **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
 - **Unknowns.hpp** (23 connections) — `src/util/Unknowns.hpp`
-- **UltraSatan.cpp** (21 connections) — `src/io/UltraSatan.cpp`
-- **Crossbar.hpp** (14 connections) — `src/core/Crossbar.hpp`
 - **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
 - **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
-- **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
 - **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
-- **moira_bare_bench.cpp** (9 connections) — `tools/moira_bare_bench.cpp`
+- **.parse()** (9 connections) — `src/io/StxImage.hpp`
+- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
-- **glue_bare_bench.cpp** (8 connections) — `tools/glue_bare_bench.cpp`
+- **cstdarg** (9 connections)
 - **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **Dsp56001Disasm.cpp** (6 connections) — `src/io/Dsp56001Disasm.cpp`
-- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
+- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
 - **** (5 connections) — `src/core/YM2149.cpp`
-- *... and 59 more nodes in this community*
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **registry()** (5 connections) — `src/util/Unknowns.hpp`
+- **windows** (5 connections)
+- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (73 shared connections)
-- [Community 550](Community_550.md) (43 shared connections)
-- [Community 28](Community_28.md) (21 shared connections)
-- [Community 189](Community_189.md) (19 shared connections)
-- [Community 289](Community_289.md) (15 shared connections)
+- [Community 553](Community_553.md) (53 shared connections)
+- [Community 550](Community_550.md) (27 shared connections)
+- [Community 28](Community_28.md) (20 shared connections)
+- [Community 482](Community_482.md) (20 shared connections)
+- [Community 189](Community_189.md) (16 shared connections)
+- [Community 176](Community_176.md) (15 shared connections)
 - [Community 5](Community_5.md) (13 shared connections)
-- [Community 45](Community_45.md) (13 shared connections)
-- [Community 29](Community_29.md) (12 shared connections)
-- [Community 138](Community_138.md) (11 shared connections)
-- [Community 332](Community_332.md) (11 shared connections)
-- [Community 194](Community_194.md) (8 shared connections)
-- [Community 113](Community_113.md) (6 shared connections)
+- [Community 138](Community_138.md) (13 shared connections)
+- [Community 59](Community_59.md) (11 shared connections)
+- [Community 301](Community_301.md) (10 shared connections)
+- [Community 113](Community_113.md) (7 shared connections)
+- [Community 12](Community_12.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `extern/lzma/7zWindows.h`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/ShifterInternal.hpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 - `src/core/VideoGlue.hpp`
 - `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Disasm.cpp`
-- `src/io/Isp1160.cpp`
-- `src/io/UltraSatan.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
+- `src/util/Log.cpp`
 - `src/util/Log.hpp`
 - `src/util/Unknowns.hpp`
-- `tools/crossbar_diff/crossbar_diff.cpp`
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/snap.hpp`
-- `tools/glue_bare_bench.cpp`
-- `tools/moira_bare_bench.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 - `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 558 (99%)
+- EXTRACTED: 473 (99%)
 - INFERRED: 7 (1%)
 - AMBIGUOUS: 0 (0%)
 

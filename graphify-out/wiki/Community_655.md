@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **compileShader()** (4 connections) — `src/web/main_web.cpp`
-- **initGl()** (3 connections) — `src/web/main_web.cpp`
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
+- **Checks** (4 connections) — `tests/fdc_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **count** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `tests/fdc_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

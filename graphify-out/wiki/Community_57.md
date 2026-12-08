@@ -1,63 +1,54 @@
 # Community 57
 
-> 43 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
-- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
-- *... and 18 more nodes in this community*
+- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
+- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
+- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
+- **run()** (7 connections) — `tools/run_falcon_demos.py`
+- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
+- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
+- **run_title()** (5 connections) — `tools/run_falcon_demos.py`
+- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
+- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
+- **main()** (4 connections) — `tools/run_falcon_demos.py`
+- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
+- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
+- **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **alloc()** (2 connections) — `tools/run_libretro.py`
+- **fat()** (2 connections) — `tools/run_libretro.py`
+- **Path** (2 connections)
+- **one()** (1 connections) — `tools/run_falcon_demos.py`
+- **entry()** (1 connections) — `tools/run_libretro.py`
+- **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
+- **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
+- **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (38 shared connections)
-- [Community 140](Community_140.md) (27 shared connections)
-- [Community 448](Community_448.md) (5 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 175](Community_175.md) (4 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 617](Community_617.md) (4 shared connections)
-- [Community 325](Community_325.md) (4 shared connections)
-- [Community 298](Community_298.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 241](Community_241.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
+- [Community 20](Community_20.md) (23 shared connections)
+- [Community 646](Community_646.md) (7 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 168](Community_168.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `tools/run_falcon_demos.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 112 (61%)
-- INFERRED: 71 (39%)
+- EXTRACTED: 83 (93%)
+- INFERRED: 6 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

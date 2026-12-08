@@ -1,36 +1,33 @@
 # Community 304
 
-> 14 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
-- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
-- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
-- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
-- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
-- **None** (1 connections) — `src/io/PortDevices.hpp`
-- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
-- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
-- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
-- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
-- **Urc** (1 connections) — `src/io/PortDevices.hpp`
+- **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
+- **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
+- **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
+- **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
+- **vector** (2 connections)
+- **string** (1 connections)
+- **snd_seq_t** (1 connections)
+- **client** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **ep** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **port** (1 connections) — `src/audio/MidiAlsa.hpp`
 
 ## Relationships
 
-- [Community 93](Community_93.md) (2 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 300](Community_300.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `src/audio/MidiAlsa.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

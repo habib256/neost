@@ -1,6 +1,6 @@
 # Community 319
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
 - **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
@@ -26,11 +27,11 @@
 - [Community 27](Community_27.md) (2 shared connections)
 - [Community 37](Community_37.md) (2 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
 - [Community 248](Community_248.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (61%)
-- INFERRED: 13 (39%)
+- EXTRACTED: 20 (59%)
+- INFERRED: 14 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

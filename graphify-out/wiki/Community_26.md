@@ -1,63 +1,65 @@
 # Community 26
 
-> 29 nodes
+> 80 nodes
 
 ## Key Concepts
 
-- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
-- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **drawCpuState()** (8 connections) — `src/gui/DebugWindows.cpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **HeatMapWindow.hpp** (8 connections) — `src/gui/HeatMapWindow.hpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **GLFWwindow** (7 connections)
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **HeatWindowDeleter** (3 connections) — `src/gui/HeatMapWindow.hpp`
-- **hostWindowFocused()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- **loadTexture()** (3 connections) — `src/gui/KeyboardWindow.cpp`
-- **Machine** (3 connections)
-- **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **sendKey()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **string** (2 connections)
-- **App** (1 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindow** (1 connections) — `src/gui/HeatMapWindow.hpp`
-- *... and 4 more nodes in this community*
+- **shutil** (90 connections)
+- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
+- **compare_sound.py** (25 connections) — `tools/compare_sound.py`
+- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **main()** (12 connections) — `tools/check_compare_titles.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
+- **build_parser()** (11 connections) — `tools/title_cmd.py`
+- **compare()** (11 connections) — `tools/compare_sound.py`
+- **one()** (11 connections) — `tools/compare_titles.py`
+- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
+- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
+- **main()** (9 connections) — `tools/compare_titles.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **finish_args()** (8 connections) — `tools/title_cmd.py`
+- **neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
+- **main()** (8 connections) — `tools/trace_tos206_boot.py`
+- **Path** (8 connections)
+- **parse_mem()** (7 connections) — `tools/title_cmd.py`
+- **swap_copy()** (6 connections) — `tools/title_cmd.py`
+- **best_match()** (6 connections) — `tools/compare_titles.py`
+- **pixel_difference()** (6 connections) — `tools/compare_titles.py`
+- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (20 shared connections)
-- [Community 550](Community_550.md) (13 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 216](Community_216.md) (4 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
+- [Community 20](Community_20.md) (61 shared connections)
+- [Community 186](Community_186.md) (42 shared connections)
+- [Community 69](Community_69.md) (8 shared connections)
+- [Community 8](Community_8.md) (6 shared connections)
+- [Community 76](Community_76.md) (5 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 30](Community_30.md) (4 shared connections)
+- [Community 207](Community_207.md) (3 shared connections)
+- [Community 204](Community_204.md) (3 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 272](Community_272.md) (3 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/AppLoop.cpp`
-- `src/gui/DebugWindows.cpp`
-- `src/gui/HeatMapWindow.hpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
+- `docs/CASE_STUDIES.md`
+- `tools/check_compare_titles.py`
+- `tools/compare_sound.py`
+- `tools/compare_titles.py`
+- `tools/run_hatari_suite.py`
+- `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (63%)
-- INFERRED: 38 (37%)
+- EXTRACTED: 323 (97%)
+- INFERRED: 10 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

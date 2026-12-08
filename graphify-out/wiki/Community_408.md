@@ -1,35 +1,45 @@
 # Community 408
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
+- **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **App** (3 connections)
+- **GlScreen** (3 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 553](Community_553.md) (6 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 314](Community_314.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
 - [Community 248](Community_248.md) (1 shared connections)
-- [Community 151](Community_151.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 422](Community_422.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_deleted_track_logic.cpp`
+- `src/core/Shifter.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 22 (58%)
+- INFERRED: 16 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -23,7 +23,7 @@
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 155](Community_155.md) (1 shared connections)
 - [Community 631](Community_631.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 7](Community_7.md) (1 shared connections)

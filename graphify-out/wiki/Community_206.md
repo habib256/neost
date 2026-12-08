@@ -1,6 +1,6 @@
 # Community 206
 
-> 21 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
 - **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
 - **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
 - **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
 - **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
 - **Bus** (1 connections)
@@ -29,9 +30,9 @@
 ## Relationships
 
 - [Community 88](Community_88.md) (5 shared connections)
-- [Community 327](Community_327.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
@@ -40,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (79%)
-- INFERRED: 8 (21%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

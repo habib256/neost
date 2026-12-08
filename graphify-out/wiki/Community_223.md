@@ -1,13 +1,12 @@
 # Community 223
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
 - **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
 - **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
-- **SzDecodeLzma()** (11 connections) — `extern/lzma/7zDec.c`
 - **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
 - **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
 - **ILookInStreamPtr** (6 connections)
@@ -29,13 +28,13 @@
 
 ## Relationships
 
-- [Community 349](Community_349.md) (17 shared connections)
-- [Community 538](Community_538.md) (10 shared connections)
-- [Community 285](Community_285.md) (6 shared connections)
+- [Community 349](Community_349.md) (18 shared connections)
+- [Community 538](Community_538.md) (9 shared connections)
 - [Community 159](Community_159.md) (5 shared connections)
 - [Community 305](Community_305.md) (4 shared connections)
+- [Community 285](Community_285.md) (3 shared connections)
 - [Community 263](Community_263.md) (2 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
+- [Community 351](Community_351.md) (2 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
 
@@ -49,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 77 (92%)
-- INFERRED: 7 (8%)
+- EXTRACTED: 73 (95%)
+- INFERRED: 4 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

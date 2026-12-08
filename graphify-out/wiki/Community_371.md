@@ -1,44 +1,40 @@
 # Community 371
 
-> 18 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
-- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
-- **h** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
-- **px** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- **y0** (1 connections) — `src/core/HeatMapView.hpp`
-- **y1** (1 connections) — `src/core/HeatMapView.hpp`
-- **bg** (1 connections) — `src/core/HeatMapView.hpp`
-- **flags** (1 connections) — `src/core/HeatMapView.hpp`
-- **k** (1 connections) — `src/core/HeatMapView.hpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
+- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
+- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
+- **onSndint** (3 connections) — `src/core/Crossbar.hpp`
+- **onSoundint** (3 connections) — `src/core/Crossbar.hpp`
+- **.reconfigure()** (2 connections) — `src/core/Crossbar.hpp`
+- **function** (1 connections)
+- **Dsp56001** (1 connections)
 
 ## Relationships
 
-- [Community 141](Community_141.md) (4 shared connections)
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
+- [Community 133](Community_133.md) (8 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 617](Community_617.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (52%)
+- INFERRED: 15 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

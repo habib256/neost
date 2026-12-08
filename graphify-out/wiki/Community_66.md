@@ -1,18 +1,17 @@
 # Community 66
 
-> 81 nodes
+> 71 nodes
 
 ## Key Concepts
 
 - **CpuState** (78 connections) — `src/core/Cpu68k.cpp`
-- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
-- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
+- **.setScheduler()** (6 connections) — `src/core/Cpu68k.hpp`
+- **.setTrapObserver()** (3 connections) — `src/core/Cpu68k.hpp`
 - **A42 : un CPU halté le DIT enfin — et la réserve de No Cooper tombe (2026-08-30)** (3 connections) — `CHANGELOG.md`
 - **.lastFault()** (2 connections) — `src/core/Cpu68k.hpp`
+- **function** (2 connections)
+- **Scheduler** (2 connections)
 - **trapObserver** (2 connections) — `src/core/Cpu68k.cpp`
-- **Tracer** (2 connections)
 - **unique_ptr** (1 connections)
 - **Cpu68k** (1 connections)
 - **appliedIpl** (1 connections) — `src/core/Cpu68k.cpp`
@@ -29,30 +28,34 @@
 - **bpAddr** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpHit** (1 connections) — `src/core/Cpu68k.cpp`
 - **bpRange** (1 connections) — `src/core/Cpu68k.cpp`
-- *... and 56 more nodes in this community*
+- **bpRangeAccess** (1 connections) — `src/core/Cpu68k.cpp`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (11 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 649](Community_649.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 406](Community_406.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/Tracer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 86 (95%)
+- INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

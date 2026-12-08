@@ -22,8 +22,8 @@
 ## Relationships
 
 - [Community 230](Community_230.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
 

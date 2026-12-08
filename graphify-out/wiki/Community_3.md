@@ -1,6 +1,6 @@
 # Community 3
 
-> 205 nodes
+> 207 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
 - **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
 - **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- *... and 180 more nodes in this community*
+- *... and 182 more nodes in this community*
 
 ## Relationships
 
-- [Community 350](Community_350.md) (27 shared connections)
+- [Community 186](Community_186.md) (34 shared connections)
 - [Community 82](Community_82.md) (25 shared connections)
-- [Community 8](Community_8.md) (25 shared connections)
-- [Community 471](Community_471.md) (15 shared connections)
-- [Community 226](Community_226.md) (14 shared connections)
+- [Community 44](Community_44.md) (20 shared connections)
+- [Community 20](Community_20.md) (16 shared connections)
 - [Community 204](Community_204.md) (13 shared connections)
+- [Community 226](Community_226.md) (10 shared connections)
 - [Community 46](Community_46.md) (9 shared connections)
+- [Community 69](Community_69.md) (8 shared connections)
+- [Community 262](Community_262.md) (8 shared connections)
 - [Community 108](Community_108.md) (7 shared connections)
 - [Community 149](Community_149.md) (7 shared connections)
-- [Community 62](Community_62.md) (6 shared connections)
-- [Community 207](Community_207.md) (6 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
+- [Community 30](Community_30.md) (6 shared connections)
 
 ## Source Files
 
@@ -67,12 +67,12 @@
 - `tools/make_scroll_test.py`
 - `tools/make_spec512_test.py`
 - `tools/make_spec512_view.py`
-- `tools/make_trace_odd_test.py`
+- `tools/make_stcpu_rom.py`
 
 ## Audit Trail
 
-- EXTRACTED: 511 (77%)
-- INFERRED: 150 (23%)
+- EXTRACTED: 512 (77%)
+- INFERRED: 151 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

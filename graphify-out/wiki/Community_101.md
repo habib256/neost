@@ -1,63 +1,51 @@
 # Community 101
 
-> 34 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **main()** (54 connections) — `src/android/main_android.cpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
-- **string** (12 connections)
-- **prepareData()** (9 connections) — `src/android/main_android.cpp`
-- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
-- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
-- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
-- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
-- **Machine** (7 connections)
-- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
-- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
-- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
-- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
-- **readAsset()** (5 connections) — `src/android/main_android.cpp`
-- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
-- **saveHw()** (4 connections) — `src/android/main_android.cpp`
-- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
-- **cancelPendingInput()** (3 connections) — `src/android/main_android.cpp`
-- **fileSize()** (3 connections) — `src/android/main_android.cpp`
-- *... and 9 more nodes in this community*
+- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 481](Community_481.md) (24 shared connections)
-- [Community 93](Community_93.md) (8 shared connections)
-- [Community 496](Community_496.md) (7 shared connections)
-- [Community 175](Community_175.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 172](Community_172.md) (6 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 314](Community_314.md) (4 shared connections)
-- [Community 174](Community_174.md) (3 shared connections)
-- [Community 190](Community_190.md) (3 shared connections)
-- [Community 248](Community_248.md) (3 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/main_android.cpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/web/main_web.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (59%)
-- INFERRED: 71 (41%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

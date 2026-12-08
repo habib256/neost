@@ -1,59 +1,61 @@
 # Community 52
 
-> 50 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
-- **import_atari_legend.py** (16 connections) — `tools/import_atari_legend.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **import_demozoo.py** (10 connections) — `tools/import_demozoo.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **main()** (7 connections) — `tools/import_atari_legend.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **csv** (7 connections)
-- **gzip** (6 connections)
-- **make_catalogue()** (5 connections) — `tools/import_atari_legend.py`
-- **read_export()** (5 connections) — `tools/import_atari_legend.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (5 connections) — `tools/run_falcon_demos.py`
-- **recognise()** (4 connections) — `tools/import_atari_legend.py`
-- **main()** (4 connections) — `tools/import_demozoo.py`
-- **read_export()** (4 connections) — `tools/import_demozoo.py`
-- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
-- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
-- **main()** (4 connections) — `tools/run_falcon_demos.py`
-- **game_label()** (3 connections) — `tools/import_atari_legend.py`
-- **label()** (3 connections) — `tools/import_atari_legend.py`
-- *... and 25 more nodes in this community*
+- **neost_libretro.cpp** (232 connections) — `src/libretro/neost_libretro.cpp`
+- **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
+- **applyLiveOptions()** (21 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_serialize()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **.driveEnabled()** (9 connections) — `src/io/Fdc.hpp`
+- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **readRuntimeOptions()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **protectDrive()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **bootPhase()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **driveAWiring()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **manualReset()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **put32le()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (16 shared connections)
-- [Community 20](Community_20.md) (9 shared connections)
-- [Community 207](Community_207.md) (6 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
-- [Community 142](Community_142.md) (6 shared connections)
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 496](Community_496.md) (55 shared connections)
+- [Community 451](Community_451.md) (43 shared connections)
+- [Community 128](Community_128.md) (30 shared connections)
+- [Community 174](Community_174.md) (25 shared connections)
+- [Community 314](Community_314.md) (14 shared connections)
+- [Community 550](Community_550.md) (14 shared connections)
+- [Community 203](Community_203.md) (11 shared connections)
+- [Community 482](Community_482.md) (9 shared connections)
+- [Community 446](Community_446.md) (8 shared connections)
+- [Community 503](Community_503.md) (8 shared connections)
+- [Community 553](Community_553.md) (6 shared connections)
+- [Community 99](Community_99.md) (6 shared connections)
 
 ## Source Files
 
-- `tools/import_atari_legend.py`
-- `tools/import_demozoo.py`
-- `tools/run_falcon_demos.py`
+- `docs/LIBRETRO.md`
+- `src/io/Fdc.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 132 (96%)
-- INFERRED: 5 (4%)
+- EXTRACTED: 357 (90%)
+- INFERRED: 40 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

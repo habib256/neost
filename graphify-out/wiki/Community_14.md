@@ -1,18 +1,16 @@
 # Community 14
 
-> 201 nodes
+> 199 nodes
 
 ## Key Concepts
 
 - **Bus** (304 connections) — `src/core/Bus.hpp`
-- **.videl()** (21 connections) — `src/core/Bus.hpp`
 - **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
 - **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
+- **.megaSteCacheFlushIfEnabled()** (9 connections) — `src/core/Bus.hpp`
 - **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
 - **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
 - **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
 - **MmioSlot** (7 connections) — `src/core/Bus.hpp`
 - **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
 - **IoBlock** (6 connections) — `src/core/Bus.hpp`
@@ -29,21 +27,23 @@
 - **.wrDsp()** (5 connections) — `src/core/Bus.hpp`
 - **.wrIkbd()** (5 connections) — `src/core/Bus.hpp`
 - **.wrMidi()** (5 connections) — `src/core/Bus.hpp`
-- *... and 176 more nodes in this community*
+- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
+- **.wrScc()** (5 connections) — `src/core/Bus.hpp`
+- *... and 174 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (56 shared connections)
-- [Community 34](Community_34.md) (52 shared connections)
-- [Community 175](Community_175.md) (18 shared connections)
-- [Community 230](Community_230.md) (15 shared connections)
-- [Community 248](Community_248.md) (9 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 496](Community_496.md) (7 shared connections)
+- [Community 553](Community_553.md) (55 shared connections)
+- [Community 34](Community_34.md) (48 shared connections)
+- [Community 175](Community_175.md) (13 shared connections)
+- [Community 230](Community_230.md) (12 shared connections)
+- [Community 248](Community_248.md) (11 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 579](Community_579.md) (6 shared connections)
 - [Community 153](Community_153.md) (6 shared connections)
-- [Community 189](Community_189.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
+- [Community 128](Community_128.md) (6 shared connections)
+- [Community 446](Community_446.md) (5 shared connections)
 - [Community 37](Community_37.md) (5 shared connections)
 
 ## Source Files
@@ -52,14 +52,14 @@
 - `DEV.md`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
+- `src/core/MachineType.hpp`
+- `src/io/GemdosHd.cpp`
 - `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 413 (76%)
-- INFERRED: 132 (24%)
+- EXTRACTED: 404 (77%)
+- INFERRED: 121 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

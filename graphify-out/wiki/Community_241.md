@@ -1,16 +1,13 @@
 # Community 241
 
-> 19 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
 - **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
 - **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
 - **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.setSndintLevel()** (4 connections) — `src/io/Mfp.hpp`
 - **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
 - **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
 - **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
 - **YM2149** (1 connections)
@@ -26,31 +23,24 @@
 
 ## Relationships
 
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 248](Community_248.md) (3 shared connections)
-- [Community 172](Community_172.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 34](Community_34.md) (2 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
-- [Community 140](Community_140.md) (1 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.cpp`
 - `src/core/PsgAdcTap.hpp`
-- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (59%)
-- INFERRED: 24 (41%)
+- EXTRACTED: 24 (75%)
+- INFERRED: 8 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

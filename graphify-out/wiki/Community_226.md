@@ -1,62 +1,53 @@
 # Community 226
 
-> 58 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
-- **P** (18 connections) — `tools/make_stcpu_rom.py`
-- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
-- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
-- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
-- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
-- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
 - **appimage_ls.py** (8 connections) — `tools/appimage_ls.py`
-- **build()** (7 connections) — `tools/make_stcpu_raster.py`
-- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
 - **names_of()** (6 connections) — `tools/appimage_ls.py`
 - **main()** (6 connections) — `tools/run_gstmcu_bench.py`
 - **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **main()** (6 connections) — `tools/run_vbl_entry_probe.py`
-- **program()** (6 connections) — `tools/run_vbl_entry_probe.py`
 - **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
 - **metadata()** (5 connections) — `tools/appimage_ls.py`
 - **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
 - **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
-- **build()** (5 connections) — `tools/make_stcpu_rom.py`
-- **build()** (5 connections) — `tools/make_stcpu_snd.py`
 - **analyse()** (5 connections) — `tools/run_gstmcu_bench.py`
 - **make_screen()** (5 connections) — `tools/run_gstmcu_bench.py`
 - **zlib** (5 connections)
 - **superblock()** (4 connections) — `tools/appimage_ls.py`
-- *... and 33 more nodes in this community*
+- **delay()** (3 connections) — `tools/make_rtl_screen.py`
+- **w()** (3 connections) — `tools/make_rtl_screen.py`
+- **build()** (3 connections) — `tools/run_gstmcu_bench.py`
+- **falling()** (3 connections) — `tools/run_gstmcu_bench.py`
+- **physical()** (3 connections) — `tools/run_gstmcu_bench.py`
+- **main()** (2 connections) — `tools/appimage_ls.py`
+- **trick()** (2 connections) — `tools/make_rtl_screen.py`
+- **check_dtack()** (2 connections) — `tools/run_gstmcu_bench.py`
+- **rising()** (2 connections) — `tools/run_gstmcu_bench.py`
+- **runs()** (1 connections) — `tools/run_gstmcu_bench.py`
+- **Path** (1 connections)
+- **Offset du superbloc squashfs 4.0/gzip, ou None.** (1 connections) — `tools/appimage_ls.py`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (14 shared connections)
-- [Community 186](Community_186.md) (14 shared connections)
-- [Community 471](Community_471.md) (12 shared connections)
-- [Community 350](Community_350.md) (6 shared connections)
-- [Community 207](Community_207.md) (3 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
+- [Community 186](Community_186.md) (9 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/appimage_ls.py`
 - `tools/make_rtl_screen.py`
-- `tools/make_stcpu_raster.py`
-- `tools/make_stcpu_rom.py`
-- `tools/make_stcpu_snd.py`
 - `tools/run_gstmcu_bench.py`
-- `tools/run_vbl_entry_probe.py`
-- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 150 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 68 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
