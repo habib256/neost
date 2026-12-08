@@ -35,6 +35,9 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   Fermer l’anneau jette les octets reçus qui attendaient encore.
 - Le palier `fast` refusait de démarrer : sept étapes ajoutées le jour même
   manquaient au registre `tools/fast_guards.json`. Elles y sont inscrites.
+- Banc libretro : le cas `playlist_short_buffers` compare le chemin rendu par
+  le cœur en tant que chemin. Sous Windows, les séparateurs différaient de
+  ceux du banc et le job `libretro-windows` échouait.
 
 ## 2026-12-08 — WAV et transport MIDI hôtes
 

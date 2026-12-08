@@ -4816,11 +4816,18 @@ def case_playlist_short_buffers(module, work):
     import ctypes as C
     c, media = core(module, work)
     assert c.load(media / "two.m3u")
-    for lookup, expected in ((c.disk.get_image_path, str(media / "diskA.st").encode()),
-                             (c.disk.get_image_label, b"Boot disk")):
-        out = C.create_string_buffer(len(expected) + 1)
-        assert not lookup(0, out, len(expected)), "truncated text reported as complete"
-        assert lookup(0, out, len(out)) and out.value == expected
+    # Le chemin est rendu avec les séparateurs de l'hôte : sous Windows (Python MSYS2, qui
+    # écrit « / »), le comparer octet à octet au chemin du banc échouait sans rien dire. La
+    # longueur exacte se lit donc dans la réponse du cœur, et le chemin se compare en chemin.
+    for lookup, same in ((c.disk.get_image_path, lambda v: Path(os.fsdecode(v)) == media / "diskA.st"),
+                         (c.disk.get_image_label, lambda v: v == b"Boot disk")):
+        full = C.create_string_buffer(4096)
+        assert lookup(0, full, len(full)), "text not returned in a large buffer"
+        assert same(full.value), f"unexpected text {full.value!r}"
+        size = len(full.value)
+        out = C.create_string_buffer(size + 1)
+        assert not lookup(0, out, size), "truncated text reported as complete"
+        assert lookup(0, out, size + 1) and out.value == full.value, "exact-size buffer refused"
     return "both disk strings report a short buffer and fit at the exact size"
 
 
