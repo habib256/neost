@@ -1,0 +1,145 @@
+// =============================================================================
+//  PrinterWindow.cpp — cf. PrinterWindow.hpp.
+//
+//  (c) 2026 VERHILLE Arnaud — projet NeoST.
+// =============================================================================
+#include "gui/PrinterWindow.hpp"
+
+#ifdef __APPLE__
+#include <OpenGL/gl.h>
+#else
+#ifdef _WIN32
+#include <windows.h>
+#endif
+#include <GL/gl.h>
+#endif
+
+#include "imgui.h"
+#include "gui/App.hpp"
+#include "gui/AppConfig.hpp"
+#include "gui/UiCommon.hpp"
+#include "core/Machine.hpp"
+#include "io/EscpPrinter.hpp"
+
+#include <algorithm>
+#include <cstdint>
+#include <filesystem>
+#include <vector>
+
+namespace {
+// Aperçu : la feuille réduite d'un facteur 3 (2040 × 2376 → 680 × 792), une case de
+// l'aperçu = la moyenne de neuf cases de la trame.
+constexpr int kShrink = 3;
+constexpr int kPreviewW = EscpPrinter::kPageW / kShrink, kPreviewH = EscpPrinter::kPageH / kShrink;
+
+struct Preview {
+    GLuint tex = 0;
+    uint64_t revision = ~uint64_t(0);
+    int wait = 0;                          // trames avant le prochain téléversement
+    std::vector<uint32_t> px;
+};
+
+void refresh(Preview& v, const EscpPrinter& printer) {
+    // La feuille change à chaque point pendant une impression : la réduire à chaque trame
+    // coûterait 4,8 millions de cases par trame. Un rafraîchissement toutes les dix trames
+    // suffit à voir la page se remplir.
+    if (v.revision == printer.revision()) return;
+    if (v.tex && v.wait-- > 0) return;
+    v.wait = 10;
+    v.revision = printer.revision();
+    v.px.assign(std::size_t(kPreviewW) * kPreviewH, 0);
+    const auto& ink = printer.page().ink;
+    for (int y = 0; y < kPreviewH; ++y)
+        for (int x = 0; x < kPreviewW; ++x) {
+            unsigned sum = 0;
+            for (int dy = 0; dy < kShrink; ++dy)
+                for (int dx = 0; dx < kShrink; ++dx)
+                    sum += ink[std::size_t(y * kShrink + dy) * EscpPrinter::kPageW + std::size_t(x * kShrink + dx)];
+            // Papier légèrement crème, encre noire ; l'encre moyenne est renforcée pour
+            // que les points isolés restent lisibles une fois réduits.
+            const unsigned k = std::min(255u, sum * 2 / (kShrink * kShrink));
+            const uint32_t r = 250 - 250 * k / 255, g = 248 - 248 * k / 255, b = 240 - 240 * k / 255;
+            v.px[std::size_t(y) * kPreviewW + x] = 0xFF000000u | b << 16 | g << 8 | r;   // RGBA en mémoire
+        }
+    if (!v.tex) {
+        glGenTextures(1, &v.tex);
+        glBindTexture(GL_TEXTURE_2D, v.tex);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    }
+    glBindTexture(GL_TEXTURE_2D, v.tex);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kPreviewW, kPreviewH, 0, GL_RGBA, GL_UNSIGNED_BYTE, v.px.data());
+}
+}  // namespace
+
+std::string printerPagesDefaultDir(const App& A) {
+    namespace fs = std::filesystem;
+    // Sous harnais (--run-frames, --no-config), rien ne s'écrit chez l'utilisateur.
+    if (A.harnessRun) {
+        std::error_code ec;
+        const fs::path tmp = fs::temp_directory_path(ec);
+        if (!ec) return (tmp / "neost-printouts").string();
+    }
+    return (fs::path(neost::appconfig::cfgPath(A.exeDir)).parent_path() / "printouts").string();
+}
+
+bool printerApply(App& A, Machine& machine) {
+    if (!A.printerOn) {
+        const bool ok = machine.setPrinterPages(std::string());
+        if (!ok) { A.stateMsg = "A printed page could not be written"; A.stateMsgFrames = 240; }
+        return ok;
+    }
+    if (machine.pagePrinter()) return true;
+    if (machine.setPrinterPages(printerPagesDefaultDir(A))) return true;
+    A.printerOn = false;
+    A.stateMsg = "Cannot create the printouts folder"; A.stateMsgFrames = 240;
+    return false;
+}
+
+void drawPrinterWindow(App& A, Machine& machine) {
+    static Preview preview;
+    ImGui::SetNextWindowSize(ImVec2(420, 620), ImGuiCond_FirstUseEver);
+    if (!ImGui::Begin(ICON_FA_PRINT " Printer", &A.showPrinter)) { ImGui::End(); return; }
+
+    bool on = A.printerOn;
+    if (ImGui::Checkbox("Epson FX-80 on the parallel port", &on)) {
+        A.printerOn = on;
+        printerApply(A, machine);
+    }
+    ImGui::SameLine();
+    ImGui::TextDisabled("(?)");
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("9-pin ESC/P printer. Select an Epson FX-80 (or \"Epson compatible\")\n"
+                          "driver in the Atari program. Each ejected sheet is saved as a PNG.\n"
+                          "The characters are a generic 5x7 matrix, not the FX-80 ROM font.");
+
+    EscpPrinter* printer = machine.pagePrinter();
+    if (!printer) {
+        ImGui::TextDisabled("Printer unplugged. Nothing is captured.");
+        ImGui::End();
+        return;
+    }
+    ImGui::Text("%llu bytes received, %u page%s saved", static_cast<unsigned long long>(printer->bytesReceived()),
+                printer->pagesEjected(), printer->pagesEjected() == 1 ? "" : "s");
+    ImGui::TextDisabled("%s", machine.printerPagesDir().c_str());
+    ImGui::BeginDisabled(!printer->pageDirty());
+    if (ImGui::Button(ICON_FA_EJECT " Eject page")) printer->eject();
+    ImGui::EndDisabled();
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+        ImGui::SetTooltip("Save the sheet being printed and load a blank one (the printer's form feed button).");
+
+    refresh(preview, *printer);
+    if (preview.tex) {
+        // La feuille occupe la largeur de la fenêtre, à ses proportions (8,5 × 11 pouces).
+        const float w = std::max(120.0f, ImGui::GetContentRegionAvail().x);
+        const float h = w * float(EscpPrinter::kPageH) / float(EscpPrinter::kPageW)
+                          * float(EscpPrinter::kDpiX) / float(EscpPrinter::kDpiY);
+        ImGui::BeginChild("##sheet", ImVec2(0, 0), false, ImGuiWindowFlags_HorizontalScrollbar);
+        ImGui::Image(static_cast<ImTextureID>(static_cast<intptr_t>(preview.tex)), ImVec2(w, h));
+        ImGui::EndChild();
+    }
+    ImGui::End();
+}

@@ -433,6 +433,15 @@ le cœur. → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
 → [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md). Tout a existé sur ST ; rien n'agit sur les étalons.
 
 ### Réseau, stockage, ports
+
+- **Imprimante FX-80 : ce qui reste** · P3 ◐ — `io/EscpPrinter` rend le texte et les images
+  ESC/P 9 aiguilles (cf. `docs/IMPLEMENTED.md`). Restent : la police de la ROM de l'FX-80 à la
+  place de la matrice 5 × 7 générique ([F] ; tranché par un dump de la ROM de caractères) ;
+  les caractères accentués (jeux internationaux `ESC R`, table du ST contre table Epson) ;
+  les taquets `ESC D` et `ESC B` ; la qualité courrier `ESC x` ; un débit réel optionnel
+  (BUSY tenue le temps d'une ligne) ; l'ACK sur GPIP1 du Falcon ; la sortie PDF multipage ;
+  l'imprimante dans le cœur libretro, le web et Android. À essayer sur de vrais logiciels :
+  copie d'écran Alt+Help du TOS, 1st Word Plus, pilote `FX80.SYS` de GDOS.
 - **Clés cartouche au reset à chaud** · P3 ⏸ source · [E] — gardées depuis le 2026-11-11 sur la foi
   de brochages publiés (START vol. 1 n° 3, ST-Log n° 27 : 40 broches, pas de /RESET). Passe au
   grade B avec un schéma Atari de la carte mère (C070112 pour le 520ST).

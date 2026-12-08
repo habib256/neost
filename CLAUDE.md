@@ -216,6 +216,7 @@ python3 tools/run_all.py --tier full   # + TOUS les étalons pixel (parallèles,
                                        # + garde MegaSTE (suite Q du diagnostic)
 ./build/neost-headless <rom> --frames N --trace t.txt --regs --irq
 ./build/neost-headless <rom> --frames N --screenshot s.ppm
+python3 tools/run_printer.py           # imprimante FX-80 de bout en bout (palier fast)
 ```
 
 ⚠ **Avant de conclure quoi que ce soit sur le rendu, `--tier full`.** Le `fast` ne

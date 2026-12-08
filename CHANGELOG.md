@@ -40,6 +40,20 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Imprimante Epson FX-80
+
+- NeoST a une imprimante : une Epson FX-80 sur le port parallèle. Les octets
+  imprimés sont interprétés en ESC/P 9 aiguilles et chaque feuille devient une
+  image PNG. Fenêtre *Printer* du menu Devices (branchement, compteurs, aperçu
+  de la feuille, bouton d’éjection), option `--printer-fx80` ; en headless,
+  `--printer-pages DIR`.
+- Texte en 10 et 12 cpi, condensé, large, gras, italique, souligné, exposant
+  et indice ; images de 60 à 240 points par pouce. Les caractères sont une
+  matrice 5 × 7 générique, pas la police de la ROM de l’imprimante.
+- Le port parallèle signale une imprimante prête dès qu’elle est branchée.
+  Avant, EmuTOS attendait sans fin et rien ne sortait, y compris vers la
+  capture brute `--printer`.
+
 ## 2026-12-08 — Harnais de fuzz des périphériques, version de l’APK Android
 
 - `neost-fuzz-devices` (palier `fast`) rejoue sous graine fixe les deux harnais

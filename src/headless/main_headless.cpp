@@ -229,6 +229,8 @@ void usage() {
         "                    (Cconout, Cconws, Fwrite to handle 1, Bconout to CON) into\n"
         "                    FILE, like Hatari's --tos none console; calls from ROM ignored\n"
         "  --printer FILE    Centronics printer: capture the printed bytes into FILE\n"
+        "  --printer-pages DIR  Epson FX-80 printer: one PNG per printed sheet in DIR\n"
+        "                    (page-0001.png...), the sheet in progress is ejected at exit\n"
 #ifdef NEOST_WITH_NET
         "  --tt-lan LOCAL PEER  connect TT SDLC over UDP loopback ports LOCAL and PEER\n"
 #endif
@@ -1698,6 +1700,7 @@ int main(int argc, char** argv) {
     std::string autoStart;                       // --auto PRG : démarrage automatique (INF virtuel)
     int deskMode = -1;                           // --desk-mode HEX : mode du bureau de TOS 4 (Falcon)
     std::string printerPath;                     // --printer FILE : capture Centronics (port parallèle)
+    std::string printerPagesDir;                 // --printer-pages DIR : FX-80, une image par feuille
     std::string gemdosDir;                       // --gemdos DIR : disque dur GEMDOS (dossier hôte)
     bool        gemdosRo = false;                // --gemdos-ro : lecteur GEMDOS protégé en écriture
     std::string configuredScsi;                 // image mémorisée pour le profil TT ou Falcon
@@ -1985,6 +1988,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--gemdos"))     gemdosDir = next(a);
         else if (!std::strcmp(a, "--gemdos-ro"))  gemdosRo = true;
         else if (!std::strcmp(a, "--printer"))    printerPath = next(a);
+        else if (!std::strcmp(a, "--printer-pages")) printerPagesDir = next(a);
         else if (!std::strcmp(a, "--console-log")) consoleLogPath = next(a);
         else if (!std::strcmp(a, "--auto"))       autoStart = next(a);
         else if (!std::strcmp(a, "--desk-mode")) {
@@ -3288,10 +3292,24 @@ int main(int argc, char** argv) {
             outFail = true;
         }
     }
+    // Imprimante FX-80 (--printer-pages DIR) : les octets imprimés deviennent des feuilles.
+    if (!printerPagesDir.empty()) {
+        if (machine.setPrinterPages(printerPagesDir))
+            std::fprintf(stderr, "[headless] FX-80 printer → %s\n", printerPagesDir.c_str());
+        else {
+            std::fprintf(stderr, "[headless] cannot use %s for the printed pages\n", printerPagesDir.c_str());
+            outFail = true;
+        }
+    }
     auto finishPrinter = [&](int rc) {
         if (!machine.closePrinterFile()) {
             std::fprintf(stderr, "[headless] FAILED printer capture %s (disk full?)\n", printerPath.c_str());
-            return 1;
+            rc = 1;
+        }
+        // La feuille en cours est éjectée ; une feuille non écrite est un échec.
+        if (!machine.setPrinterPages(std::string())) {
+            std::fprintf(stderr, "[headless] FAILED printed pages in %s (disk full?)\n", printerPagesDir.c_str());
+            rc = 1;
         }
         return rc;
     };
