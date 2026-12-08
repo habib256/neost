@@ -1,46 +1,46 @@
 # Community 401
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
 - **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Disque dur GEMDOS (émulation HD façon Hatari)** (6 connections) — `docs/IMPLEMENTED.md`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
 - **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
 - **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.setAutoStart()** (3 connections) — `src/io/GemdosHd.hpp`
-- **time_t** (3 connections)
 - **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 - **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (7 shared connections)
-- [Community 111](Community_111.md) (6 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 111](Community_111.md) (3 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 419](Community_419.md) (2 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
 - [Community 496](Community_496.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
 - [Community 191](Community_191.md) (1 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (62%)
-- INFERRED: 13 (38%)
+- EXTRACTED: 14 (47%)
+- INFERRED: 16 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

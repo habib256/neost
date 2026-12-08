@@ -1,53 +1,44 @@
 # Community 282
 
-> 24 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::read_memory()** (8 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
+- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
 
 ## Relationships
 
-- [Community 319](Community_319.md) (27 shared connections)
-- [Community 416](Community_416.md) (2 shared connections)
-- [Community 296](Community_296.md) (2 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 31](Community_31.md) (17 shared connections)
+- [Community 77](Community_77.md) (4 shared connections)
+- [Community 119](Community_119.md) (1 shared connections)
+- [Community 386](Community_386.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (92%)
-- INFERRED: 5 (8%)
+- EXTRACTED: 39 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

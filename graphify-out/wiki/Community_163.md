@@ -1,6 +1,6 @@
 # Community 163
 
-> 78 nodes
+> 80 nodes
 
 ## Key Concepts
 
@@ -28,23 +28,23 @@
 - **testSciTransfer()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testSpinSkip()** (16 connections) — `tests/dsp56001_logic.cpp`
 - **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
-- **testNormLua()** (14 connections) — `tests/dsp56001_logic.cpp`
-- *... and 53 more nodes in this community*
+- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 298](Community_298.md) (34 shared connections)
-- [Community 32](Community_32.md) (33 shared connections)
-- [Community 230](Community_230.md) (17 shared connections)
-- [Community 289](Community_289.md) (15 shared connections)
+- [Community 298](Community_298.md) (41 shared connections)
+- [Community 32](Community_32.md) (34 shared connections)
+- [Community 292](Community_292.md) (13 shared connections)
+- [Community 289](Community_289.md) (12 shared connections)
+- [Community 18](Community_18.md) (11 shared connections)
 - [Community 77](Community_77.md) (9 shared connections)
-- [Community 18](Community_18.md) (9 shared connections)
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 447](Community_447.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 460](Community_460.md) (5 shared connections)
-- [Community 653](Community_653.md) (4 shared connections)
-- [Community 118](Community_118.md) (4 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 230](Community_230.md) (7 shared connections)
+- [Community 133](Community_133.md) (6 shared connections)
+- [Community 653](Community_653.md) (6 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
+- [Community 58](Community_58.md) (4 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 308 (58%)
-- INFERRED: 226 (42%)
+- EXTRACTED: 310 (56%)
+- INFERRED: 245 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

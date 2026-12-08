@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **case_disk_control_state()** (5 connections) — `tools/run_libretro.py`
-- **legacy()** (1 connections) — `tools/run_libretro.py`
-- **tray()** (1 connections) — `tools/run_libretro.py`
-- **Les états rétablissent le disque monté, le tiroir et la sélection en attente.** (1 connections) — `tools/run_libretro.py`
+- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

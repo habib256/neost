@@ -1,54 +1,58 @@
 # Community 247
 
-> 19 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **.activate()** (12 connections) — `src/core/Cpu68k.hpp`
-- **Machine::rollFrameInInstruction_()** (8 connections) — `src/core/Machine.cpp`
-- **Cpu68k::raiseHbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::raiseVbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **recomputePinNextDue()** (7 connections) — `src/core/Cpu68k.cpp`
-- **.armHblPinAt()** (6 connections) — `src/core/Cpu68k.hpp`
-- **pinsAtCycle()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.armVblPinAt()** (5 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::Cpu68k()** (5 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::updateIplNow()** (5 connections) — `src/core/Cpu68k.cpp`
-- **.resumeFromHost()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.translate()** (4 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::updateIpl()** (4 connections) — `src/core/Cpu68k.cpp`
-- **raiseWindowDefers()** (4 connections) — `src/core/Cpu68k.cpp`
-- **.initCore()** (3 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::initCore()** (3 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::reset()** (3 connections) — `src/core/Cpu68k.cpp`
-- **.onFiber()** (2 connections) — `src/core/EmuFiber.hpp`
-- **Bus** (2 connections)
+- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
+- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
+- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
+- **.serialize()** (13 connections) — `src/io/Scc.hpp`
+- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
+- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
+- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
+- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
+- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
+- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
+- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
+- **main()** (2 connections) — `tests/scc_auto_echo_logic.cpp`
+- **main()** (2 connections) — `tests/scc_break_status_logic.cpp`
+- **main()** (2 connections) — `tests/scc_eom_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_ext_status_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_parity_logic.cpp`
+- **Scheduler** (2 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 27](Community_27.md) (28 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 66](Community_66.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 276](Community_276.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 402](Community_402.md) (18 shared connections)
+- [Community 18](Community_18.md) (15 shared connections)
+- [Community 504](Community_504.md) (12 shared connections)
+- [Community 653](Community_653.md) (12 shared connections)
+- [Community 460](Community_460.md) (10 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
+- [Community 562](Community_562.md) (2 shared connections)
+- [Community 354](Community_354.md) (2 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_auto_echo_logic.cpp`
+- `tests/scc_break_status_logic.cpp`
+- `tests/scc_eom_reset_logic.cpp`
+- `tests/scc_ext_status_logic.cpp`
+- `tests/scc_rx_parity_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (79%)
-- INFERRED: 15 (21%)
+- EXTRACTED: 37 (34%)
+- INFERRED: 71 (66%)
 - AMBIGUOUS: 0 (0%)
 
 ---

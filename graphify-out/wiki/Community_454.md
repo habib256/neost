@@ -1,33 +1,39 @@
 # Community 454
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
-- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
-- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
-- **len** (1 connections) — `src/core/Cpu68k.cpp`
-- **pc** (1 connections) — `src/core/Cpu68k.cpp`
-- **pending** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
+- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **stb_image** (4 connections)
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
+- **StbImage.cpp** (1 connections) — `src/gui/StbImage.cpp`
 
 ## Relationships
 
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
+- `src/gui/StbImage.cpp`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 33 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

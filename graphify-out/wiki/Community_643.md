@@ -1,26 +1,30 @@
 # Community 643
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **NamedRange** (10 connections) — `src/core/HeatMapView.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **tag** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtParams.h`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

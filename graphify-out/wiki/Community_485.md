@@ -1,34 +1,35 @@
 # Community 485
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
+- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
+- **.rr()** (4 connections) — `tests/scc_serial_logic.cpp`
+- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
+- **.arm()** (3 connections) — `tests/scc_serial_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
 - **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **scheduler** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **output** (1 connections) — `tests/scc_serial_logic.cpp`
+- **scc** (1 connections) — `tests/scc_serial_logic.cpp`
+- **sched** (1 connections) — `tests/scc_serial_logic.cpp`
 
 ## Relationships
 
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
+- [Community 247](Community_247.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `tests/scc_serial_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

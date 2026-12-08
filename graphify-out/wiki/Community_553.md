@@ -1,37 +1,33 @@
 # Community 553
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
-- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
-- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **string** (2 connections)
-- **App** (2 connections)
-- **string** (1 connections)
+- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **.finish()** (5 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **vector** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtUi.cpp`
+- `tests/mfp_internal_loopback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (62%)
-- INFERRED: 8 (38%)
+- EXTRACTED: 10 (77%)
+- INFERRED: 3 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

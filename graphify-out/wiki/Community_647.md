@@ -1,26 +1,27 @@
 # Community 647
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **scc_auto_enables_logic.cpp** (4 connections) — `tests/scc_auto_enables_logic.cpp`
-- **testSccAutoEnables()** (3 connections) — `tests/scc_auto_enables_logic.cpp`
-- **main()** (2 connections) — `tests/scc_auto_enables_logic.cpp`
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **mapHovered** (1 connections) — `src/gui/App.hpp`
+- **popupOpen** (1 connections) — `src/gui/App.hpp`
+- **windowFocused** (1 connections) — `src/gui/App.hpp`
+- **windowHovered** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_auto_enables_logic.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

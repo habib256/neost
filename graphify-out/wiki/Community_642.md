@@ -1,26 +1,27 @@
 # Community 642
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **longName** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
+- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **HMIDIOUT** (1 connections)
+- **MIDIHDR** (1 connections)
+- **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **h** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **hdr** (1 connections) — `src/audio/MidiOutHost.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `src/audio/MidiOutHost.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

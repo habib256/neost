@@ -4,23 +4,23 @@
 
 ## Key Concepts
 
-- **** (5 connections) — `src/io/Ikbd.cpp`
-- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_TDRE** (1 connections) — `src/io/Ikbd.cpp`
+- **Source** (6 connections) — `src/core/Crossbar.hpp`
+- **Adc** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
+- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

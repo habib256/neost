@@ -1,55 +1,44 @@
 # Community 283
 
-> 21 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
-- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
-- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
-- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
-- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
-- **ILookInStreamPtr** (6 connections)
-- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
-- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
-- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
-- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
-- **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
-- **7z.h** (4 connections) — `extern/lzma/7z.h`
-- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
-- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzFolder** (2 connections)
-- **UInt32** (2 connections)
-- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzCoderInfo** (1 connections)
-- **CSzAr** (1 connections)
-- **EXTERN_C_BEGIN** (1 connections)
-- **IByteInPtr** (1 connections)
+- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
+- **.load()** (6 connections) — `tests/ikbd_response_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **vector** (2 connections)
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (18 shared connections)
-- [Community 538](Community_538.md) (9 shared connections)
-- [Community 223](Community_223.md) (5 shared connections)
-- [Community 305](Community_305.md) (4 shared connections)
-- [Community 285](Community_285.md) (3 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
-- [Community 159](Community_159.md) (2 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 653](Community_653.md) (6 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7z.h`
-- `extern/lzma/7zDec.c`
-- `extern/lzma/7zTypes.h`
-- `extern/lzma/Lzma2Dec.h`
-- `extern/lzma/LzmaDec.h`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 22 (69%)
+- INFERRED: 10 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

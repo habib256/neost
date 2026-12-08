@@ -1,10 +1,10 @@
 # Community 21
 
-> 106 nodes
+> 108 nodes
 
 ## Key Concepts
 
-- **Config** (126 connections) — `src/gui/AppConfig.hpp`
+- **Config** (128 connections) — `src/gui/AppConfig.hpp`
 - **array** (1 connections)
 - **time_t** (1 connections)
 - **acsi** (1 connections) — `src/gui/AppConfig.hpp`
@@ -29,15 +29,15 @@
 - **falconMonitor** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconNvram** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconOutput** (1 connections) — `src/gui/AppConfig.hpp`
-- *... and 81 more nodes in this community*
+- *... and 83 more nodes in this community*
 
 ## Relationships
 
 - [Community 373](Community_373.md) (9 shared connections)
 - [Community 288](Community_288.md) (4 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
 - [Community 136](Community_136.md) (1 shared connections)
@@ -49,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 124 (98%)
+- EXTRACTED: 126 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

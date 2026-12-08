@@ -1,67 +1,65 @@
 # Community 12
 
-> 152 nodes
+> 191 nodes
 
 ## Key Concepts
 
 - **Fdc** (319 connections) — `src/io/Fdc.hpp`
 - **Fdc::onFdcEvent()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.nowCyc()** (15 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
+- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
+- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
 - **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
-- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
 - **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
-- **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
-- **.nextSectorIDStx()** (8 connections) — `src/io/Fdc.hpp`
-- **Fdc::falconScsiDma()** (8 connections) — `src/io/Fdc.cpp`
-- **.bytesPerTrackStx()** (7 connections) — `src/io/Fdc.hpp`
-- **.densityFactor()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
-- **.emitSound()** (7 connections) — `src/io/Fdc.hpp`
-- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
-- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
-- **Fdc::cyclesPerRev()** (6 connections) — `src/io/Fdc.cpp`
-- **Fdc::indexCheckUpdate()** (6 connections) — `src/io/Fdc.cpp`
-- **.busToFdcCycles()** (5 connections) — `src/io/Fdc.hpp`
-- **.captureTurn()** (5 connections) — `src/io/Fdc.hpp`
-- **.cyclesPerRev()** (5 connections) — `src/io/Fdc.hpp`
-- **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
-- *... and 127 more nodes in this community*
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- *... and 166 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (77 shared connections)
-- [Community 38](Community_38.md) (74 shared connections)
-- [Community 467](Community_467.md) (34 shared connections)
-- [Community 114](Community_114.md) (22 shared connections)
-- [Community 191](Community_191.md) (11 shared connections)
-- [Community 136](Community_136.md) (8 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
-- [Community 103](Community_103.md) (7 shared connections)
-- [Community 621](Community_621.md) (6 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 564](Community_564.md) (6 shared connections)
-- [Community 460](Community_460.md) (5 shared connections)
+- [Community 23](Community_23.md) (122 shared connections)
+- [Community 653](Community_653.md) (35 shared connections)
+- [Community 114](Community_114.md) (27 shared connections)
+- [Community 117](Community_117.md) (15 shared connections)
+- [Community 496](Community_496.md) (10 shared connections)
+- [Community 71](Community_71.md) (10 shared connections)
+- [Community 42](Community_42.md) (9 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 95](Community_95.md) (6 shared connections)
+- [Community 103](Community_103.md) (6 shared connections)
+- [Community 460](Community_460.md) (6 shared connections)
+- [Community 167](Community_167.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `TODO.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
+- `src/core/Bus.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Scc.hpp`
+- `src/io/GemdosHd.cpp`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 405 (74%)
-- INFERRED: 143 (26%)
+- EXTRACTED: 558 (75%)
+- INFERRED: 183 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

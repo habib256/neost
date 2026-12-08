@@ -1,6 +1,6 @@
 # Community 204
 
-> 135 nodes
+> 139 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,7 @@
 - **probe_cart()** (15 connections) — `tools/run_falcon_ide.py`
 - **.finish()** (15 connections) — `tools/timing_extended.py`
 - **.long()** (15 connections) — `tools/timing_extended.py`
+- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
 - **run_tt_probes.py** (15 connections) — `tools/run_tt_probes.py`
 - **cartridge()** (14 connections) — `tools/make_tt_ram_probe.py`
 - **cartridge()** (14 connections) — `tools/make_tt_timing_probe.py`
@@ -28,21 +29,22 @@
 - **program()** (12 connections) — `tools/run_falcon040.py`
 - **program()** (12 connections) — `tools/run_tt_serial.py`
 - **build_clock()** (11 connections) — `tools/run_hwtst_loop.py`
-- **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
-- *... and 110 more nodes in this community*
+- *... and 114 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (25 shared connections)
-- [Community 186](Community_186.md) (21 shared connections)
+- [Community 186](Community_186.md) (22 shared connections)
 - [Community 233](Community_233.md) (20 shared connections)
+- [Community 20](Community_20.md) (19 shared connections)
 - [Community 3](Community_3.md) (13 shared connections)
+- [Community 54](Community_54.md) (12 shared connections)
+- [Community 36](Community_36.md) (10 shared connections)
 - [Community 46](Community_46.md) (9 shared connections)
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 76](Community_76.md) (6 shared connections)
-- [Community 646](Community_646.md) (6 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 26](Community_26.md) (7 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 628](Community_628.md) (2 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
 
 ## Source Files
 
@@ -63,8 +65,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 316 (74%)
-- INFERRED: 110 (26%)
+- EXTRACTED: 333 (75%)
+- INFERRED: 111 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

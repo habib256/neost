@@ -1,12 +1,14 @@
 # Community 632
 
-> 26 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **Cas tranchés — diagnostics de terrain** (29 connections) — `docs/CASE_STUDIES.md`
 - **.runFrame()** (18 connections) — `src/core/Machine.hpp`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **.iack()** (4 connections) — `src/io/Mfp.hpp`
+- **Démos Falcon et TT (2026-12-04)** (4 connections) — `docs/CASE_STUDIES.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
 - **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
 - **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
@@ -26,36 +28,35 @@
 - **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv : flash après Espace en STF (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv : ligne suivante invalidée** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 1 more nodes in this community*
+- **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 37](Community_37.md) (2 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
 - [Community 85](Community_85.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
 - [Community 118](Community_118.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
 - `src/core/Machine.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (49%)
-- INFERRED: 31 (51%)
+- EXTRACTED: 32 (48%)
+- INFERRED: 35 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

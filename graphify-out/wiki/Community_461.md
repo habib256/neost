@@ -1,36 +1,43 @@
 # Community 461
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **.insert()** (16 connections) — `src/io/CdRom.hpp`
+- **.serializeIdentity()** (6 connections) — `src/io/CdRom.hpp`
+- **.isOpen()** (6 connections) — `src/io/CdImage.hpp`
+- **.path()** (5 connections) — `src/io/CdImage.hpp`
+- **CdRom::imageFingerprint()** (5 connections) — `src/io/CdRom.cpp`
+- **.path()** (5 connections) — `src/io/CdRom.hpp`
+- **.swap()** (4 connections) — `src/io/CdImage.hpp`
+- **.totalBytes()** (3 connections) — `src/io/CdImage.hpp`
+- **StateArchive** (2 connections)
+- **function** (1 connections)
+- **string** (1 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 131](Community_131.md) (8 shared connections)
+- [Community 113](Community_113.md) (7 shared connections)
+- [Community 53](Community_53.md) (6 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_mono_logic.cpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.cpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 18 (42%)
+- INFERRED: 25 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,54 +1,55 @@
 # Community 550
 
-> 163 nodes
+> 176 nodes
 
 ## Key Concepts
 
-- **string** (141 connections)
-- **cstdint** (138 connections)
-- **AppLoop.cpp** (108 connections) — `src/gui/AppLoop.cpp`
+- **string** (143 connections)
+- **cstdint** (140 connections)
+- **selftest_logic.cpp** (121 connections) — `tests/selftest_logic.cpp`
+- **AppLoop.cpp** (109 connections) — `src/gui/AppLoop.cpp`
 - **App.cpp** (71 connections) — `src/gui/App.cpp`
-- **AppInit.cpp** (64 connections) — `src/gui/AppInit.cpp`
-- **App.hpp** (52 connections) — `src/gui/App.hpp`
-- **HeatMapView.hpp** (50 connections) — `src/core/HeatMapView.hpp`
+- **main_headless.cpp** (70 connections) — `src/headless/main_headless.cpp`
+- **AppInit.cpp** (65 connections) — `src/gui/AppInit.cpp`
+- **App.hpp** (53 connections) — `src/gui/App.hpp`
+- **cmath** (42 connections)
 - **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
 - **cstddef** (32 connections)
 - **DebugWindows.cpp** (31 connections) — `src/gui/DebugWindows.cpp`
-- **array** (31 connections)
 - **ConfigWindow.cpp** (29 connections) — `src/gui/ConfigWindow.cpp`
-- **utility** (28 connections)
+- **chrono** (28 connections)
+- **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
 - **MidiEndpoint.hpp** (26 connections) — `src/audio/MidiEndpoint.hpp`
 - **cctype** (26 connections)
+- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
+- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
 - **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
-- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
-- **HeatMapWindowState.hpp** (22 connections) — `src/gui/HeatMapWindowState.hpp`
 - **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
-- **AppConfig.hpp** (20 connections) — `src/gui/AppConfig.hpp`
+- **AppConfig.hpp** (21 connections) — `src/gui/AppConfig.hpp`
+- **imgui** (20 connections)
 - **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
-- **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
 - **GemdosHd.hpp** (19 connections) — `src/io/GemdosHd.hpp`
-- **MidiOutHost.hpp** (19 connections) — `src/audio/MidiOutHost.hpp`
-- **imgui** (19 connections)
-- *... and 138 more nodes in this community*
+- *... and 151 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (204 shared connections)
-- [Community 701](Community_701.md) (85 shared connections)
-- [Community 136](Community_136.md) (81 shared connections)
-- [Community 47](Community_47.md) (48 shared connections)
-- [Community 18](Community_18.md) (26 shared connections)
-- [Community 177](Community_177.md) (22 shared connections)
-- [Community 100](Community_100.md) (19 shared connections)
-- [Community 447](Community_447.md) (18 shared connections)
+- [Community 460](Community_460.md) (246 shared connections)
+- [Community 701](Community_701.md) (82 shared connections)
+- [Community 136](Community_136.md) (73 shared connections)
+- [Community 100](Community_100.md) (45 shared connections)
+- [Community 18](Community_18.md) (43 shared connections)
+- [Community 42](Community_42.md) (23 shared connections)
+- [Community 300](Community_300.md) (20 shared connections)
+- [Community 47](Community_47.md) (20 shared connections)
+- [Community 121](Community_121.md) (19 shared connections)
 - [Community 496](Community_496.md) (18 shared connections)
-- [Community 121](Community_121.md) (17 shared connections)
-- [Community 1](Community_1.md) (17 shared connections)
-- [Community 300](Community_300.md) (17 shared connections)
+- [Community 58](Community_58.md) (16 shared connections)
+- [Community 1](Community_1.md) (16 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDebugger.h`
+- `CHANGELOG.md`
+- `src/BuildInfo.hpp`
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
 - `src/audio/Audio.cpp`
@@ -67,12 +68,11 @@
 - `src/core/BitmapView.hpp`
 - `src/core/CartDevice.hpp`
 - `src/core/DebugReport.hpp`
-- `src/core/Framing.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1586 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 1728 (100%)
+- INFERRED: 7 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,44 @@
 # Community 195
 
-> 13 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **Track** (21 connections) — `src/io/CdImage.hpp`
+- **Mode** (5 connections) — `src/io/CdImage.hpp`
+- **.rawStored()** (3 connections) — `src/io/CdImage.hpp`
+- **Audio** (1 connections) — `src/io/CdImage.hpp`
+- **Mode1** (1 connections) — `src/io/CdImage.hpp`
+- **Mode2** (1 connections) — `src/io/CdImage.hpp`
+- **bigEndianAudio** (1 connections) — `src/io/CdImage.hpp`
+- **control** (1 connections) — `src/io/CdImage.hpp`
+- **end** (1 connections) — `src/io/CdImage.hpp`
+- **fileLba** (1 connections) — `src/io/CdImage.hpp`
+- **fileOffset** (1 connections) — `src/io/CdImage.hpp`
+- **fileSectors** (1 connections) — `src/io/CdImage.hpp`
+- **indexes** (1 connections) — `src/io/CdImage.hpp`
+- **isrc** (1 connections) — `src/io/CdImage.hpp`
+- **mode** (1 connections) — `src/io/CdImage.hpp`
+- **number** (1 connections) — `src/io/CdImage.hpp`
+- **region** (1 connections) — `src/io/CdImage.hpp`
+- **sectorSize** (1 connections) — `src/io/CdImage.hpp`
+- **session** (1 connections) — `src/io/CdImage.hpp`
+- **start** (1 connections) — `src/io/CdImage.hpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (6 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 622](Community_622.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 614](Community_614.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 131](Community_131.md) (5 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/io/CdImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 26 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

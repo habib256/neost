@@ -65,9 +65,9 @@
 - MachineType `EXTRACTED`
 - .serializeState() `INFERRED`
 - testTosImageLoad() `INFERRED`
+- .reset() `INFERRED`
 - Fpu `EXTRACTED`
 - StePads `EXTRACTED`
-- .reset() `INFERRED`
 - .hardReset() `INFERRED`
 - TtRtc `EXTRACTED`
 - .reconfigure() `INFERRED`
