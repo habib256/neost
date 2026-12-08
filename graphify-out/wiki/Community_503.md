@@ -1,73 +1,67 @@
 # Community 503
 
-> 72 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **consumeMediaRequests()** (49 connections) — `src/gui/AppLoop.cpp`
 - **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
-- **string** (12 connections)
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **consumeStorageRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
+- **.reset()** (14 connections) — `src/core/Blitter.hpp`
+- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
+- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.setBlitterLine()** (10 connections) — `src/io/Mfp.hpp`
 - **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
-- **string** (9 connections)
-- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
-- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.replaceAcsiImage()** (7 connections) — `src/io/Fdc.hpp`
-- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
-- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
-- *... and 47 more nodes in this community*
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
+- **Bus** (4 connections)
+- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
+- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
+- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
+- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
+- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
+- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
+- **array** (1 connections)
+- **Ncr5380** (1 connections)
+- **count_** (1 connections) — `src/io/TtScsi.hpp`
+- **dmaControl_** (1 connections) — `src/io/TtScsi.hpp`
+- **pointer_** (1 connections) — `src/io/TtScsi.hpp`
+- **residue_** (1 connections) — `src/io/TtScsi.hpp`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (25 shared connections)
-- [Community 10](Community_10.md) (23 shared connections)
-- [Community 214](Community_214.md) (18 shared connections)
-- [Community 64](Community_64.md) (17 shared connections)
-- [Community 172](Community_172.md) (14 shared connections)
-- [Community 550](Community_550.md) (11 shared connections)
-- [Community 548](Community_548.md) (11 shared connections)
-- [Community 103](Community_103.md) (10 shared connections)
-- [Community 12](Community_12.md) (9 shared connections)
-- [Community 93](Community_93.md) (8 shared connections)
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 496](Community_496.md) (7 shared connections)
+- [Community 214](Community_214.md) (10 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 37](Community_37.md) (9 shared connections)
+- [Community 553](Community_553.md) (8 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `src/core/Blitter.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/DebugReport.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/Mfp.hpp`
 - `src/io/TtScsi.cpp`
 - `src/io/TtScsi.hpp`
-- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 144 (43%)
-- INFERRED: 190 (57%)
+- EXTRACTED: 53 (42%)
+- INFERRED: 72 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

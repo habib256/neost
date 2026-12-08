@@ -1,25 +1,30 @@
 # Community 571
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/selftest_scc.cpp`
-- **.equal()** (1 connections) — `tests/selftest_scc.cpp`
-- **failed** (1 connections) — `tests/selftest_scc.cpp`
-- **passed** (1 connections) — `tests/selftest_scc.cpp`
+- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
+- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau.** (1 connections) — `tools/run_libretro.py`
+- **Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et…** (1 connections) — `tools/run_libretro.py`
+- **Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM —…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_scc.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

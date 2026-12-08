@@ -4,26 +4,27 @@
 
 ## Key Concepts
 
-- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
-- **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_DRAGONNELS** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_FROGGIES** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_IGNORE** (1 connections) — `src/io/Ikbd.hpp`
-- **CW_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

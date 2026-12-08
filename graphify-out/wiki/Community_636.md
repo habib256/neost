@@ -1,61 +1,66 @@
 # Community 636
 
-> 26 nodes
+> 36 nodes
 
 ## Key Concepts
 
 - **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
 - **Machine** (15 connections)
-- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
 - **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
+- **.inserted()** (9 connections) — `src/io/Fdc.hpp`
+- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
+- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
 - **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **.motorOn()** (5 connections) — `src/io/Fdc.hpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **bootPhase()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **floppyHasFile()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
+- **Cœur libretro** (5 connections) — `TODO.md`
 - **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **ttNvramAttach()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **Coût des accès du blitter après entraînement PGO** (3 connections) — `docs/LIBRETRO.md`
-- **presentMidi()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **Coût du chemin courant de synchronisation** (2 connections) — `docs/LIBRETRO.md`
-- **Idle** (1 connections) — `src/io/Fdc.hpp`
-- **Motor** (1 connections) — `src/io/Fdc.hpp`
-- **Read** (1 connections) — `src/io/Fdc.hpp`
-- **Write** (1 connections) — `src/io/Fdc.hpp`
-- **Jeu actif sur STE** (1 connections) — `docs/LIBRETRO.md`
-- **Mesure avec réglages rapprochés (2026-12-07)** (1 connections) — `docs/LIBRETRO.md`
-- *... and 1 more nodes in this community*
+- **string** (4 connections)
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 649](Community_649.md) (18 shared connections)
-- [Community 496](Community_496.md) (16 shared connections)
-- [Community 91](Community_91.md) (5 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 196](Community_196.md) (4 shared connections)
-- [Community 154](Community_154.md) (4 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
+- [Community 649](Community_649.md) (23 shared connections)
+- [Community 496](Community_496.md) (14 shared connections)
+- [Community 91](Community_91.md) (6 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 38](Community_38.md) (6 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 138](Community_138.md) (4 shared connections)
 - [Community 12](Community_12.md) (3 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 395](Community_395.md) (1 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `TODO.md`
 - `docs/LIBRETRO.md`
+- `src/android/AndroidMenu.cpp`
+- `src/core/Machine.hpp`
 - `src/io/Fdc.hpp`
+- `src/io/MediaScan.cpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (73%)
-- INFERRED: 28 (27%)
+- EXTRACTED: 93 (61%)
+- INFERRED: 60 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 300
 
-> 41 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -23,28 +23,28 @@
 - **vector** (5 connections)
 - **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (5 connections) — `CHANGELOG.md`
 - **.closeDestinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
 - **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
 - **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
 - **vector** (2 connections)
 - **size_t** (2 connections)
 - **uintptr_t** (2 connections)
-- **string** (1 connections)
-- *... and 16 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
 - [Community 550](Community_550.md) (15 shared connections)
-- [Community 42](Community_42.md) (6 shared connections)
-- [Community 653](Community_653.md) (4 shared connections)
+- [Community 42](Community_42.md) (8 shared connections)
 - [Community 372](Community_372.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 220](Community_220.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 - [Community 62](Community_62.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,13 +52,14 @@
 - `docs/EXTENSIONS.md`
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiEndpoint.hpp`
+- `src/audio/MidiOutHost.cpp`
 - `src/audio/MidiOutHost.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (79%)
-- INFERRED: 22 (21%)
+- EXTRACTED: 88 (80%)
+- INFERRED: 22 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

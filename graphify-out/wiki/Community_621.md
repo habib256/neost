@@ -1,31 +1,26 @@
 # Community 621
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **midi_irq_timing_logic.cpp** (7 connections) — `tests/midi_irq_timing_logic.cpp`
-- **Checks** (4 connections) — `tests/midi_irq_timing_logic.cpp`
-- **testMidiIrqTiming()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **main()** (2 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **count** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **failures** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/midi_irq_timing_logic.cpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,35 +1,37 @@
 # Community 422
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **GlScreen** (9 connections) — `src/gui/StScreenView.hpp`
-- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
-- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.init()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
-- **GLuint** (2 connections)
-- **h** (1 connections) — `src/gui/StScreenView.hpp`
-- **tex** (1 connections) — `src/gui/StScreenView.hpp`
-- **w** (1 connections) — `src/gui/StScreenView.hpp`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.hpp`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

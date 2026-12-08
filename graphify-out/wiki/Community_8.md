@@ -1,73 +1,69 @@
 # Community 8
 
-> 52 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
-- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
-- **.fifoRefill()** (9 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (8 connections) — `src/core/DmaSound.hpp`
-- **.setScheduler()** (8 connections) — `src/core/DmaSound.hpp`
-- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
-- **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
-- **.resbReset()** (7 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (7 connections) — `src/core/DmaSound.hpp`
-- **.Rig()** (7 connections) — `tests/dmasound_mono_logic.cpp`
-- **DmaSound::onFetchEvent()** (7 connections) — `src/core/DmaSound.cpp`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.startNewFrame()** (6 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
-- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **.onHbl()** (5 connections) — `src/core/DmaSound.hpp`
-- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
-- **.Rig()** (5 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
-- *... and 27 more nodes in this community*
+- **.write8()** (19 connections) — `src/core/Shifter.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **Vidéo (Shifter)** (16 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.videoCounter()** (10 connections) — `src/core/Shifter.hpp`
+- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
+- **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
+- **2. Vidéo (GLUE, MMU, Shifter) — `Shifter.cpp`, `VideoGlue.cpp`, `VideoCounter.cpp` ↔ `video.c`, `spec512.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.updateGlueRes()** (7 connections) — `src/core/Shifter.hpp`
+- **Shifter::writeVideoCounterByte()** (7 connections) — `src/core/VideoCounter.cpp`
+- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
+- **.recordSyncWrite()** (6 connections) — `src/core/Shifter.hpp`
+- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
+- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
+- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.beamPos()** (4 connections) — `src/core/Shifter.hpp`
+- **.commitScanline()** (4 connections) — `src/core/Shifter.hpp`
+- **.renderGlueFrame()** (4 connections) — `src/core/Shifter.hpp`
+- **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::beforeTtPaletteChange()** (4 connections) — `src/core/Shifter.cpp`
+- **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
+- **.beamLineActive()** (3 connections) — `src/core/Shifter.hpp`
+- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (25 shared connections)
-- [Community 67](Community_67.md) (12 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 28](Community_28.md) (7 shared connections)
-- [Community 627](Community_627.md) (6 shared connections)
-- [Community 87](Community_87.md) (5 shared connections)
-- [Community 243](Community_243.md) (4 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 318](Community_318.md) (3 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
+- [Community 5](Community_5.md) (18 shared connections)
+- [Community 70](Community_70.md) (13 shared connections)
+- [Community 138](Community_138.md) (8 shared connections)
+- [Community 87](Community_87.md) (8 shared connections)
+- [Community 396](Community_396.md) (7 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 542](Community_542.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 154](Community_154.md) (3 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CASE_STUDIES.md`
+- `docs/CLOSURE_CHANTIER.md`
 - `docs/CYCLE_ACCURACY.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
-- `docs/STCPU_BENCH.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
-- `src/core/YM2149.hpp`
-- `tests/dmasound_microwire_timing_logic.cpp`
-- `tests/dmasound_mono_logic.cpp`
-- `tests/selftest_logic.cpp`
-- `tests/tt_dmasound_clock_logic.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (43%)
-- INFERRED: 111 (57%)
+- EXTRACTED: 60 (39%)
+- INFERRED: 95 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,78 +1,78 @@
 # Community 293
 
-> 96 nodes
+> 61 nodes
 
 ## Key Concepts
 
 - **Machine.hpp** (99 connections) — `src/core/Machine.hpp`
-- **filesystem** (84 connections)
 - **memory** (55 connections)
 - **fstream** (51 connections)
-- **HeatMapView.hpp** (50 connections) — `src/core/HeatMapView.hpp`
-- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
-- **HeatMapWindowState.hpp** (22 connections) — `src/gui/HeatMapWindowState.hpp`
-- **iterator** (19 connections)
 - **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
-- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
 - **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
-- **Crossbar.hpp** (14 connections) — `src/core/Crossbar.hpp`
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
+- **FalconIde.hpp** (16 connections) — `src/io/FalconIde.hpp`
 - **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
 - **Dsp56001.hpp** (13 connections) — `src/io/Dsp56001.hpp`
-- **HeatMap.hpp** (13 connections) — `src/core/HeatMap.hpp`
-- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
 - **tt_scsi_dmac_logic.cpp** (12 connections) — `tests/tt_scsi_dmac_logic.cpp`
 - **gemdos_names_logic.cpp** (12 connections) — `tests/gemdos_names_logic.cpp`
 - **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 - **tt_scsi_target_logic.cpp** (11 connections) — `tests/tt_scsi_target_logic.cpp`
-- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
 - **gemdos_snapshot_logic.cpp** (10 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **cpu_glue_logic.cpp** (10 connections) — `tests/cpu_glue_logic.cpp`
+- **cpu_stop_irq_logic.cpp** (10 connections) — `tests/cpu_stop_irq_logic.cpp`
 - **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- *... and 71 more nodes in this community*
+- **machine_fdc_media_vbl_logic.cpp** (9 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **mmu_logic.cpp** (8 connections) — `tests/mmu_logic.cpp`
+- **tt_audio_level_logic.cpp** (8 connections) — `tests/tt_audio_level_logic.cpp`
+- **state_refusal_logic.cpp** (8 connections) — `tests/state_refusal_logic.cpp`
+- **falcon_nvram_logic.cpp** (6 connections) — `tests/falcon_nvram_logic.cpp`
+- **desktop_mouse_logic.cpp** (6 connections) — `tests/desktop_mouse_logic.cpp`
+- **ikbd_clock_rate_logic.cpp** (6 connections) — `tests/ikbd_clock_rate_logic.cpp`
+- **machine_scc_logic.cpp** (6 connections) — `tests/machine_scc_logic.cpp`
+- **machine_mfp_tx_logic.cpp** (6 connections) — `tests/machine_mfp_tx_logic.cpp`
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (130 shared connections)
-- [Community 550](Community_550.md) (108 shared connections)
-- [Community 653](Community_653.md) (22 shared connections)
-- [Community 399](Community_399.md) (15 shared connections)
-- [Community 82](Community_82.md) (10 shared connections)
-- [Community 47](Community_47.md) (9 shared connections)
-- [Community 71](Community_71.md) (7 shared connections)
-- [Community 185](Community_185.md) (7 shared connections)
-- [Community 542](Community_542.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 649](Community_649.md) (6 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
+- [Community 553](Community_553.md) (64 shared connections)
+- [Community 550](Community_550.md) (62 shared connections)
+- [Community 51](Community_51.md) (52 shared connections)
+- [Community 627](Community_627.md) (19 shared connections)
+- [Community 542](Community_542.md) (8 shared connections)
+- [Community 230](Community_230.md) (6 shared connections)
+- [Community 150](Community_150.md) (6 shared connections)
+- [Community 399](Community_399.md) (5 shared connections)
+- [Community 180](Community_180.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 649](Community_649.md) (3 shared connections)
+- [Community 171](Community_171.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
-- `src/core/HeatMap.hpp`
-- `src/core/HeatMapView.hpp`
-- `src/core/HeatSession.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/gui/HeatMapWindowState.hpp`
 - `src/io/Dsp56001.hpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Disasm.cpp`
-- `src/util/ImageKey.hpp`
+- `src/io/FalconIde.hpp`
 - `tests/blitter_reset_instruction_logic.cpp`
 - `tests/cdrom_logic.cpp`
+- `tests/cpu_glue_logic.cpp`
+- `tests/cpu_stop_irq_logic.cpp`
 - `tests/desktop_mouse_logic.cpp`
 - `tests/falcon_ide_logic.cpp`
+- `tests/falcon_nvram_logic.cpp`
 - `tests/falcon_scsi_logic.cpp`
 - `tests/gemdos_drive_mapping_logic.cpp`
 - `tests/gemdos_names_logic.cpp`
 - `tests/gemdos_snapshot_logic.cpp`
-- `tests/hog_rig.hpp`
+- `tests/ikbd_clock_rate_logic.cpp`
+- `tests/ikbd_monitor_machine_logic.cpp`
+- `tests/machine_fdc_media_vbl_logic.cpp`
+- `tests/machine_mfp_tx_logic.cpp`
+- `tests/machine_scc_logic.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 678 (99%)
-- INFERRED: 7 (1%)
+- EXTRACTED: 410 (98%)
+- INFERRED: 7 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,28 @@
 # Community 574
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **cpu_stop_irq_logic.cpp** (10 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **Result** (5 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **runProbe()** (4 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **probeRom()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **testCpuStopIrq()** (3 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **array** (1 connections)
-- **vector** (1 connections)
-- **data** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
-- **halted** (1 connections) — `tests/cpu_stop_irq_logic.cpp`
+- **Relevés du port sur le commit de code `ea55549d`** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Doubles fautes déjà présentes dans les deux cœurs** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Débit sur le poste macOS arm64** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Parcours Pacemaker sur STE** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Retours d'exception dans la collection** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Verdict du comparatif avec le parent** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 282](Community_282.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_stop_irq_logic.cpp`
+- `docs/MIGRATION_MOIRA_070.md`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

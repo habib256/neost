@@ -1,19 +1,20 @@
 # Community 87
 
-> 146 nodes
+> 127 nodes
 
 ## Key Concepts
 
-- **appInit()** (80 connections) — `src/gui/AppInit.cpp`
 - **MachineType** (79 connections) — `src/core/MachineType.hpp`
+- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
 - **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
 - **MachineType.hpp** (48 connections) — `src/core/MachineType.hpp`
-- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
+- **machineHas68030()** (45 connections) — `src/core/MachineType.hpp`
+- **drawConfigWindow()** (43 connections) — `src/gui/ConfigWindow.cpp`
+- **machineIsSte()** (26 connections) — `src/core/MachineType.hpp`
 - **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
-- **string** (18 connections)
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
 - **machineName()** (16 connections) — `src/core/MachineType.hpp`
 - **parseRamBytes()** (16 connections) — `src/core/MachineType.hpp`
-- **resolveData()** (16 connections) — `src/gui/App.cpp`
 - **.adjustMachineForTos()** (15 connections) — `src/core/Machine.hpp`
 - **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
 - **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
@@ -22,29 +23,28 @@
 - **main()** (14 connections) — `src/web/main_web.cpp`
 - **TosInfo** (13 connections) — `src/core/TosChoice.hpp`
 - **.resolveQuartz()** (12 connections) — `src/core/Machine.hpp`
-- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
 - **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
 - **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **.setClocks()** (11 connections) — `src/core/Machine.hpp`
 - **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **ramLabel()** (11 connections) — `src/core/MachineType.hpp`
-- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
-- **.parseCore()** (10 connections) — `src/core/Cpu68k.hpp`
-- *... and 121 more nodes in this community*
+- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- *... and 102 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (46 shared connections)
-- [Community 14](Community_14.md) (41 shared connections)
-- [Community 214](Community_214.md) (34 shared connections)
-- [Community 550](Community_550.md) (30 shared connections)
-- [Community 503](Community_503.md) (25 shared connections)
-- [Community 496](Community_496.md) (22 shared connections)
-- [Community 27](Community_27.md) (20 shared connections)
-- [Community 71](Community_71.md) (16 shared connections)
-- [Community 93](Community_93.md) (15 shared connections)
-- [Community 175](Community_175.md) (14 shared connections)
-- [Community 6](Community_6.md) (13 shared connections)
-- [Community 464](Community_464.md) (12 shared connections)
+- [Community 214](Community_214.md) (77 shared connections)
+- [Community 10](Community_10.md) (52 shared connections)
+- [Community 496](Community_496.md) (28 shared connections)
+- [Community 23](Community_23.md) (20 shared connections)
+- [Community 14](Community_14.md) (19 shared connections)
+- [Community 550](Community_550.md) (17 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Community 6](Community_6.md) (16 shared connections)
+- [Community 653](Community_653.md) (16 shared connections)
+- [Community 71](Community_71.md) (14 shared connections)
+- [Community 553](Community_553.md) (13 shared connections)
+- [Community 296](Community_296.md) (11 shared connections)
 
 ## Source Files
 
@@ -53,12 +53,12 @@
 - `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
 - `docs/TT_BRINGUP.md`
-- `src/android/main_android.cpp`
-- `src/audio/Audio.hpp`
+- `src/audio/MidiOutHost.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
@@ -66,13 +66,13 @@
 - `src/core/TosChoice.cpp`
 - `src/core/TosChoice.hpp`
 - `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/MachineSummary.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 394 (50%)
-- INFERRED: 397 (50%)
+- EXTRACTED: 367 (46%)
+- INFERRED: 426 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

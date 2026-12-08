@@ -1,6 +1,6 @@
 # Community 115
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
 - **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
 - **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
+- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
@@ -38,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 37 (90%)
-- INFERRED: 4 (10%)
+- EXTRACTED: 37 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

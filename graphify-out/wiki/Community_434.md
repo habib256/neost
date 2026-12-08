@@ -1,32 +1,35 @@
 # Community 434
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **MapKey** (7 connections) — `src/core/HeatMapView.hpp`
-- **mapKeyForChar()** (4 connections) — `src/core/HeatMapView.cpp`
-- **Clear** (1 connections) — `src/core/HeatMapView.hpp`
-- **GoTo** (1 connections) — `src/core/HeatMapView.hpp`
-- **None** (1 connections) — `src/core/HeatMapView.hpp`
-- **ZoomIn** (1 connections) — `src/core/HeatMapView.hpp`
-- **ZoomOut** (1 connections) — `src/core/HeatMapView.hpp`
+- **WatchSpec.hpp** (12 connections) — `src/core/WatchSpec.hpp`
+- **Spec** (6 connections) — `src/core/WatchSpec.hpp`
+- **parse()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseHex()** (4 connections) — `src/core/WatchSpec.hpp`
+- **parseAddressOrSymbol()** (3 connections) — `src/core/WatchSpec.hpp`
+- **string_view** (3 connections)
+- **kindText()** (1 connections) — `src/core/WatchSpec.hpp`
+- **hi** (1 connections) — `src/core/WatchSpec.hpp`
+- **kind** (1 connections) — `src/core/WatchSpec.hpp`
+- **lo** (1 connections) — `src/core/WatchSpec.hpp`
+- **range** (1 connections) — `src/core/WatchSpec.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 315](Community_315.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/core/WatchSpec.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (80%)
-- INFERRED: 2 (20%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,27 @@
 # Community 604
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
-- **percent** (1 connections) — `src/libretro/libretro.h`
-- **seconds** (1 connections) — `src/libretro/libretro.h`
-- **state** (1 connections) — `src/libretro/libretro.h`
+- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
+- **AudioIn** (1 connections) — `src/core/Machine.hpp`
+- **Line** (1 connections) — `src/core/Machine.hpp`
+- **Mic** (1 connections) — `src/core/Machine.hpp`
+- **Off** (1 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

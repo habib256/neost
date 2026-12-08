@@ -1,9 +1,10 @@
 # Community 285
 
-> 32 nodes
+> 38 nodes
 
 ## Key Concepts
 
+- **ISzAllocPtr** (33 connections) — `extern/lzma/7zTypes.h`
 - **7zArcIn.c** (27 connections) — `extern/lzma/7zArcIn.c`
 - **CSzData** (12 connections)
 - **ReadBitUi32s()** (9 connections) — `extern/lzma/7zArcIn.c`
@@ -22,35 +23,36 @@
 - **SzArEx_Init()** (5 connections) — `extern/lzma/7zArcIn.c`
 - **WaitId()** (5 connections) — `extern/lzma/7zArcIn.c`
 - **Z7_NO_INLINE** (5 connections)
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
 - **SkipBitUi32s()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **SkipNumbers()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **SzAr_Init()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **SzBitUi32s_Alloc()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **SzBitUi64s_Free()** (4 connections) — `extern/lzma/7zArcIn.c`
-- **CSzBitUi32s** (4 connections)
-- **CountDefinedBits()** (3 connections) — `extern/lzma/7zArcIn.c`
-- *... and 7 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (13 shared connections)
-- [Community 538](Community_538.md) (8 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
+- [Community 349](Community_349.md) (15 shared connections)
+- [Community 538](Community_538.md) (10 shared connections)
+- [Community 223](Community_223.md) (6 shared connections)
+- [Community 159](Community_159.md) (4 shared connections)
+- [Community 531](Community_531.md) (4 shared connections)
+- [Community 305](Community_305.md) (3 shared connections)
 - [Community 376](Community_376.md) (2 shared connections)
-- [Community 159](Community_159.md) (2 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
-- [Community 477](Community_477.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/lzma/7zArcIn.c`
-- `src/util/Archive.cpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
+- `extern/lzma/7zTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 135 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

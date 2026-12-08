@@ -1,48 +1,41 @@
 # Community 304
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
-- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
-- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
-- **Bus** (4 connections)
-- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
-- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
+- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
+- **main()** (6 connections) — `tools/run_bus030_bench.py`
+- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **bus030_prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
+- **run()** (3 connections) — `tools/run_bus030_bench.py`
+- **w()** (3 connections) — `tools/run_bus030_bench.py`
+- **machines()** (2 connections) — `tools/run_bus030_bench.py`
+- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
+- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
+- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
+- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (9 shared connections)
-- [Community 503](Community_503.md) (6 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 185](Community_185.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 243](Community_243.md) (2 shared connections)
-- [Community 124](Community_124.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/TtRtc.cpp`
-- `src/io/TtScsi.hpp`
+- `tools/run_bus030_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (45%)
-- INFERRED: 30 (55%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

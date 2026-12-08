@@ -1,59 +1,60 @@
 # Community 44
 
-> 35 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
-- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
-- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
-- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
-- **function** (5 connections)
-- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
-- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
-- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
-- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
-- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
-- **Callback** (2 connections)
-- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
-- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
-- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
-- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
-- **array** (1 connections)
-- **armed_** (1 connections) — `src/core/Scheduler.hpp`
-- **cb_** (1 connections) — `src/core/Scheduler.hpp`
-- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
-- **dispatchDepth_** (1 connections) — `src/core/Scheduler.hpp`
-- **dispatchEnd_** (1 connections) — `src/core/Scheduler.hpp`
-- **due_** (1 connections) — `src/core/Scheduler.hpp`
-- **FALCON_SOURCE_END** (1 connections) — `src/core/Scheduler.hpp`
-- **kInactive** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 10 more nodes in this community*
+- **write_floppy()** (39 connections) — `tools/run_libretro.py`
+- **iso_image()** (15 connections) — `tools/run_cdrom.py`
+- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
+- **setup()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
+- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
+- **frames_to_title()** (3 connections) — `tools/run_libretro.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 627](Community_627.md) (15 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 243](Community_243.md) (5 shared connections)
-- [Community 37](Community_37.md) (3 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 646](Community_646.md) (39 shared connections)
+- [Community 24](Community_24.md) (17 shared connections)
+- [Community 204](Community_204.md) (10 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 69](Community_69.md) (4 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 149](Community_149.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Scheduler.hpp`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (87%)
-- INFERRED: 11 (13%)
+- EXTRACTED: 156 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

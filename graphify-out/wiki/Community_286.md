@@ -1,6 +1,6 @@
 # Community 286
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **Carte mémoire et expiration du bus** (3 connections) — `docs/TT_BRINGUP.md`
 - **Interruptions et horloge** (3 connections) — `docs/TT_BRINGUP.md`
 - **Amorçage avec EmuTOS** (2 connections) — `docs/TT_BRINGUP.md`
+- **Relevé d’amorçage** (2 connections) — `docs/TT_BRINGUP.md`
 - **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
 - **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
@@ -33,9 +34,9 @@
 
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 87](Community_87.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 503](Community_503.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
 - [Community 627](Community_627.md) (1 shared connections)
 
@@ -45,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

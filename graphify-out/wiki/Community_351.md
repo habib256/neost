@@ -1,35 +1,38 @@
 # Community 351
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **path** (2 connections)
-- **tsf** (2 connections)
-- **GmSynth::GmSynth()** (1 connections) — `src/audio/GmSynth.cpp`
-- **vector** (1 connections)
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (9 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

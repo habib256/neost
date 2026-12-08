@@ -1,55 +1,63 @@
 # Community 81
 
-> 38 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **HotList** (21 connections) — `src/core/HeatMapView.hpp`
-- **NavHistory** (16 connections) — `src/core/HeatMapView.hpp`
-- **NavSpot** (12 connections) — `src/core/HeatMapView.hpp`
-- **HotCell** (9 connections) — `src/core/HeatMapView.hpp`
-- **.top()** (5 connections) — `src/core/HeatMapView.hpp`
-- **.back()** (4 connections) — `src/core/HeatMapView.hpp`
-- **.forward()** (4 connections) — `src/core/HeatMapView.hpp`
-- **.jumped()** (4 connections) — `src/core/HeatMapView.hpp`
-- **size_t** (4 connections)
-- **.pagesScanned()** (3 connections) — `src/core/HeatMapView.hpp`
-- **.backSize()** (3 connections) — `src/core/HeatMapView.hpp`
-- **.clear()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hotterThan()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.passes()** (2 connections) — `src/core/HeatMapView.hpp`
-- **HotList::restart()** (2 connections) — `src/core/HeatMapView.cpp`
-- **.canBack()** (2 connections) — `src/core/HeatMapView.hpp`
-- **.canForward()** (2 connections) — `src/core/HeatMapView.hpp`
-- **.restart()** (1 connections) — `src/core/HeatMapView.hpp`
-- **.HotList()** (1 connections) — `src/core/HeatMapView.hpp`
-- **.NavHistory()** (1 connections) — `src/core/HeatMapView.hpp`
-- **cell** (1 connections) — `src/core/HeatMapView.hpp`
-- **count** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **epoch_** (1 connections) — `src/core/HeatMapView.hpp`
-- **heap_** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 13 more nodes in this community*
+- **Moira — copie vendorisée (fork NeoST)** (35 connections) — `extern/moira/NEOST_VENDOR.md`
+- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
+- **.watchAccessRead()** (6 connections) — `extern/moira/Moira/Moira.h`
+- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.setIplDelay()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **Watchpoints de plage typés (2026-11-30)** (5 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **.heatFetching()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Membres internes touchés** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **Patches de NeoST à vérifier à chaque import** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **MC68030 : BRA et remise du cache de données sur le calcul d'adresse (2026-12-04)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : `NEOST_IPLFETCH` (reconnaissance IPL différée)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : STOP niveau-sensible (2026-07-03)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.pollIpl()** (2 connections) — `extern/moira/Moira/Moira.h`
+- **.applyIplFetchConfig()** (2 connections) — `src/core/Cpu68k.cpp`
+- **Méthodes surchargées** (2 connections) — `docs/CPU_SWAP_GATE.md`
+- **MC68030 : remise du cache de données selon la forme fiea (2026-12-05, lot fin)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **MC68030 : écriture partielle et write allocation (2026-11-28)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Patch local : instruction illégale délégable (`illegalOpcodeHook`) (2026-10-01)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (13 shared connections)
-- [Community 82](Community_82.md) (7 shared connections)
-- [Community 293](Community_293.md) (4 shared connections)
-- [Community 364](Community_364.md) (3 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 16](Community_16.md) (10 shared connections)
+- [Community 284](Community_284.md) (5 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 134](Community_134.md) (4 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 296](Community_296.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (87%)
-- INFERRED: 10 (13%)
+- EXTRACTED: 65 (61%)
+- INFERRED: 41 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

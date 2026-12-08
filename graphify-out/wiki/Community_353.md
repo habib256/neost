@@ -1,6 +1,6 @@
 # Community 353
 
-> 35 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **Rtc::tickOneSecond()** (4 connections) — `src/io/Rtc.cpp`
 - **DateTime** (4 connections)
 - **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
@@ -29,22 +28,23 @@
 - **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
 - **.initFromHostTime()** (1 connections) — `src/io/Rtc.hpp`
 - **.subsecondTicks()** (1 connections) — `src/io/Rtc.hpp`
-- *... and 10 more nodes in this community*
+- **Rtc::Rtc()** (1 connections) — `src/io/Rtc.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 653](Community_653.md) (22 shared connections)
-- [Community 165](Community_165.md) (7 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
+- [Community 125](Community_125.md) (21 shared connections)
+- [Community 165](Community_165.md) (8 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
 - [Community 124](Community_124.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
 - [Community 418](Community_418.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 - [Community 423](Community_423.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (71%)
-- INFERRED: 31 (29%)
+- EXTRACTED: 76 (72%)
+- INFERRED: 30 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---
