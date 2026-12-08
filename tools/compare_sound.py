@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import array
+import io
 import json
 import math
 import os
@@ -38,6 +39,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -54,18 +56,25 @@ MIN_ACTIVE = 0.02     # part de fenêtres sonores en dessous de laquelle un titr
 
 
 def envelope(wav: Path) -> list[float]:
-    """RMS par fenêtre, sans composante continue, après passage à 8 kHz mono."""
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", str(RATE),
-                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    """RMS à 8 kHz, après retrait de la composante continue de chaque canal."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-ar", str(RATE),
+                          "-af", "aformat=channel_layouts=mono|stereo", "-c:a", "pcm_s16le",
+                          "-f", "wav", "-"], capture_output=True, check=True).stdout
     samples = array.array("h")
-    samples.frombytes(raw[:len(raw) // 2 * 2])
+    with wave.open(io.BytesIO(raw)) as decoded:
+        channels = decoded.getnchannels()
+        samples.frombytes(decoded.readframes(decoded.getnframes()))
     if sys.byteorder == "big":
         samples.byteswap()
     out = []
-    for start in range(0, len(samples) - WINDOW + 1, WINDOW):
-        block = samples[start:start + WINDOW]
-        mean = sum(block) / WINDOW
-        out.append(math.sqrt(sum((v - mean) ** 2 for v in block) / WINDOW))
+    step = WINDOW * channels
+    for start in range(0, len(samples) - step + 1, step):
+        energy = 0.0
+        for ch in range(channels):
+            block = samples[start + ch:start + step:channels]
+            mean = sum(block) / WINDOW
+            energy += sum((v - mean) ** 2 for v in block)
+        out.append(math.sqrt(energy / step))
     return out
 
 
@@ -74,6 +83,8 @@ def correlation(a: list[float], b: list[float]) -> float | None:
     if n < 25:                                     # moins d'une seconde en commun
         return None
     a, b = a[:n], b[:n]
+    if min(a) == max(a) or min(b) == max(b):
+        return None
     ma, mb = sum(a) / n, sum(b) / n
     va = sum((x - ma) ** 2 for x in a)
     vb = sum((x - mb) ** 2 for x in b)
@@ -84,13 +95,19 @@ def correlation(a: list[float], b: list[float]) -> float | None:
 
 def best_shift(a: list[float], b: list[float], window_s: float) -> tuple[float, float] | None:
     """Meilleure corrélation de a et b, b décalé d'au plus window_s secondes."""
-    limit = int(window_s * RATE / WINDOW)
+    if min(len(a), len(b)) < 25:
+        return None
+    limit = int(min(max(len(a), len(b)), window_s * RATE / WINDOW))
     best = None
-    for shift in range(-limit, limit + 1):
+    for shift in range(-min(limit, len(b) - 25), min(limit, len(a) - 25) + 1):
         c = correlation(a[shift:], b) if shift >= 0 else correlation(a, b[-shift:])
-        if c is not None and (best is None or c > best[0]):
-            best = c, shift * WINDOW / RATE
-    return best
+        if c is None:
+            continue
+        overlap = min(len(a) - max(shift, 0), len(b) + min(shift, 0))
+        rank = (c, overlap, -abs(shift))
+        if best is None or rank > best[0]:
+            best = rank, shift
+    return (best[0][0], best[1] * WINDOW / RATE) if best is not None else None
 
 
 def floppy_bytes(disk: Path) -> bytes | None:
@@ -167,19 +184,21 @@ def run_hatari(disk: Path, args, work: Path, wav: Path) -> None:
                                 stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, env=env, cwd=work)
     # Ouverture non bloquante : tant qu'Hatari n'a pas ouvert sa fifo, ENXIO, et un open
     # bloquant attendrait à jamais un Hatari mort avant d'y arriver.
-    deadline = time.time() + 30
-    while proc.poll() is None and time.time() < deadline:
-        try:
-            fd = os.open(fifo, os.O_WRONLY | os.O_NONBLOCK)
-        except OSError:
-            time.sleep(0.02)
-            continue
-        os.write(fd, b"hatari-shortcut recsound\n")
-        os.close(fd)
-        break
     try:
+        deadline = time.monotonic() + 30
+        while proc.poll() is None and time.monotonic() < deadline:
+            try:
+                fd = os.open(fifo, os.O_WRONLY | os.O_NONBLOCK)
+            except OSError:
+                time.sleep(0.02)
+                continue
+            try:
+                os.write(fd, b"hatari-shortcut recsound\n")
+            finally:
+                os.close(fd)
+            break
         status = proc.wait(timeout=900)
-    except subprocess.TimeoutExpired:
+    except BaseException:
         proc.kill()
         proc.wait()
         raise
@@ -188,9 +207,12 @@ def run_hatari(disk: Path, args, work: Path, wav: Path) -> None:
 
 
 def compare(disk: Path, args) -> dict:
-    result = {"disk": disk.name}
+    result = {"disk": disk.name, "path": str(disk.resolve())}
     if args.launch:
-        program = main_program(disk)
+        try:
+            program = main_program(disk)
+        except OSError as error:
+            return {**result, "verdict": "error", "detail": str(error)}
         if not program:
             return {**result, "verdict": "no-program"}
         args = argparse.Namespace(**{**vars(args), "auto": program})
@@ -204,7 +226,7 @@ def compare(disk: Path, args) -> dict:
             if not hatari_wav.exists():
                 return {**result, "verdict": "error", "detail": "no Hatari WAV"}
             a, b = envelope(neost_wav), envelope(hatari_wav)
-        except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        except (OSError, EOFError, wave.Error, RuntimeError, subprocess.SubprocessError) as error:
             return {**result, "verdict": "error", "detail": str(error)[:200]}
     for source, samples in (("NeoST", a), ("Hatari", b)):
         if not samples:
@@ -242,6 +264,12 @@ def main() -> int:
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--launch", action="store_true")
     args = ap.parse_args()
+    if args.jobs <= 0 or args.frames <= 0:
+        ap.error("--jobs and --frames must be positive")
+    if not math.isfinite(args.window) or args.window < 0:
+        ap.error("--window must be finite and nonnegative")
+    if not -1 <= args.min_corr <= 1:
+        ap.error("--min-corr must be between -1 and 1")
     args.auto = None
     if not HATARI.exists() or not HEADLESS.exists() or not shutil.which("ffmpeg"):
         print("SKIP: Hatari, neost-headless or ffmpeg missing")
