@@ -1,77 +1,73 @@
 # Community 248
 
-> 50 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
 - **.reset()** (56 connections) — `src/core/Machine.hpp`
 - **.hardReset()** (55 connections) — `src/core/Machine.hpp`
-- **.run()** (33 connections) — `src/core/Cpu68k.hpp`
-- **.loadStateBody_()** (21 connections) — `src/core/Machine.hpp`
-- **.saveState()** (21 connections) — `src/core/Machine.hpp`
-- **.loadState()** (19 connections) — `src/core/Machine.hpp`
-- **testFalcon040Profile()** (19 connections) — `tests/selftest_logic.cpp`
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
 - **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **.read32()** (17 connections) — `src/core/Bus.hpp`
-- **Frontend & outillage** (17 connections) — `docs/IMPLEMENTED.md`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
-- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
-- **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
-- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
-- **.falconNvram()** (12 connections) — `src/core/Bus.hpp`
-- **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
+- **bus030_logic.cpp** (13 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (11 connections) — `tests/bus030_logic.cpp`
 - **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
 - **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
-- **.setBreakpoint()** (10 connections) — `src/core/Cpu68k.hpp`
-- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
-- **testTtCiin()** (10 connections) — `tests/tt_ciin_logic.cpp`
+- **testBus030Cycles()** (10 connections) — `tests/bus030_logic.cpp`
 - **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
-- *... and 25 more nodes in this community*
+- **romWith()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- **expect()** (7 connections) — `tests/bus030_logic.cpp`
+- **.onCpuSpeedChange()** (6 connections) — `src/io/Fdc.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **Disque dur GEMDOS (émulation HD façon Hatari)** (6 connections) — `docs/IMPLEMENTED.md`
+- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (41 shared connections)
-- [Community 38](Community_38.md) (32 shared connections)
-- [Community 230](Community_230.md) (25 shared connections)
-- [Community 27](Community_27.md) (25 shared connections)
-- [Community 175](Community_175.md) (15 shared connections)
-- [Community 14](Community_14.md) (11 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 587](Community_587.md) (11 shared connections)
-- [Community 34](Community_34.md) (10 shared connections)
-- [Community 653](Community_653.md) (10 shared connections)
-- [Community 214](Community_214.md) (9 shared connections)
-- [Community 87](Community_87.md) (9 shared connections)
+- [Community 14](Community_14.md) (20 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 38](Community_38.md) (13 shared connections)
+- [Community 27](Community_27.md) (12 shared connections)
+- [Community 87](Community_87.md) (7 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 93](Community_93.md) (6 shared connections)
+- [Community 627](Community_627.md) (6 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Community 37](Community_37.md) (5 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/IMPLEMENTED.md`
+- `src/core/Blitter.cpp`
 - `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Crossbar.hpp`
 - `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
 - `src/core/PsgAdcTap.hpp`
-- `src/core/StateArchive.hpp`
-- `src/gui/App.cpp`
-- `src/io/JoystickInput.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.cpp`
 - `src/io/Scc.hpp`
 - `src/io/Scu.hpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/dsp56001_logic.cpp`
-- `tests/psg_odd_write_logic.cpp`
-- `tests/selftest_logic.cpp`
-- `tests/tt_ciin_logic.cpp`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 130 (25%)
-- INFERRED: 383 (75%)
+- EXTRACTED: 114 (38%)
+- INFERRED: 190 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

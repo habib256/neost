@@ -1,29 +1,33 @@
 # Community 564
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- **vector** (2 connections)
+- **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 63](Community_63.md) (2 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (70%)
+- INFERRED: 6 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

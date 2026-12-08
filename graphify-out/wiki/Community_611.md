@@ -1,28 +1,26 @@
 # Community 611
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **MegaSteBusComparison** (7 connections) — `tools/test_timing_oracle.py`
-- **.check()** (5 connections) — `tools/test_timing_oracle.py`
-- **.test_changed_program_rejected()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_exact_reference_and_probe_identity()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_missing_sample_rejected()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_one_cycle_and_clock_domain_errors_rejected()** (2 connections) — `tools/test_timing_oracle.py`
-- **.setUpClass()** (1 connections) — `tools/test_timing_oracle.py`
+- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_COUNT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_LEFT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_HAND_RIGHT** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/test_timing_oracle.py`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

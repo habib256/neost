@@ -1,36 +1,33 @@
 # Community 478
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
-- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **string** (2 connections)
-- **App** (2 connections)
-- **string** (1 connections)
+- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
+- **scan()** (6 connections) — `tools/fix_short_reloc.py`
+- **bpb()** (4 connections) — `tools/fix_short_reloc.py`
+- **read_file()** (4 connections) — `tools/fix_short_reloc.py`
+- **next_cluster()** (3 connections) — `tools/fix_short_reloc.py`
+- **entries()** (2 connections) — `tools/fix_short_reloc.py`
+- **main()** (2 connections) — `tools/fix_short_reloc.py`
+- **Taille d'un cluster en octets, début de la racine, entrées de la racine, début…** (1 connections) — `tools/fix_short_reloc.py`
+- **Le contenu suivi jusqu'à size + 4 octets, pour voir ce qui suit la fin du…** (1 connections) — `tools/fix_short_reloc.py`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 408](Community_408.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtUi.cpp`
+- `tools/fix_short_reloc.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (67%)
-- INFERRED: 6 (33%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

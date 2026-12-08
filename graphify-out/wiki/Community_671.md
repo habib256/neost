@@ -1,28 +1,25 @@
 # Community 671
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
-- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
+- **retro_rumble_interface** (3 connections) — `src/libretro/libretro.h`
+- **retro_set_rumble_state_t** (1 connections)
+- **set_rumble_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/core/Cpu68k.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (40%)
-- INFERRED: 3 (60%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

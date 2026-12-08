@@ -1,34 +1,34 @@
 # Community 419
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
-- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
-- **function** (1 connections)
-- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
-- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
-- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
-- **output** (1 connections) — `src/core/AudioMix.hpp`
-- **t0** (1 connections) — `src/core/AudioMix.hpp`
-- **t1** (1 connections) — `src/core/AudioMix.hpp`
+- **MidiTimecode.hpp** (16 connections) — `src/audio/MidiTimecode.hpp`
+- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
+- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
+- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
+- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 495](Community_495.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 105](Community_105.md) (7 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.hpp`
+- `src/audio/MidiTimecode.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

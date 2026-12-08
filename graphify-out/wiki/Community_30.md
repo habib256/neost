@@ -1,12 +1,11 @@
 # Community 30
 
-> 77 nodes
+> 63 nodes
 
 ## Key Concepts
 
 - **gen.py** (17 connections) — `tools/gemdos_ab/gen.py`
 - **run_gemdos_ab.py** (17 connections) — `tools/run_gemdos_ab.py`
-- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
 - **run_gemdos_clock.py** (15 connections) — `tools/run_gemdos_clock.py`
 - **W()** (14 connections) — `tools/gemdos_ab/gen.py`
 - **main()** (14 connections) — `tools/run_gemdos_ab.py`
@@ -26,20 +25,24 @@
 - **.b()** (6 connections) — `tools/gemdos_ab/gen.py`
 - **.s()** (6 connections) — `tools/gemdos_ab/gen.py`
 - **L()** (6 connections) — `tools/gemdos_ab/gen.py`
-- **main()** (6 connections) — `tools/run_bus030_bench.py`
 - **judge()** (6 connections) — `tools/run_gemdos_clock.py`
 - **make_icon.py** (6 connections) — `packaging/make_icon.py`
-- *... and 52 more nodes in this community*
+- **cases_main.py** (6 connections) — `tools/gemdos_ab/cases_main.py`
+- **main()** (5 connections) — `packaging/make_icon.py`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (26 shared connections)
-- [Community 186](Community_186.md) (10 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
+- [Community 20](Community_20.md) (11 shared connections)
+- [Community 195](Community_195.md) (7 shared connections)
+- [Community 26](Community_26.md) (7 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
 - [Community 44](Community_44.md) (3 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 - [Community 149](Community_149.md) (1 shared connections)
+- [Community 408](Community_408.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,14 +50,13 @@
 - `tools/gemdos_ab/cases_host.py`
 - `tools/gemdos_ab/cases_main.py`
 - `tools/gemdos_ab/gen.py`
-- `tools/run_bus030_bench.py`
 - `tools/run_gemdos_ab.py`
 - `tools/run_gemdos_clock.py`
 
 ## Audit Trail
 
-- EXTRACTED: 179 (83%)
-- INFERRED: 36 (17%)
+- EXTRACTED: 149 (81%)
+- INFERRED: 36 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

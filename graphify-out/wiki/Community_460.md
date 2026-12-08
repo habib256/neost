@@ -1,33 +1,31 @@
 # Community 460
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
-- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
-- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
-- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
-- **CBuf** (3 connections)
-- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
-- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
-- **EXTERN_C_BEGIN** (1 connections)
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
+- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
+- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
+- **file_time_type** (1 connections)
+- **path** (1 connections)
+- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
+- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
+- **time_** (1 connections) — `src/io/GemdosHd.cpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 159](Community_159.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zBuf.c`
-- `extern/lzma/7zBuf.h`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

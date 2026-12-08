@@ -1,6 +1,6 @@
 # Community 3
 
-> 207 nodes
+> 250 nodes
 
 ## Key Concepts
 
@@ -8,8 +8,16 @@
 - **.code()** (75 connections) — `tools/run_falcon_dsp.py`
 - **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
 - **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
+- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
 - **main()** (20 connections) — `tools/run_falcon_dsp.py`
+- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
+- **M68** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
+- **main()** (15 connections) — `tools/run_falcon_sound.py`
+- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
 - **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
 - **.label()** (12 connections) — `tools/run_falcon_dsp.py`
 - **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
 - **.alu()** (11 connections) — `tools/run_falcon_dsp.py`
@@ -21,41 +29,32 @@
 - **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
 - **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
 - **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.to_htx()** (10 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
-- **make_cycle_bench.py** (10 connections) — `tools/make_cycle_bench.py`
-- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
-- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- *... and 182 more nodes in this community*
+- *... and 225 more nodes in this community*
 
 ## Relationships
 
-- [Community 186](Community_186.md) (34 shared connections)
-- [Community 82](Community_82.md) (25 shared connections)
+- [Community 195](Community_195.md) (27 shared connections)
 - [Community 44](Community_44.md) (20 shared connections)
 - [Community 20](Community_20.md) (16 shared connections)
-- [Community 204](Community_204.md) (13 shared connections)
-- [Community 226](Community_226.md) (10 shared connections)
-- [Community 46](Community_46.md) (9 shared connections)
-- [Community 69](Community_69.md) (8 shared connections)
-- [Community 262](Community_262.md) (8 shared connections)
+- [Community 46](Community_46.md) (12 shared connections)
+- [Community 226](Community_226.md) (12 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 18](Community_18.md) (9 shared connections)
 - [Community 108](Community_108.md) (7 shared connections)
 - [Community 149](Community_149.md) (7 shared connections)
-- [Community 30](Community_30.md) (6 shared connections)
+- [Community 62](Community_62.md) (6 shared connections)
+- [Community 102](Community_102.md) (6 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
 
 ## Source Files
 
-- `tools/fix_short_reloc.py`
+- `tools/appimage_ls.py`
 - `tools/make_blankline_test.py`
 - `tools/make_blitter_test.py`
 - `tools/make_cycle_bench.py`
 - `tools/make_digidrum_test.py`
 - `tools/make_dmasnd_poll_test.py`
 - `tools/make_dmasnd_test.py`
-- `tools/make_doublerez_test.py`
 - `tools/make_floppy.py`
 - `tools/make_freqswitch_test.py`
 - `tools/make_mfp_poll_test.py`
@@ -67,12 +66,13 @@
 - `tools/make_scroll_test.py`
 - `tools/make_spec512_test.py`
 - `tools/make_spec512_view.py`
-- `tools/make_stcpu_rom.py`
+- `tools/make_trace_odd_test.py`
+- `tools/make_vblank_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 512 (77%)
-- INFERRED: 151 (23%)
+- EXTRACTED: 598 (76%)
+- INFERRED: 187 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,45 +1,43 @@
 # Community 303
 
-> 14 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
+- **Automatiser Hatari (oracle de référence)** (18 connections) — `docs/HATARI_AUTOMATION.md`
+- **Autres signaux (sans image)** (2 connections) — `docs/HATARI_AUTOMATION.md`
+- **Comparaison temporelle des IRQ** (2 connections) — `docs/HATARI_AUTOMATION.md`
+- **⚠ Hatari n'est PAS déterministe d'un run à l'autre (et ça change la méthode)** (2 connections) — `docs/HATARI_AUTOMATION.md`
+- **Contrôler les références SANS les écraser (`--oracle-check`, A11)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **CPU et cache MegaSTE à 16 MHz** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Injection d'entrée headless — l'oracle appuie sur les touches TOUT SEUL (A11, 2026-09-01)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **⚠ L'oracle local est PATCHÉ (et le patch, lui, est versionné)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Options machine utiles** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Oracle en TT et en Falcon (EmuTOS 512 Ko, 2026-11-11)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Piloter l'oracle au JOYSTICK (et pas seulement au clavier)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Pièges vérifiés** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Recette headless : boot → image PNG** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Rejouer la souris et vérifier les étapes (2026-11-05)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Récupérer un EmuTOS récent (libre, GPL)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Se procurer l'oracle (rien ne le fait à votre place)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Suite de tests d'Hatari rejouée sous NeoST** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Traces de référence pour `trace_diff` (2026-11-12)** (1 connections) — `docs/HATARI_AUTOMATION.md`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 408](Community_408.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
+- `docs/HATARI_AUTOMATION.md`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 19 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

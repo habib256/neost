@@ -1,31 +1,33 @@
 # Community 481
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
+- **lines()** (5 connections) — `tools/make_doublerez_test.py`
+- **make_doublerez_test.py** (5 connections) — `tools/make_doublerez_test.py`
+- **relative()** (4 connections) — `tools/make_doublerez_test.py`
+- **w()** (4 connections) — `tools/make_doublerez_test.py`
+- **delay()** (3 connections) — `tools/make_doublerez_test.py`
+- **label()** (3 connections) — `tools/make_doublerez_test.py`
+- **Path** (1 connections)
+- **Disquette libre, STE : résolutions mêlées dans une trame, compteur écrit en…** (1 connections) — `tools/make_doublerez_test.py`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `tools/make_doublerez_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

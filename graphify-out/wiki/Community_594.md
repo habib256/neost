@@ -1,25 +1,27 @@
 # Community 594
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
-- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
+- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

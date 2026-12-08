@@ -1,6 +1,6 @@
 # Community 301
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
@@ -11,27 +11,23 @@
 - **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
 - **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
 - **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **vector** (5 connections)
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
 
 ## Relationships
 
-- [Community 293](Community_293.md) (10 shared connections)
+- [Community 293](Community_293.md) (6 shared connections)
 - [Community 117](Community_117.md) (6 shared connections)
-- [Community 176](Community_176.md) (4 shared connections)
+- [Community 176](Community_176.md) (2 shared connections)
 - [Community 442](Community_442.md) (1 shared connections)
+- [Community 655](Community_655.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (78%)
-- INFERRED: 9 (22%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,59 @@
 # Community 194
 
-> 16 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
-- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
-- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
-- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
-- **.file()** (3 connections) — `tests/selftest_logic.cpp`
-- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
-- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
+- **size_t** (4 connections)
 - **vector** (3 connections)
-- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
-- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
-- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
-- **img** (1 connections) — `tests/selftest_logic.cpp`
-- **kData** (1 connections) — `tests/selftest_logic.cpp`
-- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
-- **next** (1 connections) — `tests/selftest_logic.cpp`
-- **slot** (1 connections) — `tests/selftest_logic.cpp`
+- **Le Bus** (3 connections) — `DEV.md`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **longName** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **machines** (1 connections) — `src/core/Bus.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
+- [Community 14](Community_14.md) (22 shared connections)
 - [Community 38](Community_38.md) (3 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 48 (75%)
+- INFERRED: 16 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

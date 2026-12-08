@@ -1,29 +1,27 @@
 # Community 669
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.onVbl()** (5 connections) — `src/core/Machine.hpp`
-- **Fidélité matérielle, suite : Mediach en VBL réels et reset PSG (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
+- **move()** (3 connections) — `tools/run_libretro.py`
+- **cursor()** (2 connections) — `tools/run_libretro.py`
+- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

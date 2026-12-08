@@ -1,16 +1,14 @@
 # Community 178
 
-> 35 nodes
+> 30 nodes
 
 ## Key Concepts
 
 - **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
-- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
 - **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
 - **string** (10 connections)
 - **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
 - **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
 - **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
 - **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
 - **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
@@ -29,27 +27,28 @@
 - **cd** (1 connections) — `src/android/AndroidRoms.hpp`
 - **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
 - **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- *... and 10 more nodes in this community*
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 175](Community_175.md) (8 shared connections)
-- [Community 38](Community_38.md) (7 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
+- [Community 38](Community_38.md) (11 shared connections)
+- [Community 550](Community_550.md) (8 shared connections)
 - [Community 92](Community_92.md) (3 shared connections)
-- [Community 446](Community_446.md) (3 shared connections)
-- [Community 495](Community_495.md) (1 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidRoms.hpp`
-- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (81%)
-- INFERRED: 18 (19%)
+- EXTRACTED: 65 (81%)
+- INFERRED: 15 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

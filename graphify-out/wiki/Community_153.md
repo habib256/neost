@@ -1,75 +1,68 @@
 # Community 153
 
-> 56 nodes
+> 75 nodes
 
 ## Key Concepts
 
-- **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
-- **Machine::onHbl()** (21 connections) — `src/core/Machine.cpp`
-- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
-- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
-- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
-- **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
-- **Fdc::falconScsiDma()** (8 connections) — `src/io/Fdc.cpp`
-- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
-- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
-- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
-- **.setJoystick()** (7 connections) — `src/io/Ikbd.hpp`
-- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
-- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
-- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
-- **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
-- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
-- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
-- *... and 31 more nodes in this community*
+- **Moira — copie vendorisée (fork NeoST)** (35 connections) — `extern/moira/NEOST_VENDOR.md`
+- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
+- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.watchAccessRead()** (6 connections) — `extern/moira/Moira/Moira.h`
+- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **Instruction garée (coroutine de `runFrame`)** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.execute()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.executeUntil()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **size_t** (4 connections)
+- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
+- **Questions du 68000** (4 connections) — `TODO.md`
+- **Abort** (3 connections) — `src/core/EmuFiber.hpp`
+- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.heatFetching()** (3 connections) — `src/core/Cpu68k.cpp`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (40 shared connections)
-- [Community 10](Community_10.md) (38 shared connections)
-- [Community 653](Community_653.md) (24 shared connections)
-- [Community 7](Community_7.md) (14 shared connections)
-- [Community 5](Community_5.md) (13 shared connections)
-- [Community 12](Community_12.md) (10 shared connections)
-- [Community 37](Community_37.md) (9 shared connections)
-- [Community 189](Community_189.md) (9 shared connections)
-- [Community 23](Community_23.md) (8 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
+- [Community 16](Community_16.md) (10 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
+- [Community 134](Community_134.md) (6 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `TODO.md`
 - `docs/CPU_SWAP_GATE.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Bus.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/EmuFiber.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/FalconIde.cpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 128 (38%)
-- INFERRED: 208 (62%)
+- EXTRACTED: 104 (65%)
+- INFERRED: 55 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

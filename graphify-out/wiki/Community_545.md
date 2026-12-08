@@ -1,30 +1,33 @@
 # Community 545
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Run** (6 connections) — `src/io/Dsp56001.hpp`
-- **Dsp56001::runState()** (2 connections) — `src/io/Dsp56001.cpp`
-- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
-- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
-- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
-- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
+- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
+- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
+- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
+- **vector** (1 connections)
+- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001.hpp`
+- `tests/blitter_share_gap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (67%)
+- INFERRED: 5 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

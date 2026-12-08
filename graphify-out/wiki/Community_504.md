@@ -26,10 +26,9 @@
 
 ## Relationships
 
+- [Community 631](Community_631.md) (6 shared connections)
 - [Community 23](Community_23.md) (5 shared connections)
-- [Community 631](Community_631.md) (4 shared connections)
 - [Community 653](Community_653.md) (3 shared connections)
-- [Community 212](Community_212.md) (2 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
 - [Community 627](Community_627.md) (1 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)

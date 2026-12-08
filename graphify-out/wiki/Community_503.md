@@ -1,66 +1,66 @@
 # Community 503
 
-> 47 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **La carte, point par point** (22 connections) — `docs/LIBRETRO.md`
-- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **FramingLatch** (14 connections) — `src/core/Framing.hpp`
+- **main()** (54 connections) — `src/android/main_android.cpp`
+- **2026-12-04 — TT030 et Falcon030 : restes des lots** (18 connections) — `CHANGELOG.md`
+- **string** (12 connections)
 - **Règles de l'adaptateur** (10 connections) — `docs/LIBRETRO.md`
 - **.armAudioClocks()** (9 connections) — `src/core/Machine.hpp`
-- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
-- **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
-- **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
-- **Mesures : coût d'un état face à une trame** (7 connections) — `docs/LIBRETRO.md`
-- **Av** (6 connections) — `src/core/Pacing.hpp`
-- **setSink()** (6 connections) — `src/util/Log.cpp`
-- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
-- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
-- **Change** (4 connections) — `src/core/Pacing.hpp`
-- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
+- **prepareData()** (9 connections) — `src/android/main_android.cpp`
+- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
+- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **testTtAudioLevel()** (7 connections) — `tests/tt_audio_level_logic.cpp`
+- **Machine** (7 connections)
+- **.setCycleClock()** (6 connections) — `src/core/YM2149.hpp`
+- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
+- **.setCycleClock()** (5 connections) — `src/core/DmaSound.hpp`
+- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
+- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
+- **injectClick()** (5 connections) — `src/android/main_android.cpp`
+- **readAsset()** (5 connections) — `src/android/main_android.cpp`
+- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
+- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
+- **saveHw()** (4 connections) — `src/android/main_android.cpp`
+- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
 - **.freezeHostClocks()** (3 connections) — `src/core/Machine.hpp`
-- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
-- **.same()** (3 connections) — `src/core/Pacing.hpp`
-- **.reset()** (2 connections) — `src/core/Framing.hpp`
-- **.announced()** (2 connections) — `src/core/Pacing.hpp`
-- **Sink** (2 connections) — `src/util/Log.hpp`
-- **.reset()** (1 connections) — `src/core/Pacing.hpp`
-- **latchBot** (1 connections) — `src/core/Framing.hpp`
-- **latchTop** (1 connections) — `src/core/Framing.hpp`
-- *... and 22 more nodes in this community*
+- **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 52](Community_52.md) (8 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
+- [Community 550](Community_550.md) (23 shared connections)
+- [Community 87](Community_87.md) (14 shared connections)
+- [Community 93](Community_93.md) (12 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 214](Community_214.md) (7 shared connections)
+- [Community 291](Community_291.md) (6 shared connections)
+- [Community 79](Community_79.md) (5 shared connections)
 - [Community 314](Community_314.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 174](Community_174.md) (4 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
-- [Community 106](Community_106.md) (3 shared connections)
-- [Community 168](Community_168.md) (3 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
+- [Community 496](Community_496.md) (3 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/LIBRETRO.md`
-- `src/core/Framing.hpp`
+- `src/android/main_android.cpp`
+- `src/core/DmaSound.hpp`
 - `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/Log.cpp`
-- `src/util/Log.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `tests/tt_audio_level_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (48%)
-- INFERRED: 65 (52%)
+- EXTRACTED: 100 (54%)
+- INFERRED: 84 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

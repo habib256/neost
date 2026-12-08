@@ -1,10 +1,11 @@
 # Community 228
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
 - **string** (8 connections)
 - **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
@@ -22,11 +23,13 @@
 
 ## Relationships
 
-- [Community 376](Community_376.md) (8 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
+- [Community 376](Community_376.md) (5 shared connections)
+- [Community 496](Community_496.md) (4 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
 - [Community 482](Community_482.md) (4 shared connections)
 - [Community 553](Community_553.md) (2 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 49 (83%)
+- INFERRED: 10 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

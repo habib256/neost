@@ -1,45 +1,39 @@
 # Community 408
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
-- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
-- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
-- **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
-- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
-- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **App** (3 connections)
-- **GlScreen** (3 connections)
-- **GLuint** (1 connections)
+- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
+- **main()** (6 connections) — `tools/run_bus030_bench.py`
+- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **bus030_prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
+- **run()** (3 connections) — `tools/run_bus030_bench.py`
+- **w()** (3 connections) — `tools/run_bus030_bench.py`
+- **machines()** (2 connections) — `tools/run_bus030_bench.py`
+- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
+- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
+- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
+- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (5 shared connections)
-- [Community 314](Community_314.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 422](Community_422.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
-- `src/gui/CrtEffectStack.h`
-- `src/gui/StScreenView.cpp`
+- `tools/run_bus030_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (58%)
-- INFERRED: 16 (42%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

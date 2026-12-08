@@ -1,54 +1,51 @@
 # Community 353
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
-- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
-- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
-- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
-- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
-- **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setAutoStart()** (3 connections) — `src/io/GemdosHd.hpp`
+- **time_t** (3 connections)
+- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (10 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 446](Community_446.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 17](Community_17.md) (7 shared connections)
+- [Community 64](Community_64.md) (5 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
+- [Community 111](Community_111.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
+- `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Scc.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (54%)
-- INFERRED: 23 (46%)
+- EXTRACTED: 22 (56%)
+- INFERRED: 17 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

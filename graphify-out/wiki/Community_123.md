@@ -6,7 +6,7 @@
 
 - **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
 - **string** (22 connections)
-- **.readCatalogue()** (14 connections) — `src/io/CompDisks.hpp`
+- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
 - **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
 - **.find()** (9 connections) — `src/io/CompDisks.hpp`
 - **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
@@ -30,16 +30,17 @@
 ## Relationships
 
 - [Community 187](Community_187.md) (15 shared connections)
-- [Community 253](Community_253.md) (10 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 38](Community_38.md) (5 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
+- [Community 253](Community_253.md) (11 shared connections)
+- [Community 87](Community_87.md) (5 shared connections)
+- [Community 38](Community_38.md) (4 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 - [Community 482](Community_482.md) (2 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
 - [Community 91](Community_91.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 89 (81%)
+- EXTRACTED: 90 (81%)
 - INFERRED: 21 (19%)
 - AMBIGUOUS: 0 (0%)
 

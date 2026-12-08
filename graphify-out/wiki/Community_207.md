@@ -1,6 +1,6 @@
 # Community 207
 
-> 30 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -18,26 +18,26 @@
 - **notes_of()** (4 connections) — `tools/midi_compare.py`
 - **.test_audio_halt_with_exit_zero_is_a_capture_error()** (3 connections) — `tools/check_compare_titles.py`
 - **.test_midi_pedal_during_the_final_held_note()** (3 connections) — `tools/check_compare_titles.py`
-- **.test_png_rejects_incomplete_capture()** (3 connections) — `tools/check_compare_titles.py`
 - **.test_smf_rejects_missing_or_truncated_tracks()** (3 connections) — `tools/check_compare_titles.py`
 - **.test_smf_type_two_is_not_one_timeline()** (3 connections) — `tools/check_compare_titles.py`
 - **_read_smf_track()** (3 connections) — `tools/midi_compare.py`
 - **hatari()** (2 connections) — `tools/check_compare_titles.py`
-- **.test_full_keeps_native_pixels_for_equal_dimensions()** (2 connections) — `tools/check_compare_titles.py`
 - **.test_midi_invalid_clock_or_decreasing_timestamp()** (2 connections) — `tools/check_compare_titles.py`
 - **linfit()** (2 connections) — `tools/midi_compare.py`
 - **rd_vlq()** (2 connections) — `tools/midi_compare.py`
 - **wr_vlq()** (2 connections) — `tools/midi_compare.py`
 - **.setUp()** (1 connections) — `tools/check_compare_titles.py`
-- *... and 5 more nodes in this community*
+- **hatari()** (1 connections) — `tools/check_compare_titles.py`
+- **Compare ce qu'un séquenceur ST a RÉELLEMENT émis (journal `neost-headless…** (1 connections) — `tools/midi_compare.py`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 186](Community_186.md) (5 shared connections)
+- [Community 26](Community_26.md) (8 shared connections)
 - [Community 3](Community_3.md) (4 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
 - [Community 149](Community_149.md) (3 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
+- [Community 195](Community_195.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
 
 ## Source Files
 
@@ -46,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (97%)
+- EXTRACTED: 65 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
