@@ -42,7 +42,7 @@ bool readAll(const std::string& path, std::vector<uint8_t>& out) {
 // réécrit » rendrait définitive.
 bool writeIfAbsent(const fs::path& path, const std::vector<uint8_t>& data) {
     std::error_code ec;
-    if (fs::exists(path, ec)) return true;
+    if (fs::exists(path, ec)) return fs::is_regular_file(path, ec);
     fs::create_directories(path.parent_path(), ec);
     fs::path tmp = path;
     tmp += ".part";
@@ -112,7 +112,7 @@ bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
         std::string name;
         if (!gunzip(raw, out, &name, &e)) return fail(e);
         name = safeMemberPath(fs::path(name).filename().string());
-        if (name.empty()) name = fs::path(archive).stem().string();      // « jeu.st.gz » → « jeu.st »
+        if (!romprobe::isFloppyImageName(name)) name = fs::path(archive).stem().string();
         if (!romprobe::isFloppyImageName(name)) return fail("not a floppy image: " + name);
         const fs::path dst = root / name;
         if (!writeIfAbsent(dst, out)) return fail("cannot write " + dst.string());
@@ -138,7 +138,9 @@ bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
     for (const Found& f : found) {
         const fs::path dst = root / f.rel;
         std::error_code ec;
-        if (!fs::exists(dst, ec)) {
+        if (fs::exists(dst, ec)) {
+            if (!fs::is_regular_file(dst, ec)) { lastErr = f.rel + ": not a regular file"; continue; }
+        } else {
             std::vector<uint8_t> out;
             std::string e2;
             if (!reader.extract(f.index, out, &e2)) { lastErr = f.rel + ": " + e2; continue; }

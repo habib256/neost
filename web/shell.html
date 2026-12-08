@@ -59,10 +59,8 @@
       display: flex; align-items: center; justify-content: center;
     }
     #bezel.dragover { outline: 3px dashed var(--accent); outline-offset: -6px; }
-    /* La taille INTRINSÈQUE du canvas est posée par le C++ à chaque changement de
-       résolution ST (cf. uploadFrame → displaySize) : width:100% + height:auto
-       laisse donc le navigateur conserver exactement le bon ratio, overscan
-       compris. max-height borne le cas mono 640×400 sur les écrans courts. */
+    /* Le cœur donne au canvas les dimensions de l'image active. Le navigateur
+       ajuste ensuite son affichage à la place disponible en conservant le ratio. */
     #canvas {
       display: block; background: #000; image-rendering: pixelated;
       width: 100%; height: auto; max-height: 78vh; object-fit: contain;
@@ -685,6 +683,7 @@
     // EM_ASM appelant neostOnReady) : garantit que le runtime tourne vraiment.
     window.neostOnReady = function () {
       ready = true;
+      onFullscreenChange();
       session.live = true;
       setStatusOk('Ready — middle-click or press Ctrl+Alt+G to capture the mouse.');
       // Peuple les menus depuis le FS virtuel : montre exactement ce qui a été
@@ -1179,11 +1178,8 @@
       focusScreen();
     });
 
-    // Plein écran sur le bezel (le canvas s'y étire en conservant le ratio). Safari sur
-    // iPhone n'a pas l'API pour un autre élément qu'une vidéo, et l'iPad seulement sous
-    // préfixe : repli « immersif » en CSS (le bezel couvre la fenêtre). Le cœur n'est
-    // alors pas prévenu : il garde la main sur la taille du canvas, et le zoom adaptatif
-    // (actif par défaut) cadre l'image comme en plein écran.
+    // Plein écran sur le bezel. Quand l'API est indisponible (Safari sur iPhone),
+    // le repli CSS immersif applique le même cadrage et couvre la fenêtre.
     function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
     function isFullscreen() {
       return !!fsElement() || document.getElementById('bezel').classList.contains('immersive');
@@ -1191,6 +1187,7 @@
     function setImmersive(on) {
       document.getElementById('bezel').classList.toggle('immersive', on);
       document.documentElement.classList.toggle('immersive', on);
+      onFullscreenChange();
     }
     function enterFullscreen() {
       var bezel = document.getElementById('bezel');
@@ -1218,7 +1215,7 @@
     // le mode borne du bureau ; cadre entier dès qu'une démo ouvre les bordures).
     // L'écouteur couvre AUSSI la sortie par Échap, que le bouton ne voit pas.
     function onFullscreenChange() {
-      if (ready) Module.ccall('neost_set_fullscreen', null, ['number'], [fsElement() ? 1 : 0]);
+      if (ready) Module.ccall('neost_set_fullscreen', null, ['number'], [isFullscreen() ? 1 : 0]);
     }
     document.addEventListener('fullscreenchange', onFullscreenChange);
     document.addEventListener('webkitfullscreenchange', onFullscreenChange);

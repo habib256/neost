@@ -18,6 +18,18 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Plein écran web et lecture des fichiers hôtes
+
+- Le canevas WebAssembly suit la résolution émulée en plein écran et conserve
+  le ratio de l’image, y compris dans le repli immersif.
+- Les symboles de débogage acceptent le BOM UTF-8 et les commentaires en ligne.
+  Le désassemblage affiche le premier alias déclaré pour chaque adresse.
+- Les scripts joystick acceptent le BOM UTF-8 et les espaces dans les groupes.
+  Un script invalide ne laisse plus de préfixe jouable.
+- Une disquette gzip peut prendre le nom de l’archive si son nom interne a
+  une extension obsolète. Le cache ne présente plus les dossiers à la place
+  des disquettes. Les index d’empreintes TSV acceptent les fins de ligne CRLF.
+
 ## 2026-12-08 — Catalogues de disquettes et métadonnées
 
 - CompDisks reconnaît la signature UTF-8. Il refuse un reste après l’objet

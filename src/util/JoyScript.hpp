@@ -31,6 +31,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace neost::joyscript {
@@ -71,17 +72,22 @@ inline bool parseHexU32(const std::string& txt, uint32_t& out) {
 }
 
 // Compile `src` en un masque par trame. Renvoie false + `err` lisible sur script
-// fautif : un script se valide AVANT de démarrer la machine, pas au bout de
+// fautif, sans trames dans out : le script se valide AVANT de démarrer, pas au bout de
 // 20 000 trames de boot.
 // Plafond du script COMPILÉ : 10 M de trames, soit ~55 heures de temps ST — très
 // au-delà de tout usage, et 10 Mo de mémoire au pire.
 inline constexpr std::size_t kMaxFrames = 10u * 1000u * 1000u;
 
+inline bool isBlank(char c) { return c == ' ' || c == '\t' || c == '\n' || c == '\r'; }
+
 inline bool parse(const std::string& src, std::vector<uint8_t>& out, std::string& err) {
     out.clear();
-    for (std::size_t i = 0; i < src.size(); ++i) {
+    err.clear();
+    std::vector<uint8_t> decoded;
+    const std::size_t first = src.compare(0, 3, "\xEF\xBB\xBF") == 0 ? 3 : 0;
+    for (std::size_t i = first; i < src.size(); ++i) {
         const char c = src[i];
-        if (c == ' ' || c == '\t' || c == '\n' || c == '\r') continue;
+        if (isBlank(c)) continue;
         if (c == '#') {
             i = src.find_first_of("\r\n", i + 1);
             if (i == std::string::npos) break;
@@ -91,7 +97,9 @@ inline bool parse(const std::string& src, std::vector<uint8_t>& out, std::string
         if (c == '[') {
             const std::size_t end = src.find(']', i);
             if (end == std::string::npos) { err = "unterminated '[' in the joystick script"; return false; }
-            const std::string grp = src.substr(i + 1, end - i - 1);
+            std::string grp;
+            for (std::size_t j = i + 1; j < end; ++j)
+                if (!isBlank(src[j])) grp += src[j];
             if (grp.empty()) { err = "empty '[]' group in the joystick script"; return false; }
             if (grp[0] == '$' || (grp.size() > 2 && grp[0] == '0' && (grp[1] == 'x' || grp[1] == 'X'))) {
                 uint32_t hex = 0;
@@ -132,13 +140,13 @@ inline bool parse(const std::string& src, std::vector<uint8_t>& out, std::string
             count = n;
             i = j - 1;
         }
-        if (out.size() + count > kMaxFrames) {
+        if (decoded.size() + count > kMaxFrames) {
             err = "joystick script longer than 10M frames";
-            out.clear();
             return false;
         }
-        out.insert(out.end(), count, mask);
+        decoded.insert(decoded.end(), count, mask);
     }
+    out = std::move(decoded);
     return true;
 }
 

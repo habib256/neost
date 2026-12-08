@@ -976,6 +976,22 @@ static void testArchiveDisks() {
     const std::string gz = put("demo.st.gz", kTestGz, sizeof kTestGz);
     checkBool("gzip sans nom : demo.st", ar::unpackFloppies(gz, cache, disks)
               && disks.size() == 1 && fs::path(disks[0]).filename() == "demo.st", true);
+    auto oldName = std::vector<uint8_t>(kTestGzNamed, kTestGzNamed + sizeof kTestGzNamed);
+    oldName[15] = 'i'; oldName[16] = 'm';   // l'image a été renommée après compression
+    const auto renamedGz = put("rename.st.gz", oldName.data(), oldName.size());
+    checkBool("gzip : extension reprise du nom actuel si FNAME est obsolète",
+              ar::unpackFloppies(renamedGz, cache, disks) && disks.size() == 1
+              && fs::path(disks.front()).filename() == "rename.st", true);
+    const auto blockedCache = (base / "blocked").string();
+    const bool ready = ar::unpackFloppies(z7, blockedCache, disks) && disks.size() == 1;
+    checkBool("archive : préparation du cache avec une disquette", ready, true);
+    if (ready) {
+        const auto blocked = disks.front();
+        fs::remove(blocked, ec);
+        const bool obstructed = fs::create_directory(blocked, ec);
+        checkBool("archive : un dossier dans le cache ne tient pas lieu de disquette",
+                  obstructed && !ar::unpackFloppies(z7, blockedCache, disks) && disks.empty(), true);
+    }
     // Deux archives homonymes de même longueur, aux contenus distincts. Les
     // sauvegardes doivent suivre leur source même si on remplace l'archive sur place.
     fs::create_directories(base / "src/other", ec);
@@ -6191,6 +6207,15 @@ static void testJoyScript() {
     checkMasks("commentaires CR, CRLF et fin de fichier", "R# un\rU# deux\r\nD# fin", {0x08, 0x01, 0x02});
     checkMasks("script vide",                  "", {});
 
+    checkMasks("script UTF-8 avec BOM", "\xEF\xBB\xBF" "UF", {0x01, 0x80});
+    checkMasks("blancs dans un groupe", "[ U\tF ] [ $88 ]", {0x81, 0x88});
+    {
+        std::vector<uint8_t> frames;
+        std::string err;
+        checkBool("échec du script sans préfixe jouable",
+                  !parse("R*2 Z", frames, err) && frames.empty() && !err.empty(), true);
+    }
+
     // Refus : un script fautif doit échouer AVANT le boot, pas se taire. L'ancien
     // parseur traduisait tout token inconnu en « neutre » — une faute de frappe
     // devenait une entrée muette, donc un rejeu faussé sans le moindre message.
@@ -6343,6 +6368,16 @@ static void testCompDisks() {
     const auto* matched = c.find(renamed.string());
     checkStr("compdisks: reconnaît le contenu d'une image renommée",
              matched ? matched->name : "", "Édition identifiée");
+    {
+        std::ofstream out(dat, std::ios::binary);
+        out << "extension\ttaille\tcrc32\tsource\tnom\tlogiciels\r\n"
+            << ".stx\t9\tcbf43926\tTOSEC\tÉdition CRLF\tJeu\r\n";
+        out.close();
+        const bool ok = c.loadFingerprints(dat.string());
+        const auto* crlf = c.find(renamed.string());
+        checkBool("compdisks : empreintes TSV CRLF sans retour chariot dans le titre",
+                  ok && crlf && crlf->name == "Édition CRLF" && crlf->games == "Jeu", true);
+    }
     const auto modified = fs::last_write_time(renamed);
     std::ofstream(renamed, std::ios::binary) << "987654321";
     fs::last_write_time(renamed, modified + std::chrono::seconds(2));
@@ -6585,6 +6620,19 @@ static void testDebuggerSymbols() {
     checkHex("nm TT : décalage dans le symbole", off, 4);
     checkBool("nm ST : alias du bus à 24 bits", table.load(path.string()) &&
               table.lookup("HIGH", addr) && addr == 8, true);
+
+    {
+        std::ofstream(path, std::ios::binary) << "\xEF\xBB\xBF" "000008 T entry\n000010 T next\n";
+        checkBool("nm : le BOM UTF-8 n'efface pas le premier symbole",
+                  table.load(path.string()) && table.lookup("entry", addr) && addr == 8, true);
+        std::ofstream(path) << "000008 T entry # point d'entrée\n000010 T next ; autre commentaire\n";
+        checkBool("nm : les commentaires en fin de ligne ne remplacent pas le nom",
+                  table.load(path.string()) && table.lookup("entry", addr) && table.lookup("next", addr), true);
+        std::ofstream(path) << "000008 T entry\n000010 T next\n000008 T alias\n";
+        checkBool("nm : premier nom déclaré pour les alias à la même adresse",
+                  table.load(path.string()) && table.nameFor(8) == "entry" && table.nameFor(10) == "entry"
+                      && table.lookup("alias", addr) && addr == 8, true);
+    }
 
     // Exécutable de 8 octets de TEXT et 4 de DATA, suivi de 6 entrées DRI/GST.
     // La première version reproduit les offsets de vlink, la seconde -tos-textbased.

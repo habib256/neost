@@ -49,7 +49,9 @@
 //    touch    : souris, joystick et clavier tactiles par de vrais événements tactiles
 //               (CDP, Chrome seul) ; curseur GEM amené sur la barre de menus ;
 //               repli plein écran « immersif » sans l'API (Safari sur iPhone) ;
-//    ?fiber=0 : pas de JSPI, le blit d'un seul tenant (un tour rAF de plusieurs secondes) ;
+//    fullscreen : le plein écran du navigateur suit un changement de résolution
+//               du TT pendant l'exécution, puis la sortie en mode fenêtré ;
+////    ?fiber=0 : pas de JSPI, le blit d'un seul tenant (un tour rAF de plusieurs secondes) ;
 //    exception : la page le dit et reste vivante, la machine s'arrête, et le bouton
 //               Reset la relance (parked_ remis).
 //
@@ -121,6 +123,24 @@ function hogDisk(xcount, ycount) {
   for (let i = 0; i < 255; i++) sum = (sum + dv.getUint16(2 * i, false)) & 0xFFFF;
   dv.setUint16(0x1FE, (0x1234 - sum) & 0xFFFF, false);
   return img;
+}
+
+// Programme TOS absolu : démarre en ST Low, puis passe en TT Medium
+// après 240 VBL. Le mot vidéo change pendant que le navigateur reste en plein écran.
+function resolutionProgram() {
+  const code = [
+    0x42a7, 0x3f3c, 0x20, 0x4e41, 0x5c8f,               // GEMDOS Super(0)
+    0x33fc, 0x0000, 0x00ff, 0x8262,                       // ST Low
+    0x2038, 0x0462, 0x0680, 0, 240,                       // D0 = frclock + 240
+    0xb0b8, 0x0462, 0x62fa,                               // attendre la trame cible
+    0x33fc, 0x0400, 0x00ff, 0x8262, 0x60fe,               // TT Medium, boucle
+  ];
+  const prg = Buffer.alloc(28 + 2 * code.length);
+  prg.writeUInt16BE(0x601a, 0);
+  prg.writeUInt32BE(2 * code.length, 2);
+  prg.writeUInt16BE(1, 26);
+  code.forEach((word, i) => prg.writeUInt16BE(word, 28 + 2 * i));
+  return Array.from(prg);
 }
 
 // Exécutable TOS absolu : Fcreate/Fwrite/Fclose sur D:\RESULT.TXT, puis Pterm0.
@@ -1421,6 +1441,49 @@ async function main() {
       console.log(`[web-jspi] touch: immersive fallback ${JSON.stringify(imm)}`);
       check(imm[0] === true && imm[1] === 'flex' && imm[2] === true && imm[3] === false,
             'full screen without the API: immersive fallback covers the window, ✕ leaves');
+    }
+
+    if (want('fullscreen') && browser !== 'chrome') {
+      console.log('[web-jspi] fullscreen: SKIP (requires a CDP user gesture)');
+    } else if (want('fullscreen')) {
+      await loadPage(cdp, base, '?machine=tt', {});
+      const size = () => cdp.ev("Module.canvas.width + 'x' + Module.canvas.height");
+      const waitFor = async (probe, expected, stable = 1) => {
+        let matches = 0;
+        const deadline = Date.now() + 30000;
+        while (Date.now() < deadline) {
+          matches = await probe() === expected ? matches + 1 : 0;
+          if (matches >= stable) return true;
+          await sleep(100);
+        }
+        return false;
+      };
+      check(await cdp.ev(String.raw`(() => {
+        Module.FS.mkdir('/mode');
+        Module.FS.writeFile('/mode/MODE.PRG', new Uint8Array(${JSON.stringify(resolutionProgram())}));
+        return Module.ccall('neost_set_autostart', 'number', ['string'], ['C:\\MODE.PRG']) === 1 &&
+               Module.ccall('neost_set_gemdos', 'number', ['string', 'number'], ['/mode', 0]) === 1;
+      })()`), 'full screen: autostart the TT resolution probe');
+      if (!await waitFor(size, '640x400', 4)) throw new Error('TT Low probe did not start');
+      await cdp.send('Page.bringToFront');
+      const enter = await cdp.send('Runtime.evaluate', {
+        expression: "document.getElementById('bezel').requestFullscreen().then(() => '', (e) => String(e))",
+        userGesture: true, awaitPromise: true, returnByValue: true,
+      });
+      const enterError = enter.result?.result?.value || enter.result?.exceptionDetails?.text;
+      check(!enterError && await cdp.ev('!!document.fullscreenElement'),
+            'full screen: browser fullscreen is active' + (enterError ? ' (' + enterError + ')' : ''));
+      if (enterError) throw new Error(enterError);
+      // La capture mesure la vue émulée indépendamment du canevas du navigateur.
+      await cdp.ev("window.neostProbeSize = ''; window.neostOnScreenshot = (_, w, h) => { window.neostProbeSize = w + 'x' + h; }");
+      const guestSize = () => cdp.ev("Module._neost_screenshot(); window.neostProbeSize");
+      if (!await waitFor(guestSize, '640x480')) throw new Error('TT Medium probe did not switch modes');
+      const fullscreenSize = await size();
+      console.log('[web-jspi] fullscreen: canvas after TT Medium: ' + fullscreenSize);
+      check(fullscreenSize === '640x480' && await cdp.ev('!!document.fullscreenElement'),
+            'full screen: canvas grows to 640x480 without leaving fullscreen');
+      await cdp.ev('document.exitFullscreen()');
+      check(await waitFor(size, '640x480'), 'full screen: windowed canvas keeps the current resolution');
     }
     if (want('fiber0')) {
       const jspi = await loadPage(cdp, base, '?machine=ste&fiber=0', {});
