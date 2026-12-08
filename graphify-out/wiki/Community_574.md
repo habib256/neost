@@ -1,26 +1,34 @@
 # Community 574
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
-- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `tests/archive_total_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

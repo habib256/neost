@@ -1,64 +1,77 @@
 # Community 14
 
-> 148 nodes
+> 258 nodes
 
 ## Key Concepts
 
 - **Bus** (304 connections) — `src/core/Bus.hpp`
+- **Bus.cpp** (133 connections) — `src/core/Bus.cpp`
+- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **machineIsSte()** (26 connections) — `src/core/MachineType.hpp`
+- **.videl()** (21 connections) — `src/core/Bus.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
+- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
+- **.megaSteCacheFlushIfEnabled()** (9 connections) — `src/core/Bus.hpp`
+- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
 - **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
-- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
-- **.read8()** (6 connections) — `src/io/MidiAcia.hpp`
-- **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **.rdDsp()** (5 connections) — `src/core/Bus.hpp`
-- **.rdIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.rdMidi()** (5 connections) — `src/core/Bus.hpp`
-- **.rdScc()** (5 connections) — `src/core/Bus.hpp`
-- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
-- **.wrDsp()** (5 connections) — `src/core/Bus.hpp`
-- **.wrIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMidi()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
-- **.wrScc()** (5 connections) — `src/core/Bus.hpp`
-- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
-- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
-- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **HeatHostScope** (4 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheFlush()** (4 connections) — `src/core/Bus.hpp`
-- **.runTtSccDma()** (4 connections) — `src/core/Bus.hpp`
-- **.writeTtSccDma()** (4 connections) — `src/core/Bus.hpp`
-- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
-- **.setStePads()** (4 connections) — `src/core/Machine.hpp`
-- *... and 123 more nodes in this community*
+- **.heatNoteRamCycle()** (8 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **.ramCycleRead16()** (8 connections) — `src/core/Bus.hpp`
+- *... and 233 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (79 shared connections)
-- [Community 51](Community_51.md) (18 shared connections)
-- [Community 281](Community_281.md) (18 shared connections)
-- [Community 116](Community_116.md) (15 shared connections)
-- [Community 87](Community_87.md) (12 shared connections)
-- [Community 230](Community_230.md) (9 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 649](Community_649.md) (7 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 224](Community_224.md) (5 shared connections)
-- [Community 74](Community_74.md) (5 shared connections)
+- [Community 23](Community_23.md) (95 shared connections)
+- [Community 87](Community_87.md) (45 shared connections)
+- [Community 51](Community_51.md) (41 shared connections)
+- [Community 27](Community_27.md) (25 shared connections)
+- [Community 10](Community_10.md) (21 shared connections)
+- [Community 321](Community_321.md) (16 shared connections)
+- [Community 224](Community_224.md) (11 shared connections)
+- [Community 13](Community_13.md) (11 shared connections)
+- [Community 153](Community_153.md) (10 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 296](Community_296.md) (9 shared connections)
+- [Community 136](Community_136.md) (9 shared connections)
 
 ## Source Files
 
-- `docs/FALCON_BRINGUP.md`
+- `CHANGELOG.md`
+- `DEV.md`
 - `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/BitmapView.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/Mfp.hpp`
 - `src/io/MidiAcia.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 347 (83%)
-- INFERRED: 72 (17%)
+- EXTRACTED: 582 (63%)
+- INFERRED: 340 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

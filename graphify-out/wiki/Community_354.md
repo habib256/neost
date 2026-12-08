@@ -1,38 +1,42 @@
 # Community 354
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
-- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **vector** (5 connections)
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
+- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
 
 ## Relationships
 
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
+- [Community 140](Community_140.md) (13 shared connections)
+- [Community 117](Community_117.md) (7 shared connections)
+- [Community 423](Community_423.md) (4 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
+- [Community 571](Community_571.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_mie_ius_logic.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (83%)
-- INFERRED: 5 (17%)
+- EXTRACTED: 37 (73%)
+- INFERRED: 14 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,38 +1,44 @@
 # Community 461
 
-> 7 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
-- **.destinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
-- **MIDI — NeoST choisit son appareil, dans les deux sens (2026-08-29)** (4 connections) — `CHANGELOG.md`
-- **.receiveExternal()** (3 connections) — `src/io/MidiAcia.hpp`
-- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **.portAvailable()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **.rxCanAccept()** (2 connections) — `src/io/MidiAcia.hpp`
+- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
+- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
+- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **path** (8 connections)
+- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 399](Community_399.md) (10 shared connections)
+- [Community 360](Community_360.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/io/MidiAcia.hpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (53%)
-- INFERRED: 9 (47%)
+- EXTRACTED: 64 (86%)
+- INFERRED: 10 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 69
 
-> 51 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -22,27 +22,29 @@
 - **child()** (6 connections) — `tools/libretro_fuzz.py`
 - **Log** (5 connections) — `tools/libretro_fuzz.py`
 - **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **main()** (5 connections) — `tools/libretro_fuzz.py`
 - **.ram()** (4 connections) — `tools/libretro_frontend.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
 - **.key()** (3 connections) — `tools/libretro_frontend.py`
 - **.set_option()** (3 connections) — `tools/libretro_frontend.py`
 - **.tap()** (3 connections) — `tools/libretro_frontend.py`
 - **.touch()** (3 connections) — `tools/libretro_frontend.py`
 - **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- *... and 26 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (14 shared connections)
-- [Community 26](Community_26.md) (8 shared connections)
-- [Community 80](Community_80.md) (7 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 44](Community_44.md) (7 shared connections)
+- [Community 226](Community_226.md) (6 shared connections)
 - [Community 76](Community_76.md) (6 shared connections)
+- [Community 80](Community_80.md) (6 shared connections)
 - [Community 129](Community_129.md) (5 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
 - [Community 190](Community_190.md) (3 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
+- [Community 667](Community_667.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 101 (68%)
+- EXTRACTED: 100 (68%)
 - INFERRED: 47 (32%)
 - AMBIGUOUS: 0 (0%)
 

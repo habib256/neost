@@ -1,63 +1,59 @@
 # Community 67
 
-> 83 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **hashlib** (49 connections)
-- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
 - **run_os_judges.py** (28 connections) — `tools/run_os_judges.py`
 - **import_atari_legend.py** (16 connections) — `tools/import_atari_legend.py`
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
 - **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
 - **import_demozoo.py** (10 connections) — `tools/import_demozoo.py`
 - **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
 - **main()** (7 connections) — `tools/import_atari_legend.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
 - **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
 - **csv** (7 connections)
 - **mint_tree()** (6 connections) — `tools/run_os_judges.py`
 - **rom()** (6 connections) — `tools/run_os_judges.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
 - **gzip** (6 connections)
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
 - **make_catalogue()** (5 connections) — `tools/import_atari_legend.py`
 - **read_export()** (5 connections) — `tools/import_atari_legend.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- *... and 58 more nodes in this community*
+- **headless()** (5 connections) — `tools/run_os_judges.py`
+- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
+- **launcher()** (5 connections) — `tools/run_os_judges.py`
+- **main()** (5 connections) — `tools/run_os_judges.py`
+- **media()** (5 connections) — `tools/run_os_judges.py`
+- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
+- **recognise()** (4 connections) — `tools/import_atari_legend.py`
+- **main()** (4 connections) — `tools/import_demozoo.py`
+- **read_export()** (4 connections) — `tools/import_demozoo.py`
+- **make_image()** (4 connections) — `tools/run_os_judges.py`
+- **prg()** (4 connections) — `tools/run_os_judges.py`
+- **words()** (4 connections) — `tools/run_os_judges.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (31 shared connections)
-- [Community 26](Community_26.md) (23 shared connections)
-- [Community 226](Community_226.md) (16 shared connections)
-- [Community 118](Community_118.md) (12 shared connections)
-- [Community 186](Community_186.md) (9 shared connections)
-- [Community 24](Community_24.md) (6 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 34](Community_34.md) (4 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 118](Community_118.md) (19 shared connections)
+- [Community 34](Community_34.md) (9 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
+- [Community 186](Community_186.md) (5 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 422](Community_422.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/import_atari_legend.py`
 - `tools/import_demozoo.py`
-- `tools/run_falcon_demos.py`
 - `tools/run_os_judges.py`
-- `tools/run_server_equiv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 272 (97%)
-- INFERRED: 7 (3%)
+- EXTRACTED: 123 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

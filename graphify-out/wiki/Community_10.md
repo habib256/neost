@@ -1,78 +1,78 @@
 # Community 10
 
-> 292 nodes
+> 270 nodes
 
 ## Key Concepts
 
 - **Machine** (322 connections) — `src/core/Machine.hpp`
 - **Machine.cpp** (106 connections) — `src/core/Machine.cpp`
-- **.liveNow()** (97 connections) — `src/core/Scheduler.hpp`
-- **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
-- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
+- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
+- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
+- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
 - **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
-- **.firingDue()** (23 connections) — `src/core/Scheduler.hpp`
+- **.loadStateBody_()** (21 connections) — `src/core/Machine.hpp`
 - **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
-- **Machine::onHbl()** (21 connections) — `src/core/Machine.cpp`
-- **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (21 connections) — `CHANGELOG.md`
-- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
-- **.parkedInInstruction()** (18 connections) — `src/core/Machine.hpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
+- **.saveState()** (21 connections) — `src/core/Machine.hpp`
+- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **.loadState()** (19 connections) — `src/core/Machine.hpp`
+- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
 - **size_t** (16 connections)
-- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
-- **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
-- **.updateIrq()** (13 connections) — `src/io/Mfp.hpp`
+- **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
 - **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
 - **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
+- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
 - **string** (12 connections)
-- **Interruptions (MFP 68901)** (12 connections) — `docs/IMPLEMENTED.md`
-- **.runTo()** (11 connections) — `src/core/Crossbar.hpp`
-- *... and 267 more nodes in this community*
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **.setClocks()** (11 connections) — `src/core/Machine.hpp`
+- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
+- **.falcon040()** (11 connections) — `src/core/Bus.hpp`
+- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
+- *... and 245 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (84 shared connections)
-- [Community 292](Community_292.md) (46 shared connections)
-- [Community 627](Community_627.md) (41 shared connections)
-- [Community 7](Community_7.md) (40 shared connections)
-- [Community 116](Community_116.md) (38 shared connections)
-- [Community 87](Community_87.md) (35 shared connections)
-- [Community 13](Community_13.md) (35 shared connections)
-- [Community 27](Community_27.md) (23 shared connections)
-- [Community 5](Community_5.md) (23 shared connections)
-- [Community 653](Community_653.md) (20 shared connections)
-- [Community 64](Community_64.md) (17 shared connections)
-- [Community 37](Community_37.md) (17 shared connections)
+- [Community 87](Community_87.md) (54 shared connections)
+- [Community 8](Community_8.md) (39 shared connections)
+- [Community 292](Community_292.md) (37 shared connections)
+- [Community 136](Community_136.md) (33 shared connections)
+- [Community 59](Community_59.md) (27 shared connections)
+- [Community 14](Community_14.md) (21 shared connections)
+- [Community 23](Community_23.md) (17 shared connections)
+- [Community 496](Community_496.md) (16 shared connections)
+- [Community 6](Community_6.md) (14 shared connections)
+- [Community 52](Community_52.md) (14 shared connections)
+- [Community 296](Community_296.md) (12 shared connections)
+- [Community 548](Community_548.md) (12 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
+- `docs/FALCON_BRINGUP.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/IMPLEMENTED.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - `docs/TT_BRINGUP.md`
-- `src/core/Blitter.hpp`
+- `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Crossbar.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/core/DebugReport.cpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
-- `src/core/YM2149.hpp`
+- `src/core/StateArchive.hpp`
+- `src/gui/App.cpp`
+- `src/io/CdRom.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 718 (52%)
-- INFERRED: 666 (48%)
+- EXTRACTED: 627 (61%)
+- INFERRED: 404 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

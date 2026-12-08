@@ -1,50 +1,65 @@
 # Community 59
 
-> 22 nodes
+> 83 nodes
 
 ## Key Concepts
 
 - **EmuFiber** (40 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **.parkedInInstruction()** (18 connections) — `src/core/Machine.hpp`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **Machine::rollFrameInInstruction_()** (8 connections) — `src/core/Machine.cpp`
+- **Machine::runFrame()** (7 connections) — `src/core/Machine.cpp`
+- **.beginFrame_()** (6 connections) — `src/core/Machine.hpp`
+- **.setFrameFiber()** (6 connections) — `src/core/Machine.hpp`
+- **Machine::abortParked_()** (6 connections) — `src/core/Machine.cpp`
+- **Machine::requestParkedAbort()** (6 connections) — `src/core/Machine.cpp`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::supported()** (5 connections) — `src/core/EmuFiber.cpp`
+- **.debugBreakHit()** (5 connections) — `src/core/Machine.hpp`
+- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **EmuFiber::synchronous()** (4 connections) — `src/core/EmuFiber.cpp`
+- **Machine::canLoadNow_()** (4 connections) — `src/core/Machine.cpp`
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
 - **.switchToHost()** (3 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::runJobs()** (3 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::yield()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.onFiber()** (2 connections) — `src/core/EmuFiber.hpp`
-- **.requestAbort()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.runJobs()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.supported()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.synchronous()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.EmuFiber()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.operator=()** (1 connections) — `src/core/EmuFiber.hpp`
-- **function** (1 connections)
-- **size_t** (1 connections)
-- **exception_ptr** (1 connections)
-- **aborted_** (1 connections) — `src/core/EmuFiber.hpp`
-- **abortReq_** (1 connections) — `src/core/EmuFiber.hpp`
-- **error_** (1 connections) — `src/core/EmuFiber.hpp`
-- **inside_** (1 connections) — `src/core/EmuFiber.hpp`
-- **job_** (1 connections) — `src/core/EmuFiber.hpp`
-- **kStackBytes** (1 connections) — `src/core/EmuFiber.hpp`
-- **quit_** (1 connections) — `src/core/EmuFiber.hpp`
-- **Impl** (1 connections)
+- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
+- **.abandonSlice()** (3 connections) — `src/core/Blitter.hpp`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 412](Community_412.md) (7 shared connections)
-- [Community 575](Community_575.md) (2 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 10](Community_10.md) (27 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 627](Community_627.md) (6 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/core/Blitter.hpp`
 - `src/core/EmuFiber.cpp`
 - `src/core/EmuFiber.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (91%)
-- INFERRED: 4 (9%)
+- EXTRACTED: 135 (72%)
+- INFERRED: 53 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # Community 36
 
-> 65 nodes
+> 69 nodes
 
 ## Key Concepts
 
-- **MeasurementCases** (30 connections) — `tools/check_compare_titles.py`
+- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
 - **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
 - **midi_compare.py** (18 connections) — `tools/midi_compare.py`
 - **read_smf()** (10 connections) — `tools/midi_compare.py`
@@ -17,7 +17,7 @@
 - **read_log()** (7 connections) — `tools/midi_compare.py`
 - **wr_vlq()** (7 connections) — `tools/midi_compare.py`
 - **main()** (7 connections) — `tools/midi_simplify.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
 - **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
 - **smf_track_events()** (6 connections) — `tools/midi_compare.py`
 - **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
@@ -29,14 +29,14 @@
 - **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
 - **short_name()** (5 connections) — `tools/midi_simplify.py`
 - **.run_manifest()** (4 connections) — `tools/check_compare_titles.py`
-- *... and 40 more nodes in this community*
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (10 shared connections)
-- [Community 26](Community_26.md) (9 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 149](Community_149.md) (2 shared connections)
+- [Community 26](Community_26.md) (21 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 422](Community_422.md) (4 shared connections)
+- [Community 149](Community_149.md) (3 shared connections)
 - [Community 118](Community_118.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
 
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 158 (96%)
-- INFERRED: 6 (4%)
+- EXTRACTED: 171 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

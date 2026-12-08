@@ -1,48 +1,46 @@
 # Community 353
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Crossbar.hpp** (14 connections) — `src/core/Crossbar.hpp`
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **climits** (4 connections)
-- **verilated** (4 connections)
-- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
-- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
-- **main()** (3 connections) — `tools/stcpu_bench.cpp`
-- **main()** (2 connections) — `tools/stblitter_bench.cpp`
-- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
-- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
-- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
-- **StateArchive** (1 connections) — `src/core/Crossbar.hpp`
-- **vstblitter_bench_top** (1 connections)
-- **vstcpu_bench_top** (1 connections)
+- **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
+- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
+- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.dispatchCommand()** (2 connections) — `src/io/Ikbd.hpp`
+- **.commandLengthForTest()** (2 connections) — `src/io/Ikbd.hpp`
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
 
 ## Relationships
 
-- [Community 51](Community_51.md) (9 shared connections)
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 133](Community_133.md) (3 shared connections)
-- [Community 542](Community_542.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 132](Community_132.md) (1 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 334](Community_334.md) (4 shared connections)
+- [Community 158](Community_158.md) (2 shared connections)
+- [Community 383](Community_383.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
+- `src/io/Ikbd.hpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/ikbd_output_capacity_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (66%)
+- INFERRED: 10 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

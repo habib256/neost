@@ -1,6 +1,6 @@
 # Community 93
 
-> 63 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -9,13 +9,13 @@
 - **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
 - **.at()** (16 connections) — `src/io/PortDevices.hpp`
 - **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
 - **.fits()** (13 connections) — `src/io/PortDevices.hpp`
 - **.portsApply()** (12 connections) — `src/core/Machine.hpp`
 - **.plugPort()** (11 connections) — `src/core/Machine.hpp`
-- **consumeDongleRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
 - **.id()** (9 connections) — `src/io/PortDevices.hpp`
 - **.label()** (9 connections) — `src/io/PortDevices.hpp`
+- **Port** (8 connections) — `src/io/PortDevices.hpp`
 - **.defaultPort()** (8 connections) — `src/io/PortDevices.hpp`
 - **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
 - **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
@@ -29,22 +29,22 @@
 - **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
 - **.setPortBDac()** (7 connections) — `src/core/YM2149.hpp`
 - **.setGpipReadHook()** (6 connections) — `src/io/Mfp.hpp`
-- *... and 38 more nodes in this community*
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 116](Community_116.md) (9 shared connections)
-- [Community 189](Community_189.md) (9 shared connections)
+- [Community 87](Community_87.md) (16 shared connections)
+- [Community 136](Community_136.md) (12 shared connections)
+- [Community 189](Community_189.md) (11 shared connections)
+- [Community 52](Community_52.md) (10 shared connections)
 - [Community 6](Community_6.md) (9 shared connections)
-- [Community 52](Community_52.md) (8 shared connections)
-- [Community 255](Community_255.md) (7 shared connections)
-- [Community 178](Community_178.md) (7 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 87](Community_87.md) (6 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
 - [Community 68](Community_68.md) (6 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 627](Community_627.md) (5 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
 - [Community 653](Community_653.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,6 @@
 - `src/core/Machine.hpp`
 - `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/io/Fdc.hpp`
 - `src/io/Mfp.hpp`
 - `src/io/PortDevices.cpp`
 - `src/io/PortDevices.hpp`
@@ -63,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 179 (66%)
-- INFERRED: 93 (34%)
+- EXTRACTED: 190 (69%)
+- INFERRED: 84 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

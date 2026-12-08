@@ -1,59 +1,64 @@
 # Community 81
 
-> 28 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **DasmStyle** (16 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Syntax** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LetterCase** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.setDasmStyle()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **.setIplDelay()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **.setDataStyle()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **.validate()** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.NeostMoira()** (4 connections) — `src/core/Cpu68k.cpp`
-- **.getDasmStyle()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **Patch local : `NEOST_IPLFETCH` (reconnaissance IPL différée)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.pollIpl()** (2 connections) — `extern/moira/Moira/Moira.h`
-- **.validate()** (2 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.getDataStyle()** (2 connections) — `extern/moira/Moira/Moira.h`
-- **.StrWriter()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.applyIplFetchConfig()** (2 connections) — `src/core/Cpu68k.cpp`
-- **letterCase** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **numberFormat** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **syntax** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **tab** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LOWER_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MIXED_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UPPER_CASE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GNU** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GNU_MIT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MOIRA** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 3 more nodes in this community*
+- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
+- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
+- **.runTo()** (11 connections) — `src/core/Crossbar.hpp`
+- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
+- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
+- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
+- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
+- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
+- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
+- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
+- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
+- **.slotDate()** (5 connections) — `src/core/Crossbar.hpp`
+- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
+- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
+- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
+- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
+- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
+- **10. Suites du Falcon expérimental et travaux communs** (4 connections) — `TODO.md`
+- **.liveDate()** (3 connections) — `src/core/Crossbar.hpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 370](Community_370.md) (3 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 297](Community_297.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
+- [Community 133](Community_133.md) (36 shared connections)
+- [Community 91](Community_91.md) (30 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 218](Community_218.md) (3 shared connections)
+- [Community 448](Community_448.md) (3 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
+- [Community 625](Community_625.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.cpp`
+- `TODO.md`
+- `src/core/Bus.hpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
+- `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (82%)
-- INFERRED: 9 (18%)
+- EXTRACTED: 108 (61%)
+- INFERRED: 68 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

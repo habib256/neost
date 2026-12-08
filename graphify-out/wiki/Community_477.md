@@ -19,10 +19,10 @@
 - [Community 23](Community_23.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 300](Community_300.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
 - [Community 627](Community_627.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files

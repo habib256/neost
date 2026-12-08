@@ -1,44 +1,63 @@
 # Community 153
 
-> 18 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
-- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **MachineType** (79 connections) — `src/core/MachineType.hpp`
+- **TosInfo** (13 connections) — `src/core/TosChoice.hpp`
+- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
+- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
+- **tosRunsMachine()** (7 connections) — `src/core/TosChoice.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **system_error** (5 connections)
+- **machineIsMega()** (4 connections) — `src/core/MachineType.hpp`
+- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **.claimsRtc()** (2 connections) — `src/core/Bus.hpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **Falcon** (1 connections) — `src/core/MachineType.hpp`
+- **MegaSt** (1 connections) — `src/core/MachineType.hpp`
+- **MegaSte** (1 connections) — `src/core/MachineType.hpp`
+- **St** (1 connections) — `src/core/MachineType.hpp`
+- **Ste** (1 connections) — `src/core/MachineType.hpp`
+- **Tt** (1 connections) — `src/core/MachineType.hpp`
+- **country** (1 connections) — `src/core/TosChoice.hpp`
+- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
+- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (4 shared connections)
-- [Community 122](Community_122.md) (3 shared connections)
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 87](Community_87.md) (23 shared connections)
+- [Community 496](Community_496.md) (11 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 399](Community_399.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 241](Community_241.md) (2 shared connections)
+- [Community 636](Community_636.md) (2 shared connections)
+- [Community 145](Community_145.md) (2 shared connections)
+- [Community 649](Community_649.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fuzz_diskimage.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 112 (90%)
+- INFERRED: 12 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---
