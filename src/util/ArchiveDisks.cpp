@@ -30,11 +30,30 @@ std::string lowerOf(std::string s) {
 
 std::string extOf(const std::string& path) { return lowerOf(fs::path(path).extension().string()); }
 
-bool readAll(const std::string& path, std::vector<uint8_t>& out) {
+// Plafond d'une archive lue en mémoire. Les disquettes qu'elle rend tiennent dans
+// Reader::kMaxUnpacked (256 Mo) ; la marge couvre les membres qui ne sont pas extraits
+// (documents, image de disque dur).
+constexpr std::uintmax_t kMaxArchiveBytes = std::uintmax_t(1) << 30;
+
+// Lit l'archive après avoir contrôlé sa nature et sa taille. L'ancienne lecture allait
+// jusqu'à la fin du flux sans rien vérifier : une archive de plusieurs gigaoctets occupait
+// autant de mémoire avant d'être refusée, un tube ou /dev/zero n'en finissait pas.
+bool readAll(const std::string& path, std::vector<uint8_t>& out, std::string& why) {
+    std::error_code ec;
+    const fs::file_status status = fs::status(path, ec);
+    if (ec || !fs::exists(status)) { why = "cannot read the archive"; return false; }
+    if (!fs::is_regular_file(status)) { why = "not a regular file"; return false; }
+    const std::uintmax_t size = fs::file_size(path, ec);
+    if (ec) { why = "cannot read the archive"; return false; }
+    if (size > kMaxArchiveBytes) { why = "archive too large (more than 1 GB)"; return false; }
     std::ifstream f(path, std::ios::binary);
-    if (!f) return false;
-    out.assign(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
-    return bool(f) || f.eof();
+    out.resize(std::size_t(size));
+    if (!f || (size && !f.read(reinterpret_cast<char*>(out.data()), std::streamsize(size)))) {
+        out.clear();
+        why = "cannot read the archive";
+        return false;
+    }
+    return true;
 }
 
 // Écrit `data` en `path` s'il n'existe pas. Passe par un fichier « .part » renommé :
@@ -102,7 +121,8 @@ bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
     disks.clear();
     auto fail = [&](const std::string& why) { if (err) *err = why; return false; };
     std::vector<uint8_t> raw;
-    if (!readAll(archive, raw)) return fail("cannot read the archive");
+    std::string why;
+    if (!readAll(archive, raw, why)) return fail(why);
     const auto key = imageKey(hashImageBytes(imageNameHash(archive), raw.data(), raw.size()));
     const auto root = cacheGroup(archive, cacheRoot, raw.size()) / key;
     std::string e;

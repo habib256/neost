@@ -98,6 +98,14 @@ public:
 
     struct DialJob;             // numérotation en vol (partagée avec son fil hôte)
 
+    // Numérotations en vol dans tout le processus, abandonnées comprises : un fil hôte vit
+    // jusqu'à l'issue de sa résolution et de sa connexion. Au-delà, ATD répond NO CARRIER.
+    static constexpr int kMaxDialThreads = 4;
+    // Connexion d'une numérotation (hôte, port, délai en ms, erreur) ; vide = neonet::tcpConnect.
+    // Remplacée par les tests pour tenir une numérotation en vol sans dépendre du réseau.
+    using Connector = std::function<neonet::SocketHandle(const std::string&, int, int, std::string&)>;
+    static void setConnectorForTest(Connector connector);
+
 private:
     std::unique_ptr<ModemPort> port_;
     std::function<void(uint8_t)> toSt_;

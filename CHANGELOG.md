@@ -18,6 +18,24 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Entrées hostiles : feuilles .cue, archives, modem et anneau MIDI
+
+- Une feuille `.cue` est refusée quand l’index 1 d’une piste tombe après sa
+  fin, même avec un `POSTGAP`. Les numéros de piste, d’index, de session et
+  les positions `mm:ss:ff` n’acceptent que des chiffres. Un fichier de plus de
+  2^32 secteurs ne donne plus un disque de quelques blocs.
+- Une archive de disquettes de plus de 1 Go, ou qui n’est pas un fichier, est
+  refusée avant d’être lue en mémoire.
+- Modem Hayes : numéroter pendant qu’un appel entrant sonne rejette
+  l’appelant. `RING` n’arrive plus dans le flux de l’appel sortant et `ATS0`
+  ne ferme plus l’appel établi. Au plus quatre numérotations abandonnées
+  restent en vol. L’écoute des appels entrants ne peut plus attendre dans
+  `accept`.
+- Anneau MIDI : un datagramme UDP vide n’arrête plus la collecte de la trame.
+  Fermer l’anneau jette les octets reçus qui attendaient encore.
+- Le palier `fast` refusait de démarrer : sept étapes ajoutées le jour même
+  manquaient au registre `tools/fast_guards.json`. Elles y sont inscrites.
+
 ## 2026-12-08 — WAV et transport MIDI hôtes
 
 - Les sons de lecteur respectent les longueurs RIFF et refusent les blocs

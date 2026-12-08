@@ -138,6 +138,34 @@
       "since": "2026-11-29",
       "last_real_catch": {"date": "2026-11-29", "what": "--shot et --shot-window sortaient en succès quand la capture demandée échouait", "source": "check_gui_captures.py"}
     },
+    "Verdicts du banc de débit (mesures simulées)": {
+      "since": "2026-12-08",
+      "last_real_catch": null
+    },
+    "Verdicts du banc de cycles (captures et périodes)": {
+      "since": "2026-12-08",
+      "last_real_catch": null
+    },
+    "Import de l’export PostgreSQL Demozoo": {
+      "since": "2026-12-08",
+      "last_real_catch": null
+    },
+    "Import de l’export MariaDB Atari Legend": {
+      "since": "2026-12-08",
+      "last_real_catch": null
+    },
+    "Import des catalogues de disquettes TOSEC et No-Intro": {
+      "since": "2026-12-08",
+      "last_real_catch": null
+    },
+    "Génération d’images ACSI (dossiers, donneur et publication)": {
+      "since": "2026-12-08",
+      "last_real_catch": null
+    },
+    "Contrôle structurel FAT12 (cas limites)": {
+      "since": "2026-12-08",
+      "last_real_catch": null
+    },
     "NAT intégré : protocoles, fragments, IPv6 et redirections locales": {
       "since": "2026-11-09",
       "last_real_catch": null

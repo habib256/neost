@@ -6,14 +6,18 @@
 // raccroché sur chute de DTR (&D2) et non (&D0), abandon d'une numérotation par un
 // caractère, raccroché au reset du PSG (lignes du port A au repos), liste blanche
 // de domaines (numérotation hors liste refusée sans toucher au réseau), appel entrant
-// (RING, RI, ATA, ATS0) et port SCC (DCD, DTR de WR5, file de 256 octets jamais débordée).
+// (RING, RI, ATA, ATS0) et port SCC (DCD, DTR de WR5, file de 256 octets jamais débordée),
+// numérotation sur un appel qui sonne, écoute non bloquante, plafond des numérotations en vol.
 #include "net/HayesModem.hpp"
 #include "core/YM2149.hpp"
 #include "io/Mfp.hpp"
 #include "io/Scc.hpp"
 
 #include <chrono>
+#include <condition_variable>
 #include <cstdio>
+#include <memory>
+#include <mutex>
 #include <string>
 #include <thread>
 
@@ -22,6 +26,7 @@
 #include <ws2tcpip.h>
 #else
 #include <arpa/inet.h>
+#include <fcntl.h>
 #include <netinet/in.h>
 #include <poll.h>
 #include <sys/socket.h>
@@ -420,8 +425,107 @@ int main() {
         expect(rr0() & 0x08, "SCC B: unplugging the modem restores DCD");
     }
 
+    // 11) Chasse du 2026-12-08. Numéroter pendant qu'un appel entrant sonne : la ligne est
+    //     prise, l'appelant est rejeté. Sans le correctif la sonnerie continuait : RING
+    //     arrivait dans le flux de l'appel sortant, et sous ATS0=2 la deuxième sonnerie
+    //     décrochait en fermant l'appel établi.
+    {
+        Rig r;
+        std::string err, cerr;
+        expect(r.modem.listen(0, true, err), "listen while testing a dial over a ringing call");
+        r.type("ATE0S0=2\r");
+        const neonet::SocketHandle caller = neonet::tcpConnect("127.0.0.1", r.modem.listenPort(), 1000, cerr);
+        for (int i = 0; i < 40 && !r.modem.ringing(); ++i) {
+            r.modem.poll();
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+        expect(r.modem.ringing(), "incoming call rings before the dial");
+        r.type(dialCmd(srv.port));
+        expect(!r.modem.ringing(), "dialing takes the line: the ringing call is dropped");
+        expect(r.waitFor("CONNECT", 3000), "outgoing call established");
+        const neonet::SocketHandle peer = srv.accept(1000);
+        r.out.clear();
+        for (int i = 0; i < 700; ++i) r.modem.poll();      // plus de deux cycles de sonnerie
+        expect(r.out.empty(), "no RING nor CONNECT injected into the outgoing call");
+        expect(r.modem.connected() && !peerSeesEof(peer, 100), "the dialed call is still up");
+        expect(peerSeesEof(caller, 500), "the caller sees the line drop");
+        neonet::sockClose(peer);
+        neonet::sockClose(caller);
+    }
+
+#ifndef _WIN32
+    // 12) L'écoute ne bloque jamais accept() (appelant reparti entre poll et accept), et la
+    //     connexion acceptée reste bloquante (sous BSD et macOS elle hériterait du mode).
+    {
+        int port = 0;
+        std::string err;
+        const neonet::SocketHandle l = neonet::tcpListen(0, true, port, err);
+        expect(neonet::socketValid(l) && (fcntl(l, F_GETFL, 0) & O_NONBLOCK), "listening socket is non-blocking");
+        const neonet::SocketHandle c = neonet::tcpConnect("127.0.0.1", port, 1000, err);
+        neonet::SocketHandle a = neonet::kInvalidSocket;
+        for (int i = 0; i < 40 && !neonet::socketValid(a); ++i) {
+            a = neonet::sockAcceptPending(l);
+            if (!neonet::socketValid(a)) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+        expect(neonet::socketValid(a) && !(fcntl(a, F_GETFL, 0) & O_NONBLOCK), "accepted socket is blocking");
+        neonet::sockClose(a);
+        neonet::sockClose(c);
+        neonet::sockClose(l);
+    }
+#endif
+
+    // 13) Numérotations abandonnées : au plus kMaxDialThreads fils hôtes en vie. La connexion
+    //     de test attend un signal, pour tenir les numérotations en vol sans réseau. Son
+    //     état est partagé par copie : un fil hôte peut finir après ce bloc.
+    {
+        struct Sync { std::mutex m; std::condition_variable cv; bool release = false; int started = 0; };
+        const auto sync = std::make_shared<Sync>();
+        HayesModem::setConnectorForTest([sync](const std::string&, int, int, std::string& err) {
+            std::unique_lock<std::mutex> lk(sync->m);
+            ++sync->started;
+            sync->cv.wait(lk, [&] { return sync->release; });
+            err = "test connector";
+            return neonet::kInvalidSocket;
+        });
+        auto startedIs = [&](int n, int ms) {
+            const auto end = Clock::now() + std::chrono::milliseconds(ms);
+            for (;;) {
+                { std::lock_guard<std::mutex> lk(sync->m); if (sync->started == n) return true; }
+                if (Clock::now() >= end) return false;
+                std::this_thread::sleep_for(std::chrono::milliseconds(2));
+            }
+        };
+        Rig r;
+        r.type("ATE0\r");
+        for (int i = 0; i < HayesModem::kMaxDialThreads; ++i) {
+            r.out.clear();
+            r.type("ATDexample.invalid\r");
+            expect(r.modem.dialing(), "dial accepted below the pending limit");
+            r.type("x");                             // abandon : le fil hôte reste en vie
+            expect(r.out == "NO CARRIER\r\n" && !r.modem.dialing(), "dial aborted by a character");
+        }
+        expect(startedIs(HayesModem::kMaxDialThreads, 3000), "one host thread per aborted dial");
+        r.out.clear();
+        r.type("ATDexample.invalid\r");
+        expect(r.out == "NO CARRIER\r\n" && !r.modem.dialing(), "dial refused while four aborted dials are pending");
+        expect(startedIs(HayesModem::kMaxDialThreads, 50), "no host thread for the refused dial");
+        { std::lock_guard<std::mutex> lk(sync->m); sync->release = true; }
+        sync->cv.notify_all();
+        bool again = false;
+        const auto end = Clock::now() + std::chrono::milliseconds(3000);
+        while (!again && Clock::now() < end) {
+            r.out.clear();
+            r.type("ATDexample.invalid\r");
+            again = r.modem.dialing();
+            if (!again) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+        expect(again && r.waitFor("NO CARRIER", 3000), "dialing works again once the pending dials have ended");
+        HayesModem::setConnectorForTest({});
+    }
+
     if (fails) return 1;
     std::fprintf(stderr, "[modem-test] AT chain, async dial, DTR &D2/&D0, dial abort, "
-                         "PSG reset, domain allowlist, incoming call, ATS0, SCC port: OK\n");
+                         "PSG reset, domain allowlist, incoming call, ATS0, SCC port, dial over a ringing call, "
+                         "non-blocking listen, pending dial limit: OK\n");
     return 0;
 }

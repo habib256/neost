@@ -43,7 +43,9 @@ transparent octets ↔ socket) ; interactivement, `UNITERM.PRG` fait la même ch
 sur un fil hôte ; `CONNECT` ou `NO CARRIER` arrive à la trame qui suit l'issue, sans geler
 le fil d'émulation ni le GUI. Tout caractère reçu pendant la numérotation l'abandonne
 (`NO CARRIER`, ITU-T V.250), sauf le LF d'une ligne terminée en CRLF : un `ATH` ou un `+++`
-annulent donc par leur premier octet. **DTR** (PSG port A bit 4, actif bas) est suivi par
+annulent donc par leur premier octet. Le fil hôte d'une numérotation abandonnée vit jusqu'à
+l'issue de sa connexion : au-delà de quatre numérotations en vol (2026-12-08), `ATD` répond
+`NO CARRIER` et le journal le dit. **DTR** (PSG port A bit 4, actif bas) est suivi par
 `AT&Dn` sur un **front** active → inactive : `&D0` ignore, `&D1` repasse en mode commande,
 `&D2` (défaut) raccroche, `&D3` réinitialise. Le **reset du ST** remet le port A du PSG au
 repos : DTR retombe et un appel en cours est raccroché sous `&D2`, comme sur le fer — le
@@ -78,7 +80,8 @@ défaut) : une connexion TCP au port fait sonner le modem — `RING`, et RI asse
 100 trames sur 300 (2 s sur 6 à 50 Hz, cadence nord-américaine, [E]) ; `ATA` décroche,
 `ATS0=n` décroche seul à la n-ième sonnerie, `ATS0?` relit le registre. Un appel
 non décroché au bout de dix sonneries est rejeté. Un appel en cours laisse le suivant en
-file d'attente TCP. La liste blanche de domaines ne filtre que les appels sortants.
+file d'attente TCP. Numéroter pendant qu'un appel sonne prend la ligne : l'appelant est
+rejeté (2026-12-08). La liste blanche de domaines ne filtre que les appels sortants.
 Banc : `tools/run_tt_serial.py` (TT, Modem 2). GUI : champ *Answer calls* de la page Network
 (clé `modem_listen=`, relue par `--from-cfg` quand `modem=1`), port écouté affiché.
 

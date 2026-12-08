@@ -11,6 +11,15 @@
 #include <thread>
 #include <vector>
 
+#ifdef _WIN32
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#endif
+
 namespace {
 // Réception sans socket : doublon, réordre, source étrangère, ancien format brut,
 // pair redémarré et relève d'une source muette.
@@ -74,9 +83,61 @@ int specChecks() {
     return fails;
 }
 
+// Chasse du 2026-12-08. Les deux cas échouent sans leur correctif.
+int hostileChecks() {
+    int fails = 0;
+    auto expect = [&](bool ok, const char* what) {
+        if (!ok) { std::fprintf(stderr, "[midi-ring] FAIL: %s\n", what); ++fails; }
+    };
+    // Fermer l'anneau jette les octets reçus : ils sortaient encore par tryPop, dans
+    // l'anneau suivant ou après la coupure.
+    {
+        MidiRing r;
+        const uint8_t note[2] = {0x90, 0x40};
+        const std::vector<uint8_t> d = MidiRing::encode(1, 1, note, 2);
+        expect(r.ingest(d.data(), int(d.size()), "upstream", 0), "datagram queued before close");
+        r.close();
+        uint8_t b = 0;
+        expect(!r.tryPop(b), "close drops the bytes still queued");
+    }
+    // Un datagramme UDP vide (recvfrom rend 0) arrêtait la collecte de la trame : dix
+    // datagrammes vides devant un vrai le retardaient de dix trames, un flux continu le
+    // retenait sans fin.
+    {
+        MidiRing r;
+        int port = 0;
+        for (int p = 49300; p < 49400 && !port; ++p)
+            if (r.open("127.0.0.1:9", p)) port = p;
+        expect(port != 0, "bind a local UDP port for the empty-datagram test");
+        const neonet::SocketHandle s = static_cast<neonet::SocketHandle>(socket(AF_INET, SOCK_DGRAM, 0));
+        sockaddr_in to{};
+        to.sin_family = AF_INET;
+        to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+        to.sin_port = htons(uint16_t(port));
+        const uint8_t note[2] = {0x90, 0x40};
+        const std::vector<uint8_t> d = MidiRing::encode(1, 1, note, 2);
+        auto send = [&](const uint8_t* p, std::size_t n) {
+#ifdef _WIN32
+            sendto(SOCKET(s), reinterpret_cast<const char*>(p), int(n), 0, reinterpret_cast<const sockaddr*>(&to), sizeof to);
+#else
+            sendto(s, p, n, 0, reinterpret_cast<const sockaddr*>(&to), sizeof to);
+#endif
+        };
+        for (int i = 0; i < 10; ++i) send(d.data(), 0);
+        send(d.data(), d.size());
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        r.poll([](uint8_t) { return false; });
+        expect(r.stats().accepted == 1, "a valid datagram behind ten empty ones is collected in the same frame");
+        expect(r.stats().malformed == 10, "empty datagrams counted as malformed");
+        neonet::sockClose(s);
+    }
+    return fails;
+}
+
 int main() {
     if (const int f = ingestChecks()) return 10 + f;
     if (const int f = specChecks()) return 30 + f;
+    if (const int f = hostileChecks()) return 50 + f;
     MidiRing ring;
     bool opened = false;
     for (int port = 49152; port < 49252 && !opened; ++port)
