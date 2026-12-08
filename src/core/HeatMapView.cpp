@@ -221,6 +221,9 @@ Options parseOptions(std::string_view text) {
         }
         out = std::clamp(n, lo, hi);
     };
+    auto flag = [](std::string_view value, bool& out) {
+        if (value == "0" || value == "1") out = value == "1";
+    };
     while (!text.empty()) {
         const std::size_t sp = text.find_first_of(" \t");
         const std::string_view word = text.substr(0, sp);
@@ -228,28 +231,29 @@ Options parseOptions(std::string_view text) {
         const std::size_t eq = word.find('=');
         if (eq == std::string_view::npos) continue;
         const std::string_view k = word.substr(0, eq), v = word.substr(eq + 1);
-        const bool on = v == "1";
-        if (k == "mode") o.cumulative = v == "cumulative";
+        if (k == "mode") {
+            if (v == "recent" || v == "cumulative") o.cumulative = v == "cumulative";
+        }
         else if (k == "fade") number(v, 1, 1500, o.fadeFrames);
-        else if (k == "trail") o.trail = on;
-        else if (k == "show" && v.size() == std::size_t(kKinds)) {
+        else if (k == "trail") flag(v, o.trail);
+        else if (k == "show" && v.size() == std::size_t(kKinds) && v.find_first_not_of("01") == std::string_view::npos) {
             uint8_t m = 0;
             for (int i = 0; i < kKinds; ++i) m |= uint8_t((v[std::size_t(i)] == '1') << i);
             o.show = m;
         }
         else if (k == "row") { int r = o.rowCells; number(v, 0, 1 << 20, r); o.rowCells = normalizeRowCells(r); }
-        else if (k == "bottomup") o.bottomUp = on;
-        else if (k == "fill") o.fill = on;
-        else if (k == "glow") o.glow = on;
+        else if (k == "bottomup") flag(v, o.bottomUp);
+        else if (k == "fill") flag(v, o.fill);
+        else if (k == "glow") flag(v, o.glow);
         else if (k == "stram") { int mask = o.stRamBanks; number(v, 0, 0xFFFF, mask); o.stRamBanks = uint16_t(mask); }
-        else if (k == "ttram") o.showTtRam = on;
-        else if (k == "rom") o.showRom = on;
-        else if (k == "cartio") o.showCartIo = on;
-        else if (k == "regions") o.regions = on;
-        else if (k == "video") o.video = on;
-        else if (k == "symbols") o.symbols = on;
-        else if (k == "inspector") o.inspector = on;
-        else if (k == "minimap") o.minimap = on;
+        else if (k == "ttram") flag(v, o.showTtRam);
+        else if (k == "rom") flag(v, o.showRom);
+        else if (k == "cartio") flag(v, o.showCartIo);
+        else if (k == "regions") flag(v, o.regions);
+        else if (k == "video") flag(v, o.video);
+        else if (k == "symbols") flag(v, o.symbols);
+        else if (k == "inspector") flag(v, o.inspector);
+        else if (k == "minimap") flag(v, o.minimap);
     }
     return o;
 }
@@ -1433,8 +1437,10 @@ std::string ageText(uint32_t stamp, uint32_t now, int64_t frameCycles, int64_t c
 }
 
 bool parseHexAddress(std::string_view text, uint32_t& out) {
-    while (!text.empty() && (text.front() == ' ' || text.front() == '\t')) text.remove_prefix(1);
-    while (!text.empty() && (text.back() == ' ' || text.back() == '\t')) text.remove_suffix(1);
+    constexpr std::string_view whitespace = " \t\r\n\f\v";
+    const std::size_t first = text.find_first_not_of(whitespace);
+    if (first == std::string_view::npos) return false;
+    text = text.substr(first, text.find_last_not_of(whitespace) - first + 1);
     if (!text.empty() && text.front() == '$') text.remove_prefix(1);
     else if (text.size() > 2 && text[0] == '0' && (text[1] == 'x' || text[1] == 'X')) text.remove_prefix(2);
     if (text.empty() || text.size() > 8) return false;
@@ -1453,14 +1459,15 @@ bool parseHexAddress(std::string_view text, uint32_t& out) {
 
 ExportType exportType(std::string& path) {
     const std::size_t slash = path.find_last_of("/\\");
-    const std::size_t dot = path.find_last_of('.');
-    if (path.empty()) return ExportType::Unknown;
-    if (dot == std::string::npos || (slash != std::string::npos && dot < slash) ||
-        dot == (slash == std::string::npos ? 0 : slash + 1)) {   // pas d'extension (« .bashrc » non plus)
+    const std::size_t start = slash == std::string::npos ? 0 : slash + 1;
+    const std::string_view name = std::string_view(path).substr(start);
+    if (name.empty() || name == "." || name == "..") return ExportType::Unknown;
+    const std::size_t dot = name.find_last_of('.');
+    if (dot == std::string_view::npos || dot == 0) {       // « .bashrc » n'a pas d'extension
         path += ".png";
         return ExportType::Png;
     }
-    std::string ext = path.substr(dot + 1);
+    std::string ext(name.substr(dot + 1));
     for (char& c : ext) c = char(std::tolower(static_cast<unsigned char>(c)));
     if (ext == "png") return ExportType::Png;
     if (ext == "ppm") return ExportType::Ppm;
@@ -1482,7 +1489,20 @@ CellRef stepCell(const Layout& l, CellRef c, int dx, int dy) {
     const int64_t n = int64_t(c.cell) + int64_t(dx) + rows * int64_t(l.rowCells);
     if (n < 0 || n > UINT32_MAX) return c;
     CellRef next = relocateCell(l, {c.column, c.region, uint32_t(n)});
-    return next.valid() ? next : c;
+    if (next.valid()) return next;
+    if (dx != 0 || dy == 0 || c.column >= int(l.columns.size())) return c;
+    const Column& col = l.columns[c.column];
+    for (int i = 0; i < col.segs; ++i) {
+        const Segment& seg = col.seg[i];
+        if (seg.region != c.region || !seg.contains(c.cell)) continue;
+        // La dernière ligne peut être incomplète. Le mouvement vertical y garde
+        // la cellule la plus proche quand la colonne demandée n'existe pas.
+        const int64_t last = int64_t(seg.firstCell) + seg.cells - 1;
+        if (n > last && n - seg.firstCell < int64_t(seg.rows) * l.rowCells)
+            return {c.column, c.region, uint32_t(last)};
+        break;
+    }
+    return c;
 }
 
 double rowEdge(const Layout& l, uint32_t row) {
@@ -1609,15 +1629,13 @@ void HotList::restart() {
 }
 
 bool HotList::step(const HeatMap& heat, std::size_t pageBudget) {
-    if (heat.epoch() != epoch_ || !heat.detail()) {
-        // Carte effacée ou comptes libérés : ce qui est publié ne désigne plus rien.
-        const bool cleared = heat.epoch() != epoch_;
-        if (cleared || !heat.detail())
-            for (auto& p : pub_) p.clear();
+    if (heat.countEpoch() != epoch_) {
+        for (auto& p : pub_) p.clear();
+        ready_ = false;
         restart();
-        epoch_ = heat.epoch();
-        if (!heat.detail()) return false;
+        epoch_ = heat.countEpoch();
     }
+    if (!heat.detail()) return false;
     std::size_t used = 0;
     // Le tas de chaque type : sa tête est la MOINS chaude des n retenues.
     auto offer = [this](std::vector<HotCell>& h, const HotCell& c) {
@@ -1663,6 +1681,7 @@ bool HotList::step(const HeatMap& heat, std::size_t pageBudget) {
         std::sort(pub_[k].begin(), pub_[k].end(), hotterThan);
     }
     ++passes_;
+    ready_ = true;
     restart();
     return true;
 }
@@ -1825,7 +1844,7 @@ void minimapFrame(const Minimap& m, const Transform& view, double w, double h,
 
 bool minimapToCanvas(const Minimap& m, const Layout& l, double px, double py, bool clampInside,
                      double& cx, double& cy) {
-    if (!m.shown) return false;
+    if (!m.shown || !finite(px) || !finite(py)) return false;
     const bool inside = px >= m.x0 && px < m.x1 && py >= m.y0 && py < m.y1;
     if (!inside && !clampInside) return false;
     px = std::clamp(px, m.x0, m.x1);

@@ -1684,6 +1684,63 @@ void testHuntFixesView() {
           && !optionsWordsValid("show=12") && !optionsWordsValid("mode=fast"), "E1: options words validated");
 }
 
+void testHostEdgeCases() {
+    check(parseOptions("rom=invalid").showRom && parseOptions("inspector=1 inspector=").inspector,
+          "audit 1: malformed flags leave defaults and previous values alone");
+    check(parseOptions("mode=cumulative mode=typo").cumulative,
+          "audit 2: malformed mode leaves cumulative selected");
+    check(parseOptions("show=0100 show=01x1").show == (1u << 1),
+          "audit 3: malformed mask leaves the previous access filters intact");
+
+    uint32_t address = 0;
+    check(parseHexAddress(" \r\n$FF8240\r\n", address) && address == 0xFF8240,
+          "audit 4: address pasted with a CRLF");
+    std::string folder = "/tmp/captures/";
+    check(exportType(folder) == ExportType::Unknown && folder == "/tmp/captures/",
+          "audit 5: exporting to a directory path does not create a hidden PNG");
+    std::string dot = "/tmp/captures/.";
+    check(exportType(dot) == ExportType::Unknown && dot == "/tmp/captures/.",
+          "audit 6: exporting to a dot directory is rejected");
+
+    HeatMap heat;
+    heat.setDetail(true);
+    heat.setManualClock(512);
+    heat.note(HeatMap::Read, R::StRam, 0, 2);
+    heat.note(HeatMap::Read, R::StRam, 4096, 2);
+    HotList ranking;
+    ranking.step(heat, 0);
+    ranking.step(heat, 1);      // Le tas contient la première page, la seconde est en attente.
+    heat.setDetail(false);
+    heat.setDetail(true);
+    heat.note(HeatMap::Read, R::StRam, 4096, 2);
+    const bool finished = ranking.step(heat, 1);
+    const bool invalidated = !finished && ranking.top(HeatMap::Read).empty() && !ranking.ready();
+    ranking.step(heat, 0);
+    const auto& top = ranking.top(HeatMap::Read);
+    check(invalidated && top.size() == 1 && top.front().cell == 2048 && top.front().count == 1,
+          "audit 7: toggling detail between steps drops published and in-flight counts");
+    heat.setDetail(false);
+    ranking.step(heat, 1);
+    check(!ranking.ready() && ranking.top(HeatMap::Read).empty(),
+          "audit 8: disabling detail leaves the ranking waiting for a new pass");
+
+    MemoryMap map = stOnly(2 * (16 + 3));
+    Options options;
+    options.rowCells = 16;
+    options.bottomUp = false;
+    const Layout partial = makeLayout(map, options);
+    const CellRef start = locateAddress(partial, map, 2 * 10);
+    check(stepCell(partial, start, 0, 1).cell == 18 &&
+          stepCell(partial, locateAddress(partial, map, 2 * 18), 0, 1).cell == 18,
+          "audit 9: down arrow reaches the last cell of a short final row");
+
+    const Layout overview = makeLayout(stOnly(1u << 20), Options{});
+    const Minimap mini = placeMinimap(overview, 800, 600, true, 0.25, 200, 8, false, 0, 0);
+    double cx = 14.0, cy = 15.0;
+    check(mini.shown && !minimapToCanvas(mini, overview, std::nan(""), mini.y0, true, cx, cy) &&
+          cx == 14.0 && cy == 15.0, "audit 10: a non-finite minimap drag does not change the destination");
+}
+
 }  // namespace
 
 int testHeatMapView() {
@@ -1713,6 +1770,7 @@ int testHeatMapView() {
     testMinimap();
     testLabelsAndMinimap();
     testHuntFixesView();
+    testHostEdgeCases();
     std::printf("[heatview] %d checks, %d FAIL\n", g_checks, g_failures);
     if (const char* b = std::getenv("NEOST_HEATVIEW_BENCH"); b && *b == '1') {
         bench();
