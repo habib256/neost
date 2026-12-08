@@ -32,11 +32,11 @@
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 - [Community 245](Community_245.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 184](Community_184.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files

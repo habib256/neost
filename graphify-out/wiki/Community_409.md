@@ -4,28 +4,28 @@
 
 ## Key Concepts
 
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **base2** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **data** (1 connections) — `src/core/HeatMapView.hpp`
+- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **half** (1 connections) — `src/core/HeatMapView.hpp`
+- **window** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 105](Community_105.md) (3 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiTimecode.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

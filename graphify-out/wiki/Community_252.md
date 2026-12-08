@@ -30,8 +30,8 @@
 - [Community 460](Community_460.md) (2 shared connections)
 - [Community 467](Community_467.md) (2 shared connections)
 - [Community 230](Community_230.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 

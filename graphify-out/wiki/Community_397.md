@@ -1,6 +1,6 @@
 # Community 397
 
-> 16 nodes
+> 15 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **Positional** (5 connections) — `src/util/RomProbe.hpp`
 - **looksLikeTosHeader()** (5 connections) — `src/util/RomProbe.cpp`
 - **looksLikeTosRom()** (5 connections) — `src/util/RomProbe.cpp`
-- **testRomProbe()** (5 connections) — `tests/selftest_logic.cpp`
 - **isFloppyImageName()** (4 connections) — `src/util/RomProbe.cpp`
 - **tosRomSize()** (4 connections) — `src/util/RomProbe.cpp`
 - **string** (4 connections)
@@ -23,20 +22,18 @@
 
 ## Relationships
 
-- [Community 701](Community_701.md) (4 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 701](Community_701.md) (3 shared connections)
 - [Community 18](Community_18.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
 - `src/util/RomProbe.cpp`
 - `src/util/RomProbe.hpp`
-- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (94%)
+- EXTRACTED: 30 (94%)
 - INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 

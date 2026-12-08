@@ -1,69 +1,60 @@
 # Community 70
 
-> 55 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **loadContent()** (96 connections) — `src/libretro/neost_libretro.cpp`
-- **MachineType** (79 connections) — `src/core/MachineType.hpp`
-- **.machineType()** (49 connections) — `src/core/Machine.hpp`
-- **machineIsSte()** (26 connections) — `src/core/MachineType.hpp`
-- **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **notify()** (26 connections) — `src/libretro/neost_libretro.cpp`
 - **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
 - **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
 - **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **logf()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **machineRamBytes()** (14 connections) — `src/core/MachineType.hpp`
-- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
 - **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **size_t** (10 connections)
-- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
 - **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **undoRestartFor()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
-- *... and 30 more nodes in this community*
+- **readRuntimeOptions()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **machineLabel()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **publishMemoryMap()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **restartSnapshot()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **parseRam()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **loadContentOrDrop()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **tosAvailableFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **.voidWrites()** (3 connections) — `src/core/Bus.hpp`
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (63 shared connections)
-- [Community 87](Community_87.md) (49 shared connections)
-- [Community 447](Community_447.md) (29 shared connections)
-- [Community 10](Community_10.md) (24 shared connections)
-- [Community 153](Community_153.md) (16 shared connections)
-- [Community 287](Community_287.md) (14 shared connections)
-- [Community 184](Community_184.md) (14 shared connections)
-- [Community 136](Community_136.md) (13 shared connections)
-- [Community 170](Community_170.md) (10 shared connections)
-- [Community 14](Community_14.md) (9 shared connections)
-- [Community 332](Community_332.md) (7 shared connections)
-- [Community 85](Community_85.md) (7 shared connections)
+- [Community 87](Community_87.md) (34 shared connections)
+- [Community 496](Community_496.md) (30 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 85](Community_85.md) (6 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 447](Community_447.md) (4 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/VideoGlue.cpp`
-- `src/core/VideoGlue.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/io/Fdc.hpp`
+- `src/core/Bus.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 330 (64%)
-- INFERRED: 185 (36%)
+- EXTRACTED: 126 (84%)
+- INFERRED: 24 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,42 +1,28 @@
 # Community 470
 
-> 11 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setAutoStart()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (4 shared connections)
-- [Community 111](Community_111.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 401](Community_401.md) (1 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (52%)
-- INFERRED: 12 (48%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

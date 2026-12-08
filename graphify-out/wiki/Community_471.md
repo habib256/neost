@@ -1,30 +1,31 @@
 # Community 471
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
-- **Command** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Free** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Status** (1 connections) — `src/io/Ncr5380.hpp`
+- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
+- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
+- **string** (3 connections)
+- **Png** (1 connections) — `src/core/HeatMapView.hpp`
+- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
+- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

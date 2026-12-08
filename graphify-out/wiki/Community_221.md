@@ -1,6 +1,6 @@
 # Community 221
 
-> 108 nodes
+> 106 nodes
 
 ## Key Concepts
 
@@ -26,24 +26,24 @@
 - **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
 - **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
 - **.copyPages()** (7 connections) — `src/core/HeatMap.hpp`
-- **.regionLimit()** (7 connections) — `src/core/HeatMap.hpp`
 - **Detail** (6 connections) — `src/core/HeatMap.hpp`
 - **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- *... and 83 more nodes in this community*
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- *... and 81 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (46 shared connections)
+- [Community 141](Community_141.md) (48 shared connections)
 - [Community 121](Community_121.md) (20 shared connections)
-- [Community 701](Community_701.md) (10 shared connections)
-- [Community 82](Community_82.md) (8 shared connections)
-- [Community 230](Community_230.md) (7 shared connections)
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 650](Community_650.md) (5 shared connections)
+- [Community 82](Community_82.md) (7 shared connections)
+- [Community 650](Community_650.md) (6 shared connections)
+- [Community 468](Community_468.md) (5 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Community 701](Community_701.md) (5 shared connections)
+- [Community 230](Community_230.md) (5 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
 - [Community 81](Community_81.md) (4 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 468](Community_468.md) (3 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
 - [Community 216](Community_216.md) (3 shared connections)
 
 ## Source Files
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 223 (69%)
-- INFERRED: 102 (31%)
+- EXTRACTED: 218 (69%)
+- INFERRED: 100 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

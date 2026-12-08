@@ -1,34 +1,27 @@
 # Community 574
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_sample_batch_multi_float_t** (1 connections)
+- **retro_audio_sample_batch_multi_int16_t** (1 connections)
+- **batch_float** (1 connections) — `src/libretro/libretro.h`
+- **batch_int16** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 701](Community_701.md) (4 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

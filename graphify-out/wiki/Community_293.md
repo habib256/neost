@@ -1,45 +1,41 @@
 # Community 293
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **run_all.py** (19 connections) — `tools/run_all.py`
-- **main()** (7 connections) — `tools/run_all.py`
-- **run_tier()** (5 connections) — `tools/run_all.py`
-- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
-- **gui_available()** (4 connections) — `tools/run_all.py`
-- **report_guards()** (4 connections) — `tools/run_all.py`
-- **run_step()** (4 connections) — `tools/run_all.py`
-- **check_guard_registry()** (3 connections) — `tools/run_all.py`
-- **install_hook()** (3 connections) — `tools/run_all.py`
-- **Quatre bugs d'outillage que Windows a mis au jour** (3 connections) — `CHANGELOG.md`
-- **fast_tier_proprietary()** (2 connections) — `tools/run_all.py`
-- **Path** (1 connections)
-- **None si le boot GUI peut tourner, sinon la raison du SKIP (recensée).** (1 connections) — `tools/run_all.py`
-- **Mur du palier, puis les contrôles à rejustifier (information, jamais un échec).** (1 connections) — `tools/run_all.py`
-- **Lance une étape en recopiant sa sortie ; rend (code, couverture partielle…** (1 connections) — `tools/run_all.py`
+- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
+- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **string** (4 connections)
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
+- **env** (1 connections) — `src/util/ConfigPath.hpp`
+- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 644](Community_644.md) (1 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 75](Community_75.md) (3 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/run_all.py`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

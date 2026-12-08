@@ -1,6 +1,6 @@
 # Community 56
 
-> 99 nodes
+> 93 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
 - **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
 - **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
 - **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
 - **.listen()** (8 connections) — `src/net/HayesModem.hpp`
 - **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
@@ -29,29 +28,26 @@
 - **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- *... and 74 more nodes in this community*
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 47](Community_47.md) (9 shared connections)
 - [Community 255](Community_255.md) (9 shared connections)
-- [Community 138](Community_138.md) (9 shared connections)
 - [Community 550](Community_550.md) (8 shared connections)
-- [Community 402](Community_402.md) (7 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
+- [Community 58](Community_58.md) (7 shared connections)
+- [Community 402](Community_402.md) (5 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
 - [Community 227](Community_227.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
 - [Community 460](Community_460.md) (3 shared connections)
 - [Community 40](Community_40.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/io/Scc.hpp`
 - `src/net/HayesModem.cpp`
@@ -60,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 191 (71%)
-- INFERRED: 77 (29%)
+- EXTRACTED: 183 (73%)
+- INFERRED: 67 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

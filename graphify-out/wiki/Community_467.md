@@ -1,6 +1,6 @@
 # Community 467
 
-> 108 nodes
+> 85 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
 - **.setScheduler()** (18 connections) — `src/io/Ikbd.hpp`
 - **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
-- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
 - **.setSoundSink()** (16 connections) — `src/io/Fdc.hpp`
 - **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
 - **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
@@ -29,22 +28,23 @@
 - **.Rig()** (12 connections) — `tests/fdc_written_marks_logic.cpp`
 - **.Rig()** (12 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **.Rig()** (12 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- *... and 83 more nodes in this community*
+- **.Rig()** (12 connections) — `tests/stx_read_address_crc_logic.cpp`
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 653](Community_653.md) (86 shared connections)
-- [Community 6](Community_6.md) (66 shared connections)
-- [Community 12](Community_12.md) (33 shared connections)
-- [Community 7](Community_7.md) (30 shared connections)
-- [Community 334](Community_334.md) (11 shared connections)
-- [Community 460](Community_460.md) (10 shared connections)
-- [Community 28](Community_28.md) (9 shared connections)
-- [Community 114](Community_114.md) (8 shared connections)
-- [Community 402](Community_402.md) (8 shared connections)
-- [Community 447](Community_447.md) (6 shared connections)
-- [Community 71](Community_71.md) (6 shared connections)
-- [Community 627](Community_627.md) (6 shared connections)
+- [Community 653](Community_653.md) (73 shared connections)
+- [Community 6](Community_6.md) (58 shared connections)
+- [Community 7](Community_7.md) (38 shared connections)
+- [Community 12](Community_12.md) (37 shared connections)
+- [Community 18](Community_18.md) (20 shared connections)
+- [Community 334](Community_334.md) (14 shared connections)
+- [Community 28](Community_28.md) (11 shared connections)
+- [Community 13](Community_13.md) (9 shared connections)
+- [Community 114](Community_114.md) (9 shared connections)
+- [Community 460](Community_460.md) (7 shared connections)
+- [Community 632](Community_632.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 
 ## Source Files
 
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 143 (20%)
-- INFERRED: 573 (80%)
+- EXTRACTED: 113 (17%)
+- INFERRED: 570 (83%)
 - AMBIGUOUS: 0 (0%)
 
 ---

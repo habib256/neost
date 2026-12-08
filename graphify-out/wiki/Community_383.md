@@ -1,52 +1,47 @@
 # Community 383
 
-> 15 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **testHostFrontend()** (12 connections) — `tests/host_frontend_logic.cpp`
-- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
-- **.tryPop()** (7 connections) — `src/audio/MidiInHost.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.release()** (3 connections) — `src/gui/StKeys.hpp`
-- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
-- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **holding_** (1 connections) — `src/gui/StKeys.hpp`
-- **kept_** (1 connections) — `src/gui/StKeys.hpp`
+- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
+- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
+- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
+- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
+- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
+- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
-- [Community 300](Community_300.md) (3 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
+- [Community 12](Community_12.md) (5 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 - [Community 18](Community_18.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 45](Community_45.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/gui/App.cpp`
-- `src/gui/NavRepeat.hpp`
-- `src/gui/StKeys.hpp`
-- `tests/host_frontend_logic.cpp`
+- `TODO.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (45%)
-- INFERRED: 22 (55%)
+- EXTRACTED: 22 (56%)
+- INFERRED: 17 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

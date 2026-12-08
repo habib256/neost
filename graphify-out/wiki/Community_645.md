@@ -4,17 +4,17 @@
 
 ## Key Concepts
 
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **ma_device** (1 connections)
-- **ma_uint32** (1 connections)
+- **retro_core_options_intl** (3 connections) — `src/libretro/libretro.h`
+- **local** (1 connections) — `src/libretro/libretro.h`
+- **us** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

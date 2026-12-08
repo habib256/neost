@@ -1,62 +1,69 @@
 # Community 177
 
-> 41 nodes
+> 60 nodes
 
 ## Key Concepts
 
+- **Log.hpp** (53 connections) — `src/util/Log.hpp`
 - **CrtEffectStack.cpp** (20 connections) — `src/gui/CrtEffectStack.cpp`
 - **OpenGLShader.cpp** (17 connections) — `src/gui/OpenGLShader.cpp`
-- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
-- **KeyboardWindow.cpp** (13 connections) — `src/gui/KeyboardWindow.cpp`
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **cstdarg** (9 connections)
+- **StScreenView.hpp** (8 connections) — `src/gui/StScreenView.hpp`
+- **GlHeaders.hpp** (8 connections) — `src/gui/GlHeaders.hpp`
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **StScreenView.hpp** (7 connections) — `src/gui/StScreenView.hpp`
+- **Log.cpp** (7 connections) — `src/util/Log.cpp`
 - **compileShaderProgram()** (6 connections) — `src/gui/OpenGLShader.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **setSink()** (6 connections) — `src/util/Log.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
 - **GlslDialect** (4 connections) — `src/gui/OpenGLShader.cpp`
 - **CrtEffectStack::initialize()** (4 connections) — `src/gui/CrtEffectStack.cpp`
 - **framebufferTexture2DCompat()** (4 connections) — `src/gui/CrtEffectStack.cpp`
 - **glslDialects()** (4 connections) — `src/gui/OpenGLShader.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **verboseFlag()** (4 connections) — `src/util/Log.hpp`
 - **GLuint** (4 connections)
 - **gl** (4 connections)
-- **stb_image** (4 connections)
 - **bindFramebufferCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
 - **deleteFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
 - **genFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
-- **compileOne()** (3 connections) — `src/gui/OpenGLShader.cpp`
-- **loadEntryPoints()** (3 connections) — `src/gui/OpenGLShader.cpp`
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **OpenGLShader.h** (3 connections) — `src/gui/OpenGLShader.h`
-- *... and 16 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (14 shared connections)
-- [Community 460](Community_460.md) (8 shared connections)
-- [Community 701](Community_701.md) (5 shared connections)
-- [Community 510](Community_510.md) (4 shared connections)
+- [Community 550](Community_550.md) (24 shared connections)
+- [Community 460](Community_460.md) (10 shared connections)
+- [Community 701](Community_701.md) (4 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
 - [Community 43](Community_43.md) (3 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 628](Community_628.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 650](Community_650.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 588](Community_588.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 77](Community_77.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/gui/CrtEffectStack.cpp`
-- `src/gui/KeyboardWindow.cpp`
+- `src/gui/GlHeaders.hpp`
 - `src/gui/OpenGLShader.cpp`
 - `src/gui/OpenGLShader.h`
-- `src/gui/StbImage.cpp`
-- `tests/png_logic.cpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
+- `src/gui/StScreenView.hpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 106 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 171 (90%)
+- INFERRED: 19 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

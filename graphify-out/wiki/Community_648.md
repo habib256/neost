@@ -1,35 +1,28 @@
 # Community 648
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
-- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
-- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
+- **Abort** (3 connections) — `src/core/EmuFiber.hpp`
+- **Blit HOG : la trame continue, l'hôte reprend la main (2026-11-11)** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 184](Community_184.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/TtRtc.cpp`
+- `CHANGELOG.md`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (46%)
-- INFERRED: 7 (54%)
+- EXTRACTED: 2 (40%)
+- INFERRED: 3 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,62 +1,65 @@
 # Community 61
 
-> 37 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
-- **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
-- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
-- **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
-- **vector** (7 connections)
-- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
-- **DWORD** (6 connections) — `extern/lzma/7zTypes.h`
-- **InBuffer** (5 connections) — `src/audio/MidiInHost.cpp`
-- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
-- **displayName()** (5 connections) — `src/audio/MidiInHost.cpp`
-- **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
-- **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
-- **size_t** (4 connections)
-- **Device** (4 connections)
-- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- **size_t** (10 connections)
+- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
+- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
+- **machineSummary()** (9 connections) — `src/gui/MachineSummary.hpp`
+- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
+- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
+- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
+- **regWriteMask()** (6 connections) — `src/core/Blitter.cpp`
+- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
+- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
+- **tosImageBase()** (4 connections) — `src/core/MachineType.hpp`
+- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
 - **string** (3 connections)
-- **asoundlib** (3 connections)
-- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
-- **.readerLoop()** (2 connections) — `src/audio/MidiInHost.hpp`
-- *... and 12 more nodes in this community*
+- **1. Masques d'adresse 24 bits** (3 connections) — `docs/HYPOTHESES_ST.md`
+- **.seedResetVectors()** (2 connections) — `src/core/Bus.hpp`
+- **string** (2 connections)
+- **2026-11-18 — Web : save-states, TOS déposé, capture d'écran** (2 connections) — `CHANGELOG.md`
+- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
+- **string** (1 connections)
+- **chip** (1 connections) — `src/core/MachineType.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 220](Community_220.md) (17 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 383](Community_383.md) (3 shared connections)
-- [Community 701](Community_701.md) (3 shared connections)
-- [Community 410](Community_410.md) (2 shared connections)
-- [Community 126](Community_126.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 300](Community_300.md) (2 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
+- [Community 447](Community_447.md) (14 shared connections)
+- [Community 23](Community_23.md) (13 shared connections)
+- [Community 550](Community_550.md) (8 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 170](Community_170.md) (3 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 632](Community_632.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
-- `src/audio/MidiInHost.cpp`
-- `src/audio/MidiInHost.hpp`
-- `src/io/GemdosHd.cpp`
+- `CHANGELOG.md`
+- `docs/HYPOTHESES_ST.md`
+- `src/core/Blitter.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
+- `src/gui/App.cpp`
+- `src/gui/MachineSummary.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (83%)
-- INFERRED: 20 (17%)
+- EXTRACTED: 59 (51%)
+- INFERRED: 57 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

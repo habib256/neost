@@ -1,60 +1,55 @@
 # Community 153
 
-> 28 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine** (15 connections)
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.motorOn()** (5 connections) — `src/io/Fdc.hpp`
-- **bootPhase()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyHasFile()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **.floppyCommandActive()** (4 connections) — `src/io/Fdc.hpp`
-- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramAttach()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 3 more nodes in this community*
+- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
+- **.open()** (6 connections) — `src/headless/TtLan.hpp`
+- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **function** (5 connections)
+- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
+- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
+- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
+- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
+- **vector** (3 connections)
+- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
+- **sockaddr_in** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (32 shared connections)
-- [Community 70](Community_70.md) (16 shared connections)
-- [Community 87](Community_87.md) (11 shared connections)
-- [Community 287](Community_287.md) (5 shared connections)
-- [Community 85](Community_85.md) (5 shared connections)
-- [Community 564](Community_564.md) (4 shared connections)
-- [Community 447](Community_447.md) (4 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 605](Community_605.md) (1 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 402](Community_402.md) (5 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
+- `src/io/Scc.hpp`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (79%)
-- INFERRED: 28 (21%)
+- EXTRACTED: 40 (75%)
+- INFERRED: 13 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

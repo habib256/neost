@@ -1,6 +1,6 @@
 # Community 111
 
-> 59 nodes
+> 60 nodes
 
 ## Key Concepts
 
@@ -24,27 +24,27 @@
 - **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
 - **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
-- *... and 34 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (43 shared connections)
-- [Community 419](Community_419.md) (27 shared connections)
+- [Community 17](Community_17.md) (44 shared connections)
+- [Community 419](Community_419.md) (28 shared connections)
 - [Community 401](Community_401.md) (10 shared connections)
-- [Community 230](Community_230.md) (9 shared connections)
-- [Community 482](Community_482.md) (5 shared connections)
-- [Community 701](Community_701.md) (5 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 470](Community_470.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 230](Community_230.md) (8 shared connections)
+- [Community 482](Community_482.md) (8 shared connections)
+- [Community 701](Community_701.md) (7 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
 - [Community 460](Community_460.md) (3 shared connections)
-- [Community 643](Community_643.md) (3 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 184 (79%)
-- INFERRED: 50 (21%)
+- EXTRACTED: 185 (78%)
+- INFERRED: 53 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,59 +1,37 @@
 # Community 212
 
-> 26 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (8 connections) — `tools/libretro_netplay.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (7 connections) — `tools/libretro_corpus.py`
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- **multiprocessing** (7 connections)
-- **play()** (5 connections) — `tools/libretro_netplay.py`
-- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
-- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (4 connections) — `tools/run_libretro.py`
-- **inputs()** (3 connections) — `tools/libretro_netplay.py`
-- **inputs()** (3 connections) — `tools/libretro_sync_campaign.py`
-- **contact_sheet()** (2 connections) — `tools/libretro_corpus.py`
-- **Campagne de compatibilité du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_corpus.py`
-- **Banc netplay du cœur libretro : deux joueurs, deux processus, mêmes entrées.…** (1 connections) — `tools/libretro_netplay.py`
-- **Script d'entrées, fonction de la seule trame : joystick, souris, clic.** (1 connections) — `tools/libretro_netplay.py`
-- **Anticipation simulée ; rend la première trame où la RAM diffère de `ref`, ou…** (1 connections) — `tools/libretro_sync_campaign.py`
-- **Campagne de synchronisation du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_sync_campaign.py`
-- *... and 1 more nodes in this community*
+- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **vector** (5 connections)
+- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **string** (2 connections)
+- **MIDIObjectRef** (2 connections)
+- **HMIDIOUT** (1 connections)
+- **MIDIHDR** (1 connections)
+- **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **h** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **hdr** (1 connections) — `src/audio/MidiOutHost.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (18 shared connections)
-- [Community 54](Community_54.md) (15 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 80](Community_80.md) (3 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 44](Community_44.md) (11 shared connections)
+- [Community 300](Community_300.md) (2 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_netplay.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/run_libretro.py`
+- `src/audio/MidiOutHost.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 28 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

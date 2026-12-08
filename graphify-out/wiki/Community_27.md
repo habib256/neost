@@ -1,6 +1,6 @@
 # Community 27
 
-> 164 nodes
+> 163 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **.busClockNow()** (10 connections) — `src/core/Cpu68k.hpp`
 - **.disassemble()** (10 connections) — `src/core/Cpu68k.hpp`
 - **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
-- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
 - **Machine::rollFrameInInstruction_()** (8 connections) — `src/core/Machine.cpp`
 - **Fault** (7 connections) — `src/core/Cpu68k.hpp`
 - **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
@@ -29,42 +28,44 @@
 - **.normalizeWatchRange()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.setCore()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.setHeatMap()** (5 connections) — `src/core/Cpu68k.hpp`
-- *... and 139 more nodes in this community*
+- **Cpu68k::Cpu68k()** (5 connections) — `src/core/Cpu68k.cpp`
+- *... and 138 more nodes in this community*
 
 ## Relationships
 
-- [Community 447](Community_447.md) (26 shared connections)
-- [Community 18](Community_18.md) (20 shared connections)
-- [Community 37](Community_37.md) (15 shared connections)
-- [Community 6](Community_6.md) (13 shared connections)
-- [Community 230](Community_230.md) (12 shared connections)
-- [Community 23](Community_23.md) (11 shared connections)
-- [Community 91](Community_91.md) (10 shared connections)
-- [Community 460](Community_460.md) (10 shared connections)
+- [Community 18](Community_18.md) (34 shared connections)
+- [Community 10](Community_10.md) (17 shared connections)
+- [Community 230](Community_230.md) (14 shared connections)
+- [Community 632](Community_632.md) (13 shared connections)
+- [Community 23](Community_23.md) (12 shared connections)
+- [Community 14](Community_14.md) (11 shared connections)
+- [Community 447](Community_447.md) (10 shared connections)
 - [Community 9](Community_9.md) (10 shared connections)
+- [Community 460](Community_460.md) (10 shared connections)
 - [Community 66](Community_66.md) (9 shared connections)
-- [Community 14](Community_14.md) (8 shared connections)
-- [Community 121](Community_121.md) (7 shared connections)
+- [Community 121](Community_121.md) (9 shared connections)
+- [Community 91](Community_91.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
+- `docs/IMPLEMENTED.md`
+- `extern/moira/Moira/Moira.h`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/DebugReport.cpp`
 - `src/core/EmuFiber.hpp`
 - `src/core/Machine.cpp`
+- `src/core/Shifter.cpp`
 - `src/core/Tracer.hpp`
 - `src/gui/DebugWindows.cpp`
-- `src/io/Dsp56001.hpp`
 - `src/io/Fdc.cpp`
 - `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 368 (64%)
+- EXTRACTED: 362 (64%)
 - INFERRED: 205 (36%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 292
 
-> 105 nodes
+> 106 nodes
 
 ## Key Concepts
 
@@ -13,38 +13,38 @@
 - **.vec()** (21 connections) — `src/core/StateArchive.hpp`
 - **.serialize()** (15 connections) — `src/core/Shifter.hpp`
 - **.raw()** (15 connections) — `src/core/StateArchive.hpp`
+- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
 - **.serialize()** (14 connections) — `src/core/Bus.hpp`
 - **.arr()** (14 connections) — `src/core/StateArchive.hpp`
+- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
 - **.serialize()** (13 connections) — `src/core/DmaSound.hpp`
 - **.readMediaCopy()** (12 connections) — `src/io/Fdc.hpp`
 - **.serialize()** (12 connections) — `src/io/Ikbd.hpp`
-- **.serialize()** (12 connections) — `src/io/MidiAcia.hpp`
 - **.serialize()** (11 connections) — `src/core/Cpu68k.hpp`
 - **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
 - **.falcon040()** (11 connections) — `src/core/Bus.hpp`
-- **.serialize()** (10 connections) — `src/io/CdRom.hpp`
-- **.serialize()** (10 connections) — `src/io/FalconIde.hpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
 - **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
 - **.serialize()** (10 connections) — `src/io/Fdc.hpp`
 - **.serialize()** (10 connections) — `src/io/Rtc.hpp`
 - **.podVec()** (10 connections) — `src/core/StateArchive.hpp`
-- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
-- *... and 80 more nodes in this community*
+- *... and 81 more nodes in this community*
 
 ## Relationships
 
-- [Community 653](Community_653.md) (38 shared connections)
-- [Community 10](Community_10.md) (34 shared connections)
-- [Community 548](Community_548.md) (14 shared connections)
-- [Community 447](Community_447.md) (12 shared connections)
-- [Community 39](Community_39.md) (12 shared connections)
+- [Community 10](Community_10.md) (40 shared connections)
+- [Community 653](Community_653.md) (36 shared connections)
+- [Community 18](Community_18.md) (35 shared connections)
+- [Community 701](Community_701.md) (12 shared connections)
 - [Community 163](Community_163.md) (11 shared connections)
-- [Community 155](Community_155.md) (9 shared connections)
-- [Community 103](Community_103.md) (8 shared connections)
-- [Community 53](Community_53.md) (7 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
+- [Community 38](Community_38.md) (10 shared connections)
+- [Community 548](Community_548.md) (10 shared connections)
+- [Community 155](Community_155.md) (10 shared connections)
+- [Community 64](Community_64.md) (9 shared connections)
+- [Community 189](Community_189.md) (7 shared connections)
 - [Community 9](Community_9.md) (7 shared connections)
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 64](Community_64.md) (7 shared connections)
 
 ## Source Files
 
@@ -61,18 +61,18 @@
 - `src/core/YM2149.hpp`
 - `src/io/Acsi.hpp`
 - `src/io/CartridgeKey.hpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
 - `src/io/FalconNvram.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
+- `src/io/Fpu.hpp`
 - `src/io/Ikbd.hpp`
 - `src/io/Isp1160.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 217 (40%)
-- INFERRED: 322 (60%)
+- EXTRACTED: 222 (39%)
+- INFERRED: 350 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

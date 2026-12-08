@@ -1,32 +1,29 @@
 # Community 571
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
-- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
-- **Mono** (1 connections) — `src/core/Bus.hpp`
-- **Rgb** (1 connections) — `src/core/Bus.hpp`
-- **Tv** (1 connections) — `src/core/Bus.hpp`
-- **Vga** (1 connections) — `src/core/Bus.hpp`
+- **Import pour la 0.7.0** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-12-03 : `57a7035f` → `5011f37f`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-12-06 : `5011f37f` → `b0c0c0f7`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-12-08 : `b0c0c0f7` → `6fe85982`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 391](Community_391.md) (3 shared connections)
+- [Community 217](Community_217.md) (2 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
+- `extern/moira/NEOST_VENDOR.md`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 6 (60%)
+- INFERRED: 4 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

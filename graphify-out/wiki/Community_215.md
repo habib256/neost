@@ -1,6 +1,6 @@
 # Community 215
 
-> 20 nodes
+> 21 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
 - **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
 - **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
@@ -39,8 +40,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 31 (84%)
+- INFERRED: 6 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

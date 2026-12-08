@@ -1,6 +1,6 @@
 # Community 531
 
-> 28 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **SzFreeTemp()** (4 connections) — `extern/lzma/7zAlloc.c`
 - **stdint** (4 connections)
 - **stdio** (4 connections)
+- **retro_memory_status** (3 connections) — `src/libretro/libretro.h`
 - **Print_Alloc()** (3 connections) — `extern/lzma/7zAlloc.c`
 - **Print_Free()** (3 connections) — `extern/lzma/7zAlloc.c`
 - **SzAlloc()** (3 connections) — `extern/lzma/7zAlloc.c`
@@ -28,17 +29,17 @@
 - **dsp56k_getInstructionText()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
 - **DSP_SsiTransmit_SC1()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
 - **DSP_SsiTransmit_SC2()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **Log_Printf()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- *... and 3 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (5 shared connections)
-- [Community 223](Community_223.md) (3 shared connections)
+- [Community 285](Community_285.md) (4 shared connections)
 - [Community 83](Community_83.md) (3 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
 - [Community 538](Community_538.md) (2 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (96%)
+- EXTRACTED: 50 (96%)
 - INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 

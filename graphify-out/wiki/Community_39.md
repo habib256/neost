@@ -1,65 +1,53 @@
 # Community 39
 
-> 73 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **Fdc.cpp** (160 connections) — `src/io/Fdc.cpp`
-- **.loadImage()** (33 connections) — `src/io/Fdc.hpp`
-- **.restoreMediaPair()** (18 connections) — `src/io/Fdc.hpp`
-- **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
-- **string** (12 connections)
-- **vector** (12 connections)
-- **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
-- **.present()** (11 connections) — `src/io/Fdc.hpp`
-- **.eject()** (10 connections) — `src/io/Fdc.hpp`
-- **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
-- **.sameHostFile()** (10 connections) — `src/io/Fdc.hpp`
-- **.touchMedia()** (10 connections) — `src/io/Fdc.hpp`
-- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
-- **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
-- **Fdc::onFalconScsiEvent()** (9 connections) — `src/io/Fdc.cpp`
-- **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
-- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
-- **.refreshImageGeometry()** (8 connections) — `src/io/Fdc.hpp`
-- **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **MediaCopy** (8 connections)
-- **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
-- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
-- *... and 48 more nodes in this community*
+- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
+- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
+- **main()** (11 connections) — `tools/render_shaders.py`
+- **expand()** (8 connections) — `tools/slang_to_glsl.py`
+- **generate()** (7 connections) — `tools/slang_to_glsl.py`
+- **Pass** (6 connections) — `tools/slang_to_glsl.py`
+- **read_preset()** (6 connections) — `tools/render_shaders.py`
+- **render_glsl()** (6 connections) — `tools/render_shaders.py`
+- **slang_program()** (6 connections) — `tools/render_shaders.py`
+- **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
+- **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
+- **render_slang()** (5 connections) — `tools/render_shaders.py`
+- **translate_preset()** (5 connections) — `tools/slang_to_glsl.py`
+- **parameter_defaults()** (4 connections) — `tools/render_shaders.py`
+- **pass_sizes()** (4 connections) — `tools/render_shaders.py`
+- **glsl_program()** (3 connections) — `tools/render_shaders.py`
+- **set_uniform()** (3 connections) — `tools/render_shaders.py`
+- **test_card()** (3 connections) — `tools/render_shaders.py`
+- **main()** (3 connections) — `tools/slang_to_glsl.py`
+- **sampler_glue()** (3 connections) — `tools/slang_to_glsl.py`
+- **make_context()** (2 connections) — `tools/render_shaders.py`
+- **next_pow2()** (2 connections) — `tools/render_shaders.py`
+- **preset_paths()** (2 connections) — `tools/render_shaders.py`
+- **pot_tex()** (2 connections) — `tools/render_shaders.py`
+- **.__init__()** (2 connections) — `tools/slang_to_glsl.py`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (75 shared connections)
-- [Community 38](Community_38.md) (53 shared connections)
-- [Community 292](Community_292.md) (12 shared connections)
-- [Community 95](Community_95.md) (10 shared connections)
-- [Community 114](Community_114.md) (10 shared connections)
-- [Community 290](Community_290.md) (10 shared connections)
-- [Community 496](Community_496.md) (7 shared connections)
-- [Community 548](Community_548.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 701](Community_701.md) (6 shared connections)
-- [Community 460](Community_460.md) (5 shared connections)
-- [Community 100](Community_100.md) (5 shared connections)
+- [Community 20](Community_20.md) (18 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/StxImage.hpp`
+- `tools/render_shaders.py`
+- `tools/slang_to_glsl.py`
 
 ## Audit Trail
 
-- EXTRACTED: 332 (74%)
-- INFERRED: 115 (26%)
+- EXTRACTED: 92 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

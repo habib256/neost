@@ -20,6 +20,7 @@
 - **.picture()** (12 connections) — `src/core/Videl.hpp`
 - **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
 - **.pictureWidth()** (11 connections) — `src/core/Videl.hpp`
+- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
 - **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
 - **testVidel()** (11 connections) — `tests/videl_logic.cpp`
 - **.read8()** (10 connections) — `src/core/Videl.hpp`
@@ -28,27 +29,27 @@
 - **checkMode()** (10 connections) — `tests/videl_logic.cpp`
 - **w16()** (10 connections) — `tests/videl_logic.cpp`
 - **.frameTiming()** (9 connections) — `src/core/Videl.hpp`
-- **w8()** (9 connections) — `tests/videl_logic.cpp`
 - *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (24 shared connections)
-- [Community 183](Community_183.md) (15 shared connections)
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 270](Community_270.md) (9 shared connections)
-- [Community 653](Community_653.md) (7 shared connections)
+- [Community 162](Community_162.md) (33 shared connections)
+- [Community 183](Community_183.md) (17 shared connections)
+- [Community 292](Community_292.md) (10 shared connections)
 - [Community 5](Community_5.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 357](Community_357.md) (5 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 242](Community_242.md) (3 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 653](Community_653.md) (6 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 270](Community_270.md) (4 shared connections)
+- [Community 357](Community_357.md) (4 shared connections)
+- [Community 91](Community_91.md) (4 shared connections)
 - [Community 597](Community_597.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/core/DebugReport.cpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/Videl.hpp`
@@ -56,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 146 (53%)
-- INFERRED: 130 (47%)
+- EXTRACTED: 149 (52%)
+- INFERRED: 136 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

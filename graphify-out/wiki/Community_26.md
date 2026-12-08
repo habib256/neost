@@ -1,61 +1,54 @@
 # Community 26
 
-> 75 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
-- **socket** (19 connections)
 - **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
 - **threading** (12 connections)
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
 - **net_localdns.py** (9 connections) — `tools/net_localdns.py`
 - **handle()** (8 connections) — `tools/net_gateway80.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **names_of()** (7 connections) — `tools/appimage_ls.py`
-- **quiet()** (7 connections) — `tools/check_net_helpers.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
-- **metadata()** (6 connections) — `tools/appimage_ls.py`
-- **squashfs()** (6 connections) — `tools/check_net_helpers.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **zlib** (6 connections)
-- **AppImageCases** (5 connections) — `tools/check_net_helpers.py`
 - **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **.names()** (5 connections) — `tools/check_net_helpers.py`
-- **query()** (5 connections) — `tools/check_net_helpers.py`
-- **main()** (5 connections) — `tools/make_sting_test.py`
-- *... and 50 more nodes in this community*
+- **local_peer()** (5 connections) — `tools/net_gateway80.py`
+- **read_head()** (5 connections) — `tools/net_gateway80.py`
+- **serve()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_address()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_host()** (5 connections) — `tools/net_gateway80.py`
+- **local_peer()** (5 connections) — `tools/net_localdns.py`
+- **ipaddress** (5 connections)
+- **reply()** (4 connections) — `tools/net_localdns.py`
+- **serve()** (4 connections) — `tools/net_localdns.py`
+- **.test_only_loopback_peers_are_served()** (3 connections) — `tools/check_net_helpers.py`
+- **.test_this_machine_is_never_the_upstream()** (3 connections) — `tools/check_net_helpers.py`
+- **main()** (3 connections) — `tools/net_gateway80.py`
+- **main()** (3 connections) — `tools/net_localdns.py`
+- **.test_complete_header_is_returned()** (2 connections) — `tools/check_net_helpers.py`
+- **.test_endless_header_is_dropped()** (2 connections) — `tools/check_net_helpers.py`
+- **.test_host_header()** (2 connections) — `tools/check_net_helpers.py`
+- **pump()** (2 connections) — `tools/net_gateway80.py`
+- **qname()** (2 connections) — `tools/net_localdns.py`
+- **resolver()** (1 connections) — `tools/check_net_helpers.py`
+- **Vrai si l'appelant est sur la boucle locale (le NAT de NeoST en sort).** (1 connections) — `tools/net_gateway80.py`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (14 shared connections)
-- [Community 3](Community_3.md) (13 shared connections)
-- [Community 20](Community_20.md) (13 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
 - [Community 204](Community_204.md) (7 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 - [Community 193](Community_193.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/appimage_ls.py`
 - `tools/check_net_helpers.py`
-- `tools/make_sting_test.py`
 - `tools/net_gateway80.py`
 - `tools/net_localdns.py`
-- `tools/run_nat_sting.py`
 
 ## Audit Trail
 
-- EXTRACTED: 191 (97%)
-- INFERRED: 5 (3%)
+- EXTRACTED: 69 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---
