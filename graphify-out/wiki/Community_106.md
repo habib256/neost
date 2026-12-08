@@ -1,10 +1,11 @@
 # Community 106
 
-> 44 nodes
+> 45 nodes
 
 ## Key Concepts
 
 - **StePads** (56 connections) — `src/io/StePads.hpp`
+- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
 - **.readLightpen()** (1 connections) — `src/io/StePads.hpp`
 - **.resetSelect()** (1 connections) — `src/io/StePads.hpp`
@@ -28,17 +29,16 @@
 - **JAG_4** (1 connections) — `src/io/StePads.hpp`
 - **JAG_5** (1 connections) — `src/io/StePads.hpp`
 - **JAG_6** (1 connections) — `src/io/StePads.hpp`
-- **JAG_7** (1 connections) — `src/io/StePads.hpp`
-- *... and 19 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
 - [Community 587](Community_587.md) (5 shared connections)
-- [Community 680](Community_680.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
+- [Community 699](Community_699.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 296](Community_296.md) (1 shared connections)
 
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 52 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

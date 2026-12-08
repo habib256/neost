@@ -1,12 +1,13 @@
 # Community 392
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **Dev** (25 connections) — `src/io/Acsi.hpp`
 - **Performance** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **Overlay** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **string** (2 connections)
 - **map** (1 connections)
 - **base** (1 connections) — `src/io/Acsi.hpp`
 - **blockSize** (1 connections) — `src/io/Acsi.hpp`
@@ -28,12 +29,13 @@
 - **writeProtect** (1 connections) — `src/io/Acsi.hpp`
 - **FILE** (1 connections)
 - **Details** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (5 shared connections)
+- [Community 103](Community_103.md) (4 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
+- EXTRACTED: 31 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

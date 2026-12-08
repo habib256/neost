@@ -1,6 +1,6 @@
 # Community 402
 
-> 225 nodes
+> 197 nodes
 
 ## Key Concepts
 
@@ -24,33 +24,34 @@
 - **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
 - **.serialize()** (13 connections) — `src/io/Scc.hpp`
 - **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
 - **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
 - **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
 - **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
-- *... and 200 more nodes in this community*
+- **.writeDataReg()** (12 connections) — `src/io/Scc.hpp`
+- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
+- *... and 172 more nodes in this community*
 
 ## Relationships
 
-- [Community 650](Community_650.md) (41 shared connections)
-- [Community 460](Community_460.md) (37 shared connections)
-- [Community 306](Community_306.md) (24 shared connections)
-- [Community 6](Community_6.md) (17 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
+- [Community 460](Community_460.md) (32 shared connections)
+- [Community 6](Community_6.md) (19 shared connections)
+- [Community 650](Community_650.md) (18 shared connections)
+- [Community 306](Community_306.md) (13 shared connections)
+- [Community 653](Community_653.md) (12 shared connections)
+- [Community 467](Community_467.md) (11 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
 - [Community 562](Community_562.md) (6 shared connections)
 - [Community 172](Community_172.md) (5 shared connections)
+- [Community 452](Community_452.md) (5 shared connections)
+- [Community 461](Community_461.md) (5 shared connections)
 - [Community 195](Community_195.md) (5 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 389](Community_389.md) (4 shared connections)
-- [Community 201](Community_201.md) (4 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.cpp`
 - `src/io/Scc.cpp`
 - `src/io/Scc.hpp`
 - `tests/scc_auto_echo_logic.cpp`
@@ -67,12 +68,11 @@
 - `tests/scc_rx_stop_logic.cpp`
 - `tests/scc_serial_logic.cpp`
 - `tests/scc_status_modes_logic.cpp`
-- `tests/scc_sync_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 416 (52%)
-- INFERRED: 379 (48%)
+- EXTRACTED: 377 (50%)
+- INFERRED: 373 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

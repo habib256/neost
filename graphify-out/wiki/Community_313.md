@@ -1,49 +1,54 @@
 # Community 313
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
-- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
-- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
-- **charconv** (6 connections)
-- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
-- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
-- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
-- **FalconNvram::batteryImage()** (3 connections) — `src/io/FalconNvram.cpp`
-- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
-- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.encode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.setBootVideoMode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **FalconNvram::reset()** (2 connections) — `src/io/FalconNvram.cpp`
-- **string** (1 connections)
+- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
+- **.megaSteCacheFlushIfEnabled()** (9 connections) — `src/core/Bus.hpp`
+- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
+- **.onCpuSpeedChange()** (6 connections) — `src/io/Fdc.hpp`
+- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
+- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.megaSteCacheFlush()** (4 connections) — `src/core/Bus.hpp`
+- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
+- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
+- **.isWrite()** (4 connections) — `src/io/Acsi.hpp`
+- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
+- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
+- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
+- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
+- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.megaSteCacheEnabled()** (2 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 116](Community_116.md) (11 shared connections)
-- [Community 369](Community_369.md) (9 shared connections)
-- [Community 613](Community_613.md) (3 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 12](Community_12.md) (13 shared connections)
+- [Community 103](Community_103.md) (7 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 548](Community_548.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconNvram.cpp`
-- `src/io/FalconNvram.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 31 (46%)
+- INFERRED: 36 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

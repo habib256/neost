@@ -1,24 +1,18 @@
 # Community 91
 
-> 33 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **main()** (98 connections) — `src/headless/main_headless.cpp`
 - **Tracer** (23 connections) — `src/core/Tracer.hpp`
 - **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
 - **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
 - **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
 - **.close()** (4 connections) — `src/core/Tracer.hpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
 - **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
-- **.warnings()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
 - **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
+- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
 - **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
 - **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
 - **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
@@ -26,38 +20,41 @@
 - **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
 - **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
 - **.~Tracer()** (2 connections) — `src/core/Tracer.hpp`
-- **usage()** (2 connections) — `src/headless/main_headless.cpp`
+- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
+- **Tracer** (2 connections)
 - **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
 - **string** (1 connections)
-- *... and 8 more nodes in this community*
+- **FILE** (1 connections)
+- **count_** (1 connections) — `src/core/Tracer.hpp`
+- **cpu_** (1 connections) — `src/core/Tracer.hpp`
+- **f_** (1 connections) — `src/core/Tracer.hpp`
+- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (13 shared connections)
-- [Community 153](Community_153.md) (11 shared connections)
-- [Community 93](Community_93.md) (7 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 58](Community_58.md) (6 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 220](Community_220.md) (4 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 137](Community_137.md) (4 shared connections)
-- [Community 362](Community_362.md) (4 shared connections)
-- [Community 163](Community_163.md) (4 shared connections)
+- [Community 93](Community_93.md) (6 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `CHANGELOG.md`
+- `src/core/Cpu68k.hpp`
 - `src/core/Tracer.cpp`
 - `src/core/Tracer.hpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Dsp56001.hpp`
+- `src/headless/Observe.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (54%)
-- INFERRED: 70 (46%)
+- EXTRACTED: 39 (75%)
+- INFERRED: 13 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

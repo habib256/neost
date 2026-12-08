@@ -1,12 +1,17 @@
 # Community 79
 
-> 41 nodes
+> 68 nodes
 
 ## Key Concepts
 
-- **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
-- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
+- **main()** (54 connections) — `src/android/main_android.cpp`
+- **runDueFrames()** (33 connections) — `src/gui/AppLoop.cpp`
+- **run()** (26 connections) — `src/headless/Server.cpp`
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
 - **.width()** (14 connections) — `src/core/Shifter.hpp`
+- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
 - **.height()** (12 connections) — `src/core/Shifter.hpp`
 - **.pixels()** (12 connections) — `src/core/Shifter.hpp`
 - **frameRect()** (11 connections) — `src/libretro/neost_libretro.cpp`
@@ -14,53 +19,51 @@
 - **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **beginDraw()** (9 connections) — `src/gui/AppLoop.cpp`
 - **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
-- **applyPointer()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
 - **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
 - **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
-- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
-- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
-- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
-- **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
-- **stContentRegion()** (5 connections) — `src/gui/StScreenView.cpp`
-- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 16 more nodes in this community*
+- **Machine** (7 connections)
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (16 shared connections)
-- [Community 496](Community_496.md) (15 shared connections)
-- [Community 43](Community_43.md) (4 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 636](Community_636.md) (4 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 68](Community_68.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
+- [Community 496](Community_496.md) (29 shared connections)
+- [Community 136](Community_136.md) (23 shared connections)
+- [Community 52](Community_52.md) (20 shared connections)
+- [Community 10](Community_10.md) (17 shared connections)
+- [Community 93](Community_93.md) (17 shared connections)
+- [Community 374](Community_374.md) (9 shared connections)
+- [Community 153](Community_153.md) (7 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 58](Community_58.md) (6 shared connections)
+- [Community 68](Community_68.md) (5 shared connections)
+- [Community 161](Community_161.md) (5 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.cpp`
+- `src/android/main_android.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/StScreenView.cpp`
-- `src/headless/Observe.hpp`
+- `src/headless/Server.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Isp1160.hpp`
 - `src/libretro/libretro.h`
 - `src/libretro/neost_libretro.cpp`
-- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (61%)
-- INFERRED: 63 (39%)
+- EXTRACTED: 175 (51%)
+- INFERRED: 168 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

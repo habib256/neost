@@ -1,27 +1,27 @@
 # Community 673
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Ikbd::Ikbd()** (3 connections) — `src/io/Ikbd.cpp`
-- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
-- **Mfp** (1 connections)
+- **compileShader()** (4 connections) — `src/web/main_web.cpp`
+- **initGl()** (3 connections) — `src/web/main_web.cpp`
+- **GLenum** (1 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (75%)
-- INFERRED: 1 (25%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

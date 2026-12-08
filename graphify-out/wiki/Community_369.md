@@ -1,42 +1,48 @@
 # Community 369
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
-- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
-- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
-- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
-- **Rtc** (7 connections)
-- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
-- **DateTime** (5 connections)
-- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
-- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
-- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 313](Community_313.md) (9 shared connections)
-- [Community 116](Community_116.md) (7 shared connections)
-- [Community 613](Community_613.md) (7 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 650](Community_650.md) (4 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 657](Community_657.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/FalconNvram.hpp`
-- `src/io/Rtc.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (61%)
-- INFERRED: 20 (39%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

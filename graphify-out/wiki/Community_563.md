@@ -1,26 +1,31 @@
 # Community 563
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **mapHovered** (1 connections) — `src/gui/App.hpp`
-- **popupOpen** (1 connections) — `src/gui/App.hpp`
-- **windowFocused** (1 connections) — `src/gui/App.hpp`
-- **windowHovered** (1 connections) — `src/gui/App.hpp`
+- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **base2** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **data** (1 connections) — `src/core/HeatMapView.hpp`
+- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **half** (1 connections) — `src/core/HeatMapView.hpp`
+- **window** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

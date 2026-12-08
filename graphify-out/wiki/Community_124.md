@@ -1,6 +1,6 @@
 # Community 124
 
-> 50 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **.write()** (6 connections) — `src/io/TtRtc.hpp`
 - **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
 - **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
 - **.updating()** (5 connections) — `src/io/TtRtc.hpp`
 - **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
@@ -28,21 +29,19 @@
 - **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
 - **.decode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.encode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
-- *... and 25 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
+- [Community 460](Community_460.md) (7 shared connections)
 - [Community 6](Community_6.md) (7 shared connections)
 - [Community 613](Community_613.md) (6 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 643](Community_643.md) (2 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 313](Community_313.md) (1 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 102 (84%)
-- INFERRED: 19 (16%)
+- EXTRACTED: 105 (85%)
+- INFERRED: 18 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

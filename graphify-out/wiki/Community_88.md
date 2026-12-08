@@ -1,54 +1,64 @@
 # Community 88
 
-> 35 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
-- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
-- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
-- **composeColor()** (7 connections) — `src/core/HeatMapView.cpp`
-- **testPalette()** (7 connections) — `tests/heatmapview_logic.cpp`
-- **glowImage()** (6 connections) — `src/core/HeatMapView.cpp`
-- **minimapColor()** (6 connections) — `src/core/HeatMapView.cpp`
-- **glowColor()** (5 connections) — `src/core/HeatMapView.cpp`
-- **boostMinimap()** (4 connections) — `src/core/HeatMapView.cpp`
-- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
-- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
-- **palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
-- **Rgb** (1 connections)
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
-- **h** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
-- **px** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 10 more nodes in this community*
+- **Shifter::glueSelfTest()** (28 connections) — `src/core/VideoGlue.cpp`
+- **.renderLine()** (15 connections) — `src/core/Shifter.hpp`
+- **Shifter::renderGlueFrame()** (12 connections) — `src/core/Shifter.cpp`
+- **.resizeFor()** (10 connections) — `src/core/Shifter.hpp`
+- **Shifter::beginFrame()** (10 connections) — `src/core/Shifter.cpp`
+- **.decodeLineIndices()** (9 connections) — `src/core/Shifter.hpp`
+- **.stColorToArgb()** (9 connections) — `src/core/Shifter.hpp`
+- **Shifter::spec512SelfTest()** (9 connections) — `src/core/Shifter.cpp`
+- **.finishFrame()** (8 connections) — `src/core/Shifter.hpp`
+- **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
+- **Shifter::finishFrame()** (8 connections) — `src/core/Shifter.cpp`
+- **.scrollCounterAdvance()** (7 connections) — `src/core/Shifter.hpp`
+- **.bordered()** (7 connections) — `src/core/Shifter.hpp`
+- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
+- **.rasterWidth()** (7 connections) — `src/core/Shifter.hpp`
+- **Shifter::renderFrame()** (7 connections) — `src/core/Shifter.cpp`
+- **2. Le profil de départ (boot TOS 1.62, 300 trames)** (7 connections) — `docs/PERFORMANCE.md`
+- **.endVideoLine()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
+- **Synchronisation CPU dans Vector Rally et Obsession** (5 connections) — `docs/LIBRETRO.md`
+- **.beginFrame()** (4 connections) — `src/core/Shifter.hpp`
+- **.decodeWindowIndices()** (4 connections) — `src/core/Shifter.hpp`
+- **.steBorderBytes()** (4 connections) — `src/core/Shifter.hpp`
+- **.decodeWindowIndicesFromBytes()** (3 connections) — `src/core/Shifter.hpp`
+- **.finishTtFrame()** (3 connections) — `src/core/Shifter.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (14 shared connections)
-- [Community 141](Community_141.md) (8 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
+- [Community 5](Community_5.md) (29 shared connections)
+- [Community 399](Community_399.md) (14 shared connections)
+- [Community 74](Community_74.md) (13 shared connections)
+- [Community 176](Community_176.md) (7 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
+- [Community 197](Community_197.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 496](Community_496.md) (4 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 564](Community_564.md) (2 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `CHANGELOG.md`
+- `docs/LIBRETRO.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (85%)
-- INFERRED: 10 (15%)
+- EXTRACTED: 121 (72%)
+- INFERRED: 47 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

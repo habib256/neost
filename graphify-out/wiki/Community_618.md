@@ -1,25 +1,28 @@
 # Community 618
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **count** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **setMouseCaptured()** (5 connections) — `src/web/main_web.cpp`
+- **onKey()** (4 connections) — `src/web/main_web.cpp`
+- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
+- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
+- **GLFWwindow** (3 connections)
+- **EM_BOOL** (1 connections)
+- **EmscriptenPointerlockChangeEvent** (1 connections)
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 68](Community_68.md) (5 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

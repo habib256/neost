@@ -1,49 +1,62 @@
 # Community 193
 
-> 20 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
-- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
-- **.start()** (3 connections) — `src/audio/Audio.hpp`
-- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
-- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
-- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
-- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
-- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
-- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
-- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
-- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
-- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
-- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
-- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
-- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
-- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
-- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
-- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
-- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
+- **.runDma()** (14 connections) — `src/io/TtScsi.hpp`
+- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **HeatPause** (5 connections) — `src/core/Bus.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
+- **Bus** (4 connections)
+- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
+- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaBytesLeft()** (2 connections) — `src/io/Ncr5380.hpp`
+- **.dmaIn()** (2 connections) — `src/io/Ncr5380.hpp`
+- **.endOfProcess()** (2 connections) — `src/io/Ncr5380.hpp`
+- **.HeatPause()** (2 connections) — `src/core/Bus.hpp`
+- **HeatMap** (2 connections)
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.~HeatPause()** (1 connections) — `src/core/Bus.hpp`
+- **saved** (1 connections) — `src/core/Bus.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 184](Community_184.md) (7 shared connections)
+- [Community 460](Community_460.md) (6 shared connections)
+- [Community 548](Community_548.md) (5 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 185](Community_185.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `packaging/raspberry/README.md`
-- `src/audio/Audio.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (67%)
-- INFERRED: 10 (33%)
+- EXTRACTED: 41 (51%)
+- INFERRED: 39 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

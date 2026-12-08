@@ -1,43 +1,43 @@
 # Community 364
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
-- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
-- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
-- **.mwMaskRead()** (2 connections) — `src/core/DmaSound.hpp`
-- **.SndRig()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setStart()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setEnd()** (2 connections) — `tests/selftest_logic.cpp`
-- **.counter()** (2 connections) — `tests/selftest_logic.cpp`
-- **DmaSound** (1 connections)
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **snd** (1 connections) — `tests/selftest_logic.cpp`
+- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **string** (3 connections)
+- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
+- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
+- **files_** (1 connections) — `src/io/GemdosContent.hpp`
+- **path_** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 104](Community_104.md) (5 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 306](Community_306.md) (2 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
+- [Community 360](Community_360.md) (10 shared connections)
+- [Community 304](Community_304.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 596](Community_596.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.hpp`
-- `tests/selftest_logic.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (59%)
-- INFERRED: 12 (41%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

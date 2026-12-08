@@ -1,14 +1,12 @@
 # Community 274
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **beamsync_diff.sh** (4 connections) — `tools/beamsync_diff.sh`
-- **HOME** (1 connections) — `tools/beamsync_diff.sh`
-- **SDL_AUDIODRIVER** (1 connections) — `tools/beamsync_diff.sh`
-- **SDL_VIDEODRIVER** (1 connections) — `tools/beamsync_diff.sh`
-- **beamsync_diff.sh script** (1 connections) — `tools/beamsync_diff.sh`
+- **beamsync_diff.sh** (2 connections) — `tools/beamsync_diff.sh`
+- **in_repo()** (2 connections) — `tools/beamsync_diff.sh`
+- **beamsync_diff.sh script** (2 connections) — `tools/beamsync_diff.sh`
 
 ## Relationships
 
@@ -20,7 +18,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

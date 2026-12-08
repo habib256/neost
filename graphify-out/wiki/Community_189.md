@@ -1,15 +1,12 @@
 # Community 189
 
-> 48 nodes
+> 36 nodes
 
 ## Key Concepts
 
 - **CartridgeKey** (55 connections) — `src/io/CartridgeKey.hpp`
 - **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
 - **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
-- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
-- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
-- **.serialize()** (8 connections) — `src/io/CartridgeKey.hpp`
 - **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
 - **.rom4Listen()** (6 connections) — `src/io/CartridgeKey.hpp`
@@ -23,41 +20,43 @@
 - **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
 - **.wantsUds()** (3 connections) — `src/io/CartridgeKey.hpp`
 - **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
-- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
 - **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **.armed()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
 - **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
-- *... and 23 more nodes in this community*
+- **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
+- **FILE** (2 connections)
+- **.lastByte()** (1 connections) — `src/io/CartridgeKey.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 650](Community_650.md) (8 shared connections)
-- [Community 87](Community_87.md) (5 shared connections)
-- [Community 93](Community_93.md) (5 shared connections)
-- [Community 70](Community_70.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 40](Community_40.md) (3 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
+- [Community 93](Community_93.md) (9 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
 - [Community 68](Community_68.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/EXTENSIONS.md`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (63%)
-- INFERRED: 49 (37%)
+- EXTRACTED: 71 (68%)
+- INFERRED: 34 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

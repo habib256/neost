@@ -1,30 +1,45 @@
 # Community 451
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
-- **.size()** (4 connections) — `src/io/CompDisks.hpp`
-- **size_t** (2 connections)
-- **size** (2 connections) — `src/io/CompDisks.hpp`
-- **file_time_type** (1 connections)
-- **uintmax_t** (1 connections)
-- **checksum** (1 connections) — `src/io/CompDisks.hpp`
-- **modified** (1 connections) — `src/io/CompDisks.hpp`
+- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
+- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
+- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **path** (8 connections)
+- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 187](Community_187.md) (4 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 550](Community_550.md) (10 shared connections)
+- [Community 360](Community_360.md) (4 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.hpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 64 (86%)
+- INFERRED: 10 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

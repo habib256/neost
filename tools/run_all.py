@@ -186,6 +186,10 @@ FAST = [
     # net_gateway80.py, servait tout le réseau ; appimage_ls.py décompressait sans borne.
     ("Aides réseau et lecteur d’AppImage face à des entrées forgées (pairs, en-têtes, blocs)",
      [sys.executable, str(TOOLS / "check_net_helpers.py")]),
+    # spec512_flicker_check.sh annonçait « 0 flicker » sans mesure (ImageMagick 7, ROM
+    # absente) ; private_assets.sh extrayait n'importe quel chemin dans le dépôt.
+    ("Scripts shell : flicker Spectrum 512, traces beam-sync et restauration des médias privés",
+     [sys.executable, str(TOOLS / "check_shell_tools.py")]),
     ("Disquette livrée (disks/diskA.st : FAT12 valide, conforme au générateur)",
      [sys.executable, str(TOOLS / "check_disk_assets.py")]),
     # Détecteur de wakestate de Troed : longueur d'une ligne composée, sans Hatari ni disque privé.

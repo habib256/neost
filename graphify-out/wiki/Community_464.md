@@ -1,34 +1,40 @@
 # Community 464
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
-- **raw()** (3 connections) — `tools/make_selftest_cart.py`
-- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
-- **main()** (3 connections) — `tools/make_selftest_cart.py`
-- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
-- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
-- **br()** (1 connections) — `tools/make_selftest_cart.py`
-- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
-- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **run_selftests.py** (14 connections) — `tools/run_selftests.py`
+- **run_one()** (7 connections) — `tools/run_selftests.py`
+- **ensure_rom_asset()** (5 connections) — `tools/run_selftests.py`
+- **run_timed()** (5 connections) — `tools/run_selftests.py`
+- **is_untracked()** (4 connections) — `tools/run_selftests.py`
+- **main()** (4 connections) — `tools/run_selftests.py`
+- **Le FPU arrondissait deux fois — et son banc de test ne voyait pas les tests qu'on lui ajoutait (2026-09-02)** (4 connections) — `CHANGELOG.md`
+- **rom_is_free()** (3 connections) — `tools/run_selftests.py`
+- **load_manifest()** (2 connections) — `tools/run_selftests.py`
+- **parse_verdicts()** (2 connections) — `tools/run_selftests.py`
+- **Vrai si git ne versionne PAS `path` (étalon gitignoré). Sans git (archive…** (1 connections) — `tools/run_selftests.py`
+- **EmuTOS (`roms/etos*.img`) est livré avec le dépôt : son absence est une casse.…** (1 connections) — `tools/run_selftests.py`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 226](Community_226.md) (7 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 15](Community_15.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_selftest_cart.py`
+- `CHANGELOG.md`
+- `tools/run_selftests.py`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (91%)
+- INFERRED: 3 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

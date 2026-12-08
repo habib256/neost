@@ -1,78 +1,62 @@
 # Community 293
 
-> 111 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **Machine.hpp** (99 connections) — `src/core/Machine.hpp`
-- **filesystem** (84 connections)
-- **HeatMapWindow.cpp** (57 connections) — `src/gui/HeatMapWindow.cpp`
-- **memory** (56 connections)
-- **fstream** (51 connections)
-- **cmath** (41 connections)
-- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
-- **chrono** (28 connections)
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **HeatMapWindowState.hpp** (22 connections) — `src/gui/HeatMapWindowState.hpp`
-- **GemdosHd.hpp** (19 connections) — `src/io/GemdosHd.hpp`
-- **iterator** (19 connections)
-- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
-- **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
-- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
+- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
+- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
 - **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
-- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
-- **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
-- **Dsp56001.hpp** (13 connections) — `src/io/Dsp56001.hpp`
-- **HeatMap.hpp** (13 connections) — `src/core/HeatMap.hpp`
-- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos_dta_reuse_logic.cpp** (12 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **tt_scsi_dmac_logic.cpp** (12 connections) — `tests/tt_scsi_dmac_logic.cpp`
-- **gemdos_names_logic.cpp** (12 connections) — `tests/gemdos_names_logic.cpp`
-- *... and 86 more nodes in this community*
+- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
+- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
+- **Machine::measureStateWithMedia()** (7 connections) — `src/core/Machine.cpp`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
+- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
+- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
+- **How** (5 connections) — `tests/state_lost_logic.cpp`
+- **.appendBytes()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
+- **.saveData()** (4 connections) — `src/core/StateArchive.hpp`
+- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
+- **.stateBasesBytes()** (3 connections) — `src/core/Machine.hpp`
+- **.blank()** (3 connections) — `src/core/StateArchive.hpp`
+- **.blankLoader()** (3 connections) — `src/core/StateArchive.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (149 shared connections)
-- [Community 550](Community_550.md) (123 shared connections)
-- [Community 121](Community_121.md) (36 shared connections)
-- [Community 650](Community_650.md) (33 shared connections)
-- [Community 399](Community_399.md) (23 shared connections)
-- [Community 359](Community_359.md) (10 shared connections)
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 161](Community_161.md) (9 shared connections)
-- [Community 496](Community_496.md) (8 shared connections)
-- [Community 58](Community_58.md) (7 shared connections)
-- [Community 185](Community_185.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
+- [Community 10](Community_10.md) (25 shared connections)
+- [Community 292](Community_292.md) (23 shared connections)
+- [Community 650](Community_650.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 399](Community_399.md) (5 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 184](Community_184.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
-- `src/core/HeatSession.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/gui/HeatMapCanvas.cpp`
-- `src/gui/HeatMapWindow.cpp`
-- `src/gui/HeatMapWindow.hpp`
-- `src/gui/HeatMapWindowState.hpp`
-- `src/headless/HeatReport.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Ne2000.hpp`
-- `src/util/DesktopPointer.hpp`
-- `src/util/ImageKey.hpp`
-- `src/util/MouseScale.hpp`
-- `tests/blitter_reset_instruction_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/cpu_glue_logic.cpp`
-- `tests/desktop_mouse_logic.cpp`
-- `tests/falcon_ide_logic.cpp`
+- `src/core/StateArchive.hpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 814 (99%)
-- INFERRED: 8 (1%)
+- EXTRACTED: 113 (66%)
+- INFERRED: 57 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

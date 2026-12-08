@@ -1,26 +1,17 @@
 # Community 185
 
-> 22 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **Tt** (15 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.read()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.command()** (6 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.write()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.finish()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.out()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.in()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **path** (3 connections)
-- **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **initializer_list** (1 connections)
 - **unique_ptr** (1 connections)
 - **Machine** (1 connections)
@@ -29,11 +20,10 @@
 
 ## Relationships
 
-- [Community 293](Community_293.md) (7 shared connections)
-- [Community 636](Community_636.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
+- [Community 571](Community_571.md) (5 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 32 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

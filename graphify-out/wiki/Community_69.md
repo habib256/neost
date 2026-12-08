@@ -1,6 +1,6 @@
 # Community 69
 
-> 50 nodes
+> 47 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **sandbox()** (12 connections) — `tools/run_libretro.py`
 - **.load()** (11 connections) — `tools/libretro_frontend.py`
 - **.run()** (11 connections) — `tools/libretro_frontend.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
 - **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
 - **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
 - **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
@@ -28,33 +27,31 @@
 - **.tap()** (3 connections) — `tools/libretro_frontend.py`
 - **.touch()** (3 connections) — `tools/libretro_frontend.py`
 - **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- **classify()** (2 connections) — `tools/libretro_corpus.py`
-- *... and 25 more nodes in this community*
+- **.lit_fraction()** (2 connections) — `tools/libretro_frontend.py`
+- **._audio()** (1 connections) — `tools/libretro_frontend.py`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (14 shared connections)
-- [Community 226](Community_226.md) (6 shared connections)
+- [Community 646](Community_646.md) (13 shared connections)
+- [Community 226](Community_226.md) (8 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
 - [Community 76](Community_76.md) (6 shared connections)
 - [Community 80](Community_80.md) (6 shared connections)
-- [Community 589](Community_589.md) (6 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 129](Community_129.md) (5 shared connections)
+- [Community 589](Community_589.md) (3 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
 - `tools/libretro_frontend.py`
 - `tools/libretro_fuzz.py`
 - `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (68%)
-- INFERRED: 45 (32%)
+- EXTRACTED: 92 (68%)
+- INFERRED: 43 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

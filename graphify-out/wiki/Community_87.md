@@ -1,6 +1,6 @@
 # Community 87
 
-> 37 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
 - **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
 - **string** (7 connections)
-- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
 - **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
 - **ki()** (5 connections) — `src/io/DongleTable.cpp`
 - **lower()** (5 connections) — `src/io/DongleTable.cpp`
@@ -29,33 +28,32 @@
 - **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
 - **Cubase2** (1 connections) — `src/io/CartridgeKey.hpp`
 - **Cubase3** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 12 more nodes in this community*
+- **None** (1 connections) — `src/io/CartridgeKey.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 93](Community_93.md) (9 shared connections)
+- [Community 93](Community_93.md) (10 shared connections)
 - [Community 550](Community_550.md) (5 shared connections)
-- [Community 189](Community_189.md) (5 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 189](Community_189.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 - [Community 355](Community_355.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
 - `src/io/CartridgeKey.hpp`
 - `src/io/DongleTable.cpp`
 - `src/io/DongleTable.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (97%)
+- EXTRACTED: 83 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

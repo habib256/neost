@@ -59,6 +59,32 @@ case "${1:-}" in
     in="${2:?unpack demande le chemin du tarball}"
     [[ -f "$in" ]] || { echo "Introuvable : $in" >&2; exit 1; }
     [[ -f "$in.sha256" ]] && (cd "$(dirname "$in")" && shasum -a 256 -c "$(basename "$in").sha256")
+    # L'archive ne doit toucher QUE les chemins privés. Extraite telle quelle à la racine,
+    # une archive abîmée ou préparée par un tiers pouvait remplacer n'importe quel fichier
+    # du dépôt (tools/*.py, .git/hooks). La somme .sha256 voyage avec l'archive : elle
+    # détecte une copie abîmée, pas une archive forgée. Liens et fichiers spéciaux refusés.
+    allowed() {
+      case "$1" in
+        /*|..|../*|*/..|*/../*) return 1 ;;
+        roms/tos*.img|"roms/TOS "*) return 0 ;;
+        roms|roms/|disks|disks/|disks/midi|disks/midi/|disks/tools|disks/tools/|disks/etalons|disks/etalons/) return 0 ;;
+        disks/st|disks/st/*|disks/stx|disks/stx/*|carts|carts/*) return 0 ;;
+        disks/midi/CUBLITE|disks/midi/CUBLITE/*|disks/midi/NOTATOR|disks/midi/NOTATOR/*) return 0 ;;
+        disks/notator.st|disks/tools/spectrum_512_st_format.msa|disks/etalons/spectrum_512_auto_diapo.st) return 0 ;;
+      esac
+      return 1
+    }
+    names=$(tar tzf "$in") || { echo "Archive illisible : $in" >&2; exit 1; }
+    [[ -n "$names" ]] || { echo "Archive vide : $in" >&2; exit 1; }
+    while IFS= read -r name; do
+      name="${name#./}"
+      [[ -z "$name" ]] && continue
+      allowed "$name" || { echo "Refusé : « $name » n'est pas un chemin privé attendu — rien n'a été extrait." >&2; exit 1; }
+    done <<< "$names"
+    kinds=$(tar tvzf "$in" | cut -c1 | sort -u | tr -d '\n')
+    case "$kinds" in
+      *[!d-]*) echo "Refusé : l'archive contient des liens ou des fichiers spéciaux — rien n'a été extrait." >&2; exit 1 ;;
+    esac
     tar xzf "$in" -C "$ROOT"
     echo "Restauré dans $ROOT — les étalons/diagnostics concernés se ré-armeront au prochain run."
     ;;

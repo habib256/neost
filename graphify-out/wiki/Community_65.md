@@ -1,55 +1,63 @@
 # Community 65
 
-> 34 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (5 connections) — `tools/run_falcon_demos.py`
-- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
-- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
-- **main()** (4 connections) — `tools/run_falcon_demos.py`
-- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
-- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
-- **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **Path** (2 connections)
-- **one()** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
-- **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
-- **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
-- **Démos de la scène sur le STE, le Falcon030 et le TT030 : lancement par le…** (1 connections) — `tools/run_falcon_demos.py`
-- *... and 9 more nodes in this community*
+- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NBIT()** (18 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **ZERO()** (16 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **READ()** (11 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::execBitFieldEa()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::execMoveDisp()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
+- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::readA()** (3 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::readD()** (3 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (11 shared connections)
-- [Community 118](Community_118.md) (7 shared connections)
-- [Community 589](Community_589.md) (6 shared connections)
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 2](Community_2.md) (29 shared connections)
+- [Community 112](Community_112.md) (11 shared connections)
+- [Community 98](Community_98.md) (8 shared connections)
+- [Community 18](Community_18.md) (8 shared connections)
+- [Community 16](Community_16.md) (5 shared connections)
+- [Community 407](Community_407.md) (5 shared connections)
+- [Community 97](Community_97.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 370](Community_370.md) (3 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
+- [Community 134](Community_134.md) (3 shared connections)
+- [Community 139](Community_139.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_demos.py`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 150 (86%)
+- INFERRED: 24 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -46,7 +46,9 @@ for entry in "${DEVKITS[@]}"; do
     continue
   fi
   if [[ -d "$dir/.git" ]]; then
-    have=$(git -C "$dir" rev-parse HEAD)
+    # Clone interrompu : un dépôt sans commit n'a pas de HEAD, et l'erreur de rev-parse
+    # arrêtait le script à chaque relance (set -e), sans jamais reprendre le clone.
+    have=$(git -C "$dir" rev-parse -q --verify HEAD 2>/dev/null || true)
     if [[ "$have" == "$pin" ]]; then
       echo "OK       ${dir#$ROOT/} (déjà au pin ${pin:0:8})"
       continue
