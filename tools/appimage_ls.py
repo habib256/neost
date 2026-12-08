@@ -32,6 +32,8 @@ import sys
 import zlib
 
 GZIP = 1   # seule compression rencontrée sur les AppImage produits par le projet
+# Un bloc de métadonnées squashfs rend au plus 8 Kio (SQUASHFS_METADATA_SIZE).
+METADATA_BLOCK = 8192
 
 
 def superblock(d: bytes):
@@ -57,15 +59,20 @@ def metadata(d: bytes, start: int, end: int) -> bytes:
     Format d'un bloc : un en-tête u16 dont le bit 15 dit « non compressé » et les
     15 bits bas donnent la taille, puis les données.
     """
+    # Les deux bornes viennent du superbloc, donc du fichier : hors de celui-ci, on lit ce
+    # qui existe (une borne au-delà de la fin sortait en struct.error, sans message).
+    end = min(end, len(d))
     out, p = bytearray(), start
-    while p < end - 2:
+    while 0 <= p < end - 2:
         hdr, = struct.unpack_from('<H', d, p)
         size, compressed = hdr & 0x7FFF, not (hdr & 0x8000)
         if size == 0 or p + 2 + size > end:
             break
         blk = d[p + 2:p + 2 + size]
         try:
-            out += zlib.decompress(blk) if compressed else blk
+            # Sortie bornée à la taille d'un bloc : zlib.decompress rendait tout ce qu'un
+            # bloc forgé annonçait (32 Kio compressés → des dizaines de Mo, par bloc).
+            out += zlib.decompressobj().decompress(blk, METADATA_BLOCK) if compressed else blk[:METADATA_BLOCK]
         except zlib.error:
             pass   # un bloc illisible ne doit pas faire perdre les autres
         p += 2 + size
@@ -73,12 +80,15 @@ def metadata(d: bytes, start: int, end: int) -> bytes:
 
 
 def names_of(path: str):
-    d = open(path, 'rb').read()
+    with open(path, 'rb') as f:
+        d = f.read()
     sb = superblock(d)
     if sb is None:
         raise SystemExit(f"{path} : aucun superbloc squashfs 4.0/gzip")
     dir_start, = struct.unpack_from('<Q', d, sb + 72)
     frag_start, = struct.unpack_from('<Q', d, sb + 80)
+    if dir_start > len(d) or frag_start < dir_start:
+        raise SystemExit(f"{path} : table des répertoires hors du fichier")
     raw = metadata(d, sb + dir_start, sb + frag_start)
     return sorted({m.decode('utf-8', 'replace')
                    for m in re.findall(rb'[A-Za-z0-9._+-]{3,}', raw)})
