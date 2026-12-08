@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

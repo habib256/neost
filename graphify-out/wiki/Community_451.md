@@ -1,6 +1,6 @@
 # Community 451
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
 - **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
 - **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **testConfigPath()** (4 connections) — `tests/selftest_logic.cpp`
 - **string** (4 connections)
 - **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
 - **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
@@ -20,9 +21,9 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (3 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
 - [Community 75](Community_75.md) (3 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
 - [Community 399](Community_399.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
 - [Community 153](Community_153.md) (1 shared connections)
@@ -31,10 +32,11 @@
 
 - `src/util/ConfigPath.cpp`
 - `src/util/ConfigPath.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
+- EXTRACTED: 31 (97%)
 - INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 

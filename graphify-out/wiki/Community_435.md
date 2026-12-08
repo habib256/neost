@@ -1,37 +1,34 @@
 # Community 435
 
-> 11 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
+- **.Ne2000()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
+- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
+- **.nicReset()** (2 connections) — `src/net/NetBackend.hpp`
 
 ## Relationships
 
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 89](Community_89.md) (7 shared connections)
+- [Community 272](Community_272.md) (3 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiMessageParser.hpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

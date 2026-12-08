@@ -32,11 +32,12 @@
 
 - [Community 63](Community_63.md) (8 shared connections)
 - [Community 98](Community_98.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
 - [Community 370](Community_370.md) (2 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
 - [Community 264](Community_264.md) (2 shared connections)
 - [Community 284](Community_284.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
 - [Community 139](Community_139.md) (1 shared connections)

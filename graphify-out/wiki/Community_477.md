@@ -1,40 +1,31 @@
 # Community 477
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **main()** (3 connections) — `tests/android_menu_preview.cpp`
-- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
-- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
-- **string** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
+- **midi_irq_timing_logic.cpp** (7 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Checks** (4 connections) — `tests/midi_irq_timing_logic.cpp`
+- **testMidiIrqTiming()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **main()** (2 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **count** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **failures** (1 connections) — `tests/midi_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 92](Community_92.md) (4 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 332](Community_332.md) (2 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
-- `tests/android_menu_preview.cpp`
+- `tests/midi_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (73%)
-- INFERRED: 7 (27%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,49 +1,42 @@
 # Community 297
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
-- **Column** (9 connections) — `src/core/HeatMapView.hpp`
-- **segmentOutline()** (8 connections) — `src/core/HeatMapView.cpp`
-- **rangeOutline()** (7 connections) — `src/core/HeatMapView.cpp`
-- **CanvasPoint** (5 connections) — `src/core/HeatMapView.hpp`
-- **columnY0()** (5 connections) — `src/core/HeatMapView.cpp`
-- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **x** (1 connections) — `src/core/HeatMapView.hpp`
-- **y** (1 connections) — `src/core/HeatMapView.hpp`
-- **rows** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **segs** (1 connections) — `src/core/HeatMapView.hpp`
-- **x** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **row0** (1 connections) — `src/core/HeatMapView.hpp`
-- **rows** (1 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (1 connections)
+- **state_diff()** (14 connections) — `tools/run_libretro.py`
+- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
+- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
+- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
+- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
+- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
+- **state_tail()** (3 connections) — `tools/run_libretro.py`
+- **next_blocks()** (1 connections) — `tools/run_libretro.py`
+- **press()** (1 connections) — `tools/run_libretro.py`
+- **replay()** (1 connections) — `tools/run_libretro.py`
+- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
+- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
+- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
+- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
+- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
+- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
+- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 287](Community_287.md) (6 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 82](Community_82.md) (4 shared connections)
-- [Community 221](Community_221.md) (3 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `src/gui/HeatMapCanvas.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

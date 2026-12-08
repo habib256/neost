@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ImDrawList** (3 connections)
-- **ImDrawCmd** (2 connections)
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapCanvas.cpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

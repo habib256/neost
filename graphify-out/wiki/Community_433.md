@@ -1,38 +1,42 @@
 # Community 433
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
-- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
-- **main()** (7 connections) — `tools/check_hog_park.py`
-- **run()** (5 connections) — `tools/check_hog_park.py`
-- **hashes()** (2 connections) — `tools/check_hog_park.py`
-- **Path** (2 connections)
-- **mvb()** (1 connections) — `tools/check_hog_park.py`
-- **mvl()** (1 connections) — `tools/check_hog_park.py`
-- **mvw()** (1 connections) — `tools/check_hog_park.py`
-- **check()** (1 connections) — `tools/check_hog_park.py`
-- **CompletedProcess** (1 connections)
-- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
+- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
+- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
+- **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 276](Community_276.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_hog_park.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (58%)
+- INFERRED: 11 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

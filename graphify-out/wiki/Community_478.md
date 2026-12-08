@@ -1,29 +1,30 @@
 # Community 478
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
-- **act** (1 connections) — `src/libretro/InputMap.cpp`
-- **arg** (1 connections) — `src/libretro/InputMap.cpp`
-- **en** (1 connections) — `src/libretro/InputMap.cpp`
-- **fr** (1 connections) — `src/libretro/InputMap.cpp`
-- **value** (1 connections) — `src/libretro/InputMap.cpp`
+- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **initializer_list** (1 connections)
+- **path** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 294](Community_294.md) (2 shared connections)
-- [Community 529](Community_529.md) (1 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

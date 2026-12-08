@@ -1,47 +1,44 @@
 # Community 291
 
-> 20 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.send()** (4 connections) — `tests/selftest_logic.cpp`
-- **Scheduler** (4 connections)
-- **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **Mfp** (2 connections)
-- **initializer_list** (1 connections)
-- **Fdc** (1 connections)
-- **Ikbd** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **fdc** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **psg** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **NetBackend** (9 connections) — `src/net/NetBackend.hpp`
+- **NetBackendLoop** (8 connections) — `src/net/NetBackend.hpp`
+- **NetBackendNull** (5 connections) — `src/net/NetBackend.hpp`
+- **Ne2000::poll()** (5 connections) — `src/io/Ne2000.cpp`
+- **vector** (3 connections)
+- **.recv()** (2 connections) — `src/net/NetBackend.hpp`
+- **.poll()** (2 connections) — `src/net/NetBackend.hpp`
+- **.recv()** (2 connections) — `src/net/NetBackend.hpp`
+- **.recv()** (2 connections) — `src/net/NetBackend.hpp`
+- **.name()** (1 connections) — `src/net/NetBackend.hpp`
+- **.~NetBackend()** (1 connections) — `src/net/NetBackend.hpp`
+- **.name()** (1 connections) — `src/net/NetBackend.hpp`
+- **.send()** (1 connections) — `src/net/NetBackend.hpp`
+- **.name()** (1 connections) — `src/net/NetBackend.hpp`
+- **.send()** (1 connections) — `src/net/NetBackend.hpp`
+- **deque** (1 connections)
+- **q_** (1 connections) — `src/net/NetBackend.hpp`
 
 ## Relationships
 
-- [Community 627](Community_627.md) (4 shared connections)
-- [Community 243](Community_243.md) (3 shared connections)
-- [Community 276](Community_276.md) (3 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 325](Community_325.md) (2 shared connections)
+- [Community 435](Community_435.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 89](Community_89.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/io/Ne2000.cpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 25 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

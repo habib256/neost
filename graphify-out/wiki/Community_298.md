@@ -1,6 +1,6 @@
 # Community 298
 
-> 45 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -29,27 +29,26 @@
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
 - **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
 - **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
-- *... and 20 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (33 shared connections)
-- [Community 133](Community_133.md) (8 shared connections)
-- [Community 32](Community_32.md) (8 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
+- [Community 163](Community_163.md) (34 shared connections)
+- [Community 460](Community_460.md) (7 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 399](Community_399.md) (4 shared connections)
 - [Community 289](Community_289.md) (3 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 153](Community_153.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CASE_STUDIES.md`
 - `docs/FALCON_BRINGUP.md`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
@@ -62,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 140 (57%)
-- INFERRED: 104 (43%)
+- EXTRACTED: 138 (57%)
+- INFERRED: 103 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

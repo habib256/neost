@@ -1,16 +1,10 @@
 # Community 422
 
-> 12 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
 - **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
-- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
-- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
 - **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
 - **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
@@ -19,30 +13,21 @@
 
 ## Relationships
 
-- [Community 12](Community_12.md) (11 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
 - [Community 191](Community_191.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 276](Community_276.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (55%)
-- INFERRED: 19 (45%)
+- EXTRACTED: 9 (75%)
+- INFERRED: 3 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

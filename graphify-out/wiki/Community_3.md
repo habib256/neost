@@ -1,6 +1,6 @@
 # Community 3
 
-> 201 nodes
+> 218 nodes
 
 ## Key Concepts
 
@@ -29,25 +29,26 @@
 - **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
 - **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
 - **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- *... and 176 more nodes in this community*
+- *... and 193 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (33 shared connections)
+- [Community 226](Community_226.md) (26 shared connections)
 - [Community 48](Community_48.md) (25 shared connections)
-- [Community 54](Community_54.md) (23 shared connections)
-- [Community 46](Community_46.md) (16 shared connections)
-- [Community 204](Community_204.md) (15 shared connections)
-- [Community 34](Community_34.md) (14 shared connections)
+- [Community 54](Community_54.md) (25 shared connections)
+- [Community 34](Community_34.md) (17 shared connections)
+- [Community 46](Community_46.md) (15 shared connections)
+- [Community 204](Community_204.md) (13 shared connections)
+- [Community 36](Community_36.md) (10 shared connections)
 - [Community 20](Community_20.md) (8 shared connections)
+- [Community 186](Community_186.md) (8 shared connections)
 - [Community 108](Community_108.md) (7 shared connections)
-- [Community 36](Community_36.md) (7 shared connections)
 - [Community 8](Community_8.md) (7 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
 - [Community 30](Community_30.md) (6 shared connections)
 
 ## Source Files
 
+- `tools/appimage_ls.py`
 - `tools/fix_short_reloc.py`
 - `tools/make_blankline_test.py`
 - `tools/make_blitter_test.py`
@@ -64,15 +65,14 @@
 - `tools/make_poll_entry_test.py`
 - `tools/make_poll_test.py`
 - `tools/make_respulse_test.py`
+- `tools/make_rtl_screen.py`
 - `tools/make_scroll_test.py`
 - `tools/make_spec512_test.py`
-- `tools/make_spec512_view.py`
-- `tools/make_trace_odd_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 508 (77%)
-- INFERRED: 150 (23%)
+- EXTRACTED: 537 (78%)
+- INFERRED: 151 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

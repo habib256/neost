@@ -1,42 +1,42 @@
 # Community 301
 
-> 18 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **HdImageCases** (14 connections) — `tools/check_hd_image.py`
-- **.generate()** (10 connections) — `tools/check_hd_image.py`
-- **.fake_tools()** (8 connections) — `tools/check_hd_image.py`
-- **.test_directory_read_error()** (4 connections) — `tools/check_hd_image.py`
-- **.test_donor_as_output()** (4 connections) — `tools/check_hd_image.py`
-- **.test_conflicting_driver_options()** (3 connections) — `tools/check_hd_image.py`
-- **.test_dash_prefixed_source()** (3 connections) — `tools/check_hd_image.py`
-- **.test_directory_symlink()** (3 connections) — `tools/check_hd_image.py`
-- **.test_existing_part_file()** (3 connections) — `tools/check_hd_image.py`
-- **.test_output_inside_source()** (3 connections) — `tools/check_hd_image.py`
-- **deny()** (2 connections) — `tools/check_hd_image.py`
-- **.test_missing_mmd()** (2 connections) — `tools/check_hd_image.py`
-- **.test_multibyte_batch()** (2 connections) — `tools/check_hd_image.py`
-- **.test_uppercase_donor_extension()** (2 connections) — `tools/check_hd_image.py`
-- **sub()** (2 connections) — `tools/dsp_lockstep/patch_hatari.py`
-- **patch_hatari.py** (2 connections) — `tools/dsp_lockstep/patch_hatari.py`
-- **.setUp()** (1 connections) — `tools/check_hd_image.py`
-- **copy_driver()** (1 connections) — `tools/check_hd_image.py`
+- **HLine** (21 connections) — `src/core/Videl.hpp`
+- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
+- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
+- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cpp** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **half** (1 connections) — `src/core/Videl.hpp`
+- **hbb** (1 connections) — `src/core/Videl.hpp`
+- **hbe** (1 connections) — `src/core/Videl.hpp`
+- **len** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **uc** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
+- [Community 162](Community_162.md) (6 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 242](Community_242.md) (2 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_hd_image.py`
-- `tools/dsp_lockstep/patch_hatari.py`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 24 (77%)
+- INFERRED: 7 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

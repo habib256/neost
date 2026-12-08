@@ -1,56 +1,59 @@
 # Community 137
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.geometryFor()** (12 connections) — `src/core/Shifter.hpp`
-- **.resizeFor()** (10 connections) — `src/core/Shifter.hpp`
-- **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
-- **FrameGeometry** (7 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
-- **.lineBorder336()** (2 connections) — `src/core/Shifter.hpp`
-- **Mode** (2 connections)
-- **Geometry** (2 connections)
-- **array** (1 connections)
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **Geometry** (1 connections)
-- **ah** (1 connections) — `src/core/Shifter.hpp`
-- **h** (1 connections) — `src/core/Shifter.hpp`
-- **w** (1 connections) — `src/core/Shifter.hpp`
-- **x** (1 connections) — `src/core/Shifter.hpp`
-- **y** (1 connections) — `src/core/Shifter.hpp`
-- **High** (1 connections) — `src/core/Shifter.hpp`
-- **Low** (1 connections) — `src/core/Shifter.hpp`
-- **Medium** (1 connections) — `src/core/Shifter.hpp`
+- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (5 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (10 shared connections)
-- [Community 399](Community_399.md) (6 shared connections)
-- [Community 70](Community_70.md) (4 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
+- [Community 56](Community_56.md) (24 shared connections)
+- [Community 255](Community_255.md) (9 shared connections)
+- [Community 313](Community_313.md) (5 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 556](Community_556.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 91 (73%)
+- INFERRED: 34 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

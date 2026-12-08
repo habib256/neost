@@ -1,62 +1,63 @@
 # Community 91
 
-> 29 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **.synthesizeFrame()** (12 connections) — `src/core/YM2149.hpp`
-- **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
-- **.ym250Hz()** (7 connections) — `src/core/YM2149.hpp`
-- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
-- **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
-- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
-- **.tapRaw()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **.dacTable()** (4 connections) — `src/core/YM2149.hpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
-- **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
-- **.tick250()** (3 connections) — `src/core/YM2149.hpp`
-- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
-- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
-- **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
-- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
-- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
-- **rndCompute()** (2 connections) — `src/core/YM2149.cpp`
-- *... and 4 more nodes in this community*
+- **string** (29 connections)
+- **.setDirectory()** (17 connections) — `src/io/GemdosHd.hpp`
+- **.initDrives()** (12 connections) — `src/io/GemdosHd.hpp`
+- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
+- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
+- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
+- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
+- **stat** (7 connections) — `src/libretro/libretro.h`
+- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
+- **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.clearAllFileHandles()** (5 connections) — `src/io/GemdosHd.hpp`
+- **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
+- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
+- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
+- **closedir** (4 connections) — `src/libretro/libretro.h`
+- **opendir** (4 connections) — `src/libretro/libretro.h`
+- **readdir** (4 connections) — `src/libretro/libretro.h`
+- **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
+- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.clearAllInternalDTAs()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 28](Community_28.md) (21 shared connections)
-- [Community 13](Community_13.md) (9 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 351](Community_351.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 399](Community_399.md) (2 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 422](Community_422.md) (1 shared connections)
+- [Community 104](Community_104.md) (26 shared connections)
+- [Community 17](Community_17.md) (13 shared connections)
+- [Community 230](Community_230.md) (5 shared connections)
+- [Community 111](Community_111.md) (4 shared connections)
+- [Community 211](Community_211.md) (4 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 400](Community_400.md) (2 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (62%)
-- INFERRED: 39 (38%)
+- EXTRACTED: 88 (62%)
+- INFERRED: 55 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,49 +1,45 @@
 # Community 165
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
-- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
-- **.serialize()** (8 connections) — `src/io/FalconNvram.hpp`
-- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
-- **charconv** (6 connections)
-- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
-- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
-- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
-- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
-- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.encode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.setBootVideoMode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **FalconNvram::reset()** (2 connections) — `src/io/FalconNvram.cpp`
-- **StateArchive** (1 connections)
+- **Rig** (23 connections) — `tests/ipf_image_logic.cpp`
+- **.reg()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **.dma()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **.mode()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.data()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
+- **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
+- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
+- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
+- **live** (1 connections) — `tests/ipf_image_logic.cpp`
+- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
+- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
+- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 116](Community_116.md) (12 shared connections)
-- [Community 418](Community_418.md) (9 shared connections)
-- [Community 653](Community_653.md) (4 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
+- [Community 276](Community_276.md) (4 shared connections)
+- [Community 627](Community_627.md) (3 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconNvram.cpp`
-- `src/io/FalconNvram.hpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (85%)
-- INFERRED: 9 (15%)
+- EXTRACTED: 37 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

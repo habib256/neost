@@ -1,6 +1,6 @@
 # Community 61
 
-> 39 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -11,40 +11,39 @@
 - **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
 - **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
 - **string** (7 connections)
-- **sstream** (7 connections)
 - **dongleFromId()** (5 connections) — `src/gui/App.cpp`
 - **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
 - **ki()** (5 connections) — `src/io/DongleTable.cpp`
 - **lower()** (5 connections) — `src/io/DongleTable.cpp`
 - **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
-- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
 - **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
 - **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
 - **trim()** (4 connections) — `src/io/DongleTable.cpp`
 - **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
-- **vector** (2 connections)
 - **vector** (2 connections)
 - **Device** (2 connections)
 - **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
 - **size_t** (1 connections)
 - **string** (1 connections)
 - **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 14 more nodes in this community*
+- **Cubase2** (1 connections) — `src/io/CartridgeKey.hpp`
+- **Cubase3** (1 connections) — `src/io/CartridgeKey.hpp`
+- **None** (1 connections) — `src/io/CartridgeKey.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
 - [Community 93](Community_93.md) (10 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
 - [Community 189](Community_189.md) (4 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 477](Community_477.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 - [Community 362](Community_362.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 94 (98%)
+- EXTRACTED: 84 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

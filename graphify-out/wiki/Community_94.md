@@ -1,61 +1,73 @@
 # Community 94
 
-> 61 nodes
+> 95 nodes
 
 ## Key Concepts
 
 - **Audio** (59 connections) — `src/audio/Audio.hpp`
+- **runDueFrames()** (33 connections) — `src/gui/AppLoop.cpp`
+- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
+- **mixEmulatedFrame()** (20 connections) — `src/core/AudioMix.cpp`
+- **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
 - **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
 - **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
+- **.render()** (6 connections) — `src/audio/Audio.hpp`
+- **.resumeFromBreak()** (5 connections) — `src/io/Dsp56001.hpp`
 - **Audio::Audio()** (5 connections) — `src/audio/Audio.cpp`
 - **.setDmaGate()** (4 connections) — `src/audio/Audio.hpp`
 - **.setFalconSource()** (4 connections) — `src/audio/Audio.hpp`
 - **.setGm()** (4 connections) — `src/audio/Audio.hpp`
 - **.setMt32()** (4 connections) — `src/audio/Audio.hpp`
+- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
+- **.clearEvents()** (4 connections) — `src/core/DmaSound.hpp`
+- **.delivered()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.clearEvents()** (4 connections) — `src/core/YM2149.hpp`
 - **GmSynth** (3 connections) — `src/audio/Audio.hpp`
 - **Mt32Synth** (3 connections) — `src/audio/Audio.hpp`
+- **.lateBytes()** (3 connections) — `src/audio/MidiOutHost.hpp`
 - **function** (3 connections)
+- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (3 connections) — `CHANGELOG.md`
 - **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
-- **DmaSound** (2 connections) — `src/audio/Audio.hpp`
-- **DriveSound** (2 connections) — `src/audio/Audio.hpp`
-- **YM2149** (2 connections) — `src/audio/Audio.hpp`
-- **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **.ok()** (2 connections) — `src/audio/Audio.hpp`
-- **.rate()** (2 connections) — `src/audio/Audio.hpp`
-- **Audio::stop()** (2 connections) — `src/audio/Audio.cpp`
-- **.latencyMs()** (1 connections) — `src/audio/Audio.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **function** (1 connections)
-- **vector** (1 connections)
-- **DriveSound** (1 connections)
-- *... and 36 more nodes in this community*
+- *... and 70 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (11 shared connections)
-- [Community 87](Community_87.md) (7 shared connections)
-- [Community 136](Community_136.md) (5 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 318](Community_318.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 149](Community_149.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
+- [Community 550](Community_550.md) (16 shared connections)
+- [Community 136](Community_136.md) (9 shared connections)
+- [Community 81](Community_81.md) (8 shared connections)
+- [Community 13](Community_13.md) (8 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 149](Community_149.md) (3 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/Mt32Synth.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/AudioMix.cpp`
 - `src/core/AudioMix.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (89%)
-- INFERRED: 11 (11%)
+- EXTRACTED: 130 (60%)
+- INFERRED: 88 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---
