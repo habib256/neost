@@ -1,26 +1,24 @@
 # Community 683
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **scc_auto_enables_logic.cpp** (4 connections) — `tests/scc_auto_enables_logic.cpp`
-- **testSccAutoEnables()** (3 connections) — `tests/scc_auto_enables_logic.cpp`
-- **main()** (2 connections) — `tests/scc_auto_enables_logic.cpp`
+- **retro_set_audio_sample_batch()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_audio_sample_batch_t** (1 connections)
 
 ## Relationships
 
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_auto_enables_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 2 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

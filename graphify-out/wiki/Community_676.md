@@ -1,29 +1,27 @@
 # Community 676
 
-> 5 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
-- **encode()** (2 connections) — `src/io/Mc146818.hpp`
-- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
-- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
-- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
+- **.setDmaFixture()** (3 connections) — `src/io/Fdc.hpp`
+- **LE MEGASTE AU BANC FIELD SERVICE — suite Q 12/12, l'objectif de tête du TODO est ATTEINT (2026-08-27)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mc146818.hpp`
+- `CHANGELOG.md`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (50%)
+- INFERRED: 2 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

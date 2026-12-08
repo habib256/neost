@@ -1,20 +1,23 @@
 # Community 539
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **cd** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mountedPath** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **noFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **path** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **readOnly** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **unpacked** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 496](Community_496.md) (8 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 649](Community_649.md) (1 shared connections)
 
 ## Source Files
 
@@ -22,8 +25,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

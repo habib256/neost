@@ -1,38 +1,37 @@
 # Community 481
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **drawHardDiskPage()** (9 connections) — `src/gui/MediaPages.cpp`
-- **.hasImage()** (6 connections) — `src/io/CdRom.hpp`
-- **.removalPrevented()** (6 connections) — `src/io/CdRom.hpp`
-- **hardDiskDriveLetters()** (4 connections) — `src/gui/MediaPages.cpp`
-- **pathEntryRow()** (3 connections) — `src/gui/MediaPages.cpp`
-- **size_t** (1 connections)
+- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
+- **displaySize()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_fullscreen()** (3 connections) — `src/web/main_web.cpp`
+- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
+- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
+- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 53](Community_53.md) (3 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 184](Community_184.md) (2 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 649](Community_649.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 68](Community_68.md) (9 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 588](Community_588.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
+- [Community 582](Community_582.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/MediaPages.cpp`
-- `src/io/CdRom.hpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (42%)
-- INFERRED: 14 (58%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

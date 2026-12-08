@@ -1,73 +1,51 @@
 # Community 81
 
-> 54 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **appInit()** (80 connections) — `src/gui/AppInit.cpp`
-- **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
-- **string** (18 connections)
-- **resolveData()** (16 connections) — `src/gui/App.cpp`
-- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **romLoadable()** (9 connections) — `src/gui/App.cpp`
-- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
-- **consumeApplyRequests()** (9 connections) — `src/gui/AppLoop.cpp`
-- **joyResolveRoles()** (9 connections) — `src/gui/JoyMap.cpp`
-- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
-- **romUnloadableReason()** (8 connections) — `src/gui/App.cpp`
-- **archiveCacheRoot()** (7 connections) — `src/gui/App.cpp`
-- **archiveFloppies()** (7 connections) — `src/gui/App.cpp`
-- **fileExists()** (7 connections) — `src/gui/App.cpp`
-- **kioskPageJoy()** (7 connections) — `src/gui/AppLoop.cpp`
-- **drawFloppyWindow()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **JoyMap.cpp** (7 connections) — `src/gui/JoyMap.cpp`
-- **A9 — `main.cpp` passe de 5 100 lignes à 28 (2026-08-30)** (7 connections) — `CHANGELOG.md`
-- **.persistedDomains()** (6 connections) — `src/gui/App.hpp`
-- **.setMtcRate()** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **mountableFloppy()** (6 connections) — `src/gui/App.cpp`
-- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
-- **joymapSerialize()** (6 connections) — `src/gui/JoyMap.cpp`
-- **.setLeadMs()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- *... and 29 more nodes in this community*
+- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Relationships
 
-- [Community 136](Community_136.md) (45 shared connections)
-- [Community 550](Community_550.md) (25 shared connections)
-- [Community 153](Community_153.md) (18 shared connections)
-- [Community 184](Community_184.md) (10 shared connections)
-- [Community 94](Community_94.md) (8 shared connections)
-- [Community 93](Community_93.md) (8 shared connections)
-- [Community 1](Community_1.md) (7 shared connections)
-- [Community 373](Community_373.md) (7 shared connections)
-- [Community 62](Community_62.md) (6 shared connections)
-- [Community 42](Community_42.md) (5 shared connections)
-- [Community 123](Community_123.md) (5 shared connections)
-- [Community 296](Community_296.md) (4 shared connections)
+- [Community 276](Community_276.md) (5 shared connections)
+- [Community 627](Community_627.md) (5 shared connections)
+- [Community 135](Community_135.md) (3 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `src/audio/Audio.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/core/Rewind.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/DockLayout.cpp`
-- `src/gui/HeatMapHarness.cpp`
-- `src/gui/JoyMap.cpp`
+- `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 136 (45%)
-- INFERRED: 164 (55%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

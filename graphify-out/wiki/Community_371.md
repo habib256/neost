@@ -20,31 +20,31 @@
 - **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
 - **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
 - **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/CLOSURE_CHANTIER.md`
 - **.commitScanline()** (4 connections) — `src/core/Shifter.hpp`
 - **.renderGlueFrame()** (4 connections) — `src/core/Shifter.hpp`
 - **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
 - **3. Ce qui est ACQUIS (phases 0-6 + extensions)** (4 connections) — `docs/CYCLE_ACCURACY.md`
 - **Écarts voulus — ne pas réaligner** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
 - **Geometry** (3 connections) — `tools/libretro_frontend.py`
 - **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
-- **.lineStoppedOver()** (3 connections) — `src/core/Shifter.hpp`
 - *... and 24 more nodes in this community*
 
 ## Relationships
 
+- [Community 70](Community_70.md) (13 shared connections)
 - [Community 5](Community_5.md) (12 shared connections)
-- [Community 138](Community_138.md) (9 shared connections)
-- [Community 70](Community_70.md) (8 shared connections)
+- [Community 138](Community_138.md) (6 shared connections)
 - [Community 6](Community_6.md) (6 shared connections)
 - [Community 396](Community_396.md) (6 shared connections)
 - [Community 10](Community_10.md) (4 shared connections)
 - [Community 130](Community_130.md) (4 shared connections)
 - [Community 13](Community_13.md) (4 shared connections)
-- [Community 153](Community_153.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
 - [Community 27](Community_27.md) (3 shared connections)
-- [Community 399](Community_399.md) (2 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,14 +56,15 @@
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
+- `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/ShifterInternal.hpp`
 - `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (40%)
-- INFERRED: 87 (60%)
+- EXTRACTED: 61 (41%)
+- INFERRED: 87 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

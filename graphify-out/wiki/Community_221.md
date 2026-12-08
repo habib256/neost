@@ -1,63 +1,63 @@
 # Community 221
 
-> 110 nodes
+> 84 nodes
 
 ## Key Concepts
 
 - **HeatMap** (77 connections) — `src/core/HeatMap.hpp`
 - **Region** (39 connections) — `src/core/HeatMap.hpp`
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
 - **HeatMap.cpp** (19 connections) — `src/core/HeatMap.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
 - **.count()** (12 connections) — `src/core/HeatMap.hpp`
+- **.stamp()** (12 connections) — `src/core/HeatMap.hpp`
 - **Page** (11 connections) — `src/core/HeatMap.hpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **.step()** (11 connections) — `src/core/HeatMapView.hpp`
 - **.masterSource()** (10 connections) — `src/core/HeatMap.hpp`
 - **.pageSlots()** (10 connections) — `src/core/HeatMap.hpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
+- **.lastPc()** (9 connections) — `src/core/HeatMap.hpp`
 - **.findPage()** (8 connections) — `src/core/HeatMap.hpp`
-- **.epoch()** (8 connections) — `src/core/HeatMap.hpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
+- **pagesMaxCount()** (8 connections) — `src/core/HeatMapView.cpp`
 - **.copyPages()** (7 connections) — `src/core/HeatMap.hpp`
-- **PageSpan** (6 connections) — `src/core/HeatMapView.hpp`
+- **regionMaxCount()** (7 connections) — `src/core/HeatMapView.cpp`
 - **Detail** (6 connections) — `src/core/HeatMap.hpp`
 - **Source** (6 connections) — `src/core/HeatMap.hpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **shows()** (6 connections) — `src/core/HeatMapView.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **HeatMap** (6 connections)
 - **Kind** (5 connections) — `src/core/HeatMap.hpp`
-- *... and 85 more nodes in this community*
+- **.freezeClockFrom()** (5 connections) — `src/core/HeatMap.hpp`
+- **.pageFor()** (5 connections) — `src/core/HeatMap.hpp`
+- **pageChanged()** (5 connections) — `src/core/HeatMapView.cpp`
+- **HeatMap::syncClock()** (4 connections) — `src/core/HeatMap.cpp`
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (52 shared connections)
-- [Community 121](Community_121.md) (29 shared connections)
-- [Community 230](Community_230.md) (7 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 82](Community_82.md) (4 shared connections)
-- [Community 362](Community_362.md) (3 shared connections)
+- [Community 141](Community_141.md) (49 shared connections)
+- [Community 121](Community_121.md) (21 shared connections)
+- [Community 82](Community_82.md) (10 shared connections)
+- [Community 61](Community_61.md) (7 shared connections)
+- [Community 293](Community_293.md) (6 shared connections)
+- [Community 303](Community_303.md) (6 shared connections)
+- [Community 230](Community_230.md) (5 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
 - [Community 468](Community_468.md) (3 shared connections)
-- [Community 216](Community_216.md) (3 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
+- [Community 146](Community_146.md) (3 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 216](Community_216.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
 - `src/core/HeatMap.cpp`
 - `src/core/HeatMap.hpp`
+- `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
-- `tests/heatmap_logic.cpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 217 (70%)
-- INFERRED: 93 (30%)
+- EXTRACTED: 170 (66%)
+- INFERRED: 87 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

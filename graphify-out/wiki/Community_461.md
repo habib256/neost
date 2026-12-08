@@ -21,11 +21,12 @@
 ## Relationships
 
 - [Community 430](Community_430.md) (20 shared connections)
-- [Community 293](Community_293.md) (10 shared connections)
+- [Community 460](Community_460.md) (10 shared connections)
 - [Community 360](Community_360.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
 - [Community 653](Community_653.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 177](Community_177.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 - [Community 163](Community_163.md) (1 shared connections)
 - [Community 350](Community_350.md) (1 shared connections)

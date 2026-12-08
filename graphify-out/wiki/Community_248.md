@@ -1,12 +1,11 @@
 # Community 248
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
 - **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
-- **.pixels()** (12 connections) — `src/core/Shifter.hpp`
 - **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
 - **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
 - **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
@@ -28,18 +27,18 @@
 
 ## Relationships
 
-- [Community 5](Community_5.md) (12 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
 - [Community 79](Community_79.md) (9 shared connections)
 - [Community 43](Community_43.md) (5 shared connections)
 - [Community 550](Community_550.md) (4 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 636](Community_636.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
 - [Community 371](Community_371.md) (1 shared connections)
 - [Community 138](Community_138.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 45 (51%)
-- INFERRED: 44 (49%)
+- EXTRACTED: 44 (56%)
+- INFERRED: 35 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 32
 
-> 50 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -20,6 +20,7 @@
 - **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.disassemble()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.hreq()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.resumeFromBreak()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.setPc()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
@@ -28,22 +29,21 @@
 - **Machine** (4 connections)
 - **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.breakpoints()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
-- *... and 25 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
 - [Community 163](Community_163.md) (39 shared connections)
 - [Community 77](Community_77.md) (10 shared connections)
-- [Community 133](Community_133.md) (9 shared connections)
+- [Community 133](Community_133.md) (8 shared connections)
 - [Community 298](Community_298.md) (7 shared connections)
 - [Community 550](Community_550.md) (6 shared connections)
 - [Community 289](Community_289.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 172](Community_172.md) (5 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
 - [Community 58](Community_58.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 107 (58%)
-- INFERRED: 77 (42%)
+- EXTRACTED: 107 (57%)
+- INFERRED: 80 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

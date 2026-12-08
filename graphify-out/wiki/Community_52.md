@@ -1,6 +1,6 @@
 # Community 52
 
-> 47 nodes
+> 46 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
 - **copyAsset()** (5 connections) — `src/android/main_android.cpp`
 - **injectClick()** (5 connections) — `src/android/main_android.cpp`
-- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
 - **readAsset()** (5 connections) — `src/android/main_android.cpp`
 - **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
 - **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
@@ -29,22 +28,23 @@
 - **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
 - **cancelPendingInput()** (3 connections) — `src/android/main_android.cpp`
 - **drawScreen()** (3 connections) — `src/android/main_android.cpp`
-- *... and 22 more nodes in this community*
+- **fileSize()** (3 connections) — `src/android/main_android.cpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
 - [Community 550](Community_550.md) (11 shared connections)
-- [Community 136](Community_136.md) (9 shared connections)
-- [Community 93](Community_93.md) (8 shared connections)
+- [Community 93](Community_93.md) (9 shared connections)
 - [Community 184](Community_184.md) (6 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 58](Community_58.md) (5 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
 - [Community 115](Community_115.md) (4 shared connections)
-- [Community 71](Community_71.md) (4 shared connections)
-- [Community 153](Community_153.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 296](Community_296.md) (3 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 174](Community_174.md) (3 shared connections)
+- [Community 636](Community_636.md) (3 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 134 (70%)
-- INFERRED: 58 (30%)
+- EXTRACTED: 134 (71%)
+- INFERRED: 55 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---
