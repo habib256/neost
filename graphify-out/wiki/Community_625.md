@@ -1,32 +1,29 @@
 # Community 625
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
+- **encode()** (2 connections) — `src/io/Mc146818.hpp`
+- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
+- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
+- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_directory_entries_logic.cpp`
+- `src/io/Mc146818.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

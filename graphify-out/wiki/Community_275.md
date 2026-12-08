@@ -1,50 +1,51 @@
 # Community 275
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
-- **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
-- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
-- **.keyEvent()** (3 connections) — `src/io/Isp1160.hpp`
-- **.mouseEvent()** (3 connections) — `src/io/Isp1160.hpp`
-- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
+- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
+- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
+- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
+- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sciFramingError()** (4 connections) — `src/io/Ikbd.cpp`
+- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::chaosRead()** (3 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::transbeauce2Read()** (3 connections) — `src/io/Ikbd.cpp`
+- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
+- **.onResetResponse()** (2 connections) — `src/io/Ikbd.hpp`
+- **.onRxDeliver()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (20 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 399](Community_399.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 7](Community_7.md) (18 shared connections)
+- [Community 125](Community_125.md) (17 shared connections)
+- [Community 6](Community_6.md) (12 shared connections)
+- [Community 383](Community_383.md) (5 shared connections)
+- [Community 313](Community_313.md) (4 shared connections)
+- [Community 464](Community_464.md) (2 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (82%)
-- INFERRED: 11 (18%)
+- EXTRACTED: 62 (70%)
+- INFERRED: 26 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

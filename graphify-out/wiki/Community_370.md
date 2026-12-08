@@ -1,64 +1,59 @@
 # Community 370
 
-> 113 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **MoiraTypes.h** (70 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **CPUModel** (37 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Mode** (23 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **parse()** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **MoiraInit_cpp.h** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Syntax** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **PrefetchQueue** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **Moira::isValidExtFPU()** (6 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **Moira::readOp()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **i8** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CycleBudget** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Compatibility** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **LetterCase** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::execFUnimplemented()** (5 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
-- **isMemMode()** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **supportsFrameFormat()** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Core** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CpuSpaceType** (4 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **AddrSpace** (3 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::createJumpTable1()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **Moira::createJumpTable10()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
 - **Moira::createJumpTable11()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
-- *... and 88 more nodes in this community*
+- **Moira::createJumpTable12()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable2()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable3()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable4()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable5()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable6()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable7()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable8()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable9()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Mode** (3 connections)
+- **.getDasmModel()** (2 connections) — `extern/moira/Moira/Moira.h`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (20 shared connections)
-- [Community 112](Community_112.md) (15 shared connections)
-- [Community 2](Community_2.md) (13 shared connections)
-- [Community 4](Community_4.md) (7 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 391](Community_391.md) (6 shared connections)
-- [Community 407](Community_407.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 65](Community_65.md) (3 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 0](Community_0.md) (2 shared connections)
+- [Community 2](Community_2.md) (11 shared connections)
+- [Community 16](Community_16.md) (10 shared connections)
+- [Community 613](Community_613.md) (7 shared connections)
+- [Community 0](Community_0.md) (4 shared connections)
+- [Community 112](Community_112.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 - `extern/moira/Moira/MoiraInit_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 226 (91%)
-- INFERRED: 21 (9%)
+- EXTRACTED: 102 (94%)
+- INFERRED: 7 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

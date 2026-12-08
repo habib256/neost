@@ -1,27 +1,24 @@
 # Community 686
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **GenOptions** (6 connections) — `tools/dsp_lockstep/gen.hpp`
-- **allow_reset** (1 connections) — `tools/dsp_lockstep/gen.hpp`
-- **pct_control_regs** (1 connections) — `tools/dsp_lockstep/gen.hpp`
-- **pct_parallel** (1 connections) — `tools/dsp_lockstep/gen.hpp`
-- **pct_periph** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **ScrollWrite** (3 connections) — `src/core/Shifter.hpp`
+- **count** (1 connections) — `src/core/Shifter.hpp`
+- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 188](Community_188.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/gen.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

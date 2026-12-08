@@ -10,8 +10,8 @@
 - **Carte mémoire et expiration du bus** (3 connections) — `docs/TT_BRINGUP.md`
 - **Interruptions et horloge** (3 connections) — `docs/TT_BRINGUP.md`
 - **Amorçage avec EmuTOS** (2 connections) — `docs/TT_BRINGUP.md`
-- **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
 - **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
+- **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
@@ -32,12 +32,12 @@
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 - [Community 245](Community_245.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
 - [Community 184](Community_184.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
 
 ## Source Files
 

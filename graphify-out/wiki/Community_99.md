@@ -1,6 +1,6 @@
 # Community 99
 
-> 32 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -9,10 +9,7 @@
 - **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **MeasureCall** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **optional** (6 connections)
-- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **.MeasureCall()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **count** (2 connections) — `src/libretro/neost_libretro.cpp`
 - **.~MeasureCall()** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -29,13 +26,18 @@
 - **driveA** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveAConnection** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveB** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 7 more nodes in this community*
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **program** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (14 shared connections)
+- [Community 87](Community_87.md) (6 shared connections)
+- [Community 91](Community_91.md) (4 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (100%)
+- EXTRACTED: 43 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

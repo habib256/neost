@@ -1,37 +1,30 @@
 # Community 481
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
-- **bitPos** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **dataMark** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
-- **used** (1 connections) — `src/io/StxImage.hpp`
+- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
+- **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_DRAGONNELS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_FROGGIES** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_IGNORE** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_NONE** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

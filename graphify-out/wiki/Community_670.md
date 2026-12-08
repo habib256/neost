@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **PointerAction** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Checks** (4 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **count** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/mfp_internal_loopback_logic.cpp`
 
 ## Audit Trail
 

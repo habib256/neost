@@ -1,28 +1,30 @@
 # Community 679
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
+- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
+- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
+- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/libretro_frontier_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/EmuFiber.hpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 3 (50%)
+- INFERRED: 3 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

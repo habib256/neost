@@ -1,36 +1,40 @@
 # Community 410
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Profile** (18 connections) — `src/libretro/InputMap.cpp`
-- **binds** (1 connections) — `src/libretro/InputMap.cpp`
-- **crcs** (1 connections) — `src/libretro/InputMap.cpp`
-- **device** (1 connections) — `src/libretro/InputMap.cpp`
-- **hasDevice** (1 connections) — `src/libretro/InputMap.cpp`
-- **labels** (1 connections) — `src/libretro/InputMap.cpp`
-- **names** (1 connections) — `src/libretro/InputMap.cpp`
-- **ports** (1 connections) — `src/libretro/InputMap.cpp`
-- **routes** (1 connections) — `src/libretro/InputMap.cpp`
-- **title** (1 connections) — `src/libretro/InputMap.cpp`
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **size_t** (2 connections)
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 294](Community_294.md) (4 shared connections)
-- [Community 425](Community_425.md) (2 shared connections)
-- [Community 616](Community_616.md) (1 shared connections)
-- [Community 582](Community_582.md) (1 shared connections)
-- [Community 432](Community_432.md) (1 shared connections)
+- [Community 332](Community_332.md) (7 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

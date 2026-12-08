@@ -1,6 +1,6 @@
 # Community 167
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -11,9 +11,10 @@
 - **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
 - **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
 - **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.dspCycleAt()** (5 connections) — `src/core/Machine.hpp`
 - **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
 - **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
+- **.setSndintLevel()** (4 connections) — `src/io/Mfp.hpp`
 - **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
 - **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
 - **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
@@ -28,37 +29,36 @@
 - **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
 - **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
 - **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 133](Community_133.md) (7 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
 - [Community 495](Community_495.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 163](Community_163.md) (4 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
+- [Community 133](Community_133.md) (6 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
 - [Community 298](Community_298.md) (2 shared connections)
 - [Community 184](Community_184.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/core/Crossbar.hpp`
 - `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
 - `src/core/PsgAdcTap.hpp`
+- `src/io/Mfp.hpp`
 - `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (55%)
-- INFERRED: 40 (45%)
+- EXTRACTED: 47 (52%)
+- INFERRED: 43 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

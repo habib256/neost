@@ -4,25 +4,24 @@
 
 ## Key Concepts
 
-- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
-- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
-- **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
-- **array** (4 connections)
-- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
-- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
+- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 294](Community_294.md) (5 shared connections)
-- [Community 425](Community_425.md) (4 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,13 +1,23 @@
 # Community 241
 
-> 24 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
 - **Device** (16 connections) — `src/audio/MidiInHost.hpp`
+- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
+- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
+- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
 - **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
+- **string** (3 connections)
+- **vector** (3 connections)
+- **vector** (3 connections)
 - **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- **string** (2 connections)
+- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
 - **size_t** (1 connections)
 - **vector** (1 connections)
 - **closing** (1 connections) — `src/audio/MidiInHost.hpp`
@@ -19,35 +29,29 @@
 - **parser** (1 connections) — `src/audio/MidiInHost.hpp`
 - **src** (1 connections) — `src/audio/MidiInHost.hpp`
 - **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 220](Community_220.md) (4 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
+- [Community 220](Community_220.md) (8 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 104](Community_104.md) (3 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 
 ## Source Files
 
 - `src/audio/GmSynth.cpp`
 - `src/audio/MidiInHost.hpp`
 - `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 64 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

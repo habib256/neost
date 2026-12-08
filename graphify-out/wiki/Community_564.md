@@ -1,13 +1,10 @@
 # Community 564
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
 - **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
 - **bytes** (1 connections) — `src/core/Shifter.hpp`
 - **end** (1 connections) — `src/core/Shifter.hpp`
 - **lineStart** (1 connections) — `src/core/Shifter.hpp`
@@ -16,18 +13,16 @@
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 74](Community_74.md) (2 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

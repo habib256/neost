@@ -1,50 +1,34 @@
 # Community 437
 
-> 23 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Gen** (18 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.below()** (15 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.chance()** (9 connections) — `tools/dsp_lockstep/gen.hpp`
-- **Rng** (8 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.ea6()** (7 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.random_state()** (7 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.data24()** (6 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.u32()** (5 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.addr_p()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.addr_xy()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.alu_op()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.pp()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.reg_any()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.reg_movec()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.ea5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.fill_program()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.reg5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
-- **alu_defined()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **.Gen()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.Rng()** (1 connections) — `tools/dsp_lockstep/gen.hpp`
-- **vector** (1 connections)
-- **opt** (1 connections) — `tools/dsp_lockstep/gen.hpp`
-- **s** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **Action** (12 connections) — `src/io/FalconIde.hpp`
+- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
+- **Complete** (1 connections) — `src/io/FalconIde.hpp`
+- **None** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
+- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 188](Community_188.md) (15 shared connections)
-- [Community 686](Community_686.md) (1 shared connections)
-- [Community 458](Community_458.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/gen.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (66%)
-- INFERRED: 23 (34%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

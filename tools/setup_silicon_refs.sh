@@ -64,15 +64,16 @@ fetch_sparse https://github.com/mamedev/mame.git "$ROOT/extern/mame" "$MAME_PIN"
 DOCS="$ROOT/extern/datasheets"
 BITS=http://www.bitsavers.org/components
 mkdir -p "$DOCS"
+# shellcheck source=tools/lib_fetch_doc.sh
+source "$ROOT/tools/lib_fetch_doc.sh"
+# Un document en échec (site tombé, empreinte inattendue) n'arrête plus les suivants : ils
+# sont tous tentés, la liste des manquants sort à la fin et le script rend 1.
+MISSING=""
 doc() {  # <fichier> <sha256> <url>
-  [[ -s "$DOCS/$1" ]] || curl -fsSL -A 'Mozilla/5.0' -o "$DOCS/$1" "$3"
-  echo "$2  $DOCS/$1" | shasum -a 256 -c --status \
-    || { echo "empreinte inattendue : $1" >&2; exit 1; }
+  fetch_doc "$DOCS/$1" "$2" "$3" || MISSING="$MISSING $1"
 }
 docgz() {  # <fichier> <sha256 du fichier décompressé> <url .gz>
-  [[ -s "$DOCS/$1" ]] || curl -fsSL -A 'Mozilla/5.0' "$3" | gunzip > "$DOCS/$1"
-  echo "$2  $DOCS/$1" | shasum -a 256 -c --status \
-    || { echo "empreinte inattendue : $1" >&2; exit 1; }
+  fetch_doc "$DOCS/$1" "$2" "$3" gz || MISSING="$MISSING $1"
 }
 doc MC68901_Jan84.pdf 5441a092562cc5b55bb167298030647622132e0061c0be8d976e25fb60ba959c \
     "$BITS/motorola/68000/MC68901_Multi-Function_Peripheral_Jan84.pdf"
@@ -234,6 +235,10 @@ doc STE_Developer_Addendum_1989.pdf e7797ba85823faf068e1594878b9ccb064a6cf946117
 
 doc ASICs-new.zip 89512ee7d588b60d1ea964e048152a66c04672560c216862ff7e9f797ca06097 \
     https://www.chzsoft.de/asic-web/ASICs-new.zip
+if [[ -n "$MISSING" ]]; then
+  echo "documents manquants ou d'empreinte inattendue :$MISSING" >&2
+  exit 1
+fi
 # Noms d'entrée à antislashs : unzip les normalise, pas zipfile de Python.
 mkdir -p "$DOCS/asic"
 (cd "$DOCS/asic" && { unzip -qo ../ASICs-new.zip '*.pdf' '*.PDF' '*.txt' 2>/dev/null || true; })

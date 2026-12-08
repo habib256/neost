@@ -1,10 +1,14 @@
 # Community 21
 
-> 106 nodes
+> 117 nodes
 
 ## Key Concepts
 
 - **Config** (126 connections) — `src/gui/AppConfig.hpp`
+- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
+- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
+- **string** (4 connections)
+- **vector** (2 connections)
 - **array** (1 connections)
 - **time_t** (1 connections)
 - **acsi** (1 connections) — `src/gui/AppConfig.hpp`
@@ -25,22 +29,19 @@
 - **driveSound** (1 connections) — `src/gui/AppConfig.hpp`
 - **ethernec** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconCpu** (1 connections) — `src/gui/AppConfig.hpp`
-- **falconCpuMhz** (1 connections) — `src/gui/AppConfig.hpp`
-- **falconMonitor** (1 connections) — `src/gui/AppConfig.hpp`
-- **falconNvram** (1 connections) — `src/gui/AppConfig.hpp`
-- **falconOutput** (1 connections) — `src/gui/AppConfig.hpp`
-- *... and 81 more nodes in this community*
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 373](Community_373.md) (8 shared connections)
-- [Community 140](Community_140.md) (5 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
+- [Community 373](Community_373.md) (10 shared connections)
+- [Community 11](Community_11.md) (3 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 43](Community_43.md) (1 shared connections)
-- [Community 11](Community_11.md) (1 shared connections)
 - [Community 93](Community_93.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 124 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 138 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

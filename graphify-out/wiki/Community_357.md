@@ -1,6 +1,6 @@
 # Community 357
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **.stCompatible()** (5 connections) — `src/core/Videl.hpp`
 - **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
 - **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
+- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
 - **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
 - **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
@@ -28,23 +29,22 @@
 - **Videl** (2 connections)
 - **size_t** (1 connections)
 - **height** (1 connections) — `src/core/BitmapView.hpp`
-- **planes** (1 connections) — `src/core/BitmapView.hpp`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (6 shared connections)
+- [Community 162](Community_162.md) (7 shared connections)
 - [Community 155](Community_155.md) (5 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 399](Community_399.md) (2 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 - [Community 183](Community_183.md) (2 shared connections)
 - [Community 88](Community_88.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 55 (69%)
-- INFERRED: 25 (31%)
+- EXTRACTED: 57 (69%)
+- INFERRED: 26 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

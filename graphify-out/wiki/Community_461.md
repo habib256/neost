@@ -1,38 +1,35 @@
 # Community 461
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **path** (2 connections)
+- **tsf** (2 connections)
+- **GmSynth::GmSynth()** (1 connections) — `src/audio/GmSynth.cpp`
 - **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 402](Community_402.md) (5 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 650](Community_650.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 104](Community_104.md) (9 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_control_logic.cpp`
+- `src/audio/GmSynth.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (84%)
-- INFERRED: 4 (16%)
+- EXTRACTED: 26 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

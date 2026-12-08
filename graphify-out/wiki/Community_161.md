@@ -1,16 +1,17 @@
 # Community 161
 
-> 38 nodes
+> 40 nodes
 
 ## Key Concepts
 
 - **Observe.hpp** (20 connections) — `src/headless/Observe.hpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
 - **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
 - **Options** (11 connections) — `src/headless/Server.hpp`
 - **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
 - **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
 - **probeFields()** (8 connections) — `src/headless/Observe.hpp`
-- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
+- **Server.hpp** (7 connections) — `src/headless/Server.hpp`
 - **parse()** (6 connections) — `src/util/JoyScript.hpp`
 - **Machine** (6 connections)
 - **probeValue()** (5 connections) — `src/headless/Observe.hpp`
@@ -28,29 +29,32 @@
 - **vector** (1 connections)
 - **function** (1 connections)
 - **string** (1 connections)
-- **vector** (1 connections)
-- *... and 13 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
 - [Community 550](Community_550.md) (12 shared connections)
-- [Community 79](Community_79.md) (5 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
+- [Community 79](Community_79.md) (9 shared connections)
+- [Community 460](Community_460.md) (8 shared connections)
+- [Community 374](Community_374.md) (3 shared connections)
+- [Community 399](Community_399.md) (3 shared connections)
 - [Community 653](Community_653.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
 - `src/headless/Observe.hpp`
+- `src/headless/Server.cpp`
 - `src/headless/Server.hpp`
 - `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (93%)
-- INFERRED: 6 (7%)
+- EXTRACTED: 104 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

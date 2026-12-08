@@ -1,6 +1,6 @@
 # Community 282
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
 - **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
 - **.irq()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
@@ -28,10 +27,11 @@
 ## Relationships
 
 - [Community 114](Community_114.md) (4 shared connections)
-- [Community 306](Community_306.md) (4 shared connections)
 - [Community 122](Community_122.md) (3 shared connections)
+- [Community 650](Community_650.md) (3 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
+- [Community 149](Community_149.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (78%)
-- INFERRED: 9 (22%)
+- EXTRACTED: 31 (79%)
+- INFERRED: 8 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

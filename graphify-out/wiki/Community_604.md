@@ -1,10 +1,11 @@
 # Community 604
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **.render()** (11 connections) — `src/core/Crossbar.hpp`
+- **Types de machine & mémoire** (8 connections) — `docs/IMPLEMENTED.md`
 - **Output** (7 connections) — `src/core/Crossbar.hpp`
 - **.adcConvert()** (5 connections) — `src/core/Crossbar.hpp`
 - **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
@@ -21,23 +22,28 @@
 
 - [Community 133](Community_133.md) (7 shared connections)
 - [Community 495](Community_495.md) (5 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 541](Community_541.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 179](Community_179.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
+- `docs/IMPLEMENTED.md`
 - `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (58%)
-- INFERRED: 13 (42%)
+- EXTRACTED: 19 (50%)
+- INFERRED: 19 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

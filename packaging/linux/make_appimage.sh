@@ -80,7 +80,7 @@ fetch_extract() {    # url nom sha256
     # Cache local : réutilisé seulement s'il provient du MÊME binaire épinglé.
     if [ -d "$appdir" ] && [ "$(cat "$appdir/.neost-sha256" 2>/dev/null)" = "$sha" ]; then return 0; fi
     rm -rf "$appdir"
-    echo "[appimage] Téléchargement de $name…"
+    echo "[appimage] Téléchargement de ${name}…"
     fetch_verified "$url" "$TOOLS/$name.AppImage" "$sha"
     chmod +x "$TOOLS/$name.AppImage"
     (cd "$TOOLS" && "./$name.AppImage" --appimage-extract >/dev/null && mv squashfs-root "$name.AppDir")

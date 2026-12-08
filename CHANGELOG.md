@@ -18,6 +18,19 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Lanceurs et rapatriement des documents sous le bash de macOS
+
+- `./run.sh` et `./setup.sh` s’arrêtaient sous le bash 3.2 de macOS en locale
+  UTF-8 : « $TARGET… » y est lu comme une variable au nom prolongé par le
+  premier octet de « … », non définie. `./run.sh` sans argument échouait aussi
+  sur son tableau d’arguments vide, comme `packaging/android/build_apk.sh`
+  sans `JAVA_HOME`.
+- Les deux lanceurs compilent avec autant de tâches que de cœurs. « -j » sans
+  valeur lançait toutes les compilations à la fois.
+- `tools/setup_silicon_refs.sh` télécharge chaque document dans un fichier
+  temporaire, vérifié avant de prendre son nom. Un transfert coupé ne bloque
+  plus les relances, et un site tombé n’empêche plus les documents suivants.
+
 ## 2026-12-08 — Scripts shell de mesure, de restauration et d’installation
 
 - `tools/spec512_flicker_check.sh` ne rend plus « 0 flicker » quand la mesure

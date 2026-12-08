@@ -72,10 +72,15 @@ fi
 # ---------------------------------------------------------------------------
 # 3) Configuration + compilation des 3 cibles (neost, neost-headless, lib).
 # ---------------------------------------------------------------------------
-say "Configuration CMake ($BUILD_TYPE) dans $BUILD_DIR…"
+# ${BUILD_DIR} entre accolades : sous le bash 3.2 de macOS en locale UTF-8, « $BUILD_DIR… »
+# est lu comme une variable dont le nom finit par le premier octet de « … », non définie.
+say "Configuration CMake ($BUILD_TYPE) dans ${BUILD_DIR}…"
 cmake -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE="$BUILD_TYPE"
 
+# Nombre de tâches = nombre de cœurs : « -j » sans valeur laisse make lancer toutes les
+# compilations à la fois (plusieurs centaines), ce qu'une machine de 8 Go ne tient pas.
+JOBS="$( (command -v nproc >/dev/null 2>&1 && nproc) || sysctl -n hw.ncpu 2>/dev/null || echo 2)"
 say "Compilation (neost, neost-headless, neost_core)…"
-cmake --build "$BUILD_DIR" -j
+cmake --build "$BUILD_DIR" -j "$JOBS"
 
 say "Terminé. Lance l'émulateur avec : ./run.sh"
