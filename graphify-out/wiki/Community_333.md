@@ -4,35 +4,31 @@
 
 ## Key Concepts
 
-- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **stb_image** (4 connections)
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **be32()** (2 connections) — `tests/png_logic.cpp`
-- **vector** (2 connections)
-- **StbImage.cpp** (1 connections) — `src/gui/StbImage.cpp`
+- **Reader** (13 connections) — `src/io/CompDisks.cpp`
+- **.skipValue()** (6 connections) — `src/io/CompDisks.cpp`
+- **.eat()** (5 connections) — `src/io/CompDisks.cpp`
+- **.str()** (5 connections) — `src/io/CompDisks.cpp`
+- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
+- **.ws()** (4 connections) — `src/io/CompDisks.cpp`
+- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
+- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
+- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
+- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
+- **size_t** (1 connections)
+- **i_** (1 connections) — `src/io/CompDisks.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 248](Community_248.md) (3 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 215](Community_215.md) (10 shared connections)
 
 ## Source Files
 
-- `src/gui/StbImage.cpp`
-- `tests/png_logic.cpp`
+- `src/io/CompDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 29 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

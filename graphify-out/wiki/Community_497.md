@@ -1,27 +1,30 @@
 # Community 497
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
-- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
+- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau.** (1 connections) — `tools/run_libretro.py`
+- **Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et…** (1 connections) — `tools/run_libretro.py`
+- **Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM —…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 247](Community_247.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

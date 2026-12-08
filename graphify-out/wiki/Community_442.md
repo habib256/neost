@@ -1,28 +1,34 @@
 # Community 442
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **GlueLine** (6 connections) — `src/core/Shifter.hpp`
-- **borderMask** (1 connections) — `src/core/Shifter.hpp`
-- **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
-- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
+- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
+- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
+- **CBuf** (3 connections)
+- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
+- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,55 +1,65 @@
 # Community 153
 
-> 20 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **testSsiErrors()** (24 connections) — `tests/dsp56001_logic.cpp`
-- **.peek()** (23 connections) — `src/io/Dsp56001.hpp`
-- **testSsiPccAndClock()** (22 connections) — `tests/dsp56001_logic.cpp`
-- **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
-- **.serialize()** (11 connections) — `src/io/Dsp56001.hpp`
-- **.consumed()** (10 connections) — `src/core/StateArchive.hpp`
-- **movepImm()** (9 connections) — `tests/dsp56001_logic.cpp`
-- **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
-- **.ssiTxFrameSync()** (7 connections) — `src/io/Dsp56001.hpp`
-- **Space** (6 connections) — `src/io/Dsp56001.hpp`
-- **.ssiReceive()** (6 connections) — `src/io/Dsp56001.hpp`
-- **.ssiRxFrameSync()** (6 connections) — `src/io/Dsp56001.hpp`
-- **movepReg()** (6 connections) — `tests/dsp56001_logic.cpp`
-- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
-- **StateArchive** (1 connections)
-- **P** (1 connections) — `src/io/Dsp56001.hpp`
-- **X** (1 connections) — `src/io/Dsp56001.hpp`
-- **Y** (1 connections) — `src/io/Dsp56001.hpp`
+- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
+- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
+- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
+- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
+- **.megaSteCacheFlushIfEnabled()** (9 connections) — `src/core/Bus.hpp`
+- **Fdc::onFalconScsiEvent()** (9 connections) — `src/io/Fdc.cpp`
+- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
+- **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.registerWait()** (7 connections) — `src/io/Fdc.hpp`
+- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
+- **.mediaCopyBytes()** (6 connections) — `src/io/Fdc.hpp`
+- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
+- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
+- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
+- **hasStxSignature()** (4 connections) — `src/io/Fdc.cpp`
+- **size_t** (4 connections)
+- **.dmaStatusWord()** (3 connections) — `src/io/Fdc.hpp`
+- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (44 shared connections)
-- [Community 32](Community_32.md) (15 shared connections)
-- [Community 298](Community_298.md) (10 shared connections)
-- [Community 77](Community_77.md) (9 shared connections)
-- [Community 82](Community_82.md) (7 shared connections)
-- [Community 44](Community_44.md) (6 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 289](Community_289.md) (4 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
+- [Community 12](Community_12.md) (51 shared connections)
+- [Community 103](Community_103.md) (12 shared connections)
+- [Community 34](Community_34.md) (9 shared connections)
+- [Community 88](Community_88.md) (9 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 37](Community_37.md) (6 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
+- [Community 117](Community_117.md) (4 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 241](Community_241.md) (2 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
-- `src/io/Dsp56001.hpp`
-- `tests/dsp56001_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (44%)
-- INFERRED: 78 (56%)
+- EXTRACTED: 82 (43%)
+- INFERRED: 109 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

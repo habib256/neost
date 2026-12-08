@@ -1,38 +1,29 @@
 # Community 485
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **main()** (3 connections) — `tests/android_menu_preview.cpp`
-- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
-- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
-- **string** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
+- **Port** (8 connections) — `src/io/PortDevices.hpp`
+- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
+- **Printer** (1 connections) — `src/io/PortDevices.hpp`
+- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 92](Community_92.md) (3 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
-- [Community 178](Community_178.md) (1 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
-- `tests/android_menu_preview.cpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

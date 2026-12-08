@@ -1,6 +1,6 @@
 # Community 124
 
-> 62 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -9,18 +9,16 @@
 - **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
 - **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
-- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
 - **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
 - **.write()** (6 connections) — `src/io/TtRtc.hpp`
 - **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
 - **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **.serialize()** (5 connections) — `src/io/TtRtc.hpp`
 - **.updating()** (5 connections) — `src/io/TtRtc.hpp`
 - **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::advanceCalendar()** (5 connections) — `src/io/TtRtc.cpp`
 - **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
 - **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
-- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
 - **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
 - **.loadBatteryImage()** (3 connections) — `src/io/TtRtc.hpp`
 - **.now()** (3 connections) — `src/io/TtRtc.hpp`
@@ -29,35 +27,34 @@
 - **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
 - **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
 - **Mfp** (2 connections) — `src/io/TtRtc.hpp`
-- *... and 37 more nodes in this community*
+- **Scheduler** (2 connections) — `src/io/TtRtc.hpp`
+- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 61](Community_61.md) (6 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
+- [Community 553](Community_553.md) (5 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 575](Community_575.md) (2 shared connections)
+- [Community 172](Community_172.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 161](Community_161.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/io/Mc146818.hpp`
-- `src/io/Mfp.hpp`
 - `src/io/TtRtc.cpp`
 - `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 116 (82%)
-- INFERRED: 26 (18%)
+- EXTRACTED: 103 (81%)
+- INFERRED: 24 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

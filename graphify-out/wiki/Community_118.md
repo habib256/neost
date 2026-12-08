@@ -1,55 +1,62 @@
 # Community 118
 
-> 24 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **setInputDescriptors()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **data** (1 connections) — `src/libretro/libretro.h`
-- **meta** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
-- **displayed** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **hidden** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restore** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **save** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **total** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **MidiOutHost.cpp** (50 connections) — `src/audio/MidiOutHost.cpp`
+- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
+- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
+- **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
+- **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **DWORD** (6 connections) — `extern/lzma/7zTypes.h`
+- **.parse()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.releasePort_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeDestinations()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **vector** (5 connections)
+- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::workerLoop()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeVirtualPort()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::destinationsAvailable()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (8 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 503](Community_503.md) (3 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 42](Community_42.md) (33 shared connections)
+- [Community 300](Community_300.md) (5 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 91](Community_91.md) (4 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 105](Community_105.md) (4 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `extern/lzma/7zTypes.h`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 121 (84%)
+- INFERRED: 23 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,28 @@
 # Community 557
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
+- **encode()** (2 connections) — `src/io/Mc146818.hpp`
+- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
+- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
+- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `src/io/Mc146818.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

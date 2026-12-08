@@ -1,25 +1,24 @@
 # Community 592
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **case_disk_control_state()** (5 connections) — `tools/run_libretro.py`
-- **legacy()** (1 connections) — `tools/run_libretro.py`
-- **tray()** (1 connections) — `tools/run_libretro.py`
-- **Les états rétablissent le disque monté, le tiroir et la sélection en attente.** (1 connections) — `tools/run_libretro.py`
+- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
+- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

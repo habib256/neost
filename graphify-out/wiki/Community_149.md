@@ -1,22 +1,21 @@
 # Community 149
 
-> 72 nodes
+> 73 nodes
 
 ## Key Concepts
 
 - **run_falcon_video.py** (34 connections) — `tools/run_falcon_video.py`
-- **compare_screenshot.py** (23 connections) — `tools/compare_screenshot.py`
+- **compare_screenshot.py** (25 connections) — `tools/compare_screenshot.py`
 - **main()** (15 connections) — `tools/run_falcon_video.py`
 - **_read_ppm()** (14 connections) — `tools/compare_screenshot.py`
-- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
+- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
 - **check_vscan()** (9 connections) — `tools/run_falcon_video.py`
-- **_load_image()** (8 connections) — `tools/compare_screenshot.py`
+- **compare()** (8 connections) — `tools/compare_screenshot.py`
 - **check_scan()** (8 connections) — `tools/run_falcon_video.py`
 - **program()** (8 connections) — `tools/run_falcon_video.py`
 - **raster_program()** (8 connections) — `tools/run_falcon_video.py`
 - **scan_program()** (8 connections) — `tools/run_falcon_video.py`
-- **compare()** (7 connections) — `tools/compare_screenshot.py`
-- **main()** (7 connections) — `tools/run_falcon_boot.py`
+- **parse_p6()** (7 connections) — `tools/check_ppm_nonuniform.py`
 - **check_raster()** (7 connections) — `tools/run_falcon_video.py`
 - **expected()** (7 connections) — `tools/run_falcon_video.py`
 - **image_bytes()** (7 connections) — `tools/run_falcon_video.py`
@@ -25,36 +24,36 @@
 - **vscan_program()** (7 connections) — `tools/run_falcon_video.py`
 - **find_active()** (6 connections) — `tools/run_falcon_video.py`
 - **index_at()** (6 connections) — `tools/run_falcon_video.py`
-- **parse_p6()** (5 connections) — `tools/check_ppm_nonuniform.py`
+- **check_ppm_nonuniform.py** (6 connections) — `tools/check_ppm_nonuniform.py`
 - **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
 - **main()** (5 connections) — `tools/compare_screenshot.py`
-- **check_ppm_nonuniform.py** (5 connections) — `tools/check_ppm_nonuniform.py`
-- *... and 47 more nodes in this community*
+- **_read_png()** (5 connections) — `tools/compare_screenshot.py`
+- **UnsupportedPng** (4 connections) — `tools/compare_screenshot.py`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (16 shared connections)
+- [Community 471](Community_471.md) (19 shared connections)
 - [Community 3](Community_3.md) (7 shared connections)
 - [Community 207](Community_207.md) (6 shared connections)
-- [Community 247](Community_247.md) (6 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 350](Community_350.md) (4 shared connections)
 - [Community 76](Community_76.md) (3 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
+- [Community 226](Community_226.md) (3 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
+- `tools/check_compare_titles.py`
 - `tools/check_ppm_nonuniform.py`
 - `tools/compare_screenshot.py`
-- `tools/run_falcon_boot.py`
 - `tools/run_falcon_video.py`
 
 ## Audit Trail
 
-- EXTRACTED: 193 (99%)
+- EXTRACTED: 186 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

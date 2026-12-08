@@ -29,12 +29,11 @@
 
 ## Relationships
 
-- [Community 300](Community_300.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 300](Community_300.md) (2 shared connections)
 - [Community 220](Community_220.md) (2 shared connections)
 - [Community 538](Community_538.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 - [Community 263](Community_263.md) (1 shared connections)
 - [Community 59](Community_59.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)

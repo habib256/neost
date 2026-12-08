@@ -1,6 +1,6 @@
 # Community 3
 
-> 272 nodes
+> 212 nodes
 
 ## Key Concepts
 
@@ -8,17 +8,8 @@
 - **.code()** (75 connections) — `tools/run_falcon_dsp.py`
 - **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
 - **D56** (28 connections) — `tools/run_falcon_dsp.py`
-- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
-- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
 - **main()** (20 connections) — `tools/run_falcon_dsp.py`
-- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
-- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
-- **M68** (17 connections) — `tools/run_falcon_dsp.py`
-- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
-- **main()** (15 connections) — `tools/run_falcon_sound.py`
-- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
 - **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
-- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
 - **.label()** (12 connections) — `tools/run_falcon_dsp.py`
 - **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
 - **.alu()** (11 connections) — `tools/run_falcon_dsp.py`
@@ -29,32 +20,42 @@
 - **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
 - **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
 - **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
-- *... and 247 more nodes in this community*
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.to_htx()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
+- **make_cycle_bench.py** (10 connections) — `tools/make_cycle_bench.py`
+- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
+- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
+- *... and 187 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (30 shared connections)
-- [Community 8](Community_8.md) (25 shared connections)
-- [Community 471](Community_471.md) (18 shared connections)
-- [Community 350](Community_350.md) (16 shared connections)
-- [Community 46](Community_46.md) (11 shared connections)
-- [Community 204](Community_204.md) (10 shared connections)
-- [Community 207](Community_207.md) (8 shared connections)
-- [Community 262](Community_262.md) (8 shared connections)
-- [Community 226](Community_226.md) (7 shared connections)
+- [Community 350](Community_350.md) (28 shared connections)
+- [Community 82](Community_82.md) (25 shared connections)
+- [Community 8](Community_8.md) (20 shared connections)
+- [Community 204](Community_204.md) (18 shared connections)
+- [Community 226](Community_226.md) (15 shared connections)
+- [Community 471](Community_471.md) (13 shared connections)
+- [Community 46](Community_46.md) (9 shared connections)
 - [Community 108](Community_108.md) (7 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
 - [Community 149](Community_149.md) (7 shared connections)
-- [Community 247](Community_247.md) (5 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 207](Community_207.md) (5 shared connections)
 
 ## Source Files
 
-- `tools/appimage_ls.py`
 - `tools/fix_short_reloc.py`
+- `tools/make_blankline_test.py`
 - `tools/make_blitter_test.py`
 - `tools/make_cycle_bench.py`
 - `tools/make_digidrum_test.py`
 - `tools/make_dmasnd_poll_test.py`
 - `tools/make_dmasnd_test.py`
+- `tools/make_doublerez_test.py`
 - `tools/make_floppy.py`
 - `tools/make_freqswitch_test.py`
 - `tools/make_mfp_poll_test.py`
@@ -67,12 +68,11 @@
 - `tools/make_scroll_test.py`
 - `tools/make_spec512_test.py`
 - `tools/make_spec512_view.py`
-- `tools/make_stcpu_raster.py`
 
 ## Audit Trail
 
-- EXTRACTED: 649 (78%)
-- INFERRED: 187 (22%)
+- EXTRACTED: 520 (77%)
+- INFERRED: 151 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

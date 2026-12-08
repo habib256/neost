@@ -1,11 +1,16 @@
 # Community 106
 
-> 45 nodes
+> 50 nodes
 
 ## Key Concepts
 
 - **StePads** (56 connections) — `src/io/StePads.hpp`
+- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
+- **.sel()** (4 connections) — `src/io/StePads.hpp`
+- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
+- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
 - **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
+- **.stickData()** (2 connections) — `src/io/StePads.hpp`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
 - **.readLightpen()** (1 connections) — `src/io/StePads.hpp`
 - **.resetSelect()** (1 connections) — `src/io/StePads.hpp`
@@ -24,22 +29,18 @@
 - **hasAnalog_** (1 connections) — `src/io/StePads.hpp`
 - **JAG_0** (1 connections) — `src/io/StePads.hpp`
 - **JAG_1** (1 connections) — `src/io/StePads.hpp`
-- **JAG_2** (1 connections) — `src/io/StePads.hpp`
-- **JAG_3** (1 connections) — `src/io/StePads.hpp`
-- **JAG_4** (1 connections) — `src/io/StePads.hpp`
-- **JAG_5** (1 connections) — `src/io/StePads.hpp`
-- **JAG_6** (1 connections) — `src/io/StePads.hpp`
-- *... and 20 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 447](Community_447.md) (5 shared connections)
-- [Community 579](Community_579.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 327](Community_327.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 56 (89%)
+- INFERRED: 7 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

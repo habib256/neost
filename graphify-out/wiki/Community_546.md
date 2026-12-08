@@ -1,33 +1,28 @@
 # Community 546
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
-- **lines()** (5 connections) — `tools/make_doublerez_test.py`
-- **make_doublerez_test.py** (5 connections) — `tools/make_doublerez_test.py`
-- **relative()** (4 connections) — `tools/make_doublerez_test.py`
-- **w()** (4 connections) — `tools/make_doublerez_test.py`
-- **delay()** (3 connections) — `tools/make_doublerez_test.py`
-- **label()** (3 connections) — `tools/make_doublerez_test.py`
-- **Path** (1 connections)
-- **Disquette libre, STE : résolutions mêlées dans une trame, compteur écrit en…** (1 connections) — `tools/make_doublerez_test.py`
+- **retro_video_decode_frame** (6 connections) — `src/libretro/libretro.h`
+- **hardware** (1 connections) — `src/libretro/libretro.h`
+- **height** (1 connections) — `src/libretro/libretro.h`
+- **planes** (1 connections) — `src/libretro/libretro.h`
+- **strides** (1 connections) — `src/libretro/libretro.h`
+- **width** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_doublerez_test.py`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

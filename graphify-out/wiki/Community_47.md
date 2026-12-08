@@ -1,57 +1,66 @@
 # Community 47
 
-> 38 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **Registers** (31 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.getRegisters()** (2 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
-- **caar** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **cacr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **dfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **isp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **msp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **prev_pc0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sfc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **sr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **usp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **vbr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 13 more nodes in this community*
+- **Socket.cpp** (28 connections) — `src/net/Socket.cpp`
+- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
+- **hayes_modem_logic.cpp** (22 connections) — `tests/hayes_modem_logic.cpp`
+- **SocketHandle** (17 connections) — `src/net/Socket.hpp`
+- **TtLan** (14 connections) — `src/headless/TtLan.hpp`
+- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
+- **Socket.hpp** (11 connections) — `src/net/Socket.hpp`
+- **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
+- **TtLan.hpp** (8 connections) — `src/headless/TtLan.hpp`
+- **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
+- **socketValid()** (7 connections) — `src/net/Socket.hpp`
+- **tcpListen()** (7 connections) — `src/net/Socket.cpp`
+- **.open()** (6 connections) — `src/headless/TtLan.hpp`
+- **.send()** (5 connections) — `src/headless/TtLan.hpp`
+- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
+- **sockClose()** (5 connections) — `src/net/Socket.cpp`
+- **in** (5 connections)
+- **winsock2** (5 connections)
+- **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
+- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
+- **sockAcceptPending()** (4 connections) — `src/net/Socket.cpp`
+- **sockShutdown()** (4 connections) — `src/net/Socket.cpp`
+- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
+- **fcntl** (4 connections)
+- **inet** (4 connections)
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (6 shared connections)
-- [Community 4](Community_4.md) (4 shared connections)
-- [Community 2](Community_2.md) (4 shared connections)
-- [Community 370](Community_370.md) (3 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
+- [Community 550](Community_550.md) (26 shared connections)
+- [Community 56](Community_56.md) (9 shared connections)
+- [Community 291](Community_291.md) (9 shared connections)
+- [Community 44](Community_44.md) (6 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 227](Community_227.md) (2 shared connections)
+- [Community 197](Community_197.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraDasm_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `CHANGELOG.md`
+- `src/core/YM2149.hpp`
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
+- `src/net/MidiRing.cpp`
+- `src/net/Socket.cpp`
+- `src/net/Socket.hpp`
+- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 158 (88%)
+- INFERRED: 22 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

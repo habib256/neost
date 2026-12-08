@@ -1,78 +1,66 @@
 # Community 172
 
-> 103 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **appInit()** (80 connections) — `src/gui/AppInit.cpp`
-- **consumeMediaRequests()** (49 connections) — `src/gui/AppLoop.cpp`
-- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
-- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
-- **string** (18 connections)
-- **machineName()** (16 connections) — `src/core/MachineType.hpp`
-- **resolveData()** (16 connections) — `src/gui/App.cpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
-- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
-- **string** (12 connections)
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
 - **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **consumeStorageRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **cfgPath()** (10 connections) — `src/gui/AppConfig.cpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
-- **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
-- **romLoadable()** (9 connections) — `src/gui/App.cpp`
-- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
-- *... and 78 more nodes in this community*
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
+- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **Shifter::beginTtFrame()** (5 connections) — `src/core/Shifter.cpp`
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
+- **Bus::Bus()** (4 connections) — `src/core/Bus.cpp`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
+- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
+- **size_t** (4 connections)
+- **Bus** (4 connections)
+- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
+- **.ttVideoPalette()** (3 connections) — `src/core/Bus.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (42 shared connections)
-- [Community 10](Community_10.md) (37 shared connections)
-- [Community 175](Community_175.md) (27 shared connections)
-- [Community 550](Community_550.md) (24 shared connections)
-- [Community 230](Community_230.md) (18 shared connections)
-- [Community 174](Community_174.md) (17 shared connections)
-- [Community 85](Community_85.md) (15 shared connections)
-- [Community 14](Community_14.md) (13 shared connections)
-- [Community 548](Community_548.md) (12 shared connections)
-- [Community 12](Community_12.md) (11 shared connections)
-- [Community 91](Community_91.md) (11 shared connections)
-- [Community 24](Community_24.md) (9 shared connections)
+- [Community 14](Community_14.md) (17 shared connections)
+- [Community 553](Community_553.md) (14 shared connections)
+- [Community 34](Community_34.md) (8 shared connections)
+- [Community 101](Community_101.md) (5 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 189](Community_189.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `packaging/raspberry/README.md`
-- `src/android/main_android.cpp`
+- `DEV.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppConfig.cpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/HeatMapHarness.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/core/Shifter.cpp`
+- `src/io/TtRtc.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 233 (40%)
-- INFERRED: 348 (60%)
+- EXTRACTED: 68 (53%)
+- INFERRED: 60 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,78 +1,73 @@
 # Community 230
 
-> 151 nodes
+> 107 nodes
 
 ## Key Concepts
 
 - **.write16()** (65 connections) — `src/core/Bus.hpp`
-- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
-- **.reset()** (56 connections) — `src/core/Machine.hpp`
 - **.write32()** (55 connections) — `src/core/Bus.hpp`
-- **.hardReset()** (55 connections) — `src/core/Machine.hpp`
-- **.write8()** (47 connections) — `src/core/Bus.hpp`
-- **.read8()** (38 connections) — `src/core/Bus.hpp`
-- **.run()** (33 connections) — `src/core/Cpu68k.hpp`
 - **Rig** (27 connections) — `tests/gemdos_process_logic.cpp`
-- **.read16()** (27 connections) — `src/core/Bus.hpp`
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
-- **.saveState()** (21 connections) — `src/core/Machine.hpp`
 - **Rig** (19 connections) — `tests/gemdos_snapshot_logic.cpp`
 - **.setReg()** (19 connections) — `src/core/Cpu68k.hpp`
-- **.loadState()** (19 connections) — `src/core/Machine.hpp`
 - **.setSr()** (18 connections) — `src/core/Cpu68k.hpp`
-- **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
-- **.read32()** (17 connections) — `src/core/Bus.hpp`
 - **.setDirectory()** (17 connections) — `src/io/GemdosHd.hpp`
 - **.trap()** (17 connections) — `tests/gemdos_process_logic.cpp`
 - **.reg()** (16 connections) — `src/core/Cpu68k.hpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
 - **Rig** (15 connections) — `tests/gemdos_dta_reuse_logic.cpp`
 - **.handleOpcode()** (15 connections) — `src/io/GemdosHd.hpp`
-- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
-- *... and 126 more nodes in this community*
+- **.trap()** (14 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
+- **.Rig()** (9 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **.trap()** (9 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **.trap()** (9 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.cartRelaunch()** (9 connections) — `tests/gemdos_process_logic.cpp`
+- **.Rig()** (8 connections) — `tests/gemdos_process_logic.cpp`
+- **.trap()** (8 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **.list()** (8 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **.Rig()** (7 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **.string()** (7 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **.Rig()** (7 connections) — `tests/gemdos_names_logic.cpp`
+- *... and 82 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (65 shared connections)
-- [Community 44](Community_44.md) (52 shared connections)
-- [Community 10](Community_10.md) (45 shared connections)
-- [Community 27](Community_27.md) (39 shared connections)
-- [Community 172](Community_172.md) (18 shared connections)
-- [Community 327](Community_327.md) (18 shared connections)
-- [Community 37](Community_37.md) (17 shared connections)
-- [Community 6](Community_6.md) (16 shared connections)
-- [Community 175](Community_175.md) (15 shared connections)
-- [Community 248](Community_248.md) (12 shared connections)
-- [Community 380](Community_380.md) (12 shared connections)
-- [Community 292](Community_292.md) (12 shared connections)
+- [Community 248](Community_248.md) (41 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
+- [Community 34](Community_34.md) (9 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
+- [Community 430](Community_430.md) (8 shared connections)
+- [Community 380](Community_380.md) (8 shared connections)
+- [Community 553](Community_553.md) (6 shared connections)
+- [Community 37](Community_37.md) (6 shared connections)
+- [Community 17](Community_17.md) (6 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/android/main_android.cpp`
+- `CHANGELOG.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.hpp`
-- `src/core/PsgAdcTap.hpp`
+- `src/core/MachineType.hpp`
 - `src/io/GemdosHd.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Scc.hpp`
-- `src/io/Scu.hpp`
-- `tests/acia_odd_byte_logic.cpp`
 - `tests/blitter_reset_retention_logic.cpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/bus_mmio_mirror_logic.cpp`
-- `tests/crossbar_logic.cpp`
-- `tests/dmasound_mmio_state_logic.cpp`
-- `tests/dsp56001_logic.cpp`
-- `tests/falcon_scsi_logic.cpp`
+- `tests/fdc_timing_logic.cpp`
+- `tests/gemdos_content_logic.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
+- `tests/gemdos_dta_reuse_logic.cpp`
+- `tests/gemdos_names_logic.cpp`
+- `tests/gemdos_process_logic.cpp`
+- `tests/gemdos_snapshot_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 292 (31%)
-- INFERRED: 662 (69%)
+- EXTRACTED: 164 (41%)
+- INFERRED: 233 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

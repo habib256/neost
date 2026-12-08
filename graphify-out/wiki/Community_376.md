@@ -1,6 +1,6 @@
 # Community 376
 
-> 44 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - **isZip()** (3 connections) — `src/util/Archive.cpp`
 - **size_t** (3 connections)
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- *... and 19 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
@@ -37,14 +37,14 @@
 - [Community 70](Community_70.md) (5 shared connections)
 - [Community 538](Community_538.md) (5 shared connections)
 - [Community 550](Community_550.md) (5 shared connections)
-- [Community 608](Community_608.md) (3 shared connections)
-- [Community 122](Community_122.md) (2 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
+- [Community 122](Community_122.md) (2 shared connections)
 - [Community 39](Community_39.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 113 (84%)
-- INFERRED: 22 (16%)
+- EXTRACTED: 113 (85%)
+- INFERRED: 20 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

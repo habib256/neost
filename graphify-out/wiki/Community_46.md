@@ -1,6 +1,6 @@
 # Community 46
 
-> 54 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -29,34 +29,33 @@
 - **media_args()** (4 connections) — `tools/run_falcon_state.py`
 - **Scenario** (3 connections) — `tools/run_falcon_state.py`
 - **_cmd_str()** (3 connections) — `tools/make_hd_image.py`
-- *... and 29 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (16 shared connections)
-- [Community 3](Community_3.md) (11 shared connections)
-- [Community 204](Community_204.md) (8 shared connections)
-- [Community 247](Community_247.md) (8 shared connections)
-- [Community 207](Community_207.md) (7 shared connections)
+- [Community 471](Community_471.md) (23 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 204](Community_204.md) (6 shared connections)
+- [Community 142](Community_142.md) (6 shared connections)
 - [Community 76](Community_76.md) (4 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 186](Community_186.md) (3 shared connections)
-- [Community 350](Community_350.md) (3 shared connections)
+- [Community 350](Community_350.md) (4 shared connections)
+- [Community 207](Community_207.md) (3 shared connections)
+- [Community 226](Community_226.md) (3 shared connections)
 - [Community 646](Community_646.md) (3 shared connections)
 - [Community 20](Community_20.md) (2 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
 - [Community 149](Community_149.md) (2 shared connections)
 
 ## Source Files
 
 - `tools/make_hd_image.py`
-- `tools/run_falcon_dsp.py`
 - `tools/run_falcon_ide.py`
 - `tools/run_falcon_scsi.py`
 - `tools/run_falcon_state.py`
 
 ## Audit Trail
 
-- EXTRACTED: 172 (100%)
+- EXTRACTED: 170 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

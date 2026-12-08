@@ -1,61 +1,75 @@
 # Community 18
 
-> 39 nodes
+> 74 nodes
 
 ## Key Concepts
 
-- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
-- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
-- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
-- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
-- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- **.liveDate()** (3 connections) — `src/core/Crossbar.hpp`
-- *... and 14 more nodes in this community*
+- **Machine.cpp** (106 connections) — `src/core/Machine.cpp`
+- **.loadStateBody_()** (21 connections) — `src/core/Machine.hpp`
+- **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
+- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
+- **.loadState()** (19 connections) — `src/core/Machine.hpp`
+- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
+- **size_t** (16 connections)
+- **.adjustMachineForTos()** (15 connections) — `src/core/Machine.hpp`
+- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
+- **.resolveQuartz()** (12 connections) — `src/core/Machine.hpp`
+- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
+- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
+- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
+- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
+- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
+- **.stateWithMediaConfig()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
+- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
+- **string** (9 connections)
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
+- **.loadStateFile()** (8 connections) — `src/core/Machine.hpp`
+- **.setPrinterFile()** (8 connections) — `src/core/Machine.hpp`
+- **.switchTosImage()** (8 connections) — `src/core/Machine.hpp`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (37 shared connections)
-- [Community 82](Community_82.md) (18 shared connections)
-- [Community 632](Community_632.md) (8 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 533](Community_533.md) (4 shared connections)
-- [Community 298](Community_298.md) (3 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 218](Community_218.md) (2 shared connections)
-- [Community 448](Community_448.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
+- [Community 10](Community_10.md) (52 shared connections)
+- [Community 292](Community_292.md) (16 shared connections)
+- [Community 248](Community_248.md) (16 shared connections)
+- [Community 127](Community_127.md) (16 shared connections)
+- [Community 6](Community_6.md) (15 shared connections)
+- [Community 214](Community_214.md) (12 shared connections)
+- [Community 550](Community_550.md) (12 shared connections)
+- [Community 175](Community_175.md) (10 shared connections)
+- [Community 101](Community_101.md) (10 shared connections)
+- [Community 59](Community_59.md) (10 shared connections)
+- [Community 503](Community_503.md) (10 shared connections)
+- [Community 26](Community_26.md) (8 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `docs/TT_BRINGUP.md`
 - `src/core/Bus.hpp`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/StateArchive.hpp`
+- `src/gui/App.cpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
+- `tests/shared_probe.cpp`
+- `tests/shared_probe_run.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 109 (66%)
-- INFERRED: 57 (34%)
+- EXTRACTED: 271 (61%)
+- INFERRED: 176 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

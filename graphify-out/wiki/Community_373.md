@@ -1,6 +1,6 @@
 # Community 373
 
-> 31 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -8,12 +8,11 @@
 - **string** (23 connections)
 - **writeConfigKeys()** (13 connections) — `src/gui/AppConfig.cpp`
 - **writeConfigAtomic()** (11 connections) — `src/gui/AppConfig.cpp`
-- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
 - **loadProfileInto()** (7 connections) — `src/gui/AppConfig.cpp`
+- **loadConfig()** (6 connections) — `src/gui/AppConfig.cpp`
 - **trimConfigLine()** (6 connections) — `src/gui/AppConfig.cpp`
 - **Profils de réglages nommés (2026-08-10)** (6 connections) — `CHANGELOG.md`
 - **parseChannelMask()** (5 connections) — `src/gui/AppConfig.cpp`
-- **parseRtcConfig()** (5 connections) — `src/gui/AppConfig.cpp`
 - **saveProfile()** (5 connections) — `src/gui/AppConfig.cpp`
 - **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
 - **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
@@ -29,33 +28,33 @@
 - **mouseSpeedOf()** (3 connections) — `src/gui/AppConfig.cpp`
 - **oneLine()** (3 connections) — `src/gui/AppConfig.cpp`
 - **MIDI — le studio en double : une clé répétable n'est pas une clé (2026-08-29)** (3 connections) — `CHANGELOG.md`
-- *... and 6 more nodes in this community*
+- **Un réglage de sensibilité pour la souris émulée (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
 - [Community 550](Community_550.md) (20 shared connections)
-- [Community 44](Community_44.md) (16 shared connections)
-- [Community 214](Community_214.md) (7 shared connections)
-- [Community 172](Community_172.md) (6 shared connections)
-- [Community 21](Community_21.md) (6 shared connections)
+- [Community 248](Community_248.md) (15 shared connections)
+- [Community 214](Community_214.md) (8 shared connections)
+- [Community 21](Community_21.md) (7 shared connections)
 - [Community 130](Community_130.md) (6 shared connections)
-- [Community 175](Community_175.md) (5 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
 - [Community 91](Community_91.md) (2 shared connections)
 - [Community 164](Community_164.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 178](Community_178.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/MachineType.hpp`
 - `src/gui/AppConfig.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (60%)
-- INFERRED: 51 (40%)
+- EXTRACTED: 74 (62%)
+- INFERRED: 46 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

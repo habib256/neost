@@ -1,25 +1,32 @@
 # Community 537
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **DtaResult** (4 connections) — `src/io/GemdosHd.hpp`
-- **Error** (1 connections) — `src/io/GemdosHd.hpp`
-- **Ok** (1 connections) — `src/io/GemdosHd.hpp`
-- **Skip** (1 connections) — `src/io/GemdosHd.hpp`
+- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (1 connections)
+- **Sector** (1 connections)
 
 ## Relationships
 
-- [Community 17](Community_17.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 436](Community_436.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,28 +1,29 @@
 # Community 477
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Log.cpp** (7 connections) — `src/util/Log.cpp`
-- **err()** (3 connections) — `src/util/Log.cpp`
-- **verr()** (3 connections) — `src/util/Log.cpp`
-- **va_list** (1 connections)
+- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
+- **CPpmd7_Context_Ref** (1 connections)
+- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
+- **UInt16** (1 connections)
 
 ## Relationships
 
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Log.cpp`
+- `extern/lzma/Ppmd7.h`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

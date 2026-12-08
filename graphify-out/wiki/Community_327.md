@@ -1,6 +1,6 @@
 # Community 327
 
-> 157 nodes
+> 163 nodes
 
 ## Key Concepts
 
@@ -29,50 +29,50 @@
 - **testMfpUnderrun()** (16 connections) — `tests/mfp_underrun_logic.cpp`
 - **testMfpClock()** (15 connections) — `tests/mfp_clock_logic.cpp`
 - **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
-- *... and 132 more nodes in this community*
+- *... and 138 more nodes in this community*
 
 ## Relationships
 
-- [Community 44](Community_44.md) (91 shared connections)
-- [Community 653](Community_653.md) (77 shared connections)
-- [Community 6](Community_6.md) (76 shared connections)
-- [Community 553](Community_553.md) (28 shared connections)
-- [Community 248](Community_248.md) (24 shared connections)
-- [Community 88](Community_88.md) (21 shared connections)
+- [Community 6](Community_6.md) (87 shared connections)
+- [Community 653](Community_653.md) (76 shared connections)
+- [Community 44](Community_44.md) (61 shared connections)
+- [Community 248](Community_248.md) (48 shared connections)
+- [Community 79](Community_79.md) (37 shared connections)
 - [Community 281](Community_281.md) (20 shared connections)
-- [Community 292](Community_292.md) (20 shared connections)
-- [Community 230](Community_230.md) (18 shared connections)
-- [Community 37](Community_37.md) (15 shared connections)
-- [Community 13](Community_13.md) (15 shared connections)
-- [Community 161](Community_161.md) (13 shared connections)
+- [Community 37](Community_37.md) (16 shared connections)
+- [Community 88](Community_88.md) (15 shared connections)
+- [Community 13](Community_13.md) (14 shared connections)
+- [Community 292](Community_292.md) (12 shared connections)
+- [Community 7](Community_7.md) (11 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CPU_SWAP_GATE.md`
 - `docs/FALCON_BRINGUP.md`
 - `docs/PERFORMANCE.md`
 - `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
+- `src/io/Fdc.hpp`
 - `src/io/Ikbd.hpp`
 - `src/io/Mfp.hpp`
 - `tests/blitter_reset_retention_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
 - `tests/dmasound_mono_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 - `tests/fdc_register_logic.cpp`
 - `tests/fdc_written_marks_logic.cpp`
+- `tests/fuzz_diskimage.cpp`
 - `tests/ikbd_cpu_serial_logic.cpp`
 - `tests/ikbd_keycode_logic.cpp`
 - `tests/ikbd_output_capacity_logic.cpp`
 - `tests/ikbd_response_logic.cpp`
-- `tests/ikbd_sci_framing_logic.cpp`
-- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 305 (32%)
-- INFERRED: 650 (68%)
+- EXTRACTED: 313 (33%)
+- INFERRED: 644 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

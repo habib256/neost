@@ -1,6 +1,6 @@
 # Community 53
 
-> 127 nodes
+> 136 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **.cmdReadHeader()** (10 connections) — `src/io/CdRom.hpp`
 - **.ready()** (10 connections) — `src/io/CdRom.hpp`
 - **.reply()** (10 connections) — `src/io/CdRom.hpp`
+- **.serialize()** (10 connections) — `src/io/CdRom.hpp`
 - **.cmdPlay()** (9 connections) — `src/io/CdRom.hpp`
 - **.eject()** (9 connections) — `src/io/CdRom.hpp`
 - **be16()** (9 connections) — `src/io/CdRom.cpp`
@@ -22,27 +23,28 @@
 - **.cmdRead()** (8 connections) — `src/io/CdRom.hpp`
 - **.stopAudio()** (8 connections) — `src/io/CdRom.hpp`
 - **.tracks()** (8 connections) — `src/io/CdImage.hpp`
+- **.readRaw()** (7 connections) — `src/io/CdImage.hpp`
 - **.audioLbaAt()** (7 connections) — `src/io/CdRom.hpp`
 - **.cmdModeSense()** (7 connections) — `src/io/CdRom.hpp`
 - **.cmdPlayTrackIndex()** (7 connections) — `src/io/CdRom.hpp`
 - **.putQ()** (7 connections) — `src/io/CdRom.hpp`
 - **.lbaToMsf()** (6 connections) — `src/io/CdImage.hpp`
-- **.audioFrame()** (6 connections) — `src/io/CdRom.hpp`
-- **.failIllegalMode()** (6 connections) — `src/io/CdRom.hpp`
-- *... and 102 more nodes in this community*
+- *... and 111 more nodes in this community*
 
 ## Relationships
 
-- [Community 131](Community_131.md) (35 shared connections)
-- [Community 548](Community_548.md) (19 shared connections)
+- [Community 131](Community_131.md) (37 shared connections)
+- [Community 548](Community_548.md) (18 shared connections)
 - [Community 85](Community_85.md) (7 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 172](Community_172.md) (3 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 91](Community_91.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 253 (71%)
-- INFERRED: 104 (29%)
+- EXTRACTED: 263 (69%)
+- INFERRED: 120 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

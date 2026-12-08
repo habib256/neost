@@ -1,54 +1,73 @@
 # Community 127
 
-> 20 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
-- **AudioMix.hpp** (18 connections) — `src/core/AudioMix.hpp`
-- **compile()** (4 connections) — `src/android/main_android.cpp`
-- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
-- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
-- **initGl()** (3 connections) — `src/android/main_android.cpp`
-- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
-- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
-- **displaySize()** (2 connections) — `src/android/main_android.cpp`
-- **DmaSound** (1 connections) — `src/core/AudioMix.hpp`
-- **YM2149** (1 connections) — `src/core/AudioMix.hpp`
-- **SDL_Keysym** (1 connections)
-- **SDL_Scancode** (1 connections)
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
-- **Uint8** (1 connections)
-- **imgui_impl_opengl3** (1 connections)
-- **imgui_impl_sdl2** (1 connections)
-- **sdl** (1 connections)
-- **sdl_opengles2** (1 connections)
+- **.serializeState()** (69 connections) — `src/core/Machine.hpp`
+- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
+- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **.falcon040()** (11 connections) — `src/core/Bus.hpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
+- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
+- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
+- **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
+- **.setLoopback()** (8 connections) — `src/io/MidiAcia.hpp`
+- **.active()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
+- **.disableEtherNec()** (6 connections) — `src/core/Machine.hpp`
+- **.serializeIdentity()** (6 connections) — `src/io/TtScsi.hpp`
+- **.acsiFingerprints()** (5 connections) — `src/core/Machine.hpp`
+- **.setFpuPresent()** (5 connections) — `src/core/Bus.hpp`
+- **.ttHdFloppy()** (5 connections) — `src/core/Bus.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 101](Community_101.md) (24 shared connections)
-- [Community 550](Community_550.md) (13 shared connections)
-- [Community 248](Community_248.md) (8 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 190](Community_190.md) (2 shared connections)
-- [Community 178](Community_178.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 214](Community_214.md) (25 shared connections)
+- [Community 10](Community_10.md) (18 shared connections)
+- [Community 292](Community_292.md) (18 shared connections)
+- [Community 18](Community_18.md) (16 shared connections)
+- [Community 93](Community_93.md) (12 shared connections)
+- [Community 248](Community_248.md) (12 shared connections)
+- [Community 587](Community_587.md) (8 shared connections)
+- [Community 327](Community_327.md) (6 shared connections)
+- [Community 101](Community_101.md) (6 shared connections)
+- [Community 91](Community_91.md) (6 shared connections)
+- [Community 1](Community_1.md) (5 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
 
 ## Source Files
 
-- `src/android/main_android.cpp`
-- `src/core/AudioMix.hpp`
+- `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Ne2000.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 76 (26%)
+- INFERRED: 220 (74%)
 - AMBIGUOUS: 0 (0%)
 
 ---

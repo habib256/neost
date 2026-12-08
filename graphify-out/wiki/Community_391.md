@@ -1,6 +1,6 @@
 # Community 391
 
-> 82 nodes
+> 80 nodes
 
 ## Key Concepts
 
@@ -25,26 +25,26 @@
 - **.burstEnabled()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.burstEnabled()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.first()** (6 connections) — `extern/moira/Moira/Cache/Cache.h`
-- **Moira::readRteFrame68010()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **.externallyInhibited()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.fetch()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
 - **.longword()** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
-- *... and 57 more nodes in this community*
+- **Cache.h** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (32 shared connections)
-- [Community 4](Community_4.md) (10 shared connections)
-- [Community 16](Community_16.md) (8 shared connections)
+- [Community 2](Community_2.md) (30 shared connections)
+- [Community 16](Community_16.md) (12 shared connections)
 - [Community 111](Community_111.md) (6 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
 - [Community 51](Community_51.md) (5 shared connections)
 - [Community 112](Community_112.md) (4 shared connections)
-- [Community 370](Community_370.md) (3 shared connections)
 - [Community 284](Community_284.md) (3 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
 - [Community 63](Community_63.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
 - [Community 58](Community_58.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
 
 ## Source Files
 
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 163 (68%)
-- INFERRED: 77 (32%)
+- EXTRACTED: 159 (68%)
+- INFERRED: 75 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

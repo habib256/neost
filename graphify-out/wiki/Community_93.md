@@ -1,69 +1,67 @@
 # Community 93
 
-> 110 nodes
+> 51 nodes
 
 ## Key Concepts
 
 - **PortDevices** (57 connections) — `src/io/PortDevices.hpp`
 - **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
 - **.at()** (16 connections) — `src/io/PortDevices.hpp`
 - **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
 - **.fits()** (13 connections) — `src/io/PortDevices.hpp`
 - **.portsApply()** (12 connections) — `src/core/Machine.hpp`
-- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
 - **.id()** (9 connections) — `src/io/PortDevices.hpp`
 - **.label()** (9 connections) — `src/io/PortDevices.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **Port** (8 connections) — `src/io/PortDevices.hpp`
 - **.defaultPort()** (8 connections) — `src/io/PortDevices.hpp`
-- **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
+- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
 - **Device** (8 connections)
 - **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
+- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
 - **.plug()** (7 connections) — `src/io/PortDevices.hpp`
-- **.portFromId()** (7 connections) — `src/io/PortDevices.hpp`
 - **.portId()** (7 connections) — `src/io/PortDevices.hpp`
-- *... and 85 more nodes in this community*
+- **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
+- **.setMonitorButton()** (6 connections) — `src/io/Mfp.hpp`
+- **.setRs232Ri()** (6 connections) — `src/io/Mfp.hpp`
+- **Port** (6 connections)
+- **Entry** (5 connections) — `src/io/PortDevices.cpp`
+- **.onPortA()** (5 connections) — `src/io/PortDevices.hpp`
+- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
+- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
+- **di()** (5 connections) — `src/io/PortDevices.cpp`
+- **neost_port_device_label()** (5 connections) — `src/web/main_web.cpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 44](Community_44.md) (16 shared connections)
-- [Community 587](Community_587.md) (15 shared connections)
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 550](Community_550.md) (9 shared connections)
+- [Community 248](Community_248.md) (17 shared connections)
+- [Community 127](Community_127.md) (12 shared connections)
+- [Community 128](Community_128.md) (11 shared connections)
 - [Community 6](Community_6.md) (9 shared connections)
-- [Community 101](Community_101.md) (8 shared connections)
-- [Community 48](Community_48.md) (7 shared connections)
+- [Community 214](Community_214.md) (7 shared connections)
+- [Community 101](Community_101.md) (6 shared connections)
 - [Community 91](Community_91.md) (6 shared connections)
 - [Community 68](Community_68.md) (6 shared connections)
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 214](Community_214.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
+- [Community 48](Community_48.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 485](Community_485.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
-- `docs/IMPLEMENTED.md`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
+- `src/io/Mfp.hpp`
 - `src/io/PortDevices.cpp`
 - `src/io/PortDevices.hpp`
+- `src/net/HayesModem.cpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 256 (81%)
-- INFERRED: 62 (19%)
+- EXTRACTED: 150 (69%)
+- INFERRED: 68 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

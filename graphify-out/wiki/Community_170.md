@@ -34,7 +34,7 @@
 ## Relationships
 
 - [Community 327](Community_327.md) (4 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 7](Community_7.md) (1 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 
