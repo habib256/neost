@@ -1,51 +1,76 @@
 # Community 127
 
-> 24 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **appInit()** (80 connections) — `src/gui/AppInit.cpp`
+- **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
+- **string** (18 connections)
+- **resolveData()** (16 connections) — `src/gui/App.cpp`
+- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **romLoadable()** (9 connections) — `src/gui/App.cpp`
+- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
+- **consumeApplyRequests()** (9 connections) — `src/gui/AppLoop.cpp`
+- **joyResolveRoles()** (9 connections) — `src/gui/JoyMap.cpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **.setFastFdc()** (8 connections) — `src/io/Fdc.hpp`
+- **.setLoopback()** (8 connections) — `src/io/MidiAcia.hpp`
+- **romUnloadableReason()** (8 connections) — `src/gui/App.cpp`
+- **archiveCacheRoot()** (7 connections) — `src/gui/App.cpp`
+- **archiveFloppies()** (7 connections) — `src/gui/App.cpp`
+- **fileExists()** (7 connections) — `src/gui/App.cpp`
+- **drawFloppyWindow()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **JoyMap.cpp** (7 connections) — `src/gui/JoyMap.cpp`
+- **.persistedDomains()** (6 connections) — `src/gui/App.hpp`
+- **.setEnabled()** (6 connections) — `src/audio/DriveSound.hpp`
+- **.setMtcRate()** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **mountableFloppy()** (6 connections) — `src/gui/App.cpp`
+- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
+- **joymapSerialize()** (6 connections) — `src/gui/JoyMap.cpp`
+- **.setLeadMs()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 243](Community_243.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 136](Community_136.md) (37 shared connections)
+- [Community 550](Community_550.md) (21 shared connections)
+- [Community 87](Community_87.md) (20 shared connections)
+- [Community 116](Community_116.md) (14 shared connections)
+- [Community 214](Community_214.md) (12 shared connections)
+- [Community 94](Community_94.md) (11 shared connections)
+- [Community 1](Community_1.md) (7 shared connections)
+- [Community 373](Community_373.md) (7 shared connections)
+- [Community 113](Community_113.md) (5 shared connections)
+- [Community 100](Community_100.md) (5 shared connections)
+- [Community 262](Community_262.md) (5 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
+- `src/audio/Audio.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/core/Rewind.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/DockLayout.cpp`
+- `src/gui/HeatMapHarness.cpp`
+- `src/gui/JoyMap.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 120 (41%)
+- INFERRED: 171 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,21 +1,21 @@
 # Community 589
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **WatchSpan** (4 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/acsi_capacity_limit_logic.cpp`
 
 ## Audit Trail
 

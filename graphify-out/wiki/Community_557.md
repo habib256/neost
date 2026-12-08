@@ -1,29 +1,25 @@
 # Community 557
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
-- **addr** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc** (1 connections) — `src/core/Cpu68k.hpp`
-- **valid** (1 connections) — `src/core/Cpu68k.hpp`
-- **vector** (1 connections) — `src/core/Cpu68k.hpp`
-- **write** (1 connections) — `src/core/Cpu68k.hpp`
+- **Base** (5 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **E** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **TEN** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **TWO** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 202](Community_202.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

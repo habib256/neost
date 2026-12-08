@@ -1,31 +1,28 @@
 # Community 539
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **cart** (1 connections) — `src/core/Machine.hpp`
-- **colorMonitor** (1 connections) — `src/core/Machine.hpp`
-- **falconBattery** (1 connections) — `src/core/Machine.hpp`
-- **falconMonitor** (1 connections) — `src/core/Machine.hpp`
-- **fpu** (1 connections) — `src/core/Machine.hpp`
-- **fpu68881** (1 connections) — `src/core/Machine.hpp`
-- **ttBattery** (1 connections) — `src/core/Machine.hpp`
+- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

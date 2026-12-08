@@ -1,34 +1,32 @@
 # Community 460
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
+- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 140](Community_140.md) (9 shared connections)
-- [Community 117](Community_117.md) (7 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (76%)
-- INFERRED: 8 (24%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

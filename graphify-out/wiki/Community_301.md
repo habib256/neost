@@ -1,39 +1,42 @@
 # Community 301
 
-> 14 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **main()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **HdImageCases** (14 connections) — `tools/check_hd_image.py`
+- **.generate()** (10 connections) — `tools/check_hd_image.py`
+- **.fake_tools()** (8 connections) — `tools/check_hd_image.py`
+- **.test_directory_read_error()** (4 connections) — `tools/check_hd_image.py`
+- **.test_donor_as_output()** (4 connections) — `tools/check_hd_image.py`
+- **.test_conflicting_driver_options()** (3 connections) — `tools/check_hd_image.py`
+- **.test_dash_prefixed_source()** (3 connections) — `tools/check_hd_image.py`
+- **.test_directory_symlink()** (3 connections) — `tools/check_hd_image.py`
+- **.test_existing_part_file()** (3 connections) — `tools/check_hd_image.py`
+- **.test_output_inside_source()** (3 connections) — `tools/check_hd_image.py`
+- **deny()** (2 connections) — `tools/check_hd_image.py`
+- **.test_missing_mmd()** (2 connections) — `tools/check_hd_image.py`
+- **.test_multibyte_batch()** (2 connections) — `tools/check_hd_image.py`
+- **.test_uppercase_donor_extension()** (2 connections) — `tools/check_hd_image.py`
+- **sub()** (2 connections) — `tools/dsp_lockstep/patch_hatari.py`
+- **patch_hatari.py** (2 connections) — `tools/dsp_lockstep/patch_hatari.py`
+- **.setUp()** (1 connections) — `tools/check_hd_image.py`
+- **copy_driver()** (1 connections) — `tools/check_hd_image.py`
 
 ## Relationships
 
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 243](Community_243.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/mfp_rx_overrun_logic.cpp`
+- `tools/check_hd_image.py`
+- `tools/dsp_lockstep/patch_hatari.py`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 34 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

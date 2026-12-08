@@ -1,48 +1,57 @@
 # Community 190
 
-> 19 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
-- **.start()** (3 connections) — `src/audio/Audio.hpp`
-- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
-- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
-- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
-- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
-- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
-- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
-- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
-- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
-- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
-- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
-- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
-- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
-- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
-- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
-- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
-- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
+- **iso_image()** (15 connections) — `tools/run_cdrom.py`
+- **main()** (15 connections) — `tools/run_cdrom.py`
+- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
+- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
+- **audio_track()** (7 connections) — `tools/run_cdrom.py`
+- **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
+- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
+- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
+- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
+- **drvmap()** (4 connections) — `tools/run_libretro.py`
+- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
+- **body()** (1 connections) — `tools/run_cdrom.py`
+- **put()** (1 connections) — `tools/run_cdrom.py`
+- **want()** (1 connections) — `tools/run_cdrom.py`
+- **psg_adc()** (1 connections) — `tools/run_libretro.py`
+- **Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une…** (1 connections) — `tools/run_cdrom.py`
+- **Codec du Falcon : ADC sur la prise micro des deux voies ($FF8938 = 0), cadence…** (1 connections) — `tools/run_cdrom.py`
+- **Codec sorti du silence ($FF8921 = 3), ADC laissé sur le PSG ($FF8938 = 3,…** (1 connections) — `tools/run_cdrom.py`
+- **Rend (image, LBA du fichier témoin). Racine au bloc 20, fichier au bloc 21.** (1 connections) — `tools/run_cdrom.py`
+- **Cœur avec EmuTOS 512 Kio (TT ou Falcon) ; None si la ROM n'est pas déposée.** (1 connections) — `tools/run_libretro.py`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (4 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 204](Community_204.md) (20 shared connections)
+- [Community 646](Community_646.md) (15 shared connections)
+- [Community 24](Community_24.md) (7 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 69](Community_69.md) (3 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `packaging/raspberry/README.md`
-- `src/audio/Audio.hpp`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (70%)
-- INFERRED: 8 (30%)
+- EXTRACTED: 85 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

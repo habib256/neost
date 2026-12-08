@@ -1,30 +1,25 @@
 # Community 607
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **vector** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **Checks** (4 connections) — `tests/ikbd_response_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_response_logic.cpp`
 
 ## Relationships
 
 - [Community 51](Community_51.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

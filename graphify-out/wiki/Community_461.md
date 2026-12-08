@@ -1,35 +1,38 @@
 # Community 461
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
-- **.rr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **.arm()** (3 connections) — `tests/scc_serial_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **output** (1 connections) — `tests/scc_serial_logic.cpp`
-- **scc** (1 connections) — `tests/scc_serial_logic.cpp`
-- **sched** (1 connections) — `tests/scc_serial_logic.cpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
+- **.destinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **MIDI — NeoST choisit son appareil, dans les deux sens (2026-08-29)** (4 connections) — `CHANGELOG.md`
+- **.receiveExternal()** (3 connections) — `src/io/MidiAcia.hpp`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **.portAvailable()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.rxCanAccept()** (2 connections) — `src/io/MidiAcia.hpp`
 
 ## Relationships
 
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_serial_logic.cpp`
+- `CHANGELOG.md`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (67%)
-- INFERRED: 6 (33%)
+- EXTRACTED: 10 (53%)
+- INFERRED: 9 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,45 @@
 # Community 276
 
-> 12 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
-- **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
-- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::transmit()** (6 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
-- **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
-- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
-- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
-- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
-- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
-- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (12 shared connections)
-- [Community 146](Community_146.md) (9 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 243](Community_243.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (74%)
-- INFERRED: 10 (26%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

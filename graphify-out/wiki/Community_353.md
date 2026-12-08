@@ -1,60 +1,48 @@
 # Community 353
 
-> 34 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Rtc** (58 connections) — `src/io/Rtc.hpp`
-- **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
-- **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
-- **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
-- **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
-- **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
-- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
-- **Rtc::getDateTime()** (5 connections) — `src/io/Rtc.cpp`
-- **.hour24()** (4 connections) — `src/io/Rtc.hpp`
-- **Rtc::tickOneSecond()** (4 connections) — `src/io/Rtc.cpp`
-- **DateTime** (4 connections)
-- **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
-- **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
-- **.rebaseClock()** (3 connections) — `src/io/Rtc.hpp`
-- **.setFalconCalendar()** (3 connections) — `src/io/Rtc.hpp`
-- **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
-- **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
-- **function** (2 connections)
-- **now_** (2 connections) — `src/io/Rtc.hpp`
-- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
-- **.initFromHostTime()** (1 connections) — `src/io/Rtc.hpp`
-- **.subsecondTicks()** (1 connections) — `src/io/Rtc.hpp`
-- **Rtc::Rtc()** (1 connections) — `src/io/Rtc.cpp`
-- *... and 9 more nodes in this community*
+- **Crossbar.hpp** (14 connections) — `src/core/Crossbar.hpp`
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **climits** (4 connections)
+- **verilated** (4 connections)
+- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
+- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
+- **main()** (3 connections) — `tools/stcpu_bench.cpp`
+- **main()** (2 connections) — `tools/stblitter_bench.cpp`
+- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
+- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
+- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
+- **StateArchive** (1 connections) — `src/core/Crossbar.hpp`
+- **vstblitter_bench_top** (1 connections)
+- **vstcpu_bench_top** (1 connections)
 
 ## Relationships
 
-- [Community 125](Community_125.md) (21 shared connections)
-- [Community 165](Community_165.md) (8 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 124](Community_124.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 51](Community_51.md) (9 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
+- [Community 542](Community_542.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 132](Community_132.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.cpp`
-- `src/io/Rtc.hpp`
+- `src/core/Crossbar.hpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (72%)
-- INFERRED: 30 (28%)
+- EXTRACTED: 46 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

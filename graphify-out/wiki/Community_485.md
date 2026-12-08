@@ -1,32 +1,31 @@
 # Community 485
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **midi_irq_timing_logic.cpp** (7 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Checks** (4 connections) — `tests/midi_irq_timing_logic.cpp`
+- **testMidiIrqTiming()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **main()** (2 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **count** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **failures** (1 connections) — `tests/midi_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `tests/midi_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

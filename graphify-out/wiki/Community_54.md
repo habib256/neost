@@ -1,59 +1,64 @@
 # Community 54
 
-> 25 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **main()** (8 connections) — `tools/run_netusbee_boot.py`
+- **build()** (7 connections) — `tools/make_netusbee_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **build_prg()** (5 connections) — `tools/make_net_test.py`
+- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
+- **build_code()** (4 connections) — `tools/make_net_test.py`
+- **.cmd()** (4 connections) — `tools/check_server_media.py`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (14 shared connections)
-- [Community 649](Community_649.md) (11 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 91](Community_91.md) (5 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 226](Community_226.md) (20 shared connections)
+- [Community 3](Community_3.md) (18 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 26](Community_26.md) (5 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/MachineType.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_netusbee_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
+- `tools/run_netusbee_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (79%)
-- INFERRED: 17 (21%)
+- EXTRACTED: 196 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,10 @@
 # Community 1
 
-> 217 nodes
+> 212 nodes
 
 ## Key Concepts
 
 - **App** (264 connections) — `src/gui/App.hpp`
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
 - **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
@@ -29,22 +28,23 @@
 - **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
 - **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
 - **.midiInApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 192 more nodes in this community*
+- **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
+- *... and 187 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (28 shared connections)
-- [Community 550](Community_550.md) (15 shared connections)
-- [Community 40](Community_40.md) (6 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
+- [Community 550](Community_550.md) (16 shared connections)
+- [Community 136](Community_136.md) (12 shared connections)
+- [Community 127](Community_127.md) (7 shared connections)
+- [Community 255](Community_255.md) (5 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 116](Community_116.md) (3 shared connections)
 - [Community 43](Community_43.md) (2 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
 - [Community 71](Community_71.md) (1 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 - [Community 90](Community_90.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 271 (95%)
+- EXTRACTED: 267 (95%)
 - INFERRED: 14 (5%)
 - AMBIGUOUS: 0 (0%)
 

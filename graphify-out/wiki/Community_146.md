@@ -1,50 +1,57 @@
 # Community 146
 
-> 18 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
-- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
-- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
-- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
-- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
-- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
+- **HotList** (21 connections) — `src/core/HeatMapView.hpp`
+- **NavHistory** (16 connections) — `src/core/HeatMapView.hpp`
+- **NavSpot** (12 connections) — `src/core/HeatMapView.hpp`
+- **.step()** (11 connections) — `src/core/HeatMapView.hpp`
+- **HotCell** (9 connections) — `src/core/HeatMapView.hpp`
+- **.back()** (4 connections) — `src/core/HeatMapView.hpp`
+- **.forward()** (4 connections) — `src/core/HeatMapView.hpp`
+- **.jumped()** (4 connections) — `src/core/HeatMapView.hpp`
+- **size_t** (4 connections)
+- **.countEpoch()** (3 connections) — `src/core/HeatMap.hpp`
+- **.pagesScanned()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.backSize()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.clear()** (3 connections) — `src/core/HeatMapView.hpp`
+- **hotterThan()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.passes()** (2 connections) — `src/core/HeatMapView.hpp`
+- **HotList::restart()** (2 connections) — `src/core/HeatMapView.cpp`
+- **.canBack()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.canForward()** (2 connections) — `src/core/HeatMapView.hpp`
+- **size_t** (2 connections)
+- **.restart()** (1 connections) — `src/core/HeatMapView.hpp`
+- **.HotList()** (1 connections) — `src/core/HeatMapView.hpp`
+- **.NavHistory()** (1 connections) — `src/core/HeatMapView.hpp`
+- **cell** (1 connections) — `src/core/HeatMapView.hpp`
+- **count** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 89](Community_89.md) (17 shared connections)
-- [Community 276](Community_276.md) (9 shared connections)
-- [Community 542](Community_542.md) (3 shared connections)
-- [Community 398](Community_398.md) (3 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 141](Community_141.md) (14 shared connections)
+- [Community 82](Community_82.md) (10 shared connections)
+- [Community 287](Community_287.md) (4 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 364](Community_364.md) (2 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (81%)
-- INFERRED: 12 (19%)
+- EXTRACTED: 70 (82%)
+- INFERRED: 15 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

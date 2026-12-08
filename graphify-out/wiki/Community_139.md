@@ -41,10 +41,10 @@
 - [Community 174](Community_174.md) (7 shared connections)
 - [Community 588](Community_588.md) (1 shared connections)
 - [Community 97](Community_97.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
 - [Community 228](Community_228.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
