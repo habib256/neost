@@ -1,61 +1,50 @@
 # Community 91
 
-> 40 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
-- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
-- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
-- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
-- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
-- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
-- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
-- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
-- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
-- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
-- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **Source** (6 connections)
-- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
-- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
-- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
-- *... and 15 more nodes in this community*
+- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (37 shared connections)
-- [Community 81](Community_81.md) (30 shared connections)
-- [Community 281](Community_281.md) (7 shared connections)
-- [Community 625](Community_625.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 630](Community_630.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 670](Community_670.md) (1 shared connections)
-- [Community 495](Community_495.md) (1 shared connections)
+- [Community 627](Community_627.md) (6 shared connections)
+- [Community 276](Community_276.md) (5 shared connections)
+- [Community 135](Community_135.md) (3 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (51%)
-- INFERRED: 81 (49%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

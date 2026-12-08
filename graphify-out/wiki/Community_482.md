@@ -1,38 +1,31 @@
 # Community 482
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
-- **c** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **m** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **n** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **s** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **t0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **t1** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **v** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **x** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **z** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
+- **scan()** (6 connections) — `tools/fix_short_reloc.py`
+- **bpb()** (4 connections) — `tools/fix_short_reloc.py`
+- **read_file()** (4 connections) — `tools/fix_short_reloc.py`
+- **next_cluster()** (3 connections) — `tools/fix_short_reloc.py`
+- **entries()** (2 connections) — `tools/fix_short_reloc.py`
+- **main()** (2 connections) — `tools/fix_short_reloc.py`
+- **Taille d'un cluster en octets, début de la racine, entrées de la racine, début…** (1 connections) — `tools/fix_short_reloc.py`
+- **Le contenu suivi jusqu'à size + 4 octets, pour voir ce qui suit la fin du…** (1 connections) — `tools/fix_short_reloc.py`
 
 ## Relationships
 
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDasm_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `tools/fix_short_reloc.py`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

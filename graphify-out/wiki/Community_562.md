@@ -1,27 +1,29 @@
 # Community 562
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (2 connections) — `CHANGELOG.md`
+- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
+- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Shifter.hpp`
+- `tests/scc_extended_read_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

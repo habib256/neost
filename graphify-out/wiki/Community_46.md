@@ -1,17 +1,16 @@
 # Community 46
 
-> 75 nodes
+> 74 nodes
 
 ## Key Concepts
 
-- **os** (84 connections)
+- **os** (85 connections)
 - **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
 - **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
 - **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
 - **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
 - **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
 - **root_sector()** (12 connections) — `tools/make_hd_image.py`
-- **check_hd_image.py** (12 connections) — `tools/check_hd_image.py`
 - **main()** (10 connections) — `tools/run_falcon_ide.py`
 - **scenarios()** (10 connections) — `tools/run_falcon_state.py`
 - **generate()** (9 connections) — `tools/make_hd_image.py`
@@ -29,22 +28,23 @@
 - **find_donor()** (6 connections) — `tools/make_hd_image.py`
 - **probe_donor()** (6 connections) — `tools/make_hd_image.py`
 - **run_batched()** (6 connections) — `tools/make_hd_image.py`
-- *... and 50 more nodes in this community*
+- **main()** (6 connections) — `tools/run_tt_scsi.py`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 34](Community_34.md) (37 shared connections)
-- [Community 422](Community_422.md) (20 shared connections)
-- [Community 26](Community_26.md) (19 shared connections)
-- [Community 118](Community_118.md) (16 shared connections)
-- [Community 3](Community_3.md) (13 shared connections)
-- [Community 204](Community_204.md) (13 shared connections)
-- [Community 44](Community_44.md) (9 shared connections)
+- [Community 20](Community_20.md) (33 shared connections)
+- [Community 226](Community_226.md) (24 shared connections)
+- [Community 26](Community_26.md) (23 shared connections)
+- [Community 3](Community_3.md) (19 shared connections)
+- [Community 204](Community_204.md) (9 shared connections)
+- [Community 193](Community_193.md) (8 shared connections)
+- [Community 44](Community_44.md) (8 shared connections)
+- [Community 186](Community_186.md) (7 shared connections)
 - [Community 30](Community_30.md) (7 shared connections)
 - [Community 54](Community_54.md) (6 shared connections)
-- [Community 149](Community_149.md) (5 shared connections)
-- [Community 76](Community_76.md) (5 shared connections)
-- [Community 301](Community_301.md) (4 shared connections)
+- [Community 36](Community_36.md) (5 shared connections)
+- [Community 34](Community_34.md) (5 shared connections)
 
 ## Source Files
 
@@ -59,7 +59,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 328 (100%)
+- EXTRACTED: 320 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

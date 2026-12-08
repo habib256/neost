@@ -1,44 +1,34 @@
 # Community 551
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.applyAudioPath()** (8 connections) — `src/core/Machine.hpp`
-- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **.setHpfBypass()** (5 connections) — `src/core/YM2149.hpp`
-- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
-- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
-- **vector** (2 connections)
-- **YM2149** (1 connections)
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
 
 ## Relationships
 
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 564](Community_564.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `tests/ym_c10_noise_logic.cpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (55%)
-- INFERRED: 15 (45%)
+- EXTRACTED: 23 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

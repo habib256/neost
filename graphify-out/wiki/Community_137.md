@@ -12,8 +12,8 @@
 - **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
 - **Mode** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
-- **.frameTimingChanged()** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
+- **.beginVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
 - **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
 - **.beginTtFrame()** (2 connections) — `src/core/Shifter.hpp`
 - **.lineBorder336()** (2 connections) — `src/core/Shifter.hpp`
@@ -34,16 +34,14 @@
 ## Relationships
 
 - [Community 5](Community_5.md) (13 shared connections)
-- [Community 51](Community_51.md) (7 shared connections)
+- [Community 460](Community_460.md) (7 shared connections)
+- [Community 70](Community_70.md) (5 shared connections)
 - [Community 138](Community_138.md) (4 shared connections)
-- [Community 70](Community_70.md) (4 shared connections)
 - [Community 142](Community_142.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 - [Community 155](Community_155.md) (1 shared connections)
 - [Community 396](Community_396.md) (1 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 61 (88%)
+- EXTRACTED: 59 (88%)
 - INFERRED: 8 (12%)
 - AMBIGUOUS: 0 (0%)
 

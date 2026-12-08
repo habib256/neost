@@ -1,38 +1,33 @@
 # Community 561
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **main()** (3 connections) — `tests/android_menu_preview.cpp`
-- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
-- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
+- **.attach()** (8 connections) — `src/io/Isp1160.hpp`
+- **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
 - **string** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 92](Community_92.md) (3 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 45](Community_45.md) (5 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
-- `tests/android_menu_preview.cpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 8 (50%)
+- INFERRED: 8 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

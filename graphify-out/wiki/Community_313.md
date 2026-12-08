@@ -1,13 +1,11 @@
 # Community 313
 
-> 22 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **ModemPort** (15 connections) — `src/net/HayesModem.hpp`
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
 - **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
 - **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
 - **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
 - **Mfp** (3 connections)
@@ -29,29 +27,26 @@
 
 ## Relationships
 
-- [Community 196](Community_196.md) (5 shared connections)
-- [Community 56](Community_56.md) (4 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
 - [Community 255](Community_255.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
 - [Community 93](Community_93.md) (2 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 - [Community 136](Community_136.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
 - `src/net/HayesModem.cpp`
 - `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (68%)
-- INFERRED: 18 (32%)
+- EXTRACTED: 33 (85%)
+- INFERRED: 6 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,9 @@
 # Community 185
 
-> 24 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **Tt** (15 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
@@ -24,21 +23,17 @@
 - **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **initializer_list** (1 connections)
 - **unique_ptr** (1 connections)
-- **Bases** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **Machine** (1 connections)
 - **based** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **m** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 399](Community_399.md) (4 shared connections)
+- [Community 399](Community_399.md) (7 shared connections)
 - [Community 548](Community_548.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 63 (93%)
-- INFERRED: 5 (7%)
+- EXTRACTED: 52 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

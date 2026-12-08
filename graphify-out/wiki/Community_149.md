@@ -1,62 +1,47 @@
 # Community 149
 
-> 79 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **run_falcon_video.py** (34 connections) — `tools/run_falcon_video.py`
-- **compare_screenshot.py** (25 connections) — `tools/compare_screenshot.py`
-- **main()** (15 connections) — `tools/run_falcon_video.py`
-- **_read_ppm()** (14 connections) — `tools/compare_screenshot.py`
-- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
-- **_load_image()** (9 connections) — `tools/compare_screenshot.py`
-- **check_vscan()** (9 connections) — `tools/run_falcon_video.py`
-- **compare()** (8 connections) — `tools/compare_screenshot.py`
-- **check_scan()** (8 connections) — `tools/run_falcon_video.py`
-- **program()** (8 connections) — `tools/run_falcon_video.py`
-- **raster_program()** (8 connections) — `tools/run_falcon_video.py`
-- **scan_program()** (8 connections) — `tools/run_falcon_video.py`
-- **parse_p6()** (7 connections) — `tools/check_ppm_nonuniform.py`
-- **main()** (7 connections) — `tools/run_falcon_boot.py`
-- **check_raster()** (7 connections) — `tools/run_falcon_video.py`
-- **expected()** (7 connections) — `tools/run_falcon_video.py`
-- **image_bytes()** (7 connections) — `tools/run_falcon_video.py`
-- **palette_rgb()** (7 connections) — `tools/run_falcon_video.py`
-- **raster_color()** (7 connections) — `tools/run_falcon_video.py`
-- **vscan_program()** (7 connections) — `tools/run_falcon_video.py`
-- **find_active()** (6 connections) — `tools/run_falcon_video.py`
-- **index_at()** (6 connections) — `tools/run_falcon_video.py`
-- **check_ppm_nonuniform.py** (6 connections) — `tools/check_ppm_nonuniform.py`
-- **_align_buffer()** (5 connections) — `tools/compare_screenshot.py`
-- **main()** (5 connections) — `tools/compare_screenshot.py`
-- *... and 54 more nodes in this community*
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **.start()** (3 connections) — `src/audio/Audio.hpp`
+- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 34](Community_34.md) (11 shared connections)
-- [Community 26](Community_26.md) (9 shared connections)
-- [Community 44](Community_44.md) (9 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 422](Community_422.md) (4 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/check_ppm_nonuniform.py`
-- `tools/compare_screenshot.py`
-- `tools/run_falcon_boot.py`
-- `tools/run_falcon_video.py`
+- `CHANGELOG.md`
+- `packaging/raspberry/README.md`
+- `src/audio/Audio.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 207 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 19 (73%)
+- INFERRED: 7 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,12 +1,13 @@
 # Community 10
 
-> 270 nodes
+> 268 nodes
 
 ## Key Concepts
 
 - **Machine** (322 connections) — `src/core/Machine.hpp`
 - **Machine.cpp** (106 connections) — `src/core/Machine.cpp`
-- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
+- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
+- **.ok()** (32 connections) — `src/core/StateArchive.hpp`
 - **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
 - **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
 - **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
@@ -15,64 +16,63 @@
 - **.saveState()** (21 connections) — `src/core/Machine.hpp`
 - **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
 - **.loadState()** (19 connections) — `src/core/Machine.hpp`
+- **.parkedInInstruction()** (18 connections) — `src/core/Machine.hpp`
 - **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
 - **size_t** (16 connections)
+- **.adjustMachineForTos()** (15 connections) — `src/core/Machine.hpp`
+- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
 - **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
 - **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
 - **SessionConfig** (12 connections) — `src/core/Machine.hpp`
 - **.appendState_()** (12 connections) — `src/core/Machine.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **.resolveQuartz()** (12 connections) — `src/core/Machine.hpp`
 - **string** (12 connections)
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
 - **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.setClocks()** (11 connections) — `src/core/Machine.hpp`
-- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
-- **.falcon040()** (11 connections) — `src/core/Bus.hpp`
-- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
-- *... and 245 more nodes in this community*
+- *... and 243 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (54 shared connections)
-- [Community 8](Community_8.md) (39 shared connections)
-- [Community 292](Community_292.md) (37 shared connections)
-- [Community 136](Community_136.md) (33 shared connections)
-- [Community 59](Community_59.md) (27 shared connections)
-- [Community 14](Community_14.md) (21 shared connections)
-- [Community 23](Community_23.md) (17 shared connections)
-- [Community 496](Community_496.md) (16 shared connections)
-- [Community 6](Community_6.md) (14 shared connections)
-- [Community 52](Community_52.md) (14 shared connections)
-- [Community 296](Community_296.md) (12 shared connections)
-- [Community 548](Community_548.md) (12 shared connections)
+- [Community 13](Community_13.md) (57 shared connections)
+- [Community 136](Community_136.md) (52 shared connections)
+- [Community 653](Community_653.md) (45 shared connections)
+- [Community 292](Community_292.md) (39 shared connections)
+- [Community 27](Community_27.md) (22 shared connections)
+- [Community 71](Community_71.md) (18 shared connections)
+- [Community 52](Community_52.md) (16 shared connections)
+- [Community 38](Community_38.md) (15 shared connections)
+- [Community 496](Community_496.md) (15 shared connections)
+- [Community 61](Community_61.md) (12 shared connections)
+- [Community 93](Community_93.md) (12 shared connections)
+- [Community 163](Community_163.md) (12 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
 - `docs/TT_BRINGUP.md`
+- `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Crossbar.hpp`
-- `src/core/DebugReport.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/Shifter.cpp`
+- `src/core/Pacing.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/io/CdRom.hpp`
 - `src/io/Dsp56001.hpp`
 - `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 627 (61%)
-- INFERRED: 404 (39%)
+- EXTRACTED: 638 (59%)
+- INFERRED: 449 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

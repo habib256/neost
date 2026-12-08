@@ -1,53 +1,51 @@
 # Community 184
 
-> 29 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
-- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
-- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
-- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
-- **string** (3 connections)
-- **vector** (3 connections)
-- **vector** (3 connections)
-- **string** (2 connections)
-- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
-- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
-- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
-- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
-- **src** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- *... and 4 more nodes in this community*
+- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
+- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
+- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
+- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
+- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
+- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
+- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
+- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
+- **array** (1 connections)
+- **Ncr5380** (1 connections)
+- **count_** (1 connections) — `src/io/TtScsi.hpp`
+- **dmaControl_** (1 connections) — `src/io/TtScsi.hpp`
+- **pointer_** (1 connections) — `src/io/TtScsi.hpp`
+- **residue_** (1 connections) — `src/io/TtScsi.hpp`
 
 ## Relationships
 
-- [Community 220](Community_220.md) (8 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 548](Community_548.md) (4 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 351](Community_351.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiZones.hpp`
+- `CHANGELOG.md`
+- `src/core/DebugReport.cpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 31 (54%)
+- INFERRED: 26 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---
