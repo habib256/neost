@@ -21,6 +21,7 @@ import compare_sound
 import compare_screenshot
 from check_ppm_nonuniform import parse_p6
 import midi_compare
+import midi_simplify
 import run_etalons
 import run_game_replay
 
@@ -142,6 +143,71 @@ class MeasurementCases(unittest.TestCase):
     def smf(*tracks, fmt=0, count=None):
         header = b"MThd" + struct.pack(">IHHH", 6, fmt, len(tracks) if count is None else count, 96)
         return header + b"".join(b"MTrk" + struct.pack(">I", len(track)) + track for track in tracks)
+
+    def test_simplifier_skips_unknown_chunks(self):
+        song = self.smf(bytes.fromhex("00 90 3c 40 00 ff 2f 00"))
+        extended = song[:14] + b"Xtra" + (2).to_bytes(4, "big") + b"ok" + song[14:]
+        self.assertEqual(midi_simplify.parse(extended), midi_simplify.parse(song))
+
+    def test_simplifier_rejects_independent_sequences(self):
+        end = bytes.fromhex("00 ff 2f 00")
+        with self.assertRaises(ValueError):
+            midi_simplify.parse(self.smf(end, end, fmt=2))
+
+    def test_simplifier_keeps_trailing_rest(self):
+        song = self.smf(bytes.fromhex("00 90 3c 40 30 80 3c 20 18 ff 2f 00"))
+        for build in (midi_simplify.build, midi_simplify.build_per_channel):
+            converted = build(*midi_simplify.parse(song), 96)
+            self.assertIn(bytes.fromhex("18 ff 2f 00"), converted)
+
+    def test_simplifier_keeps_default_tempo_before_first_change(self):
+        song = self.smf(bytes.fromhex("00 90 3c 40 60 ff 51 03 03 0d 40 60 80 3c 20 00 ff 2f 00"))
+        path = self.work / "tempo.mid"
+        path.write_bytes(song)
+        expected = midi_compare.read_smf(path)
+        for build in (midi_simplify.build, midi_simplify.build_per_channel):
+            path.write_bytes(build(*midi_simplify.parse(song), 96))
+            self.assertEqual(midi_compare.read_smf(path), expected)
+
+    def test_detach_keeps_short_note_playable(self):
+        events = [(0, 0, bytes.fromhex("90 3c 40")), (0, 1, bytes.fromhex("80 3c 20"))]
+        self.assertEqual([ev[2] for ev in midi_simplify.detach_repeats(events)], [ev[2] for ev in events])
+
+    def test_detach_unison_keeps_final_release_velocity(self):
+        events = [(t, i, bytes.fromhex(msg)) for i, (t, msg) in enumerate(
+            [(0, "90 3c 40"), (0, "90 3c 50"), (3, "80 3c 10"), (6, "80 3c 60")])]
+        self.assertEqual(midi_simplify.detach_repeats(events)[-1][2], events[-1][2])
+
+    def test_simplifier_names_fit_gemdos(self):
+        taken = set()
+        for stem in ("Étude", "歌曲", "Etude"):
+            name = midi_simplify.short_name(stem, taken)
+            self.assertRegex(name, r"^[A-Z0-9]{1,8}\.MID$")
+        self.assertEqual(len(taken), 3)
+
+    def simplify_cli(self, out, *options):
+        return subprocess.run([compare_titles.sys.executable, midi_simplify.__file__,
+                               str(self.work), str(out), *options], capture_output=True)
+
+    def test_simplifier_refuses_source_directory_alias(self):
+        source = self.work / "SONG.MID"
+        original = self.smf(bytes.fromhex("00 ff 01 01 61 00 ff 2f 00"))
+        source.write_bytes(original)
+        alias = self.work / "alias"
+        alias.symlink_to(self.work, target_is_directory=True)
+        self.assertNotEqual(self.simplify_cli(alias).returncode, 0)
+        self.assertEqual(source.read_bytes(), original)
+
+    def test_simplifier_rejects_invalid_ppqn_before_batch(self):
+        for value in ("0", "-1", "32768"):
+            self.assertNotEqual(self.simplify_cli(self.work / "out", "--ppqn", value).returncode, 0)
+
+    def test_simplifier_index_has_single_crlf(self):
+        out = self.work / "out"
+        self.assertEqual(self.simplify_cli(out).returncode, 0)
+        index = (out / "NOMS.TXT").read_bytes()
+        self.assertIn(b"\r\n", index)
+        self.assertNotIn(b"\r\r", index)
 
     def test_smf_rejects_missing_or_truncated_tracks(self):
         song = self.work / "song.mid"
