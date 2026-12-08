@@ -1374,7 +1374,8 @@ std::vector<Disk> siblingDisks(const std::string& path, unsigned& index) {
     // La disquette demandée d'abord : la borne de la liste ne doit pas l'écarter (une
     // autre était alors montée à sa place).
     names.push_back(path);
-    for (const auto& e : fs::directory_iterator(p.parent_path(), ec)) {
+    const fs::path directory = p.has_parent_path() ? p.parent_path() : fs::path(".");
+    for (const auto& e : fs::directory_iterator(directory, ec)) {
         if (names.size() > 16) break;
         if (!e.is_regular_file(ec)) continue;
         const std::string n = lower(e.path().filename().string());
@@ -2502,7 +2503,9 @@ void applyInput() {
     g_s.inputHeld = f.held || raw0 || l || r || pointerBusy || osk.busy ||
                     std::find(g_s.keyHeld.begin(), g_s.keyHeld.end(), true) != g_s.keyHeld.end();
     if (pointerBusy) return;   // le pointeur absolu a la souris cette trame
-    if (ix || iy || l != g_s.mouseL || r != g_s.mouseR) {
+    // Le TOS peut réinitialiser l’IKBD et lui faire oublier les boutons en plein appui.
+    // Rééchantillonner le niveau d’un bouton tenu, même sans déplacement.
+    if (ix || iy || l || r || l != g_s.mouseL || r != g_s.mouseR) {
         m.mouseEvent(ix, iy, l, r);
         g_s.mouseL = l;
         g_s.mouseR = r;
@@ -2517,15 +2520,19 @@ void setInputDescriptors() { lrinput::publishDescriptors(g_env); }
 // Disques compacts dans la même liste que les disquettes (Disk::cd), après elles. Un seul
 // tiroir pour le frontend, deux lecteurs dans la machine. Ouvrir retire le support du
 // lecteur sélectionné. Un lecteur de CD-ROM verrouillé par l'invité refuse l'ouverture.
+bool hasCdDrive() {
+    return g_s.machine && (g_s.cdIde >= 0 || g_s.machine->bus.ttScsi.cdRomId() >= 0);
+}
+
 bool diskControlAvailable(int drive) {
-    if (!g_s.machine) return false;
-    return g_s.machine->fdc.driveEnabled(drive) ||
-        (drive == 0 && std::any_of(g_s.playlist.begin(), g_s.playlist.end(), [](const Disk& d) { return d.cd; }));
+    return g_s.machine && (g_s.machine->fdc.driveEnabled(drive) || (drive == 0 && hasCdDrive()));
 }
 
 bool diskFits(unsigned index, int drive) {
     if (index >= emptyTrayIndex()) return true;
-    return g_s.playlist[index].cd ? drive == 0 : g_s.machine && g_s.machine->fdc.driveEnabled(drive);
+    const Disk& disk = g_s.playlist[index];
+    if (disk.path.empty()) return false;
+    return disk.cd ? drive == 0 && hasCdDrive() : g_s.machine && g_s.machine->fdc.driveEnabled(drive);
 }
 
 int diskControlDrive() {
@@ -2582,16 +2589,20 @@ unsigned RETRO_CALLCONV diskCount() { return unsigned(g_s.playlist.size()); }
 bool RETRO_CALLCONV diskReplace(unsigned i, const retro_game_info* info) {
     const int drive = diskControlDrive();
     const int other = 1 - drive;
-    if (!trayOpen(drive) || i >= emptyTrayIndex() || (!trayOpen(other) && trayIndex(other) == i)) return false;
+    if (!diskControlAvailable(drive) || !trayOpen(drive) || i >= emptyTrayIndex()
+        || (!trayOpen(other) && trayIndex(other) == i)) return false;
     if (!info) {
         g_s.playlist.erase(g_s.playlist.begin() + i);
-        if (g_s.diskIndex > i) --g_s.diskIndex;
-        if (g_s.diskIndexB > i) --g_s.diskIndexB;
+        for (int d = 0; d < 2; ++d) {
+            unsigned& index = trayIndex(d);
+            if (index == i) index = emptyTrayIndex();
+            else if (index > i) --index;
+        }
         return true;
     }
     if (!info->path || !*info->path) return false;
     const std::string ext = extOf(info->path);
-    if (isCdExt(ext) ? drive != 0 : !g_s.machine || !g_s.machine->fdc.driveEnabled(drive)) return false;
+    if (isCdExt(ext) ? drive != 0 || !hasCdDrive() : !g_s.machine->fdc.driveEnabled(drive)) return false;
     if (!isFloppyExt(ext) && !isArchiveExt(ext) && !isCdExt(ext)) return false;
     g_s.playlist[i] = Disk{info->path, std::string()};
     g_s.playlist[i].cd = isCdExt(ext);
@@ -2604,15 +2615,18 @@ bool RETRO_CALLCONV diskAdd() {
     g_s.playlist.push_back(Disk{});
     return true;
 }
-bool RETRO_CALLCONV diskGetPath(unsigned i, char* out, size_t len) {
-    if (i >= g_s.playlist.size() || !out || !len) return false;
-    std::snprintf(out, len, "%s", g_s.playlist[i].path.c_str());
+bool copyDiskString(const std::string& value, char* out, size_t len) {
+    if (!out || value.empty() || value.size() >= len) return false;
+    std::memcpy(out, value.c_str(), value.size() + 1);
     return true;
 }
+
+bool RETRO_CALLCONV diskGetPath(unsigned i, char* out, size_t len) {
+    return i < emptyTrayIndex() && copyDiskString(g_s.playlist[i].path, out, len);
+}
 bool RETRO_CALLCONV diskGetLabel(unsigned i, char* out, size_t len) {
-    if (i >= g_s.playlist.size() || !out || !len) return false;
-    std::snprintf(out, len, "%s%s", g_s.playlist[i].cd ? "CD-ROM: " : "", diskLabel(i).c_str());
-    return true;
+    if (i >= emptyTrayIndex() || g_s.playlist[i].path.empty()) return false;
+    return copyDiskString((g_s.playlist[i].cd ? "CD-ROM: " : "") + diskLabel(i), out, len);
 }
 
 void registerDiskControl() {
@@ -2634,7 +2648,7 @@ void registerDiskControl() {
 // sans reboot : on glisse une autre disquette dans le lecteur).
 void skipDisk(bool next) {
     const unsigned count = emptyTrayIndex();
-    if (count < 2) return;
+    if (!count) return;
     const int drive = diskControlDrive();
     const unsigned current = trayIndex(drive);
     unsigned i = current < count ? current : next ? count - 1 : 0;
@@ -2658,7 +2672,7 @@ std::optional<unsigned> stepMediaMenu(unsigned current, int drive, bool forward)
     const unsigned empty = emptyTrayIndex();
     for (unsigned i = current; forward ? i < empty : i > 0;) {
         i = forward ? i + 1 : i - 1;
-        if (i == empty || (diskFits(i, drive) && !g_s.playlist[i].path.empty())) return i;
+        if (diskFits(i, drive)) return i;
     }
     return std::nullopt;
 }
@@ -3877,21 +3891,20 @@ RETRO_API void retro_get_system_av_info(retro_system_av_info* info) {
         return;
     }
     const Rect r = frameRect(false);
+    if (g_s.announcedFc <= 0) {
+        // Avant la première annonce, prévoir la cadence que le TOS va établir.
+        // Après un changement dans le jeu, garder la cadence annoncée au frontend.
+        int64_t fc = g_s.machine->frameCycles();
+        neost::TosInfo t;
+        if (!machineHas68030(g_s.machine->machineType()) && g_s.machine->mfp.colorMonitor() && firmwareInfo(g_s.tosPath, t))
+            fc = effectiveNtsc(t) ? int64_t(263) * 508 : int64_t(313) * 512;
+        g_s.announcedFc = fc;
+        const auto geometry = geometryFor(r);
+        g_s.av.onFrame(geometry.base_width, geometry.base_height, g_s.machine->frameCycles());
+    }
     fillAvInfo(info, r);
-    // La cadence que le TOS va établir (son en-tête dit 50 ou 60 Hz), plutôt que celle
-    // de la Glue à la mise sous tension : l'annonce initiale est alors la bonne.
-    // Trames couleur (VideoGeometry, Shifter.hpp) : 263 lignes de 508 cycles à 60 Hz,
-    // 313 de 512 à 50 Hz ; la mono garde la cadence de la Glue.
-    int64_t fc = g_s.machine->frameCycles();
-    neost::TosInfo t;
-    if (!machineHas68030(g_s.machine->machineType()) && g_s.machine->mfp.colorMonitor() && firmwareInfo(g_s.tosPath, t))
-        fc = effectiveNtsc(t) ? int64_t(263) * 508 : int64_t(313) * 512;
-    info->timing.fps = neost::pacing::cpuHz() / double(fc);
-    g_s.announcedFc = fc;
-    info->geometry = geometryFor(r);           // aspect « téléviseur » : celui de la cadence annoncée
+    if (g_s.announcedFc > 0) info->timing.fps = neost::pacing::cpuHz() / double(g_s.announcedFc);
     g_s.aspect = info->geometry.aspect_ratio;
-    g_s.av.onFrame(info->geometry.base_width, info->geometry.base_height,
-                   g_s.machine->frameCycles());   // amorce : déjà annoncé
 }
 
 RETRO_API void retro_set_controller_port_device(unsigned port, unsigned device) {
@@ -3927,6 +3940,7 @@ RETRO_API bool retro_load_game(const retro_game_info* game) {
     uint64_t quirks = RETRO_SERIALIZATION_QUIRK_CORE_VARIABLE_SIZE;
     g_env(RETRO_ENVIRONMENT_SET_SERIALIZATION_QUIRKS, &quirks);
     g_s.stateBound = 0;
+    g_s.announcedFc = 0;
     g_s.perf = {};
     g_s.stWake = -1;
     g_s.randomWake = false;

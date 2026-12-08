@@ -90,7 +90,7 @@ class DiskControlExt(C.Structure):
                 ("set_image_index", C.CFUNCTYPE(C.c_bool, C.c_uint)),
                 ("get_num_images", C.CFUNCTYPE(C.c_uint)),
                 ("replace_image_index", C.CFUNCTYPE(C.c_bool, C.c_uint, C.POINTER(Game))),
-                ("add_image_index", C.c_void_p),
+                ("add_image_index", C.CFUNCTYPE(C.c_bool)),
                 ("set_initial_image", C.c_void_p),
                 ("get_image_path", C.CFUNCTYPE(C.c_bool, C.c_uint, C.c_char_p, C.c_size_t)),
                 ("get_image_label", C.CFUNCTYPE(C.c_bool, C.c_uint, C.c_char_p, C.c_size_t))]

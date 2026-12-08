@@ -18,6 +18,20 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Cas limites du frontend libretro
+
+- Disc Control écarte les entrées sans image et les CD quand aucun lecteur CD
+  n'est installé. Supprimer une image en attente vide la sélection de chaque
+  tiroir concerné. Les requêtes de chemin et de libellé signalent un tampon trop
+  court.
+- Un nom de disquette relatif trouve les images voisines dans le dossier
+  courant. Le raccourci de changement peut insérer l'unique disquette de la
+  liste depuis un tiroir vide.
+- Une requête de géométrie et de cadence conserve la cadence annoncée après un
+  changement de fréquence en jeu. Les boutons de souris tenus sont
+  rééchantillonnés après une réinitialisation de l'IKBD.
+- Le lecteur de codes de triche accepte les espaces autour de `?`, `:` et `=`.
+
 ## 2026-12-07 — Médias, sorties et états libretro
 
 - Une option monte la disquette suivante de la série dans le lecteur B libre

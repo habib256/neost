@@ -84,7 +84,8 @@ const CheatBank* bankFor(const std::vector<CheatBank>& banks, uint32_t addr, uin
 bool parseCheat(const std::string& code, std::vector<CheatWrite>& out, std::string& err) {
     out.clear();
     // Découpe en codes : `+`, `;`, `,`, fin de ligne. Une pièce qui porte `:`/`=` et des
-    // espaces internes en contient plusieurs (« 01:02 03:04 ») : l'espace sépare alors.
+    // espaces internes en contient plusieurs (« 01:02 03:04 »). Les espaces autour
+    // de la ponctuation appartiennent au code (« 01 ? 02 : 03 »).
     std::vector<std::string> pieces;
     std::string cur;
     auto flush = [&] {
@@ -92,11 +93,20 @@ bool parseCheat(const std::string& code, std::vector<CheatWrite>& out, std::stri
         cur.clear();
         if (t.empty()) return;
         if (t.find_first_of(":=") != std::string::npos && t.find_first_of(" \t") != std::string::npos) {
-            std::string w;
-            for (char c : t + " ") {
-                if (c == ' ' || c == '\t') { if (!w.empty()) pieces.push_back(w); w.clear(); }
-                else w += c;
+            const std::string operators = "?=:";
+            std::size_t start = 0;
+            std::string word;
+            for (std::size_t gap = t.find_first_of(" \t"); gap != std::string::npos;
+                 gap = t.find_first_of(" \t", start)) {
+                word.append(t, start, gap - start);
+                start = t.find_first_not_of(" \t", gap);
+                if (operators.find(t[gap - 1]) != std::string::npos ||
+                    operators.find(t[start]) != std::string::npos) continue;
+                pieces.push_back(std::move(word));
+                word.clear();
             }
+            word.append(t, start);
+            pieces.push_back(std::move(word));
         } else {
             pieces.push_back(t);
         }
