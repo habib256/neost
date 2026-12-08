@@ -155,6 +155,7 @@ jobs:
           # toujours eu.
           # Dépôt Microsoft de l'image runner : inutile ici, et ses 403 font échouer l'update.
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
+          bash .github/apt-main-mirror.sh
           sudo apt-get update -qq -o Acquire::Retries=3
           # ffmpeg : cf. le job arm64 — compare_screenshot.py décode les références
           # .png via ffmpeg, sans quoi les 5 étalons à référence PNG échouent.
@@ -270,6 +271,7 @@ jobs:
         run: |
           # Dépôt Microsoft de l'image runner : inutile ici, et ses 403 font échouer l'update.
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
+          bash .github/apt-main-mirror.sh
           sudo apt-get update -qq -o Acquire::Retries=3
           # ffmpeg : dépendance NON ÉVIDENTE du palier « full » — compare_screenshot.py
           # décode les références .png en passant par ffmpeg. Sans lui, les 5 étalons à
@@ -1024,7 +1026,7 @@ jobs:
 
       - name: Outils (bsdtar pour le cas .7z du banc)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libarchive-tools
+        run: bash .github/apt-main-mirror.sh && sudo apt-get update && sudo apt-get install -y libarchive-tools
 
       - name: Compiler le module
         if: runner.os != 'macOS'
