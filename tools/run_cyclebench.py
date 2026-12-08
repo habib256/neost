@@ -15,10 +15,13 @@
 #
 #  (c) 2026 VERHILLE Arnaud — projet NeoST.
 # =============================================================================
+import argparse
 import collections
 import json
+import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,43 +66,87 @@ sys.path.insert(0, str(TOOLS))
 import trace_diff as td  # noqa: E402
 
 
-def measure() -> dict:
-    OUT.mkdir(parents=True, exist_ok=True)
-    run_timed([sys.executable, str(TOOLS / "make_cycle_bench.py"), "--cart", str(CART)],
-              120, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
-    labels = json.loads((Path(str(CART) + ".labels.json")).read_text())
-    run_timed([str(HEADLESS), str(ROM), "--cart", str(CART),
-               "--frames", str(FRAMES), "--trace", str(TRACE)],
-              300, cwd=ROOT, check=True, env={**__import__("os").environ, "NEOST_TRACE_CYC": "1"},
-              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    ins, _ = td.parse(str(TRACE))
-    periods = {}
-    for name, pchex in labels.items():
-        deltas = td.cycle_periods(ins, int(pchex, 16))
-        if not deltas:
-            periods[name] = None
+def loop_periods(insns, labels):
+    pcs = {int(address, 16): name for name, address in labels.items()}
+    if not pcs or len(pcs) != len(labels):
+        raise ValueError("table de boucles vide ou adresses en double")
+    counts = {name: collections.Counter() for name in labels}
+    previous = None
+    for i, ins in enumerate(insns):
+        if ins.cyc is None or (previous is not None and ins.cyc <= previous):
+            raise ValueError(f"horloge absente ou non croissante à l'instruction {i}")
+        previous = ins.cyc
+        name = pcs.get(ins.pc)
+        if name is None or i < 2:
             continue
-        mode, count = collections.Counter(deltas).most_common(1)[0]
-        periods[name] = mode if count >= MIN_ITERS else None
+        start, branch = insns[i - 2], insns[i - 1]
+        # make_cycle_bench.py émet un seul opcode de corps, puis DBRA D7.
+        # Le retour via les autres boucles ne mesure pas une itération.
+        if start.pc == ins.pc and branch.text.partition(":")[2].lstrip().lower().startswith("dbra "):
+            counts[name][ins.cyc - start.cyc] += 1
+    periods = {}
+    for name, histogram in counts.items():
+        modes = histogram.most_common(2)
+        period = None
+        if modes and modes[0][1] >= MIN_ITERS and (len(modes) == 1 or modes[0][1] > modes[1][1]):
+            period = modes[0][0]
+        periods[name] = period
     return periods
 
 
+def measure() -> dict:
+    OUT.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=OUT) as tmp:
+        cart, trace = Path(tmp) / CART.name, Path(tmp) / TRACE.name
+        labels = Path(str(cart) + ".labels.json")
+        run_timed([sys.executable, str(TOOLS / "make_cycle_bench.py"), "--cart", str(cart)],
+                  120, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        done = run_timed([str(HEADLESS), str(ROM), "--cart", str(cart),
+                          "--frames", str(FRAMES), "--trace", str(trace)],
+                         300, cwd=ROOT, check=True, env={**os.environ, "NEOST_TRACE_CYC": "1"},
+                         stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        if b"[headless] CPU halted" in done.stderr:
+            raise ValueError("CPU arrêté pendant la capture")
+        insns, _ = td.parse(trace, "neost")
+        periods = loop_periods(insns, json.loads(labels.read_text()))
+        # Conserver les sorties usuelles pour l'inspection, après lecture de
+        # notre propre capture, même si une autre exécution publie la sienne.
+        cart.replace(CART)
+        labels.replace(str(CART) + ".labels.json")
+        trace.replace(TRACE)
+        return periods
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Contrôle des périodes du banc 68000", allow_abbrev=False)
+    parser.add_argument("--update", action="store_true")
+    args = parser.parse_args()
+    try:
+        return check(args.update)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        print(f"CYCLE-BENCH : {exc}", file=sys.stderr)
+        return 2
+
+
+def check(update):
     if not HEADLESS.exists():
         print(f"Build requis : cmake --build build  ({HEADLESS} absent)", file=sys.stderr)
         return 2
     periods = measure()
 
-    if "--update" in sys.argv:
+    if update:
         # Refus d'un golden à trous : une boucle mesurée None (< MIN_ITERS itérations)
         # écrite dans le golden donnait ensuite « OK name None » pour toujours —
         # une ligne verte en permanence qui ne valide rien (None == None).
         holes = [n for n, p in periods.items() if p is None]
         if holes:
-            print("mesure incomplète (< MIN_ITERS itérations) pour : "
+            print("période dominante absente ou insuffisamment mesurée pour : "
                   + ", ".join(holes) + " — golden NON écrit", file=sys.stderr)
             return 2
-        GOLDEN.write_text(json.dumps(periods, indent=1) + "\n")
+        with tempfile.TemporaryDirectory(dir=GOLDEN.parent) as tmp:
+            staged = Path(tmp) / GOLDEN.name
+            staged.write_text(json.dumps(periods, indent=1) + "\n")
+            staged.replace(GOLDEN)
         print(f"golden cycle écrit : {GOLDEN.relative_to(ROOT)}")
         for n, p in periods.items():
             print(f"  {n:12} {p} cyc/itér")
@@ -123,7 +170,8 @@ def main() -> int:
     # boucles nouvelles / disparues
     for name in periods:
         if name not in golden:
-            print(f"  ⚠ boucle non golden : {name} = {periods[name]}")
+            ok = False
+            print(f"  FAIL boucle sans référence : {name} = {periods[name]}")
     print("\n" + ("CYCLE-BENCH OK" if ok else "CYCLE-BENCH : DÉRIVE détectée"))
     return 0 if ok else 1
 

@@ -145,6 +145,8 @@ FAST = [
      [sys.executable, str(TOOLS / "check_compare_titles.py")]),
     ("P1 verdicts série (cartouche diagnostic)",
      [sys.executable, str(TOOLS / "run_selftests.py")]),
+    ("Verdicts du banc de cycles (captures et périodes)",
+     [sys.executable, str(TOOLS / "check_cyclebench.py")]),
     ("Cycle-bench (auto-régression du modèle de cycle 68000)",
      [sys.executable, str(TOOLS / "run_cyclebench.py")]),
     # Round-trip save-state en CONFIG PAR DÉFAUT : la régression v10 (mem_ NE2000
