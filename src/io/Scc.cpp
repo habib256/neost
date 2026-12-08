@@ -933,11 +933,19 @@ int64_t Scc::serialPeriod(int c, bool tx, bool advance) {
     {
         const uint32_t divisor = uint32_t(2 * freq);
         const uint32_t previous = ch.serialDivisor[tx] == divisor ? ch.serialFraction[tx] : 0;
-        const int64_t total = neost::pacing::cpuHzInt() * mult * halfBits * divider + previous;
+        // Produit sur 128 bits : avec /RTxCB = TCCLK lent du TT (diviseur du Timer C jusqu'à
+        // 102 400) il dépasse 2^63, et le débordement signé raccourcissait le caractère
+        // (comportement indéfini). Le quotient, lui, tient en 64 bits : il est borné pour
+        // rester une échéance acceptable.
+        const __uint128_t total = __uint128_t(uint64_t(neost::pacing::cpuHzInt())) * uint64_t(mult)
+                                  * uint64_t(halfBits) * uint64_t(divider) + previous;
         const uint32_t fraction = uint32_t(total % divisor);
+        const __uint128_t quotient = total / divisor;
+        constexpr int64_t kMaxPeriod = int64_t(1) << 46;      // cf. la borne de Scc::serialize
         // Échéances ceil(cumul) : ne jamais finir avant le dernier bit. La
         // différence des deux plafonds reste exacte lorsque le reste revient à 0.
-        const int64_t delta = total / divisor + (fraction != 0) - (previous != 0);
+        const int64_t delta = (quotient > __uint128_t(kMaxPeriod) ? kMaxPeriod : int64_t(quotient))
+                              + (fraction != 0) - (previous != 0);
         if (advance) { ch.serialFraction[tx] = fraction; ch.serialDivisor[tx] = divisor; }
         return std::max<int64_t>(1, delta);
     }

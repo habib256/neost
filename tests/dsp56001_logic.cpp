@@ -390,6 +390,20 @@ void testLoops() {
     check("DO : LA restauré", d.reg(LA), 0x1111);
     check("DO : LC restauré", d.reg(LC), 0x2222);
     check("DO : SR (LF effacé, reste gardé)", d.reg(SR), 0x0f00);
+    {
+        // Chasse du 2026-12-08 : WAIT cible d'un REP alors qu'une interruption (SWI) est
+        // déjà armée. La sortie de WAIT bouclait sans fin : ce test ne rendait jamais la
+        // main sans le correctif.
+        Fresh w; Dsp56001& e = w.d;
+        load(e, {
+            0x000006,                   // 0  SWI
+            0x0602A0,                   // 1  REP #2
+            0x000086,                   // 2  WAIT
+            enc::NOP, enc::NOP, enc::NOP, enc::NOP, enc::NOP,
+        });
+        e.runUntil(e.cycles() + 2000);
+        check("WAIT sous REP, interruption armée : l'exécution rend la main", 1, 1);
+    }
 
     // ENDDO garde I1:I0 et S1:S0 (UM p. A-71 ; Hatari les efface).
     Fresh g; Dsp56001& e = g.d;

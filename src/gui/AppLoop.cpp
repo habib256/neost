@@ -57,6 +57,7 @@
 #include "io/JoystickInput.hpp"
 #include "io/MediaScan.hpp"
 #include "util/ArchiveDisks.hpp"     // archives déposées : leurs disquettes
+#include "util/HostFile.hpp"         // sameFile : une image de disque dur, une seule unité
 #include "io/DongleTable.hpp"
 #include "core/Framing.hpp"
 #include "gui/App.hpp"      // état du frontend (ex-globaux g_*)
@@ -1283,7 +1284,11 @@ static void consumeStorageRequests(App& A, Frame& F) {
         cfgUi.reqUltraSatan = -1;
     }
     if (!cfgUi.reqMountSd2.empty()) {
-        if (machine.fdc.replaceAcsiImage(A.resolvePath(cfgUi.reqMountSd2), 1)) {
+        // Même image que le slot 1 : deux unités écriraient les mêmes secteurs (cf.
+        // hdMountedElsewhere dans consumeMediaRequests).
+        if (neost::hostfile::sameFile(A.resolvePath(cfgUi.reqMountSd2), machine.fdc.acsiMountedPath(0))) {
+            A.stateMsg = "This image is already mounted on another unit"; A.stateMsgFrames = 180;
+        } else if (machine.fdc.replaceAcsiImage(A.resolvePath(cfgUi.reqMountSd2), 1)) {
             cfg.sd2 = cfgUi.reqMountSd2; saveConfig(A, exeDir, cfg, &machine);
             reqHardReset = true;
         } else {
@@ -2775,8 +2780,31 @@ static void consumeMediaRequests(App& A, Frame& F) {
         cfg.gemdos.clear(); saveConfig(A, exeDir, cfg, &machine);
         reqHardReset = true;
     }
+    // Une image de disque dur ne se monte que sur UNE unité : ouverte deux fois en écriture
+    // (ACSI et SCSI, deux ID SCSI, IDE maître et esclave), les deux unités écrivaient les
+    // mêmes secteurs chacune de son côté et l'image finissait corrompue. `self` : chemin
+    // déjà monté sur l'unité visée (le remontage de la même image reste permis).
+    auto hdMountedElsewhere = [&](const std::string& path, const std::string& self) {
+        auto same = [&](const std::string& other) {
+            return !other.empty() && &other != &self && neost::hostfile::sameFile(path, other);
+        };
+        if (same(machine.fdc.acsiMountedPath(0)) || same(machine.fdc.acsiMountedPath(1))) return true;
+        for (int id = 0; id < TtScsi::kInitiatorId; ++id)
+            if (same(machine.bus.ttScsi.mountedPath(id))) return true;
+        return same(machine.ide.mountedPath(0)) || same(machine.ide.mountedPath(1));
+    };
+    auto refuseBusy = [&] { A.stateMsg = "This image is already mounted on another unit"; A.stateMsgFrames = 180; };
+    // Le lecteur de CD occupe un ID SCSI : y monter un disque le retirait sans rien dire et
+    // laissait scsi_cd= dans neost.cfg, pour un ID désormais pris par le disque.
+    auto scsiIdHoldsCd = [&](int id) {
+        if (machine.bus.ttScsi.cdRomId() != id) return false;
+        A.stateMsg = "This SCSI ID holds the CD-ROM drive: disconnect it first"; A.stateMsgFrames = 180;
+        return true;
+    };
     if (!reqMountAcsi.empty()) {
-        if (machine.fdc.replaceAcsiImage(A.resolvePath(reqMountAcsi))) {
+        if (hdMountedElsewhere(A.resolvePath(reqMountAcsi), machine.fdc.acsiMountedPath(0))) {
+            refuseBusy();
+        } else if (machine.fdc.replaceAcsiImage(A.resolvePath(reqMountAcsi))) {
             cfg.acsi = reqMountAcsi;
             saveConfig(A, exeDir, cfg, &machine);
             reqHardReset = true;
@@ -2794,7 +2822,10 @@ static void consumeMediaRequests(App& A, Frame& F) {
     }
     const bool scsiPort = machine.machineType() == MachineType::Tt || machineHasDmaScsi(machine.machineType());
     if (!F.reqMountScsi.empty() && scsiPort) {
-        if (machine.bus.ttScsi.mount(A.resolvePath(F.reqMountScsi))) {
+        if (scsiIdHoldsCd(0)) {
+        } else if (hdMountedElsewhere(A.resolvePath(F.reqMountScsi), machine.bus.ttScsi.mountedPath(0))) {
+            refuseBusy();
+        } else if (machine.bus.ttScsi.mount(A.resolvePath(F.reqMountScsi))) {
             cfg.scsi = F.reqMountScsi;
             saveConfig(A, exeDir, cfg, &machine);
             reqHardReset = true;
@@ -2813,7 +2844,10 @@ static void consumeMediaRequests(App& A, Frame& F) {
     for (int id = 1; id < TtScsi::kInitiatorId; ++id) {
         auto& want = F.reqMountScsiIds[size_t(id)];
         if (!want.empty() && scsiPort) {
-            if (machine.bus.ttScsi.mount(A.resolvePath(want), id)) {
+            if (scsiIdHoldsCd(id)) {
+            } else if (hdMountedElsewhere(A.resolvePath(want), machine.bus.ttScsi.mountedPath(id))) {
+                refuseBusy();
+            } else if (machine.bus.ttScsi.mount(A.resolvePath(want), id)) {
                 cfg.scsiIds[size_t(id)] = want;
                 saveConfig(A, exeDir, cfg, &machine);
                 reqHardReset = true;
@@ -2835,7 +2869,9 @@ static void consumeMediaRequests(App& A, Frame& F) {
         std::string& key = unit ? cfg.ide2 : cfg.ide;
         auto& want = F.reqMountIde[size_t(unit)];
         if (!want.empty() && machine.machineType() == MachineType::Falcon) {
-            if (machine.ide.mount(unit, A.resolvePath(want))) {
+            if (hdMountedElsewhere(A.resolvePath(want), machine.ide.mountedPath(unit))) {
+                refuseBusy();
+            } else if (machine.ide.mount(unit, A.resolvePath(want))) {
                 key = want;
                 saveConfig(A, exeDir, cfg, &machine);
                 reqHardReset = true;

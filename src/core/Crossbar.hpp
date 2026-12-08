@@ -92,6 +92,11 @@ public:
     // le socle y réarme sa source du Scheduler (INT64_MAX = la désarmer).
     std::function<void(int64_t next)> onNextEvent;
     int64_t now() const { return now_; }
+    // Vrai si un domaine d'horloge sert des créneaux : runTo rattrape alors now_ créneau par créneau.
+    bool clocking() const {
+        for (const Domain& d : dom_) if (d.n && d.words) return true;
+        return false;
+    }
 
     // ---- Mémoire (DMA, ST-RAM) -------------------------------------------------
     std::function<uint8_t(uint32_t addr)> readByte;

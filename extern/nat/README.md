@@ -35,6 +35,11 @@ Adaptations locales :
   (`clearCache`), que la mise sous tension de la carte laissait intact. Test : cas 5b
   de `builtin_nat_test.cpp` (compteur `clears`).
 
+- `BuiltinNat` (2026-12-08) : un datagramme UDP sortant de l'invité depuis un port
+  publié repasse par le relais ordinaire quand la socket de la publication ne peut pas
+  l'envoyer (publication liée à 127.0.0.1, destination routable). Il était perdu en
+  silence. Lu et confirmé à la relecture, pas de test dédié.
+
 Ces deux défauts existent aussi dans POM2 à la reprise `4625ec82` ; ils sont à
 remonter en amont, et une prochaine reprise doit garder ces lignes. Correctif
 porté le 2026-11-12 sur la branche locale POM2 `nat-dns-cache-from-neost`

@@ -178,6 +178,10 @@
       "since": "2026-12-08",
       "last_real_catch": null
     },
+    "Contrôle de version : un numéro sauté doit être nommé au CHANGELOG": {
+      "since": "2026-12-08",
+      "last_real_catch": null
+    },
     "NAT intégré : protocoles, fragments, IPv6 et redirections locales": {
       "since": "2026-11-09",
       "last_real_catch": null

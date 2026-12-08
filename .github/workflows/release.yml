@@ -69,8 +69,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Lecture seule par défaut : seul le job publish, qui attache les paquets à la Release,
+# reçoit contents: write. Avant, tous les jobs l'héritaient, y compris ceux qui lancent
+# des actions tierces référencées par étiquette.
 permissions:
-  contents: write        # le job publish attache les paquets à la Release
+  contents: read
 
 concurrency:
   group: artefacts-${{ github.ref }}
@@ -647,10 +650,16 @@ jobs:
           # Plancher système : sans CMAKE_OSX_DEPLOYMENT_TARGET, clang estampille la
           # version de l'OS du runner (15.x) et le .dmg refuse de démarrer sur
           # Ventura/Sonoma comme sur tout Mac Intel d'avant 2019.
-          MINOS=$(vtool -show-build "$BIN" | awk '/minos/{print $2; exit}')
+          # Chaque tranche (arm64, x86_64) doit avoir un plancher d'AU PLUS 11.0 : 11.0 est
+          # donc le PLUS GRAND des deux. Le test prenait le plus petit (head -1) et la seule
+          # première tranche : il passait pour tout plancher >= 11.0, dont le 15.x visé.
+          MINOS=$(vtool -show-build "$BIN" | awk '/minos/{print $2}')
           echo "Plancher macOS : ${MINOS:-inconnu}"
-          test -n "$MINOS" && test "$(printf '%s\n11.0\n' "$MINOS" | sort -V | head -1)" = "11.0" \
-            || { echo "ERREUR : le paquet exige macOS ${MINOS} > 11.0"; exit 1; }
+          test -n "$MINOS" || { echo "ERREUR : plancher macOS illisible"; exit 1; }
+          for m in $MINOS; do
+            test "$(printf '%s\n11.0\n' "$m" | sort -V | tail -1)" = "11.0" \
+              || { echo "ERREUR : le paquet exige macOS $m > 11.0"; exit 1; }
+          done
           echo "OK : .app Universal 2 autonome"
 
       # Smoke du PAQUET (cf. tools/smoke_package.sh) : version, boot EmuTOS,
@@ -1179,6 +1188,8 @@ jobs:
     needs: [tests, linux-bionic, linux-arm64, raspberry, pi400, macos, wasm, windows, android]
     runs-on: ubuntu-latest
     if: github.ref_type == 'tag'
+    permissions:
+      contents: write
     steps:
       - uses: actions/download-artifact@v5
         with:

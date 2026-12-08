@@ -1796,6 +1796,15 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         shifter.serializeVidelFrame(ar);
         mapAt("crossbar", ar.saveSize());
         xbar.serialize(ar);
+        // Horloge du Crossbar : comme celle du DSP, un now_ forgé loin derrière (avec ses
+        // repères, que Crossbar::serialize ne borne que par rapport à lui) faisait servir
+        // des millions de créneaux au premier accès. Contrôlé seulement quand un domaine
+        // tourne : au repos, now_ ne sert à rien et peut dater.
+        if (ar.loading() && xbar.clocking()) {
+            const int64_t now = std::clamp<int64_t>(sched.now(), 0, kClockMax);
+            ar.check(xbar.now() <= now + 65536 && now - xbar.now() <= (int64_t(1) << 27),
+                     "Crossbar clock lags too far behind");
+        }
         psgTap_.serialize(ar);            // v78 : PSG daté de l'ADC du codec
         mapAt("falcon-ide", ar.saveSize());
         ide.serialize(ar);
