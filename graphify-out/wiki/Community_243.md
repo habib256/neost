@@ -1,44 +1,37 @@
 # Community 243
 
-> 19 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **EventRig** (13 connections) — `tests/fdc_timing_logic.cpp`
-- **CpuRig** (13 connections) — `tests/fdc_timing_logic.cpp`
-- **Bus** (2 connections)
-- **Fdc** (2 connections)
-- **Mfp** (2 connections)
-- **YM2149** (2 connections)
-- **Cpu68k** (1 connections)
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
 - **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **cpu** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **bus** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **live** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 627](Community_627.md) (4 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_timing_logic.cpp`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

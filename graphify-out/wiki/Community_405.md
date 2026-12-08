@@ -1,11 +1,13 @@
 # Community 405
 
-> 28 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **Regs030** (27 connections) — `src/core/Cpu68k.hpp`
 - **Regs030** (26 connections) — `src/core/Cpu68k.hpp`
+- **EventRig** (13 connections) — `tests/fdc_timing_logic.cpp`
+- **CpuRig** (13 connections) — `tests/fdc_timing_logic.cpp`
 - **Cpu68k::regs030()** (2 connections) — `src/core/Cpu68k.cpp`
 - **caar** (2 connections) — `src/core/Cpu68k.hpp`
 - **cacr** (2 connections) — `src/core/Cpu68k.hpp`
@@ -27,22 +29,23 @@
 - **msp** (2 connections) — `src/core/Cpu68k.hpp`
 - **sfc** (2 connections) — `src/core/Cpu68k.hpp`
 - **srp** (2 connections) — `src/core/Cpu68k.hpp`
-- **tc** (2 connections) — `src/core/Cpu68k.hpp`
-- **tt0** (2 connections) — `src/core/Cpu68k.hpp`
-- *... and 3 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
+- `tests/fdc_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (100%)
+- EXTRACTED: 80 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

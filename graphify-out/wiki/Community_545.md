@@ -1,31 +1,29 @@
 # Community 545
 
-> 8 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Kind** (10 connections) — `tests/ipf_image_logic.cpp`
-- **BAD_DATA_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
-- **BAD_ID_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
-- **DELETED** (1 connections) — `tests/ipf_image_logic.cpp`
-- **NO_DAM** (1 connections) — `tests/ipf_image_logic.cpp`
-- **NORMAL** (1 connections) — `tests/ipf_image_logic.cpp`
-- **WEAK** (1 connections) — `tests/ipf_image_logic.cpp`
-- **WEAK_BYTE** (1 connections) — `tests/ipf_image_logic.cpp`
+- **.onVbl()** (5 connections) — `src/core/Machine.hpp`
+- **Fidélité matérielle, suite : Mediach en VBL réels et reset PSG (2026-10-19)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ipf_image_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (50%)
+- INFERRED: 3 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

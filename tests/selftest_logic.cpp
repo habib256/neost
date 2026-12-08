@@ -260,6 +260,7 @@ int testMachineReconstruct(); // une Machine reconstruite repart du même état
 int testLogSink();      // puits des journaux du cœur
 int testAvTracker();    // annonce de géométrie et de cadence (libretro)
 int testLibretroInputEdgeCases(); // profils et réglages de manettes libretro
+int testLibretroCheatsAndKeyboard(); // triches et clavier virtuel libretro
 
 static void checkStr(const char* what, const std::string& got, const std::string& want) {
     if (got == want) { ++g_ok; return; }
@@ -6885,6 +6886,7 @@ int main() {
     if (const int failures = testLogSink()) g_fail += failures; else ++g_ok;
     if (const int failures = testAvTracker()) g_fail += failures; else ++g_ok;
     if (const int failures = testLibretroInputEdgeCases()) g_fail += failures; else ++g_ok;
+    if (const int failures = testLibretroCheatsAndKeyboard()) g_fail += failures; else ++g_ok;
     if (testSccAutoEcho()) ++g_ok; else ++g_fail;
     if (const int failures = testStxWrittenTrack()) g_fail += failures; else ++g_ok;
     if (const int failures = testStxAbsentTrack()) g_fail += failures; else ++g_ok;

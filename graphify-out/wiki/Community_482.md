@@ -1,31 +1,31 @@
 # Community 482
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
-- **w()** (5 connections) — `tools/make_vblank_test.py`
-- **delay()** (4 connections) — `tools/make_vblank_test.py`
-- **relative()** (4 connections) — `tools/make_vblank_test.py`
-- **bra()** (3 connections) — `tools/make_vblank_test.py`
-- **label()** (3 connections) — `tools/make_vblank_test.py`
-- **Disquette libre : retrait bas PAL et VBlank, ancrés par VBL/STOP. on :…** (1 connections) — `tools/make_vblank_test.py`
+- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
+- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
+- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
 
 ## Relationships
 
-- [Community 645](Community_645.md) (3 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_vblank_test.py`
+- `src/gui/AppConfig.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (82%)
-- INFERRED: 3 (18%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

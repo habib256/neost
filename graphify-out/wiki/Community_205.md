@@ -1,39 +1,44 @@
 # Community 205
 
-> 17 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
-- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **cumulative** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **epoch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **frozen** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **horizon** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **layoutSig** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **maxRef** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **panX** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **panY** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **show** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **sx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **sy** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **trail** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **zoom** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **midi_simplify.py** (13 connections) — `tools/midi_simplify.py`
+- **build()** (7 connections) — `tools/midi_simplify.py`
+- **build_per_channel()** (7 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (7 connections) — `tools/midi_simplify.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **parse()** (6 connections) — `tools/midi_simplify.py`
+- **clamp_tempo()** (4 connections) — `tools/midi_simplify.py`
+- **wr_vlq()** (4 connections) — `tools/midi_simplify.py`
+- **short_name()** (3 connections) — `tools/midi_simplify.py`
+- **mtrk()** (2 connections) — `tools/midi_simplify.py`
+- **is_off()** (2 connections) — `tools/midi_simplify.py`
+- **rank()** (2 connections) — `tools/midi_simplify.py`
+- **rd_vlq()** (2 connections) — `tools/midi_simplify.py`
+- **is_on()** (1 connections) — `tools/midi_simplify.py`
+- **Rend le flux de notes « monophonique par hauteur », comme le jouait un…** (1 connections) — `tools/midi_simplify.py`
+- **Ramène tout tempo > MAX_BPM dans la plage du séquenceur en doublant les durées.…** (1 connections) — `tools/midi_simplify.py`
+- **SMF format 0, division `ppqn`, statut courant, une seule piste.** (1 connections) — `tools/midi_simplify.py`
+- **SMF format 1, une piste PAR CANAL MIDI (+ une piste de tempo). Pourquoi cette…** (1 connections) — `tools/midi_simplify.py`
+- **Nom 8.3 majuscule, unique — le GEMDOS ne montre rien d'autre. Un « préfixe…** (1 connections) — `tools/midi_simplify.py`
+- **(division, [(temps_absolu, ordre, octets_de_l_événement)]) — SysEx exclus.** (1 connections) — `tools/midi_simplify.py`
 
 ## Relationships
 
-- [Community 222](Community_222.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 299](Community_299.md) (2 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindowState.hpp`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 41 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

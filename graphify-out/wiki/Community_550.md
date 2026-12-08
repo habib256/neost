@@ -1,17 +1,14 @@
 # Community 550
 
-> 161 nodes
+> 138 nodes
 
 ## Key Concepts
 
 - **string** (168 connections)
-- **AppLoop.cpp** (107 connections) — `src/gui/AppLoop.cpp`
 - **App.cpp** (70 connections) — `src/gui/App.cpp`
 - **main_headless.cpp** (70 connections) — `src/headless/main_headless.cpp`
 - **AppInit.cpp** (64 connections) — `src/gui/AppInit.cpp`
-- **MachineType.hpp** (53 connections) — `src/core/MachineType.hpp`
 - **App.hpp** (51 connections) — `src/gui/App.hpp`
-- **cmath** (41 connections)
 - **App.hpp** (36 connections) — `src/gui/App.hpp`
 - **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
 - **DebugWindows.cpp** (31 connections) — `src/gui/DebugWindows.cpp`
@@ -24,27 +21,30 @@
 - **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
 - **iterator** (20 connections)
 - **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
-- **GemdosHd.hpp** (19 connections) — `src/io/GemdosHd.hpp`
 - **MidiOutHost.hpp** (19 connections) — `src/audio/MidiOutHost.hpp`
 - **imgui** (19 connections)
-- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
 - **Audio.cpp** (18 connections) — `src/audio/Audio.cpp`
-- *... and 136 more nodes in this community*
+- **ConfigWindow.hpp** (18 connections) — `src/gui/ConfigWindow.hpp`
+- **AndroidMenu.cpp** (17 connections) — `src/android/AndroidMenu.cpp`
+- **deque** (17 connections)
+- **ChipWindows.cpp** (16 connections) — `src/gui/ChipWindows.cpp`
+- **DongleTable.hpp** (16 connections) — `src/io/DongleTable.hpp`
+- *... and 113 more nodes in this community*
 
 ## Relationships
 
-- [Community 442](Community_442.md) (131 shared connections)
-- [Community 553](Community_553.md) (121 shared connections)
-- [Community 293](Community_293.md) (106 shared connections)
-- [Community 214](Community_214.md) (62 shared connections)
-- [Community 87](Community_87.md) (40 shared connections)
-- [Community 47](Community_47.md) (27 shared connections)
-- [Community 503](Community_503.md) (24 shared connections)
-- [Community 653](Community_653.md) (20 shared connections)
+- [Community 442](Community_442.md) (121 shared connections)
+- [Community 553](Community_553.md) (99 shared connections)
+- [Community 214](Community_214.md) (77 shared connections)
+- [Community 293](Community_293.md) (67 shared connections)
+- [Community 87](Community_87.md) (27 shared connections)
+- [Community 47](Community_47.md) (23 shared connections)
+- [Community 542](Community_542.md) (21 shared connections)
 - [Community 1](Community_1.md) (18 shared connections)
-- [Community 300](Community_300.md) (16 shared connections)
-- [Community 177](Community_177.md) (16 shared connections)
-- [Community 175](Community_175.md) (14 shared connections)
+- [Community 558](Community_558.md) (17 shared connections)
+- [Community 300](Community_300.md) (17 shared connections)
+- [Community 653](Community_653.md) (16 shared connections)
+- [Community 318](Community_318.md) (13 shared connections)
 
 ## Source Files
 
@@ -63,15 +63,15 @@
 - `src/audio/MidiOutHost.hpp`
 - `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
-- `src/core/DebugReport.hpp`
-- `src/core/Framing.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Rewind.hpp`
+- `src/core/CartDevice.hpp`
 - `src/core/Symbols.hpp`
+- `src/core/TosChoice.hpp`
+- `src/core/Tracer.hpp`
+- `src/gui/App.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1462 (99%)
+- EXTRACTED: 1212 (99%)
 - INFERRED: 9 (1%)
 - AMBIGUOUS: 0 (0%)
 

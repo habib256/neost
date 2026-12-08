@@ -1,52 +1,40 @@
 # Community 288
 
-> 37 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
-- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
-- **main()** (11 connections) — `tools/render_shaders.py`
-- **expand()** (8 connections) — `tools/slang_to_glsl.py`
-- **generate()** (7 connections) — `tools/slang_to_glsl.py`
-- **Pass** (6 connections) — `tools/slang_to_glsl.py`
-- **read_preset()** (6 connections) — `tools/render_shaders.py`
-- **render_glsl()** (6 connections) — `tools/render_shaders.py`
-- **slang_program()** (6 connections) — `tools/render_shaders.py`
-- **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
-- **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
-- **render_slang()** (5 connections) — `tools/render_shaders.py`
-- **translate_preset()** (5 connections) — `tools/slang_to_glsl.py`
-- **parameter_defaults()** (4 connections) — `tools/render_shaders.py`
-- **pass_sizes()** (4 connections) — `tools/render_shaders.py`
-- **glsl_program()** (3 connections) — `tools/render_shaders.py`
-- **set_uniform()** (3 connections) — `tools/render_shaders.py`
-- **test_card()** (3 connections) — `tools/render_shaders.py`
-- **main()** (3 connections) — `tools/slang_to_glsl.py`
-- **sampler_glue()** (3 connections) — `tools/slang_to_glsl.py`
-- **make_context()** (2 connections) — `tools/render_shaders.py`
-- **next_pow2()** (2 connections) — `tools/render_shaders.py`
-- **preset_paths()** (2 connections) — `tools/render_shaders.py`
-- **pot_tex()** (2 connections) — `tools/render_shaders.py`
-- **.__init__()** (2 connections) — `tools/slang_to_glsl.py`
-- *... and 12 more nodes in this community*
+- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **stb_image** (4 connections)
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
+- **StbImage.cpp** (1 connections) — `src/gui/StbImage.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (18 shared connections)
-- [Community 226](Community_226.md) (8 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 542](Community_542.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/render_shaders.py`
-- `tools/slang_to_glsl.py`
+- `src/gui/StbImage.cpp`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 33 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

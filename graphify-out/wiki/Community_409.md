@@ -1,37 +1,39 @@
 # Community 409
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
-- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
-- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
-- **displaySize()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_fullscreen()** (3 connections) — `src/web/main_web.cpp`
-- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
-- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
-- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
+- **.audioFrame()** (6 connections) — `src/io/CdRom.hpp`
+- **.serializeIdentity()** (6 connections) — `src/io/CdRom.hpp`
+- **.isOpen()** (6 connections) — `src/io/CdImage.hpp`
+- **.mediumPresent()** (6 connections) — `src/io/CdRom.hpp`
+- **CdRom::imageFingerprint()** (5 connections) — `src/io/CdRom.cpp`
+- **.totalBytes()** (3 connections) — `src/io/CdImage.hpp`
+- **volumeGain()** (2 connections) — `src/io/CdRom.cpp`
+- **StateArchive** (2 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (11 shared connections)
-- [Community 314](Community_314.md) (3 shared connections)
-- [Community 304](Community_304.md) (2 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
+- [Community 115](Community_115.md) (6 shared connections)
+- [Community 53](Community_53.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 131](Community_131.md) (3 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.cpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (79%)
-- INFERRED: 6 (21%)
+- EXTRACTED: 14 (48%)
+- INFERRED: 15 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

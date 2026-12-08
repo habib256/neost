@@ -1,61 +1,48 @@
 # Community 235
 
-> 38 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **.pageSlots()** (10 connections) — `src/core/HeatMap.hpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **HeatMap** (2 connections)
-- *... and 13 more nodes in this community*
+- **.render()** (11 connections) — `src/core/Crossbar.hpp`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
+- **.adcConvert()** (5 connections) — `src/core/Crossbar.hpp`
+- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
+- **micLevel** (3 connections) — `src/core/Crossbar.hpp`
+- **.codecMuted()** (2 connections) — `src/core/Crossbar.hpp`
+- **adcInput** (2 connections) — `src/core/Crossbar.hpp`
+- **psgLevel** (2 connections) — `src/core/Crossbar.hpp`
+- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
+- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
+- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
+- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (9 shared connections)
-- [Community 230](Community_230.md) (9 shared connections)
-- [Community 121](Community_121.md) (8 shared connections)
-- [Community 221](Community_221.md) (6 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 133](Community_133.md) (9 shared connections)
+- [Community 262](Community_262.md) (4 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/HeatMap.hpp`
-- `tests/heatmap_logic.cpp`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (64%)
-- INFERRED: 43 (36%)
+- EXTRACTED: 21 (57%)
+- INFERRED: 16 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

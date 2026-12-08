@@ -1,78 +1,71 @@
 # Community 10
 
-> 265 nodes
+> 202 nodes
 
 ## Key Concepts
 
 - **Machine** (360 connections) — `src/core/Machine.hpp`
-- **Machine.cpp** (106 connections) — `src/core/Machine.cpp`
-- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
-- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
-- **.loadStateBody_()** (21 connections) — `src/core/Machine.hpp`
-- **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
-- **.parkedInInstruction()** (18 connections) — `src/core/Machine.hpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **.saveState()** (17 connections) — `src/core/Machine.hpp`
-- **.loadState()** (16 connections) — `src/core/Machine.hpp`
-- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **size_t** (16 connections)
-- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
-- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
-- **.setTtRamSize()** (11 connections) — `src/core/Machine.hpp`
-- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
-- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
-- **.setClocks()** (10 connections) — `src/core/Machine.hpp`
-- **.setFalconCpu()** (10 connections) — `src/core/Machine.hpp`
-- **.switchTos()** (10 connections) — `src/core/Machine.hpp`
-- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
-- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
-- *... and 240 more nodes in this community*
+- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
+- **string** (12 connections)
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
+- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
+- **.setTtRingIndicator()** (7 connections) — `src/core/Machine.hpp`
+- **.syncDsp()** (7 connections) — `src/core/Machine.hpp`
+- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
+- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
+- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
+- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
+- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
+- **.armCrossbar()** (6 connections) — `src/core/Machine.hpp`
+- **.falconAudioIn()** (6 connections) — `src/core/Machine.hpp`
+- **Machine::applyDspReset()** (6 connections) — `src/core/Machine.cpp`
+- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
+- **.loadDisk()** (6 connections) — `src/core/Machine.hpp`
+- **.abortParked_()** (5 connections) — `src/core/Machine.hpp`
+- **.changeIdeCdRom()** (5 connections) — `src/core/Machine.hpp`
+- **.disconnectScsiCdRom()** (5 connections) — `src/core/Machine.hpp`
+- **Machine::powerOnDsp()** (5 connections) — `src/core/Machine.cpp`
+- *... and 177 more nodes in this community*
 
 ## Relationships
 
-- [Community 292](Community_292.md) (46 shared connections)
-- [Community 607](Community_607.md) (39 shared connections)
-- [Community 587](Community_587.md) (31 shared connections)
-- [Community 622](Community_622.md) (28 shared connections)
-- [Community 87](Community_87.md) (25 shared connections)
-- [Community 214](Community_214.md) (21 shared connections)
-- [Community 627](Community_627.md) (20 shared connections)
-- [Community 503](Community_503.md) (20 shared connections)
-- [Community 27](Community_27.md) (17 shared connections)
-- [Community 496](Community_496.md) (15 shared connections)
-- [Community 189](Community_189.md) (14 shared connections)
-- [Community 296](Community_296.md) (14 shared connections)
+- [Community 292](Community_292.md) (68 shared connections)
+- [Community 214](Community_214.md) (25 shared connections)
+- [Community 87](Community_87.md) (17 shared connections)
+- [Community 13](Community_13.md) (16 shared connections)
+- [Community 296](Community_296.md) (15 shared connections)
+- [Community 59](Community_59.md) (14 shared connections)
+- [Community 6](Community_6.md) (12 shared connections)
+- [Community 503](Community_503.md) (9 shared connections)
+- [Community 548](Community_548.md) (9 shared connections)
+- [Community 189](Community_189.md) (8 shared connections)
+- [Community 587](Community_587.md) (7 shared connections)
+- [Community 61](Community_61.md) (5 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
 - `docs/TT_BRINGUP.md`
-- `extern/moira/Moira/Moira.h`
-- `src/android/main_android.cpp`
-- `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/core/Crossbar.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Pacing.hpp`
 - `src/core/Shifter.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/io/CdRom.hpp`
 - `src/io/Dsp56001.hpp`
 - `src/io/FalconIde.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 642 (64%)
-- INFERRED: 366 (36%)
+- EXTRACTED: 423 (75%)
+- INFERRED: 141 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

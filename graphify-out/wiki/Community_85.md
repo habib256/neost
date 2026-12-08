@@ -1,63 +1,60 @@
 # Community 85
 
-> 107 nodes
+> 46 nodes
 
 ## Key Concepts
 
 - **FalconIde** (121 connections) — `src/io/FalconIde.hpp`
-- **FalconIde.cpp** (60 connections) — `src/io/FalconIde.cpp`
-- **FalconIde::onEvent()** (18 connections) — `src/io/FalconIde.cpp`
-- **.mount()** (15 connections) — `src/io/FalconIde.hpp`
-- **.updateIntrq()** (12 connections) — `src/io/FalconIde.hpp`
-- **cycles()** (11 connections) — `src/io/FalconIde.cpp`
-- **.loadBlock()** (10 connections) — `src/io/FalconIde.hpp`
-- **.powerOnUnit()** (10 connections) — `src/io/FalconIde.hpp`
-- **.mountCdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.dataLength()** (9 connections) — `src/io/CdRom.hpp`
-- **.present()** (9 connections) — `src/io/FalconIde.hpp`
-- **FalconIde::readData()** (9 connections) — `src/io/FalconIde.cpp`
-- **.buildIdentify()** (8 connections) — `src/io/FalconIde.hpp`
-- **.setByteOrder()** (8 connections) — `src/io/FalconIde.hpp`
-- **.setResetLine()** (8 connections) — `src/io/FalconIde.hpp`
-- **.startCommand()** (8 connections) — `src/io/FalconIde.hpp`
-- **.writeCycle()** (8 connections) — `src/io/FalconIde.hpp`
-- **.readSectors()** (7 connections) — `src/io/Acsi.hpp`
-- **.abort()** (7 connections) — `src/io/FalconIde.hpp`
-- **.currentGeometry()** (7 connections) — `src/io/FalconIde.hpp`
-- **.readCycle()** (7 connections) — `src/io/FalconIde.hpp`
-- **.reschedule()** (7 connections) — `src/io/FalconIde.hpp`
-- **.writeData()** (7 connections) — `src/io/FalconIde.hpp`
-- **.selectedIndex()** (7 connections) — `src/io/FalconIde.hpp`
-- **ByteOrder** (6 connections) — `src/io/FalconIde.hpp`
-- *... and 82 more nodes in this community*
+- **.connect()** (6 connections) — `src/io/FalconIde.hpp`
+- **FalconIde::reschedule()** (4 connections) — `src/io/FalconIde.cpp`
+- **FalconIde::updateIntrq()** (4 connections) — `src/io/FalconIde.cpp`
+- **.intrq()** (3 connections) — `src/io/FalconIde.hpp`
+- **FalconIde::now()** (3 connections) — `src/io/FalconIde.cpp`
+- **.now()** (2 connections) — `src/io/FalconIde.hpp`
+- **.cpuOrder()** (2 connections) — `src/io/FalconIde.hpp`
+- **.intrqSignalled()** (2 connections) — `src/io/FalconIde.hpp`
+- **.resetAsserted()** (2 connections) — `src/io/FalconIde.hpp`
+- **.selectedUnit()** (2 connections) — `src/io/FalconIde.hpp`
+- **intrqSink_** (2 connections) — `src/io/FalconIde.hpp`
+- **.beginSrst()** (1 connections) — `src/io/FalconIde.hpp`
+- **.intrq()** (1 connections) — `src/io/FalconIde.hpp`
+- **.now()** (1 connections) — `src/io/FalconIde.hpp`
+- **.onEvent()** (1 connections) — `src/io/FalconIde.hpp`
+- **.onEvent()** (1 connections) — `src/io/FalconIde.hpp`
+- **.partitionCount()** (1 connections) — `src/io/FalconIde.hpp`
+- **.partitionCount()** (1 connections) — `src/io/FalconIde.hpp`
+- **.powerOn()** (1 connections) — `src/io/FalconIde.hpp`
+- **.powerOn()** (1 connections) — `src/io/FalconIde.hpp`
+- **.readData()** (1 connections) — `src/io/FalconIde.hpp`
+- **.reschedule()** (1 connections) — `src/io/FalconIde.hpp`
+- **.responder()** (1 connections) — `src/io/FalconIde.hpp`
+- **.unmountAll()** (1 connections) — `src/io/FalconIde.hpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 622](Community_622.md) (15 shared connections)
-- [Community 548](Community_548.md) (15 shared connections)
-- [Community 147](Community_147.md) (9 shared connections)
-- [Community 103](Community_103.md) (9 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 607](Community_607.md) (6 shared connections)
-- [Community 442](Community_442.md) (5 shared connections)
-- [Community 53](Community_53.md) (5 shared connections)
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 553](Community_553.md) (5 shared connections)
-- [Community 217](Community_217.md) (4 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
+- [Community 64](Community_64.md) (36 shared connections)
+- [Community 415](Community_415.md) (16 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 147](Community_147.md) (5 shared connections)
+- [Community 627](Community_627.md) (4 shared connections)
+- [Community 217](Community_217.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Acsi.hpp`
-- `src/io/CdRom.hpp`
 - `src/io/FalconIde.cpp`
 - `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 237 (67%)
-- INFERRED: 119 (33%)
+- EXTRACTED: 122 (87%)
+- INFERRED: 18 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

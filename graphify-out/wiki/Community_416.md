@@ -1,43 +1,32 @@
 # Community 416
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.hasNativeFrame()** (15 connections) — `src/core/Shifter.hpp`
-- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
-- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
-- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
-- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
-- **.snapLiveTop()** (6 connections) — `src/core/Shifter.hpp`
-- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
-- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **Shifter** (1 connections)
+- **Ext** (14 connections) — `src/io/Fpu.hpp`
+- **.toE()** (5 connections) — `src/io/Fpu.hpp`
+- **.toF()** (4 connections) — `src/io/Fpu.hpp`
+- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
+- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
+- **man** (1 connections) — `src/io/Fpu.hpp`
+- **pad_** (1 connections) — `src/io/Fpu.hpp`
+- **se** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (10 shared connections)
-- [Community 314](Community_314.md) (9 shared connections)
-- [Community 451](Community_451.md) (4 shared connections)
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 253](Community_253.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
+- [Community 180](Community_180.md) (10 shared connections)
+- [Community 191](Community_191.md) (4 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.cpp`
-- `src/core/Shifter.hpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (57%)
-- INFERRED: 23 (43%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

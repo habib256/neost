@@ -6,24 +6,32 @@
 
 #include <cctype>
 #include <cstdio>
+#include <string_view>
+#include <utility>
 
 namespace neost::lr {
 
 namespace {
 
-std::string trim(const std::string& s) {
-    std::size_t a = 0, b = s.size();
-    while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;
-    while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;
-    return s.substr(a, b - a);
+constexpr std::string_view kBlanks = " \t\v\f";
+
+void skip(std::string_view& text, std::string_view chars) {
+    const std::size_t first = text.find_first_not_of(chars);
+    text.remove_prefix(first == std::string_view::npos ? text.size() : first);
+}
+
+std::string_view word(std::string_view& text) {
+    skip(text, kBlanks);
+    const auto value = text.substr(0, text.find_first_of(" \t\v\f?:=+;,\r\n"));
+    text.remove_prefix(value.size());
+    return value;
 }
 
 // Nombre hexadécimal, préfixe `$` ou `0x` permis. `digits` rend le nombre de chiffres
 // (sans préfixe) : il fixe la taille d'une valeur.
-bool parseHex(std::string t, uint32_t& out, int& digits) {
-    t = trim(t);
-    if (!t.empty() && t[0] == '$') t.erase(0, 1);
-    else if (t.size() > 2 && t[0] == '0' && (t[1] == 'x' || t[1] == 'X')) t.erase(0, 2);
+bool parseHex(std::string_view t, uint32_t& out, int& digits) {
+    if (!t.empty() && t[0] == '$') t.remove_prefix(1);
+    else if (t.size() > 2 && t[0] == '0' && (t[1] == 'x' || t[1] == 'X')) t.remove_prefix(2);
     if (t.empty() || t.size() > 8) return false;
     uint32_t v = 0;
     for (char c : t) {
@@ -40,35 +48,29 @@ bool parseHex(std::string t, uint32_t& out, int& digits) {
 
 uint8_t sizeForDigits(int digits) { return digits <= 2 ? 1 : digits <= 4 ? 2 : 4; }
 
-bool parseOne(const std::string& code, CheatWrite& w, std::string& err) {
-    std::size_t sep = code.find_first_of(":=");
-    std::string left, right;
-    if (sep != std::string::npos) {
-        left = code.substr(0, sep);
-        right = code.substr(sep + 1);
-    } else {
-        // « AAAAAA VV » : exactement deux mots.
-        const std::size_t sp = code.find_first_of(" \t");
-        if (sp == std::string::npos) { err = "expected ADDRESS:VALUE"; return false; }
-        left = code.substr(0, sp);
-        right = trim(code.substr(sp));
-        if (right.find_first_of(" \t") != std::string::npos) { err = "expected ADDRESS:VALUE"; return false; }
-    }
-    std::string addrText = left, cmpText;
-    const std::size_t q = left.find('?');
-    if (q != std::string::npos) {
-        addrText = left.substr(0, q);
-        cmpText = left.substr(q + 1);
-    }
+bool parseOne(std::string_view& text, CheatWrite& w, std::string& err) {
+    const auto addr = word(text);
     int digits = 0;
-    if (!parseHex(addrText, w.addr, digits)) { err = "bad address \"" + trim(addrText) + "\""; return false; }
-    if (!parseHex(right, w.value, digits)) { err = "bad value \"" + trim(right) + "\""; return false; }
+    if (!parseHex(addr, w.addr, digits)) { err = "bad address \"" + std::string(addr) + "\""; return false; }
+    skip(text, kBlanks);
+    int cmpDigits = 0;
+    if (!text.empty() && text.front() == '?') {
+        text.remove_prefix(1);
+        w.conditional = true;
+        const auto compare = word(text);
+        if (!parseHex(compare, w.compare, cmpDigits)) {
+            err = "bad compare value \"" + std::string(compare) + "\"";
+            return false;
+        }
+        skip(text, kBlanks);
+    }
+    if (!text.empty() && (text.front() == ':' || text.front() == '=')) text.remove_prefix(1);
+    const auto value = word(text);
+    if (!parseHex(value, w.value, digits)) { err = "bad value \"" + std::string(value) + "\""; return false; }
     w.bytes = sizeForDigits(digits);
-    w.conditional = q != std::string::npos;
-    if (w.conditional) {
-        int cmpDigits = 0;
-        if (!parseHex(cmpText, w.compare, cmpDigits)) { err = "bad compare value \"" + trim(cmpText) + "\""; return false; }
-        if (sizeForDigits(cmpDigits) > w.bytes) { err = "compare value wider than the value"; return false; }
+    if (w.conditional && sizeForDigits(cmpDigits) > w.bytes) {
+        err = "compare value wider than the value";
+        return false;
     }
     return true;
 }
@@ -83,47 +85,24 @@ const CheatBank* bankFor(const std::vector<CheatBank>& banks, uint32_t addr, uin
 
 bool parseCheat(const std::string& code, std::vector<CheatWrite>& out, std::string& err) {
     out.clear();
-    // Découpe en codes : `+`, `;`, `,`, fin de ligne. Une pièce qui porte `:`/`=` et des
-    // espaces internes en contient plusieurs (« 01:02 03:04 »). Les espaces autour
-    // de la ponctuation appartiennent au code (« 01 ? 02 : 03 »).
-    std::vector<std::string> pieces;
-    std::string cur;
-    auto flush = [&] {
-        const std::string t = trim(cur);
-        cur.clear();
-        if (t.empty()) return;
-        if (t.find_first_of(":=") != std::string::npos && t.find_first_of(" \t") != std::string::npos) {
-            const std::string operators = "?=:";
-            std::size_t start = 0;
-            std::string word;
-            for (std::size_t gap = t.find_first_of(" \t"); gap != std::string::npos;
-                 gap = t.find_first_of(" \t", start)) {
-                word.append(t, start, gap - start);
-                start = t.find_first_not_of(" \t", gap);
-                if (operators.find(t[gap - 1]) != std::string::npos ||
-                    operators.find(t[start]) != std::string::npos) continue;
-                pieces.push_back(std::move(word));
-                word.clear();
-            }
-            word.append(t, start);
-            pieces.push_back(std::move(word));
-        } else {
-            pieces.push_back(t);
-        }
-    };
-    for (char c : code) {
-        if (c == '+' || c == ';' || c == ',' || c == '\n' || c == '\r') flush();
-        else cur += c;
+    err.clear();
+    std::string_view text(code);
+    if (text.substr(0, 3) == "\xEF\xBB\xBF") text.remove_prefix(3);
+
+    std::vector<CheatWrite> writes;
+    // Entre deux écritures, l'espace est aussi valable que la ponctuation :
+    // chaque écriture lit exactement une adresse, un comparateur optionnel et une valeur.
+    constexpr std::string_view separators = " \t\v\f+;,\r\n";
+    skip(text, separators);
+    while (!text.empty()) {
+        if (writes.size() == 256) { err = "more than 256 writes"; return false; }
+        CheatWrite write;
+        if (!parseOne(text, write, err)) return false;
+        writes.push_back(write);
+        skip(text, separators);
     }
-    flush();
-    if (pieces.empty()) { err = "empty code"; return false; }
-    if (pieces.size() > 256) { err = "more than 256 writes"; return false; }
-    for (const std::string& p : pieces) {
-        CheatWrite w;
-        std::string e;
-        if (!parseOne(p, w, e)) { err = "\"" + p + "\": " + e; out.clear(); return false; }
-        out.push_back(w);
-    }
+    if (writes.empty()) { err = "empty code"; return false; }
+    out = std::move(writes);
     return true;
 }
 

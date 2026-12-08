@@ -1,42 +1,44 @@
 # Community 353
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setAutoStart()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **testSsiErrors()** (24 connections) — `tests/dsp56001_logic.cpp`
+- **testSsiPccAndClock()** (22 connections) — `tests/dsp56001_logic.cpp`
+- **.serialize()** (11 connections) — `src/io/Dsp56001.hpp`
+- **.consumed()** (10 connections) — `src/core/StateArchive.hpp`
+- **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
+- **.ssiTxFrameSync()** (7 connections) — `src/io/Dsp56001.hpp`
+- **.ssiReceive()** (6 connections) — `src/io/Dsp56001.hpp`
+- **.ssiRxFrameSync()** (6 connections) — `src/io/Dsp56001.hpp`
+- **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 17](Community_17.md) (4 shared connections)
-- [Community 111](Community_111.md) (3 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 104](Community_104.md) (2 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 163](Community_163.md) (31 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 101](Community_101.md) (7 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
+- [Community 298](Community_298.md) (5 shared connections)
+- [Community 289](Community_289.md) (4 shared connections)
+- [Community 596](Community_596.md) (4 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/core/StateArchive.hpp`
+- `src/io/Dsp56001.hpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (52%)
-- INFERRED: 12 (48%)
+- EXTRACTED: 33 (38%)
+- INFERRED: 53 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 49
 
-> 53 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -29,20 +29,19 @@
 - **rom_is_free()** (3 connections) — `tools/run_etalons.py`
 - **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
 - **run_selftest()** (3 connections) — `tools/run_etalons.py`
-- *... and 28 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
 - [Community 226](Community_226.md) (10 shared connections)
 - [Community 299](Community_299.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
 - [Community 186](Community_186.md) (2 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 607](Community_607.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 110 (95%)
-- INFERRED: 6 (5%)
+- EXTRACTED: 110 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

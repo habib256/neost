@@ -1,49 +1,55 @@
 # Community 415
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::supported()** (5 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **.mount()** (15 connections) — `src/io/FalconIde.hpp`
+- **.changeCdRom()** (13 connections) — `src/io/FalconIde.hpp`
+- **.updateIntrq()** (12 connections) — `src/io/FalconIde.hpp`
+- **cycles()** (11 connections) — `src/io/FalconIde.cpp`
+- **.powerOnUnit()** (10 connections) — `src/io/FalconIde.hpp`
+- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
+- **.mountCdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.setResetLine()** (8 connections) — `src/io/FalconIde.hpp`
+- **.startCommand()** (8 connections) — `src/io/FalconIde.hpp`
+- **.writeCycle()** (8 connections) — `src/io/FalconIde.hpp`
+- **.abort()** (7 connections) — `src/io/FalconIde.hpp`
+- **.reschedule()** (7 connections) — `src/io/FalconIde.hpp`
+- **.powerOnResetUs()** (5 connections) — `src/io/FalconIde.hpp`
+- **.startPacketCommand()** (5 connections) — `src/io/FalconIde.hpp`
+- **FalconIde::powerOn()** (5 connections) — `src/io/FalconIde.cpp`
+- **FalconIde::unmountAll()** (5 connections) — `src/io/FalconIde.cpp`
 - **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **string** (3 connections)
+- **.beginSrst()** (2 connections) — `src/io/FalconIde.hpp`
 - **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 59](Community_59.md) (8 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 658](Community_658.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 656](Community_656.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
+- [Community 64](Community_64.md) (27 shared connections)
+- [Community 85](Community_85.md) (16 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 571](Community_571.md) (3 shared connections)
+- [Community 59](Community_59.md) (3 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 503](Community_503.md) (2 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
 
 ## Source Files
 
 - `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/io/FalconIde.cpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 53 (48%)
+- INFERRED: 58 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

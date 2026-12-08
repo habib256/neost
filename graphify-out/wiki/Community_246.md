@@ -1,6 +1,6 @@
 # Community 246
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
 - **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
 - **string** (2 connections)
-- **pair** (2 connections)
 - **SectorReader** (2 connections) — `src/io/FloppyCatalog.hpp`
 - **2026-11-25 — Libretro : campagne de compatibilité, autorun et machine automatique revus** (2 connections) — `CHANGELOG.md`
 - **vector** (1 connections)
@@ -33,12 +32,12 @@
 ## Relationships
 
 - [Community 442](Community_442.md) (4 shared connections)
+- [Community 328](Community_328.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
 - [Community 350](Community_350.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 425](Community_425.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -49,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 47 (96%)
+- EXTRACTED: 46 (96%)
 - INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
