@@ -1,30 +1,34 @@
 # Community 482
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::lastFault()** (3 connections) — `src/core/Cpu68k.cpp`
-- **addr** (1 connections) — `src/core/Cpu68k.hpp`
-- **pc** (1 connections) — `src/core/Cpu68k.hpp`
-- **valid** (1 connections) — `src/core/Cpu68k.hpp`
-- **vector** (1 connections) — `src/core/Cpu68k.hpp`
-- **write** (1 connections) — `src/core/Cpu68k.hpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- **present** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 168](Community_168.md) (9 shared connections)
+- [Community 117](Community_117.md) (7 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (76%)
+- INFERRED: 8 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

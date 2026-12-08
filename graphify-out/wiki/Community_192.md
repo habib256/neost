@@ -6,7 +6,7 @@
 
 - **EventRig** (13 connections) — `tests/fdc_timing_logic.cpp`
 - **CpuRig** (13 connections) — `tests/fdc_timing_logic.cpp`
-- **.CpuRig()** (4 connections) — `tests/fdc_timing_logic.cpp`
+- **.execute()** (5 connections) — `tests/fdc_timing_logic.cpp`
 - **Bus** (2 connections)
 - **Fdc** (2 connections)
 - **Mfp** (2 connections)
@@ -28,10 +28,10 @@
 ## Relationships
 
 - [Community 553](Community_553.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 26 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

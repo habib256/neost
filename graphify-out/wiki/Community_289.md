@@ -1,6 +1,6 @@
 # Community 289
 
-> 38 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **Mem** (7 connections) — `tools/dsp_lockstep/snap.hpp`
 - **Diff** (7 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **Options** (7 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **.hostRead8()** (5 connections) — `src/io/Dsp56001.hpp`
 - **neostRead()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
 - **neostReadMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
 - **neostWrite()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
@@ -29,21 +28,19 @@
 - **Snap** (3 connections)
 - **.dsp_core_read_host()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **hatariClass()** (2 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- *... and 13 more nodes in this community*
+- **string** (2 connections)
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 293](Community_293.md) (14 shared connections)
-- [Community 163](Community_163.md) (11 shared connections)
-- [Community 77](Community_77.md) (7 shared connections)
+- [Community 293](Community_293.md) (15 shared connections)
+- [Community 163](Community_163.md) (9 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 77](Community_77.md) (6 shared connections)
 - [Community 31](Community_31.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
 - [Community 298](Community_298.md) (3 shared connections)
-- [Community 133](Community_133.md) (3 shared connections)
 - [Community 97](Community_97.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
 - [Community 437](Community_437.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 69 (64%)
-- INFERRED: 38 (36%)
+- EXTRACTED: 67 (65%)
+- INFERRED: 36 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

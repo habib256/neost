@@ -1,13 +1,13 @@
 # Community 173
 
-> 34 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **ImGuiProbe.cpp** (15 connections) — `src/gui/ImGuiProbe.cpp`
 - **Item** (12 connections) — `src/gui/ImGuiProbe.hpp`
 - **cstdarg** (9 connections)
-- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **ImGuiProbe.hpp** (6 connections) — `src/gui/ImGuiProbe.hpp`
 - **ImGuiTestEngineHook_ItemAdd()** (5 connections) — `src/gui/ImGuiProbe.cpp`
 - **ImGuiContext** (5 connections)
 - **find()** (4 connections) — `src/gui/ImGuiProbe.cpp`
@@ -16,8 +16,6 @@
 - **items()** (3 connections) — `src/gui/ImGuiProbe.cpp`
 - **onNewFrame()** (3 connections) — `src/gui/ImGuiProbe.cpp`
 - **visibleLabel()** (3 connections) — `src/gui/ImGuiProbe.cpp`
-- **err()** (3 connections) — `src/util/Log.cpp`
-- **verr()** (3 connections) — `src/util/Log.cpp`
 - **ImGuiID** (3 connections)
 - **ImGuiTestEngineHook_Log()** (2 connections) — `src/gui/ImGuiProbe.cpp`
 - **string** (2 connections)
@@ -29,14 +27,16 @@
 - **ImGuiItemStatusFlags** (1 connections)
 - **ImGuiLastItemData** (1 connections)
 - **ImRect** (1 connections)
-- *... and 9 more nodes in this community*
+- **ImGuiID** (1 connections)
+- **ImVec2** (1 connections)
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 - [Community 87](Community_87.md) (1 shared connections)
 - [Community 174](Community_174.md) (1 shared connections)
 - [Community 121](Community_121.md) (1 shared connections)
@@ -48,12 +48,11 @@
 
 - `src/gui/ImGuiProbe.cpp`
 - `src/gui/ImGuiProbe.hpp`
-- `src/util/Log.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 55 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

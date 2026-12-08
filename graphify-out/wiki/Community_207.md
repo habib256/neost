@@ -1,10 +1,10 @@
 # Community 207
 
-> 99 nodes
+> 97 nodes
 
 ## Key Concepts
 
-- **shutil** (90 connections)
+- **argparse** (154 connections)
 - **compare_titles.py** (35 connections) — `tools/compare_titles.py`
 - **check_compare_titles.py** (26 connections) — `tools/check_compare_titles.py`
 - **compare_sound.py** (25 connections) — `tools/compare_sound.py`
@@ -29,22 +29,22 @@
 - **Path** (8 connections)
 - **read_log()** (7 connections) — `tools/midi_compare.py`
 - **parse_mem()** (7 connections) — `tools/title_cmd.py`
-- *... and 74 more nodes in this community*
+- *... and 72 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (42 shared connections)
-- [Community 350](Community_350.md) (25 shared connections)
-- [Community 226](Community_226.md) (17 shared connections)
-- [Community 20](Community_20.md) (13 shared connections)
-- [Community 76](Community_76.md) (11 shared connections)
-- [Community 69](Community_69.md) (9 shared connections)
-- [Community 149](Community_149.md) (6 shared connections)
-- [Community 3](Community_3.md) (5 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 186](Community_186.md) (5 shared connections)
-- [Community 30](Community_30.md) (4 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
+- [Community 471](Community_471.md) (45 shared connections)
+- [Community 186](Community_186.md) (41 shared connections)
+- [Community 350](Community_350.md) (21 shared connections)
+- [Community 69](Community_69.md) (16 shared connections)
+- [Community 204](Community_204.md) (15 shared connections)
+- [Community 20](Community_20.md) (12 shared connections)
+- [Community 149](Community_149.md) (10 shared connections)
+- [Community 62](Community_62.md) (9 shared connections)
+- [Community 46](Community_46.md) (7 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 52](Community_52.md) (6 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
 
 ## Source Files
 
@@ -58,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 370 (97%)
+- EXTRACTED: 431 (97%)
 - INFERRED: 12 (3%)
 - AMBIGUOUS: 0 (0%)
 

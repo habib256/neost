@@ -1,9 +1,10 @@
 # Community 470
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
+- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
 - **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
 - **le16()** (4 connections) — `tests/archive_total_logic.cpp`
 - **le32()** (4 connections) — `tests/archive_total_logic.cpp`
@@ -15,8 +16,10 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
 - [Community 248](Community_248.md) (1 shared connections)
+- [Community 332](Community_332.md) (1 shared connections)
 
 ## Source Files
 
@@ -24,8 +27,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

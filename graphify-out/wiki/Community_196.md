@@ -33,13 +33,14 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
 - [Community 239](Community_239.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 - [Community 406](Community_406.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
 - [Community 373](Community_373.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
+- [Community 332](Community_332.md) (1 shared connections)
 
 ## Source Files
 

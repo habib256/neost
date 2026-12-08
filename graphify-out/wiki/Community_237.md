@@ -1,13 +1,11 @@
 # Community 237
 
-> 23 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (12 connections) — `TODO.md`
 - **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
-- **10. Suites du Falcon expérimental et travaux communs** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
@@ -30,16 +28,12 @@
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 178](Community_178.md) (1 shared connections)
 - [Community 321](Community_321.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 579](Community_579.md) (1 shared connections)
+- [Community 446](Community_446.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (82%)
-- INFERRED: 6 (18%)
+- EXTRACTED: 26 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

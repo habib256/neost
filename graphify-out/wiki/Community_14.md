@@ -1,63 +1,65 @@
 # Community 14
 
-> 159 nodes
+> 201 nodes
 
 ## Key Concepts
 
 - **Bus** (304 connections) — `src/core/Bus.hpp`
-- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
+- **.videl()** (21 connections) — `src/core/Bus.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
 - **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
 - **HeatPause** (5 connections) — `src/core/Bus.hpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
 - **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
 - **.rdDsp()** (5 connections) — `src/core/Bus.hpp`
 - **.rdIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.rdMidi()** (5 connections) — `src/core/Bus.hpp`
 - **.rdScc()** (5 connections) — `src/core/Bus.hpp`
+- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
 - **.wrDsp()** (5 connections) — `src/core/Bus.hpp`
 - **.wrIkbd()** (5 connections) — `src/core/Bus.hpp`
 - **.wrMidi()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
-- **.wrScc()** (5 connections) — `src/core/Bus.hpp`
-- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
-- **.megaSteReset()** (5 connections) — `src/core/Bus.hpp`
-- **HeatHostScope** (4 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheFlush()** (4 connections) — `src/core/Bus.hpp`
-- **.readTtSccDma()** (4 connections) — `src/core/Bus.hpp`
-- **.runTtSccDma()** (4 connections) — `src/core/Bus.hpp`
-- **.syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.hpp`
-- **.writeTtSccDma()** (4 connections) — `src/core/Bus.hpp`
-- **.setStePads()** (4 connections) — `src/core/Machine.hpp`
-- **machineIsMega()** (4 connections) — `src/core/MachineType.hpp`
-- **.megaSteCacheRead()** (3 connections) — `src/core/Bus.hpp`
-- *... and 134 more nodes in this community*
+- *... and 176 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (44 shared connections)
-- [Community 34](Community_34.md) (43 shared connections)
-- [Community 172](Community_172.md) (17 shared connections)
-- [Community 248](Community_248.md) (14 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 91](Community_91.md) (6 shared connections)
+- [Community 553](Community_553.md) (56 shared connections)
+- [Community 34](Community_34.md) (52 shared connections)
+- [Community 175](Community_175.md) (18 shared connections)
+- [Community 230](Community_230.md) (15 shared connections)
+- [Community 248](Community_248.md) (9 shared connections)
+- [Community 292](Community_292.md) (8 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 496](Community_496.md) (7 shared connections)
 - [Community 153](Community_153.md) (6 shared connections)
-- [Community 158](Community_158.md) (6 shared connections)
-- [Community 127](Community_127.md) (5 shared connections)
+- [Community 189](Community_189.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
 - [Community 37](Community_37.md) (5 shared connections)
-- [Community 155](Community_155.md) (5 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `DEV.md`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 354 (81%)
-- INFERRED: 83 (19%)
+- EXTRACTED: 413 (76%)
+- INFERRED: 132 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

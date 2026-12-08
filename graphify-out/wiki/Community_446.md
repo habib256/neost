@@ -1,42 +1,46 @@
 # Community 446
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
-- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
-- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
-- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
-- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
-- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
-- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
+- **string** (4 connections)
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **size_t** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 194](Community_194.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/core/Cpu68k.hpp`
+- `CHANGELOG.md`
+- `TODO.md`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (75%)
-- INFERRED: 7 (25%)
+- EXTRACTED: 20 (62%)
+- INFERRED: 12 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

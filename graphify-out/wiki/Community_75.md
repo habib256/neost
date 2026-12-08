@@ -1,6 +1,6 @@
 # Community 75
 
-> 34 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -24,26 +24,29 @@
 - **stripTrailingSep()** (4 connections) — `src/util/HostPath.cpp`
 - **string** (4 connections)
 - **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **A36 — `neost.cfg` sait où il habite, y compris installé dans `/usr` (2026-08-28)** (3 connections) — `CHANGELOG.md`
 - **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
 - **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
 - **direct** (2 connections)
 - **function** (1 connections)
-- **string** (1 connections)
-- *... and 9 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (8 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 211](Community_211.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 - [Community 293](Community_293.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/util/ConfigPath.cpp`
 - `src/util/ConfigPath.hpp`
 - `src/util/HostPath.cpp`
@@ -51,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 78 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 79 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

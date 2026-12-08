@@ -1,6 +1,6 @@
 # Community 244
 
-> 28 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -24,12 +24,12 @@
 - **pair()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **parse()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **.setUpClass()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_irq_while_busy_rejected_even_with_valid_counts_and_durations()** (2 connections) — `tools/test_timing_oracle.py`
 - **near()** (1 connections) — `tools/run_heatmap_gestures.py`
 - **near()** (1 connections) — `tools/run_heatmap_gestures.py`
 - **menu()** (1 connections) — `tools/run_heatmap_gestures.py`
 - **submenu()** (1 connections) — `tools/run_heatmap_gestures.py`
-- **.test_iack_idle_keeps_cpu_clock_domain()** (1 connections) — `tools/test_timing_oracle.py`
-- *... and 3 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
@@ -37,8 +37,8 @@
 - [Community 350](Community_350.md) (2 shared connections)
 - [Community 69](Community_69.md) (2 shared connections)
 - [Community 20](Community_20.md) (2 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 54 (98%)
+- EXTRACTED: 55 (98%)
 - INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
