@@ -1,41 +1,41 @@
 # Community 247
 
-> 17 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **deque** (1 connections)
-- **vector** (1 connections)
-- **unordered_set** (1 connections)
-- **File** (1 connections)
-- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
-- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **known** (1 connections) — `src/io/GemdosContent.hpp`
-- **last** (1 connections) — `src/io/GemdosContent.hpp`
-- **meta** (1 connections) — `src/io/GemdosContent.hpp`
-- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
-- **order** (1 connections) — `src/io/GemdosContent.hpp`
-- **seen** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
-- **sum** (1 connections) — `src/io/GemdosContent.hpp`
-- **used** (1 connections) — `src/io/GemdosContent.hpp`
+- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
+- **array** (2 connections)
+- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
+- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
+- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
+- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
+- **icr** (1 connections) — `src/io/Ncr5380.hpp`
+- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
+- **input** (1 connections) — `src/io/Ncr5380.hpp`
+- **irq** (1 connections) — `src/io/Ncr5380.hpp`
+- **mode** (1 connections) — `src/io/Ncr5380.hpp`
+- **offset** (1 connections) — `src/io/Ncr5380.hpp`
+- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
+- **output** (1 connections) — `src/io/Ncr5380.hpp`
+- **phase** (1 connections) — `src/io/Ncr5380.hpp`
+- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
+- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
+- **target** (1 connections) — `src/io/Ncr5380.hpp`
+- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 299](Community_299.md) (2 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

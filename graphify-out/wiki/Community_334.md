@@ -4,34 +4,36 @@
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.due()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.run()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **Mfp** (1 connections)
-- **MidiAcia** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **live** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **midi** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **sourceAvailable** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
+- **c** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **m** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **n** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **s** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **t0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **t1** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **v** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **x** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **z** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/midi_irq_timing_logic.cpp`
+- `extern/moira/Moira/MoiraDasm_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

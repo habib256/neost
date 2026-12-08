@@ -1,38 +1,63 @@
 # Community 34
 
-> 8 nodes
+> 69 nodes
 
 ## Key Concepts
 
-- **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::fifoRefill()** (9 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
-- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::startNewFrame()** (3 connections) — `src/core/DmaSound.cpp`
-- **Interruptions et horloge** (3 connections) — `docs/TT_BRINGUP.md`
-- **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
-- **Stimuli de mesure pour vidéo, DMA et interruptions** (1 connections) — `docs/TT_BRINGUP.md`
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **P** (18 connections) — `tools/make_stcpu_rom.py`
+- **run_stcpu_raster.py** (15 connections) — `tools/run_stcpu_raster.py`
+- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
+- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
+- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
+- **main()** (9 connections) — `tools/run_stcpu_bench.py`
+- **build_stcpu_bench.py** (9 connections) — `tools/build_stcpu_bench.py`
+- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
+- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
+- **appimage_ls.py** (8 connections) — `tools/appimage_ls.py`
+- **build()** (7 connections) — `tools/make_stcpu_raster.py`
+- **one()** (7 connections) — `tools/run_stcpu_raster.py`
+- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
+- **names_of()** (6 connections) — `tools/appimage_ls.py`
+- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **check_dma_sound()** (6 connections) — `tools/run_stcpu_bench.py`
+- **main()** (6 connections) — `tools/run_stcpu_raster.py`
+- **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
+- **metadata()** (5 connections) — `tools/appimage_ls.py`
+- **build()** (5 connections) — `tools/build_stcpu_bench.py`
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
+- **build()** (5 connections) — `tools/make_stcpu_rom.py`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (6 shared connections)
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 286](Community_286.md) (1 shared connections)
+- [Community 20](Community_20.md) (20 shared connections)
+- [Community 186](Community_186.md) (16 shared connections)
+- [Community 3](Community_3.md) (16 shared connections)
+- [Community 26](Community_26.md) (8 shared connections)
+- [Community 195](Community_195.md) (8 shared connections)
+- [Community 288](Community_288.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/TT_BRINGUP.md`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `tools/appimage_ls.py`
+- `tools/build_stcpu_bench.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_stcpu_raster.py`
+- `tools/make_stcpu_rom.py`
+- `tools/make_stcpu_snd.py`
+- `tools/run_gstmcu_bench.py`
+- `tools/run_stcpu_bench.py`
+- `tools/run_stcpu_raster.py`
+- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (62%)
-- INFERRED: 13 (38%)
+- EXTRACTED: 187 (98%)
+- INFERRED: 4 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

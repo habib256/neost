@@ -1,34 +1,34 @@
 # Community 413
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
-- **raw()** (3 connections) — `tools/make_selftest_cart.py`
-- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
-- **main()** (3 connections) — `tools/make_selftest_cart.py`
-- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
-- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
-- **br()** (1 connections) — `tools/make_selftest_cart.py`
-- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
-- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
+- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
+- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
+- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
+- **addr** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **what** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_selftest_cart.py`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

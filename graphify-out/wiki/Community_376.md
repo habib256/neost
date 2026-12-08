@@ -23,12 +23,12 @@
 - **le32()** (4 connections) — `src/util/Archive.cpp`
 - **safeMemberPath()** (4 connections) — `src/util/Archive.cpp`
 - **szError()** (4 connections) — `src/util/Archive.cpp`
+- **stb_image** (4 connections)
 - **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
 - **is7z()** (3 connections) — `src/util/Archive.cpp`
 - **isZip()** (3 connections) — `src/util/Archive.cpp`
 - **size_t** (3 connections)
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- **.SevenZip()** (2 connections) — `src/util/Archive.cpp`
 - *... and 18 more nodes in this community*
 
 ## Relationships
@@ -36,28 +36,29 @@
 - [Community 228](Community_228.md) (5 shared connections)
 - [Community 538](Community_538.md) (5 shared connections)
 - [Community 70](Community_70.md) (4 shared connections)
-- [Community 122](Community_122.md) (4 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 122](Community_122.md) (2 shared connections)
 - [Community 39](Community_39.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 531](Community_531.md) (1 shared connections)
 
 ## Source Files
 
 - `DEV.md`
 - `extern/lzma/7zStream.c`
 - `extern/lzma/7zTypes.h`
+- `src/gui/StbImage.cpp`
 - `src/util/Archive.cpp`
 - `src/util/Archive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (85%)
-- INFERRED: 18 (15%)
+- EXTRACTED: 108 (87%)
+- INFERRED: 16 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,28 @@
 # Community 508
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
-- **focus** (1 connections) — `src/core/HeatMapView.hpp`
-- **moved** (1 connections) — `src/core/HeatMapView.hpp`
-- **row** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **tick** (1 connections) — `src/core/HeatMapView.hpp`
-- **y** (1 connections) — `src/core/HeatMapView.hpp`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
 
 ## Relationships
 
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (50%)
+- INFERRED: 3 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

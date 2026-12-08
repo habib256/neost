@@ -1,45 +1,48 @@
 # Community 287
 
-> 20 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
-- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
-- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
+- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
+- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
+- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
+- **Un réglage de sensibilité pour la souris émulée (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **size_t** (2 connections)
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 52](Community_52.md) (13 shared connections)
+- [Community 7](Community_7.md) (13 shared connections)
+- [Community 166](Community_166.md) (8 shared connections)
+- [Community 213](Community_213.md) (2 shared connections)
+- [Community 262](Community_262.md) (2 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `CHANGELOG.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 43 (64%)
+- INFERRED: 24 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

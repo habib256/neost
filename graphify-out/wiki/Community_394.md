@@ -1,39 +1,31 @@
 # Community 394
 
-> 14 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_irq_logic.cpp`
+- **Rig** (9 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **live** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **scheduler** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **sound** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
 
 ## Relationships
 
-- [Community 631](Community_631.md) (7 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_irq_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (75%)
-- INFERRED: 9 (25%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

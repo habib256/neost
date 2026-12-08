@@ -1,29 +1,25 @@
 # Community 533
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
-- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
-- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
-- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
+- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

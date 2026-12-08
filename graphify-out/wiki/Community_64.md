@@ -1,61 +1,62 @@
 # Community 64
 
-> 61 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **GemdosHd.cpp** (111 connections) — `src/io/GemdosHd.cpp`
-- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
-- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
-- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
-- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
-- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
-- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
-- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- *... and 36 more nodes in this community*
+- **Core** (42 connections) — `tools/libretro_frontend.py`
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
+- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
+- **sandbox()** (12 connections) — `tools/run_libretro.py`
+- **.load()** (11 connections) — `tools/libretro_frontend.py`
+- **.run()** (11 connections) — `tools/libretro_frontend.py`
+- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
+- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
+- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
+- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
+- **.close()** (7 connections) — `tools/libretro_frontend.py`
+- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
+- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
+- **child()** (6 connections) — `tools/libretro_fuzz.py`
+- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
+- **.ram()** (4 connections) — `tools/libretro_frontend.py`
+- **drvmap()** (4 connections) — `tools/run_libretro.py`
+- **.key()** (3 connections) — `tools/libretro_frontend.py`
+- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
+- **.tap()** (3 connections) — `tools/libretro_frontend.py`
+- **.touch()** (3 connections) — `tools/libretro_frontend.py`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (45 shared connections)
-- [Community 111](Community_111.md) (33 shared connections)
-- [Community 230](Community_230.md) (9 shared connections)
-- [Community 482](Community_482.md) (9 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 353](Community_353.md) (5 shared connections)
-- [Community 400](Community_400.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 646](Community_646.md) (26 shared connections)
+- [Community 139](Community_139.md) (8 shared connections)
+- [Community 80](Community_80.md) (7 shared connections)
+- [Community 186](Community_186.md) (6 shared connections)
+- [Community 76](Community_76.md) (5 shared connections)
+- [Community 116](Community_116.md) (5 shared connections)
+- [Community 234](Community_234.md) (3 shared connections)
+- [Community 481](Community_481.md) (2 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_fuzz.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 188 (79%)
-- INFERRED: 50 (21%)
+- EXTRACTED: 120 (73%)
+- INFERRED: 44 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

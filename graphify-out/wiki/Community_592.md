@@ -1,28 +1,24 @@
 # Community 592
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **MapKey** (7 connections) — `src/core/HeatMapView.hpp`
-- **Clear** (1 connections) — `src/core/HeatMapView.hpp`
-- **GoTo** (1 connections) — `src/core/HeatMapView.hpp`
-- **None** (1 connections) — `src/core/HeatMapView.hpp`
-- **ZoomIn** (1 connections) — `src/core/HeatMapView.hpp`
-- **ZoomOut** (1 connections) — `src/core/HeatMapView.hpp`
+- **retro_vfs_interface_info** (3 connections) — `src/libretro/libretro.h`
+- **iface** (1 connections) — `src/libretro/libretro.h`
+- **required_interface_version** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

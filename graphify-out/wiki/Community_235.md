@@ -1,40 +1,45 @@
 # Community 235
 
-> 12 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **CellRange** (13 connections) — `src/core/HeatMapView.hpp`
-- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
-- **RangeSummary** (7 connections) — `src/core/HeatMapView.hpp`
-- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **valid** (1 connections) — `src/core/HeatMapView.hpp`
-- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **counts** (1 connections) — `src/core/HeatMapView.hpp`
-- **touched** (1 connections) — `src/core/HeatMapView.hpp`
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.ack()** (3 connections) — `tests/fdc_acsi_logic.cpp`
+- **.advance()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.start()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.irq()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_acsi_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **live** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_acsi_logic.cpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (3 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `tests/fdc_acsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

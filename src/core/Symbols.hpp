@@ -34,7 +34,8 @@ public:
     bool lookup(const std::string& name, uint32_t& outAddr) const;
 
     // Nom pour une adresse : symbole EXACT, sinon le plus proche STRICTEMENT ≤ addr
-    // (avec *outOffset = addr - sym.addr). Chaîne vide si aucun symbole ≤ addr.
+    // (avec *outOffset = addr - sym.addr). Le premier alias déclaré est affiché.
+    // Chaîne vide si aucun symbole ≤ addr.
     std::string nameFor(uint32_t addr, uint32_t* outOffset = nullptr) const;
 
     void   clear();

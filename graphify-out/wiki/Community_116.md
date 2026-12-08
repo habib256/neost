@@ -1,62 +1,54 @@
 # Community 116
 
-> 25 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
-- **.modeMono()** (4 connections) — `src/core/Crossbar.hpp`
-- **10. Suites du Falcon expérimental et travaux communs** (4 connections) — `TODO.md`
-- **.playPull()** (3 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::codecReset()** (3 connections) — `src/core/Crossbar.cpp`
-- **.codecReset()** (2 connections) — `src/core/Crossbar.hpp`
-- **.ssiPlayRequestHeld()** (2 connections) — `src/io/Dsp56001.hpp`
-- **.recTracks()** (2 connections) — `src/core/Crossbar.hpp`
-- **readByte** (2 connections) — `src/core/Crossbar.hpp`
-- **writeByte** (2 connections) — `src/core/Crossbar.hpp`
+- **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
+- **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
+- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
+- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
+- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
+- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
+- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
+- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
+- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
+- **alloc()** (2 connections) — `tools/run_libretro.py`
+- **fat()** (2 connections) — `tools/run_libretro.py`
+- **swap_pairs()** (2 connections) — `tools/run_libretro.py`
+- **copy_of()** (1 connections) — `tools/run_libretro.py`
+- **disk_copy()** (1 connections) — `tools/run_libretro.py`
+- **install()** (1 connections) — `tools/run_libretro.py`
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **disk_copy()** (1 connections) — `tools/run_libretro.py`
+- **entry()** (1 connections) — `tools/run_libretro.py`
+- **Volume FAT12 de 720 Kio ou 1 440 Kio, NON amorçable. `files` = {"NOM.EXT" ou…** (1 connections) — `tools/run_libretro.py`
+- **Image de disque dur (.hd) : montée en ACSI 0, EmuTOS lit sa partition et lance…** (1 connections) — `tools/run_libretro.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (23 shared connections)
-- [Community 133](Community_133.md) (22 shared connections)
-- [Community 371](Community_371.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 448](Community_448.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 317](Community_317.md) (1 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 218](Community_218.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 646](Community_646.md) (34 shared connections)
+- [Community 64](Community_64.md) (5 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 253](Community_253.md) (2 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `CHANGELOG.md`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (46%)
-- INFERRED: 53 (54%)
+- EXTRACTED: 86 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

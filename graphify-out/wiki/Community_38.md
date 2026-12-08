@@ -1,66 +1,69 @@
 # Community 38
 
-> 59 nodes
+> 70 nodes
 
 ## Key Concepts
 
-- **selftest_logic.cpp** (120 connections) — `tests/selftest_logic.cpp`
-- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
-- **checkBool()** (50 connections) — `tests/selftest_logic.cpp`
-- **.run()** (33 connections) — `src/core/Cpu68k.hpp`
-- **checkStr()** (25 connections) — `tests/selftest_logic.cpp`
-- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
-- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
-- **checkInt()** (20 connections) — `tests/selftest_logic.cpp`
-- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
-- **testFalcon040Profile()** (19 connections) — `tests/selftest_logic.cpp`
-- **.read32()** (17 connections) — `src/core/Bus.hpp`
-- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
-- **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
-- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
-- **.setBreakpoint()** (10 connections) — `src/core/Cpu68k.hpp`
-- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
-- **testTtCiin()** (10 connections) — `tests/tt_ciin_logic.cpp`
-- **testArchives()** (7 connections) — `tests/selftest_logic.cpp`
-- **testPsgOddWrite()** (6 connections) — `tests/psg_odd_write_logic.cpp`
-- **testArchiveDisks()** (6 connections) — `tests/selftest_logic.cpp`
-- **testBitmapView()** (6 connections) — `tests/selftest_logic.cpp`
-- **testBlitterTruthTable()** (6 connections) — `tests/selftest_logic.cpp`
-- **testChannelMask()** (6 connections) — `tests/selftest_logic.cpp`
-- *... and 34 more nodes in this community*
+- **La carte, point par point** (22 connections) — `docs/LIBRETRO.md`
+- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
+- **FramingLatch** (14 connections) — `src/core/Framing.hpp`
+- **retro_serialize()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
+- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
+- **Règles de l'adaptateur** (10 connections) — `docs/LIBRETRO.md`
+- **.loadTos()** (9 connections) — `src/core/Bus.hpp`
+- **.armAudioClocks()** (9 connections) — `src/core/Machine.hpp`
+- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
+- **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
+- **Mesures : coût d'un état face à une trame** (7 connections) — `docs/LIBRETRO.md`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
+- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
+- **.loadTos()** (6 connections) — `src/core/Machine.hpp`
+- **setSink()** (6 connections) — `src/util/Log.cpp`
+- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
+- **Change** (4 connections) — `src/core/Pacing.hpp`
+- **put32le()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Principe** (4 connections) — `docs/LIBRETRO.md`
+- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 653](Community_653.md) (60 shared connections)
-- [Community 550](Community_550.md) (27 shared connections)
-- [Community 230](Community_230.md) (22 shared connections)
-- [Community 10](Community_10.md) (22 shared connections)
-- [Community 27](Community_27.md) (19 shared connections)
-- [Community 553](Community_553.md) (19 shared connections)
-- [Community 14](Community_14.md) (18 shared connections)
-- [Community 248](Community_248.md) (13 shared connections)
-- [Community 373](Community_373.md) (13 shared connections)
-- [Community 178](Community_178.md) (11 shared connections)
-- [Community 175](Community_175.md) (8 shared connections)
-- [Community 87](Community_87.md) (7 shared connections)
+- [Community 496](Community_496.md) (21 shared connections)
+- [Community 175](Community_175.md) (7 shared connections)
+- [Community 100](Community_100.md) (6 shared connections)
+- [Community 174](Community_174.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 253](Community_253.md) (5 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 304](Community_304.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/IMPLEMENTED.md`
+- `docs/LIBRETRO.md`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/gui/StKeysSymbolic.cpp`
-- `tests/psg_odd_write_logic.cpp`
-- `tests/selftest_logic.cpp`
-- `tests/tt_ciin_logic.cpp`
+- `src/core/Framing.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Pacing.hpp`
+- `src/io/StePads.hpp`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 300 (57%)
-- INFERRED: 227 (43%)
+- EXTRACTED: 102 (53%)
+- INFERRED: 92 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

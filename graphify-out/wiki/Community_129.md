@@ -1,62 +1,44 @@
 # Community 129
 
-> 36 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
-- **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
-- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
-- **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
-- **vector** (7 connections)
-- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
-- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
-- **InBuffer** (5 connections) — `src/audio/MidiInHost.cpp`
-- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
-- **displayName()** (5 connections) — `src/audio/MidiInHost.cpp`
-- **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
-- **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **size_t** (4 connections)
-- **Device** (4 connections)
-- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **.portAvailable()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
-- **string** (3 connections)
-- **asoundlib** (3 connections)
-- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
-- **.readerLoop()** (2 connections) — `src/audio/MidiInHost.hpp`
-- **.sortDevices()** (2 connections) — `src/audio/MidiInHost.hpp`
-- *... and 11 more nodes in this community*
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 220](Community_220.md) (17 shared connections)
-- [Community 42](Community_42.md) (7 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 291](Community_291.md) (3 shared connections)
-- [Community 300](Community_300.md) (3 shared connections)
-- [Community 482](Community_482.md) (3 shared connections)
-- [Community 184](Community_184.md) (2 shared connections)
-- [Community 126](Community_126.md) (2 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/MidiInHost.cpp`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiOutHost.hpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (82%)
-- INFERRED: 20 (18%)
+- EXTRACTED: 29 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

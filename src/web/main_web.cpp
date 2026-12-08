@@ -82,13 +82,8 @@ uint32_t g_audioUnderruns = 0;     // signalés par la page (diagnostic)
 // partagé core/Framing), buffer entier dès qu'une démo ouvre les bordures.
 bool   g_fullscreen = false;
 
-// Zoom adaptatif : cadrer sur la ZONE ACTIVE plutôt que sur le buffer entier.
-// ACTIF PAR DÉFAUT, y compris en fenêtré — sans lui la page s'ouvre sur un cadre
-// bordé de noir, alors que la région de contenu est calculée à chaque trame de
-// toute façon (cf. stContentRegion plus bas) et qu'une démo qui ouvre les
-// bordures élargit le cadre toute seule. C'était auparavant lié au plein écran :
-// une seule variable portait DEUX rôles — le cadrage, et « qui possède la taille
-// du canvas » (en plein écran c'est Emscripten). Les deux sont maintenant séparés.
+// Zoom adaptatif : cadrer sur la ZONE ACTIVE, y compris en fenêtré par défaut.
+// Le cadrage évolue aussi quand une démo ouvre les bordures.
 bool   g_autoZoom = true;
 
 // --- État souris -------------------------------------------------------------
@@ -243,51 +238,29 @@ void uploadFrame(const uint32_t* px, int w, int h) {
     }
 }
 
-// Taille INTRINSÈQUE du canvas : c'est elle qui fixe le RATIO — la page met
-// `width:100%; height:auto` en fenêtré et `object-fit:contain` en plein écran.
-// Elle suit donc ce qu'on DESSINE (la VUE), pas la résolution du Shifter : le
-// buffer entier en fenêtré, la seule région de contenu en plein écran adaptatif.
-// Sans ça, une trame overscan 416×276 (affichage correct 832×552, ratio 1.507)
-// était étirée de 6 % dans le cadre 1.6 initial — et le recadrage plein écran
-// serait pareillement déformé si le canvas gardait le ratio du cadre complet.
-void syncCanvasSize(int viewW, int viewH) {
-    int dw = 0, dh = 0;
-    displaySize(viewW, viewH, dw, dh);
-    // Comparer à la taille RÉELLE du canvas, pas à la dernière posée : à la
-    // sortie du plein écran, le port GLFW d'Emscripten laisse le canvas à la
-    // taille de l'ÉCRAN — un cache « dernière valeur » croirait n'avoir rien à
-    // faire et la page garderait un ratio faux.
+// La surface WebGL suit la vue, y compris en plein écran. Le CSS conserve son
+// ratio et l'ajuste à l'espace disponible. Passer par GLFW en plein écran
+// déclencherait sa propre gestion du redimensionnement à la taille de l'écran.
+bool syncCanvasSize(int width, int height) {
+    constexpr const char* canvas = "#canvas";
     int cw = 0, ch = 0;
-    glfwGetWindowSize(g_window, &cw, &ch);
-    if (cw == dw && ch == dh) return;
-    glfwSetWindowSize(g_window, dw, dh);   // port GLFW Emscripten → taille du canvas
-    std::fprintf(stderr, "[web] view %dx%d → canvas %dx%d\n", viewW, viewH, dw, dh);
+    if (emscripten_get_canvas_element_size(canvas, &cw, &ch) != EMSCRIPTEN_RESULT_SUCCESS)
+        return false;
+    if (cw == width && ch == height) return true;
+    if (emscripten_set_canvas_element_size(canvas, width, height) != EMSCRIPTEN_RESULT_SUCCESS)
+        return false;
+    std::fprintf(stderr, "[web] canvas %dx%d\n", width, height);
+    return true;
 }
 
-// [u0,v0]–[u1,v1] = portion du buffer ST affichée ; viewAspect = ratio
-// d'AFFICHAGE de cette portion (aspect pixel ST compris).
-//
-// LETTERBOX AU VIEWPORT, et non « le canvas fait déjà le bon ratio » : en plein
-// écran, le port GLFW d'Emscripten redimensionne LUI-MÊME le canvas à la taille
-// de l'écran (mesuré : 640×400 demandés, 800×600 imposés) — dessiner plein cadre
-// y étirerait l'image au ratio de l'écran. On centre donc un viewport au ratio
-// de la vue ; en fenêtré, le canvas suit la vue (syncCanvasSize) et le letterbox
-// est neutre. Même recette que drawStKiosk et que le frontend Android.
-void drawScreen(float u0, float v0, float u1, float v1, float viewAspect) {
-    int fbw = 0, fbh = 0;
-    glfwGetFramebufferSize(g_window, &fbw, &fbh);
-    glViewport(0, 0, fbw, fbh);            // effacement : tout le canvas
+// [u0,v0]–[u1,v1] = portion du buffer ST affichée dans la surface synchronisée.
+void drawScreen(float u0, float v0, float u1, float v1, int width, int height) {
+    glViewport(0, 0, width, height);
     glClearColor(0.10f, 0.10f, 0.12f, 1.f);
     glClear(GL_COLOR_BUFFER_BIT);
     // Programme absent (compilation/link en échec, cf. initGl) : on s'arrête après
     // l'effacement plutôt que d'émettre des appels GL avec des locations à -1.
     if (!g_prog || g_locPos < 0 || g_locUV < 0) return;
-
-    int vpW = fbw, vpH = fbh;
-    const float fbAspect = (fbh > 0) ? float(fbw) / float(fbh) : viewAspect;
-    if (fbAspect > viewAspect) vpW = int(float(fbh) * viewAspect + 0.5f);   // pillarbox
-    else                       vpH = int(float(fbw) / viewAspect + 0.5f);   // letterbox
-    glViewport((fbw - vpW) / 2, (fbh - vpH) / 2, std::max(1, vpW), std::max(1, vpH));
 
     glUseProgram(g_prog);
     glBindBuffer(GL_ARRAY_BUFFER, g_vbo);
@@ -667,13 +640,10 @@ void presentFrame() {
     }
     g_viewW = viewW; g_viewH = viewH;
     if (g_shotPending) deliverScreenshot();
-    // En plein écran, le canvas appartient à Emscripten (taille écran) : le poser
-    // nous-mêmes déclencherait un bras de fer à chaque trame. Le ratio est garanti
-    // par le viewport de drawScreen, pas par le canvas.
-    if (!g_fullscreen) syncCanvasSize(viewW, viewH);
     int dispW = 0, dispH = 0;
     displaySize(viewW, viewH, dispW, dispH);
-    drawScreen(u0, v0, u1, v1, (dispH > 0) ? float(dispW) / float(dispH) : 4.f / 3.f);
+    if (!syncCanvasSize(dispW, dispH)) return;
+    drawScreen(u0, v0, u1, v1, dispW, dispH);
     glfwSwapBuffers(g_window);
 }
 

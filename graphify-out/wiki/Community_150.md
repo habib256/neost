@@ -1,51 +1,56 @@
 # Community 150
 
-> 25 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **DriveSoundMix** (22 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
+- **DriveSoundMix.hpp** (8 connections) — `src/audio/DriveSoundMix.hpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
+- **.load()** (6 connections) — `src/audio/DriveSoundMix.hpp`
+- **.mix()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **string** (2 connections)
+- **size_t** (2 connections)
+- **vector** (2 connections)
+- **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **vector** (1 connections)
+- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorRamp_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 135](Community_135.md) (3 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 291](Community_291.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 482](Community_482.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 50 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

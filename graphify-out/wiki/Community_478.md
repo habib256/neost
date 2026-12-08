@@ -1,33 +1,31 @@
 # Community 478
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
-- **scan()** (6 connections) — `tools/fix_short_reloc.py`
-- **bpb()** (4 connections) — `tools/fix_short_reloc.py`
-- **read_file()** (4 connections) — `tools/fix_short_reloc.py`
-- **next_cluster()** (3 connections) — `tools/fix_short_reloc.py`
-- **entries()** (2 connections) — `tools/fix_short_reloc.py`
-- **main()** (2 connections) — `tools/fix_short_reloc.py`
-- **Taille d'un cluster en octets, début de la racine, entrées de la racine, début…** (1 connections) — `tools/fix_short_reloc.py`
-- **Le contenu suivi jusqu'à size + 4 octets, pour voir ce qui suit la fin du…** (1 connections) — `tools/fix_short_reloc.py`
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 482](Community_482.md) (4 shared connections)
+- [Community 180](Community_180.md) (3 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/fix_short_reloc.py`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (76%)
+- INFERRED: 4 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

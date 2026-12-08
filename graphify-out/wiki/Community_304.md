@@ -1,54 +1,57 @@
 # Community 304
 
-> 17 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **.isWrite()** (4 connections) — `src/io/Acsi.hpp`
-- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
-- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
-- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
-- **Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)** (3 connections) — `docs/HATARI_AUTOMATION.md`
-- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.byteCount()** (2 connections) — `src/io/Acsi.hpp`
-- **.setIcdOk()** (2 connections) — `src/io/Acsi.hpp`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
+- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
+- **.pixels()** (12 connections) — `src/core/Shifter.hpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
+- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
+- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
+- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
+- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
+- **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
+- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **App** (3 connections)
+- **GlScreen** (3 connections)
+- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **Shifter** (1 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 103](Community_103.md) (13 shared connections)
-- [Community 12](Community_12.md) (11 shared connections)
-- [Community 88](Community_88.md) (4 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
-- [Community 622](Community_622.md) (1 shared connections)
+- [Community 5](Community_5.md) (12 shared connections)
+- [Community 314](Community_314.md) (9 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 253](Community_253.md) (2 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 161](Community_161.md) (2 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_AUTOMATION.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/core/Framing.cpp`
+- `src/core/Shifter.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (38%)
-- INFERRED: 38 (62%)
+- EXTRACTED: 45 (51%)
+- INFERRED: 44 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

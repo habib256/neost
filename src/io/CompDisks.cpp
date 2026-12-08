@@ -379,9 +379,12 @@ const CompDiskInfo* CompDiskCatalog::find(const std::string& imagePath) const {
 bool CompDiskCatalog::loadFingerprints(const std::string& path) {
     std::ifstream input(path);
     std::string line;
-    if (!std::getline(input, line) || line != "extension\ttaille\tcrc32\tsource\tnom\tlogiciels") return false;
+    if (!std::getline(input, line)) return false;
+    const std::string header = "extension\ttaille\tcrc32\tsource\tnom\tlogiciels";
+    if (line != header && line != header + '\r') return false;
     decltype(fingerprints_) parsed;
     while (std::getline(input, line)) {
+        if (!line.empty() && line.back() == '\r') line.pop_back();
         std::istringstream row(line);
         std::string extension, size, crc;
         CompDiskInfo info;

@@ -23,8 +23,8 @@ uint32_t be32(const uint8_t* p) {
 void SymbolTable::clear() { syms_.clear(); byName_.clear(); }
 
 void SymbolTable::finalize() {
-    std::sort(syms_.begin(), syms_.end(),
-              [](const Sym& a, const Sym& b) { return a.addr < b.addr; });
+    std::stable_sort(syms_.begin(), syms_.end(),
+                     [](const Sym& a, const Sym& b) { return a.addr < b.addr; });
     byName_.clear();
     for (const auto& s : syms_) byName_.emplace(lower(s.name), s.addr);   // 1er gagne
 }
@@ -52,21 +52,25 @@ bool SymbolTable::load(const std::string& path, uint32_t baseOffset, uint32_t ad
 
 // nm-style : « ADDR [TYPE] NAME ». On lit le 1er token comme adresse hex (accepte le
 // préfixe 0x) et le DERNIER token comme nom (le type au milieu, s'il existe, est ignoré).
-// Lignes vides et commençant par '#'/';' ignorées.
+// Lignes vides ignorées. '#' ou ';' en début de token introduit un commentaire.
 bool SymbolTable::loadSymText(const std::string& path) {
     std::ifstream f(path);
     if (!f) return false;
     std::string line;
     size_t added = 0;
+    bool firstLine = true;
     while (std::getline(f, line)) {
+        if (firstLine && line.compare(0, 3, "\xEF\xBB\xBF") == 0) line.erase(0, 3);
+        firstLine = false;
         // Retire un éventuel '\r' final (fichiers CRLF).
         if (!line.empty() && line.back() == '\r') line.pop_back();
         std::istringstream ss(line);
         std::vector<std::string> tok;
         std::string t;
-        while (ss >> t) tok.push_back(t);
-        if (tok.empty()) continue;
-        if (tok[0][0] == '#' || tok[0][0] == ';') continue;
+        while (ss >> t) {
+            if (t[0] == '#' || t[0] == ';') break;
+            tok.push_back(t);
+        }
         if (tok.size() < 2) continue;                 // besoin adresse + nom
         const char* as = tok[0].c_str();
         if (as[0] == '0' && (as[1] == 'x' || as[1] == 'X')) as += 2;
@@ -190,7 +194,10 @@ std::string SymbolTable::nameFor(uint32_t addr, uint32_t* outOffset) const {
     auto it = std::upper_bound(syms_.begin(), syms_.end(), addr,
                                [](uint32_t a, const Sym& s) { return a < s.addr; });
     if (it == syms_.begin()) return {};               // aucun symbole ≤ addr
-    --it;
+    const uint32_t nearest = (it - 1)->addr;
+    // À adresse égale, le nom déclaré en premier reste celui du désassemblage.
+    it = std::lower_bound(syms_.begin(), it, nearest,
+                          [](const Sym& sym, uint32_t a) { return sym.addr < a; });
     if (outOffset) *outOffset = addr - it->addr;
     return it->name;
 }

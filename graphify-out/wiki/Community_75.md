@@ -1,11 +1,12 @@
 # Community 75
 
-> 34 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **Style** (15 connections) — `src/util/HostPath.hpp`
 - **HostPath.cpp** (15 connections) — `src/util/HostPath.cpp`
+- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
 - **string** (10 connections)
 - **Probe** (9 connections) — `src/util/ConfigPath.hpp`
 - **lexicalAbsolute()** (7 connections) — `src/util/HostPath.cpp`
@@ -28,19 +29,20 @@
 - **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
 - **direct** (2 connections)
 - **function** (1 connections)
-- **string** (1 connections)
-- *... and 9 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (9 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 482](Community_482.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 211](Community_211.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 373](Community_373.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 74 (94%)
+- EXTRACTED: 79 (94%)
 - INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 

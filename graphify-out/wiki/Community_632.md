@@ -9,9 +9,9 @@
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
 - **Démos Falcon et TT (2026-12-04)** (4 connections) — `docs/CASE_STUDIES.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
+- **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
 - **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
 - **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (2 connections) — `CHANGELOG.md`
-- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
@@ -33,16 +33,16 @@
 
 ## Relationships
 
+- [Community 100](Community_100.md) (4 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 - [Community 153](Community_153.md) (1 shared connections)
 - [Community 154](Community_154.md) (1 shared connections)
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (48%)
-- INFERRED: 32 (52%)
+- EXTRACTED: 31 (49%)
+- INFERRED: 32 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

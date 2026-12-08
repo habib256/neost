@@ -1,59 +1,75 @@
 # Community 13
 
-> 86 nodes
+> 202 nodes
 
 ## Key Concepts
 
 - **DmaSound** (158 connections) — `src/core/DmaSound.hpp`
-- **Bus** (3 connections) — `src/core/DmaSound.hpp`
-- **Mfp** (2 connections) — `src/core/DmaSound.hpp`
-- **.DmaSound()** (2 connections) — `src/core/DmaSound.hpp`
-- **.gainLeft()** (1 connections) — `src/core/DmaSound.hpp`
-- **.gainRight()** (1 connections) — `src/core/DmaSound.hpp`
-- **.masterGain()** (1 connections) — `src/core/DmaSound.hpp`
-- **.onFetchEvent()** (1 connections) — `src/core/DmaSound.hpp`
-- **.onMicrowireShift()** (1 connections) — `src/core/DmaSound.hpp`
-- **.onTaiRise()** (1 connections) — `src/core/DmaSound.hpp`
-- **.lmcBass()** (1 connections) — `src/core/DmaSound.hpp`
-- **.lmcTreble()** (1 connections) — `src/core/DmaSound.hpp`
-- **.playing()** (1 connections) — `src/core/DmaSound.hpp`
-- **vector** (1 connections)
-- **aHaveCur_** (1 connections) — `src/core/DmaSound.hpp`
-- **aMode_** (1 connections) — `src/core/DmaSound.hpp`
-- **aPhase_** (1 connections) — `src/core/DmaSound.hpp`
-- **aPlaying_** (1 connections) — `src/core/DmaSound.hpp`
-- **bx1_** (1 connections) — `src/core/DmaSound.hpp`
-- **bx1R_** (1 connections) — `src/core/DmaSound.hpp`
-- **bx2_** (1 connections) — `src/core/DmaSound.hpp`
-- **bx2R_** (1 connections) — `src/core/DmaSound.hpp`
-- **by1_** (1 connections) — `src/core/DmaSound.hpp`
-- **by1R_** (1 connections) — `src/core/DmaSound.hpp`
-- **by2_** (1 connections) — `src/core/DmaSound.hpp`
-- *... and 61 more nodes in this community*
+- **DmaSound.cpp** (51 connections) — `src/core/DmaSound.cpp`
+- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
+- **mixEmulatedFrame()** (20 connections) — `src/core/AudioMix.cpp`
+- **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
+- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
+- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
+- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
+- **.fifoRefill()** (9 connections) — `src/core/DmaSound.hpp`
+- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
+- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (8 connections) — `src/core/DmaSound.hpp`
+- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
+- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
+- **.setScheduler()** (8 connections) — `src/core/DmaSound.hpp`
+- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
+- **.advanceMicrowire()** (7 connections) — `src/core/DmaSound.hpp`
+- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
+- **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
+- **.resbReset()** (7 connections) — `src/core/DmaSound.hpp`
+- *... and 177 more nodes in this community*
 
 ## Relationships
 
-- [Community 158](Community_158.md) (28 shared connections)
-- [Community 82](Community_82.md) (21 shared connections)
-- [Community 401](Community_401.md) (5 shared connections)
-- [Community 34](Community_34.md) (5 shared connections)
-- [Community 389](Community_389.md) (4 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 622](Community_622.md) (1 shared connections)
+- [Community 6](Community_6.md) (24 shared connections)
+- [Community 553](Community_553.md) (15 shared connections)
+- [Community 18](Community_18.md) (11 shared connections)
+- [Community 28](Community_28.md) (11 shared connections)
+- [Community 627](Community_627.md) (8 shared connections)
+- [Community 100](Community_100.md) (8 shared connections)
+- [Community 653](Community_653.md) (7 shared connections)
+- [Community 8](Community_8.md) (6 shared connections)
+- [Community 94](Community_94.md) (6 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/IMPLEMENTED.md`
+- `docs/STCPU_BENCH.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/AudioMix.cpp`
+- `src/core/AudioMix.hpp`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
 - `src/core/DmaSound.hpp`
+- `src/core/YM2149.hpp`
+- `tests/dmasound_mono_logic.cpp`
+- `tests/selftest_logic.cpp`
+- `tests/tt_dmasound_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 151 (94%)
-- INFERRED: 10 (6%)
+- EXTRACTED: 315 (62%)
+- INFERRED: 195 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

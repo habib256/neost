@@ -1,28 +1,34 @@
 # Community 582
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
-- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
+- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (2 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 622](Community_622.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/core/Bus.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/TtRtc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (46%)
+- INFERRED: 7 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---
