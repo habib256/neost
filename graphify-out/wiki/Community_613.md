@@ -4,24 +4,23 @@
 
 ## Key Concepts
 
-- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
-- **move()** (3 connections) — `tools/run_libretro.py`
-- **cursor()** (2 connections) — `tools/run_libretro.py`
-- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
+- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/acsi_large_bounds_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

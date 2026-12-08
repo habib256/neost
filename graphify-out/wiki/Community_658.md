@@ -1,26 +1,26 @@
 # Community 658
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **.traceClockNow()** (2 connections) — `src/core/Cpu68k.hpp`
+- **Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_mmio_decode_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

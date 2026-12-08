@@ -66,7 +66,9 @@ def check_fat12(data: bytes) -> list[str]:
     fat2 = data[(res + spf) * 512: (res + 2 * spf) * 512]
     if fat1 != fat2:
         errs.append("FAT1 et FAT2 divergent")
-    if fat1[0] != 0xF9 or fat1[1] != 0xFF or fat1[2] != 0xFF:
+    if data[0x15] != 0xf9:
+        errs.append("descripteur du média du BPB différent de f9")
+    if fat1[:3] != bytes.fromhex("f9ffff"):
         errs.append(f"début de FAT {fat1[:3].hex()} (attendu f9ffff : média 720 Ko)")
 
     def fat_entry(idx: int) -> int:
@@ -77,32 +79,79 @@ def check_fat12(data: bytes) -> list[str]:
     root = (res + nfat * spf) * 512
     rootsects = (ndir * 32 + 511) // 512
     nclusters = (total - (root // 512 + rootsects)) // spc
-    entries = 0
-    for slot in range(ndir):
-        e = data[root + slot * 32: root + slot * 32 + 32]
-        if e[0] == 0x00:
-            break
-        if e[0] == 0xE5:
-            continue
-        entries += 1
-        name = e[0:11].decode("latin1")
-        if any(c < 0x20 for c in e[0:11]):
-            errs.append(f"entrée racine {slot} : nom non imprimable ({e[0:11].hex()})")
-            continue
-        clus, size = struct.unpack_from("<H", e, 26)[0], struct.unpack_from("<I", e, 28)[0]
-        chain, cur = [], clus
-        while 2 <= cur < 0xFF8 and len(chain) < nclusters + 1:
+    if nclusters <= 0 or ndir == 0 or (nclusters + 1) * 3 // 2 + 2 > len(fat1):
+        return errs + ["géométrie de la FAT ou de la zone de données incohérente"]
+
+    # Microsoft, FAT General Overview of On-Disk Format v1.03, sections
+    # « FAT Data Structure » et « FAT Directory Structure ».
+    owned = set()
+    cluster_bytes = spc * bps
+    data_start = root + rootsects * bps
+
+    def read_chain(first, name):
+        chain = []
+        cur = first
+        while 2 <= cur < nclusters + 2:
+            if cur in owned:
+                errs.append(f"« {name} » : cluster {cur} partagé ou chaîne en boucle")
+                return []
             chain.append(cur)
+            owned.add(cur)
             cur = fat_entry(cur)
-        if cur < 0xFF8:
-            errs.append(f"« {name} » : chaîne FAT non terminée (boucle ?)")
-        if any(c >= nclusters + 2 for c in chain):
-            errs.append(f"« {name} » : cluster hors de la zone de données")
-        want = 1 if e[11] & 0x10 else max(1, (size + spc * 512 - 1) // (spc * 512))
-        if len(chain) != want:
-            errs.append(f"« {name} » : {len(chain)} clusters pour {size} octets (attendu {want})")
-    if entries == 0:
-        errs.append("racine vide (aucune entrée)")
+            if cur >= 0xff8:
+                return chain
+        errs.append(f"« {name} » : numéro de cluster invalide ({cur})")
+        return []
+
+    dirs = [(0, 0, data[root:root + ndir * 32])]
+    while dirs:
+        first, parent, directory = dirs.pop()
+        names = set()
+        for off in range(0, len(directory), 32):
+            e = directory[off:off + 32]
+            raw_name = bytes(e[:11])
+            attr = e[11]
+            clus, size = struct.unpack_from("<HI", e, 26)
+            if first and off < 64:
+                dot, target = (b".", first) if off == 0 else (b"..", parent)
+                if (raw_name != dot.ljust(11) or not attr & 0x10 or
+                        clus != target or size != 0):
+                    errs.append(f"dossier {first} : entrée {dot.decode()} invalide")
+                continue
+            if e[0] == 0:
+                break
+            if e[0] == 0xe5 or attr == 0x0f:
+                continue
+            name = raw_name.decode("latin1")
+            if attr & 0x08:
+                if first or clus or size or attr & 0x10:
+                    errs.append(f"« {name} » : étiquette de volume invalide")
+                continue
+            if raw_name.upper() in names:
+                errs.append(f"« {name} » : nom en double dans le même dossier")
+            names.add(raw_name.upper())
+            if any(c < 0x20 for c in raw_name[1:]) or (e[0] < 0x20 and e[0] != 5):
+                errs.append(f"nom non imprimable ({raw_name.hex()})")
+            if attr & 0x10:
+                if size:
+                    errs.append(f"« {name} » : taille non nulle pour un dossier")
+                chain = read_chain(clus, name)
+                if chain:
+                    blocks = []
+                    for cluster in chain:
+                        start = data_start + (cluster - 2) * cluster_bytes
+                        blocks.append(data[start:start + cluster_bytes])
+                    dirs.append((clus, first, b"".join(blocks)))
+            elif size or clus:
+                chain = read_chain(clus, name)
+                want = (size + cluster_bytes - 1) // cluster_bytes
+                if len(chain) != want:
+                    errs.append(f"« {name} » : {len(chain)} clusters pour {size} octets (attendu {want})")
+        if not first and not names:
+            errs.append("racine vide (aucun fichier ni dossier)")
+    for cluster in range(2, nclusters + 2):
+        if cluster not in owned and fat_entry(cluster) not in (0, 0xff7):
+            errs.append(f"cluster alloué sans propriétaire ({cluster})")
     return errs
 
 

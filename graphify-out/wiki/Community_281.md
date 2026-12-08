@@ -1,63 +1,49 @@
 # Community 281
 
-> 95 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.read8()** (26 connections) — `src/io/Ikbd.hpp`
-- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **Rig** (15 connections) — `tests/ikbd_pause_logic.cpp`
-- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
-- **testIkbdResponses()** (7 connections) — `tests/ikbd_response_logic.cpp`
-- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.data()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
-- **.status()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- *... and 70 more nodes in this community*
+- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
+- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
+- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
+- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
+- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
+- **joyProbe_** (3 connections) — `src/io/Ikbd.hpp`
+- **.liftPause()** (2 connections) — `src/io/Ikbd.hpp`
+- **bcdCheck()** (2 connections) — `src/io/Ikbd.cpp`
+- **ABS** (1 connections) — `src/io/Ikbd.hpp`
+- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
+- **OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **REL** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 627](Community_627.md) (25 shared connections)
-- [Community 553](Community_553.md) (12 shared connections)
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 243](Community_243.md) (9 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 114](Community_114.md) (11 shared connections)
+- [Community 7](Community_7.md) (9 shared connections)
+- [Community 262](Community_262.md) (5 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
 - [Community 334](Community_334.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
-- `tests/ikbd_acia_format_logic.cpp`
-- `tests/ikbd_acia_init_logic.cpp`
-- `tests/ikbd_acia_reset_logic.cpp`
-- `tests/ikbd_cpu_serial_logic.cpp`
-- `tests/ikbd_monitor_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
-- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (73%)
-- INFERRED: 44 (27%)
+- EXTRACTED: 42 (81%)
+- INFERRED: 10 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

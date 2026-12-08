@@ -1,78 +1,78 @@
 # Community 293
 
-> 112 nodes
+> 188 nodes
 
 ## Key Concepts
 
+- **string** (140 connections)
+- **cstdint** (138 connections)
+- **Bus.cpp** (133 connections) — `src/core/Bus.cpp`
+- **Bus.hpp** (105 connections) — `src/core/Bus.hpp`
 - **Machine.hpp** (99 connections) — `src/core/Machine.hpp`
-- **cstring** (99 connections)
 - **filesystem** (84 connections)
+- **main_headless.cpp** (70 connections) — `src/headless/main_headless.cpp`
+- **StateArchive.hpp** (55 connections) — `src/core/StateArchive.hpp`
 - **memory** (55 connections)
 - **fstream** (51 connections)
-- **cmath** (41 connections)
-- **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
+- **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
+- **YM2149.hpp** (47 connections) — `src/core/YM2149.hpp`
+- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
+- **Cpu68k.hpp** (36 connections) — `src/core/Cpu68k.hpp`
+- **functional** (34 connections)
+- **cstddef** (32 connections)
+- **array** (31 connections)
 - **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
-- **chrono** (28 connections)
-- **cctype** (26 connections)
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
-- **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
-- **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
-- **imgui** (19 connections)
-- **iterator** (19 connections)
+- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
+- **Shifter.hpp** (22 connections) — `src/core/Shifter.hpp`
+- **HeatMapWindowState.hpp** (22 connections) — `src/gui/HeatMapWindowState.hpp`
+- **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
+- **GemdosHd.hpp** (19 connections) — `src/io/GemdosHd.hpp`
+- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
 - **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
-- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
-- **AndroidMenu.cpp** (17 connections) — `src/android/AndroidMenu.cpp`
-- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
-- **ChipWindows.cpp** (16 connections) — `src/gui/ChipWindows.cpp`
-- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
-- **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
-- **StScreenView.cpp** (13 connections) — `src/gui/StScreenView.cpp`
-- *... and 87 more nodes in this community*
+- *... and 163 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (164 shared connections)
-- [Community 550](Community_550.md) (154 shared connections)
-- [Community 542](Community_542.md) (24 shared connections)
+- [Community 553](Community_553.md) (258 shared connections)
+- [Community 550](Community_550.md) (199 shared connections)
+- [Community 542](Community_542.md) (67 shared connections)
+- [Community 14](Community_14.md) (55 shared connections)
+- [Community 353](Community_353.md) (30 shared connections)
+- [Community 117](Community_117.md) (30 shared connections)
+- [Community 8](Community_8.md) (29 shared connections)
+- [Community 87](Community_87.md) (22 shared connections)
 - [Community 653](Community_653.md) (22 shared connections)
-- [Community 360](Community_360.md) (14 shared connections)
-- [Community 121](Community_121.md) (13 shared connections)
-- [Community 103](Community_103.md) (13 shared connections)
-- [Community 376](Community_376.md) (12 shared connections)
-- [Community 214](Community_214.md) (12 shared connections)
-- [Community 649](Community_649.md) (12 shared connections)
-- [Community 288](Community_288.md) (11 shared connections)
-- [Community 175](Community_175.md) (11 shared connections)
+- [Community 47](Community_47.md) (21 shared connections)
+- [Community 649](Community_649.md) (17 shared connections)
+- [Community 230](Community_230.md) (13 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
+- `CHANGELOG.md`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `src/audio/DriveSoundMix.hpp`
+- `src/audio/MidiAlsa.hpp`
+- `src/audio/MidiZones.hpp`
+- `src/core/AudioMix.cpp`
+- `src/core/AudioMix.hpp`
+- `src/core/Blitter.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/DebugReport.hpp`
+- `src/core/EmuFiber.hpp`
+- `src/core/Framing.cpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatSession.hpp`
 - `src/core/Machine.hpp`
-- `src/gui/ChipWindows.cpp`
-- `src/gui/CrtUi.cpp`
-- `src/gui/HeatMapCanvas.cpp`
-- `src/gui/KioskMenu.cpp`
-- `src/gui/MediaPages.cpp`
-- `src/gui/StScreenView.cpp`
-- `src/gui/UiCommon.cpp`
-- `src/gui/UiCommon.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Disasm.cpp`
-- `src/io/GemdosContent.cpp`
-- `src/io/MediaScan.cpp`
-- `src/io/MediaScan.hpp`
-- `src/util/ArchiveDisks.cpp`
-- `src/util/ArchiveDisks.hpp`
-- `src/util/DesktopPointer.hpp`
-- `src/util/ImageKey.hpp`
+- `src/core/MmuGlue.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1018 (99%)
-- INFERRED: 7 (1%)
+- EXTRACTED: 1938 (99%)
+- INFERRED: 12 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

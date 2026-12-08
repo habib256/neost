@@ -1,6 +1,6 @@
 # Community 57
 
-> 32 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
 - **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
 - **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
 - **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
 - **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
@@ -21,33 +20,32 @@
 - **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
 - **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
 - **vector** (1 connections)
-- **AUTO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **SPURIOUS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UNINITIALIZED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **USER** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **done** (1 connections) — `tools/moira_bare_bench.cpp`
 - **level** (1 connections) — `tools/moira_bare_bench.cpp`
 - **t** (1 connections) — `tools/moira_bare_bench.cpp`
 - **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
-- *... and 7 more nodes in this community*
+- **irqs** (1 connections) — `tools/moira_bare_bench.cpp`
+- **nEmit** (1 connections) — `tools/moira_bare_bench.cpp`
+- **out** (1 connections) — `tools/moira_bare_bench.cpp`
+- **ram** (1 connections) — `tools/moira_bare_bench.cpp`
+- **tOrigin** (1 connections) — `tools/moira_bare_bench.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (14 shared connections)
-- [Community 284](Community_284.md) (4 shared connections)
+- [Community 284](Community_284.md) (5 shared connections)
 - [Community 4](Community_4.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
 - `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (100%)
+- EXTRACTED: 69 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

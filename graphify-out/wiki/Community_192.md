@@ -1,50 +1,66 @@
 # Community 192
 
-> 22 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Mode** (1 connections)
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
+- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **App::toggleFullscreen()** (7 connections) — `src/gui/App.cpp`
+- **.mountedCartPath()** (7 connections) — `src/core/Bus.hpp`
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **GLFWwindow** (7 connections)
+- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **hostWindowFocused()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **loadTexture()** (3 connections) — `src/gui/KeyboardWindow.cpp`
+- **Machine** (3 connections)
+- **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **sendKey()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (17 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
+- [Community 214](Community_214.md) (16 shared connections)
+- [Community 550](Community_550.md) (12 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 216](Community_216.md) (3 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (75%)
-- INFERRED: 14 (25%)
+- EXTRACTED: 63 (49%)
+- INFERRED: 65 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -21,7 +21,7 @@
 - **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
 - **.pick()** (3 connections) — `tests/selftest_logic.cpp`
 - **parseEntry()** (3 connections) — `src/io/FloppyCatalog.cpp`
-- **vector** (3 connections)
+- **rootHasProgram()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
 - **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
 - **le16()** (2 connections) — `src/io/FloppyCatalog.cpp`
@@ -33,13 +33,11 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 - [Community 649](Community_649.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -47,6 +45,7 @@
 - `CHANGELOG.md`
 - `src/io/FloppyCatalog.cpp`
 - `src/io/FloppyCatalog.hpp`
+- `src/libretro/neost_libretro.cpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail

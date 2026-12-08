@@ -1,6 +1,6 @@
 # Community 221
 
-> 77 nodes
+> 76 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **.lastPc()** (9 connections) — `src/core/HeatMap.hpp`
 - **.findPage()** (8 connections) — `src/core/HeatMap.hpp`
 - **.copyPages()** (7 connections) — `src/core/HeatMap.hpp`
-- **.regionLimit()** (7 connections) — `src/core/HeatMap.hpp`
 - **Detail** (6 connections) — `src/core/HeatMap.hpp`
 - **Source** (6 connections) — `src/core/HeatMap.hpp`
 - **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
@@ -29,22 +28,23 @@
 - **HeatMap::allocatedPages()** (3 connections) — `src/core/HeatMap.cpp`
 - **.setScheduler()** (3 connections) — `src/core/HeatMap.hpp`
 - **size_t** (3 connections)
-- *... and 52 more nodes in this community*
+- **.clear()** (2 connections) — `src/core/HeatMap.hpp`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (40 shared connections)
-- [Community 121](Community_121.md) (19 shared connections)
-- [Community 85](Community_85.md) (14 shared connections)
-- [Community 82](Community_82.md) (9 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
+- [Community 141](Community_141.md) (35 shared connections)
+- [Community 121](Community_121.md) (20 shared connections)
+- [Community 85](Community_85.md) (13 shared connections)
+- [Community 82](Community_82.md) (10 shared connections)
+- [Community 293](Community_293.md) (6 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
 - [Community 468](Community_468.md) (2 shared connections)
 - [Community 216](Community_216.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 364](Community_364.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
 - [Community 8](Community_8.md) (2 shared connections)
-- [Community 362](Community_362.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 157 (70%)
-- INFERRED: 67 (30%)
+- EXTRACTED: 154 (70%)
+- INFERRED: 66 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

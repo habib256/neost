@@ -1,64 +1,62 @@
 # Community 101
 
-> 31 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
-- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **main()** (2 connections) — `tests/scc_auto_echo_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **Scheduler** (2 connections)
-- **vector** (1 connections)
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- *... and 6 more nodes in this community*
+- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
+- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
+- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **string** (7 connections)
+- **sstream** (7 connections)
+- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
+- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
+- **ki()** (5 connections) — `src/io/DongleTable.cpp`
+- **lower()** (5 connections) — `src/io/DongleTable.cpp`
+- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
+- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
+- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
+- **trim()** (4 connections) — `src/io/DongleTable.cpp`
+- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
+- **vector** (2 connections)
+- **Device** (2 connections)
+- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
+- **Cubase2** (1 connections) — `src/io/CartridgeKey.hpp`
+- **Cubase3** (1 connections) — `src/io/CartridgeKey.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (11 shared connections)
-- [Community 272](Community_272.md) (10 shared connections)
-- [Community 553](Community_553.md) (6 shared connections)
-- [Community 627](Community_627.md) (6 shared connections)
-- [Community 243](Community_243.md) (5 shared connections)
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 93](Community_93.md) (10 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 587](Community_587.md) (4 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/scc_auto_echo_logic.cpp`
-- `tests/scc_echo_brg_config_logic.cpp`
-- `tests/scc_echo_brg_control_logic.cpp`
-- `tests/scc_serial_logic.cpp`
-- `tests/selftest_scc.cpp`
+- `src/gui/App.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/DongleTable.cpp`
+- `src/io/DongleTable.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (53%)
-- INFERRED: 42 (47%)
+- EXTRACTED: 90 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

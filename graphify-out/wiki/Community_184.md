@@ -1,55 +1,53 @@
 # Community 184
 
-> 23 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **** (5 connections) — `src/core/YM2149.cpp`
-- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
-- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
-- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
-- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
-- **tonePeriod()** (2 connections) — `src/core/YM2149.cpp`
-- **array** (2 connections)
-- **vector** (2 connections)
-- **ENV_DOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GODOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GOUP** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_UP** (1 connections) — `src/core/YM2149.cpp`
-- **YM2149** (1 connections)
+- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
+- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
+- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
+- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
+- **string** (3 connections)
+- **vector** (3 connections)
+- **vector** (3 connections)
+- **string** (2 connections)
+- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
+- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
+- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
+- **src** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 28](Community_28.md) (21 shared connections)
-- [Community 553](Community_553.md) (8 shared connections)
+- [Community 220](Community_220.md) (8 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
 - [Community 653](Community_653.md) (2 shared connections)
-- [Community 243](Community_243.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 542](Community_542.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `tests/ym_c10_noise_logic.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (84%)
-- INFERRED: 12 (16%)
+- EXTRACTED: 47 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

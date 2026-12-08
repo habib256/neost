@@ -4,28 +4,25 @@
 
 ## Key Concepts
 
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **alloc()** (2 connections) — `tools/run_libretro.py`
-- **fat()** (2 connections) — `tools/run_libretro.py`
-- **entry()** (1 connections) — `tools/run_libretro.py`
-- **Volume FAT12 de 720 Kio ou 1 440 Kio, NON amorçable. `files` = {"NOM.EXT" ou…** (1 connections) — `tools/run_libretro.py`
+- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
+- **colour** (1 connections) — `src/core/Shifter.hpp`
+- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
+- **index** (1 connections) — `src/core/Shifter.hpp`
+- **pc** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

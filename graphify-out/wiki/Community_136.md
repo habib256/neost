@@ -1,59 +1,63 @@
 # Community 136
 
-> 25 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (5 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
+- **string** (18 connections)
+- **resolveData()** (16 connections) — `src/gui/App.cpp`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **archiveCacheRoot()** (7 connections) — `src/gui/App.cpp`
+- **archiveFloppies()** (7 connections) — `src/gui/App.cpp`
+- **fileExists()** (7 connections) — `src/gui/App.cpp`
+- **drawFloppyWindow()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **mountableFloppy()** (6 connections) — `src/gui/App.cpp`
+- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
+- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
+- **pickTosForMachine()** (5 connections) — `src/gui/App.cpp`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
+- **looksLikeTosHeader()** (4 connections) — `src/gui/App.cpp`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **vector** (2 connections)
+- **App** (2 connections)
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **uintmax_t** (1 connections)
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (24 shared connections)
-- [Community 242](Community_242.md) (9 shared connections)
-- [Community 189](Community_189.md) (5 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
+- [Community 214](Community_214.md) (12 shared connections)
+- [Community 550](Community_550.md) (11 shared connections)
+- [Community 87](Community_87.md) (8 shared connections)
+- [Community 94](Community_94.md) (7 shared connections)
+- [Community 93](Community_93.md) (5 shared connections)
+- [Community 1](Community_1.md) (4 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 503](Community_503.md) (4 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 242](Community_242.md) (3 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
 
 ## Source Files
 
+- `packaging/raspberry/README.md`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/ConfigWindow.cpp`
 - `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (73%)
-- INFERRED: 34 (27%)
+- EXTRACTED: 70 (62%)
+- INFERRED: 42 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

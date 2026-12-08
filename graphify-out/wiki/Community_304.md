@@ -1,38 +1,45 @@
 # Community 304
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **pthread_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **thread** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
+- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onTxEmpty()** (5 connections) — `src/io/Ikbd.cpp`
+- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (2 shared connections)
+- [Community 7](Community_7.md) (12 shared connections)
+- [Community 114](Community_114.md) (8 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 262](Community_262.md) (4 shared connections)
+- [Community 243](Community_243.md) (3 shared connections)
+- [Community 413](Community_413.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 30 (58%)
+- INFERRED: 22 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

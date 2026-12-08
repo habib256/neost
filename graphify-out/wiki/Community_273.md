@@ -4,35 +4,40 @@
 
 ## Key Concepts
 
-- **Reader** (17 connections) — `src/io/CompDisks.cpp`
-- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
-- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
-- **.str()** (6 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
-- **.take()** (4 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
-- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
-- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
-- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
-- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
-- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
-- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
-- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
-- **size_t** (1 connections)
-- **i_** (1 connections) — `src/io/CompDisks.cpp`
+- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
+- **string** (8 connections)
+- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **vector** (4 connections)
+- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **path** (3 connections)
+- **uintmax_t** (1 connections)
 
 ## Relationships
 
-- [Community 193](Community_193.md) (11 shared connections)
+- [Community 376](Community_376.md) (5 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 293](Community_293.md) (5 shared connections)
+- [Community 496](Community_496.md) (4 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 49 (83%)
+- INFERRED: 10 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

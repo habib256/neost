@@ -1,31 +1,27 @@
 # Community 633
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **Ikbd::Ikbd()** (3 connections) — `src/io/Ikbd.cpp`
+- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (9 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

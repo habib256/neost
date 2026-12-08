@@ -1,68 +1,42 @@
 # Community 272
 
-> 39 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.read8()** (43 connections) — `src/io/Scc.hpp`
-- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
-- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
-- **.serialize()** (13 connections) — `src/io/Scc.hpp`
-- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
-- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
-- **Bus::runTtSccDma()** (8 connections) — `src/core/Bus.cpp`
-- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
-- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **testSccStatusModes()** (7 connections) — `tests/scc_status_modes_logic.cpp`
-- **testSccSync()** (6 connections) — `tests/scc_sync_logic.cpp`
-- **scc_rx_error_irq_logic.cpp** (6 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc_status_modes_logic.cpp** (4 connections) — `tests/scc_status_modes_logic.cpp`
-- **scc_sync_logic.cpp** (4 connections) — `tests/scc_sync_logic.cpp`
-- **.dmaRequestA()** (3 connections) — `src/io/Scc.hpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- *... and 14 more nodes in this community*
+- **state_diff()** (14 connections) — `tools/run_libretro.py`
+- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
+- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
+- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
+- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
+- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
+- **state_tail()** (3 connections) — `tools/run_libretro.py`
+- **next_blocks()** (1 connections) — `tools/run_libretro.py`
+- **press()** (1 connections) — `tools/run_libretro.py`
+- **replay()** (1 connections) — `tools/run_libretro.py`
+- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
+- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
+- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
+- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
+- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
+- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
+- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (19 shared connections)
-- [Community 627](Community_627.md) (18 shared connections)
-- [Community 553](Community_553.md) (18 shared connections)
-- [Community 402](Community_402.md) (15 shared connections)
-- [Community 101](Community_101.md) (10 shared connections)
-- [Community 653](Community_653.md) (8 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 115](Community_115.md) (3 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/io/Scc.hpp`
-- `tests/scc_break_status_logic.cpp`
-- `tests/scc_echo_brg_config_logic.cpp`
-- `tests/scc_eom_reset_logic.cpp`
-- `tests/scc_ext_status_logic.cpp`
-- `tests/scc_rx_error_irq_logic.cpp`
-- `tests/scc_rx_parity_logic.cpp`
-- `tests/scc_status_modes_logic.cpp`
-- `tests/scc_sync_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (47%)
-- INFERRED: 93 (53%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,32 +4,37 @@
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onAutoSend()** (6 connections) — `src/io/Ikbd.cpp`
+- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
+- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
+- **.addOcfDelay()** (3 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 114](Community_114.md) (11 shared connections)
+- [Community 7](Community_7.md) (10 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 262](Community_262.md) (3 shared connections)
+- [Community 304](Community_304.md) (2 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_mono_logic.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 27 (55%)
+- INFERRED: 22 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

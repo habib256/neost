@@ -1,65 +1,64 @@
 # Community 14
 
-> 198 nodes
+> 202 nodes
 
 ## Key Concepts
 
 - **Bus** (304 connections) — `src/core/Bus.hpp`
 - **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
 - **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
 - **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
 - **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
 - **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
 - **MmioSlot** (7 connections) — `src/core/Bus.hpp`
 - **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **.peek16()** (7 connections) — `src/core/Bus.hpp`
 - **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
 - **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
 - **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.desktopLineABase_()** (6 connections) — `src/core/Machine.hpp`
 - **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **HeatPause** (5 connections) — `src/core/Bus.hpp`
 - **MmioRange** (5 connections) — `src/core/Bus.hpp`
 - **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
 - **.rdDsp()** (5 connections) — `src/core/Bus.hpp`
 - **.rdIkbd()** (5 connections) — `src/core/Bus.hpp`
+- **.rdMidi()** (5 connections) — `src/core/Bus.hpp`
 - **.rdScc()** (5 connections) — `src/core/Bus.hpp`
 - **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
 - **.wrDsp()** (5 connections) — `src/core/Bus.hpp`
 - **.wrIkbd()** (5 connections) — `src/core/Bus.hpp`
-- *... and 173 more nodes in this community*
+- **.wrMidi()** (5 connections) — `src/core/Bus.hpp`
+- *... and 177 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (55 shared connections)
-- [Community 8](Community_8.md) (48 shared connections)
-- [Community 87](Community_87.md) (20 shared connections)
-- [Community 230](Community_230.md) (14 shared connections)
-- [Community 653](Community_653.md) (12 shared connections)
-- [Community 292](Community_292.md) (11 shared connections)
-- [Community 224](Community_224.md) (10 shared connections)
-- [Community 44](Community_44.md) (10 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 649](Community_649.md) (7 shared connections)
-- [Community 214](Community_214.md) (5 shared connections)
-- [Community 350](Community_350.md) (5 shared connections)
+- [Community 293](Community_293.md) (55 shared connections)
+- [Community 8](Community_8.md) (50 shared connections)
+- [Community 87](Community_87.md) (18 shared connections)
+- [Community 653](Community_653.md) (15 shared connections)
+- [Community 321](Community_321.md) (10 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
+- [Community 230](Community_230.md) (9 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 503](Community_503.md) (7 shared connections)
+- [Community 125](Community_125.md) (6 shared connections)
+- [Community 155](Community_155.md) (5 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
-- `docs/MAME_DIVERGENCES.md`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
+- `src/core/Machine.hpp`
 - `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 407 (77%)
-- INFERRED: 123 (23%)
+- EXTRACTED: 401 (76%)
+- INFERRED: 126 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

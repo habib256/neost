@@ -1,50 +1,50 @@
 # Community 13
 
-> 207 nodes
+> 185 nodes
 
 ## Key Concepts
 
 - **DmaSound** (158 connections) — `src/core/DmaSound.hpp`
-- **.liveNow()** (97 connections) — `src/core/Scheduler.hpp`
-- **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
 - **DmaSound.cpp** (51 connections) — `src/core/DmaSound.cpp`
-- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
 - **.write8()** (25 connections) — `src/core/DmaSound.hpp`
-- **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
-- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
+- **mixEmulatedFrame()** (20 connections) — `src/core/AudioMix.cpp`
 - **Audio** (18 connections) — `docs/IMPLEMENTED.md`
-- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
 - **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
-- **.updateIrq()** (13 connections) — `src/io/Mfp.hpp`
 - **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
+- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
 - **.read8()** (10 connections) — `src/core/DmaSound.hpp`
-- **.reset()** (10 connections) — `src/io/MidiAcia.hpp`
+- **.onHbl()** (10 connections) — `src/core/Machine.hpp`
 - **.fifoRefill()** (9 connections) — `src/core/DmaSound.hpp`
 - **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
-- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
-- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
-- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
 - **.liveCounter()** (8 connections) — `src/core/DmaSound.hpp`
 - **.mix()** (8 connections) — `src/core/DmaSound.hpp`
 - **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
-- *... and 182 more nodes in this community*
+- **.setScheduler()** (8 connections) — `src/core/DmaSound.hpp`
+- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
+- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
+- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
+- **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
+- **.resbReset()** (7 connections) — `src/core/DmaSound.hpp`
+- **.updateDac()** (7 connections) — `src/core/DmaSound.hpp`
+- **.Rig()** (7 connections) — `tests/dmasound_mono_logic.cpp`
+- **DmaSound::onFetchEvent()** (7 connections) — `src/core/DmaSound.cpp`
+- *... and 160 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (63 shared connections)
-- [Community 7](Community_7.md) (31 shared connections)
-- [Community 627](Community_627.md) (24 shared connections)
-- [Community 10](Community_10.md) (22 shared connections)
-- [Community 243](Community_243.md) (17 shared connections)
-- [Community 553](Community_553.md) (15 shared connections)
-- [Community 18](Community_18.md) (15 shared connections)
-- [Community 653](Community_653.md) (14 shared connections)
-- [Community 25](Community_25.md) (14 shared connections)
-- [Community 125](Community_125.md) (13 shared connections)
-- [Community 248](Community_248.md) (12 shared connections)
+- [Community 6](Community_6.md) (32 shared connections)
+- [Community 553](Community_553.md) (13 shared connections)
+- [Community 627](Community_627.md) (12 shared connections)
 - [Community 28](Community_28.md) (11 shared connections)
+- [Community 8](Community_8.md) (9 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 632](Community_632.md) (7 shared connections)
+- [Community 243](Community_243.md) (7 shared connections)
+- [Community 653](Community_653.md) (7 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 400](Community_400.md) (4 shared connections)
 
 ## Source Files
 
@@ -53,26 +53,25 @@
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - `docs/STCPU_BENCH.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/AudioMix.cpp`
+- `src/core/AudioMix.hpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
 - `src/core/DmaSound.cpp`
 - `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
+- `src/core/Pacing.hpp`
 - `src/core/YM2149.hpp`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.cpp`
 - `src/io/Mfp.hpp`
+- `tests/dmasound_mono_logic.cpp`
+- `tests/selftest_logic.cpp`
+- `tests/tt_dmasound_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 354 (46%)
-- INFERRED: 421 (54%)
+- EXTRACTED: 297 (63%)
+- INFERRED: 172 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

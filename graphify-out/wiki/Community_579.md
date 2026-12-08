@@ -1,30 +1,29 @@
 # Community 579
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Run** (6 connections) — `src/io/Dsp56001.hpp`
-- **Dsp56001::runState()** (2 connections) — `src/io/Dsp56001.cpp`
-- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
-- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
-- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
-- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
+- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
+- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

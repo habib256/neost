@@ -1,66 +1,58 @@
 # Community 224
 
-> 38 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **Scu** (17 connections) — `src/io/Scu.hpp`
-- **.runDma()** (14 connections) — `src/io/TtScsi.hpp`
-- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **1. Feuille de route du TT030** (6 connections) — `TODO.md`
-- **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
-- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
-- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
-- **Bus** (4 connections)
 - **.rdScu()** (3 connections) — `src/core/Bus.hpp`
-- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
 - **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaBytesLeft()** (2 connections) — `src/io/Ncr5380.hpp`
-- **.dmaIn()** (2 connections) — `src/io/Ncr5380.hpp`
-- **.endOfProcess()** (2 connections) — `src/io/Ncr5380.hpp`
-- **.HeatPause()** (2 connections) — `src/core/Bus.hpp`
-- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
 - **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **HeatMap** (2 connections)
-- *... and 13 more nodes in this community*
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **gpr1** (1 connections) — `src/io/Scu.hpp`
+- **gpr2** (1 connections) — `src/io/Scu.hpp`
+- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
+- **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (10 shared connections)
-- [Community 553](Community_553.md) (9 shared connections)
-- [Community 503](Community_503.md) (7 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
 - [Community 653](Community_653.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 185](Community_185.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 243](Community_243.md) (2 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 178](Community_178.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
+- `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/Ncr5380.hpp`
 - `src/io/Scu.hpp`
-- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (57%)
-- INFERRED: 44 (43%)
+- EXTRACTED: 29 (63%)
+- INFERRED: 17 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

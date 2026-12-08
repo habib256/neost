@@ -40,11 +40,11 @@
 - [Community 202](Community_202.md) (12 shared connections)
 - [Community 2](Community_2.md) (8 shared connections)
 - [Community 370](Community_370.md) (3 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 - [Community 228](Community_228.md) (1 shared connections)
+- [Community 502](Community_502.md) (1 shared connections)
 
 ## Source Files
 

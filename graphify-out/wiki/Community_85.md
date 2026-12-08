@@ -1,6 +1,6 @@
 # Community 85
 
-> 39 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **Prog** (10 connections) — `tests/heatmap_logic.cpp`
 - **.pageSlots()** (10 connections) — `src/core/HeatMap.hpp`
 - **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **.epoch()** (8 connections) — `src/core/HeatMap.hpp`
 - **lit()** (8 connections) — `tests/heatmap_logic.cpp`
 - **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
 - **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
@@ -29,22 +28,23 @@
 - **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
 - **size_t** (2 connections)
 - **unique_ptr** (2 connections)
-- *... and 14 more nodes in this community*
+- **HeatMap** (2 connections)
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 221](Community_221.md) (14 shared connections)
+- [Community 221](Community_221.md) (13 shared connections)
 - [Community 141](Community_141.md) (9 shared connections)
-- [Community 230](Community_230.md) (8 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 230](Community_230.md) (7 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
 - [Community 44](Community_44.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
 - [Community 468](Community_468.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (61%)
-- INFERRED: 48 (39%)
+- EXTRACTED: 75 (64%)
+- INFERRED: 43 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---
