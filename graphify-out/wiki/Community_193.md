@@ -1,39 +1,53 @@
 # Community 193
 
-> 13 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **DockLayout.cpp** (15 connections) — `src/gui/DockLayout.cpp`
-- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
-- **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
-- **ImGuiSettingsHandler** (4 connections)
-- **App** (4 connections)
-- **ImGuiContext** (4 connections)
-- **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
-- **registerWindowSettings()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
-- **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
-- **ImGuiTextBuffer** (1 connections)
+- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
+- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
+- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
+- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onTxEmpty()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::scheduleCpuTx()** (5 connections) — `src/io/Ikbd.cpp`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.warmReset()** (4 connections) — `src/io/MidiAcia.hpp`
+- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
+- **.resetHw()** (3 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 36](Community_36.md) (19 shared connections)
+- [Community 7](Community_7.md) (15 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
+- [Community 627](Community_627.md) (4 shared connections)
+- [Community 25](Community_25.md) (4 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DockLayout.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (88%)
-- INFERRED: 4 (12%)
+- EXTRACTED: 42 (54%)
+- INFERRED: 36 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

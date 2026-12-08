@@ -1,34 +1,30 @@
 # Community 556
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
-- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **.arm()** (3 connections) — `tests/scc_serial_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **output** (1 connections) — `tests/scc_serial_logic.cpp`
-- **scc** (1 connections) — `tests/scc_serial_logic.cpp`
-- **sched** (1 connections) — `tests/scc_serial_logic.cpp`
+- **HayesModem::DialJob** (9 connections) — `src/net/HayesModem.cpp`
+- **mutex** (1 connections)
+- **cancelled** (1 connections) — `src/net/HayesModem.cpp`
+- **done** (1 connections) — `src/net/HayesModem.cpp`
+- **err** (1 connections) — `src/net/HayesModem.cpp`
+- **fd** (1 connections) — `src/net/HayesModem.cpp`
+- **m** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 158](Community_158.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_serial_logic.cpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

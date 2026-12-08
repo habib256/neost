@@ -1,26 +1,32 @@
 # Community 467
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Result** (4 connections) — `src/io/UsbDevice.hpp`
-- **Ack** (1 connections) — `src/io/UsbDevice.hpp`
-- **Nak** (1 connections) — `src/io/UsbDevice.hpp`
-- **Stall** (1 connections) — `src/io/UsbDevice.hpp`
+- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
+- **.atcLines()** (4 connections) — `src/core/Cpu68k.hpp`
+- **busError** (1 connections) — `src/core/Cpu68k.hpp`
+- **ci** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **logical** (1 connections) — `src/core/Cpu68k.hpp`
+- **modified** (1 connections) — `src/core/Cpu68k.hpp`
+- **physical** (1 connections) — `src/core/Cpu68k.hpp`
+- **wp** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (1 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UsbDevice.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

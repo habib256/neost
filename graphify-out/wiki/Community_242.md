@@ -1,41 +1,55 @@
 # Community 242
 
-> 17 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **deque** (1 connections)
-- **vector** (1 connections)
-- **unordered_set** (1 connections)
-- **File** (1 connections)
-- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
-- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **known** (1 connections) — `src/io/GemdosContent.hpp`
-- **last** (1 connections) — `src/io/GemdosContent.hpp`
-- **meta** (1 connections) — `src/io/GemdosContent.hpp`
-- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
-- **order** (1 connections) — `src/io/GemdosContent.hpp`
-- **seen** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
-- **sum** (1 connections) — `src/io/GemdosContent.hpp`
-- **used** (1 connections) — `src/io/GemdosContent.hpp`
+- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
+- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
+- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **function** (3 connections)
+- **Scc** (3 connections)
+- **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **unique_ptr** (2 connections)
+- **ch_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 333](Community_333.md) (2 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
+- [Community 158](Community_158.md) (12 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 248](Community_248.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/gui/App.cpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 43 (68%)
+- INFERRED: 20 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

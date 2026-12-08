@@ -1,65 +1,61 @@
 # Community 133
 
-> 180 nodes
+> 91 nodes
 
 ## Key Concepts
 
-- **Crossbar** (177 connections) — `src/core/Crossbar.hpp`
-- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
-- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
+- **Crossbar** (189 connections) — `src/core/Crossbar.hpp`
 - **crossbarView()** (13 connections) — `src/core/DebugReport.cpp`
-- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
-- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
-- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
-- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
-- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
-- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
-- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
-- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Source** (6 connections) — `src/core/Crossbar.hpp`
-- *... and 155 more nodes in this community*
+- **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::notifyNext()** (4 connections) — `src/core/Crossbar.cpp`
+- **Crossbar::Crossbar()** (3 connections) — `src/core/Crossbar.cpp`
+- **.recording()** (3 connections) — `src/core/Crossbar.hpp`
+- **.nextEvent()** (2 connections) — `src/core/Crossbar.hpp`
+- **.pendingDac()** (2 connections) — `src/core/Crossbar.hpp`
+- **.reset()** (2 connections) — `src/core/Crossbar.hpp`
+- **.dacLeft()** (2 connections) — `src/core/Crossbar.hpp`
+- **.dacRight()** (2 connections) — `src/core/Crossbar.hpp`
+- **.gpioData()** (2 connections) — `src/core/Crossbar.hpp`
+- **.gpioDirection()** (2 connections) — `src/core/Crossbar.hpp`
+- **.playing()** (2 connections) — `src/core/Crossbar.hpp`
+- **.recTracks()** (2 connections) — `src/core/Crossbar.hpp`
+- **.unitsPerSecond()** (2 connections) — `src/core/Crossbar.hpp`
+- **function** (2 connections)
+- **onNextEvent** (2 connections) — `src/core/Crossbar.hpp`
+- **.codecMuted()** (1 connections) — `src/core/Crossbar.hpp`
+- **.codecReset()** (1 connections) — `src/core/Crossbar.hpp`
+- **.dspSlots()** (1 connections) — `src/core/Crossbar.hpp`
+- **.dspSsiPlayRequest()** (1 connections) — `src/core/Crossbar.hpp`
+- **.dspSsiPlayRequest()** (1 connections) — `src/core/Crossbar.hpp`
+- **.liveDate()** (1 connections) — `src/core/Crossbar.hpp`
+- **.nextEvent()** (1 connections) — `src/core/Crossbar.hpp`
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
-- [Community 179](Community_179.md) (9 shared connections)
-- [Community 163](Community_163.md) (8 shared connections)
-- [Community 100](Community_100.md) (7 shared connections)
-- [Community 289](Community_289.md) (7 shared connections)
-- [Community 448](Community_448.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 77](Community_77.md) (5 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 298](Community_298.md) (5 shared connections)
+- [Community 41](Community_41.md) (47 shared connections)
+- [Community 317](Community_317.md) (17 shared connections)
+- [Community 617](Community_617.md) (8 shared connections)
+- [Community 327](Community_327.md) (7 shared connections)
+- [Community 448](Community_448.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
-- [Community 630](Community_630.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 630](Community_630.md) (2 shared connections)
+- [Community 442](Community_442.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Bus.hpp`
 - `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DebugReport.cpp`
-- `src/core/MachineType.hpp`
-- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 303 (66%)
-- INFERRED: 158 (34%)
+- EXTRACTED: 195 (89%)
+- INFERRED: 25 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

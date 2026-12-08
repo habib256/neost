@@ -1,51 +1,55 @@
 # Community 176
 
-> 25 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **GLFWwindow** (7 connections)
+- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **hostWindowFocused()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **loadTexture()** (3 connections) — `src/gui/KeyboardWindow.cpp`
+- **Machine** (3 connections)
+- **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **sendKey()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **string** (2 connections)
+- **onGlfwError()** (1 connections) — `src/gui/InputCallbacks.cpp`
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 214](Community_214.md) (16 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 553](Community_553.md) (5 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 216](Community_216.md) (3 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_force_interrupt_logic.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 49 (63%)
+- INFERRED: 29 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

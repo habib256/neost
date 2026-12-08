@@ -1,27 +1,31 @@
 # Community 571
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
-- **move()** (3 connections) — `tools/run_libretro.py`
-- **cursor()** (2 connections) — `tools/run_libretro.py`
-- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
+- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
+- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
+- **string** (3 connections)
+- **Png** (1 connections) — `src/core/HeatMapView.hpp`
+- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
+- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

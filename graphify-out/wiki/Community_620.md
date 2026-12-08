@@ -1,27 +1,28 @@
 # Community 620
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
+- **colour** (1 connections) — `src/core/Shifter.hpp`
+- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
+- **index** (1 connections) — `src/core/Shifter.hpp`
+- **pc** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 178](Community_178.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

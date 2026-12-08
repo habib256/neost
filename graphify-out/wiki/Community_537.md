@@ -1,38 +1,32 @@
 # Community 537
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **main()** (3 connections) — `tests/android_menu_preview.cpp`
-- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
-- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
-- **string** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
+- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **cd** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mountedPath** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **noFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **path** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **readOnly** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **unpacked** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 92](Community_92.md) (3 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
-- [Community 178](Community_178.md) (1 shared connections)
+- [Community 496](Community_496.md) (8 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
-- `tests/android_menu_preview.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 17 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,33 @@
 # Community 424
 
-> 19 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **UsbDevice.cpp** (23 connections) — `src/io/UsbDevice.cpp`
-- **.bulk()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.report()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
-- **.scsi()** (4 connections) — `src/io/UsbDevice.hpp`
-- **UsbDevice::setup()** (4 connections) — `src/io/UsbDevice.cpp`
-- **.control()** (3 connections) — `src/io/UsbDevice.hpp`
-- **le16()** (3 connections) — `src/io/UsbDevice.cpp`
-- **le32()** (3 connections) — `src/io/UsbDevice.cpp`
-- **Result** (3 connections)
-- **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
-- **.mouseEvent()** (2 connections) — `src/io/UsbDevice.hpp`
-- **UsbDevice::reset()** (2 connections) — `src/io/UsbDevice.cpp`
-- **UsbDevice::tick()** (2 connections) — `src/io/UsbDevice.cpp`
-- **be32()** (2 connections) — `src/io/UsbDevice.cpp`
-- **put32()** (2 connections) — `src/io/UsbDevice.cpp`
-- **vector** (2 connections)
-- **UsbDevice::~UsbDevice()** (1 connections) — `src/io/UsbDevice.cpp`
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
+- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
+- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
+- **string** (3 connections)
+- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
+- **map** (1 connections)
+- **time_point** (1 connections)
+- **asked** (1 connections) — `src/net/NatBackend.cpp`
+- **on** (1 connections) — `src/net/NatBackend.cpp`
 
 ## Relationships
 
-- [Community 22](Community_22.md) (10 shared connections)
-- [Community 482](Community_482.md) (2 shared connections)
-- [Community 621](Community_621.md) (2 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UsbDevice.cpp`
-- `src/io/UsbDevice.hpp`
+- `src/net/NatBackend.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

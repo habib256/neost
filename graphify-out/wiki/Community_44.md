@@ -1,10 +1,11 @@
 # Community 44
 
-> 82 nodes
+> 90 nodes
 
 ## Key Concepts
 
 - **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
 - **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
 - **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
 - **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
@@ -19,6 +20,7 @@
 - **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
 - **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
 - **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
 - **.w()** (8 connections) — `tools/make_usatan_test.py`
 - **replace_program()** (8 connections) — `tools/run_nat_sting.py`
 - **main()** (8 connections) — `tools/run_netusbee_boot.py`
@@ -27,25 +29,27 @@
 - **build()** (7 connections) — `tools/make_usatan_hd.py`
 - **build_prg()** (7 connections) — `tools/make_usatan_test.py`
 - **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- *... and 57 more nodes in this community*
+- *... and 65 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (32 shared connections)
-- [Community 186](Community_186.md) (13 shared connections)
-- [Community 26](Community_26.md) (9 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 127](Community_127.md) (6 shared connections)
+- [Community 3](Community_3.md) (25 shared connections)
+- [Community 20](Community_20.md) (19 shared connections)
+- [Community 186](Community_186.md) (12 shared connections)
+- [Community 76](Community_76.md) (6 shared connections)
+- [Community 226](Community_226.md) (4 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
 - [Community 204](Community_204.md) (4 shared connections)
 - [Community 30](Community_30.md) (3 shared connections)
 - [Community 288](Community_288.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/check_server_media.py`
 - `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
 - `tools/make_net_test.py`
 - `tools/make_netusbee_test.py`
 - `tools/make_reloc_probe.py`
@@ -57,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 230 (95%)
-- INFERRED: 12 (5%)
+- EXTRACTED: 256 (96%)
+- INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

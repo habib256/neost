@@ -1,6 +1,6 @@
 # Community 31
 
-> 442 nodes
+> 441 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **.periphRun()** (3 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_read_host()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
@@ -29,20 +28,22 @@
 - **.dsp_pm_3()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_pm_4x()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_pm_5()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- *... and 417 more nodes in this community*
+- **.dsp_reset()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- *... and 416 more nodes in this community*
 
 ## Relationships
 
 - [Community 33](Community_33.md) (214 shared connections)
 - [Community 119](Community_119.md) (91 shared connections)
-- [Community 77](Community_77.md) (85 shared connections)
+- [Community 77](Community_77.md) (86 shared connections)
 - [Community 19](Community_19.md) (58 shared connections)
 - [Community 386](Community_386.md) (29 shared connections)
-- [Community 289](Community_289.md) (3 shared connections)
 - [Community 482](Community_482.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 - [Community 393](Community_393.md) (1 shared connections)
 - [Community 310](Community_310.md) (1 shared connections)
 - [Community 421](Community_421.md) (1 shared connections)
+- [Community 289](Community_289.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +55,7 @@
 ## Audit Trail
 
 - EXTRACTED: 958 (100%)
-- INFERRED: 1 (0%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

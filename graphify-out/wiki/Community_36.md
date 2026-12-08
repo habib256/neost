@@ -1,63 +1,60 @@
 # Community 36
 
-> 43 nodes
+> 61 nodes
 
 ## Key Concepts
 
-- **FpuEnv.cpp** (37 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **.raiseFlags()** (30 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromBits()** (22 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.mantissa()** (22 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **FpuFormats** (15 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.propagateNaN()** (15 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.toInteger()** (15 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **Num** (13 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **.roundToInt()** (12 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.toIeee()** (12 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.toDouble()** (11 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.toSingle()** (11 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.fromDouble()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromFloat()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.Num()** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **.eq()** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromDouble()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.fromSingle()** (8 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.isSignalingNaN()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.le()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.lt()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.toInteger()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **pack()** (7 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **.toFloat()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromExtended()** (6 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- *... and 18 more nodes in this community*
+- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
+- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
+- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
+- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [Community 63](Community_63.md) (57 shared connections)
-- [Community 98](Community_98.md) (44 shared connections)
-- [Community 202](Community_202.md) (29 shared connections)
-- [Community 264](Community_264.md) (22 shared connections)
-- [Community 2](Community_2.md) (11 shared connections)
-- [Community 97](Community_97.md) (10 shared connections)
-- [Community 58](Community_58.md) (5 shared connections)
-- [Community 228](Community_228.md) (4 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 588](Community_588.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 7](Community_7.md) (54 shared connections)
+- [Community 6](Community_6.md) (22 shared connections)
+- [Community 193](Community_193.md) (19 shared connections)
+- [Community 333](Community_333.md) (9 shared connections)
+- [Community 383](Community_383.md) (5 shared connections)
+- [Community 627](Community_627.md) (5 shared connections)
+- [Community 354](Community_354.md) (5 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 213](Community_213.md) (3 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuEnv.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.h`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 174 (63%)
-- INFERRED: 102 (37%)
+- EXTRACTED: 217 (75%)
+- INFERRED: 73 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

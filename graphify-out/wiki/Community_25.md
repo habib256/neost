@@ -1,78 +1,67 @@
 # Community 25
 
-> 136 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **.liveNow()** (97 connections) — `src/core/Scheduler.hpp`
-- **MidiAcia** (57 connections) — `src/io/MidiAcia.hpp`
-- **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
-- **.rawCyclesUntil()** (51 connections) — `src/core/Scheduler.hpp`
-- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
-- **.firingDue()** (23 connections) — `src/core/Scheduler.hpp`
+- **MidiAcia** (63 connections) — `src/io/MidiAcia.hpp`
 - **MidiAcia.cpp** (21 connections) — `src/io/MidiAcia.cpp`
-- **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (21 connections) — `CHANGELOG.md`
-- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
-- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
-- **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
 - **.setRxSource()** (12 connections) — `src/io/MidiAcia.hpp`
 - **.write8()** (12 connections) — `src/io/MidiAcia.hpp`
-- **Interruptions (MFP 68901)** (12 connections) — `docs/IMPLEMENTED.md`
-- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
-- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
-- **.onTimerExpire()** (10 connections) — `src/io/Mfp.hpp`
-- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
-- **.reset()** (10 connections) — `src/io/MidiAcia.hpp`
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
-- **.hblankAt()** (9 connections) — `src/io/Mfp.hpp`
-- **.updateTimers()** (9 connections) — `src/io/Mfp.hpp`
-- *... and 111 more nodes in this community*
+- **.reset()** (12 connections) — `src/io/MidiAcia.hpp`
+- **.serialize()** (12 connections) — `src/io/MidiAcia.hpp`
+- **.advanceTx()** (9 connections) — `src/io/MidiAcia.hpp`
+- **MidiAcia::onRxPace()** (7 connections) — `src/io/MidiAcia.cpp`
+- **.setMidiSinkTimed()** (7 connections) — `src/io/MidiAcia.hpp`
+- **.emitTx()** (6 connections) — `src/io/MidiAcia.hpp`
+- **.raiseIfReady()** (6 connections) — `src/io/MidiAcia.hpp`
+- **.read8()** (6 connections) — `src/io/MidiAcia.hpp`
+- **.txBitCycles()** (6 connections) — `src/io/MidiAcia.hpp`
+- **.rdMidi()** (5 connections) — `src/core/Bus.hpp`
+- **.nextTxEdge()** (5 connections) — `src/io/MidiAcia.hpp`
+- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
+- **.setScheduler()** (5 connections) — `src/io/MidiAcia.hpp`
+- **Mfp** (4 connections) — `src/io/MidiAcia.hpp`
+- **.armRxPace()** (4 connections) — `src/io/MidiAcia.hpp`
+- **.txData()** (4 connections) — `src/io/MidiAcia.hpp`
+- **.destinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
+- **.setAciaLineMidi()** (4 connections) — `src/io/Mfp.hpp`
+- **MidiAcia::onTxEmpty()** (4 connections) — `src/io/MidiAcia.cpp`
+- **.setMidiSink()** (4 connections) — `src/io/MidiAcia.hpp`
+- **MIDI — NeoST choisit son appareil, dans les deux sens (2026-08-29)** (4 connections) — `CHANGELOG.md`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (84 shared connections)
-- [Community 7](Community_7.md) (46 shared connections)
-- [Community 10](Community_10.md) (41 shared connections)
-- [Community 653](Community_653.md) (35 shared connections)
-- [Community 13](Community_13.md) (32 shared connections)
-- [Community 100](Community_100.md) (27 shared connections)
-- [Community 627](Community_627.md) (21 shared connections)
-- [Community 18](Community_18.md) (21 shared connections)
-- [Community 189](Community_189.md) (15 shared connections)
-- [Community 12](Community_12.md) (13 shared connections)
-- [Community 170](Community_170.md) (13 shared connections)
-- [Community 37](Community_37.md) (12 shared connections)
+- [Community 6](Community_6.md) (19 shared connections)
+- [Community 627](Community_627.md) (8 shared connections)
+- [Community 653](Community_653.md) (6 shared connections)
+- [Community 553](Community_553.md) (5 shared connections)
+- [Community 193](Community_193.md) (4 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CYCLE_ACCURACY.md`
-- `docs/HATARI_MAPPING.md`
+- `docs/EXTENSIONS.md`
 - `docs/IMPLEMENTED.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/audio/MidiOutHost.hpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.cpp`
+- `src/gui/App.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/MidiAcia.cpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 268 (35%)
-- INFERRED: 505 (65%)
+- EXTRACTED: 114 (61%)
+- INFERRED: 74 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

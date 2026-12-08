@@ -28,8 +28,7 @@
 
 ## Relationships
 
-- [Community 289](Community_289.md) (2 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
+- [Community 289](Community_289.md) (3 shared connections)
 
 ## Source Files
 

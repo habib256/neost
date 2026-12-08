@@ -1,47 +1,50 @@
 # Community 248
 
-> 17 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **run_all.py** (19 connections) — `tools/run_all.py`
-- **main()** (7 connections) — `tools/run_all.py`
-- **run_tier()** (5 connections) — `tools/run_all.py`
-- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
-- **gui_available()** (4 connections) — `tools/run_all.py`
-- **report_guards()** (4 connections) — `tools/run_all.py`
-- **run_step()** (4 connections) — `tools/run_all.py`
-- **check_guard_registry()** (3 connections) — `tools/run_all.py`
-- **install_hook()** (3 connections) — `tools/run_all.py`
-- **selftest_ids()** (3 connections) — `tools/run_all.py`
-- **Quatre bugs d'outillage que Windows a mis au jour** (3 connections) — `CHANGELOG.md`
-- **fast_tier_proprietary()** (2 connections) — `tools/run_all.py`
-- **Path** (1 connections)
-- **None si le boot GUI peut tourner, sinon la raison du SKIP (recensée).** (1 connections) — `tools/run_all.py`
-- **Mur du palier, puis les contrôles à rejustifier (information, jamais un échec).** (1 connections) — `tools/run_all.py`
-- **Lance une étape en recopiant sa sortie ; rend (code, couverture partielle…** (1 connections) — `tools/run_all.py`
-- **datetime** (1 connections)
+- **ModemPort** (17 connections) — `src/net/HayesModem.hpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (3 connections) — `src/net/HayesModem.hpp`
+- **unique_ptr** (3 connections)
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **Mfp** (2 connections)
+- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
+- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
+- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
+- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 186](Community_186.md) (5 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
+- [Community 56](Community_56.md) (4 shared connections)
+- [Community 242](Community_242.md) (4 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/run_all.py`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 36 (90%)
+- INFERRED: 4 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

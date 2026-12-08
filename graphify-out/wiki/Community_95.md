@@ -5,10 +5,9 @@
 ## Key Concepts
 
 - **FloppyDisk** (37 connections) — `src/io/Fdc.hpp`
-- **StOverrideTrack** (8 connections) — `src/io/Fdc.hpp`
+- **StOverrideTrack** (9 connections) — `src/io/Fdc.hpp`
 - **ImgFormat** (4 connections) — `src/io/Fdc.hpp`
 - **TransitionPhase** (4 connections) — `src/io/Fdc.hpp`
-- **.computeFloppyDensity()** (4 connections) — `src/io/Fdc.hpp`
 - **ImgType** (3 connections) — `src/io/Fdc.hpp`
 - **Fdc::stOverrideHere()** (3 connections) — `src/io/Fdc.cpp`
 - **vector** (3 connections)
@@ -29,13 +28,14 @@
 - **msaSpt** (1 connections) — `src/io/Fdc.hpp`
 - **path** (1 connections) — `src/io/Fdc.hpp`
 - **raw** (1 connections) — `src/io/Fdc.hpp`
+- **sides** (1 connections) — `src/io/Fdc.hpp`
 - *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (11 shared connections)
+- [Community 464](Community_464.md) (6 shared connections)
 - [Community 39](Community_39.md) (5 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
 - [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
@@ -45,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 56 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

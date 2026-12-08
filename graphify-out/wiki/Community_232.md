@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 625](Community_625.md) (4 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
+- [Community 484](Community_484.md) (5 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
 - [Community 153](Community_153.md) (2 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 411](Community_411.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
 - [Community 154](Community_154.md) (1 shared connections)
 - [Community 558](Community_558.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
@@ -65,9 +65,9 @@
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/HATARI_MEGASTE_AUDIT.md`
-- `docs/HW_VALIDATION.md`
 - `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
+- `docs/KIOSK.md`
 
 ## Audit Trail
 

@@ -1,20 +1,19 @@
 # Community 204
 
-> 156 nodes
+> 129 nodes
 
 ## Key Concepts
 
 - **Assembler** (38 connections) — `tools/timing_extended.py`
-- **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
 - **.w()** (23 connections) — `tools/timing_extended.py`
 - **timing_extended.py** (21 connections) — `tools/timing_extended.py`
 - **cart()** (20 connections) — `tools/run_tt_scsi.py`
+- **time** (19 connections)
 - **.branch()** (17 connections) — `tools/timing_extended.py`
 - **.label()** (17 connections) — `tools/timing_extended.py`
 - **run_falcon040.py** (17 connections) — `tools/run_falcon040.py`
 - **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
 - **probe_cart()** (16 connections) — `tools/run_falcon_scsi.py`
-- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
 - **probe_cart()** (15 connections) — `tools/run_falcon_ide.py`
 - **.finish()** (15 connections) — `tools/timing_extended.py`
 - **.long()** (15 connections) — `tools/timing_extended.py`
@@ -28,31 +27,33 @@
 - **build_extended()** (14 connections) — `tools/timing_extended.py`
 - **program()** (13 connections) — `tools/run_tt_lan.py`
 - **.byte()** (13 connections) — `tools/timing_extended.py`
+- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
 - **program()** (12 connections) — `tools/run_falcon040.py`
-- *... and 131 more nodes in this community*
+- *... and 104 more nodes in this community*
 
 ## Relationships
 
-- [Community 186](Community_186.md) (27 shared connections)
-- [Community 3](Community_3.md) (22 shared connections)
-- [Community 26](Community_26.md) (21 shared connections)
-- [Community 234](Community_234.md) (20 shared connections)
-- [Community 46](Community_46.md) (12 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 76](Community_76.md) (4 shared connections)
+- [Community 20](Community_20.md) (32 shared connections)
+- [Community 69](Community_69.md) (19 shared connections)
+- [Community 26](Community_26.md) (14 shared connections)
+- [Community 234](Community_234.md) (13 shared connections)
+- [Community 46](Community_46.md) (9 shared connections)
+- [Community 76](Community_76.md) (9 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 186](Community_186.md) (8 shared connections)
+- [Community 288](Community_288.md) (4 shared connections)
+- [Community 481](Community_481.md) (4 shared connections)
 - [Community 44](Community_44.md) (4 shared connections)
-- [Community 293](Community_293.md) (4 shared connections)
-- [Community 288](Community_288.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
 
 ## Source Files
 
+- `tools/make_timing_probe.py`
 - `tools/make_tt_ram_probe.py`
 - `tools/make_tt_timing_probe.py`
 - `tools/net_gateway80.py`
-- `tools/net_localdns.py`
 - `tools/run_cdrom.py`
+- `tools/run_closure_intro_guard.py`
 - `tools/run_falcon040.py`
 - `tools/run_falcon_ide.py`
 - `tools/run_falcon_scsi.py`
@@ -67,8 +68,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 386 (77%)
-- INFERRED: 113 (23%)
+- EXTRACTED: 347 (77%)
+- INFERRED: 101 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---
