@@ -1,43 +1,34 @@
 # Community 399
 
-> 15 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **string** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
-- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
-- **map** (1 connections)
-- **size_t** (1 connections)
-- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
-- **files_** (1 connections) — `src/io/GemdosContent.hpp`
-- **path_** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
+- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
+- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
+- **CBuf** (3 connections)
+- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
+- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 360](Community_360.md) (10 shared connections)
-- [Community 201](Community_201.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 400](Community_400.md) (1 shared connections)
-- [Community 297](Community_297.md) (1 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

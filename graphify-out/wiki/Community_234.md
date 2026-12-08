@@ -4,38 +4,40 @@
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
+- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
+- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
+- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
+- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
+- **UInt32** (4 connections)
+- **void()** (3 connections) — `extern/lzma/7zCrc.c`
+- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
+- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
+- **arm_acle** (2 connections)
+- **CrcGenerateTable** (1 connections)
+- **Z7_CRC_UPDATE_FUNC** (1 connections)
+- **7zcrcemu** (1 connections)
+- **intrin** (1 connections)
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 607](Community_607.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
+- [Community 263](Community_263.md) (3 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 159](Community_159.md) (2 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 229](Community_229.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_mouse_monitor_logic.cpp`
+- `extern/lzma/7zCrc.c`
+- `extern/lzma/7zCrc.h`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (79%)
-- INFERRED: 4 (21%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

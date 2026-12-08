@@ -1,45 +1,37 @@
 # Community 301
 
-> 20 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Scc** (1 connections)
 - **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 596](Community_596.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

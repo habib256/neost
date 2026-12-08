@@ -1,52 +1,61 @@
 # Community 115
 
-> 27 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **D56** (28 connections) — `tools/run_falcon_dsp.py`
-- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
-- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
-- **.alu()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.to_htx()** (10 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
-- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.movei()** (7 connections) — `tools/run_falcon_dsp.py`
-- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
-- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.movep_imm()** (3 connections) — `tools/run_falcon_dsp.py`
-- **.movep_to()** (3 connections) — `tools/run_falcon_dsp.py`
-- **.wait_pp()** (3 connections) — `tools/run_falcon_dsp.py`
-- **.__init__()** (1 connections) — `tools/run_falcon_dsp.py`
-- **._target()** (1 connections) — `tools/run_falcon_dsp.py`
-- *... and 2 more nodes in this community*
+- **CdRom.cpp** (59 connections) — `src/io/CdRom.cpp`
+- **.executeCommand()** (22 connections) — `src/io/CdRom.hpp`
+- **.cmdReadSubChannel()** (17 connections) — `src/io/CdRom.hpp`
+- **.cmdReadCd()** (12 connections) — `src/io/CdRom.hpp`
+- **.cmdReadToc()** (12 connections) — `src/io/CdRom.hpp`
+- **.trackAt()** (11 connections) — `src/io/CdImage.hpp`
+- **.cmdReadHeader()** (10 connections) — `src/io/CdRom.hpp`
+- **.ready()** (10 connections) — `src/io/CdRom.hpp`
+- **.reply()** (10 connections) — `src/io/CdRom.hpp`
+- **.cmdPlay()** (9 connections) — `src/io/CdRom.hpp`
+- **be16()** (9 connections) — `src/io/CdRom.cpp`
+- **.advanceAudio()** (8 connections) — `src/io/CdRom.hpp`
+- **.cmdMechanismStatus()** (8 connections) — `src/io/CdRom.hpp`
+- **.cmdRead()** (8 connections) — `src/io/CdRom.hpp`
+- **.tracks()** (8 connections) — `src/io/CdImage.hpp`
+- **.audioLbaAt()** (7 connections) — `src/io/CdRom.hpp`
+- **.cmdModeSense()** (7 connections) — `src/io/CdRom.hpp`
+- **.cmdPlayTrackIndex()** (7 connections) — `src/io/CdRom.hpp`
+- **.failIllegalMode()** (6 connections) — `src/io/CdRom.hpp`
+- **.putAddress()** (6 connections) — `src/io/CdRom.hpp`
+- **.cmdPauseResume()** (5 connections) — `src/io/CdRom.hpp`
+- **put32()** (5 connections) — `src/io/CdRom.cpp`
+- **.cmdModeSelect()** (4 connections) — `src/io/CdRom.hpp`
+- **.cmdRequestSense()** (4 connections) — `src/io/CdRom.hpp`
+- **.firstNonData()** (4 connections) — `src/io/CdRom.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 200](Community_200.md) (18 shared connections)
-- [Community 645](Community_645.md) (11 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 53](Community_53.md) (27 shared connections)
+- [Community 131](Community_131.md) (15 shared connections)
+- [Community 193](Community_193.md) (10 shared connections)
+- [Community 413](Community_413.md) (9 shared connections)
+- [Community 409](Community_409.md) (6 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
+- [Community 548](Community_548.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 542](Community_542.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.cpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (35%)
-- INFERRED: 86 (65%)
+- EXTRACTED: 111 (61%)
+- INFERRED: 72 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

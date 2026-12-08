@@ -6,7 +6,6 @@
 
 - **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
 - **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
 - **follow()** (8 connections) — `tests/hog_rig.hpp`
 - **unpark()** (7 connections) — `tests/hog_rig.hpp`
 - **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
@@ -22,6 +21,7 @@
 - **Machine** (5 connections)
 - **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
 - **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
+- **.blank()** (3 connections) — `src/core/StateArchive.hpp`
 - **.fail()** (3 connections) — `src/core/StateArchive.hpp`
 - **.trial()** (3 connections) — `src/core/StateArchive.hpp`
 - **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
@@ -33,14 +33,17 @@
 
 ## Relationships
 
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 293](Community_293.md) (8 shared connections)
-- [Community 230](Community_230.md) (4 shared connections)
+- [Community 292](Community_292.md) (14 shared connections)
+- [Community 293](Community_293.md) (11 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 59](Community_59.md) (3 shared connections)
 - [Community 653](Community_653.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
@@ -52,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 71 (65%)
-- INFERRED: 39 (35%)
+- EXTRACTED: 66 (62%)
+- INFERRED: 40 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

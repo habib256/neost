@@ -1,62 +1,51 @@
 # Community 193
 
-> 31 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **CellRef** (17 connections) — `src/core/HeatMapView.hpp`
-- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
-- **.epoch()** (8 connections) — `src/core/HeatMap.hpp`
-- **heatJump()** (8 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatRegionName()** (7 connections) — `src/gui/HeatMapCanvas.cpp`
-- **HeatWindow** (7 connections)
-- **hit()** (6 connections) — `src/core/HeatMapView.cpp`
-- **heatHere()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatZoomTo()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **labelBox()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatFreeTextures()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatGoSpot()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **uploadTexture()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ImDrawList** (3 connections)
-- **ImDrawCmd** (2 connections)
-- **HeatMap** (2 connections)
-- **ImVec2** (2 connections)
-- **vector** (1 connections)
-- **cell** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 6 more nodes in this community*
+- **.insert()** (15 connections) — `src/io/CdRom.hpp`
+- **.eject()** (9 connections) — `src/io/CdRom.hpp`
+- **.stopAudio()** (8 connections) — `src/io/CdRom.hpp`
+- **File** (6 connections) — `src/io/CdImage.hpp`
+- **string** (6 connections)
+- **.cmdStartStop()** (5 connections) — `src/io/CdRom.hpp`
+- **.path()** (5 connections) — `src/io/CdImage.hpp`
+- **.path()** (5 connections) — `src/io/CdRom.hpp`
+- **.clearTransfer()** (4 connections) — `src/io/CdRom.hpp`
+- **.swap()** (4 connections) — `src/io/CdImage.hpp`
+- **.catalog()** (3 connections) — `src/io/CdImage.hpp`
+- **.error()** (3 connections) — `src/io/CdImage.hpp`
+- **CdRom::abortCommand()** (3 connections) — `src/io/CdRom.cpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **string** (1 connections)
+- **dataOffset** (1 connections) — `src/io/CdImage.hpp`
+- **fp** (1 connections) — `src/io/CdImage.hpp`
+- **path** (1 connections) — `src/io/CdImage.hpp`
+- **size** (1 connections) — `src/io/CdImage.hpp`
 
 ## Relationships
 
-- [Community 121](Community_121.md) (16 shared connections)
-- [Community 221](Community_221.md) (6 shared connections)
-- [Community 141](Community_141.md) (6 shared connections)
-- [Community 114](Community_114.md) (6 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
-- [Community 362](Community_362.md) (3 shared connections)
-- [Community 235](Community_235.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
+- [Community 115](Community_115.md) (10 shared connections)
+- [Community 131](Community_131.md) (8 shared connections)
+- [Community 53](Community_53.md) (8 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
+- [Community 409](Community_409.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 178](Community_178.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `src/gui/HeatMapCanvas.cpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.cpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (72%)
-- INFERRED: 32 (28%)
+- EXTRACTED: 32 (52%)
+- INFERRED: 29 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

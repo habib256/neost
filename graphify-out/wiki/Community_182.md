@@ -1,51 +1,56 @@
 # Community 182
 
-> 25 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
+- **string** (22 connections)
+- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
+- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
+- **.find()** (9 connections) — `src/io/CompDisks.hpp`
+- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
+- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
+- **.load()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
+- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
+- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
+- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
+- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
+- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
+- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
+- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
+- **readText()** (4 connections) — `src/io/CompDisks.cpp`
+- **LocalIndex** (1 connections)
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 627](Community_627.md) (5 shared connections)
-- [Community 135](Community_135.md) (3 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 187](Community_187.md) (15 shared connections)
+- [Community 224](Community_224.md) (11 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `src/io/CompDisks.cpp`
+- `src/io/CompDisks.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 90 (81%)
+- INFERRED: 21 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

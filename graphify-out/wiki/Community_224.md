@@ -1,35 +1,37 @@
 # Community 224
 
-> 11 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
-- **string** (4 connections)
-- **vector** (2 connections)
-- **channel** (1 connections) — `src/gui/AppConfig.hpp`
-- **name** (1 connections) — `src/gui/AppConfig.hpp`
-- **uid** (1 connections) — `src/gui/AppConfig.hpp`
-- **zones** (1 connections) — `src/gui/AppConfig.hpp`
-- **channels** (1 connections) — `src/gui/AppConfig.hpp`
-- **name** (1 connections) — `src/gui/AppConfig.hpp`
-- **uid** (1 connections) — `src/gui/AppConfig.hpp`
+- **Reader** (17 connections) — `src/io/CompDisks.cpp`
+- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
+- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
+- **.str()** (6 connections) — `src/io/CompDisks.cpp`
+- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
+- **.take()** (4 connections) — `src/io/CompDisks.cpp`
+- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
+- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
+- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
+- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
+- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
+- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
+- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
+- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
+- **size_t** (1 connections)
+- **i_** (1 connections) — `src/io/CompDisks.cpp`
 
 ## Relationships
 
-- [Community 21](Community_21.md) (4 shared connections)
-- [Community 11](Community_11.md) (2 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 182](Community_182.md) (11 shared connections)
 
 ## Source Files
 
-- `src/gui/AppConfig.hpp`
+- `src/io/CompDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 40 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

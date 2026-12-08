@@ -1,67 +1,62 @@
 # Community 71
 
-> 31 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
-- **.onSlice()** (11 connections) — `src/core/Blitter.hpp`
-- **8. Blitter (blitter.c)** (11 connections) — `docs/HATARI_MAPPING.md`
-- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
-- **Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25)** (10 connections) — `CHANGELOG.md`
-- **.readWord()** (9 connections) — `src/core/Blitter.hpp`
-- **.writeWord()** (9 connections) — `src/core/Blitter.hpp`
-- **.rebaseQuantumAndSync()** (9 connections) — `src/core/Cpu68k.hpp`
-- **Blitter::start()** (9 connections) — `src/core/Blitter.cpp`
-- **.inRun()** (9 connections) — `src/core/Cpu68k.hpp`
-- **.noteCpuBusAccess()** (8 connections) — `src/core/Blitter.hpp`
-- **Blitter::onSlice()** (8 connections) — `src/core/Blitter.cpp`
-- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
-- **.runSlice()** (6 connections) — `src/core/Blitter.hpp`
-- **8. Blitter — `Blitter.cpp` ↔ `blitter.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Fdc::registerWait()** (5 connections) — `src/io/Fdc.cpp`
-- **blitWordFault()** (5 connections) — `src/core/Blitter.cpp`
-- **.armPreStartWindow()** (4 connections) — `src/core/Blitter.hpp`
-- **.finishTransfer()** (4 connections) — `src/core/Blitter.hpp`
-- **.start()** (4 connections) — `src/core/Blitter.hpp`
-- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
-- **.accessCycles()** (3 connections) — `src/core/Blitter.hpp`
-- **accessObserver** (3 connections) — `src/core/Blitter.hpp`
-- **Le blitter a enfin un étalon — et il trouve une divergence (A1+A2+A3) (2026-08-26)** (3 connections) — `CHANGELOG.md`
-- *... and 6 more nodes in this community*
+- **Rewind** (34 connections) — `src/core/Rewind.hpp`
+- **.blocker()** (15 connections) — `src/core/Rewind.hpp`
+- **.onFrame()** (15 connections) — `src/core/Rewind.hpp`
+- **.stepBack()** (15 connections) — `src/core/Rewind.hpp`
+- **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
+- **Snap** (8 connections) — `src/core/Rewind.hpp`
+- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **.trim()** (3 connections) — `src/core/Rewind.hpp`
+- **.stxWrites()** (3 connections) — `src/io/Fdc.hpp`
+- **size_t** (3 connections)
+- **Machine** (3 connections)
+- **.trim()** (2 connections) — `src/core/Rewind.hpp`
+- **Rewind::clear()** (2 connections) — `src/core/Rewind.cpp`
+- **.setInterval()** (2 connections) — `src/core/Rewind.hpp`
+- **.taken()** (2 connections) — `src/core/Rewind.hpp`
+- **Rewind::trim()** (2 connections) — `src/core/Rewind.cpp`
+- **set** (2 connections)
+- **.bytes()** (1 connections) — `src/core/Rewind.hpp`
+- **.bytes()** (1 connections) — `src/core/Rewind.hpp`
+- **.clear()** (1 connections) — `src/core/Rewind.hpp`
+- **.clear()** (1 connections) — `src/core/Rewind.hpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 37](Community_37.md) (20 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 293](Community_293.md) (9 shared connections)
-- [Community 607](Community_607.md) (5 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
+- [Community 214](Community_214.md) (12 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 87](Community_87.md) (6 shared connections)
+- [Community 503](Community_503.md) (4 shared connections)
 - [Community 39](Community_39.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
-- [Community 154](Community_154.md) (3 shared connections)
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 22](Community_22.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `src/core/Blitter.cpp`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Scheduler.hpp`
-- `src/io/Fdc.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Rewind.cpp`
+- `src/core/Rewind.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (37%)
-- INFERRED: 89 (63%)
+- EXTRACTED: 64 (62%)
+- INFERRED: 40 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

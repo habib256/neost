@@ -4,31 +4,30 @@
 
 ## Key Concepts
 
-- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **.fail()** (5 connections) — `src/io/CdRom.hpp`
+- **CdRom::endDataOut()** (5 connections) — `src/io/CdRom.cpp`
+- **.applyAudioPage()** (4 connections) — `src/io/CdRom.hpp`
+- **.cmdInquiry()** (4 connections) — `src/io/CdRom.hpp`
+- **CdRom::ready()** (4 connections) — `src/io/CdRom.cpp`
+- **CdRom::interruptMediaTransfer()** (3 connections) — `src/io/CdRom.cpp`
+- **putText()** (3 connections) — `src/io/CdRom.cpp`
+- **size_t** (2 connections)
 
 ## Relationships
 
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 115](Community_115.md) (9 shared connections)
+- [Community 53](Community_53.md) (6 shared connections)
+- [Community 409](Community_409.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/io/CdRom.cpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 22 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

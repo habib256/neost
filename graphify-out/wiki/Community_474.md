@@ -1,6 +1,6 @@
 # Community 474
 
-> 13 nodes
+> 16 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
 - **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
+- **DockLayout.hpp** (4 connections) — `src/gui/DockLayout.hpp`
 - **ImGuiSettingsHandler** (4 connections)
 - **App** (4 connections)
 - **ImGuiContext** (4 connections)
@@ -16,24 +17,26 @@
 - **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
+- **App** (2 connections) — `src/gui/DockLayout.hpp`
+- **DockLayout.hpp** (1 connections) — `src/gui/DockLayout.hpp`
 - **ImGuiTextBuffer** (1 connections)
 
 ## Relationships
 
 - [Community 550](Community_550.md) (6 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
 - [Community 114](Community_114.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/DockLayout.cpp`
+- `src/gui/DockLayout.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (88%)
-- INFERRED: 4 (12%)
+- EXTRACTED: 34 (89%)
+- INFERRED: 4 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

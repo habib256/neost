@@ -1,29 +1,34 @@
 # Community 435
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **Blitter** (1 connections)
-- **Bus** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **string** (2 connections)
+- **App** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 190](Community_190.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_reset_retention_logic.cpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

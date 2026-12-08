@@ -1,53 +1,65 @@
 # Community 26
 
-> 28 nodes
+> 96 nodes
 
 ## Key Concepts
 
+- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
+- **check_compare_titles.py** (26 connections) — `tools/check_compare_titles.py`
+- **compare_sound.py** (25 connections) — `tools/compare_sound.py`
+- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
 - **midi_compare.py** (16 connections) — `tools/midi_compare.py`
 - **MeasurementCases** (13 connections) — `tools/check_compare_titles.py`
+- **main()** (12 connections) — `tools/check_compare_titles.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
+- **build_parser()** (11 connections) — `tools/title_cmd.py`
+- **compare()** (11 connections) — `tools/compare_sound.py`
+- **one()** (11 connections) — `tools/compare_titles.py`
+- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
+- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
+- **main()** (9 connections) — `tools/compare_titles.py`
+- **finish_args()** (8 connections) — `tools/title_cmd.py`
+- **neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
 - **compare()** (8 connections) — `tools/midi_compare.py`
 - **read_smf()** (8 connections) — `tools/midi_compare.py`
+- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
+- **main()** (8 connections) — `tools/trace_tos206_boot.py`
+- **Path** (8 connections)
 - **read_log()** (7 connections) — `tools/midi_compare.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
-- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
-- **main()** (5 connections) — `tools/midi_compare.py`
-- **to_smf()** (5 connections) — `tools/midi_compare.py`
-- **.smf()** (4 connections) — `tools/check_compare_titles.py`
-- **.test_audio_constant_active_envelope_has_no_correlation()** (4 connections) — `tools/check_compare_titles.py`
-- **notes_of()** (4 connections) — `tools/midi_compare.py`
-- **.test_audio_halt_with_exit_zero_is_a_capture_error()** (3 connections) — `tools/check_compare_titles.py`
-- **.test_midi_pedal_during_the_final_held_note()** (3 connections) — `tools/check_compare_titles.py`
-- **.test_smf_rejects_missing_or_truncated_tracks()** (3 connections) — `tools/check_compare_titles.py`
-- **.test_smf_type_two_is_not_one_timeline()** (3 connections) — `tools/check_compare_titles.py`
-- **_read_smf_track()** (3 connections) — `tools/midi_compare.py`
-- **hatari()** (2 connections) — `tools/check_compare_titles.py`
-- **.test_full_keeps_native_pixels_for_equal_dimensions()** (2 connections) — `tools/check_compare_titles.py`
-- **.test_midi_invalid_clock_or_decreasing_timestamp()** (2 connections) — `tools/check_compare_titles.py`
-- **linfit()** (2 connections) — `tools/midi_compare.py`
-- **rd_vlq()** (2 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (2 connections) — `tools/midi_compare.py`
-- **.setUp()** (1 connections) — `tools/check_compare_titles.py`
-- **hatari()** (1 connections) — `tools/check_compare_titles.py`
-- *... and 3 more nodes in this community*
+- **parse_mem()** (7 connections) — `tools/title_cmd.py`
+- **swap_copy()** (6 connections) — `tools/title_cmd.py`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (8 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 149](Community_149.md) (3 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
+- [Community 226](Community_226.md) (50 shared connections)
+- [Community 186](Community_186.md) (8 shared connections)
+- [Community 20](Community_20.md) (8 shared connections)
+- [Community 149](Community_149.md) (6 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 299](Community_299.md) (3 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/CASE_STUDIES.md`
 - `tools/check_compare_titles.py`
+- `tools/compare_sound.py`
+- `tools/compare_titles.py`
 - `tools/midi_compare.py`
+- `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 287 (96%)
+- INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

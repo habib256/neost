@@ -1,12 +1,11 @@
 # Community 127
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
 - **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.step()** (6 connections) — `tests/blitter_rmw_logic.cpp`
 - **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
 - **Blitter** (2 connections)
 - **Bus** (2 connections)
@@ -32,14 +31,11 @@
 
 ## Relationships
 
-- [Community 36](Community_36.md) (3 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
 - [Community 553](Community_553.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 35 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,61 @@
 # Community 177
 
-> 45 nodes
+> 33 nodes
 
 ## Key Concepts
 
 - **CrtEffectStack.cpp** (20 connections) — `src/gui/CrtEffectStack.cpp`
 - **OpenGLShader.cpp** (17 connections) — `src/gui/OpenGLShader.cpp`
-- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
-- **KeyboardWindow.cpp** (13 connections) — `src/gui/KeyboardWindow.cpp`
+- **StScreenView.hpp** (10 connections) — `src/gui/StScreenView.hpp`
 - **GlHeaders.hpp** (8 connections) — `src/gui/GlHeaders.hpp`
 - **compileShaderProgram()** (6 connections) — `src/gui/OpenGLShader.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
 - **StScreenView.hpp** (5 connections) — `src/gui/StScreenView.hpp`
 - **GlslDialect** (4 connections) — `src/gui/OpenGLShader.cpp`
 - **CrtEffectStack::initialize()** (4 connections) — `src/gui/CrtEffectStack.cpp`
 - **framebufferTexture2DCompat()** (4 connections) — `src/gui/CrtEffectStack.cpp`
 - **glslDialects()** (4 connections) — `src/gui/OpenGLShader.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
 - **GLuint** (4 connections)
 - **gl** (4 connections)
-- **stb_image** (4 connections)
 - **bindFramebufferCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
 - **deleteFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
 - **genFramebuffersCompat()** (3 connections) — `src/gui/CrtEffectStack.cpp`
 - **compileOne()** (3 connections) — `src/gui/OpenGLShader.cpp`
 - **loadEntryPoints()** (3 connections) — `src/gui/OpenGLShader.cpp`
-- *... and 20 more nodes in this community*
+- **OpenGLShader.h** (3 connections) — `src/gui/OpenGLShader.h`
+- **GLenum** (3 connections)
+- **glext** (3 connections)
+- **App** (2 connections) — `src/gui/StScreenView.hpp`
+- **Machine** (2 connections) — `src/gui/StScreenView.hpp`
+- **checkFramebufferStatusCompat()** (2 connections) — `src/gui/CrtEffectStack.cpp`
+- **loadEntryPoints()** (2 connections) — `src/gui/CrtEffectStack.cpp`
+- **string** (2 connections)
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (16 shared connections)
-- [Community 553](Community_553.md) (8 shared connections)
-- [Community 293](Community_293.md) (7 shared connections)
-- [Community 442](Community_442.md) (5 shared connections)
-- [Community 214](Community_214.md) (4 shared connections)
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 297](Community_297.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 564](Community_564.md) (1 shared connections)
-- [Community 422](Community_422.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 550](Community_550.md) (12 shared connections)
+- [Community 442](Community_442.md) (4 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 542](Community_542.md) (2 shared connections)
+- [Community 318](Community_318.md) (2 shared connections)
+- [Community 422](Community_422.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 451](Community_451.md) (2 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 430](Community_430.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/CrtEffectStack.cpp`
 - `src/gui/GlHeaders.hpp`
-- `src/gui/KeyboardWindow.cpp`
 - `src/gui/OpenGLShader.cpp`
 - `src/gui/OpenGLShader.h`
 - `src/gui/StScreenView.hpp`
-- `src/gui/StbImage.cpp`
-- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 118 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 81 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

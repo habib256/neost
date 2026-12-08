@@ -1,6 +1,6 @@
 # Community 275
 
-> 28 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -10,11 +10,9 @@
 - **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
 - **AudioMix.hpp** (10 connections) — `src/core/AudioMix.hpp`
 - **atomic** (10 connections)
-- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
 - **SampleRing.hpp** (8 connections) — `src/audio/SampleRing.hpp`
 - **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
-- **GmSynth** (4 connections) — `src/audio/Audio.hpp`
-- **Mt32Synth** (4 connections) — `src/audio/Audio.hpp`
+- **system_error** (5 connections)
 - **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
 - **string** (4 connections)
 - **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
@@ -26,25 +24,24 @@
 - **YM2149** (2 connections) — `src/core/AudioMix.hpp`
 - **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
 - **sameFile()** (2 connections) — `src/util/HostFile.cpp`
-- **vector** (1 connections)
 - **size_t** (1 connections)
 - **error_code** (1 connections)
-- *... and 3 more nodes in this community*
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 94](Community_94.md) (14 shared connections)
-- [Community 442](Community_442.md) (12 shared connections)
-- [Community 550](Community_550.md) (10 shared connections)
+- [Community 94](Community_94.md) (15 shared connections)
+- [Community 442](Community_442.md) (11 shared connections)
+- [Community 550](Community_550.md) (11 shared connections)
 - [Community 553](Community_553.md) (9 shared connections)
 - [Community 293](Community_293.md) (5 shared connections)
 - [Community 503](Community_503.md) (3 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 - [Community 68](Community_68.md) (1 shared connections)
 - [Community 298](Community_298.md) (1 shared connections)
+- [Community 318](Community_318.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 102 (100%)
+- EXTRACTED: 96 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

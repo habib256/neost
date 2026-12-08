@@ -1,11 +1,12 @@
 # Community 218
 
-> 48 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **hatari_side.c** (35 connections) — `tools/crossbar_diff/hatari_side.c`
 - **runSeed()** (16 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
+- **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
 - **hx_pair** (5 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
 - **Result** (4 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
 - **hx_pairs()** (3 connections) — `tools/crossbar_diff/hatari_side.c`
@@ -28,15 +29,18 @@
 - **CycInt_AcknowledgeInterrupt()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
 - **Cycles_GetClockCounterOnWriteAccess()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
 - **DMA_MaskAddressHigh()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
-- **DSP_SsiReadTxValue()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
-- *... and 23 more nodes in this community*
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 293](Community_293.md) (4 shared connections)
-- [Community 133](Community_133.md) (3 shared connections)
+- [Community 262](Community_262.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 542](Community_542.md) (2 shared connections)
 - [Community 189](Community_189.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
@@ -46,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (80%)
-- INFERRED: 13 (20%)
+- EXTRACTED: 59 (82%)
+- INFERRED: 13 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

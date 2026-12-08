@@ -1,6 +1,6 @@
 # Community 496
 
-> 66 nodes
+> 74 nodes
 
 ## Key Concepts
 
@@ -28,23 +28,23 @@
 - **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **siblingDisks()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 41 more nodes in this community*
+- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 196](Community_196.md) (87 shared connections)
+- [Community 196](Community_196.md) (88 shared connections)
 - [Community 91](Community_91.md) (31 shared connections)
-- [Community 253](Community_253.md) (19 shared connections)
-- [Community 428](Community_428.md) (16 shared connections)
-- [Community 10](Community_10.md) (15 shared connections)
-- [Community 54](Community_54.md) (14 shared connections)
-- [Community 87](Community_87.md) (10 shared connections)
-- [Community 214](Community_214.md) (7 shared connections)
-- [Community 38](Community_38.md) (7 shared connections)
+- [Community 178](Community_178.md) (16 shared connections)
+- [Community 54](Community_54.md) (16 shared connections)
+- [Community 428](Community_428.md) (15 shared connections)
+- [Community 292](Community_292.md) (13 shared connections)
+- [Community 214](Community_214.md) (9 shared connections)
+- [Community 38](Community_38.md) (9 shared connections)
+- [Community 87](Community_87.md) (7 shared connections)
 - [Community 14](Community_14.md) (6 shared connections)
-- [Community 622](Community_622.md) (5 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 8](Community_8.md) (5 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 380 (81%)
-- INFERRED: 90 (19%)
+- EXTRACTED: 406 (82%)
+- INFERRED: 92 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---
