@@ -40,11 +40,12 @@ def parse_p6(data: bytes) -> tuple[int, int, bytes]:
     # Garder un premier pixel qui vaudrait 10 ou 32. Certains outils écrivent
     # l'en-tête avec CRLF : si le raster tient après, consommer la ligne entière.
     start = pos + 1
-    if data[pos:pos + 2] == b"\r\n" and len(data) >= start + 1 + size:
+    if data[pos:pos + 2] == b"\r\n" and len(data) == start + 1 + size:
         start += 1
-    body = data[start:start + size]
+    # Une capture attendue contient une seule image, même si PPM accepte les suites.
+    body = data[start:]
     if not size or len(body) != size:
-        raise ValueError(f"raster tronqué ou vide ({len(body)} octets pour {width}x{height})")
+        raise ValueError(f"raster de taille incorrecte ({len(body)} octets pour {width}x{height})")
     if maxval < 255:
         if max(body) > maxval:
             raise ValueError(f"composante supérieure au maxval {maxval}")

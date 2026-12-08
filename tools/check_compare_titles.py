@@ -5,6 +5,9 @@ import argparse
 import hashlib
 import io
 import struct
+import subprocess
+import unittest
+import zlib
 from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,9 +17,137 @@ from unittest.mock import patch
 from compare_titles import Image, mouse_events, parse_mouse, pixel_difference, read_neost_frames
 import compare_titles
 import compare_sound
+import compare_screenshot
+from check_ppm_nonuniform import parse_p6
 import midi_compare
 import run_etalons
 import run_game_replay
+
+
+class MeasurementCases(unittest.TestCase):
+    def setUp(self):
+        work = TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.work = Path(work.name)
+
+    def test_ppm_rejects_multiple_captures(self):
+        ppm = b"P6\n1 1\n255\n\x0a\x20\x0d"
+        self.assertEqual(parse_p6(ppm), (1, 1, bytes([10, 32, 13])))
+        self.assertEqual(parse_p6(ppm.replace(b"255\n", b"255\r\n")), (1, 1, bytes([10, 32, 13])))
+        with self.assertRaises(ValueError):
+            parse_p6(ppm + ppm)
+
+    def test_png_rejects_incomplete_capture(self):
+        def chunk(kind, body):
+            return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+
+        name = self.work / "frame.png"
+        header = chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0))
+        data = b"\x89PNG\r\n\x1a\n" + header + chunk(b"IDAT", zlib.compress(bytes(4)))
+        end = chunk(b"IEND", b"")
+        name.write_bytes(data + end)
+        self.assertEqual(compare_screenshot._load_image(name), (1, 1, bytes(3)))
+        for broken in (data, data + end[:-1], data + end[:-1] + bytes([end[-1] ^ 1])):
+            with self.subTest(length=len(broken)), patch.object(compare_screenshot.subprocess, "run") as ffmpeg:
+                name.write_bytes(broken)
+                with self.assertRaises(ValueError):
+                    compare_screenshot._load_image(name)
+                ffmpeg.assert_not_called()
+
+    def test_full_keeps_native_pixels_for_equal_dimensions(self):
+        w, h = 2 * compare_screenshot.BUFFER[2], 2 * compare_screenshot.BUFFER[3]
+        a, b = self.work / "a.ppm", self.work / "b.ppm"
+        header = f"P6\n{w} {h}\n255\n".encode()
+        a.write_bytes(header + bytes(w * h * 3))
+        b.write_bytes(header + b"\x01" + bytes(w * h * 3 - 1))
+        diff, total, _ = compare_screenshot.compare(a, b, "full")
+        self.assertEqual((diff, total), (1, w * h))
+        b.write_bytes(f"P6\n{w // 2} {h // 2}\n255\n".encode() + bytes(w * h * 3 // 4))
+        diff, total, _ = compare_screenshot.compare(a, b, "full")
+        self.assertEqual((diff, total), (0, w * h // 4))
+
+    def test_midi_system_status_cancels_running_status(self):
+        log = self.work / "midi.log"
+        sequence = bytes.fromhex("90 3c 40 3d f8 40 f0 7d f7 3e 40 f1 00 01 90 40 40")
+        log.write_text("".join(f"{i} {byte:02x}\n" for i, byte in enumerate(sequence)))
+        messages = [m for _, m in midi_compare.read_log(log)]
+        notes, _ = midi_compare.notes_of(midi_compare.read_log(log))
+        self.assertEqual([note[2] for note in notes], [60, 61, 64])
+        self.assertIn(b"\xf8", messages)
+        self.assertEqual([m for m in messages if m[0] == 0xF1], [b"\xf1\x00"])
+        exported = self.work / "export.mid"
+        midi_compare.to_smf(midi_compare.read_log(log), exported)
+        notes, _ = midi_compare.notes_of(midi_compare.read_smf(exported))
+        self.assertEqual([note[2] for note in notes], [60, 61, 64])
+
+    def test_midi_invalid_clock_or_decreasing_timestamp(self):
+        log = self.work / "midi.log"
+        for text in ("# cpu_hz=0\n0 90\n", "20 90\n10 3c\n20 40\n"):
+            with self.subTest(text=text):
+                log.write_text(text)
+                with self.assertRaises(ValueError):
+                    midi_compare.read_log(log)
+
+    @staticmethod
+    def smf(*tracks, fmt=0, count=None):
+        header = b"MThd" + struct.pack(">IHHH", 6, fmt, len(tracks) if count is None else count, 96)
+        return header + b"".join(b"MTrk" + struct.pack(">I", len(track)) + track for track in tracks)
+
+    def test_smf_rejects_missing_or_truncated_tracks(self):
+        song = self.work / "song.mid"
+        track = bytes.fromhex("00 90 3C 40 30 80 3C 00 00 FF 2F 00")
+        historical = bytes.fromhex("00 90 3C 40 00 FF 01 01 41 30 3C 00 00 FF 2F 00")
+        song.write_bytes(self.smf(historical))
+        self.assertEqual(midi_compare.read_smf(song)[-1], (.25, b"\x90\x3c\x00"))
+        for data in (self.smf(track)[:-1], self.smf(track, fmt=1, count=2),
+                     self.smf(bytes.fromhex("00 90 3C"))):
+            with self.subTest(data=data.hex()):
+                song.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    midi_compare.read_smf(song)
+
+    def test_smf_type_two_is_not_one_timeline(self):
+        song = self.work / "song.mid"
+        first = bytes.fromhex("00 90 3C 40 30 80 3C 00 00 FF 2F 00")
+        second = bytes.fromhex("00 90 3E 40 30 80 3E 00 00 FF 2F 00")
+        song.write_bytes(self.smf(first, second, fmt=1))
+        self.assertEqual(len(midi_compare.read_smf(song)), 4)
+        song.write_bytes(self.smf(first, second, fmt=2))
+        with self.assertRaisesRegex(ValueError, "format"):
+            midi_compare.read_smf(song)
+
+    def test_midi_pedal_during_the_final_held_note(self):
+        song, log = self.work / "song.mid", self.work / "midi.log"
+        track = bytes.fromhex("00 90 3C 40 18 B0 40 7F 18 80 3C 00 00 FF 2F 00")
+        song.write_bytes(self.smf(track))
+        for pedal, expected in (([], 1), ([(125, "B0 40 7F")], 0)):
+            with self.subTest(pedal=pedal), redirect_stdout(io.StringIO()):
+                events = [(0, "90 3C 40"), *pedal, (250, "80 3C 00")]
+                log.write_text("# cpu_hz=1000\n" + "".join(f"{t} {b}\n" for t, msg in events for b in msg.split()))
+                self.assertEqual(midi_compare.compare(log, song, 5, 1, 0, 12), expected)
+
+    def test_audio_halt_with_exit_zero_is_a_capture_error(self):
+        path = self.work / "d.st"
+        args = SimpleNamespace(launch=False, auto=None, machine="st", rom="r", mem="1m", frames=50)
+        def hatari(_disk, _args, _work, wav):
+            wav.touch()
+        with patch.object(compare_sound.subprocess, "run", return_value=subprocess.CompletedProcess(
+                [], 0, stdout=b"", stderr=b"[headless] CPU halted")), \
+             patch.object(compare_sound, "run_hatari", side_effect=hatari), \
+             patch.object(compare_sound, "envelope", return_value=[0.0]):
+            self.assertEqual(compare_sound.compare(path, args)["verdict"], "error")
+
+    def test_audio_constant_active_envelope_has_no_correlation(self):
+        path = self.work / "d.st"
+        args = SimpleNamespace(launch=False, auto=None, window=12, min_corr=.7)
+        def hatari(_disk, _args, _work, wav):
+            wav.touch()
+        with patch.object(compare_sound, "run_neost"), \
+             patch.object(compare_sound, "run_hatari", side_effect=hatari), \
+             patch.object(compare_sound, "envelope", return_value=[100.0] * 30):
+            result = compare_sound.compare(path, args)
+        self.assertEqual(result["verdict"], "inconclusive")
+        self.assertNotIn("corr", result)
 
 
 def check_sound_capture() -> None:
@@ -76,6 +207,9 @@ def check_midi_performance() -> None:
 
 
 def main() -> int:
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(MeasurementCases)
+    if not unittest.TextTestRunner().run(suite).wasSuccessful():
+        return 1
     check_midi_performance()
     check_sound_capture()
     with TemporaryDirectory() as tmp:
