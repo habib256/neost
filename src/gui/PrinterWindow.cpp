@@ -5,14 +5,7 @@
 // =============================================================================
 #include "gui/PrinterWindow.hpp"
 
-#ifdef __APPLE__
-#include <OpenGL/gl.h>
-#else
-#ifdef _WIN32
-#include <windows.h>
-#endif
-#include <GL/gl.h>
-#endif
+#include <GLFW/glfw3.h>   // OpenGL de la plateforme, comme gui/App.cpp
 
 #include "imgui.h"
 #include "gui/App.hpp"
@@ -25,6 +18,12 @@
 #include <cstdint>
 #include <filesystem>
 #include <vector>
+
+// L'en-tête GL 1.1 de
+// MinGW ne connaît pas GL_CLAMP_TO_EDGE (OpenGL 1.2) : le build Windows échouait dessus.
+#ifndef GL_CLAMP_TO_EDGE
+#define GL_CLAMP_TO_EDGE 0x812F
+#endif
 
 namespace {
 // Aperçu : la feuille réduite d'un facteur 3 (2040 × 2376 → 680 × 792), une case de
