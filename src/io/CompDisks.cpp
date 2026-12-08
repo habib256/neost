@@ -86,22 +86,27 @@ bool readText(const std::string& path, std::string& text) {
 // \" \\ \/ \b \f \n \r \t \uXXXX sont rendus en UTF-8 (paires de substitution comprises).
 class Reader {
 public:
-    explicit Reader(const std::string& s) : s_(s) {}
+    explicit Reader(const std::string& s) : s_(s) {
+        if (s_.compare(0, 3, "\xEF\xBB\xBF") == 0) i_ = 3;
+    }
     bool fail() const { return fail_; }
 
-    void ws() { while (i_ < s_.size() && std::isspace(static_cast<unsigned char>(s_[i_]))) ++i_; }
-    bool eat(char c) { ws(); if (i_ < s_.size() && s_[i_] == c) { ++i_; return true; } return false; }
+    void ws() { while (i_ < s_.size() && isSpace(s_[i_])) ++i_; }
+    bool eat(char c) { ws(); return take(c); }
     bool peek(char c) { ws(); return i_ < s_.size() && s_[i_] == c; }
+    bool atEnd() { ws(); return i_ == s_.size(); }
 
     std::string str() {
         std::string out;
         if (!eat('"')) { fail_ = true; return out; }
-        while (i_ < s_.size() && s_[i_] != '"') {
+        while (i_ < s_.size() && !fail_) {
             char c = s_[i_++];
+            if (c == '"') return out;
+            if (static_cast<unsigned char>(c) < 0x20) break;
             if (c != '\\') { out += c; continue; }
-            if (i_ >= s_.size()) { fail_ = true; return out; }
-            c = s_[i_++];
-            switch (c) {
+            if (i_ == s_.size()) break;
+            switch (c = s_[i_++]) {
+                case '"': case '\\': case '/': out += c; break;
                 case 'b': out += '\b'; break;
                 case 'f': out += '\f'; break;
                 case 'n': out += '\n'; break;
@@ -109,26 +114,29 @@ public:
                 case 't': out += '\t'; break;
                 case 'u': {
                     unsigned cp = hex4();
-                    if (cp >= 0xD800 && cp < 0xDC00 && i_ + 1 < s_.size() && s_[i_] == '\\' && s_[i_ + 1] == 'u') {
-                        i_ += 2;
+                    if (cp >= 0xD800 && cp <= 0xDBFF) {
+                        if (!take('\\') || !take('u')) { fail_ = true; break; }
                         const unsigned lo = hex4();
+                        if (lo < 0xDC00 || lo > 0xDFFF) { fail_ = true; break; }
                         cp = 0x10000 + ((cp - 0xD800) << 10) + (lo - 0xDC00);
+                    } else if (cp >= 0xDC00 && cp <= 0xDFFF) {
+                        fail_ = true;
+                        break;
                     }
-                    utf8(out, cp);
+                    if (!fail_) utf8(out, cp);
                     break;
                 }
-                default: out += c; break;   // \" \\ \/
+                default: fail_ = true; break;
             }
         }
-        if (!eat('"')) fail_ = true;
-        return out;
+        fail_ = true;
+        return {};
     }
 
-    // Saute une valeur quelconque (nombre, booléen, tableau, objet) : le catalogue
-    // n'en a pas, mais une évolution du format ne doit pas tout rejeter.
+    // Les champs inconnus peuvent contenir des valeurs JSON de toute forme.
     void skipValue() {
         ws();
-        if (i_ >= s_.size()) { fail_ = true; return; }
+        if (i_ == s_.size()) { fail_ = true; return; }
         const char c = s_[i_];
         if (c == '"') { str(); return; }
         if (c == '{' || c == '[') {
@@ -136,16 +144,37 @@ public:
             ++i_;
             if (eat(close)) return;
             do {
-                if (c == '{') { str(); if (!eat(':')) { fail_ = true; return; } }
+                if (c == '{') { str(); if (fail_ || !eat(':')) { fail_ = true; return; } }
                 skipValue();
             } while (!fail_ && eat(','));
             if (!eat(close)) fail_ = true;
             return;
         }
-        while (i_ < s_.size() && s_[i_] != ',' && s_[i_] != '}' && s_[i_] != ']') ++i_;
+        for (const char* literal : {"true", "false", "null"}) {
+            const auto len = std::char_traits<char>::length(literal);
+            if (s_.compare(i_, len, literal) == 0) { i_ += len; return; }
+        }
+        take('-');
+        if (!take('0') && !digits()) { fail_ = true; return; }
+        if (take('.') && !digits()) { fail_ = true; return; }
+        if (take('e') || take('E')) {
+            if (!take('+')) take('-');
+            if (!digits()) fail_ = true;
+        }
     }
 
 private:
+    static bool isSpace(char c) { return c == ' ' || c == '\t' || c == '\n' || c == '\r'; }
+    bool take(char c) {
+        if (i_ == s_.size() || s_[i_] != c) return false;
+        ++i_;
+        return true;
+    }
+    bool digits() {
+        const auto start = i_;
+        while (i_ < s_.size() && s_[i_] >= '0' && s_[i_] <= '9') ++i_;
+        return i_ != start;
+    }
     unsigned hex4() {
         unsigned v = 0;
         for (int k = 0; k < 4; ++k) {
@@ -250,7 +279,7 @@ bool CompDiskCatalog::readCatalogue(const std::string& json, bool supplement) {
         if (!r.eat(',')) break;
         if (r.peek('}')) return false;
     }
-    if (!r.eat('}')) return false;
+    if (!r.eat('}') || !r.atEnd()) return false;
     if (!supplement) {
         entries_.clear();
         byStem_.clear();
@@ -305,7 +334,7 @@ bool CompDiskCatalog::loadLegendIndex(const std::string& path) {
 
 bool CompDiskCatalog::loadLocalIndex(const std::string& path, LocalIndex& index) {
     namespace fs = std::filesystem;
-    index.clear();
+    LocalIndex parsed;
     std::ifstream input(path);
     std::string line;
     if (!std::getline(input, line)) return false;
@@ -327,9 +356,11 @@ bool CompDiskCatalog::loadLocalIndex(const std::string& path, LocalIndex& index)
         for (std::size_t pos = 0; (pos = info.games.find(" ; ", pos)) != std::string::npos; ++pos) {
             info.games.replace(pos, 3, ", ");
         }
-        index.try_emplace((directory / relative).lexically_normal().generic_string(), std::move(info));
+        parsed.try_emplace((directory / relative).lexically_normal().generic_string(), std::move(info));
     }
-    return !input.bad();
+    if (input.bad()) return false;
+    index.swap(parsed);
+    return true;
 }
 
 const CompDiskInfo* CompDiskCatalog::find(const std::string& imagePath) const {

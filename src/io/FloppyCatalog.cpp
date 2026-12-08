@@ -6,6 +6,7 @@
 #include "io/FloppyCatalog.hpp"
 
 #include <algorithm>
+#include <bitset>
 #include <cctype>
 
 namespace neost {
@@ -74,7 +75,7 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
     std::vector<std::pair<std::string, int>> dirs;
     uint8_t sec[512];
     for (int s = 0; s < rootSectors; ++s) {
-        if (!read(rootStart + s, sec)) break;
+        if (!read(rootStart + s, sec)) return false;
         bool end = false;
         for (int i = 0; i < 512; i += 32) {
             if (sec[i] == 0x00) { end = true; break; }
@@ -91,9 +92,29 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
         if (!read((reserved ? reserved : 1) + s, fat.data() + std::size_t(s) * 512)) return true;
     auto next = [&](int c) {
         const std::size_t off = std::size_t(c) * 3 / 2;
-        if (off + 1 >= fat.size()) return 0xFFF;
+        if (off + 1 >= fat.size()) return 0;
         const int v = fat[off] | (fat[off + 1] << 8);
         return (c & 1) ? (v >> 4) : (v & 0xFFF);
+    };
+    auto readFolder = [&](int cluster, std::vector<FloppyEntry>& entries) {
+        // Une chaîne incomplète peut cacher un autre programme. Seuls une entrée
+        // vide ou un marqueur de fin de chaîne terminent le catalogue normalement.
+        std::bitset<0xFF0> visited;
+        for (int hops = 0; hops < 32; ++hops) {
+            if (cluster < 2 || cluster >= 0xFF0 || visited.test(cluster)) return false;
+            visited.set(cluster);
+            for (int k = 0; k < spc; ++k) {
+                if (!read(dataStart + (cluster - 2) * spc + k, sec)) return false;
+                for (int i = 0; i < 512; i += 32) {
+                    if (sec[i] == 0x00) return true;
+                    FloppyEntry e;
+                    if (parseEntry(sec + i, e)) entries.push_back(std::move(e));
+                }
+            }
+            cluster = next(cluster);
+            if (cluster >= 0xFF8) return true;
+        }
+        return false;
     };
     for (const auto& [name, first] : dirs) {
         const bool isAuto = upper(name) == "AUTO";
@@ -102,20 +123,12 @@ bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out) {
             continue;
         }
         std::vector<FloppyEntry> entries;
-        bool done = false;
-        for (int hops = 0, cluster = first; !done && cluster >= 2 && cluster < 0xFF0 && hops < 32;
-             ++hops, cluster = next(cluster)) {
-            for (int k = 0; k < spc && !done; ++k) {
-                if (!read(dataStart + (cluster - 2) * spc + k, sec)) { done = true; break; }
-                for (int i = 0; i < 512; i += 32) {
-                    if (sec[i] == 0x00) { done = true; break; }
-                    FloppyEntry e;
-                    if (parseEntry(sec + i, e)) entries.push_back(e);
-                }
-            }
-        }
+        const bool complete = readFolder(first, entries);
         if (isAuto) out.autoFolder = std::move(entries);
-        else out.folders.push_back({name, std::move(entries)});
+        else {
+            if (!complete) out.foldersTruncated = true;
+            out.folders.push_back({name, std::move(entries)});
+        }
     }
     return true;
 }

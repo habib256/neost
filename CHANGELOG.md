@@ -18,6 +18,18 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Catalogues de disquettes et métadonnées
+
+- CompDisks reconnaît la signature UTF-8. Il refuse un reste après l’objet
+  JSON, les échappements invalides, les paires UTF-16 incomplètes ou
+  incohérentes et les champs sans valeur. Un rechargement d’index local
+  qui échoue préserve les titres déjà chargés.
+- Le démarrage automatique se fonde sur un catalogue FAT12 suffisamment
+  complet pour établir le choix. Une lecture manquante dans la racine
+  invalide le catalogue. Si le choix dépend des sous-dossiers, un secteur
+  manquant, une chaîne cyclique ou un cluster défectueux écartent le
+  lancement automatique.
+
 ## 2026-12-08 — Cas limites de la souris, de l’audio et du retour arrière
 
 - La souris conserve sa fraction de déplacement après une mesure non finie et

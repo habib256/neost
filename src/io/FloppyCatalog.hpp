@@ -34,14 +34,14 @@ struct FloppyCatalog {
     std::vector<FloppyEntry> autoFolder; // contenu de \AUTO (vide sans dossier AUTO)
     // Dossiers de la racine (hors AUTO) et leur contenu, 16 au plus.
     std::vector<std::pair<std::string, std::vector<FloppyEntry>>> folders;
-    bool foldersTruncated = false;       // au-delà du plafond : unicité d'un programme en dossier inconnue
+    bool foldersTruncated = false;       // dossiers incomplets : unicité d'un programme inconnue
 };
 
 // Lit un secteur LOGIQUE de 512 octets ; faux s'il manque.
 using SectorReader = std::function<bool(int lsn, uint8_t* out512)>;
 
-// Faux si le secteur de boot manque ou si son BPB est incohérent (pas une disquette
-// GEMDOS) ; `bootable` est alors tout de même renseigné quand le secteur a été lu.
+// Faux si le secteur de boot manque, si le BPB est incohérent ou si la racine
+// est illisible ; `bootable` est alors tout de même renseigné quand le secteur a été lu.
 bool readFloppyCatalog(const SectorReader& read, FloppyCatalog& out);
 
 // Le programme à lancer depuis A:, « A:\GAME.PRG », ou vide. Le démarrage automatique
