@@ -1,40 +1,55 @@
 # Community 262
 
-> 11 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **provisionSaveFloppy()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
-- **string** (2 connections)
+- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
+- **string** (22 connections)
+- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
+- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
+- **.find()** (9 connections) — `src/io/CompDisks.hpp`
+- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
+- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
+- **.load()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
+- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
+- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
+- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
+- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
+- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
+- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
+- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
+- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
+- **readText()** (4 connections) — `src/io/CompDisks.cpp`
+- **LocalIndex** (1 connections)
 
 ## Relationships
 
-- [Community 496](Community_496.md) (16 shared connections)
-- [Community 91](Community_91.md) (6 shared connections)
-- [Community 649](Community_649.md) (5 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 273](Community_273.md) (3 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 187](Community_187.md) (15 shared connections)
+- [Community 351](Community_351.md) (11 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `src/io/CompDisks.cpp`
+- `src/io/CompDisks.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (81%)
-- INFERRED: 10 (19%)
+- EXTRACTED: 90 (81%)
+- INFERRED: 21 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

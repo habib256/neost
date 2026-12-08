@@ -1,26 +1,30 @@
 # Community 628
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Direction** (4 connections) — `src/io/Ncr5380.hpp`
-- **None** (1 connections) — `src/io/Ncr5380.hpp`
-- **Receive** (1 connections) — `src/io/Ncr5380.hpp`
-- **Send** (1 connections) — `src/io/Ncr5380.hpp`
+- **.attachUltraSatan()** (4 connections) — `src/io/Fdc.hpp`
+- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
+- **UltraSatan** (1 connections)
 
 ## Relationships
 
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 178](Community_178.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/core/Machine.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (43%)
+- INFERRED: 4 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

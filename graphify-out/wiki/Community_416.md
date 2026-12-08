@@ -1,30 +1,35 @@
 # Community 416
 
-> 8 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
-- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **node** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **x** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **y** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
+- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
+- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
+- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
+- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
+- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
+- **None** (1 connections) — `src/io/PortDevices.hpp`
+- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
+- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
+- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
+- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
+- **Urc** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindowState.hpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

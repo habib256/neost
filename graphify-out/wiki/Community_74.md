@@ -1,6 +1,6 @@
 # Community 74
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -8,32 +8,30 @@
 - **.serializeVidelFrame()** (16 connections) — `src/core/Shifter.hpp`
 - **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
 - **Shifter::videlFrameShown()** (8 connections) — `src/core/Shifter.cpp`
+- **Shifter::beginVidelFrame()** (7 connections) — `src/core/Shifter.cpp`
 - **.pictureHeight()** (5 connections) — `src/core/Videl.hpp`
 - **.hasPicture()** (4 connections) — `src/core/Videl.hpp`
 - **.rdVidel()** (3 connections) — `src/core/Bus.hpp`
 - **.wrVidel()** (3 connections) — `src/core/Bus.hpp`
 - **.blankVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
 - **.falconMonitorType()** (2 connections) — `src/core/Bus.hpp`
-- **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
 - **Videl** (2 connections)
 - **StateArchive** (2 connections)
 
 ## Relationships
 
-- [Community 155](Community_155.md) (11 shared connections)
+- [Community 155](Community_155.md) (12 shared connections)
 - [Community 5](Community_5.md) (8 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
 - [Community 14](Community_14.md) (5 shared connections)
+- [Community 542](Community_542.md) (4 shared connections)
 - [Community 162](Community_162.md) (4 shared connections)
-- [Community 542](Community_542.md) (3 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 183](Community_183.md) (2 shared connections)
 - [Community 172](Community_172.md) (1 shared connections)
 - [Community 138](Community_138.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,7 +43,7 @@
 ## Audit Trail
 
 - EXTRACTED: 25 (36%)
-- INFERRED: 44 (64%)
+- INFERRED: 45 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 9
 
-> 85 nodes
+> 86 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.dspHostDone()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.raiseBusError()** (8 connections) — `src/core/Cpu68k.cpp`
 - **.readIrqVector()** (8 connections) — `src/core/Cpu68k.cpp`
-- *... and 60 more nodes in this community*
+- *... and 61 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (51 shared connections)
-- [Community 16](Community_16.md) (14 shared connections)
-- [Community 284](Community_284.md) (10 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
+- [Community 2](Community_2.md) (52 shared connections)
+- [Community 16](Community_16.md) (23 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
+- [Community 18](Community_18.md) (8 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
+- [Community 23](Community_23.md) (6 shared connections)
 - [Community 112](Community_112.md) (5 shared connections)
-- [Community 81](Community_81.md) (4 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
 - [Community 370](Community_370.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
 - [Community 66](Community_66.md) (2 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
 
 ## Source Files
 
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 279 (74%)
-- INFERRED: 97 (26%)
+- EXTRACTED: 280 (74%)
+- INFERRED: 98 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

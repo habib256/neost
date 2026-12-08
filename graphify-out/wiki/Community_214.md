@@ -1,78 +1,64 @@
 # Community 214
 
-> 187 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **appInit()** (80 connections) — `src/gui/AppInit.cpp`
 - **Frame** (72 connections) — `src/gui/AppLoop.cpp`
-- **App.cpp** (70 connections) — `src/gui/App.cpp`
-- **.machineType()** (49 connections) — `src/core/Machine.hpp`
 - **consumeMediaRequests()** (49 connections) — `src/gui/AppLoop.cpp`
-- **App** (47 connections)
-- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
-- **saveConfig()** (40 connections) — `src/gui/App.cpp`
-- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
-- **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
-- **appLoop()** (27 connections) — `src/gui/AppLoop.cpp`
-- **drawStatusBar()** (20 connections) — `src/gui/AppLoop.cpp`
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **string** (18 connections)
-- **drawMenuBar()** (17 connections) — `src/gui/AppLoop.cpp`
-- **resolveData()** (16 connections) — `src/gui/App.cpp`
-- **appShutdown()** (16 connections) — `src/gui/AppLoop.cpp`
-- **drawDesktopChrome()** (16 connections) — `src/gui/AppLoop.cpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **.colorMonitor()** (14 connections) — `src/io/Mfp.hpp`
-- **applyRequests()** (14 connections) — `src/gui/AppLoop.cpp`
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
-- **consumeConfigRequests()** (13 connections) — `src/gui/AppLoop.cpp`
-- *... and 162 more nodes in this community*
+- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
+- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
+- **consumeStorageRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
+- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
+- **.replaceAcsiImage()** (7 connections) — `src/io/Fdc.hpp`
+- **.loadCart()** (7 connections) — `src/core/Machine.hpp`
+- **ideByteOrder()** (5 connections) — `src/gui/App.cpp`
+- **sameHostFile()** (5 connections) — `src/gui/AppLoop.cpp`
+- **.ejectCart()** (4 connections) — `src/core/Machine.hpp`
+- **.ultraSatanEnabled()** (4 connections) — `src/core/Machine.hpp`
+- **string** (2 connections)
+- **array** (1 connections)
+- **string** (1 connections)
+- **ConfigUi** (1 connections)
+- **cfgUi** (1 connections) — `src/gui/AppLoop.cpp`
+- **cH** (1 connections) — `src/gui/AppLoop.cpp`
+- **color** (1 connections) — `src/gui/AppLoop.cpp`
+- **cTop** (1 connections) — `src/gui/AppLoop.cpp`
+- **cW** (1 connections) — `src/gui/AppLoop.cpp`
+- **fbh** (1 connections) — `src/gui/AppLoop.cpp`
+- **fbw** (1 connections) — `src/gui/AppLoop.cpp`
+- **kH** (1 connections) — `src/gui/AppLoop.cpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (77 shared connections)
-- [Community 550](Community_550.md) (61 shared connections)
-- [Community 10](Community_10.md) (42 shared connections)
-- [Community 40](Community_40.md) (32 shared connections)
-- [Community 1](Community_1.md) (28 shared connections)
-- [Community 136](Community_136.md) (27 shared connections)
-- [Community 100](Community_100.md) (25 shared connections)
-- [Community 71](Community_71.md) (22 shared connections)
-- [Community 93](Community_93.md) (17 shared connections)
-- [Community 158](Community_158.md) (17 shared connections)
-- [Community 496](Community_496.md) (17 shared connections)
-- [Community 373](Community_373.md) (15 shared connections)
+- [Community 136](Community_136.md) (25 shared connections)
+- [Community 127](Community_127.md) (12 shared connections)
+- [Community 10](Community_10.md) (12 shared connections)
+- [Community 64](Community_64.md) (8 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 116](Community_116.md) (6 shared connections)
+- [Community 175](Community_175.md) (5 shared connections)
+- [Community 103](Community_103.md) (4 shared connections)
+- [Community 548](Community_548.md) (4 shared connections)
+- [Community 185](Community_185.md) (4 shared connections)
+- [Community 255](Community_255.md) (3 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `docs/CASE_STUDIES.md`
-- `src/android/main_android.cpp`
-- `src/audio/Audio.hpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Rewind.hpp`
-- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/HeatMapHarness.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 503 (46%)
-- INFERRED: 601 (54%)
+- EXTRACTED: 106 (57%)
+- INFERRED: 80 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

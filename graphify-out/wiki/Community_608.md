@@ -1,27 +1,28 @@
 # Community 608
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **** (5 connections) — `src/io/Ikbd.cpp`
-- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
-- **ACIA_TDRE** (1 connections) — `src/io/Ikbd.cpp`
+- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

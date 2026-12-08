@@ -1,60 +1,51 @@
 # Community 140
 
-> 32 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
-- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
 - **.parse()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
 - **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
 - **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
 - **vector** (5 connections)
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
 - **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
 - **crc16()** (3 connections) — `src/io/StxImage.cpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
 - **wr16be()** (3 connections) — `src/io/StxImage.cpp`
-- **Sector** (3 connections)
-- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- *... and 7 more nodes in this community*
+- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (2 connections) — `src/io/StxImage.cpp`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **StxImage::sides()** (1 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (1 connections) — `src/io/StxImage.cpp`
+- **initializer_list** (1 connections)
+- **vector** (1 connections)
+- **Sector** (1 connections)
 
 ## Relationships
 
-- [Community 117](Community_117.md) (14 shared connections)
-- [Community 460](Community_460.md) (9 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 542](Community_542.md) (4 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 351](Community_351.md) (2 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 117](Community_117.md) (28 shared connections)
+- [Community 550](Community_550.md) (8 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 542](Community_542.md) (3 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
 - [Community 39](Community_39.md) (1 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
+- [Community 436](Community_436.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/StxImage.cpp`
 - `src/io/StxImage.hpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (76%)
-- INFERRED: 28 (24%)
+- EXTRACTED: 71 (93%)
+- INFERRED: 5 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

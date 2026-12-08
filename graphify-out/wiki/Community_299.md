@@ -1,64 +1,44 @@
 # Community 299
 
-> 56 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **os** (80 connections)
-- **run_os_judges.py** (28 connections) — `tools/run_os_judges.py`
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **main()** (11 connections) — `tools/drive_oracle.py`
-- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
-- **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
-- **random** (8 connections)
-- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **run()** (6 connections) — `tools/drive_oracle.py`
-- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
-- **rom()** (6 connections) — `tools/run_os_judges.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **audit_citations.py** (6 connections) — `tools/audit_citations.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
-- **headless()** (5 connections) — `tools/run_os_judges.py`
-- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
-- **launcher()** (5 connections) — `tools/run_os_judges.py`
-- **main()** (5 connections) — `tools/run_os_judges.py`
-- **media()** (5 connections) — `tools/run_os_judges.py`
-- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
-- *... and 31 more nodes in this community*
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (31 shared connections)
-- [Community 26](Community_26.md) (17 shared connections)
-- [Community 226](Community_226.md) (14 shared connections)
-- [Community 3](Community_3.md) (11 shared connections)
-- [Community 186](Community_186.md) (8 shared connections)
-- [Community 34](Community_34.md) (7 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 118](Community_118.md) (5 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 76](Community_76.md) (5 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 73](Community_73.md) (3 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 627](Community_627.md) (3 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/audit_citations.py`
-- `tools/drive_explore.py`
-- `tools/drive_oracle.py`
-- `tools/make_blitter_programs.py`
-- `tools/run_os_judges.py`
-- `tools/run_server_equiv.py`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 236 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 29 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,9 @@
 # Community 186
 
-> 118 nodes
+> 117 nodes
 
 ## Key Concepts
 
-- **hashlib** (49 connections)
 - **run_timing_oracle.py** (32 connections) — `tools/run_timing_oracle.py`
 - **timing_extended.py** (21 connections) — `tools/timing_extended.py`
 - **trace_diff.py** (18 connections) — `tools/trace_diff.py`
@@ -29,22 +28,21 @@
 - **identity()** (8 connections) — `tools/run_timing_oracle.py`
 - **.check()** (8 connections) — `tools/test_timing_oracle.py`
 - **main()** (7 connections) — `tools/run_megaste_bus_oracle.py`
-- *... and 93 more nodes in this community*
+- **main()** (7 connections) — `tools/run_timing_oracle.py`
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (35 shared connections)
-- [Community 26](Community_26.md) (21 shared connections)
+- [Community 226](Community_226.md) (32 shared connections)
 - [Community 204](Community_204.md) (20 shared connections)
-- [Community 20](Community_20.md) (16 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 299](Community_299.md) (8 shared connections)
-- [Community 34](Community_34.md) (8 shared connections)
+- [Community 26](Community_26.md) (12 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 67](Community_67.md) (9 shared connections)
 - [Community 118](Community_118.md) (7 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 76](Community_76.md) (3 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
+- [Community 46](Community_46.md) (7 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 
 ## Source Files
 
@@ -60,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 367 (99%)
+- EXTRACTED: 325 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

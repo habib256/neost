@@ -67,13 +67,14 @@
 from __future__ import annotations   # `str | None` sous le python 3.9 du système
 
 import argparse
-import glob
+from pathlib import Path
 import os
 import struct
 import shutil
 import subprocess
 import sys
 import time
+import tempfile
 
 SECT = 512
 PART_START = 2          # la partition commence au secteur 2 (racine + 1 réservé)
@@ -112,23 +113,6 @@ def word_sum(buf: bytes) -> int:
     return sum(int.from_bytes(buf[i:i + 2], 'big') for i in range(0, len(buf), 2)) & 0xFFFF
 
 
-# Chemin de l'image EN COURS d'écriture. On construit sous un nom temporaire et on
-# ne le renomme qu'à la toute fin : un échec en cours de route (mcopy « Disk full »,
-# mformat…) laissait sinon à la place du résultat une image parfaitement montable et
-# VIDE, qu'on retrouve trois jours plus tard sans se rappeler qu'elle a échoué.
-_PARTIAL = None
-
-
-def _discard_partial():
-    global _PARTIAL
-    if _PARTIAL and os.path.exists(_PARTIAL):
-        try:
-            os.remove(_PARTIAL)
-        except OSError:
-            pass
-    _PARTIAL = None
-
-
 def _cmd_str(cmd) -> str:
     """Ligne de commande lisible : mcopy en reçoit des milliers, l'afficher en
     entier rendait le message d'erreur illisible (972 Ko mesurés sur 9000 fichiers)."""
@@ -141,7 +125,6 @@ def run(cmd, check=True, env=None):
     r = subprocess.run(cmd, capture_output=True, text=True, env=env)
     if check and r.returncode != 0:
         sys.stderr.write(f"ERREUR: {_cmd_str(cmd)}\n{r.stdout}{r.stderr}")
-        _discard_partial()
         sys.exit(1)
     return r
 
@@ -154,12 +137,15 @@ ARG_CHUNK = 96 * 1024
 
 def run_batched(prefix, items, suffix):
     """Exécute `prefix + lot + suffix` en autant de lots qu'il faut."""
-    batch, size = [], 0
+    fixed = sum(len(os.fsencode(arg)) + 1 for arg in prefix + suffix)
+    batch, size = [], fixed
     for it in items:
-        if batch and size + len(it) + 1 > ARG_CHUNK:
+        length = len(os.fsencode(it)) + 1
+        if batch and size + length > ARG_CHUNK:
             run(prefix + batch + suffix)
-            batch, size = [], 0
-        batch.append(it); size += len(it) + 1
+            batch, size = [], fixed
+        batch.append(it)
+        size += length
     if batch:
         run(prefix + batch + suffix)
 
@@ -303,9 +289,9 @@ def find_donor(explicit: str | None):
             sys.exit(1)
         return (explicit,) + d
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    cands = []
-    for ext in ('img', 'hd', 'acsi', 'vhd', 'raw'):
-        cands += sorted(glob.glob(os.path.join(here, 'hd', f'*.{ext}')))
+    files = sorted(Path(here, "hd").glob("*"))
+    cands = [str(path) for ext in (".img", ".hd", ".acsi", ".vhd", ".raw")
+             for path in files if path.suffix.lower() == ext and path.is_file()]
     for c in cands:
         d = probe_donor(c)
         if d:
@@ -319,15 +305,29 @@ def main() -> int:
     ap.add_argument('out', help="image de sortie (.img)")
     ap.add_argument('--size-mb', type=int, default=16, help="taille du disque en Mo (défaut 16)")
     ap.add_argument('--label', default='NEOST', help="nom de volume (11 car. max)")
-    ap.add_argument('--driver-from', metavar='DISQUE',
+    drivers = ap.add_mutually_exclusive_group()
+    drivers.add_argument('--driver-from', metavar='DISQUE',
                     help="disque donneur d'où greffer l'amorçage + le pilote TOS "
                          "(défaut : premier disque amorçable trouvé dans hd/)")
-    ap.add_argument('--no-driver', action='store_true',
+    drivers.add_argument('--no-driver', action='store_true',
                     help="image de DONNÉES non amorçable (EmuTOS la monte quand même)")
     args = ap.parse_args()
+    args.src = os.path.abspath(args.src)
+    try:
+        return generate(args)
+    except OSError as exc:
+        print(f"ERREUR: {exc}", file=sys.stderr)
+        return 1
 
+
+def generate(args):
     if not os.path.isdir(args.src):
         sys.stderr.write(f"ERREUR: {args.src} n'est pas un dossier\n")
+        return 2
+    # Le temporaire voisin et l'image publiée doivent rester hors de l'arbre copié.
+    destination = Path(args.out)
+    if (destination.parent.resolve() / destination.name).is_relative_to(Path(args.src).resolve()):
+        print("ERREUR: la sortie se trouve dans le dossier source", file=sys.stderr)
         return 2
     for tool in ('mformat', 'mcopy', 'mdir'):
         if not shutil.which(tool):
@@ -349,19 +349,39 @@ def main() -> int:
             "        --no-driver pour assumer une image de données.\n")
         return 1
 
+    if donor and destination.exists() and os.path.samefile(destination, donor[0]):
+        print("ERREUR: le disque donneur est aussi la sortie", file=sys.stderr)
+        return 2
+
     total = args.size_mb * 1024 * 1024 // SECT
     part_size = total - PART_START
 
     # Contrôle de capacité AVANT de travailler : sinon l'échec n'arrive qu'au mcopy, sous
     # la forme d'un « Disk full » de mtools qui ne dit ni combien il manque, ni pourquoi.
-    src_bytes = sum(os.path.getsize(os.path.join(d, f))
-                    for d, _, fs in os.walk(args.src) for f in fs)
+    def walk_error(exc):
+        raise exc
+
+    tree = []
+    src_bytes = 0
+    for here, dirs, files in os.walk(args.src, onerror=walk_error):
+        dirs.sort()
+        for directory in dirs:
+            path = os.path.join(here, directory)
+            if os.path.islink(path):
+                print(f"ERREUR: lien vers un dossier non copié : {path}", file=sys.stderr)
+                return 1
+        tree.append((here, dirs, files))
+        src_bytes += sum(os.path.getsize(os.path.join(here, name)) for name in files)
+    if any(dirs for _, dirs, _ in tree) and not shutil.which("mmd"):
+        print("ERREUR: mmd introuvable — installer mtools pour copier des dossiers", file=sys.stderr)
+        return 2
     usable = (part_size - RES - 2 * ((part_size // SPC) * 2 // SECT + 1)) * SECT
     if donor:
         usable -= 64 * 1024                      # le pilote greffé occupe la racine
     # Le nombre d'entrées RACINE est borné par le BPB, indépendamment de la place :
     # sans ce contrôle, l'échec n'arrivait qu'au mcopy, en « No directory slots ».
-    n_root = len(os.listdir(args.src)) + (1 if donor else 0)   # +1 : le pilote greffé
+    _, root_dirs, root_files = tree[0]
+    n_root = len(root_dirs) + len(root_files) + int(donor is not None)
     if n_root > NROOT:
         sys.stderr.write(f"ERREUR: {n_root} entrées à la racine de C:, le maximum est "
                          f"{NROOT} — les regrouper dans des sous-dossiers.\n")
@@ -371,10 +391,21 @@ def main() -> int:
                          f"n'en offre que ~{max(0, usable) / 1048576:.1f} — augmenter --size-mb.\n")
         return 1
 
-    global _PARTIAL
-    work = args.out + '.part'                    # construction sous un nom temporaire
-    _PARTIAL = work
+    # Un espace privé par exécution, nettoyé aussi en cas d'échec de mtools.
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmpdir:
+        work = os.path.join(tmpdir, "disk.img")
+        rc = write_image(args, work, total, part_size, donor, tree)
+        if rc:
+            return rc
+    kind = (f"AMORÇABLE — pilote {donor[3]} greffé depuis {os.path.basename(donor[0])}"
+            if donor else "image de données : EmuTOS la monte, un vrai TOS non "
+                          "(--driver-from pour greffer un pilote)")
+    print(f"{args.out} : {args.size_mb} Mo, 1 partition {part_type(part_size).decode()} "
+          f"FAT16, {n_root} entrée(s) à la racine de C: — {kind}")
+    return 0
 
+
+def write_image(args, work, total, part_size, donor, tree):
     # 1) Le disque brut + sa table de partitions Atari (amorçable si greffe).
     code = donor[1] if donor else b''      # étage 1 (secteur racine)
     with open(work, 'wb') as f:
@@ -418,7 +449,6 @@ def main() -> int:
             got = read_fat16_file(donor_path, doff, drv)
             if got is None:
                 sys.stderr.write(f"ERREUR: {drv} illisible sur le donneur {donor_path}\n")
-                _discard_partial()
                 return 1
             with open(tmp, 'wb') as f:
                 f.write(got[0])
@@ -433,10 +463,9 @@ def main() -> int:
     #    répertoire (STING.PRG doit précéder son client, etc.). On parcourt donc
     #    l'arbre nous-mêmes, trié, dossier par dossier puis fichier par fichier —
     #    l'image devient aussi reproductible octet à octet à contenu identique.
-    for here, dirs, files in os.walk(args.src):
+    for here, dirs, files in tree:
         rel = os.path.relpath(here, args.src)
         dst = '::' if rel == '.' else '::' + rel.replace(os.sep, '/')
-        dirs.sort()
         for d in dirs:
             run(['mmd', '-i', at, f'{dst}/{d}'.replace('::/', '::')])
         batch = [os.path.join(here, f) for f in sorted(files)]
@@ -462,13 +491,7 @@ def main() -> int:
             f.write(boot)
 
     os.replace(work, args.out)                   # publication ATOMIQUE du résultat
-    _PARTIAL = None
 
-    kind = (f"AMORÇABLE — pilote {donor[3]} greffé depuis {os.path.basename(donor[0])}"
-            if donor else "image de données : EmuTOS la monte, un vrai TOS non "
-                          "(--driver-from pour greffer un pilote)")
-    print(f"{args.out} : {args.size_mb} Mo, 1 partition {part_type(part_size).decode()} "
-          f"FAT16, {len(os.listdir(args.src))} entrée(s) à la racine de C: — {kind}")
     return 0
 
 

@@ -1,27 +1,25 @@
 # Community 604
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **AudioIn** (1 connections) — `src/core/Machine.hpp`
-- **Line** (1 connections) — `src/core/Machine.hpp`
-- **Mic** (1 connections) — `src/core/Machine.hpp`
-- **Off** (1 connections) — `src/core/Machine.hpp`
+- **Checks** (4 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **failed** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
