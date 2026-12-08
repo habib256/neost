@@ -1,40 +1,37 @@
 # Community 327
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
-- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
-- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
-- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
-- **string** (4 connections)
-- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
-- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
-- **function** (1 connections)
-- **string** (1 connections)
-- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
-- **env** (1 connections) — `src/util/ConfigPath.hpp`
-- **exists** (1 connections) — `src/util/ConfigPath.hpp`
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
+- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
+- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
+- **string** (3 connections)
+- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
+- **map** (1 connections)
+- **time_point** (1 connections)
+- **asked** (1 connections) — `src/net/NatBackend.cpp`
+- **on** (1 connections) — `src/net/NatBackend.cpp`
 
 ## Relationships
 
-- [Community 293](Community_293.md) (4 shared connections)
-- [Community 75](Community_75.md) (3 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
 - [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ConfigPath.cpp`
-- `src/util/ConfigPath.hpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

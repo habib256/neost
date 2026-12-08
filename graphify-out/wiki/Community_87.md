@@ -1,18 +1,19 @@
 # Community 87
 
-> 120 nodes
+> 146 nodes
 
 ## Key Concepts
 
-- **main()** (98 connections) — `src/headless/main_headless.cpp`
+- **appInit()** (80 connections) — `src/gui/AppInit.cpp`
 - **MachineType** (79 connections) — `src/core/MachineType.hpp`
+- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
 - **MachineType.hpp** (48 connections) — `src/core/MachineType.hpp`
-- **machineHas68030()** (45 connections) — `src/core/MachineType.hpp`
 - **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
-- **machineIsSte()** (26 connections) — `src/core/MachineType.hpp`
 - **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
+- **string** (18 connections)
 - **machineName()** (16 connections) — `src/core/MachineType.hpp`
 - **parseRamBytes()** (16 connections) — `src/core/MachineType.hpp`
+- **resolveData()** (16 connections) — `src/gui/App.cpp`
 - **.adjustMachineForTos()** (15 connections) — `src/core/Machine.hpp`
 - **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
 - **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
@@ -20,59 +21,58 @@
 - **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
 - **main()** (14 connections) — `src/web/main_web.cpp`
 - **TosInfo** (13 connections) — `src/core/TosChoice.hpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
 - **.resolveQuartz()** (12 connections) — `src/core/Machine.hpp`
+- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
 - **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
 - **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
-- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
 - **ramLabel()** (11 connections) — `src/core/MachineType.hpp`
 - **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
 - **.parseCore()** (10 connections) — `src/core/Cpu68k.hpp`
-- *... and 95 more nodes in this community*
+- *... and 121 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (45 shared connections)
-- [Community 653](Community_653.md) (33 shared connections)
-- [Community 125](Community_125.md) (28 shared connections)
-- [Community 293](Community_293.md) (22 shared connections)
-- [Community 94](Community_94.md) (22 shared connections)
-- [Community 14](Community_14.md) (18 shared connections)
-- [Community 8](Community_8.md) (18 shared connections)
-- [Community 503](Community_503.md) (18 shared connections)
-- [Community 214](Community_214.md) (17 shared connections)
-- [Community 27](Community_27.md) (16 shared connections)
-- [Community 550](Community_550.md) (15 shared connections)
-- [Community 93](Community_93.md) (14 shared connections)
+- [Community 10](Community_10.md) (46 shared connections)
+- [Community 14](Community_14.md) (41 shared connections)
+- [Community 214](Community_214.md) (34 shared connections)
+- [Community 550](Community_550.md) (30 shared connections)
+- [Community 503](Community_503.md) (25 shared connections)
+- [Community 496](Community_496.md) (22 shared connections)
+- [Community 27](Community_27.md) (20 shared connections)
+- [Community 71](Community_71.md) (16 shared connections)
+- [Community 93](Community_93.md) (15 shared connections)
+- [Community 175](Community_175.md) (14 shared connections)
+- [Community 6](Community_6.md) (13 shared connections)
+- [Community 464](Community_464.md) (12 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
+- `docs/TT_BRINGUP.md`
+- `src/android/main_android.cpp`
+- `src/audio/Audio.hpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/EmuFiber.cpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
+- `src/core/Pacing.hpp`
 - `src/core/TosChoice.cpp`
 - `src/core/TosChoice.hpp`
-- `src/core/VideoGlue.cpp`
-- `src/core/VideoGlue.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/MachineSummary.hpp`
-- `src/headless/main_headless.cpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 371 (50%)
-- INFERRED: 378 (50%)
+- EXTRACTED: 394 (50%)
+- INFERRED: 397 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

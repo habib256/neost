@@ -4,29 +4,31 @@
 
 ## Key Concepts
 
-- **case_audio_output_filter()** (8 connections) — `tools/run_libretro.py`
-- **case_audio_sample_callback()** (5 connections) — `tools/run_libretro.py`
-- **batch()** (2 connections) — `tools/run_libretro.py`
-- **batch()** (1 connections) — `tools/run_libretro.py`
-- **capture()** (1 connections) — `tools/run_libretro.py`
-- **swing()** (1 connections) — `tools/run_libretro.py`
-- **sample()** (1 connections) — `tools/run_libretro.py`
-- **Le rappel échantillon rend les mêmes paires PCM que le rappel par blocs.** (1 connections) — `tools/run_libretro.py`
-- **Les filtres agissent sur le PCM et conservent leur phase à la reprise.** (1 connections) — `tools/run_libretro.py`
+- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (4 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/archive_total_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

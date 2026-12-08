@@ -1,60 +1,54 @@
 # Community 114
 
-> 37 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
-- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
-- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
-- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
-- *... and 12 more nodes in this community*
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **windows** (5 connections)
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **7zWindows.h** (2 connections) — `extern/lzma/7zWindows.h`
+- **emscripten** (2 connections)
+- **Module** (1 connections)
+- **neost_jspi_park** (1 connections)
+- **neost_jspi_release** (1 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (32 shared connections)
-- [Community 262](Community_262.md) (17 shared connections)
-- [Community 281](Community_281.md) (11 shared connections)
-- [Community 413](Community_413.md) (11 shared connections)
-- [Community 304](Community_304.md) (8 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 334](Community_334.md) (4 shared connections)
-- [Community 542](Community_542.md) (4 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 579](Community_579.md) (3 shared connections)
-- [Community 213](Community_213.md) (3 shared connections)
-- [Community 243](Community_243.md) (3 shared connections)
+- [Community 59](Community_59.md) (9 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 542](Community_542.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 263](Community_263.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `extern/lzma/7zWindows.h`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 152 (78%)
-- INFERRED: 42 (22%)
+- EXTRACTED: 45 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

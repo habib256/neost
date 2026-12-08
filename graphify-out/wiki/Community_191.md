@@ -1,6 +1,6 @@
 # Community 191
 
-> 30 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
 - **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
 - **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
 - **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
@@ -24,27 +23,28 @@
 - **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Mode d'emploi** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 5 more nodes in this community*
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
+- [Community 12](Community_12.md) (12 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 464](Community_464.md) (2 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
 - [Community 270](Community_270.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 55 (73%)
-- INFERRED: 20 (27%)
+- EXTRACTED: 51 (72%)
+- INFERRED: 20 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

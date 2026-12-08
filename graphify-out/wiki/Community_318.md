@@ -1,48 +1,64 @@
 # Community 318
 
-> 13 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
+- **Vidéo (Shifter)** (16 connections) — `docs/IMPLEMENTED.md`
 - **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
-- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
-- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
+- **.onHbl()** (10 connections) — `src/core/Machine.hpp`
 - **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
 - **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
+- **.commitScanline()** (4 connections) — `src/core/Shifter.hpp`
+- **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
 - **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
 - **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
 - **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
 - **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **P1 — Registres vidéo STE : 2 restes** (3 connections) — `docs/CYCLE_ACCURACY.md`
+- **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
 - **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
 - **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - **Shifter** (1 connections)
+- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (10 shared connections)
-- [Community 314](Community_314.md) (8 shared connections)
-- [Community 196](Community_196.md) (5 shared connections)
+- [Community 5](Community_5.md) (13 shared connections)
+- [Community 79](Community_79.md) (6 shared connections)
+- [Community 70](Community_70.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
+- [Community 154](Community_154.md) (3 shared connections)
 - [Community 451](Community_451.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 632](Community_632.md) (2 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 314](Community_314.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
 
 ## Source Files
 
+- `docs/CYCLE_ACCURACY.md`
+- `docs/IMPLEMENTED.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Framing.cpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (54%)
-- INFERRED: 26 (46%)
+- EXTRACTED: 47 (49%)
+- INFERRED: 48 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

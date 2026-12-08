@@ -1,63 +1,66 @@
 # Community 18
 
-> 91 nodes
+> 82 nodes
 
 ## Key Concepts
 
-- **Scc** (109 connections) — `src/io/Scc.hpp`
-- **Scc.cpp** (68 connections) — `src/io/Scc.cpp`
-- **.writeControl()** (33 connections) — `src/io/Scc.hpp`
-- **.onSerialEvent()** (28 connections) — `src/io/Scc.hpp`
-- **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
-- **.receiveByte()** (18 connections) — `src/io/Scc.hpp`
-- **.updateRR0()** (18 connections) — `src/io/Scc.hpp`
-- **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
-- **.onBrgEvent()** (15 connections) — `src/io/Scc.hpp`
-- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
-- **.processTX()** (14 connections) — `src/io/Scc.hpp`
-- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
-- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
-- **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
-- **.writeDataReg()** (12 connections) — `src/io/Scc.hpp`
-- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
-- **.serialPeriod()** (11 connections) — `src/io/Scc.hpp`
-- **.receiveAllowed()** (10 connections) — `src/io/Scc.hpp`
-- **.updateRR3()** (10 connections) — `src/io/Scc.hpp`
-- **Scc::advanceSdlcRx()** (10 connections) — `src/io/Scc.cpp`
-- **.finishSdlcFrame()** (9 connections) — `src/io/Scc.hpp`
-- **.readControl()** (9 connections) — `src/io/Scc.hpp`
-- **.refreshRx()** (9 connections) — `src/io/Scc.hpp`
-- **.resetChannel()** (9 connections) — `src/io/Scc.hpp`
-- **.setDcdInput()** (8 connections) — `src/io/Scc.hpp`
-- *... and 66 more nodes in this community*
+- **MoiraDataflow_cpp.h** (69 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.getFC()** (14 connections) — `extern/moira/Moira/Moira.h`
+- **.addrMask()** (12 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
+- **.dsack()** (10 connections) — `src/core/Cpu68k.cpp`
+- **willAccessBus()** (9 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
+- **.watchAccessRead()** (6 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.didReachWatchpoint()** (6 connections) — `src/core/Cpu68k.cpp`
+- **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **isPrgMode()** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Mode** (6 connections)
+- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **WRITE()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Watchpoints de plage typés (2026-11-30)** (5 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.translate()** (4 connections) — `extern/moira/Moira/Moira.h`
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 402](Community_402.md) (20 shared connections)
-- [Community 627](Community_627.md) (17 shared connections)
-- [Community 6](Community_6.md) (17 shared connections)
-- [Community 416](Community_416.md) (12 shared connections)
-- [Community 290](Community_290.md) (5 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 242](Community_242.md) (3 shared connections)
-- [Community 172](Community_172.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 542](Community_542.md) (3 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
+- [Community 2](Community_2.md) (51 shared connections)
+- [Community 24](Community_24.md) (12 shared connections)
+- [Community 391](Community_391.md) (10 shared connections)
+- [Community 16](Community_16.md) (8 shared connections)
+- [Community 4](Community_4.md) (8 shared connections)
+- [Community 370](Community_370.md) (7 shared connections)
+- [Community 9](Community_9.md) (7 shared connections)
+- [Community 284](Community_284.md) (5 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 134](Community_134.md) (3 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/io/Scc.cpp`
-- `src/io/Scc.hpp`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraInterface.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 212 (49%)
-- INFERRED: 224 (51%)
+- EXTRACTED: 162 (62%)
+- INFERRED: 99 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

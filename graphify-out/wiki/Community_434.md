@@ -1,35 +1,32 @@
 # Community 434
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
-- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
-- **function** (1 connections)
-- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
-- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
-- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
-- **output** (1 connections) — `src/core/AudioMix.hpp`
-- **t0** (1 connections) — `src/core/AudioMix.hpp`
-- **t1** (1 connections) — `src/core/AudioMix.hpp`
+- **MapKey** (7 connections) — `src/core/HeatMapView.hpp`
+- **mapKeyForChar()** (4 connections) — `src/core/HeatMapView.cpp`
+- **Clear** (1 connections) — `src/core/HeatMapView.hpp`
+- **GoTo** (1 connections) — `src/core/HeatMapView.hpp`
+- **None** (1 connections) — `src/core/HeatMapView.hpp`
+- **ZoomIn** (1 connections) — `src/core/HeatMapView.hpp`
+- **ZoomOut** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (80%)
+- INFERRED: 2 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,61 +1,63 @@
 # Community 334
 
-> 26 nodes
+> 109 nodes
 
 ## Key Concepts
 
+- **.read8()** (26 connections) — `src/io/Ikbd.hpp`
+- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
+- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_pause_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 - **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
-- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
-- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **testIkbdMonitor()** (7 connections) — `tests/ikbd_monitor_logic.cpp`
+- **testIkbdResponses()** (7 connections) — `tests/ikbd_response_logic.cpp`
 - **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
 - **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
 - **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
 - **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
 - **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.dispatchCommand()** (2 connections) — `src/io/Ikbd.hpp`
+- **.data()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.data()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_acia_format_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_acia_init_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_acia_reset_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_pause_logic.cpp`
 - **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.commandLengthForTest()** (2 connections) — `src/io/Ikbd.hpp`
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- *... and 1 more nodes in this community*
+- *... and 84 more nodes in this community*
 
 ## Relationships
 
-- [Community 627](Community_627.md) (6 shared connections)
-- [Community 114](Community_114.md) (4 shared connections)
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 262](Community_262.md) (1 shared connections)
-- [Community 383](Community_383.md) (1 shared connections)
+- [Community 627](Community_627.md) (27 shared connections)
+- [Community 553](Community_553.md) (13 shared connections)
+- [Community 7](Community_7.md) (12 shared connections)
+- [Community 243](Community_243.md) (10 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 213](Community_213.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Ikbd.hpp`
+- `tests/ikbd_acia_format_logic.cpp`
+- `tests/ikbd_acia_init_logic.cpp`
+- `tests/ikbd_acia_reset_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
 - `tests/ikbd_monitor_logic.cpp`
 - `tests/ikbd_mouse_monitor_logic.cpp`
-- `tests/ikbd_output_capacity_logic.cpp`
 - `tests/ikbd_pause_logic.cpp`
 - `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (71%)
-- INFERRED: 13 (29%)
+- EXTRACTED: 134 (74%)
+- INFERRED: 47 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,60 +1,62 @@
 # Community 23
 
-> 75 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **write_prg()** (76 connections) — `tools/run_libretro.py`
-- **write_floppy()** (39 connections) — `tools/run_libretro.py`
-- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
-- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
-- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
-- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
-- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
-- **case_autorun()** (5 connections) — `tools/run_libretro.py`
-- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
-- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
-- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
-- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
-- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
-- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
-- **setup()** (4 connections) — `tools/run_libretro.py`
-- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
-- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
-- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
-- **case_fast_floppy_idle()** (4 connections) — `tools/run_libretro.py`
-- *... and 50 more nodes in this community*
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
+- **run_all.py** (19 connections) — `tools/run_all.py`
+- **time** (19 connections)
+- **host_info()** (10 connections) — `tools/run_perfbench.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (7 connections) — `tools/run_all.py`
+- **budget()** (6 connections) — `tools/run_perfbench.py`
+- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
+- **measure_load()** (6 connections) — `tools/run_perfbench.py`
+- **run()** (6 connections) — `tools/run_perfbench.py`
+- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **run_tier()** (5 connections) — `tools/run_all.py`
+- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
+- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **gui_available()** (4 connections) — `tools/run_all.py`
+- **report_guards()** (4 connections) — `tools/run_all.py`
+- **run_step()** (4 connections) — `tools/run_all.py`
+- **main()** (4 connections) — `tools/run_perfbench.py`
+- **measure_all()** (4 connections) — `tools/run_perfbench.py`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (68 shared connections)
-- [Community 79](Community_79.md) (14 shared connections)
-- [Community 46](Community_46.md) (11 shared connections)
-- [Community 48](Community_48.md) (8 shared connections)
-- [Community 149](Community_149.md) (7 shared connections)
-- [Community 69](Community_69.md) (7 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
-- [Community 204](Community_204.md) (4 shared connections)
-- [Community 80](Community_80.md) (3 shared connections)
-- [Community 74](Community_74.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 20](Community_20.md) (20 shared connections)
+- [Community 226](Community_226.md) (15 shared connections)
+- [Community 46](Community_46.md) (7 shared connections)
+- [Community 26](Community_26.md) (7 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 76](Community_76.md) (5 shared connections)
+- [Community 80](Community_80.md) (4 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 192](Community_192.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_state.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `tools/libretro_sync_campaign.py`
+- `tools/run_all.py`
+- `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 237 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 156 (98%)
+- INFERRED: 4 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

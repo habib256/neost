@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
-- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
-- **saved** (1 connections) — `src/core/Bus.cpp`
+- **Checks** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **count** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_selection_logic.cpp`
 
 ## Relationships
 
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
+- `tests/fdc_selection_logic.cpp`
 
 ## Audit Trail
 

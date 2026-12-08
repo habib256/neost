@@ -1,6 +1,6 @@
 # Community 48
 
-> 136 nodes
+> 135 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,24 @@
 - **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
 - **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
 - **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- *... and 111 more nodes in this community*
+- *... and 110 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (69 shared connections)
-- [Community 20](Community_20.md) (9 shared connections)
-- [Community 23](Community_23.md) (8 shared connections)
+- [Community 3](Community_3.md) (70 shared connections)
+- [Community 646](Community_646.md) (8 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
 - [Community 108](Community_108.md) (4 shared connections)
-- [Community 568](Community_568.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
 - [Community 34](Community_34.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/make_blankline_test.py`
+- `tools/make_doublerez_test.py`
 - `tools/make_overscan_lr.py`
-- `tools/make_poll_entry_test.py`
-- `tools/make_respulse_test.py`
+- `tools/make_poll_test.py`
 - `tools/make_vblank_test.py`
 - `tools/run_falcon_dsp.py`
 - `tools/run_falcon_sound.py`

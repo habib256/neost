@@ -1,6 +1,6 @@
 # Community 106
 
-> 52 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
 - **.readDirections()** (3 connections) — `src/io/StePads.hpp`
 - **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
 - **.stickData()** (2 connections) — `src/io/StePads.hpp`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
 - **.readLightpen()** (1 connections) — `src/io/StePads.hpp`
@@ -29,19 +28,19 @@
 - **DOWN** (1 connections) — `src/io/StePads.hpp`
 - **FIRE** (1 connections) — `src/io/StePads.hpp`
 - **hasAnalog_** (1 connections) — `src/io/StePads.hpp`
-- *... and 27 more nodes in this community*
+- **JAG_0** (1 connections) — `src/io/StePads.hpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 632](Community_632.md) (2 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 224](Community_224.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (88%)
-- INFERRED: 8 (12%)
+- EXTRACTED: 57 (89%)
+- INFERRED: 7 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

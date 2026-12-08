@@ -1,43 +1,38 @@
 # Community 313
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
-- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
-- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
-- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
-- **Rtc** (7 connections)
-- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
-- **DateTime** (5 connections)
-- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
-- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
-- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
+- **ModemPort** (15 connections) — `src/net/HayesModem.hpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.hpp`
+- **unique_ptr** (2 connections)
+- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
+- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
+- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
+- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 353](Community_353.md) (10 shared connections)
-- [Community 291](Community_291.md) (9 shared connections)
-- [Community 165](Community_165.md) (7 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Community 242](Community_242.md) (2 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/FalconNvram.hpp`
-- `src/io/Rtc.hpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (61%)
-- INFERRED: 20 (39%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---
