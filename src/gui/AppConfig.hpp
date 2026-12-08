@@ -178,7 +178,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 bool showHeat = false;         // carte de chaleur des accès mémoire (débogueur)
                 std::string heatOpts;          // ses options (core/HeatMapView optionsText), vide = défaut
                 bool showJoy = false;
-                bool showKbd = false;          // fenêtre clavier virtuel (photo pic/, touches cliquables)
+                bool showKbd = false;          // fenêtre clavier virtuel (dessiné, touches cliquables)
                 bool showPrinter = false;      // fenêtre de l'imprimante
                 bool printerFx80 = false;      // imprimante FX-80 branchée (feuilles dans printouts/)
                 bool showCfg = true;           // fenêtre des réglages matériels

@@ -580,6 +580,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/ikbd_keycode_logic.cpp tests/ikbd_sci_framing_logic.cpp tests/mfp_break_rx_logic.cpp
     tests/ikbd_monitor_machine_logic.cpp tests/ikbd_autosend_logic.cpp tests/dmasound_mono_logic.cpp tests/shifter_state_geometry_logic.cpp
     tests/host_frontend_logic.cpp src/audio/MidiInHost.cpp
+    tests/stkeyboard_layout_logic.cpp src/gui/StKeyboardLayout.cpp
     src/audio/GmSynth.cpp src/gui/AppConfig.cpp src/gui/StKeysSymbolic.cpp
     src/libretro/InputMap.cpp src/libretro/Osk.cpp src/libretro/Cheats.cpp)
 target_link_libraries(neost-selftest PRIVATE neost_core)
@@ -988,9 +989,9 @@ add_executable(neost
     src/gui/MediaPages.cpp
     src/gui/CrtEffectStack.cpp
     src/gui/KeyboardWindow.cpp
+    src/gui/StKeyboardLayout.cpp
     src/gui/StKeys.cpp
     src/gui/StKeysSymbolic.cpp
-    src/gui/StbImage.cpp
     src/audio/MidiOutHost.cpp
     src/audio/MidiInHost.cpp
     src/audio/Mt32Synth.cpp
@@ -998,8 +999,6 @@ add_executable(neost
 if(MINGW)
     target_sources(neost PRIVATE $<TARGET_OBJECTS:neost_win_rc>)
 endif()
-# stb_image (extern/stb, domaine public) : décodage de la photo du clavier (pic/).
-target_include_directories(neost PRIVATE "${CMAKE_SOURCE_DIR}/extern/stb")
 # TinySoundFont (extern/tsf, MIT, un seul header) : le synthé GM intégré des
 # plateformes sans DLSMusicDevice — cf. audio/GmSynth et extern/tsf/NEOST_VENDOR.md.
 target_include_directories(neost PRIVATE "${CMAKE_SOURCE_DIR}/extern/tsf")

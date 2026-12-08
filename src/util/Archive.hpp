@@ -8,7 +8,7 @@
 //  un, décompresser un gzip — et vérifie chaque CRC.
 //
 //  Décompression deflate : celle de stb_image (extern/stb, domaine public), compilée
-//  en statique dans Archive.cpp pour ne pas heurter l'unité du GUI (StbImage.cpp).
+//  en statique dans Archive.cpp (ses symboles ne sortent pas de l'unité).
 //  Décodage 7z : le décodeur C du SDK LZMA (extern/lzma, 7-Zip 24.09, domaine public).
 //  Logique pure, testée par neost-selftest.
 //

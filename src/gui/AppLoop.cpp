@@ -1863,8 +1863,7 @@ static void drawSideWindows(App& A, Frame& F) {
     if (A.showCpu)  drawCpuState(A, machine.cpu, reqReset);
     if (A.showJoy)  drawJoystickWindow(A, window, A.lastJoy0, A.lastJoy1);
     if (A.showPrinter) drawPrinterWindow(A, machine);
-    if (A.showKbd)  drawKeyboardWindow(&A.showKbd, machine,
-                                       resolveData("pic/Black_Keyboard_AtariST.jpeg", exeDir));
+    if (A.showKbd)  drawKeyboardWindow(&A.showKbd, machine);
     else            keyboardWindowReleaseAll(machine);   // fenêtre masquée : rien d'enfoncé
     if (A.showDbg)  drawDebugger(A, machine);
     if (A.showBitmap) drawBitmapExplorer(A, machine);

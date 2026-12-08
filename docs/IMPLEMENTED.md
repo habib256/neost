@@ -1016,6 +1016,10 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   touche n'est plus « collée » quand ImGui prend le focus entre make et break) ; mapping
   clavier complété façon Hatari (`sdl/keymap.c`) : **pavé numérique**, Help (Impr. écran),
   Undo (Fin), `(`/`)` (PgUp/PgDn).
+- **Fenêtre Keyboard** (*Devices → Keyboard*, 2026-12-08) : clavier du 520/1040 ST dessiné
+  depuis `src/gui/StKeyboardLayout`, les 95 touches de la matrice de l'IKBD dont F1-F10,
+  « \ » et la touche ISO `$60` ; Shift, Control et Alternate collants. Légendes
+  américaines fixes. [C] EmuTOS `bios/ikbd.c`, `bios/keyb_us.h` @ `65582fa6` ; [E] géométrie.
 - Debug : `NEOST_KBD_TRACE=1` suit sur stderr les scancodes hôtes, CR/TDR,
   réception SCI, commandes et paramètres, file firmware/rejets, réception ACIA
   (overrun compris), lectures RDR et reset matériel, datés en cycles bus.

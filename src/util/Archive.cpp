@@ -23,9 +23,8 @@
 #include "7zAlloc.h"
 #include "7zCrc.h"
 
-// stb_image en STATIQUE : seul son décodeur zlib sert ici, et l'unité d'implémentation
-// du GUI (src/gui/StbImage.cpp) garde ses symboles publics sans conflit à l'édition
-// de liens.
+// stb_image en STATIQUE : seul son décodeur zlib sert ici, et ses symboles ne
+// heurtent aucune autre unité d'implémentation à l'édition de liens.
 #define STB_IMAGE_STATIC
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_PNG
