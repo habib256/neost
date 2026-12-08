@@ -24,9 +24,12 @@
 #include "core/Rewind.hpp"
 #include "util/Log.hpp"
 #include "core/Pacing.hpp"
+#include "io/StJoyBits.hpp"
+#include "libretro/InputMap.hpp"
 
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -384,5 +387,110 @@ int testAvTracker() {
     check(t.onFrame(640, 400, kMono) == (AvTracker::Geometry | AvTracker::Timing), "mono announced");
     check(t.fps() > 71.0 && t.fps() < 71.5, "mono cadence about 71.2 Hz");
     std::printf("[av-tracker] %s\n", failures ? "FAIL" : "ok");
+    return failures;
+}
+
+int testLibretroInputEdgeCases() {
+    namespace fs = std::filesystem;
+    using namespace lrinput;
+    int failures = 0;
+    auto check = [&](bool ok, const char* label) {
+        if (!ok) {
+            ++failures;
+            std::fprintf(stderr, "[libretro-input] FAIL %s\n", label);
+        }
+    };
+    const auto defaults = [](const char*, const char* fallback) { return std::string(fallback); };
+    readOptions(defaults, true);
+    setPortDevice(0, RETRO_DEVICE_JOYPAD);
+
+    std::error_code ec;
+    const fs::path dir = fs::temp_directory_path()
+        / ("neost_input_profiles_" + std::to_string(reinterpret_cast<std::uintptr_t>(&ec)));
+    fs::create_directories(dir, ec);
+    if (ec) {
+        check(false, "create profile fixture directory");
+        return failures;
+    }
+    const std::string disk = (dir / "Synthetic Witness.st").string();
+    auto profile = [&](const char* text) {
+        {
+            std::ofstream out(dir / "input_profiles.txt", std::ios::binary);
+            out << text;
+        }
+        loadProfiles(dir.string());
+        const std::string title = selectProfile({disk});
+        resetRuntime();
+        return title;
+    };
+    writeFile(disk, {'1', '2', '3', '4', '5', '6', '7', '8', '9'});
+    check(profile("\xEF\xBB\xBF[With BOM]\r\nmatch=synthetic witness\r\n") == "With BOM",
+          "1: a UTF-8 BOM leaves the first profile readable");
+    check(profile("[Bad checksum]\ncrc32=cbf43926junk\n[By name]\nmatch=synthetic witness\n") == "By name",
+          "2: a malformed checksum cannot override a name match");
+    // Ce fichier non vide a un CRC-32 IEEE égal à zéro.
+    writeFile(disk, {0x9D, 0x0A, 0xD9, 0x6D});
+    check(profile("[Exact zero]\ncrc32=00000000\n[By name]\nmatch=synthetic witness\n") == "Exact zero",
+          "3: a zero checksum is distinct from a missing file");
+    profile("[Swapped]\nmatch=synthetic witness\nports=swapped\nports=typo\n");
+    check(portsSwapped(), "4: a malformed ports line leaves the previous setting intact");
+    profile("[ ]\nmatch=synthetic witness\np1.b=key_space\n");
+    PadState pads[kPorts]{};
+    pads[0].buttons = 1u << RETRO_DEVICE_ID_JOYPAD_B;
+    const Frame unnamed = step(pads);
+    check((unnamed.ikbd[1] & stjoy::FIRE) && !unnamed.keys[0x39],
+          "5: an unnamed section does not silently remap the controller");
+    fs::remove_all(dir, ec);
+    loadProfiles({});
+
+    readOptions([](const char* key, const char* fallback) {
+        return std::string(std::strcmp(key, "neost_deadzone") == 0 ? "30junk" : fallback);
+    }, true);
+    resetRuntime();
+    pads[0] = {};
+    pads[0].lx = 6500;
+    check((step(pads).ikbd[1] & stjoy::RIGHT) != 0,
+          "6: malformed joystick dead zone uses the normal threshold");
+
+    readOptions([](const char* key, const char* fallback) {
+        return std::string(std::strcmp(key, "neost_mouse_deadzone") == 0 ? "junk" : fallback);
+    }, true);
+    pads[0] = {};
+    pads[0].rx = 2000;
+    check(step(pads).mouseDx == 0.0, "7: malformed mouse dead zone follows the joystick setting");
+
+    readOptions([](const char* key, const char* fallback) {
+        if (std::strcmp(key, "neost_mouse_deadzone") == 0) return std::string("0");
+        return std::string(std::strcmp(key, "neost_mouse_accel") == 0 ? "junk" : fallback);
+    }, true);
+    pads[0].rx = 16384;
+    check(step(pads).mouseDx == 2.0, "8: malformed mouse acceleration keeps the quadratic default");
+
+    readOptions([](const char* key, const char* fallback) {
+        if (std::strcmp(key, "neost_p1_b") == 0) return std::string("autofire");
+        return std::string(std::strcmp(key, "neost_autofire_rate") == 0 ? "junk" : fallback);
+    }, true);
+    resetRuntime();
+    pads[0] = {};
+    pads[0].buttons = 1u << RETRO_DEVICE_ID_JOYPAD_B;
+    const Frame first = step(pads);
+    const Frame second = step(pads);
+    check(first.ikbd[1] == stjoy::FIRE && second.ikbd[1] == stjoy::FIRE && !step(pads).ikbd[1],
+          "9: malformed autofire period uses the four-frame cycle");
+
+    readOptions([](const char* key, const char* fallback) {
+        return std::string(std::strcmp(key, "neost_p1_select") == 0 ? "swap_ports" : fallback);
+    }, true);
+    resetRuntime();
+    pads[0].buttons = 1u << RETRO_DEVICE_ID_JOYPAD_SELECT;
+    const bool swapped = (step(pads).actions & kActSwapPorts) && portsSwapped();
+    readOptions([](const char* key, const char* fallback) {
+        return std::string(std::strcmp(key, "neost_ports") == 0 ? "normal" : fallback);
+    }, true);
+    check(swapped && !portsSwapped(), "10: selecting Normal overrides an earlier in-game swap");
+    readOptions(defaults, true);
+    resetRuntime();
+
+    std::printf("[libretro-input] 10 cases, %d FAIL\n", failures);
     return failures;
 }
