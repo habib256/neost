@@ -1,53 +1,53 @@
 # Community 118
 
-> 20 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **run()** (26 connections) — `src/headless/Server.cpp`
-- **Slot** (8 connections) — `src/headless/Server.cpp`
-- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **string** (5 connections)
-- **words()** (4 connections) — `src/headless/Server.cpp`
-- **parseLong()** (3 connections) — `src/headless/Server.cpp`
-- **reply()** (3 connections) — `src/headless/Server.cpp`
-- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
-- **vector** (3 connections)
-- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
-- **Machine** (2 connections)
-- **data** (2 connections) — `src/headless/Server.cpp`
-- **size_t** (1 connections)
-- **Options** (1 connections)
-- **frame** (1 connections) — `src/headless/Server.cpp`
-- **joy0** (1 connections) — `src/headless/Server.cpp`
-- **joy1** (1 connections) — `src/headless/Server.cpp`
-- **joyKnown** (1 connections) — `src/headless/Server.cpp`
-- **used** (1 connections) — `src/headless/Server.cpp`
+- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
+- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
+- **main()** (11 connections) — `tools/render_shaders.py`
+- **expand()** (8 connections) — `tools/slang_to_glsl.py`
+- **generate()** (7 connections) — `tools/slang_to_glsl.py`
+- **Pass** (6 connections) — `tools/slang_to_glsl.py`
+- **read_preset()** (6 connections) — `tools/render_shaders.py`
+- **render_glsl()** (6 connections) — `tools/render_shaders.py`
+- **slang_program()** (6 connections) — `tools/render_shaders.py`
+- **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
+- **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
+- **render_slang()** (5 connections) — `tools/render_shaders.py`
+- **translate_preset()** (5 connections) — `tools/slang_to_glsl.py`
+- **parameter_defaults()** (4 connections) — `tools/render_shaders.py`
+- **pass_sizes()** (4 connections) — `tools/render_shaders.py`
+- **glsl_program()** (3 connections) — `tools/render_shaders.py`
+- **set_uniform()** (3 connections) — `tools/render_shaders.py`
+- **test_card()** (3 connections) — `tools/render_shaders.py`
+- **main()** (3 connections) — `tools/slang_to_glsl.py`
+- **sampler_glue()** (3 connections) — `tools/slang_to_glsl.py`
+- **pil** (3 connections)
+- **make_context()** (2 connections) — `tools/render_shaders.py`
+- **next_pow2()** (2 connections) — `tools/render_shaders.py`
+- **preset_paths()** (2 connections) — `tools/render_shaders.py`
+- **pot_tex()** (2 connections) — `tools/render_shaders.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 293](Community_293.md) (8 shared connections)
-- [Community 214](Community_214.md) (5 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 314](Community_314.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
+- [Community 20](Community_20.md) (20 shared connections)
+- [Community 26](Community_26.md) (5 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/Server.cpp`
-- `src/io/Ikbd.hpp`
+- `tools/render_shaders.py`
+- `tools/slang_to_glsl.py`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (64%)
-- INFERRED: 19 (36%)
+- EXTRACTED: 94 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

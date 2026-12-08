@@ -1,6 +1,6 @@
 # Community 61
 
-> 45 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -8,34 +8,38 @@
 - **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
 - **SndRig** (11 connections) — `tests/selftest_logic.cpp`
 - **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **Bus** (4 connections)
+- **.send()** (4 connections) — `tests/selftest_logic.cpp`
 - **Scheduler** (4 connections)
-- **.send()** (3 connections) — `tests/selftest_logic.cpp`
-- **.run()** (3 connections) — `tests/selftest_logic.cpp`
-- **vector** (3 connections)
-- **Blitter** (3 connections)
-- **DmaSound** (3 connections)
-- **Fdc** (3 connections)
-- **Ikbd** (3 connections)
-- **Mfp** (3 connections)
-- **YM2149** (3 connections)
-- **.drain()** (2 connections) — `tests/selftest_logic.cpp`
-- **.BlitRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.poke16()** (1 connections) — `tests/selftest_logic.cpp`
-- **.peek16()** (1 connections) — `tests/selftest_logic.cpp`
-- **.program()** (1 connections) — `tests/selftest_logic.cpp`
-- **.SndRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setStart()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setEnd()** (1 connections) — `tests/selftest_logic.cpp`
-- **.FdcRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.settle()** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 20 more nodes in this community*
+- **Bus** (3 connections)
+- **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
+- **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
+- **.SndRig()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setStart()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setEnd()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
+- **.counter()** (2 connections) — `tests/selftest_logic.cpp`
+- **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
+- **Mfp** (2 connections)
+- **initializer_list** (1 connections)
+- **blit** (1 connections) — `tests/selftest_logic.cpp`
+- **bus** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **Blitter** (1 connections)
+- **DmaSound** (1 connections)
+- **Fdc** (1 connections)
+- **Ikbd** (1 connections)
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 653](Community_653.md) (13 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 627](Community_627.md) (4 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 243](Community_243.md) (3 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
 
 ## Source Files
 
@@ -43,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 67 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 51 (84%)
+- INFERRED: 10 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

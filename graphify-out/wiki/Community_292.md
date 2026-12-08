@@ -1,50 +1,50 @@
 # Community 292
 
-> 183 nodes
+> 135 nodes
 
 ## Key Concepts
 
-- **Machine.cpp** (106 connections) — `src/core/Machine.cpp`
 - **.serializeState()** (69 connections) — `src/core/Machine.hpp`
-- **.hardReset()** (53 connections) — `src/core/Machine.hpp`
 - **.check()** (45 connections) — `src/core/StateArchive.hpp`
-- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
 - **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
-- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
 - **.loading()** (35 connections) — `src/core/StateArchive.hpp`
 - **.ok()** (32 connections) — `src/core/StateArchive.hpp`
-- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
-- **.loadStateBody_()** (21 connections) — `src/core/Machine.hpp`
-- **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
+- **Shifter::glueSelfTest()** (28 connections) — `src/core/VideoGlue.cpp`
+- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
 - **.vec()** (21 connections) — `src/core/StateArchive.hpp`
 - **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
-- **.saveState()** (17 connections) — `src/core/Machine.hpp`
-- **.loadState()** (16 connections) — `src/core/Machine.hpp`
-- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
-- **size_t** (16 connections)
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
+- **.serializeVidelFrame()** (16 connections) — `src/core/Shifter.hpp`
 - **.serialize()** (15 connections) — `src/core/Shifter.hpp`
 - **.raw()** (15 connections) — `src/core/StateArchive.hpp`
-- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
 - **.serialize()** (14 connections) — `src/core/Bus.hpp`
-- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
+- **.checkState()** (14 connections) — `src/io/Ncr5380.hpp`
 - **.arr()** (14 connections) — `src/core/StateArchive.hpp`
-- *... and 158 more nodes in this community*
+- **.readMediaCopy()** (12 connections) — `src/io/Fdc.hpp`
+- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
+- **.serialize()** (11 connections) — `src/core/Cpu68k.hpp`
+- **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
+- **.falcon040()** (11 connections) — `src/core/Bus.hpp`
+- **.serialize()** (10 connections) — `src/io/CdRom.hpp`
+- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
+- **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
+- **.serialize()** (10 connections) — `src/io/Fdc.hpp`
+- *... and 110 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (68 shared connections)
-- [Community 214](Community_214.md) (45 shared connections)
-- [Community 87](Community_87.md) (29 shared connections)
-- [Community 596](Community_596.md) (20 shared connections)
-- [Community 627](Community_627.md) (20 shared connections)
-- [Community 548](Community_548.md) (19 shared connections)
-- [Community 39](Community_39.md) (17 shared connections)
-- [Community 13](Community_13.md) (17 shared connections)
-- [Community 587](Community_587.md) (16 shared connections)
-- [Community 27](Community_27.md) (15 shared connections)
-- [Community 557](Community_557.md) (14 shared connections)
-- [Community 8](Community_8.md) (13 shared connections)
+- [Community 10](Community_10.md) (54 shared connections)
+- [Community 627](Community_627.md) (38 shared connections)
+- [Community 653](Community_653.md) (26 shared connections)
+- [Community 548](Community_548.md) (18 shared connections)
+- [Community 64](Community_64.md) (13 shared connections)
+- [Community 13](Community_13.md) (12 shared connections)
+- [Community 12](Community_12.md) (11 shared connections)
+- [Community 155](Community_155.md) (10 shared connections)
+- [Community 230](Community_230.md) (10 shared connections)
+- [Community 103](Community_103.md) (9 shared connections)
+- [Community 53](Community_53.md) (9 shared connections)
+- [Community 5](Community_5.md) (9 shared connections)
 
 ## Source Files
 
@@ -57,22 +57,22 @@
 - `src/core/DmaSound.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
 - `src/core/PsgAdcTap.hpp`
 - `src/core/Shifter.hpp`
 - `src/core/StateArchive.hpp`
+- `src/core/VideoGlue.cpp`
 - `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
 - `src/io/Acsi.hpp`
-- `src/io/CartridgeKey.hpp`
 - `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/FalconNvram.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 506 (44%)
-- INFERRED: 643 (56%)
+- EXTRACTED: 304 (44%)
+- INFERRED: 391 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

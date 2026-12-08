@@ -1,29 +1,59 @@
 # Community 23
 
-> 6 nodes
+> 78 nodes
 
 ## Key Concepts
 
-- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
+- **write_prg()** (76 connections) — `tools/run_libretro.py`
+- **write_floppy()** (39 connections) — `tools/run_libretro.py`
+- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
+- **setup()** (4 connections) — `tools/run_libretro.py`
+- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
+- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
+- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
+- **case_fast_floppy_idle()** (4 connections) — `tools/run_libretro.py`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 646](Community_646.md) (65 shared connections)
+- [Community 20](Community_20.md) (16 shared connections)
+- [Community 79](Community_79.md) (13 shared connections)
+- [Community 46](Community_46.md) (8 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 80](Community_80.md) (3 shared connections)
+- [Community 74](Community_74.md) (3 shared connections)
+- [Community 424](Community_424.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/scc_extended_read_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 237 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

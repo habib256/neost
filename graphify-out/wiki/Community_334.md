@@ -1,33 +1,40 @@
 # Community 334
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **vector** (2 connections)
-- **path** (1 connections)
-- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (5 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 15 (79%)
+- INFERRED: 4 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

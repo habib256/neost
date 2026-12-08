@@ -1,62 +1,41 @@
 # Community 101
 
-> 30 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
-- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
-- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
-- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
-- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
-- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
-- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
-- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
-- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
-- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
-- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
-- **Source** (6 connections)
-- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
-- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
-- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
+- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
-- **Crossbar::dspSlots()** (5 connections) — `src/core/Crossbar.cpp`
-- **.dspXmitConnected()** (4 connections) — `src/core/Crossbar.hpp`
-- **.dacPush()** (3 connections) — `src/core/Crossbar.hpp`
-- **gcd64()** (3 connections) — `src/core/Crossbar.cpp`
-- **Clock** (3 connections)
+- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
 - **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 5 more nodes in this community*
+- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 262](Community_262.md) (26 shared connections)
-- [Community 133](Community_133.md) (26 shared connections)
-- [Community 353](Community_353.md) (7 shared connections)
-- [Community 508](Community_508.md) (3 shared connections)
-- [Community 235](Community_235.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 630](Community_630.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 - [Community 77](Community_77.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
 - `src/io/Dsp56001.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (52%)
-- INFERRED: 63 (48%)
+- EXTRACTED: 13 (72%)
+- INFERRED: 5 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

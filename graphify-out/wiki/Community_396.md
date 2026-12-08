@@ -1,22 +1,20 @@
 # Community 396
 
-> 80 nodes
+> 75 nodes
 
 ## Key Concepts
 
-- **VideoGlue** (70 connections) — `src/core/Shifter.hpp`
+- **VideoGlue** (69 connections) — `src/core/Shifter.hpp`
 - **A32 clos : le Shifter en trois classes (2026-11-11)** (13 connections) — `CHANGELOG.md`
-- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
 - **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
 - **.updateGlueState()** (6 connections) — `src/core/Shifter.hpp`
 - **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
+- **SyncWrite** (5 connections) — `src/core/Shifter.hpp`
 - **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
 - **PhaseEvent** (4 connections) — `src/core/Shifter.hpp`
 - **.liveGlueCatchUp()** (4 connections) — `src/core/Shifter.hpp`
 - **.startHBL()** (4 connections) — `src/core/Shifter.hpp`
 - **glueLineLenFor()** (4 connections) — `src/core/VideoGlue.cpp`
-- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
 - **.writeVideoCounterByte()** (3 connections) — `src/core/Shifter.hpp`
 - **.detectPhaseScroll()** (3 connections) — `src/core/Shifter.hpp`
 - **.replayGlue()** (3 connections) — `src/core/Shifter.hpp`
@@ -29,36 +27,37 @@
 - **lineGeom** (2 connections) — `src/core/Shifter.hpp`
 - **V3 est CLOS : l'attribution de ligne à la grille réelle devient le défaut — et le verrou ne faisait rien (2026-09-01)** (2 connections) — `CHANGELOG.md`
 - **Comment** (2 connections) — `docs/GLUE_SWEEP.md`
-- *... and 55 more nodes in this community*
+- **.liveLineDisplayed()** (1 connections) — `src/core/Shifter.hpp`
+- **size_t** (1 connections)
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 542](Community_542.md) (6 shared connections)
-- [Community 154](Community_154.md) (5 shared connections)
+- [Community 13](Community_13.md) (5 shared connections)
+- [Community 542](Community_542.md) (5 shared connections)
 - [Community 5](Community_5.md) (4 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 - [Community 374](Community_374.md) (2 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
 - [Community 70](Community_70.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 219](Community_219.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 232](Community_232.md) (2 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/GLUE_SWEEP.md`
 - `docs/HATARI_MAPPING.md`
-- `docs/HYPOTHESES_ST.md`
 - `src/core/Shifter.hpp`
 - `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (70%)
-- INFERRED: 40 (30%)
+- EXTRACTED: 84 (69%)
+- INFERRED: 38 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

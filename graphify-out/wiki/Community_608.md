@@ -1,26 +1,25 @@
 # Community 608
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_audio_sample_batch_multi_float_t** (1 connections)
-- **retro_audio_sample_batch_multi_int16_t** (1 connections)
-- **batch_float** (1 connections) — `src/libretro/libretro.h`
-- **batch_int16** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/acsi_large_bounds_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

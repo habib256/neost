@@ -1,39 +1,41 @@
 # Community 350
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
-- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
-- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
-- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
-- **.file()** (3 connections) — `tests/selftest_logic.cpp`
-- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
-- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
-- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
-- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
-- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
-- **img** (1 connections) — `tests/selftest_logic.cpp`
-- **kData** (1 connections) — `tests/selftest_logic.cpp`
-- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
-- **next** (1 connections) — `tests/selftest_logic.cpp`
-- **slot** (1 connections) — `tests/selftest_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_pause_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_pause_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_pause_logic.cpp`
+- **.data()** (2 connections) — `tests/ikbd_pause_logic.cpp`
+- **.due()** (2 connections) — `tests/ikbd_pause_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_pause_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_pause_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_pause_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_pause_logic.cpp`
 
 ## Relationships
 
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 281](Community_281.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (76%)
+- INFERRED: 5 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

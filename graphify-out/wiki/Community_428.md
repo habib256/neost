@@ -1,10 +1,9 @@
 # Community 428
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
 - **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
 - **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
@@ -20,15 +19,11 @@
 
 ## Relationships
 
-- [Community 496](Community_496.md) (15 shared connections)
-- [Community 91](Community_91.md) (6 shared connections)
-- [Community 196](Community_196.md) (5 shared connections)
-- [Community 255](Community_255.md) (5 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
+- [Community 496](Community_496.md) (13 shared connections)
+- [Community 91](Community_91.md) (10 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 255](Community_255.md) (4 shared connections)
+- [Community 649](Community_649.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -39,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (79%)
-- INFERRED: 13 (21%)
+- EXTRACTED: 40 (75%)
+- INFERRED: 13 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

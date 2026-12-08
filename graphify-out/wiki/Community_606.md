@@ -1,34 +1,27 @@
 # Community 606
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.vbl()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **OskFilter** (5 connections) — `src/libretro/Osk.hpp`
+- **busy** (1 connections) — `src/libretro/Osk.hpp`
+- **pad** (1 connections) — `src/libretro/Osk.hpp`
+- **pointerOwned** (1 connections) — `src/libretro/Osk.hpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 586](Community_586.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_fdc_media_vbl_logic.cpp`
+- `src/libretro/Osk.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (64%)
-- INFERRED: 5 (36%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

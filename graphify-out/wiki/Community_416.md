@@ -4,29 +4,31 @@
 
 ## Key Concepts
 
-- **Ext** (14 connections) — `src/io/Fpu.hpp`
-- **.toE()** (5 connections) — `src/io/Fpu.hpp`
-- **.toF()** (4 connections) — `src/io/Fpu.hpp`
-- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
-- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
-- **man** (1 connections) — `src/io/Fpu.hpp`
-- **pad_** (1 connections) — `src/io/Fpu.hpp`
-- **se** (1 connections) — `src/io/Fpu.hpp`
+- **.asyncBaud()** (7 connections) — `src/io/Scc.hpp`
+- **.rtxcClock()** (6 connections) — `src/io/Scc.hpp`
+- **PinClock** (5 connections) — `src/io/Scc.hpp`
+- **.pclkHz()** (5 connections) — `src/io/Scc.hpp`
+- **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
+- **ttClock_** (2 connections) — `src/io/Scc.hpp`
+- **div** (1 connections) — `src/io/Scc.hpp`
+- **hz** (1 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 180](Community_180.md) (10 shared connections)
-- [Community 191](Community_191.md) (4 shared connections)
-- [Community 15](Community_15.md) (2 shared connections)
+- [Community 18](Community_18.md) (12 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 13 (57%)
+- INFERRED: 10 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

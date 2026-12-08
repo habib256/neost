@@ -1,59 +1,54 @@
 # Community 158
 
-> 25 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (5 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **press()** (13 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **joy_log()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **fire()** (4 connections) — `tools/run_libretro.py`
+- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Le Shift du clavier virtuel est indépendant de la touche physique.** (1 connections) — `tools/run_libretro.py`
+- **Gestion des deux tiroirs à la manette pendant une pause sérialisée.** (1 connections) — `tools/run_libretro.py`
+- **Les mesures du frontend restent hors des états et séparent les appels cachés.** (1 connections) — `tools/run_libretro.py`
+- **Paquets joystick reçus par le programme témoin : [(port du ST, octet)], dans…** (1 connections) — `tools/run_libretro.py`
+- **EmuTOS US, programme témoin lancé depuis C:. `profile` : texte d'un…** (1 connections) — `tools/run_libretro.py`
+- **Joueur 1 → port 1 du ST (B tir, A haut), joueur 2 → port 0 ; l'option des ports…** (1 connections) — `tools/run_libretro.py`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (24 shared connections)
-- [Community 242](Community_242.md) (13 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 646](Community_646.md) (20 shared connections)
+- [Community 115](Community_115.md) (6 shared connections)
+- [Community 69](Community_69.md) (5 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (73%)
-- INFERRED: 34 (27%)
+- EXTRACTED: 79 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

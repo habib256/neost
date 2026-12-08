@@ -1,6 +1,6 @@
 # Community 385
 
-> 20 nodes
+> 21 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **Geo** (8 connections) — `src/libretro/Osk.cpp`
 - **Box** (6 connections) — `src/libretro/Osk.cpp`
 - **keyBox()** (6 connections) — `src/libretro/Osk.cpp`
+- **geometry()** (4 connections) — `src/libretro/Osk.cpp`
 - **x0** (1 connections) — `src/libretro/Osk.cpp`
 - **x1** (1 connections) — `src/libretro/Osk.cpp`
 - **y0** (1 connections) — `src/libretro/Osk.cpp`
@@ -27,9 +28,8 @@
 
 ## Relationships
 
-- [Community 404](Community_404.md) (6 shared connections)
+- [Community 586](Community_586.md) (9 shared connections)
 - [Community 328](Community_328.md) (2 shared connections)
-- [Community 586](Community_586.md) (1 shared connections)
 
 ## Source Files
 
@@ -37,7 +37,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
+- EXTRACTED: 31 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

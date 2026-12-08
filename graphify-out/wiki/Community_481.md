@@ -4,24 +4,25 @@
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/HeatMap.hpp`
-- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
-- **Disk** (1 connections) — `src/core/HeatMap.hpp`
-- **Host** (1 connections) — `src/core/HeatMap.hpp`
-- **None** (1 connections) — `src/core/HeatMap.hpp`
-- **Sound** (1 connections) — `src/core/HeatMap.hpp`
+- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
+- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
+- **array** (4 connections)
+- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
+- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 294](Community_294.md) (5 shared connections)
+- [Community 425](Community_425.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

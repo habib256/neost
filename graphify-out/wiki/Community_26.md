@@ -1,15 +1,16 @@
 # Community 26
 
-> 96 nodes
+> 112 nodes
 
 ## Key Concepts
 
+- **argparse** (154 connections)
 - **compare_titles.py** (35 connections) — `tools/compare_titles.py`
-- **check_compare_titles.py** (26 connections) — `tools/check_compare_titles.py`
+- **check_compare_titles.py** (27 connections) — `tools/check_compare_titles.py`
 - **compare_sound.py** (25 connections) — `tools/compare_sound.py`
 - **title_cmd.py** (20 connections) — `tools/title_cmd.py`
+- **MeasurementCases** (19 connections) — `tools/check_compare_titles.py`
 - **midi_compare.py** (16 connections) — `tools/midi_compare.py`
-- **MeasurementCases** (13 connections) — `tools/check_compare_titles.py`
 - **main()** (12 connections) — `tools/check_compare_titles.py`
 - **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
 - **build_parser()** (11 connections) — `tools/title_cmd.py`
@@ -19,6 +20,7 @@
 - **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
 - **main()** (9 connections) — `tools/compare_titles.py`
 - **finish_args()** (8 connections) — `tools/title_cmd.py`
+- **best_match()** (8 connections) — `tools/compare_titles.py`
 - **neost_frames()** (8 connections) — `tools/compare_titles.py`
 - **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
 - **compare()** (8 connections) — `tools/midi_compare.py`
@@ -27,29 +29,28 @@
 - **main()** (8 connections) — `tools/trace_tos206_boot.py`
 - **Path** (8 connections)
 - **read_log()** (7 connections) — `tools/midi_compare.py`
-- **parse_mem()** (7 connections) — `tools/title_cmd.py`
-- **swap_copy()** (6 connections) — `tools/title_cmd.py`
-- *... and 71 more nodes in this community*
+- *... and 87 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (50 shared connections)
-- [Community 186](Community_186.md) (8 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 149](Community_149.md) (6 shared connections)
-- [Community 3](Community_3.md) (5 shared connections)
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 299](Community_299.md) (3 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
+- [Community 20](Community_20.md) (56 shared connections)
+- [Community 226](Community_226.md) (45 shared connections)
+- [Community 446](Community_446.md) (19 shared connections)
+- [Community 67](Community_67.md) (12 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 299](Community_299.md) (11 shared connections)
+- [Community 149](Community_149.md) (10 shared connections)
+- [Community 186](Community_186.md) (10 shared connections)
+- [Community 46](Community_46.md) (9 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
 
 ## Source Files
 
 - `docs/CASE_STUDIES.md`
 - `tools/check_compare_titles.py`
+- `tools/classify_selftests.py`
 - `tools/compare_sound.py`
 - `tools/compare_titles.py`
 - `tools/midi_compare.py`
@@ -58,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 287 (96%)
-- INFERRED: 12 (4%)
+- EXTRACTED: 457 (97%)
+- INFERRED: 12 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

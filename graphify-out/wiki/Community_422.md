@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **GlScreen** (10 connections) — `src/gui/StScreenView.hpp`
+- **GlScreen** (9 connections) — `src/gui/StScreenView.hpp`
 - **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
 - **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
 - **.init()** (2 connections) — `src/gui/StScreenView.hpp`
@@ -16,11 +16,11 @@
 
 ## Relationships
 
-- [Community 177](Community_177.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 - [Community 451](Community_451.md) (1 shared connections)
 - [Community 114](Community_114.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
+- [Community 622](Community_622.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +28,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

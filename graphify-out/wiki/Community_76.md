@@ -1,17 +1,19 @@
 # Community 76
 
-> 75 nodes
+> 93 nodes
 
 ## Key Concepts
 
 - **libretro_bench.py** (35 connections) — `tools/libretro_bench.py`
 - **libretro_game_bench.py** (19 connections) — `tools/libretro_game_bench.py`
+- **run_perfbench.py** (18 connections) — `tools/run_perfbench.py`
 - **Bench** (17 connections) — `tools/libretro_bench.py`
 - **worker()** (17 connections) — `tools/libretro_bench.py`
 - **libretro_frontend.py** (16 connections) — `tools/libretro_frontend.py`
 - **light_core_class()** (12 connections) — `tools/libretro_bench.py`
 - **.states()** (10 connections) — `tools/libretro_bench.py`
 - **start_race()** (10 connections) — `tools/libretro_game_bench.py`
+- **host_info()** (9 connections) — `tools/run_perfbench.py`
 - **main()** (8 connections) — `tools/libretro_bench.py`
 - **ctypes** (8 connections)
 - **.run()** (7 connections) — `tools/libretro_bench.py`
@@ -22,36 +24,39 @@
 - **run_pass()** (6 connections) — `tools/libretro_bench.py`
 - **timed()** (6 connections) — `tools/libretro_bench.py`
 - **main()** (6 connections) — `tools/libretro_game_bench.py`
+- **budget()** (6 connections) — `tools/run_perfbench.py`
+- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
+- **measure_load()** (6 connections) — `tools/run_perfbench.py`
 - **.frames()** (5 connections) — `tools/libretro_bench.py`
 - **.put()** (5 connections) — `tools/libretro_bench.py`
-- **.serialize()** (5 connections) — `tools/libretro_bench.py`
-- **.wait_title()** (5 connections) — `tools/libretro_bench.py`
-- **host_label()** (5 connections) — `tools/libretro_bench.py`
-- **markdown()** (5 connections) — `tools/libretro_bench.py`
-- **module_sizes()** (5 connections) — `tools/libretro_bench.py`
-- *... and 50 more nodes in this community*
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (22 shared connections)
-- [Community 80](Community_80.md) (7 shared connections)
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 299](Community_299.md) (3 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
+- [Community 20](Community_20.md) (21 shared connections)
+- [Community 226](Community_226.md) (13 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
+- [Community 299](Community_299.md) (5 shared connections)
+- [Community 204](Community_204.md) (5 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 446](Community_446.md) (2 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 484](Community_484.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/libretro_bench.py`
 - `tools/libretro_frontend.py`
 - `tools/libretro_game_bench.py`
+- `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 186 (95%)
-- INFERRED: 10 (5%)
+- EXTRACTED: 230 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

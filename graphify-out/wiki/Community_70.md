@@ -1,54 +1,55 @@
 # Community 70
 
-> 35 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **.geometry()** (25 connections) — `src/core/Shifter.hpp`
 - **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **Shifter::endVideoLine()** (14 connections) — `src/core/VideoCounter.cpp`
 - **lineLenAttrEnv()** (12 connections) — `src/core/ShifterInternal.hpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
 - **.videoCounter()** (10 connections) — `src/core/Shifter.hpp`
 - **Shifter::videoCounter()** (7 connections) — `src/core/VideoCounter.cpp`
-- **Shifter::writeVideoCounterByte()** (7 connections) — `src/core/VideoCounter.cpp`
 - **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
 - **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
 - **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
-- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
-- **.frameTimingChanged()** (6 connections) — `src/core/Shifter.hpp`
-- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
-- **.snapLiveTop()** (6 connections) — `src/core/Shifter.hpp`
 - **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.frame()** (5 connections) — `src/core/Shifter.hpp`
-- **.beamPos()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
+- **.endVideoLine()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::commitScanline()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.frameTimingChanged()** (5 connections) — `src/core/Shifter.hpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
 - **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
-- **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
 - **Shifter::beamPos()** (4 connections) — `src/core/VideoCounter.cpp`
-- **Shifter::beforeTtPaletteChange()** (4 connections) — `src/core/Shifter.cpp`
 - **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
 - **Shifter::lineStoppedOver()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.liveTop()** (4 connections) — `src/core/Shifter.hpp`
 - **Shifter::realLinePos()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
-- *... and 10 more nodes in this community*
+- **beamClock_** (4 connections) — `src/core/Shifter.hpp`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
 - [Community 5](Community_5.md) (25 shared connections)
-- [Community 542](Community_542.md) (12 shared connections)
-- [Community 138](Community_138.md) (10 shared connections)
-- [Community 8](Community_8.md) (9 shared connections)
-- [Community 189](Community_189.md) (6 shared connections)
+- [Community 542](Community_542.md) (14 shared connections)
+- [Community 13](Community_13.md) (11 shared connections)
+- [Community 116](Community_116.md) (8 shared connections)
+- [Community 138](Community_138.md) (7 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 87](Community_87.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
 - [Community 142](Community_142.md) (4 shared connections)
-- [Community 154](Community_154.md) (4 shared connections)
-- [Community 314](Community_314.md) (4 shared connections)
+- [Community 137](Community_137.md) (4 shared connections)
 - [Community 130](Community_130.md) (4 shared connections)
-- [Community 116](Community_116.md) (3 shared connections)
-- [Community 137](Community_137.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
 - `src/core/Bus.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
@@ -58,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 90 (60%)
-- INFERRED: 61 (40%)
+- EXTRACTED: 102 (62%)
+- INFERRED: 62 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -34,7 +34,7 @@
 ## Relationships
 
 - [Community 632](Community_632.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files

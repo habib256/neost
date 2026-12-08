@@ -1,44 +1,42 @@
 # Community 353
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **testSsiErrors()** (24 connections) — `tests/dsp56001_logic.cpp`
-- **testSsiPccAndClock()** (22 connections) — `tests/dsp56001_logic.cpp`
-- **.serialize()** (11 connections) — `src/io/Dsp56001.hpp`
-- **.consumed()** (10 connections) — `src/core/StateArchive.hpp`
-- **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
-- **.ssiTxFrameSync()** (7 connections) — `src/io/Dsp56001.hpp`
-- **.ssiReceive()** (6 connections) — `src/io/Dsp56001.hpp`
-- **.ssiRxFrameSync()** (6 connections) — `src/io/Dsp56001.hpp`
-- **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
-- **StateArchive** (1 connections)
+- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
+- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
+- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
+- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
+- **Rtc** (7 connections)
+- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
+- **DateTime** (5 connections)
+- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
+- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
+- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (31 shared connections)
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 101](Community_101.md) (7 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 77](Community_77.md) (5 shared connections)
-- [Community 298](Community_298.md) (5 shared connections)
-- [Community 289](Community_289.md) (4 shared connections)
-- [Community 596](Community_596.md) (4 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 653](Community_653.md) (11 shared connections)
+- [Community 303](Community_303.md) (9 shared connections)
+- [Community 165](Community_165.md) (7 shared connections)
+- [Community 442](Community_442.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
-- `src/io/Dsp56001.hpp`
-- `tests/dsp56001_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/io/FalconNvram.hpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (38%)
-- INFERRED: 53 (62%)
+- EXTRACTED: 31 (61%)
+- INFERRED: 20 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

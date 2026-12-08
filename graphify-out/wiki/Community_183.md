@@ -19,30 +19,30 @@
 - **fill()** (7 connections) — `src/core/Videl.cpp`
 - **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
 - **.renderAll()** (6 connections) — `src/core/Videl.hpp`
+- **.lineIsFrame()** (6 connections) — `src/core/Videl.hpp`
 - **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
 - **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
+- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (5 connections) — `src/core/Videl.hpp`
 - **.locate()** (5 connections) — `src/core/Videl.hpp`
 - **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
 - **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
 - **beam_** (5 connections) — `src/core/Videl.hpp`
 - **.falconArgb()** (4 connections) — `src/core/Videl.hpp`
-- **.logPalette()** (4 connections) — `src/core/Videl.hpp`
-- **Videl::bpp()** (4 connections) — `src/core/Videl.cpp`
-- **Videl::finishFrame()** (4 connections) — `src/core/Videl.cpp`
 - *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (34 shared connections)
+- [Community 162](Community_162.md) (41 shared connections)
 - [Community 155](Community_155.md) (15 shared connections)
-- [Community 140](Community_140.md) (15 shared connections)
-- [Community 270](Community_270.md) (6 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
+- [Community 140](Community_140.md) (11 shared connections)
+- [Community 301](Community_301.md) (4 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
 - [Community 542](Community_542.md) (2 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 318](Community_318.md) (1 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 138 (79%)
-- INFERRED: 36 (21%)
+- EXTRACTED: 139 (78%)
+- INFERRED: 40 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

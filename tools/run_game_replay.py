@@ -110,6 +110,11 @@ def assess(r: dict, row: dict) -> tuple[int, list[str]]:
         halted = [name for name in ("neost", "hatari") if row.get(f"{name}_halted")]
         if halted:
             return 1, [f'CPU halted: {", ".join(halted)}']
+    if not r["frames"]:
+        return 1, ["No requested frames"]
+    limit = r["max_diff"]
+    if type(limit) not in (int, float) or not 0 <= limit <= 100:
+        return 1, ["Invalid max_diff percentage"]
     missing = set(map(str, r["frames"])) - row["frames"].keys()
     if missing:
         return 1, [f'Missing frames: {", ".join(sorted(missing))}']
@@ -118,7 +123,13 @@ def assess(r: dict, row: dict) -> tuple[int, list[str]]:
     for frame, expected in r.get("scene_hashes", {}).items():
         if row["frames"].get(str(frame), {}).get("neost_rgb_sha256") != expected:
             return 1, [f"Unexpected scene at frame {frame} (snapshot checkpoint)"]
-    bad = [f'trame {f} : {v["diff"]} %' for f, v in row["frames"].items() if v["diff"] > r["max_diff"]]
+    bad = []
+    for frame, result in row["frames"].items():
+        diff = result.get("diff")
+        if type(diff) not in (int, float) or not 0 <= diff <= 100:
+            bad.append(f"Invalid difference at frame {frame}")
+        elif diff > limit:
+            bad.append(f"Frame {frame}: {diff} %")
     return (1 if bad else 0), bad
 
 
@@ -128,9 +139,12 @@ def main() -> int:
     ap.add_argument("--manifest", type=Path, default=ROOT / "tests/replays/replays.json")
     a = ap.parse_args()
     replays = json.loads(a.manifest.read_text())["replays"]
-    selected = set(a.only.split(",")) if a.only else None
+    ids = {r["id"] for r in replays}
+    if len(ids) != len(replays):
+        ap.error("Duplicate replay ID in manifest")
+    selected = set(a.only.split(",")) if a.only is not None else None
     if selected:
-        unknown = selected - {r["id"] for r in replays}
+        unknown = selected - ids
         if unknown:
             ap.error(f'Unknown replay IDs: {", ".join(sorted(unknown))}')
     ran = failed = diagnostics = snapshots = 0
@@ -140,11 +154,19 @@ def main() -> int:
         if r.get("diagnostic") and not selected:
             print(f'SKIP {r["id"]}: diagnostic only; select it explicitly with --only')
             continue
-        if not (ROOT / r["disk"]).exists() or not (ROOT / r["rom"]).exists():
-            print(f'SKIP {r["id"]} : disque ou ROM absents')
+        paths = [r["disk"], r["rom"], *r.get("media_sha256", {})]
+        if "disk_b" in r:
+            paths.append(r["disk_b"])
+        paths.extend(disk for _, disk in r.get("swaps", []))
+        missing = [path for path in dict.fromkeys(paths) if not (ROOT / path).is_file()]
+        if missing:
+            print(f'SKIP {r["id"]}: missing media: {", ".join(missing)}')
             continue
         with tempfile.TemporaryDirectory() as tmp:
-            code, notes = play(r, Path(tmp))
+            try:
+                code, notes = play(r, Path(tmp))
+            except subprocess.TimeoutExpired as exc:
+                code, notes = 1, [f"Replay timed out after {exc.timeout} s"]
         if code == 77:
             print(f'SKIP {r["id"]} : {notes[0]}')
             continue

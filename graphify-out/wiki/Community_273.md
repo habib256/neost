@@ -1,31 +1,45 @@
 # Community 273
 
-> 9 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
+- **compile()** (4 connections) — `src/android/main_android.cpp`
+- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
+- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
+- **initGl()** (3 connections) — `src/android/main_android.cpp`
+- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
+- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
+- **displaySize()** (2 connections) — `src/android/main_android.cpp`
+- **SDL_Keysym** (1 connections)
+- **SDL_Scancode** (1 connections)
+- **GLenum** (1 connections)
+- **GLuint** (1 connections)
+- **Uint8** (1 connections)
+- **imgui_impl_opengl3** (1 connections)
+- **imgui_impl_sdl2** (1 connections)
+- **sdl** (1 connections)
+- **sdl_opengles2** (1 connections)
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
+- [Community 503](Community_503.md) (25 shared connections)
+- [Community 550](Community_550.md) (11 shared connections)
+- [Community 553](Community_553.md) (5 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 332](Community_332.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_odd_write_logic.cpp`
+- `src/android/main_android.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 66 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

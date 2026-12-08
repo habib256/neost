@@ -1,60 +1,66 @@
 # Community 67
 
-> 56 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **GmSynth** (41 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **.open()** (5 connections) — `src/audio/GmSynth.hpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (4 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::available()** (4 connections) — `src/audio/GmSynth.cpp`
-- **.lastError()** (4 connections) — `src/audio/GmSynth.hpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
-- **.soundFont()** (3 connections) — `src/audio/GmSynth.hpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **string** (3 connections)
-- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- **path** (2 connections)
-- **tsf** (2 connections)
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
-- *... and 31 more nodes in this community*
+- **run_spec512_truth.py** (16 connections) — `tools/run_spec512_truth.py`
+- **run_game_replay.py** (15 connections) — `tools/run_game_replay.py`
+- **io** (14 connections)
+- **main()** (13 connections) — `tools/run_spec512_truth.py`
+- **check_spec512_verdicts.py** (10 connections) — `tools/check_spec512_verdicts.py`
+- **fetch_etalons.py** (10 connections) — `tools/fetch_etalons.py`
+- **check_game_replays.py** (9 connections) — `tools/check_game_replays.py`
+- **check_gemdos_ab.py** (9 connections) — `tools/check_gemdos_ab.py`
+- **fetch_disk.py** (9 connections) — `tools/fetch_disk.py`
+- **contextlib** (9 connections)
+- **play()** (8 connections) — `tools/run_game_replay.py`
+- **main()** (7 connections) — `tools/run_game_replay.py`
+- **play_snapshot()** (7 connections) — `tools/run_game_replay.py`
+- **Fat** (6 connections) — `tools/run_spec512_truth.py`
+- **main()** (6 connections) — `tools/check_game_replays.py`
+- **main()** (6 connections) — `tools/check_spec512_verdicts.py`
+- **main()** (5 connections) — `tools/check_gemdos_ab.py`
+- **main()** (5 connections) — `tools/fetch_disk.py`
+- **download_zip_member()** (5 connections) — `tools/fetch_etalons.py`
+- **assess()** (5 connections) — `tools/run_game_replay.py`
+- **compare_argv()** (5 connections) — `tools/run_game_replay.py`
+- **.walk()** (5 connections) — `tools/run_spec512_truth.py`
+- **finish_results()** (5 connections) — `tools/run_spec512_truth.py`
+- **unittest_mock** (5 connections)
+- **download()** (4 connections) — `tools/fetch_disk.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (13 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 20](Community_20.md) (23 shared connections)
+- [Community 26](Community_26.md) (12 shared connections)
+- [Community 226](Community_226.md) (11 shared connections)
+- [Community 186](Community_186.md) (9 shared connections)
+- [Community 446](Community_446.md) (5 shared connections)
+- [Community 299](Community_299.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 30](Community_30.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiMessageParser.hpp`
+- `tools/check_compare_titles.py`
+- `tools/check_game_replays.py`
+- `tools/check_gemdos_ab.py`
+- `tools/check_spec512_verdicts.py`
+- `tools/fetch_disk.py`
+- `tools/fetch_etalons.py`
+- `tools/run_game_replay.py`
+- `tools/run_spec512_truth.py`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (82%)
-- INFERRED: 19 (18%)
+- EXTRACTED: 156 (98%)
+- INFERRED: 4 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

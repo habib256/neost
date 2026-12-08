@@ -1,16 +1,13 @@
 # Community 392
 
-> 38 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **Dev** (25 connections) — `src/io/Acsi.hpp`
-- **OverlayState** (12 connections) — `src/io/Acsi.hpp`
-- **DiskBase** (5 connections) — `src/io/Acsi.hpp`
+- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
+- **.acsiMountedPath()** (5 connections) — `src/io/Fdc.hpp`
 - **Performance** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **.rememberBases()** (4 connections) — `src/io/Acsi.hpp`
-- **vector** (4 connections)
-- **BasePtr** (4 connections)
 - **Overlay** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **string** (2 connections)
 - **map** (1 connections)
@@ -29,25 +26,32 @@
 - **path** (1 connections) — `src/io/Acsi.hpp`
 - **readOnly** (1 connections) — `src/io/Acsi.hpp`
 - **scsiVersion** (1 connections) — `src/io/Acsi.hpp`
-- *... and 13 more nodes in this community*
+- **setLastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
+- **standalone** (1 connections) — `src/io/Acsi.hpp`
+- **writeProtect** (1 connections) — `src/io/Acsi.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (6 shared connections)
-- [Community 74](Community_74.md) (4 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
+- [Community 103](Community_103.md) (7 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 622](Community_622.md) (2 shared connections)
 - [Community 313](Community_313.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Acsi.hpp`
+- `src/io/Fdc.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 34 (77%)
+- INFERRED: 10 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import io
+import json
 import struct
 import subprocess
 import unittest
@@ -29,6 +30,55 @@ class MeasurementCases(unittest.TestCase):
         work = TemporaryDirectory()
         self.addCleanup(work.cleanup)
         self.work = Path(work.name)
+
+    def test_completely_different_frame_still_matches_a_vbl(self):
+        args = SimpleNamespace(offset=0, window=0, step=1)
+        Image.new("RGB", (1, 1), "white").save(self.work / "000001.png")
+        diff, _, vbl = compare_titles.best_match(self.work, 1, args, Image.new("RGB", (1, 1)))
+        self.assertEqual((diff, vbl), (100, 1))
+
+    def test_single_pixel_exceeds_zero_tolerance(self):
+        args = SimpleNamespace(offset=0, window=0, step=1)
+        ref = Image.new("RGB", (200, 200))
+        img = ref.copy()
+        img.putpixel((0, 0), (0, 0, 1))
+        img.save(self.work / "000001.png")
+        diff, _, _ = compare_titles.best_match(self.work, 1, args, ref)
+        self.assertEqual(diff, 100 / 40000)
+
+    def test_replay_requires_measurable_frames(self):
+        for frames, metrics, limit in (([], {}, 0), ([1], {"1": {"diff": float("nan")}}, 0),
+                                       ([1], {"1": {"diff": 100}}, float("nan"))):
+            with self.subTest(frames=frames, metrics=metrics, limit=limit):
+                code, _ = run_game_replay.assess({"frames": frames, "max_diff": limit}, {"frames": metrics})
+                self.assertEqual(code, 1)
+
+    def run_manifest(self, entries, *args, **play_options):
+        manifest = self.work / "manifest.json"
+        manifest.write_text(json.dumps({"replays": entries}))
+        argv = ["run_game_replay.py", "--manifest", str(manifest), *args]
+        with patch.object(run_game_replay, "ROOT", self.work), patch.object(run_game_replay.sys, "argv", argv), \
+                patch.object(run_game_replay, "play", **play_options) as play:
+            return run_game_replay.main(), play.call_count
+
+    def test_replay_selection_and_dependencies(self):
+        disk = self.work / "disk"
+        disk.touch()
+        game = dict(id="game", disk="disk", rom="disk")
+        for entries, args in (([game], ["--only", ""]), ([game, game], [])):
+            with self.subTest(entries=entries, args=args):
+                with self.assertRaises(SystemExit) as exc:
+                    self.run_manifest(entries, *args, return_value=(0, []))
+                self.assertEqual(exc.exception.code, 2)
+        for missing in (dict(disk_b="absent"), dict(swaps=[[100, "absent"]])):
+            with self.subTest(missing=missing):
+                self.assertEqual(self.run_manifest([dict(game, **missing)], return_value=(0, [])), (77, 0))
+
+    def test_timeout_preserves_other_replay_results(self):
+        (self.work / "disk").touch()
+        game = dict(id="slow", disk="disk", rom="disk")
+        outcomes = [subprocess.TimeoutExpired(["compare_titles.py"], 1800), (0, [])]
+        self.assertEqual(self.run_manifest([game, dict(game, id="next")], side_effect=outcomes), (1, 2))
 
     def test_ppm_rejects_multiple_captures(self):
         ppm = b"P6\n1 1\n255\n\x0a\x20\x0d"
@@ -330,7 +380,7 @@ def main() -> int:
              patch.object(compare_titles, "hatari_shots", return_value=hdir), \
              patch.object(compare_titles, "best_match", return_value=(100.0, None, None)):
             row = compare_titles.one(disk, args, out)
-        assert "error" not in row, row
+        assert "error" in row, row
         assert not stale.exists(), "stale Hatari image from a previous pass kept"
     print("PIXEL AND INPUT COMPARISON CHECKS OK")
     return 0

@@ -4,30 +4,33 @@
 
 ## Key Concepts
 
-- **.fail()** (5 connections) — `src/io/CdRom.hpp`
-- **CdRom::endDataOut()** (5 connections) — `src/io/CdRom.cpp`
-- **.applyAudioPage()** (4 connections) — `src/io/CdRom.hpp`
-- **.cmdInquiry()** (4 connections) — `src/io/CdRom.hpp`
-- **CdRom::ready()** (4 connections) — `src/io/CdRom.cpp`
-- **CdRom::interruptMediaTransfer()** (3 connections) — `src/io/CdRom.cpp`
-- **putText()** (3 connections) — `src/io/CdRom.cpp`
-- **size_t** (2 connections)
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 115](Community_115.md) (9 shared connections)
-- [Community 53](Community_53.md) (6 shared connections)
-- [Community 409](Community_409.md) (1 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdRom.cpp`
-- `src/io/CdRom.hpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 15 (79%)
+- INFERRED: 4 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---
