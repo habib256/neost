@@ -1,59 +1,62 @@
 # Community 74
 
-> 35 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **audio_track()** (7 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **judge()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **judge_sound()** (5 connections) — `tools/run_cdrom.py`
-- **read_wav()** (5 connections) — `tools/run_cdrom.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **both16()** (4 connections) — `tools/run_cdrom.py`
-- **both32()** (4 connections) — `tools/run_cdrom.py`
-- **dir_record()** (4 connections) — `tools/run_cdrom.py`
-- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
-- **commands()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **run()** (3 connections) — `tools/run_cdrom.py`
-- **Path** (2 connections)
-- **body()** (1 connections) — `tools/run_cdrom.py`
-- **put()** (1 connections) — `tools/run_cdrom.py`
-- **want()** (1 connections) — `tools/run_cdrom.py`
-- **want()** (1 connections) — `tools/run_cdrom.py`
-- *... and 10 more nodes in this community*
+- **Machine::onHbl()** (21 connections) — `src/core/Machine.cpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.frameTimingChanged()** (5 connections) — `src/core/Shifter.hpp`
+- **.liveLineLength()** (5 connections) — `src/core/Shifter.hpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
+- **.lastRunFrames()** (2 connections) — `src/core/Machine.hpp`
 
 ## Relationships
 
-- [Community 204](Community_204.md) (11 shared connections)
-- [Community 646](Community_646.md) (9 shared connections)
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 6](Community_6.md) (19 shared connections)
+- [Community 10](Community_10.md) (15 shared connections)
+- [Community 5](Community_5.md) (15 shared connections)
+- [Community 70](Community_70.md) (6 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 138](Community_138.md) (3 shared connections)
+- [Community 123](Community_123.md) (3 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 542](Community_542.md) (2 shared connections)
+- [Community 137](Community_137.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `DEV.md`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 61 (47%)
+- INFERRED: 69 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

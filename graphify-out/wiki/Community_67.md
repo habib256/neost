@@ -1,65 +1,60 @@
 # Community 67
 
-> 45 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **run_spec512_truth.py** (16 connections) — `tools/run_spec512_truth.py`
-- **run_game_replay.py** (15 connections) — `tools/run_game_replay.py`
-- **io** (14 connections)
-- **main()** (13 connections) — `tools/run_spec512_truth.py`
-- **check_spec512_verdicts.py** (10 connections) — `tools/check_spec512_verdicts.py`
-- **fetch_etalons.py** (10 connections) — `tools/fetch_etalons.py`
-- **check_game_replays.py** (9 connections) — `tools/check_game_replays.py`
-- **check_gemdos_ab.py** (9 connections) — `tools/check_gemdos_ab.py`
-- **contextlib** (9 connections)
-- **play()** (8 connections) — `tools/run_game_replay.py`
-- **main()** (7 connections) — `tools/run_game_replay.py`
-- **play_snapshot()** (7 connections) — `tools/run_game_replay.py`
-- **Fat** (6 connections) — `tools/run_spec512_truth.py`
-- **main()** (6 connections) — `tools/check_game_replays.py`
-- **main()** (6 connections) — `tools/check_spec512_verdicts.py`
-- **main()** (5 connections) — `tools/check_gemdos_ab.py`
-- **download_zip_member()** (5 connections) — `tools/fetch_etalons.py`
-- **assess()** (5 connections) — `tools/run_game_replay.py`
-- **compare_argv()** (5 connections) — `tools/run_game_replay.py`
-- **.walk()** (5 connections) — `tools/run_spec512_truth.py`
-- **finish_results()** (5 connections) — `tools/run_spec512_truth.py`
-- **unittest_mock** (5 connections)
-- **screen_area()** (4 connections) — `tools/run_spec512_truth.py`
-- **fetch_entry()** (3 connections) — `tools/fetch_etalons.py`
-- **main()** (3 connections) — `tools/fetch_etalons.py`
-- *... and 20 more nodes in this community*
+- **DmaSound.cpp** (51 connections) — `src/core/DmaSound.cpp`
+- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
+- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
+- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (6 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::armFrameEnd()** (6 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
+- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
+- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
+- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
+- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
+- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
+- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
+- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
+- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::onTaiRise()** (3 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::startNewFrame()** (3 connections) — `src/core/DmaSound.cpp`
+- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
+- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
+- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
+- **.syncAudioFromCpu()** (2 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::decodeMicrowire()** (2 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::fifoSetStereo()** (2 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::gainLeft()** (2 connections) — `src/core/DmaSound.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (20 shared connections)
-- [Community 3](Community_3.md) (12 shared connections)
-- [Community 226](Community_226.md) (11 shared connections)
-- [Community 36](Community_36.md) (7 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 186](Community_186.md) (5 shared connections)
-- [Community 30](Community_30.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
+- [Community 13](Community_13.md) (26 shared connections)
+- [Community 8](Community_8.md) (12 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 553](Community_553.md) (6 shared connections)
+- [Community 235](Community_235.md) (3 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 542](Community_542.md) (2 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/check_game_replays.py`
-- `tools/check_gemdos_ab.py`
-- `tools/check_spec512_verdicts.py`
-- `tools/fetch_etalons.py`
-- `tools/run_game_replay.py`
-- `tools/run_spec512_truth.py`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 142 (97%)
-- INFERRED: 4 (3%)
+- EXTRACTED: 91 (78%)
+- INFERRED: 26 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

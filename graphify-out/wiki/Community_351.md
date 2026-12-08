@@ -1,41 +1,35 @@
 # Community 351
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **run_selftests.py** (14 connections) — `tools/run_selftests.py`
-- **run_one()** (7 connections) — `tools/run_selftests.py`
-- **ensure_rom_asset()** (5 connections) — `tools/run_selftests.py`
-- **run_timed()** (5 connections) — `tools/run_selftests.py`
-- **is_untracked()** (4 connections) — `tools/run_selftests.py`
-- **main()** (4 connections) — `tools/run_selftests.py`
-- **Le FPU arrondissait deux fois — et son banc de test ne voyait pas les tests qu'on lui ajoutait (2026-09-02)** (4 connections) — `CHANGELOG.md`
-- **rom_is_free()** (3 connections) — `tools/run_selftests.py`
-- **load_manifest()** (2 connections) — `tools/run_selftests.py`
-- **parse_verdicts()** (2 connections) — `tools/run_selftests.py`
-- **Vrai si git ne versionne PAS `path` (étalon gitignoré). Sans git (archive…** (1 connections) — `tools/run_selftests.py`
-- **EmuTOS (`roms/etos*.img`) est livré avec le dépôt : son absence est une casse.…** (1 connections) — `tools/run_selftests.py`
+- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **path** (2 connections)
+- **tsf** (2 connections)
+- **GmSynth::GmSynth()** (1 connections) — `src/audio/GmSynth.cpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 180](Community_180.md) (1 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
+- [Community 100](Community_100.md) (9 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/run_selftests.py`
+- `src/audio/GmSynth.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (91%)
-- INFERRED: 3 (9%)
+- EXTRACTED: 26 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

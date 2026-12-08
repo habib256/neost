@@ -1,62 +1,59 @@
 # Community 69
 
-> 47 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Core** (42 connections) — `tools/libretro_frontend.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **sandbox()** (12 connections) — `tools/run_libretro.py`
-- **.load()** (11 connections) — `tools/libretro_frontend.py`
-- **.run()** (11 connections) — `tools/libretro_frontend.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- **.close()** (7 connections) — `tools/libretro_frontend.py`
-- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
-- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
-- **child()** (6 connections) — `tools/libretro_fuzz.py`
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **main()** (5 connections) — `tools/libretro_fuzz.py`
-- **.ram()** (4 connections) — `tools/libretro_frontend.py`
-- **.key()** (3 connections) — `tools/libretro_frontend.py`
-- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
-- **.tap()** (3 connections) — `tools/libretro_frontend.py`
-- **.touch()** (3 connections) — `tools/libretro_frontend.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- **classify()** (2 connections) — `tools/libretro_corpus.py`
-- *... and 22 more nodes in this community*
+- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (5 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (11 shared connections)
-- [Community 226](Community_226.md) (7 shared connections)
-- [Community 80](Community_80.md) (7 shared connections)
-- [Community 23](Community_23.md) (7 shared connections)
-- [Community 76](Community_76.md) (6 shared connections)
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 533](Community_533.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 461](Community_461.md) (1 shared connections)
+- [Community 56](Community_56.md) (24 shared connections)
+- [Community 242](Community_242.md) (9 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 556](Community_556.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 542](Community_542.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
-- `tools/run_libretro.py`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (67%)
-- INFERRED: 47 (33%)
+- EXTRACTED: 91 (73%)
+- INFERRED: 34 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

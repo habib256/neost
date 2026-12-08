@@ -1,29 +1,27 @@
 # Community 461
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
-- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
-- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
-- **restarts()** (1 connections) — `tools/run_libretro.py`
-- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
-- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
-- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

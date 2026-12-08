@@ -1,65 +1,59 @@
 # Community 44
 
-> 31 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
-- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
-- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
-- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
-- **.megaSteCacheFlushIfEnabled()** (9 connections) — `src/core/Bus.hpp`
-- **Fdc::onFalconScsiEvent()** (9 connections) — `src/io/Fdc.cpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
-- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
-- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
-- **.dmaStatusWord()** (3 connections) — `src/io/Fdc.hpp`
-- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
-- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
-- **.updateMotorStop()** (3 connections) — `src/io/Fdc.hpp`
-- **.updateReadAddress()** (3 connections) — `src/io/Fdc.hpp`
-- **.writeTrackBuffer()** (3 connections) — `src/io/Fdc.hpp`
-- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
-- *... and 6 more nodes in this community*
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
+- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
+- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
+- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
+- **array** (1 connections)
+- **armed_** (1 connections) — `src/core/Scheduler.hpp`
+- **cb_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchDepth_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchEnd_** (1 connections) — `src/core/Scheduler.hpp`
+- **due_** (1 connections) — `src/core/Scheduler.hpp`
+- **FALCON_SOURCE_END** (1 connections) — `src/core/Scheduler.hpp`
+- **kInactive** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (26 shared connections)
-- [Community 39](Community_39.md) (17 shared connections)
-- [Community 103](Community_103.md) (13 shared connections)
-- [Community 88](Community_88.md) (10 shared connections)
-- [Community 8](Community_8.md) (8 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 37](Community_37.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
+- [Community 627](Community_627.md) (15 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 243](Community_243.md) (5 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (39%)
-- INFERRED: 102 (61%)
+- EXTRACTED: 72 (87%)
+- INFERRED: 11 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,52 +1,50 @@
 # Community 41
 
-> 17 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
-- **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
 - **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
-- **Bisect** (1 connections) — `DEV.md`
-- **Builds spécialisés** (1 connections) — `DEV.md`
-- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
-- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
+- **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostKeyboard** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **hostMouse** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowPass** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **midiOut** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseHostGain** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
 - [Community 392](Community_392.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 178](Community_178.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 649](Community_649.md) (1 shared connections)
+- [Community 224](Community_224.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/MmuGlue.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (74%)
-- INFERRED: 9 (26%)
+- EXTRACTED: 30 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

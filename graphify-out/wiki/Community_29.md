@@ -1,6 +1,6 @@
 # Community 29
 
-> 55 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **.toSecs()** (6 connections) — `src/io/UltraSatan.hpp`
 - **.fromSecs()** (5 connections) — `src/io/UltraSatan.hpp`
 - **.setInquiryName()** (5 connections) — `src/io/UltraSatan.hpp`
+- **Machine::freezeHostClocks()** (5 connections) — `src/core/Machine.cpp`
 - **UltraSatan::getDateTime()** (5 connections) — `src/io/UltraSatan.cpp`
 - **.execute()** (4 connections) — `src/io/UltraSatan.hpp`
 - **.writeData()** (4 connections) — `src/io/UltraSatan.hpp`
@@ -28,31 +29,33 @@
 - **.readBuffer()** (2 connections) — `src/io/UltraSatan.hpp`
 - **.reset()** (2 connections) — `src/io/UltraSatan.hpp`
 - **.setClock()** (2 connections) — `src/io/UltraSatan.hpp`
-- **civilFromDays()** (2 connections) — `src/io/UltraSatan.cpp`
-- *... and 30 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
 - [Community 103](Community_103.md) (5 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
-- [Community 542](Community_542.md) (3 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
 - [Community 503](Community_503.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 542](Community_542.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Machine.cpp`
 - `src/io/Acsi.cpp`
 - `src/io/UltraSatan.cpp`
 - `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 86 (86%)
-- INFERRED: 14 (14%)
+- EXTRACTED: 88 (85%)
+- INFERRED: 16 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,52 +1,42 @@
 # Community 193
 
-> 24 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Tracer** (23 connections) — `src/core/Tracer.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.close()** (4 connections) — `src/core/Tracer.hpp`
-- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (2 connections) — `src/core/Tracer.hpp`
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
-- **ownsFile_** (1 connections) — `src/core/Tracer.hpp`
+- **Timing** (21 connections) — `src/core/Videl.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
+- **dbl** (1 connections) — `src/core/Videl.hpp`
+- **displayLines** (1 connections) — `src/core/Videl.hpp`
+- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
+- **fieldHz** (1 connections) — `src/core/Videl.hpp`
+- **halfLines** (1 connections) — `src/core/Videl.hpp`
+- **interlace** (1 connections) — `src/core/Videl.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Videl.hpp`
+- **lineHz** (1 connections) — `src/core/Videl.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Videl.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Videl.hpp`
+- **unitCycles** (1 connections) — `src/core/Videl.hpp`
+- **unitsPerLine** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
+- **Timing** (1 connections)
 
 ## Relationships
 
-- [Community 87](Community_87.md) (6 shared connections)
-- [Community 293](Community_293.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 655](Community_655.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
+- [Community 270](Community_270.md) (2 shared connections)
+- [Community 316](Community_316.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (73%)
-- INFERRED: 12 (27%)
+- EXTRACTED: 19 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

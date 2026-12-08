@@ -1,43 +1,39 @@
 # Community 236
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
-- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **OptionGetter** (1 connections)
-- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **DockLayout.cpp** (15 connections) — `src/gui/DockLayout.cpp`
+- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
+- **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
+- **ImGuiSettingsHandler** (4 connections)
+- **App** (4 connections)
+- **ImGuiContext** (4 connections)
+- **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
+- **registerWindowSettings()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
+- **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
+- **ImGuiTextBuffer** (1 connections)
 
 ## Relationships
 
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 368](Community_368.md) (2 shared connections)
-- [Community 329](Community_329.md) (2 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 649](Community_649.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
-- [Community 638](Community_638.md) (1 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
+- `src/gui/DockLayout.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 30 (88%)
+- INFERRED: 4 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

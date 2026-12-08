@@ -1,12 +1,11 @@
 # Community 354
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
 - **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
-- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
 - **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
 - **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
 - **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
@@ -20,10 +19,10 @@
 
 ## Relationships
 
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 353](Community_353.md) (3 shared connections)
+- [Community 402](Community_402.md) (4 shared connections)
 - [Community 553](Community_553.md) (3 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,8 +30,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 25 (83%)
+- INFERRED: 5 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

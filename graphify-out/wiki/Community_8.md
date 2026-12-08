@@ -1,70 +1,73 @@
 # Community 8
 
-> 65 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (25 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (20 connections) — `src/core/Bus.hpp`
-- **.busFault()** (19 connections) — `src/core/Bus.hpp`
-- **.wide32()** (19 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.peek8()** (15 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (13 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (12 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
-- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
-- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- **.addressMask()** (9 connections) — `src/core/Bus.hpp`
-- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
-- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
-- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
-- *... and 40 more nodes in this community*
+- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
+- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
+- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
+- **.fifoRefill()** (9 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (8 connections) — `src/core/DmaSound.hpp`
+- **.setScheduler()** (8 connections) — `src/core/DmaSound.hpp`
+- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
+- **.resbReset()** (7 connections) — `src/core/DmaSound.hpp`
+- **.updateDac()** (7 connections) — `src/core/DmaSound.hpp`
+- **.Rig()** (7 connections) — `tests/dmasound_mono_logic.cpp`
+- **DmaSound::onFetchEvent()** (7 connections) — `src/core/DmaSound.cpp`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.startNewFrame()** (6 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
+- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **.onHbl()** (5 connections) — `src/core/DmaSound.hpp`
+- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **.Rig()** (5 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (50 shared connections)
-- [Community 293](Community_293.md) (29 shared connections)
-- [Community 230](Community_230.md) (26 shared connections)
-- [Community 87](Community_87.md) (18 shared connections)
-- [Community 653](Community_653.md) (11 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 13](Community_13.md) (9 shared connections)
-- [Community 44](Community_44.md) (8 shared connections)
-- [Community 141](Community_141.md) (7 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 321](Community_321.md) (4 shared connections)
-- [Community 82](Community_82.md) (4 shared connections)
+- [Community 13](Community_13.md) (25 shared connections)
+- [Community 67](Community_67.md) (12 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 28](Community_28.md) (7 shared connections)
+- [Community 627](Community_627.md) (6 shared connections)
+- [Community 87](Community_87.md) (5 shared connections)
+- [Community 243](Community_243.md) (4 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 318](Community_318.md) (3 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
+- `docs/CYCLE_ACCURACY.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HYPOTHESES_ST.md`
+- `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
+- `docs/STCPU_BENCH.md`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
 - `src/core/DmaSound.cpp`
 - `src/core/DmaSound.hpp`
-- `src/gui/DebugWindows.cpp`
+- `src/core/YM2149.hpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/dmasound_mono_logic.cpp`
+- `tests/selftest_logic.cpp`
+- `tests/tt_dmasound_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 144 (37%)
-- INFERRED: 242 (63%)
+- EXTRACTED: 84 (43%)
+- INFERRED: 111 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

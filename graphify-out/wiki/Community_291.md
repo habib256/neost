@@ -1,49 +1,37 @@
 # Community 291
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
-- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
-- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
-- **charconv** (6 connections)
-- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
-- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
-- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
-- **FalconNvram::factoryImage()** (3 connections) — `src/io/FalconNvram.cpp`
-- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
-- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.encode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.setBootVideoMode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **FalconNvram::reset()** (2 connections) — `src/io/FalconNvram.cpp`
-- **array** (1 connections)
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc_first_error_reset_logic.cpp** (6 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 165](Community_165.md) (11 shared connections)
-- [Community 313](Community_313.md) (9 shared connections)
-- [Community 353](Community_353.md) (3 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
-- [Community 649](Community_649.md) (1 shared connections)
+- [Community 402](Community_402.md) (3 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconNvram.cpp`
-- `src/io/FalconNvram.hpp`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 24 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---
