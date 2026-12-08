@@ -4,48 +4,40 @@
 
 ## Key Concepts
 
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **Disque dur GEMDOS (émulation HD façon Hatari)** (6 connections) — `docs/IMPLEMENTED.md`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
-- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
-- **coldBoot()** (3 connections) — `src/web/main_web.cpp`
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
-- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
-- **function** (2 connections)
-- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
-- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
-- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **string** (3 connections)
+- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
+- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
+- **files_** (1 connections) — `src/io/GemdosContent.hpp`
+- **path_** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (9 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 360](Community_360.md) (10 shared connections)
+- [Community 201](Community_201.md) (2 shared connections)
 - [Community 17](Community_17.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 551](Community_551.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Cpu68k.hpp`
-- `src/web/main_web.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (71%)
-- INFERRED: 15 (29%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

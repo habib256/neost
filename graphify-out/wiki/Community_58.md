@@ -1,65 +1,58 @@
 # Community 58
 
-> 87 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- *... and 62 more nodes in this community*
+- **MidiRing** (40 connections) — `src/net/MidiRing.hpp`
+- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.encode()** (5 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
+- **.open()** (3 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
+- **vector** (1 connections)
+- **deque** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **fd_** (1 connections) — `src/net/MidiRing.hpp`
+- **haveOldSession_** (1 connections) — `src/net/MidiRing.hpp`
+- **haveSrc_** (1 connections) — `src/net/MidiRing.hpp`
+- **jitter_** (1 connections) — `src/net/MidiRing.hpp`
+- **kDefaultListen** (1 connections) — `src/net/MidiRing.hpp`
+- **kHeader** (1 connections) — `src/net/MidiRing.hpp`
+- **kMaxPayload** (1 connections) — `src/net/MidiRing.hpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (23 shared connections)
-- [Community 20](Community_20.md) (20 shared connections)
-- [Community 67](Community_67.md) (9 shared connections)
-- [Community 226](Community_226.md) (8 shared connections)
-- [Community 299](Community_299.md) (6 shared connections)
-- [Community 204](Community_204.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 47](Community_47.md) (9 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_sting_test.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_nat_sting.py`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 242 (95%)
-- INFERRED: 12 (5%)
+- EXTRACTED: 54 (72%)
+- INFERRED: 21 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

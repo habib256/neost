@@ -1,47 +1,35 @@
 # Community 434
 
-> 20 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/ipf_image_logic.cpp`
-- **.reg()** (7 connections) — `tests/ipf_image_logic.cpp`
-- **.dma()** (7 connections) — `tests/ipf_image_logic.cpp`
-- **.mode()** (6 connections) — `tests/ipf_image_logic.cpp`
-- **.data()** (6 connections) — `tests/ipf_image_logic.cpp`
-- **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
-- **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
-- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
-- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
-- **live** (1 connections) — `tests/ipf_image_logic.cpp`
-- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
-- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
-- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
+- **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
+- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
+- **function** (1 connections)
+- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
+- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
+- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
+- **output** (1 connections) — `src/core/AudioMix.hpp`
+- **t0** (1 connections) — `src/core/AudioMix.hpp`
+- **t1** (1 connections) — `src/core/AudioMix.hpp`
 
 ## Relationships
 
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ipf_image_logic.cpp`
+- `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,36 @@
 # Community 303
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
+- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
+- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
+- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
+- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
+- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
+- **None** (1 connections) — `src/io/PortDevices.hpp`
+- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
+- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
+- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
+- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
+- **Urc** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_stop_logic.cpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (72%)
-- INFERRED: 9 (28%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

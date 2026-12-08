@@ -1,78 +1,78 @@
 # Community 20
 
-> 215 nodes
+> 129 nodes
 
 ## Key Concepts
 
 - **subprocess** (204 connections)
 - **tempfile** (144 connections)
 - **pathlib** (117 connections)
-- **re** (108 connections)
-- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
 - **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
 - **main()** (19 connections) — `tools/check_headless_options.py`
 - **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
 - **rc_of()** (18 connections) — `tools/check_headless_options.py`
 - **check()** (17 connections) — `tools/check_headless_options.py`
-- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
 - **zipfile** (16 connections)
-- **run_falcon_boot.py** (14 connections) — `tools/run_falcon_boot.py`
-- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
-- **check_glsl.py** (13 connections) — `tools/check_glsl.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
 - **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **import_floppy_dats.py** (12 connections) — `tools/import_floppy_dats.py`
 - **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
 - **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
-- **main()** (10 connections) — `tools/check_glsl.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **check_slang.py** (10 connections) — `tools/check_slang.py`
-- *... and 190 more nodes in this community*
+- **audit_tos_patches.py** (10 connections) — `tools/audit_tos_patches.py`
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **run_determinism.py** (10 connections) — `tools/run_determinism.py`
+- **main()** (9 connections) — `tools/run_tt_boot.py`
+- **check_fmovecr_oracle.py** (9 connections) — `tools/check_fmovecr_oracle.py`
+- **test_fpu_arithmetic_oracle.py** (9 connections) — `tools/test_fpu_arithmetic_oracle.py`
+- **test_fpu_decimal_oracle.py** (9 connections) — `tools/test_fpu_decimal_oracle.py`
+- **test_fpu_next_oracle.py** (9 connections) — `tools/test_fpu_next_oracle.py`
+- **test_fpu_unary_oracle.py** (9 connections) — `tools/test_fpu_unary_oracle.py`
+- **test_stcpu_driver.py** (9 connections) — `tools/test_stcpu_driver.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **check_floppy_companion_destinations()** (8 connections) — `tools/check_headless_options.py`
+- *... and 104 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (127 shared connections)
-- [Community 26](Community_26.md) (54 shared connections)
-- [Community 67](Community_67.md) (54 shared connections)
-- [Community 299](Community_299.md) (46 shared connections)
-- [Community 204](Community_204.md) (33 shared connections)
-- [Community 118](Community_118.md) (22 shared connections)
-- [Community 34](Community_34.md) (22 shared connections)
-- [Community 76](Community_76.md) (21 shared connections)
-- [Community 58](Community_58.md) (20 shared connections)
-- [Community 149](Community_149.md) (18 shared connections)
-- [Community 46](Community_46.md) (18 shared connections)
-- [Community 23](Community_23.md) (16 shared connections)
+- [Community 26](Community_26.md) (85 shared connections)
+- [Community 118](Community_118.md) (61 shared connections)
+- [Community 3](Community_3.md) (42 shared connections)
+- [Community 226](Community_226.md) (41 shared connections)
+- [Community 299](Community_299.md) (28 shared connections)
+- [Community 102](Community_102.md) (27 shared connections)
+- [Community 186](Community_186.md) (24 shared connections)
+- [Community 67](Community_67.md) (20 shared connections)
+- [Community 149](Community_149.md) (19 shared connections)
+- [Community 46](Community_46.md) (19 shared connections)
+- [Community 76](Community_76.md) (18 shared connections)
+- [Community 204](Community_204.md) (14 shared connections)
 
 ## Source Files
 
 - `tools/audit_citations.py`
+- `tools/audit_tos_patches.py`
 - `tools/check_disk_assets.py`
-- `tools/check_doc_claims.py`
 - `tools/check_fmovecr_oracle.py`
 - `tools/check_frame_grid.py`
-- `tools/check_glsl.py`
 - `tools/check_gui_captures.py`
 - `tools/check_headless_options.py`
-- `tools/check_licenses.py`
-- `tools/check_release.py`
-- `tools/check_slang.py`
-- `tools/drive_oracle.py`
-- `tools/import_floppy_dats.py`
+- `tools/check_hog_park.py`
 - `tools/probe_video_load.py`
-- `tools/render_shaders.py`
-- `tools/run_closure_intro_guard.py`
 - `tools/run_determinism.py`
-- `tools/run_falcon_boot.py`
-- `tools/run_falcon_demos.py`
 - `tools/run_fpu_oracles.py`
+- `tools/run_hatari_suite.py`
+- `tools/run_megaste_diag.py`
+- `tools/run_midi_sequencer.py`
+- `tools/run_sting_boot.py`
+- `tools/run_tt_boot.py`
+- `tools/run_tt_scsi.py`
+- `tools/test_fpu_arithmetic_oracle.py`
+- `tools/test_fpu_decimal_oracle.py`
+- `tools/test_fpu_next_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1064 (99%)
-- INFERRED: 11 (1%)
+- EXTRACTED: 793 (100%)
+- INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

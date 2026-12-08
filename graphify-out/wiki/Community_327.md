@@ -1,40 +1,40 @@
 # Community 327
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
-- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
-- **scc_channel_reset_logic.cpp** (6 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
+- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
+- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
+- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
+- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
+- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
+- **string** (4 connections)
+- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
+- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
+- **function** (1 connections)
+- **string** (1 connections)
+- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
+- **env** (1 connections) — `src/util/ConfigPath.hpp`
+- **exists** (1 connections) — `src/util/ConfigPath.hpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 272](Community_272.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 75](Community_75.md) (3 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
+- [Community 542](Community_542.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_channel_reset_logic.cpp`
+- `src/util/ConfigPath.cpp`
+- `src/util/ConfigPath.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (88%)
-- INFERRED: 4 (12%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

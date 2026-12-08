@@ -1,31 +1,35 @@
 # Community 424
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
-- **Bconout(3, b) : un octet sur le port MIDI par le BIOS.** (1 connections) — `tools/run_libretro.py`
-- **MIDI OUT vers l'interface MIDI de RetroArch : note on envoyée par Bconout(3),…** (1 connections) — `tools/run_libretro.py`
-- **Trames cachées de l'anticipation (son coupé) : rien ne part vers le MIDI.** (1 connections) — `tools/run_libretro.py`
-- **Un octet fait le tour de l'ACIA, y compris en trame cachée.** (1 connections) — `tools/run_libretro.py`
+- **Performance du cœur NeoST — profil, optimisations, recette de build** (8 connections) — `docs/PERFORMANCE.md`
+- **3. Les optimisations, et ce qu'elles paient** (6 connections) — `docs/PERFORMANCE.md`
+- **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
+- **5. La recette de build : PGO + LTO** (2 connections) — `docs/PERFORMANCE.md`
+- **1. Refaire le profil** (1 connections) — `docs/PERFORMANCE.md`
+- **3.3 `busFaultN` — sortie anticipée pour la RAM ordinaire** (1 connections) — `docs/PERFORMANCE.md`
+- **3.4 Shifter — deux tables au lieu de deux boucles** (1 connections) — `docs/PERFORMANCE.md`
+- **4. Résultat des optimisations de code** (1 connections) — `docs/PERFORMANCE.md`
+- **⚠ Le piège du PGO, qui coûte le gain sans rien dire** (1 connections) — `docs/PERFORMANCE.md`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (7 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/PERFORMANCE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,52 +1,48 @@
 # Community 318
 
-> 22 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **DriveSound** (20 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
-- **.init()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
-- **miniaudio** (2 connections)
-- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motorPlaying_** (1 connections) — `src/audio/DriveSound.hpp`
-- **seekPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **startupPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **tick_** (1 connections) — `src/audio/DriveSound.hpp`
+- **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
+- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
+- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
+- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
+- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
+- **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
+- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
+- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **Shifter** (1 connections)
 
 ## Relationships
 
-- [Community 94](Community_94.md) (5 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
+- [Community 5](Community_5.md) (10 shared connections)
+- [Community 314](Community_314.md) (8 shared connections)
+- [Community 196](Community_196.md) (5 shared connections)
+- [Community 451](Community_451.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 632](Community_632.md) (2 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
+- `src/core/Framing.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (81%)
-- INFERRED: 8 (19%)
+- EXTRACTED: 31 (54%)
+- INFERRED: 26 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

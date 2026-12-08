@@ -1,29 +1,34 @@
 # Community 460
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
-- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
-- **play()** (1 connections) — `tools/run_libretro.py`
-- **Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau.** (1 connections) — `tools/run_libretro.py`
-- **Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et…** (1 connections) — `tools/run_libretro.py`
-- **Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM —…** (1 connections) — `tools/run_libretro.py`
+- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
+- [Community 353](Community_353.md) (4 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

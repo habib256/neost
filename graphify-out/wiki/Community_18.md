@@ -1,6 +1,6 @@
 # Community 18
 
-> 92 nodes
+> 91 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.refreshRx()** (9 connections) — `src/io/Scc.hpp`
 - **.resetChannel()** (9 connections) — `src/io/Scc.hpp`
 - **.setDcdInput()** (8 connections) — `src/io/Scc.hpp`
-- *... and 67 more nodes in this community*
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
-- [Community 272](Community_272.md) (19 shared connections)
-- [Community 13](Community_13.md) (15 shared connections)
-- [Community 101](Community_101.md) (11 shared connections)
-- [Community 653](Community_653.md) (6 shared connections)
-- [Community 627](Community_627.md) (6 shared connections)
+- [Community 402](Community_402.md) (20 shared connections)
+- [Community 627](Community_627.md) (17 shared connections)
+- [Community 6](Community_6.md) (17 shared connections)
+- [Community 416](Community_416.md) (12 shared connections)
 - [Community 290](Community_290.md) (5 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 416](Community_416.md) (4 shared connections)
-- [Community 242](Community_242.md) (4 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 242](Community_242.md) (3 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 542](Community_542.md) (3 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 214 (49%)
-- INFERRED: 226 (51%)
+- EXTRACTED: 212 (49%)
+- INFERRED: 224 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

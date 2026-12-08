@@ -1,47 +1,47 @@
 # Community 215
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (11 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
-- **testScreenSpot()** (6 connections) — `tests/heatmapview_logic.cpp`
-- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
-- **CellSpan** (4 connections) — `src/core/HeatMapView.hpp`
-- **stScreenGeometry()** (4 connections) — `src/core/HeatMapView.cpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **end** (1 connections) — `src/core/HeatMapView.hpp`
-- **first** (1 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **check_fat12()** (17 connections) — `tools/check_disk_assets.py`
+- **Fat12Cases** (13 connections) — `tools/check_fat12_structure.py`
+- **check_fat12_structure.py** (6 connections) — `tools/check_fat12_structure.py`
+- **unittest** (5 connections)
+- **.fat()** (3 connections) — `tools/check_fat12_structure.py`
+- **.test_multicluster_directory()** (3 connections) — `tools/check_fat12_structure.py`
+- **.test_orphan()** (3 connections) — `tools/check_fat12_structure.py`
+- **fat_entry()** (2 connections) — `tools/check_disk_assets.py`
+- **read_chain()** (2 connections) — `tools/check_disk_assets.py`
+- **.test_directory_size()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_duplicate_name()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_empty_file()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_inconsistent_media_descriptor()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_shared_cluster()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_volume_label()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_wrong_parent()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_wrong_self()** (2 connections) — `tools/check_fat12_structure.py`
+- **.setUp()** (1 connections) — `tools/check_fat12_structure.py`
+- **Contrôles structurels d'une disquette FAT12 720 Ko (offsets DOS = Atari).** (1 connections) — `tools/check_disk_assets.py`
+- **Régressions structurelles sur des copies en mémoire de la disquette livrée.** (1 connections) — `tools/check_fat12_structure.py`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (5 shared connections)
-- [Community 82](Community_82.md) (4 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `tools/check_disk_assets.py`
+- `tools/check_fat12_structure.py`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 41 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

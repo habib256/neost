@@ -1,57 +1,46 @@
 # Community 65
 
-> 38 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **fx68k_bench.cpp** (19 connections) — `tools/fx68k_bench.cpp`
-- **Crossbar.hpp** (14 connections) — `src/core/Crossbar.hpp`
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
 - **Access** (10 connections) — `tools/fx68k_bench.cpp`
 - **cpuCycle()** (6 connections) — `tools/fx68k_bench.cpp`
 - **main()** (6 connections) — `tools/fx68k_bench.cpp`
 - **observe()** (6 connections) — `tools/fx68k_bench.cpp`
 - **halfCycle()** (4 connections) — `tools/fx68k_bench.cpp`
 - **setIpl()** (4 connections) — `tools/fx68k_bench.cpp`
-- **climits** (4 connections)
-- **verilated** (4 connections)
 - **IrqEv** (3 connections) — `tools/fx68k_bench.cpp`
 - **emit()** (3 connections) — `tools/fx68k_bench.cpp`
-- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
-- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
-- **main()** (3 connections) — `tools/stcpu_bench.cpp`
 - **size** (3 connections) — `tools/fx68k_bench.cpp`
 - **arbitrate()** (2 connections) — `tools/fx68k_bench.cpp`
 - **berrWindow()** (2 connections) — `tools/fx68k_bench.cpp`
 - **ramWord()** (2 connections) — `tools/fx68k_bench.cpp`
-- **main()** (2 connections) — `tools/stblitter_bench.cpp`
-- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
-- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
-- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
-- *... and 13 more nodes in this community*
+- **data** (2 connections) — `tools/fx68k_bench.cpp`
+- **addr** (1 connections) — `tools/fx68k_bench.cpp`
+- **emitted** (1 connections) — `tools/fx68k_bench.cpp`
+- **fc** (1 connections) — `tools/fx68k_bench.cpp`
+- **read** (1 connections) — `tools/fx68k_bench.cpp`
+- **strobed** (1 connections) — `tools/fx68k_bench.cpp`
+- **t** (1 connections) — `tools/fx68k_bench.cpp`
+- **level** (1 connections) — `tools/fx68k_bench.cpp`
+- **t** (1 connections) — `tools/fx68k_bench.cpp`
+- **vfx68k** (1 connections)
 
 ## Relationships
 
-- [Community 553](Community_553.md) (10 shared connections)
-- [Community 550](Community_550.md) (8 shared connections)
-- [Community 293](Community_293.md) (5 shared connections)
 - [Community 542](Community_542.md) (3 shared connections)
-- [Community 133](Community_133.md) (3 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
-- [Community 132](Community_132.md) (1 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
 - `tools/fx68k_bench.cpp`
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (100%)
+- EXTRACTED: 44 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

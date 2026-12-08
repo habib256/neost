@@ -1,10 +1,11 @@
 # Community 174
 
-> 20 nodes
+> 23 nodes
 
 ## Key Concepts
 
 - **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **.attach()** (8 connections) — `src/io/Isp1160.hpp`
 - **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
 - **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
@@ -24,15 +25,19 @@
 - **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
 - **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
+- **string** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 45](Community_45.md) (20 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 622](Community_622.md) (2 shared connections)
-- [Community 542](Community_542.md) (2 shared connections)
+- [Community 45](Community_45.md) (21 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 542](Community_542.md) (3 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
 - [Community 8](Community_8.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 192](Community_192.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 - [Community 293](Community_293.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
@@ -43,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 50 (82%)
-- INFERRED: 11 (18%)
+- EXTRACTED: 53 (79%)
+- INFERRED: 14 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

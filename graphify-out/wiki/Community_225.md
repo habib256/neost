@@ -1,9 +1,10 @@
 # Community 225
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
+- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
 - **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
@@ -21,9 +22,11 @@
 
 ## Relationships
 
-- [Community 553](Community_553.md) (9 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 293](Community_293.md) (5 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 169](Community_169.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 40 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---
