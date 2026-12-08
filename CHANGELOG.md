@@ -18,6 +18,18 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Recettes et captures headless
+
+- Une commande accepte plusieurs `--reset-at` et plusieurs `--dump-at`.
+  Chaque export mémoire garde sa trame et son fichier. Un export manqué
+  fait échouer la commande, même si les autres ont abouti.
+- Les options de début de capture et de banc d'état exigent leur mode associé.
+  Les listes de scancodes et de vues refusent les entrées vides, comme les
+  scripts souris vides. `--desk-mode` accepte les préfixes hexadécimaux usuels.
+- Une trace envoyée sur stdout ne se mélange plus aux vues, aux empreintes,
+  aux sondes ou au classement des accès. Sur TT, les captures de Serial 2
+  et de Modem 2 séparent les deux canaux du SCC.
+
 ## 2026-12-08 — Cas limites du frontend libretro
 
 - Disc Control écarte les entrées sans image et les CD quand aucun lecteur CD

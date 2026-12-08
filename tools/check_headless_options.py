@@ -968,6 +968,42 @@ def check_debugger_completion():
               "une fenêtre sans sortie de trace doit être signalée.", out)
 
 
+def check_cli_edge_cases():
+    cli = [ROM, "--no-disk", "--frames", "4"]
+
+    rc, out = rc_of([*cli, "--reset-at", "1", "--reset-at", "3"])
+    check("Deux resets datés dans le même run", rc == 0 and
+          re.findall(r"warm reset at frame (\d+)", out) == ["1", "3"],
+          "aucun reset ne doit écraser le précédent.", out)
+
+    with tempfile.TemporaryDirectory() as work:
+        first, second = Path(work) / "first.bin", Path(work) / "second.bin"
+        rc, out = rc_of([*cli, "--dump-at", "1", "0", "4", first, "--dump-at", "3", "4", "8", second])
+        check("Deux dumps mémoire dans le même run", rc == 0 and
+              first.is_file() and first.stat().st_size == 4 and second.is_file() and second.stat().st_size == 8
+              and "RAM dump frame 1" in out and "RAM dump frame 3" in out,
+              "les deux fichiers demandés doivent être produits.", out)
+
+    for name, options, diagnostic in (
+        ("Scancode sans valeur", ["--scancode-at", "0", ""], "--scancode-at expects hex scancodes"),
+        ("Scancode avec virgule finale", ["--scancode-at", "0", "39,"], "--scancode-at expects hex scancodes"),
+        ("Script souris vide", ["--mouse-at", "0", ""], "--mouse-at"),
+        ("Début de capture sans captures périodiques", ["--shot-from", "0"], "--shot-from requires"),
+        ("Pas d'instructions sans banc d'état", ["--state-test-steps", "1"], "--save-state-test"),
+        ("Condition sans banc d'état", ["--state-test-when", "ide"], "--save-state-test"),
+        ("Vue vide entre deux virgules", ["--inspect-at", "0", "cpu,,mfp"], "--inspect-at"),
+        ("Trace et vues sur le même flux", ["--trace", "-", "--inspect-at", "0", "cpu"], "stdout"),
+        ("Trace et empreintes sur le même flux", ["--trace", "-", "--state-hash-every", "1"], "stdout"),
+    ):
+        rc, out = rc_of([*cli, *options])
+        check(name, rc == 2 and diagnostic in out, "l'invocation doit être refusée avant le boot.", out)
+
+    falcon = [ROOT / "roms" / "etos512us.img", "--machine", "falcon", "--no-disk", "--frames", "0"]
+    for mode in ("0022", "0x0022", "$0022"):
+        rc, out = rc_of([*falcon, "--desk-mode", mode])
+        check(f"Mode de bureau Falcon {mode}", rc == 0, "la notation hexadécimale doit être acceptée.", out)
+
+
 def main() -> int:
     if not HEADLESS.exists():
         print(f"neost-headless absent ({HEADLESS}) — bâtir d'abord.")
@@ -975,6 +1011,7 @@ def main() -> int:
     print("Auto-tests du harnais headless (options de pilotage) :")
 
     check_input_scripts()
+    check_cli_edge_cases()
     check_output_errors()
     check_server_hardware_identity()
     check_state_file_writes()
