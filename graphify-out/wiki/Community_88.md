@@ -1,50 +1,54 @@
 # Community 88
 
-> 24 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
+- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **composeColor()** (7 connections) — `src/core/HeatMapView.cpp`
+- **testPalette()** (7 connections) — `tests/heatmapview_logic.cpp`
+- **glowImage()** (6 connections) — `src/core/HeatMapView.cpp`
+- **minimapColor()** (6 connections) — `src/core/HeatMapView.cpp`
+- **glowColor()** (5 connections) — `src/core/HeatMapView.cpp`
+- **boostMinimap()** (4 connections) — `src/core/HeatMapView.cpp`
+- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
+- **palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **Rgb** (1 connections)
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
+- **h** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
+- **px** (1 connections) — `src/core/HeatMapView.hpp`
+- **w** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 306](Community_306.md) (3 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 82](Community_82.md) (14 shared connections)
+- [Community 141](Community_141.md) (8 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 57 (85%)
+- INFERRED: 10 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

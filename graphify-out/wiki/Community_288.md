@@ -1,40 +1,49 @@
 # Community 288
 
-> 12 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **stb_image** (4 connections)
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **be32()** (2 connections) — `tests/png_logic.cpp`
-- **vector** (2 connections)
-- **StbImage.cpp** (1 connections) — `src/gui/StbImage.cpp`
+- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
+- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
+- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
+- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
+- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
+- **joyProbe_** (3 connections) — `src/io/Ikbd.hpp`
+- **.liftPause()** (2 connections) — `src/io/Ikbd.hpp`
+- **bcdCheck()** (2 connections) — `src/io/Ikbd.cpp`
+- **ABS** (1 connections) — `src/io/Ikbd.hpp`
+- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
+- **OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **REL** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 44](Community_44.md) (11 shared connections)
+- [Community 7](Community_7.md) (9 shared connections)
+- [Community 304](Community_304.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 318](Community_318.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StbImage.cpp`
-- `tests/png_logic.cpp`
+- `CHANGELOG.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 42 (81%)
+- INFERRED: 10 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

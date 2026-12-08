@@ -4,32 +4,30 @@
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **.reset()** (6 connections) — `src/io/Fpu.hpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
+- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
+- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
+- **vector** (1 connections)
+- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 
 ## Relationships
 
-- [Community 319](Community_319.md) (4 shared connections)
-- [Community 293](Community_293.md) (4 shared connections)
-- [Community 149](Community_149.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 306](Community_306.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
-- `tests/cpu_glue_logic.cpp`
+- `tests/blitter_share_gap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (73%)
-- INFERRED: 6 (27%)
+- EXTRACTED: 10 (67%)
+- INFERRED: 5 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

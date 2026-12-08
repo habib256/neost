@@ -1,30 +1,39 @@
 # Community 619
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **testFalconHostBusCycles()** (13 connections) — `tests/dsp56001_logic.cpp`
+- **Cycles de bus du 68030** (4 connections) — `docs/FALCON_BRINGUP.md`
+- **Port hôte vu du 68030** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
+- [Community 163](Community_163.md) (3 shared connections)
 - [Community 650](Community_650.md) (1 shared connections)
-- [Community 72](Community_72.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_rewrite_logic.cpp`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (32%)
+- INFERRED: 13 (68%)
 - AMBIGUOUS: 0 (0%)
 
 ---

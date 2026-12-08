@@ -1,6 +1,6 @@
 # Community 111
 
-> 96 nodes
+> 103 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,27 @@
 - **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
 - **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
 - **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- *... and 71 more nodes in this community*
+- *... and 78 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (65 shared connections)
-- [Community 211](Community_211.md) (10 shared connections)
-- [Community 230](Community_230.md) (9 shared connections)
-- [Community 400](Community_400.md) (9 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 293](Community_293.md) (6 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 283](Community_283.md) (4 shared connections)
+- [Community 17](Community_17.md) (75 shared connections)
+- [Community 230](Community_230.md) (13 shared connections)
+- [Community 211](Community_211.md) (11 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
 - [Community 27](Community_27.md) (4 shared connections)
-- [Community 91](Community_91.md) (3 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 650](Community_650.md) (3 shared connections)
 - [Community 550](Community_550.md) (3 shared connections)
+- [Community 399](Community_399.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 104](Community_104.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
 - `src/io/Ncr5380.hpp`
@@ -56,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 248 (73%)
-- INFERRED: 92 (27%)
+- EXTRACTED: 255 (72%)
+- INFERRED: 97 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

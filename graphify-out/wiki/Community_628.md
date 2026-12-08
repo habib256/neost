@@ -4,19 +4,19 @@
 
 ## Key Concepts
 
-- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Line** (4 connections) — `src/gui/HeatMapWindow.cpp`
+- **.put()** (4 connections) — `src/gui/HeatMapWindow.cpp`
+- **first** (1 connections) — `src/gui/HeatMapWindow.cpp`
+- **right** (1 connections) — `src/gui/HeatMapWindow.cpp`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (2 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/gui/HeatMapWindow.cpp`
 
 ## Audit Trail
 

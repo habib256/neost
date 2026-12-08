@@ -182,6 +182,10 @@ FAST = [
     # étalons) et gardait une page d'erreur comme disquette.
     ("Téléchargement de disquettes face à un serveur hostile (tailles, noms, écrasements)",
      [sys.executable, str(TOOLS / "check_fetch_disk.py")]),
+    # net_localdns.py répondait aux RÉPONSES DNS (boucle sur un paquet usurpé) et, comme
+    # net_gateway80.py, servait tout le réseau ; appimage_ls.py décompressait sans borne.
+    ("Aides réseau et lecteur d’AppImage face à des entrées forgées (pairs, en-têtes, blocs)",
+     [sys.executable, str(TOOLS / "check_net_helpers.py")]),
     ("Disquette livrée (disks/diskA.st : FAT12 valide, conforme au générateur)",
      [sys.executable, str(TOOLS / "check_disk_assets.py")]),
     # Détecteur de wakestate de Troed : longueur d'une ligne composée, sans Hatari ni disque privé.

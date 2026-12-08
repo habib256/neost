@@ -1,37 +1,43 @@
 # Community 445
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
+- **size_t** (2 connections)
 
 ## Relationships
 
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 369](Community_369.md) (3 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
+- [Community 44](Community_44.md) (7 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 - [Community 25](Community_25.md) (2 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 454](Community_454.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
+- [Community 318](Community_318.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (81%)
-- INFERRED: 4 (19%)
+- EXTRACTED: 21 (64%)
+- INFERRED: 12 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

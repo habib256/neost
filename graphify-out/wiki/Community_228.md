@@ -1,39 +1,45 @@
 # Community 228
 
-> 11 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **.load()** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **.mix()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
-- **vector** (1 connections)
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 150](Community_150.md) (6 shared connections)
-- [Community 58](Community_58.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 306](Community_306.md) (4 shared connections)
+- [Community 276](Community_276.md) (3 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (82%)
-- INFERRED: 5 (18%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -33,25 +33,24 @@
 
 ## Relationships
 
-- [Community 460](Community_460.md) (38 shared connections)
-- [Community 650](Community_650.md) (22 shared connections)
-- [Community 6](Community_6.md) (19 shared connections)
-- [Community 306](Community_306.md) (17 shared connections)
-- [Community 653](Community_653.md) (14 shared connections)
-- [Community 627](Community_627.md) (7 shared connections)
+- [Community 650](Community_650.md) (41 shared connections)
+- [Community 460](Community_460.md) (37 shared connections)
+- [Community 306](Community_306.md) (24 shared connections)
+- [Community 6](Community_6.md) (17 shared connections)
+- [Community 292](Community_292.md) (8 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
 - [Community 562](Community_562.md) (6 shared connections)
 - [Community 172](Community_172.md) (5 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 149](Community_149.md) (5 shared connections)
 - [Community 195](Community_195.md) (5 shared connections)
-- [Community 255](Community_255.md) (4 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 389](Community_389.md) (4 shared connections)
+- [Community 201](Community_201.md) (4 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.cpp`
 - `src/io/Scc.cpp`
 - `src/io/Scc.hpp`
 - `tests/scc_auto_echo_logic.cpp`
@@ -68,11 +67,12 @@
 - `tests/scc_rx_stop_logic.cpp`
 - `tests/scc_serial_logic.cpp`
 - `tests/scc_status_modes_logic.cpp`
+- `tests/scc_sync_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 420 (53%)
-- INFERRED: 375 (47%)
+- EXTRACTED: 416 (52%)
+- INFERRED: 379 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

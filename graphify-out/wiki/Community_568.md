@@ -1,29 +1,28 @@
 # Community 568
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Run** (6 connections) — `src/io/Dsp56001.hpp`
-- **Dsp56001::runState()** (2 connections) — `src/io/Dsp56001.cpp`
-- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
-- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
-- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
-- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
+- **encode()** (2 connections) — `src/io/Mc146818.hpp`
+- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
+- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
+- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 313](Community_313.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001.hpp`
+- `src/io/Mc146818.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

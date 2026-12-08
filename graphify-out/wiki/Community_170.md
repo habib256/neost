@@ -1,50 +1,60 @@
 # Community 170
 
-> 46 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Source** (52 connections) — `src/core/Scheduler.hpp`
-- **ACSI_IRQ** (1 connections) — `src/core/Scheduler.hpp`
-- **BLITTER** (1 connections) — `src/core/Scheduler.hpp`
-- **DMASND** (1 connections) — `src/core/Scheduler.hpp`
-- **DSP** (1 connections) — `src/core/Scheduler.hpp`
-- **FDC** (1 connections) — `src/core/Scheduler.hpp`
-- **FDC_INDEX** (1 connections) — `src/core/Scheduler.hpp`
-- **HBL** (1 connections) — `src/core/Scheduler.hpp`
-- **IDE** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_AUTOSEND** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_MONITOR** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_RX** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_TX** (1 connections) — `src/core/Scheduler.hpp`
-- **MFP_IRQ** (1 connections) — `src/core/Scheduler.hpp`
-- **MICROWIRE** (1 connections) — `src/core/Scheduler.hpp`
-- **MIDI_RX** (1 connections) — `src/core/Scheduler.hpp`
-- **MIDI_TX** (1 connections) — `src/core/Scheduler.hpp`
-- **RENDER** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_BRG_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_BRG_B** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_RX_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_RX_B** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_TX_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_TX_B** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 21 more nodes in this community*
+- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
+- **bit** (9 connections)
+- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
+- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **string** (1 connections)
+- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
 
 ## Relationships
 
-- [Community 306](Community_306.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
+- [Community 63](Community_63.md) (10 shared connections)
+- [Community 98](Community_98.md) (9 shared connections)
+- [Community 139](Community_139.md) (7 shared connections)
+- [Community 202](Community_202.md) (7 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 264](Community_264.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 97](Community_97.md) (2 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
+- [Community 551](Community_551.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Scheduler.hpp`
+- `extern/moira/Moira/FPU/FPU.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/FPU/FpuFormats.h`
+- `extern/moira/Moira/FPU/MFloat80.cpp`
+- `extern/moira/Moira/FPU/MFloat80.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 79 (95%)
+- INFERRED: 4 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

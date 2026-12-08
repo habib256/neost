@@ -1,40 +1,42 @@
 # Community 369
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
-- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
-- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
-- **.open()** (4 connections) — `src/net/MidiRing.hpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
-- **vector** (1 connections)
+- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
+- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
+- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
+- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
+- **Rtc** (7 connections)
+- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
+- **DateTime** (5 connections)
+- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
+- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
+- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
 
 ## Relationships
 
-- [Community 51](Community_51.md) (7 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
-- [Community 445](Community_445.md) (3 shared connections)
-- [Community 694](Community_694.md) (2 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
+- [Community 313](Community_313.md) (9 shared connections)
+- [Community 116](Community_116.md) (7 shared connections)
+- [Community 613](Community_613.md) (7 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 650](Community_650.md) (4 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/io/FalconNvram.hpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (43%)
-- INFERRED: 21 (57%)
+- EXTRACTED: 31 (61%)
+- INFERRED: 20 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

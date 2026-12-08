@@ -1,35 +1,39 @@
 # Community 374
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **VideoGeometry** (9 connections) — `src/core/Shifter.hpp`
-- **Frame** (6 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **geo** (1 connections) — `src/core/Shifter.hpp`
-- **mode** (1 connections) — `src/core/Shifter.hpp`
-- **startRes** (1 connections) — `src/core/Shifter.hpp`
-- **sync** (1 connections) — `src/core/Shifter.hpp`
+- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
+- **main()** (6 connections) — `tools/run_bus030_bench.py`
+- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **bus030_prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
+- **run()** (3 connections) — `tools/run_bus030_bench.py`
+- **w()** (3 connections) — `tools/run_bus030_bench.py`
+- **machines()** (2 connections) — `tools/run_bus030_bench.py`
+- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
+- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
+- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
+- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tools/run_bus030_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

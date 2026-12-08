@@ -170,6 +170,10 @@
       "since": "2026-12-08",
       "last_real_catch": null
     },
+    "Aides réseau et lecteur d’AppImage face à des entrées forgées (pairs, en-têtes, blocs)": {
+      "since": "2026-12-08",
+      "last_real_catch": null
+    },
     "NAT intégré : protocoles, fragments, IPv6 et redirections locales": {
       "since": "2026-11-09",
       "last_real_catch": null

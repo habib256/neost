@@ -1,43 +1,61 @@
 # Community 74
 
-> 16 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **vector** (5 connections)
-- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **string** (2 connections)
-- **Dest** (2 connections)
-- **MIDIObjectRef** (2 connections)
-- **size_t** (1 connections)
-- **HMIDIOUT** (1 connections)
-- **MIDIHDR** (1 connections)
-- **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **h** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **hdr** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
+- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
+- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **.epoch()** (8 connections) — `src/core/HeatMap.hpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
+- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
+- **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **check()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- **HeatMap** (2 connections)
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 42](Community_42.md) (14 shared connections)
-- [Community 300](Community_300.md) (3 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 121](Community_121.md) (8 shared connections)
+- [Community 230](Community_230.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 141](Community_141.md) (6 shared connections)
+- [Community 221](Community_221.md) (5 shared connections)
+- [Community 650](Community_650.md) (3 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.cpp`
-- `src/audio/MidiOutHost.hpp`
+- `src/core/Bus.hpp`
+- `src/core/HeatMap.hpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (80%)
-- INFERRED: 8 (20%)
+- EXTRACTED: 73 (63%)
+- INFERRED: 43 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

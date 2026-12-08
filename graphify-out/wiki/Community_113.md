@@ -1,50 +1,49 @@
 # Community 113
 
-> 63 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **neost_libretro.cpp** (232 connections) — `src/libretro/neost_libretro.cpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **size_t** (10 connections)
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **undoRestartFor()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **array** (7 connections)
-- **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **driveAWiring()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_cheat_set()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **sameGameOtherDisk()** (5 connections) — `src/libretro/neost_libretro.cpp`
 - **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **manualReset()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **nextCompanionName()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 38 more nodes in this community*
+- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (86 shared connections)
-- [Community 649](Community_649.md) (39 shared connections)
-- [Community 636](Community_636.md) (21 shared connections)
-- [Community 550](Community_550.md) (21 shared connections)
-- [Community 79](Community_79.md) (15 shared connections)
-- [Community 38](Community_38.md) (11 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 293](Community_293.md) (8 shared connections)
-- [Community 572](Community_572.md) (6 shared connections)
-- [Community 99](Community_99.md) (6 shared connections)
-- [Community 504](Community_504.md) (5 shared connections)
-- [Community 184](Community_184.md) (4 shared connections)
+- [Community 496](Community_496.md) (36 shared connections)
+- [Community 649](Community_649.md) (7 shared connections)
+- [Community 239](Community_239.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 172](Community_172.md) (3 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 342 (91%)
-- INFERRED: 32 (9%)
+- EXTRACTED: 107 (91%)
+- INFERRED: 10 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

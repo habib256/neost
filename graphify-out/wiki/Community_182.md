@@ -1,44 +1,44 @@
 # Community 182
 
-> 15 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
-- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
-- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
-- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
-- **.modeMono()** (4 connections) — `src/core/Crossbar.hpp`
-- **.dacPush()** (3 connections) — `src/core/Crossbar.hpp`
-- **.playPull()** (3 connections) — `src/core/Crossbar.hpp`
-- **.ssiPlayRequestHeld()** (2 connections) — `src/io/Dsp56001.hpp`
-- **.monitorTrack()** (2 connections) — `src/core/Crossbar.hpp`
-- **.recTracks()** (2 connections) — `src/core/Crossbar.hpp`
-- **extInput** (2 connections) — `src/core/Crossbar.hpp`
-- **extOutput** (2 connections) — `src/core/Crossbar.hpp`
+- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (14 shared connections)
-- [Community 61](Community_61.md) (13 shared connections)
-- [Community 495](Community_495.md) (10 shared connections)
-- [Community 604](Community_604.md) (1 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 163](Community_163.md) (1 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (45%)
-- INFERRED: 32 (55%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

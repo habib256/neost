@@ -1,24 +1,25 @@
 # Community 626
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **ma_device** (1 connections)
-- **ma_uint32** (1 connections)
+- **KeyName** (5 connections) — `src/gui/HeatMapHarness.cpp`
+- **glfw** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **imgui** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **name** (1 connections) — `src/gui/HeatMapHarness.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 216](Community_216.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
+- `src/gui/HeatMapHarness.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 117
 
-> 103 nodes
+> 104 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
 - **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
 - **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.setFastFdc()** (8 connections) — `src/io/Fdc.hpp`
 - **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
 - **Track** (8 connections)
 - **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
@@ -28,8 +29,7 @@
 - **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
 - **vector** (6 connections)
 - **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- *... and 78 more nodes in this community*
+- *... and 79 more nodes in this community*
 
 ## Relationships
 
@@ -37,14 +37,14 @@
 - [Community 152](Community_152.md) (5 shared connections)
 - [Community 550](Community_550.md) (4 shared connections)
 - [Community 39](Community_39.md) (4 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
+- [Community 636](Community_636.md) (4 shared connections)
+- [Community 399](Community_399.md) (4 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 399](Community_399.md) (3 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
+- [Community 650](Community_650.md) (3 shared connections)
 - [Community 496](Community_496.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
 
 ## Source Files
 
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 184 (69%)
-- INFERRED: 82 (31%)
+- EXTRACTED: 185 (68%)
+- INFERRED: 88 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

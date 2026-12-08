@@ -1,11 +1,13 @@
 # Community 133
 
-> 78 nodes
+> 80 nodes
 
 ## Key Concepts
 
 - **Crossbar** (177 connections) — `src/core/Crossbar.hpp`
 - **crossbarView()** (13 connections) — `src/core/DebugReport.cpp`
+- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
 - **Crossbar::notifyNext()** (4 connections) — `src/core/Crossbar.cpp`
 - **Crossbar::Crossbar()** (3 connections) — `src/core/Crossbar.cpp`
 - **.recording()** (3 connections) — `src/core/Crossbar.hpp`
@@ -27,35 +29,34 @@
 - **.operator=()** (1 connections) — `src/core/Crossbar.hpp`
 - **.soundint()** (1 connections) — `src/core/Crossbar.hpp`
 - **.steCompat()** (1 connections) — `src/core/Crossbar.hpp`
-- **.~Crossbar()** (1 connections) — `src/core/Crossbar.hpp`
-- **array** (1 connections)
-- *... and 53 more nodes in this community*
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 61](Community_61.md) (36 shared connections)
-- [Community 495](Community_495.md) (21 shared connections)
-- [Community 182](Community_182.md) (14 shared connections)
-- [Community 604](Community_604.md) (9 shared connections)
-- [Community 617](Community_617.md) (4 shared connections)
+- [Community 495](Community_495.md) (49 shared connections)
+- [Community 61](Community_61.md) (16 shared connections)
+- [Community 617](Community_617.md) (8 shared connections)
+- [Community 604](Community_604.md) (7 shared connections)
+- [Community 650](Community_650.md) (4 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
-- [Community 149](Community_149.md) (3 shared connections)
 - [Community 292](Community_292.md) (3 shared connections)
 - [Community 630](Community_630.md) (2 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 448](Community_448.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
 - `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DebugReport.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 180 (90%)
-- INFERRED: 19 (10%)
+- EXTRACTED: 185 (90%)
+- INFERRED: 20 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

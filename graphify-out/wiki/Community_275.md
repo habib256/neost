@@ -1,44 +1,51 @@
 # Community 275
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **.geometryFor()** (12 connections) — `src/core/Shifter.hpp`
-- **FrameGeometry** (7 connections) — `src/core/Shifter.hpp`
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
-- **Geometry** (2 connections)
-- **Geometry** (1 connections)
-- **ah** (1 connections) — `src/core/Shifter.hpp`
-- **h** (1 connections) — `src/core/Shifter.hpp`
-- **w** (1 connections) — `src/core/Shifter.hpp`
-- **x** (1 connections) — `src/core/Shifter.hpp`
-- **y** (1 connections) — `src/core/Shifter.hpp`
-- **High** (1 connections) — `src/core/Shifter.hpp`
-- **Low** (1 connections) — `src/core/Shifter.hpp`
-- **Medium** (1 connections) — `src/core/Shifter.hpp`
+- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
+- **.resetHw()** (3 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 399](Community_399.md) (2 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 44](Community_44.md) (14 shared connections)
+- [Community 7](Community_7.md) (11 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 304](Community_304.md) (2 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 29 (48%)
+- INFERRED: 32 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

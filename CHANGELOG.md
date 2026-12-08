@@ -18,6 +18,18 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Aides réseau et lecteur d’AppImage face à des entrées forgées
+
+- `tools/net_localdns.py` et `tools/net_gateway80.py` écoutent toujours sur
+  toutes les interfaces (contrainte de macOS pour un port inférieur à 1024),
+  mais ne servent plus que la boucle locale, d’où arrive le NAT. Le résolveur
+  ne répond plus à un paquet qui est déjà une réponse, et refuse les
+  questions tronquées ou compressées. La passerelle borne l’en-tête à 64 Ko,
+  sert 64 connexions à la fois et refuse un `Host` qui désigne la machine
+  elle-même. Les deux acceptent un port en argument.
+- `tools/appimage_ls.py` borne chaque bloc de métadonnées décompressé à
+  8 Kio et signale une table des répertoires hors du fichier.
+
 ## 2026-12-08 — Téléchargement de disquettes face à un serveur hostile
 
 - `tools/fetch_disk.py` ne remplace plus un fichier du dossier visé : une
