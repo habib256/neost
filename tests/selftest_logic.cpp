@@ -425,6 +425,30 @@ static void testPosixPaths() {
     checkStr("join(\"\", relatif)",  hostpath::join("", "roms/a.img", P), "roms/a.img");
 }
 
+static void testHostPathEdgeCases() {
+    const Style P = Style::Posix, W = Style::Windows;
+    checkStr("hostpath audit 1: repeated separators count as one",
+             hostpath::lexicalAbsolute("/roms//../disk.st", "/tmp", P), "/disk.st");
+    checkStr("hostpath audit 2: current directory without a base stays usable",
+             hostpath::lexicalAbsolute(".", "", P), ".");
+    checkStr("hostpath audit 3: parent without a base stays relative",
+             hostpath::lexicalAbsolute("one/../../disk.st", "", P), "../disk.st");
+    checkStr("hostpath audit 4: remove dot segments from the base as well",
+             hostpath::lexicalAbsolute("disk.st", "/data/old/../current", P), "/data/current/disk.st");
+    checkStr("hostpath audit 5: drive-relative path uses the same drive's base",
+             hostpath::lexicalAbsolute("c:../disk.st", "C:\\Games\\NeoST", W), "C:/Games/disk.st");
+    checkStr("hostpath audit 6: rooted Windows path uses the base drive",
+             hostpath::lexicalAbsolute("\\Diskettes\\disk.st", "D:\\Games\\NeoST", W), "D:/Diskettes/disk.st");
+    checkStr("hostpath audit 7: strip the slash from a one-character POSIX name",
+             hostpath::stripTrailingSep("a/", P), "a");
+    checkStr("hostpath audit 8: strip native Windows separators",
+             hostpath::stripTrailingSep("C:\\Diskettes\\", W), "C:/Diskettes");
+    checkStr("hostpath audit 9: joining with a base ending in repeated separators",
+             hostpath::join("/diskettes///", "disk.st", P), "/diskettes/disk.st");
+    checkStr("hostpath audit 10: joining onto a bare drive keeps drive-relative semantics",
+             hostpath::join("D:", "disk.st", W), "D:disk.st");
+}
+
 // -----------------------------------------------------------------------------
 //  Le module doit se comporter comme la plateforme QUAND ON NE PRÉCISE RIEN.
 // -----------------------------------------------------------------------------
@@ -6961,6 +6985,7 @@ int main() {
     testJoyScript();
     testWindowsPaths();
     testPosixPaths();
+    testHostPathEdgeCases();
     testNativeDefaults();
     testPrecomposeUtf8();
     testMouseScale();
