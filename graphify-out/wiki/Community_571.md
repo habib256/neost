@@ -1,25 +1,30 @@
 # Community 571
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
-- **Data** (1 connections) — `src/core/Cpu68k.hpp`
-- **Fetch** (1 connections) — `src/core/Cpu68k.hpp`
-- **Outside** (1 connections) — `src/core/Cpu68k.hpp`
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

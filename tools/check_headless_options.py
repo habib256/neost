@@ -1004,6 +1004,34 @@ def check_cli_edge_cases():
         check(f"Mode de bureau Falcon {mode}", rc == 0, "la notation hexadécimale doit être acceptée.", out)
 
 
+def check_config_empty_drives():
+    with tempfile.TemporaryDirectory() as work:
+        root = Path(work)
+        cfg = root / "machine.cfg"
+        cfg.write_bytes(b"disk=\r\ndiskb=\r\n")
+        cli = [ROM, "--frames", "0", "--disk", root / "absent-a.st", "--diskb", root / "absent-b.st"]
+        rc, out = rc_of([*cli, "--from-cfg", cfg])
+        check("cfg audit : lecteurs explicitement vides en tête de reprise",
+              rc == 0 and "drive A: empty" in out and "absent-b.st" not in out,
+              "une ligne vide doit éjecter le disque prévu avant la reprise de config.", out)
+        cfg.write_text("machine=st\n")
+        rc, out = rc_of([*cli, "--from-cfg", cfg])
+        check("cfg audit : options médias absentes d’un profil partiel",
+              rc != 0 and "absent-a.st" in out,
+              "une configuration qui omet la disquette doit laisser la demande précédente intacte.", out)
+
+        cfg.write_bytes(b"\xef\xbb\xbfide_cd_off=1\nide2_cd_off=1\nscsi_cd=\nscsi3=\n")
+        cli = [ROOT / "roms" / "etos512us.img", "--machine", "falcon", "--frames", "0", "--no-disk",
+               "--ide-cd", "0=" + str(root / "absent-master.iso"),
+               "--ide-cd", "1=" + str(root / "absent-slave.iso"),
+               "--scsi-cd", "6=" + str(root / "absent-scsi.iso"),
+               "--scsi", "3:" + str(root / "absent-disk.img"), "--from-cfg", cfg]
+        rc, out = rc_of(cli)
+        check("cfg audit : le headless respecte aussi les débranchements du profil",
+              rc == 0 and "absent-" not in out,
+              "un lecteur explicitement absent doit remplacer l’ancien choix.", out)
+
+
 def main() -> int:
     if not HEADLESS.exists():
         print(f"neost-headless absent ({HEADLESS}) — bâtir d'abord.")
@@ -1012,6 +1040,7 @@ def main() -> int:
 
     check_input_scripts()
     check_cli_edge_cases()
+    check_config_empty_drives()
     check_output_errors()
     check_server_hardware_identity()
     check_state_file_writes()

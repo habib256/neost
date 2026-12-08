@@ -1,34 +1,41 @@
 # Community 333
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Reader** (13 connections) — `src/io/CompDisks.cpp`
-- **.skipValue()** (6 connections) — `src/io/CompDisks.cpp`
-- **.eat()** (5 connections) — `src/io/CompDisks.cpp`
-- **.str()** (5 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (4 connections) — `src/io/CompDisks.cpp`
-- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
-- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
-- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
-- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
-- **size_t** (1 connections)
-- **i_** (1 connections) — `src/io/CompDisks.cpp`
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 215](Community_215.md) (10 shared connections)
+- [Community 631](Community_631.md) (5 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

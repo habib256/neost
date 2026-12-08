@@ -1,32 +1,42 @@
 # Community 433
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
+- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **OptionGetter** (1 connections)
+- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 368](Community_368.md) (2 shared connections)
+- [Community 329](Community_329.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 638](Community_638.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_odd_write_logic.cpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/PlayerOptions.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

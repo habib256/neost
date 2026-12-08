@@ -4,39 +4,41 @@
 
 ## Key Concepts
 
-- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **Av** (6 connections) — `src/core/Pacing.hpp`
-- **Change** (4 connections) — `src/core/Pacing.hpp`
-- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
-- **.same()** (3 connections) — `src/core/Pacing.hpp`
-- **.announced()** (2 connections) — `src/core/Pacing.hpp`
-- **.reset()** (1 connections) — `src/core/Pacing.hpp`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- **frameCycles** (1 connections) — `src/core/Pacing.hpp`
-- **height** (1 connections) — `src/core/Pacing.hpp`
-- **width** (1 connections) — `src/core/Pacing.hpp`
-- **candidate_** (1 connections) — `src/core/Pacing.hpp`
-- **Geometry** (1 connections) — `src/core/Pacing.hpp`
-- **None** (1 connections) — `src/core/Pacing.hpp`
-- **Timing** (1 connections) — `src/core/Pacing.hpp`
-- **kStable** (1 connections) — `src/core/Pacing.hpp`
-- **streak_** (1 connections) — `src/core/Pacing.hpp`
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 503](Community_503.md) (3 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 183](Community_183.md) (7 shared connections)
+- [Community 162](Community_162.md) (2 shared connections)
+- [Community 205](Community_205.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Pacing.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 12
 
-> 207 nodes
+> 199 nodes
 
 ## Key Concepts
 
@@ -26,40 +26,38 @@
 - **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
 - **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
 - **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
 - **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- *... and 182 more nodes in this community*
+- *... and 174 more nodes in this community*
 
 ## Relationships
 
-- [Community 39](Community_39.md) (77 shared connections)
-- [Community 153](Community_153.md) (51 shared connections)
-- [Community 653](Community_653.md) (37 shared connections)
-- [Community 88](Community_88.md) (18 shared connections)
-- [Community 553](Community_553.md) (13 shared connections)
+- [Community 39](Community_39.md) (82 shared connections)
+- [Community 153](Community_153.md) (48 shared connections)
+- [Community 653](Community_653.md) (36 shared connections)
+- [Community 88](Community_88.md) (19 shared connections)
+- [Community 95](Community_95.md) (16 shared connections)
+- [Community 553](Community_553.md) (16 shared connections)
+- [Community 292](Community_292.md) (14 shared connections)
 - [Community 321](Community_321.md) (11 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 117](Community_117.md) (10 shared connections)
-- [Community 292](Community_292.md) (10 shared connections)
-- [Community 550](Community_550.md) (10 shared connections)
-- [Community 95](Community_95.md) (9 shared connections)
-- [Community 103](Community_103.md) (9 shared connections)
+- [Community 496](Community_496.md) (10 shared connections)
+- [Community 327](Community_327.md) (10 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `src/io/Acsi.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ncr5380.hpp`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 668 (76%)
-- INFERRED: 206 (24%)
+- EXTRACTED: 659 (78%)
+- INFERRED: 189 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,15 +1,17 @@
 # Community 212
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **vector** (1 connections)
 - **Scc** (1 connections)
 - **Scheduler** (1 connections)
@@ -21,11 +23,12 @@
 
 ## Relationships
 
-- [Community 44](Community_44.md) (5 shared connections)
-- [Community 631](Community_631.md) (3 shared connections)
-- [Community 197](Community_197.md) (2 shared connections)
+- [Community 631](Community_631.md) (5 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (73%)
-- INFERRED: 7 (27%)
+- EXTRACTED: 24 (75%)
+- INFERRED: 8 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

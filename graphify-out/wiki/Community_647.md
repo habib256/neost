@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_ALL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_LOG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_OSD** (1 connections) — `src/libretro/libretro.h`
+- **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
+- **b** (1 connections) — `src/core/HeatMapView.hpp`
+- **g** (1 connections) — `src/core/HeatMapView.hpp`
+- **r** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 

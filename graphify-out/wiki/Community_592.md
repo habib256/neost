@@ -1,24 +1,29 @@
 # Community 592
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **LogCapture** (3 connections) — `tests/state_lost_logic.cpp`
-- **.LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
-- **.~LogCapture()** (1 connections) — `tests/state_lost_logic.cpp`
+- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
+- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
+- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
+- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
+- [Community 141](Community_141.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

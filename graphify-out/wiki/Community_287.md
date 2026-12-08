@@ -1,45 +1,42 @@
 # Community 287
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
-- **random** (8 connections)
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
-- **.cmd()** (4 connections) — `tools/drive_explore.py`
-- **.fields()** (3 connections) — `tools/drive_explore.py`
-- **.close()** (2 connections) — `tools/drive_explore.py`
-- **.tail()** (2 connections) — `tools/drive_explore.py`
-- **key_of()** (1 connections) — `tools/drive_explore.py`
-- **score_of()** (1 connections) — `tools/drive_explore.py`
-- **.__init__()** (1 connections) — `tools/drive_explore.py`
-- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
-- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 471](Community_471.md) (3 shared connections)
-- [Community 350](Community_350.md) (3 shared connections)
-- [Community 73](Community_73.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
-- `tools/make_blitter_programs.py`
+- `packaging/raspberry/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (77%)
+- INFERRED: 5 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

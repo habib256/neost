@@ -1,10 +1,9 @@
 # Community 408
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
 - **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
 - **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
 - **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
@@ -18,12 +17,10 @@
 
 ## Relationships
 
-- [Community 553](Community_553.md) (4 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
+- [Community 553](Community_553.md) (6 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
 - [Community 248](Community_248.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,8 +28,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 18 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,33 +4,38 @@
 
 ## Key Concepts
 
-- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
-- **main()** (7 connections) — `tools/drive_memdiff.py`
-- **Server** (6 connections) — `tools/drive_memdiff.py`
-- **runs()** (3 connections) — `tools/drive_memdiff.py`
-- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
-- **.dump()** (3 connections) — `tools/drive_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
-- **read_word()** (2 connections) — `tools/drive_memdiff.py`
-- **.close()** (2 connections) — `tools/drive_memdiff.py`
-- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
+- **testHostFrontend()** (11 connections) — `tests/host_frontend_logic.cpp`
+- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
+- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.release()** (3 connections) — `src/gui/StKeys.hpp`
+- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
+- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **holding_** (1 connections) — `src/gui/StKeys.hpp`
+- **kept_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 471](Community_471.md) (3 shared connections)
-- [Community 350](Community_350.md) (2 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 300](Community_300.md) (3 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_memdiff.py`
+- `src/gui/NavRepeat.hpp`
+- `src/gui/StKeys.hpp`
+- `tests/host_frontend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (54%)
+- INFERRED: 11 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

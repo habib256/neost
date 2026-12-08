@@ -12,7 +12,7 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (3 shared connections)
+- [Community 332](Community_332.md) (3 shared connections)
 - [Community 180](Community_180.md) (2 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
 

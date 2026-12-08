@@ -1,51 +1,60 @@
 # Community 168
 
-> 25 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
+- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
+- **.parse()** (9 connections) — `src/io/StxImage.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
+- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **vector** (5 connections)
+- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
+- **crc16()** (3 connections) — `src/io/StxImage.cpp`
+- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
+- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
+- **Sector** (3 connections)
+- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
+- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 327](Community_327.md) (5 shared connections)
-- [Community 135](Community_135.md) (3 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 117](Community_117.md) (14 shared connections)
+- [Community 482](Community_482.md) (9 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 423](Community_423.md) (2 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 90 (76%)
+- INFERRED: 28 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

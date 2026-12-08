@@ -1,45 +1,48 @@
 # Community 301
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
+- **bus030_logic.cpp** (13 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (11 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (10 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- **expect()** (7 connections) — `tests/bus030_logic.cpp`
+- **vector** (2 connections)
+- **2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT** (2 connections) — `CHANGELOG.md`
+- **initializer_list** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 556](Community_556.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 248](Community_248.md) (8 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 332](Community_332.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
+- `CHANGELOG.md`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 42 (62%)
+- INFERRED: 26 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

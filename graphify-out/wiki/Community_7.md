@@ -1,12 +1,11 @@
 # Community 7
 
-> 253 nodes
+> 268 nodes
 
 ## Key Concepts
 
 - **Ikbd** (259 connections) — `src/io/Ikbd.hpp`
 - **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
-- **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
 - **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
 - **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
 - **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
@@ -29,41 +28,40 @@
 - **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
 - **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
-- *... and 228 more nodes in this community*
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- *... and 243 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (41 shared connections)
-- [Community 653](Community_653.md) (29 shared connections)
-- [Community 25](Community_25.md) (13 shared connections)
-- [Community 327](Community_327.md) (11 shared connections)
-- [Community 281](Community_281.md) (9 shared connections)
-- [Community 79](Community_79.md) (6 shared connections)
-- [Community 37](Community_37.md) (6 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
+- [Community 327](Community_327.md) (38 shared connections)
+- [Community 653](Community_653.md) (28 shared connections)
+- [Community 281](Community_281.md) (13 shared connections)
+- [Community 553](Community_553.md) (9 shared connections)
+- [Community 25](Community_25.md) (9 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 248](Community_248.md) (4 shared connections)
 - [Community 213](Community_213.md) (4 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
+- [Community 182](Community_182.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
-- `src/core/Scheduler.hpp`
 - `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
 - `tests/ikbd_autosend_logic.cpp`
 - `tests/ikbd_monitor_logic.cpp`
 - `tests/ikbd_output_capacity_logic.cpp`
 - `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 445 (68%)
-- INFERRED: 214 (32%)
+- EXTRACTED: 460 (74%)
+- INFERRED: 163 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

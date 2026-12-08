@@ -1,68 +1,60 @@
 # Community 48
 
-> 74 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **main()** (98 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (29 connections) — `src/core/Rewind.hpp`
-- **Tracer** (23 connections) — `src/core/Tracer.hpp`
-- **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
-- **.blocker()** (15 connections) — `src/core/Rewind.hpp`
 - **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
-- **consumeSessionRequests()** (9 connections) — `src/gui/AppLoop.cpp`
-- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
-- **.count()** (8 connections) — `src/core/Rewind.hpp`
 - **Snap** (7 connections) — `src/core/Rewind.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
-- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
-- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
 - **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **.close()** (4 connections) — `src/core/Tracer.hpp`
-- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
-- **.enabled()** (4 connections) — `src/core/Rewind.hpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
-- *... and 49 more nodes in this community*
+- **.trim()** (3 connections) — `src/core/Rewind.hpp`
+- **size_t** (3 connections)
+- **Rewind::clear()** (2 connections) — `src/core/Rewind.cpp`
+- **.taken()** (2 connections) — `src/core/Rewind.hpp`
+- **Rewind::trim()** (2 connections) — `src/core/Rewind.cpp`
+- **set** (2 connections)
+- **.bytes()** (1 connections) — `src/core/Rewind.hpp`
+- **.clear()** (1 connections) — `src/core/Rewind.hpp`
+- **size_t** (1 connections)
+- **deque** (1 connections)
+- **shared_ptr** (1 connections)
+- **vector** (1 connections)
+- **MediaCopy** (1 connections)
+- **budget_** (1 connections) — `src/core/Rewind.hpp`
+- **interval_** (1 connections) — `src/core/Rewind.hpp`
+- **kDefaultBudget** (1 connections) — `src/core/Rewind.hpp`
+- **kDefaultInterval** (1 connections) — `src/core/Rewind.hpp`
+- **ring_** (1 connections) — `src/core/Rewind.hpp`
+- **since_** (1 connections) — `src/core/Rewind.hpp`
+- **disk** (1 connections) — `src/core/Rewind.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (19 shared connections)
-- [Community 214](Community_214.md) (10 shared connections)
-- [Community 39](Community_39.md) (9 shared connections)
-- [Community 26](Community_26.md) (9 shared connections)
-- [Community 101](Community_101.md) (8 shared connections)
-- [Community 56](Community_56.md) (8 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 248](Community_248.md) (7 shared connections)
-- [Community 220](Community_220.md) (6 shared connections)
-- [Community 291](Community_291.md) (6 shared connections)
-- [Community 299](Community_299.md) (5 shared connections)
-- [Community 91](Community_91.md) (5 shared connections)
+- [Community 39](Community_39.md) (8 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 291](Community_291.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 332](Community_332.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
-- `src/core/Machine.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 150 (56%)
-- INFERRED: 116 (44%)
+- EXTRACTED: 49 (88%)
+- INFERRED: 7 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

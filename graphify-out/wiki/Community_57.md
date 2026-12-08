@@ -1,60 +1,63 @@
 # Community 57
 
-> 24 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine** (15 connections)
-- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
-- **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.motorOn()** (5 connections) — `src/io/Fdc.hpp`
-- **bootPhase()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramAttach()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_size()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **Coût des accès du blitter après entraînement PGO** (3 connections) — `docs/LIBRETRO.md`
-- **filterAudio()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **presentMidi()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **Coût du chemin courant de synchronisation** (2 connections) — `docs/LIBRETRO.md`
-- **Jeu actif sur STE** (1 connections) — `docs/LIBRETRO.md`
-- **Mesure avec réglages rapprochés (2026-12-07)** (1 connections) — `docs/LIBRETRO.md`
-- **Nouveau relevé au bureau GEM** (1 connections) — `docs/LIBRETRO.md`
+- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
+- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
+- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
+- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
+- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
+- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
+- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
+- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
+- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
+- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
+- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
+- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
+- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (21 shared connections)
-- [Community 158](Community_158.md) (8 shared connections)
-- [Community 24](Community_24.md) (8 shared connections)
-- [Community 503](Community_503.md) (7 shared connections)
-- [Community 214](Community_214.md) (5 shared connections)
-- [Community 194](Community_194.md) (4 shared connections)
-- [Community 314](Community_314.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 133](Community_133.md) (38 shared connections)
+- [Community 140](Community_140.md) (27 shared connections)
+- [Community 448](Community_448.md) (5 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 617](Community_617.md) (4 shared connections)
+- [Community 325](Community_325.md) (4 shared connections)
+- [Community 298](Community_298.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 241](Community_241.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/core/Machine.hpp`
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `TODO.md`
+- `src/core/Bus.hpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (66%)
-- INFERRED: 37 (34%)
+- EXTRACTED: 112 (61%)
+- INFERRED: 71 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

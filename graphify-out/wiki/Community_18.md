@@ -1,75 +1,69 @@
 # Community 18
 
-> 74 nodes
+> 129 nodes
 
 ## Key Concepts
 
-- **Machine.cpp** (106 connections) — `src/core/Machine.cpp`
-- **.loadStateBody_()** (21 connections) — `src/core/Machine.hpp`
-- **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
-- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
-- **.loadState()** (19 connections) — `src/core/Machine.hpp`
-- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
-- **size_t** (16 connections)
-- **.adjustMachineForTos()** (15 connections) — `src/core/Machine.hpp`
-- **.appendState_()** (12 connections) — `src/core/Machine.hpp`
-- **.resolveQuartz()** (12 connections) — `src/core/Machine.hpp`
-- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
-- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
-- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
-- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
-- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
-- **.stateWithMediaConfig()** (9 connections) — `src/core/Machine.hpp`
-- **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
-- **.saveSize()** (9 connections) — `src/core/StateArchive.hpp`
-- **string** (9 connections)
-- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
-- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
-- **.loadStateFile()** (8 connections) — `src/core/Machine.hpp`
-- **.setPrinterFile()** (8 connections) — `src/core/Machine.hpp`
-- **.switchTosImage()** (8 connections) — `src/core/Machine.hpp`
-- *... and 49 more nodes in this community*
+- **Registers** (31 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MoiraExceptions_cpp.h** (27 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **StackFrame** (25 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **M68kException** (23 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BusError** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.didExecute()** (15 connections) — `src/core/Cpu68k.cpp`
+- **.willExecute()** (14 connections) — `src/core/Cpu68k.cpp`
+- **Moira::execBusError()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::execInterrupt()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::execAddressError()** (11 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **.peekInstr()** (9 connections) — `extern/moira/Moira/Moira.h`
+- **.clearTraceFlags()** (9 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::setSR()** (9 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
+- **.setSupervisorMode()** (8 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execException()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::execFpuTrap()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **DoubleFault** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.getIrqVector()** (7 connections) — `extern/moira/Moira/Moira.h`
+- **.getSR()** (7 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::processException()** (7 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **MoiraInterface.h** (7 connections) — `extern/moira/Moira/MoiraInterface.h`
+- **write** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- *... and 104 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (52 shared connections)
-- [Community 292](Community_292.md) (16 shared connections)
-- [Community 248](Community_248.md) (16 shared connections)
-- [Community 127](Community_127.md) (16 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 214](Community_214.md) (12 shared connections)
-- [Community 550](Community_550.md) (12 shared connections)
-- [Community 175](Community_175.md) (10 shared connections)
-- [Community 101](Community_101.md) (10 shared connections)
-- [Community 59](Community_59.md) (10 shared connections)
-- [Community 503](Community_503.md) (10 shared connections)
-- [Community 26](Community_26.md) (8 shared connections)
+- [Community 2](Community_2.md) (42 shared connections)
+- [Community 16](Community_16.md) (24 shared connections)
+- [Community 4](Community_4.md) (12 shared connections)
+- [Community 284](Community_284.md) (10 shared connections)
+- [Community 370](Community_370.md) (9 shared connections)
+- [Community 9](Community_9.md) (8 shared connections)
+- [Community 112](Community_112.md) (7 shared connections)
+- [Community 391](Community_391.md) (4 shared connections)
+- [Community 134](Community_134.md) (3 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `docs/TT_BRINGUP.md`
+- `docs/HATARI_MAPPING.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraDasm_cpp.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraExceptions_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraInterface.h`
+- `extern/moira/Moira/MoiraRegisters_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/StateArchive.hpp`
-- `src/gui/App.cpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ikbd.hpp`
-- `src/util/Log.cpp`
-- `src/util/Log.hpp`
-- `tests/shared_probe.cpp`
-- `tests/shared_probe_run.cpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 271 (61%)
-- INFERRED: 176 (39%)
+- EXTRACTED: 235 (72%)
+- INFERRED: 91 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,36 +4,39 @@
 
 ## Key Concepts
 
-- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (7 connections)
-- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
+- **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
+- **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
+- **Machine** (4 connections)
+- **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
+- **.clearBreakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
+- **string** (2 connections)
+- **App** (2 connections)
 
 ## Relationships
 
-- [Community 496](Community_496.md) (9 shared connections)
-- [Community 158](Community_158.md) (3 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 77](Community_77.md) (2 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/gui/ChipWindows.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 29 (67%)
+- INFERRED: 14 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

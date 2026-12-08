@@ -1,11 +1,10 @@
 # Community 1
 
-> 217 nodes
+> 212 nodes
 
 ## Key Concepts
 
 - **App** (264 connections) — `src/gui/App.hpp`
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
 - **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
@@ -29,22 +28,23 @@
 - **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
 - **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
 - **.midiInApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 192 more nodes in this community*
+- **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
+- *... and 187 more nodes in this community*
 
 ## Relationships
 
+- [Community 214](Community_214.md) (17 shared connections)
 - [Community 550](Community_550.md) (17 shared connections)
-- [Community 214](Community_214.md) (16 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
-- [Community 127](Community_127.md) (5 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
+- [Community 353](Community_353.md) (3 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
 - [Community 128](Community_128.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
 - [Community 87](Community_87.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
 - [Community 90](Community_90.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 274 (96%)
+- EXTRACTED: 270 (96%)
 - INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 
