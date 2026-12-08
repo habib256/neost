@@ -4,23 +4,26 @@
 
 ## Key Concepts
 
-- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
-- **Les écarts restants, inscrits en référence** (1 connections) — `docs/GLUE_SWEEP.md`
-- **Résultat (2026-11-04)** (1 connections) — `docs/GLUE_SWEEP.md`
-- **Sur un écran entier à 60 Hz** (1 connections) — `docs/GLUE_SWEEP.md`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
+- **string** (2 connections)
+- **Kind** (2 connections)
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
+- [Community 22](Community_22.md) (2 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/GLUE_SWEEP.md`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

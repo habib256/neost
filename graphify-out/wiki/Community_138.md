@@ -1,60 +1,60 @@
 # Community 138
 
-> 32 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
-- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
-- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
-- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
-- **.parse()** (9 connections) — `src/io/StxImage.hpp`
-- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
-- **Track** (8 connections)
-- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
-- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
-- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **vector** (5 connections)
-- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
-- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
-- **crc16()** (3 connections) — `src/io/StxImage.cpp`
-- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
-- **Sector** (3 connections)
-- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
-- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- *... and 7 more nodes in this community*
+- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
+- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
+- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
+- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **check()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- **HeatMap** (2 connections)
+- **Kind** (2 connections)
+- **Machine** (2 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 117](Community_117.md) (14 shared connections)
-- [Community 621](Community_621.md) (9 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
+- [Community 221](Community_221.md) (12 shared connections)
+- [Community 230](Community_230.md) (7 shared connections)
+- [Community 141](Community_141.md) (5 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
 - [Community 653](Community_653.md) (3 shared connections)
 - [Community 399](Community_399.md) (3 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/core/Bus.hpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (76%)
-- INFERRED: 28 (24%)
+- EXTRACTED: 70 (65%)
+- INFERRED: 37 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

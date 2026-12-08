@@ -4,35 +4,44 @@
 
 ## Key Concepts
 
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **size_t** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **falconCpuIs040()** (5 connections) — `src/core/MachineType.hpp`
+- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
+- **falconCpuName()** (4 connections) — `src/core/MachineType.hpp`
+- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 306](Community_306.md) (3 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 137](Community_137.md) (1 shared connections)
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (71%)
-- INFERRED: 6 (29%)
+- EXTRACTED: 20 (57%)
+- INFERRED: 15 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

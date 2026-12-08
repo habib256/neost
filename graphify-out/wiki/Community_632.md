@@ -12,7 +12,7 @@
 - **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
 - **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
 - **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (2 connections) — `CHANGELOG.md`
-- **Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)** (2 connections) — `docs/CASE_STUDIES.md`
+- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 176](Community_176.md) (3 shared connections)
 - [Community 6](Community_6.md) (3 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 306](Community_306.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 609](Community_609.md) (2 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
 - [Community 653](Community_653.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
 - [Community 226](Community_226.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
 
 ## Source Files
 

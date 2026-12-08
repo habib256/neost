@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
-- **percent** (1 connections) — `src/libretro/libretro.h`
-- **seconds** (1 connections) — `src/libretro/libretro.h`
-- **state** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/acsi_large_bounds_logic.cpp`
 
 ## Audit Trail
 

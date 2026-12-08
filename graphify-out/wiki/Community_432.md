@@ -1,11 +1,17 @@
 # Community 432
 
-> 14 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **Route** (14 connections) — `src/libretro/InputMap.cpp`
 - **RouteDef** (7 connections) — `src/libretro/InputMap.cpp`
+- **readOptions()** (7 connections) — `src/libretro/InputMap.cpp`
+- **findRoute()** (5 connections) — `src/libretro/InputMap.cpp`
+- **decimalOption()** (4 connections) — `src/libretro/InputMap.cpp`
+- **optional** (2 connections)
+- **string_view** (1 connections)
+- **OptionGetter** (1 connections)
 - **Auto** (1 connections) — `src/libretro/InputMap.cpp`
 - **Cursor** (1 connections) — `src/libretro/InputMap.cpp`
 - **Joystick** (1 connections) — `src/libretro/InputMap.cpp`
@@ -21,10 +27,10 @@
 
 ## Relationships
 
-- [Community 294](Community_294.md) (3 shared connections)
-- [Community 425](Community_425.md) (2 shared connections)
+- [Community 425](Community_425.md) (8 shared connections)
+- [Community 294](Community_294.md) (5 shared connections)
 - [Community 616](Community_616.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
 
 ## Source Files
 
@@ -32,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 33 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

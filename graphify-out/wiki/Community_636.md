@@ -1,27 +1,25 @@
 # Community 636
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

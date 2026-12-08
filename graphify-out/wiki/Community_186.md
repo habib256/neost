@@ -1,63 +1,53 @@
 # Community 186
 
-> 112 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **run_timing_oracle.py** (32 connections) — `tools/run_timing_oracle.py`
-- **timing_extended.py** (21 connections) — `tools/timing_extended.py`
 - **trace_diff.py** (18 connections) — `tools/trace_diff.py`
-- **run_megaste_blitter_checks.py** (17 connections) — `tools/run_megaste_blitter_checks.py`
 - **TimingComparison** (16 connections) — `tools/test_timing_oracle.py`
-- **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
-- **parse()** (12 connections) — `tools/trace_diff.py`
-- **analyze_megaste_blitter_gap.py** (12 connections) — `tools/analyze_megaste_blitter_gap.py`
-- **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
 - **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
-- **read_transfer_trace()** (11 connections) — `tools/run_timing_oracle.py`
 - **Insn** (10 connections) — `tools/trace_diff.py`
-- **build()** (10 connections) — `tools/make_timing_probe.py`
-- **main()** (10 connections) — `tools/run_megaste_blitter_checks.py`
-- **capture()** (10 connections) — `tools/run_timing_oracle.py`
 - **parse_hatari()** (10 connections) — `tools/trace_diff.py`
 - **compare()** (9 connections) — `tools/run_timing_oracle.py`
 - **main()** (9 connections) — `tools/trace_diff.py`
 - **report_periods()** (9 connections) — `tools/trace_diff.py`
-- **main()** (8 connections) — `tools/analyze_megaste_blitter_gap.py`
-- **identity()** (8 connections) — `tools/run_timing_oracle.py`
 - **.check()** (8 connections) — `tools/test_timing_oracle.py`
-- **main()** (7 connections) — `tools/run_megaste_bus_oracle.py`
-- **main()** (7 connections) — `tools/run_timing_oracle.py`
-- **sha()** (7 connections) — `tools/run_timing_oracle.py`
-- *... and 87 more nodes in this community*
+- **fdc_fixture()** (5 connections) — `tools/test_timing_oracle.py`
+- **detect_format()** (5 connections) — `tools/trace_diff.py`
+- **color()** (4 connections) — `tools/trace_diff.py`
+- **cycle_periods()** (4 connections) — `tools/trace_diff.py`
+- **show_window()** (4 connections) — `tools/trace_diff.py`
+- **.test_absent_pc_fails_periods()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_fdc_write_preserves_cpu_stall_independently_of_disk_cadence()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_transfer_mutations_and_strict_blitter()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_cycle_trace_can_start_after_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_hatari_old_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_missing_timestamp_breaks_consecutive_passages()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_neost_operand_does_not_consume_register_dump()** (3 connections) — `tools/test_timing_oracle.py`
+- **hatari_instruction()** (3 connections) — `tools/trace_diff.py`
+- **histo()** (3 connections) — `tools/trace_diff.py`
+- **trim_to_pc()** (3 connections) — `tools/trace_diff.py`
+- **.test_changed_probe_and_short_reference()** (2 connections) — `tools/test_timing_oracle.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (35 shared connections)
-- [Community 20](Community_20.md) (19 shared connections)
-- [Community 204](Community_204.md) (19 shared connections)
-- [Community 118](Community_118.md) (13 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 46](Community_46.md) (6 shared connections)
+- [Community 226](Community_226.md) (11 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
 - [Community 36](Community_36.md) (2 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
-- [Community 190](Community_190.md) (1 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/analyze_megaste_blitter_gap.py`
-- `tools/make_timing_probe.py`
-- `tools/run_megaste_blitter_checks.py`
-- `tools/run_megaste_bus_oracle.py`
 - `tools/run_timing_oracle.py`
 - `tools/test_timing_oracle.py`
-- `tools/timing_extended.py`
 - `tools/trace_diff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 310 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 108 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

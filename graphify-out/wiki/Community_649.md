@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **WatchKind** (4 connections) — `src/core/Cpu68k.hpp`
-- **WatchRead** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchReadWrite** (1 connections) — `src/core/Cpu68k.hpp`
-- **WatchWrite** (1 connections) — `src/core/Cpu68k.hpp`
+- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 

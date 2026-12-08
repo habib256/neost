@@ -1,11 +1,10 @@
 # Community 189
 
-> 36 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **CartridgeKey** (55 connections) — `src/io/CartridgeKey.hpp`
-- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
 - **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
 - **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
@@ -29,34 +28,34 @@
 - **.state()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **FILE** (2 connections)
 - **.lastByte()** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 11 more nodes in this community*
+- **.probes()** (1 connections) — `src/io/CartridgeKey.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 93](Community_93.md) (9 shared connections)
-- [Community 653](Community_653.md) (4 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
+- [Community 653](Community_653.md) (10 shared connections)
+- [Community 52](Community_52.md) (7 shared connections)
+- [Community 93](Community_93.md) (6 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
 - [Community 68](Community_68.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
-- [Community 650](Community_650.md) (2 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
-- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (68%)
-- INFERRED: 34 (32%)
+- EXTRACTED: 65 (67%)
+- INFERRED: 32 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

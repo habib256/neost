@@ -32,8 +32,8 @@
 
 ## Relationships
 
-- [Community 582](Community_582.md) (2 shared connections)
-- [Community 575](Community_575.md) (1 shared connections)
+- [Community 575](Community_575.md) (2 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files

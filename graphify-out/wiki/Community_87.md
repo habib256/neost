@@ -1,60 +1,59 @@
 # Community 87
 
-> 36 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
-- **string** (7 connections)
-- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
-- **ki()** (5 connections) — `src/io/DongleTable.cpp`
-- **lower()** (5 connections) — `src/io/DongleTable.cpp`
-- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
-- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
-- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
-- **trim()** (4 connections) — `src/io/DongleTable.cpp`
-- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
-- **vector** (2 connections)
-- **Device** (2 connections)
-- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
-- **Cubase2** (1 connections) — `src/io/CartridgeKey.hpp`
-- **Cubase3** (1 connections) — `src/io/CartridgeKey.hpp`
-- **None** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 11 more nodes in this community*
+- **neost_libretro.cpp** (232 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **skipDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **readRuntimeOptions()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **copyDiskString()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **manualReset()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskGetLabel()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **insertNextDisk()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **insertPrevDisk()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 93](Community_93.md) (10 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 355](Community_355.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
+- [Community 496](Community_496.md) (66 shared connections)
+- [Community 609](Community_609.md) (36 shared connections)
+- [Community 91](Community_91.md) (36 shared connections)
+- [Community 594](Community_594.md) (33 shared connections)
+- [Community 550](Community_550.md) (19 shared connections)
+- [Community 287](Community_287.md) (10 shared connections)
+- [Community 399](Community_399.md) (9 shared connections)
+- [Community 99](Community_99.md) (6 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
+- [Community 184](Community_184.md) (3 shared connections)
+- [Community 205](Community_205.md) (3 shared connections)
+- [Community 239](Community_239.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 331 (95%)
+- INFERRED: 16 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

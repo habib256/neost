@@ -4,22 +4,23 @@
 
 ## Key Concepts
 
-- **retro_get_proc_address_interface** (3 connections) — `src/libretro/libretro.h`
-- **retro_get_proc_address_t** (1 connections)
-- **get_proc_address** (1 connections) — `src/libretro/libretro.h`
+- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
+- **.Fresh()** (2 connections) — `tests/dsp56001_logic.cpp`
+- **d** (1 connections) — `tests/dsp56001_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

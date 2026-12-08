@@ -1,69 +1,77 @@
 # Community 613
 
-> 89 nodes
+> 56 nodes
 
 ## Key Concepts
 
-- **Rtc** (58 connections) — `src/io/Rtc.hpp`
-- **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
-- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **MoiraTypes.h** (70 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
+- **bit** (9 connections)
+- **limits** (9 connections)
+- **optional** (9 connections)
+- **MMU.h** (8 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **MMU030.h** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
-- **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
-- **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
+- **cassert** (7 connections)
 - **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
-- *... and 64 more nodes in this community*
+- **Compatibility** (5 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **MFloat80.h** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **MMU040.h** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **Cache.h** (5 connections) — `extern/moira/Moira/Cache/Cache.h`
+- **MoiraMacros.h** (5 connections) — `extern/moira/Moira/MoiraMacros.h`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (18 shared connections)
-- [Community 116](Community_116.md) (13 shared connections)
-- [Community 653](Community_653.md) (13 shared connections)
-- [Community 650](Community_650.md) (8 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 124](Community_124.md) (6 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
+- [Community 16](Community_16.md) (25 shared connections)
+- [Community 460](Community_460.md) (23 shared connections)
+- [Community 284](Community_284.md) (19 shared connections)
+- [Community 134](Community_134.md) (18 shared connections)
+- [Community 550](Community_550.md) (15 shared connections)
+- [Community 112](Community_112.md) (15 shared connections)
+- [Community 4](Community_4.md) (11 shared connections)
+- [Community 391](Community_391.md) (8 shared connections)
+- [Community 98](Community_98.md) (8 shared connections)
+- [Community 370](Community_370.md) (7 shared connections)
+- [Community 399](Community_399.md) (7 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
-- `src/io/Rtc.cpp`
-- `src/io/Rtc.hpp`
-- `src/io/TtRtc.cpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
+- `extern/moira/Moira/Cache/Cache.h`
+- `extern/moira/Moira/FPU/MFloat80.cpp`
+- `extern/moira/Moira/FPU/MFloat80.h`
+- `extern/moira/Moira/MMU/MMU.h`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/MMU/MMU040.h`
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraConfig.h`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
+- `extern/moira/Moira/MoiraDebugger.h`
+- `extern/moira/Moira/MoiraMacros.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `extern/moira/Moira/MoiraTypes.h`
 - `tests/rtc_long_elapsed_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 156 (63%)
-- INFERRED: 93 (37%)
+- EXTRACTED: 296 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

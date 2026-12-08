@@ -1,35 +1,43 @@
 # Community 314
 
-> 9 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **GlScreen** (9 connections) — `src/gui/StScreenView.hpp`
-- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
-- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.init()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
-- **GLuint** (2 connections)
-- **h** (1 connections) — `src/gui/StScreenView.hpp`
-- **tex** (1 connections) — `src/gui/StScreenView.hpp`
-- **w** (1 connections) — `src/gui/StScreenView.hpp`
+- **HLine** (21 connections) — `src/core/Videl.hpp`
+- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
+- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
+- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cpp** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **half** (1 connections) — `src/core/Videl.hpp`
+- **hbb** (1 connections) — `src/core/Videl.hpp`
+- **hbe** (1 connections) — `src/core/Videl.hpp`
+- **len** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **uc** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 162](Community_162.md) (6 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 24 (77%)
+- INFERRED: 7 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,49 @@
 # Community 56
 
-> 32 nodes
+> 60 nodes
 
 ## Key Concepts
 
 - **HayesModem** (67 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::flushPlus()** (2 connections) — `src/net/HayesModem.cpp`
-- **.poll()** (1 connections) — `src/net/HayesModem.hpp`
-- **.dialing()** (1 connections) — `src/net/HayesModem.hpp`
-- **.operator=()** (1 connections) — `src/net/HayesModem.hpp`
-- **function** (1 connections)
-- **shared_ptr** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **DialJob** (1 connections)
-- **allowed_** (1 connections) — `src/net/HayesModem.hpp`
-- **barred_** (1 connections) — `src/net/HayesModem.hpp`
-- **cmd_** (1 connections) — `src/net/HayesModem.hpp`
-- **dialLabel_** (1 connections) — `src/net/HayesModem.hpp`
-- **dtrKnown_** (1 connections) — `src/net/HayesModem.hpp`
-- **dtrMode_** (1 connections) — `src/net/HayesModem.hpp`
-- **dtrOn_** (1 connections) — `src/net/HayesModem.hpp`
-- **echo_** (1 connections) — `src/net/HayesModem.hpp`
-- **escArmed_** (1 connections) — `src/net/HayesModem.hpp`
-- **fd_** (1 connections) — `src/net/HayesModem.hpp`
-- **idlePolls_** (1 connections) — `src/net/HayesModem.hpp`
-- **incoming_** (1 connections) — `src/net/HayesModem.hpp`
-- **kGuardPolls** (1 connections) — `src/net/HayesModem.hpp`
-- **kMaxDialThreads** (1 connections) — `src/net/HayesModem.hpp`
-- **kMaxRings** (1 connections) — `src/net/HayesModem.hpp`
-- *... and 7 more nodes in this community*
+- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [Community 137](Community_137.md) (23 shared connections)
-- [Community 400](Community_400.md) (5 shared connections)
-- [Community 255](Community_255.md) (4 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
+- [Community 255](Community_255.md) (16 shared connections)
+- [Community 400](Community_400.md) (10 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 58](Community_58.md) (5 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 227](Community_227.md) (2 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 556](Community_556.md) (2 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 65 (96%)
-- INFERRED: 3 (4%)
+- EXTRACTED: 138 (78%)
+- INFERRED: 40 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

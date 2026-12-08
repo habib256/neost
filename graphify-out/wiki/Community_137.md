@@ -1,60 +1,70 @@
 # Community 137
 
-> 29 nodes
+> 37 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (6 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 4 more nodes in this community*
+- **testAcsiPartitions()** (14 connections) — `tests/acsi_partitions_logic.cpp`
+- **.feedByte()** (13 connections) — `src/io/Acsi.hpp`
+- **testAcsiCapacityLimit()** (13 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.unmountTarget()** (12 connections) — `src/io/Acsi.hpp`
+- **.mount()** (11 connections) — `src/io/Acsi.hpp`
+- **testAcsiLargeBounds()** (11 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.selectTarget()** (10 connections) — `src/io/Acsi.hpp`
+- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
+- **testAcsiTransfer()** (10 connections) — `tests/acsi_transfer_logic.cpp`
+- **Chasse aux bugs multi-agents : 9 défauts trouvés et corrigés, dont un hors bornes qui ne visait que Windows (2026-09-01)** (10 connections) — `CHANGELOG.md`
+- **.replaceImage()** (9 connections) — `src/io/Acsi.hpp`
+- **.status()** (9 connections) — `src/io/Acsi.hpp`
+- **.attachUltraSatan()** (7 connections) — `src/io/Acsi.hpp`
+- **.readBuffer()** (7 connections) — `src/io/Acsi.hpp`
+- **Ncr5380::data()** (7 connections) — `src/io/Ncr5380.cpp`
+- **send()** (6 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **sense()** (6 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.acsiMountedPath()** (5 connections) — `src/io/Fdc.hpp`
+- **command()** (5 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.attachUltraSatan()** (4 connections) — `src/io/Fdc.hpp`
+- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
+- **.emulateCommand()** (3 connections) — `src/io/Acsi.hpp`
+- **.executeUltraSatan()** (3 connections) — `src/io/Acsi.hpp`
+- **.setScsiBus()** (3 connections) — `src/io/Acsi.hpp`
+- **string** (3 connections)
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (23 shared connections)
-- [Community 255](Community_255.md) (8 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
-- [Community 400](Community_400.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 103](Community_103.md) (30 shared connections)
+- [Community 548](Community_548.md) (15 shared connections)
+- [Community 460](Community_460.md) (10 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 64](Community_64.md) (6 shared connections)
+- [Community 136](Community_136.md) (5 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 609](Community_609.md) (2 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Machine.hpp`
+- `src/gui/App.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.cpp`
+- `src/io/Ncr5380.hpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/acsi_partitions_logic.cpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (72%)
-- INFERRED: 38 (28%)
+- EXTRACTED: 60 (38%)
+- INFERRED: 98 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

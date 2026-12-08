@@ -1,17 +1,20 @@
 # Community 371
 
-> 19 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
 - **Précision cycle — modèle, acquis, restant (oracle : Hatari)** (7 connections) — `docs/CYCLE_ACCURACY.md`
 - **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
+- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
 - **.commitScanline()** (4 connections) — `src/core/Shifter.hpp`
 - **3. Ce qui est ACQUIS (phases 0-6 + extensions)** (4 connections) — `docs/CYCLE_ACCURACY.md`
 - **Geometry** (3 connections) — `tools/libretro_frontend.py`
 - **P1 — Registres vidéo STE : 2 restes** (3 connections) — `docs/CYCLE_ACCURACY.md`
+- **P2 — Restes vidéo « plan »** (2 connections) — `docs/CYCLE_ACCURACY.md`
 - **P2 — Son DMA STE (`dmaSnd.c:737`)** (2 connections) — `docs/CYCLE_ACCURACY.md`
+- **P3 — Précision « démos extrêmes »** (2 connections) — `docs/CYCLE_ACCURACY.md`
 - **1. Pourquoi — le timing au cycle change le comportement** (1 connections) — `docs/CYCLE_ACCURACY.md`
 - **2.1 Une horloge globale, des compteurs par instruction (`cycles.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
 - **2.2 Ordonnanceur d'événements datés (`cycInt.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
@@ -26,27 +29,30 @@
 
 ## Relationships
 
-- [Community 176](Community_176.md) (2 shared connections)
+- [Community 374](Community_374.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 13](Community_13.md) (2 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
 - [Community 74](Community_74.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/CYCLE_ACCURACY.md`
+- `src/core/Machine.hpp`
 - `src/core/Shifter.hpp`
 - `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (73%)
-- INFERRED: 8 (27%)
+- EXTRACTED: 24 (67%)
+- INFERRED: 12 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

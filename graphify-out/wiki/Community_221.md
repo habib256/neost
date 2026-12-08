@@ -1,64 +1,63 @@
 # Community 221
 
-> 118 nodes
+> 85 nodes
 
 ## Key Concepts
 
 - **HeatMap** (77 connections) — `src/core/HeatMap.hpp`
 - **Region** (39 connections) — `src/core/HeatMap.hpp`
-- **.read16()** (27 connections) — `src/core/Bus.hpp`
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
 - **HeatMap.cpp** (19 connections) — `src/core/HeatMap.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
 - **.count()** (12 connections) — `src/core/HeatMap.hpp`
 - **.stamp()** (12 connections) — `src/core/HeatMap.hpp`
 - **Page** (11 connections) — `src/core/HeatMap.hpp`
 - **.step()** (11 connections) — `src/core/HeatMapView.hpp`
 - **changedPages()** (11 connections) — `src/core/HeatMapView.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
 - **.masterSource()** (10 connections) — `src/core/HeatMap.hpp`
 - **.pageSlots()** (10 connections) — `src/core/HeatMap.hpp`
+- **printTop()** (10 connections) — `src/headless/HeatReport.hpp`
 - **.lastPc()** (9 connections) — `src/core/HeatMap.hpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
 - **.findPage()** (8 connections) — `src/core/HeatMap.hpp`
-- **.epoch()** (8 connections) — `src/core/HeatMap.hpp`
 - **pagesMaxCount()** (8 connections) — `src/core/HeatMapView.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
 - **.copyPages()** (7 connections) — `src/core/HeatMap.hpp`
-- *... and 93 more nodes in this community*
+- **regionMaxCount()** (7 connections) — `src/core/HeatMapView.cpp`
+- **Detail** (6 connections) — `src/core/HeatMap.hpp`
+- **Source** (6 connections) — `src/core/HeatMap.hpp`
+- **shows()** (6 connections) — `src/core/HeatMapView.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **HeatMap** (6 connections)
+- **Kind** (5 connections) — `src/core/HeatMap.hpp`
+- **.freezeClockFrom()** (5 connections) — `src/core/HeatMap.hpp`
+- **.pageFor()** (5 connections) — `src/core/HeatMap.hpp`
+- **pageChanged()** (5 connections) — `src/core/HeatMapView.cpp`
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (53 shared connections)
-- [Community 121](Community_121.md) (22 shared connections)
+- [Community 141](Community_141.md) (48 shared connections)
+- [Community 121](Community_121.md) (21 shared connections)
+- [Community 138](Community_138.md) (12 shared connections)
 - [Community 82](Community_82.md) (12 shared connections)
-- [Community 230](Community_230.md) (11 shared connections)
-- [Community 460](Community_460.md) (7 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 81](Community_81.md) (6 shared connections)
-- [Community 23](Community_23.md) (6 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 362](Community_362.md) (4 shared connections)
-- [Community 468](Community_468.md) (4 shared connections)
+- [Community 399](Community_399.md) (7 shared connections)
+- [Community 81](Community_81.md) (4 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 359](Community_359.md) (3 shared connections)
+- [Community 468](Community_468.md) (3 shared connections)
+- [Community 216](Community_216.md) (2 shared connections)
+- [Community 146](Community_146.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
 - `src/core/HeatMap.cpp`
 - `src/core/HeatMap.hpp`
 - `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
-- `tests/heatmap_logic.cpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 238 (63%)
-- INFERRED: 139 (37%)
+- EXTRACTED: 172 (65%)
+- INFERRED: 91 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

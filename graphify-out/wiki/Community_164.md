@@ -7,6 +7,7 @@
 - **** (28 connections) — `src/io/JoystickInput.hpp`
 - **Frontend & outillage** (17 connections) — `docs/IMPLEMENTED.md`
 - **** (14 connections) — `src/io/StJoyBits.hpp`
+- **MediaScan.cpp** (12 connections) — `src/io/MediaScan.cpp`
 - **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
 - **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
 - **compose()** (7 connections) — `src/io/JoystickInput.hpp`
@@ -22,7 +23,6 @@
 - **readAux()** (3 connections) — `src/io/JoystickInput.hpp`
 - **readStickRaw()** (3 connections) — `src/io/JoystickInput.hpp`
 - **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
 - **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
 - **analogDirections()** (2 connections) — `src/io/StJoyBits.hpp`
 - **GLFWwindow** (2 connections)
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (14 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
+- [Community 550](Community_550.md) (15 shared connections)
+- [Community 399](Community_399.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
 - [Community 653](Community_653.md) (2 shared connections)
-- [Community 92](Community_92.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 609](Community_609.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 - [Community 43](Community_43.md) (2 shared connections)
 - [Community 373](Community_373.md) (2 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 - [Community 68](Community_68.md) (1 shared connections)
+- [Community 425](Community_425.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (69%)
-- INFERRED: 30 (31%)
+- EXTRACTED: 75 (72%)
+- INFERRED: 29 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

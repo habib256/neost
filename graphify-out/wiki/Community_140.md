@@ -1,48 +1,57 @@
 # Community 140
 
-> 18 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
-- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
-- **string** (4 connections)
-- **vector** (2 connections)
-- **channel** (1 connections) — `src/gui/AppConfig.hpp`
-- **name** (1 connections) — `src/gui/AppConfig.hpp`
-- **uid** (1 connections) — `src/gui/AppConfig.hpp`
-- **zones** (1 connections) — `src/gui/AppConfig.hpp`
-- **channels** (1 connections) — `src/gui/AppConfig.hpp`
-- **name** (1 connections) — `src/gui/AppConfig.hpp`
-- **uid** (1 connections) — `src/gui/AppConfig.hpp`
-- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
-- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
+- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
+- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
+- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
+- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
+- **run()** (7 connections) — `tools/run_falcon_demos.py`
+- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
+- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
+- **run_title()** (5 connections) — `tools/run_falcon_demos.py`
+- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
+- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
+- **main()** (4 connections) — `tools/run_falcon_demos.py`
+- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
+- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
+- **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **Path** (2 connections)
+- **one()** (1 connections) — `tools/run_falcon_demos.py`
+- **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
+- **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
+- **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
+- **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
+- **Démos de la scène sur le STE, le Falcon030 et le TT030 : lancement par le…** (1 connections) — `tools/run_falcon_demos.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 21](Community_21.md) (5 shared connections)
-- [Community 11](Community_11.md) (2 shared connections)
-- [Community 373](Community_373.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
+- [Community 20](Community_20.md) (11 shared connections)
+- [Community 589](Community_589.md) (6 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
+- [Community 226](Community_226.md) (4 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 123](Community_123.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/AppConfig.cpp`
-- `src/gui/AppConfig.hpp`
+- `tools/run_falcon_demos.py`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 83 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

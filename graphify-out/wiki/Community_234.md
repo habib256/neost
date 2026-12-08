@@ -1,12 +1,13 @@
 # Community 234
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
 - **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
 - **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
+- **.warm()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
 - **Ikbd** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
@@ -19,8 +20,9 @@
 ## Relationships
 
 - [Community 467](Community_467.md) (2 shared connections)
-- [Community 306](Community_306.md) (2 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +30,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (87%)
-- INFERRED: 2 (13%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

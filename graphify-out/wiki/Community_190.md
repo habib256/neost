@@ -1,59 +1,66 @@
 # Community 190
 
-> 36 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **audio_track()** (7 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **judge()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **judge_sound()** (5 connections) — `tools/run_cdrom.py`
-- **read_wav()** (5 connections) — `tools/run_cdrom.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **both16()** (4 connections) — `tools/run_cdrom.py`
-- **both32()** (4 connections) — `tools/run_cdrom.py`
-- **dir_record()** (4 connections) — `tools/run_cdrom.py`
-- **commands()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **run()** (3 connections) — `tools/run_cdrom.py`
-- **send()** (2 connections) — `tools/run_cdrom.py`
-- **scsi_length()** (2 connections) — `tools/run_cdrom.py`
-- **Path** (2 connections)
-- **body()** (1 connections) — `tools/run_cdrom.py`
-- **put()** (1 connections) — `tools/run_cdrom.py`
-- **want()** (1 connections) — `tools/run_cdrom.py`
-- *... and 11 more nodes in this community*
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **App::toggleFullscreen()** (7 connections) — `src/gui/App.cpp`
+- **.mountedCartPath()** (7 connections) — `src/core/Bus.hpp`
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **GLFWwindow** (7 connections)
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **hostWindowFocused()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **loadTexture()** (3 connections) — `src/gui/KeyboardWindow.cpp`
+- **Machine** (3 connections)
+- **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **string** (2 connections)
+- **string** (1 connections)
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 204](Community_204.md) (11 shared connections)
-- [Community 646](Community_646.md) (8 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 226](Community_226.md) (3 shared connections)
-- [Community 589](Community_589.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 136](Community_136.md) (18 shared connections)
+- [Community 216](Community_216.md) (12 shared connections)
+- [Community 550](Community_550.md) (8 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 90](Community_90.md) (2 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 51 (44%)
+- INFERRED: 65 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,30 +4,27 @@
 
 ## Key Concepts
 
-- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
-- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
-- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
-- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
-- **CBuf** (3 connections)
-- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
-- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
-- **EXTERN_C_BEGIN** (1 connections)
+- **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **COMMAND** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CONDITION** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **CONTROL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **OPERATION** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **RESPONSE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **RESTORE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **SAVE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 159](Community_159.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zBuf.c`
-- `extern/lzma/7zBuf.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

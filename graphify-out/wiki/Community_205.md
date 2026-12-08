@@ -1,47 +1,63 @@
 # Community 205
 
-> 21 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
+- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (5 connections) — `CHANGELOG.md`
+- **Cœur libretro** (5 connections) — `TODO.md`
+- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
+- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **1. Masques d'adresse 24 bits** (3 connections) — `docs/HYPOTHESES_ST.md`
+- **.claimsDmaSnd()** (2 connections) — `src/core/Bus.hpp`
+- **filterAudio()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
+- **chip** (1 connections) — `src/core/MachineType.hpp`
+- **needs** (1 connections) — `src/core/MachineType.hpp`
+- **4. Le 68000, hors du cœur** (1 connections) — `docs/HYPOTHESES_ST.md`
+- **6. Divers** (1 connections) — `docs/HYPOTHESES_ST.md`
 
 ## Relationships
 
-- [Community 114](Community_114.md) (4 shared connections)
-- [Community 306](Community_306.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 496](Community_496.md) (5 shared connections)
+- [Community 609](Community_609.md) (5 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/HYPOTHESES_ST.md`
+- `src/android/main_android.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/libretro/neost_libretro.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (84%)
-- INFERRED: 6 (16%)
+- EXTRACTED: 36 (42%)
+- INFERRED: 49 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---
