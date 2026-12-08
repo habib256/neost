@@ -1,32 +1,39 @@
 # Community 471
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **MapKey** (7 connections) — `src/core/HeatMapView.hpp`
-- **mapKeyForChar()** (4 connections) — `src/core/HeatMapView.cpp`
-- **Clear** (1 connections) — `src/core/HeatMapView.hpp`
-- **GoTo** (1 connections) — `src/core/HeatMapView.hpp`
-- **None** (1 connections) — `src/core/HeatMapView.hpp`
-- **ZoomIn** (1 connections) — `src/core/HeatMapView.hpp`
-- **ZoomOut** (1 connections) — `src/core/HeatMapView.hpp`
+- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
+- **c** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **m** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **n** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **s** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **t0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **t1** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **v** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **x** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **z** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `extern/moira/Moira/MoiraDasm_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (80%)
-- INFERRED: 2 (20%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

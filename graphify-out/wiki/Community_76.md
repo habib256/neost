@@ -19,6 +19,7 @@
 - **statistics** (7 connections)
 - **SystemInfo** (6 connections) — `tools/libretro_frontend.py`
 - **.wait_drive_quiet()** (6 connections) — `tools/libretro_bench.py`
+- **run_pass()** (6 connections) — `tools/libretro_bench.py`
 - **timed()** (6 connections) — `tools/libretro_bench.py`
 - **main()** (6 connections) — `tools/libretro_game_bench.py`
 - **.frames()** (5 connections) — `tools/libretro_bench.py`
@@ -28,21 +29,19 @@
 - **host_label()** (5 connections) — `tools/libretro_bench.py`
 - **markdown()** (5 connections) — `tools/libretro_bench.py`
 - **module_sizes()** (5 connections) — `tools/libretro_bench.py`
-- **rss_now()** (5 connections) — `tools/libretro_bench.py`
 - *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (11 shared connections)
-- [Community 20](Community_20.md) (9 shared connections)
-- [Community 36](Community_36.md) (8 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
+- [Community 226](Community_226.md) (25 shared connections)
 - [Community 69](Community_69.md) (6 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
 - [Community 46](Community_46.md) (3 shared connections)
 - [Community 589](Community_589.md) (2 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 - [Community 371](Community_371.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,48 +1,39 @@
 # Community 318
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
-- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
-- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.dispatchCommand()** (2 connections) — `src/io/Ikbd.hpp`
-- **.commandLengthForTest()** (2 connections) — `src/io/Ikbd.hpp`
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
+- **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
+- **flicker()** (7 connections) — `tools/ppm_flicker.py`
+- **PpmCases** (6 connections) — `tools/check_shell_tools.py`
+- **ppm()** (4 connections) — `tools/check_shell_tools.py`
+- **.frames()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_missing_frames_and_sizes()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_small_change_is_flicker()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_exit_codes()** (3 connections) — `tools/check_shell_tools.py`
+- **changed_pixels()** (3 connections) — `tools/ppm_flicker.py`
+- **read_ppm()** (3 connections) — `tools/ppm_flicker.py`
+- **main()** (2 connections) — `tools/ppm_flicker.py`
+- **.setUp()** (1 connections) — `tools/check_shell_tools.py`
+- **(largeur, hauteur, octets RVB) d'un PPM binaire 8 bits, ou ValueError.** (1 connections) — `tools/ppm_flicker.py`
+- **Compte les pixels qui changent entre captures PPM consécutives (flicker). Usage…** (1 connections) — `tools/ppm_flicker.py`
+- **Nombre de pixels différents, ou None si les deux images n'ont pas la même…** (1 connections) — `tools/ppm_flicker.py`
+- **(paires comparées, [(trame avant, trame après, pixels)]) sur les trames…** (1 connections) — `tools/ppm_flicker.py`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 334](Community_334.md) (3 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
-- `tests/ikbd_monitor_logic.cpp`
-- `tests/ikbd_mouse_monitor_logic.cpp`
-- `tests/ikbd_output_capacity_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
-- `tests/ikbd_response_logic.cpp`
+- `tools/check_shell_tools.py`
+- `tools/ppm_flicker.py`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (66%)
-- INFERRED: 10 (34%)
+- EXTRACTED: 29 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

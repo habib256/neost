@@ -1,30 +1,29 @@
 # Community 657
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **vector** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 306](Community_306.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 369](Community_369.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (62%)
+- INFERRED: 3 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

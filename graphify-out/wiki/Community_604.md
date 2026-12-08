@@ -21,11 +21,10 @@
 
 - [Community 133](Community_133.md) (7 shared connections)
 - [Community 495](Community_495.md) (5 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 - [Community 496](Community_496.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 179](Community_179.md) (1 shared connections)
 

@@ -1,28 +1,37 @@
 # Community 486
 
-> 5 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Link** (6 connections) — `tests/dsp56001_logic.cpp`
-- **.dspSsiPlayRequest()** (1 connections) — `tests/dsp56001_logic.cpp`
-- **.dspSsiRecordFrame()** (1 connections) — `tests/dsp56001_logic.cpp`
-- **frames** (1 connections) — `tests/dsp56001_logic.cpp`
-- **play** (1 connections) — `tests/dsp56001_logic.cpp`
+- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
+- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
+- [Community 460](Community_460.md) (8 shared connections)
+- [Community 143](Community_143.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dsp56001_logic.cpp`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 32 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

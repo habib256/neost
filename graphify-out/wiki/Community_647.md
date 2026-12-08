@@ -4,25 +4,22 @@
 
 ## Key Concepts
 
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
-- **string** (2 connections)
-- **Kind** (2 connections)
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **Module** (1 connections)
+- **neost_jspi_park** (1 connections)
+- **neost_jspi_release** (1 connections)
 
 ## Relationships
 
-- [Community 206](Community_206.md) (2 shared connections)
-- [Community 22](Community_22.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UsbDevice.hpp`
+- `src/core/EmuFiber.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

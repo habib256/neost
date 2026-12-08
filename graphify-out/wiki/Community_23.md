@@ -1,66 +1,69 @@
 # Community 23
 
-> 76 nodes
+> 69 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_mfp_iack_probe.py** (11 connections) — `tools/run_mfp_iack_probe.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **check_output()** (7 connections) — `tools/run_mfp_iack_probe.py`
-- **main()** (7 connections) — `tools/run_mfp_iack_probe.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **build_prg()** (5 connections) — `tools/make_net_test.py`
-- *... and 51 more nodes in this community*
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
+- **.normalizeAddress()** (25 connections) — `src/core/Bus.hpp`
+- **.read8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.busFault()** (19 connections) — `src/core/Bus.hpp`
+- **.wide32()** (19 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.peek8()** (15 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (13 connections) — `src/core/Bus.hpp`
+- **.peekMapped8()** (12 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
+- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
+- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
+- **.addressMask()** (9 connections) — `src/core/Bus.hpp`
+- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (21 shared connections)
-- [Community 3](Community_3.md) (20 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 118](Community_118.md) (5 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 226](Community_226.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 14](Community_14.md) (47 shared connections)
+- [Community 460](Community_460.md) (28 shared connections)
+- [Community 230](Community_230.md) (19 shared connections)
+- [Community 153](Community_153.md) (15 shared connections)
+- [Community 653](Community_653.md) (11 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 141](Community_141.md) (7 shared connections)
+- [Community 221](Community_221.md) (6 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 191](Community_191.md) (4 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_mfp_iack_probe.py`
-- `tools/test_timing_oracle.py`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/gui/DebugWindows.cpp`
+- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 220 (95%)
-- INFERRED: 11 (5%)
+- EXTRACTED: 141 (35%)
+- INFERRED: 265 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

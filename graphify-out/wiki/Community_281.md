@@ -1,12 +1,18 @@
 # Community 281
 
-> 15 nodes
+> 28 nodes
 
 ## Key Concepts
 
+- **.reset()** (56 connections) — `src/core/Machine.hpp`
+- **.hardReset()** (55 connections) — `src/core/Machine.hpp`
+- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
+- **.reset()** (14 connections) — `src/core/Blitter.hpp`
 - **bus030_logic.cpp** (13 connections) — `tests/bus030_logic.cpp`
 - **stepTimes()** (11 connections) — `tests/bus030_logic.cpp`
+- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
 - **testBus030Cycles()** (10 connections) — `tests/bus030_logic.cpp`
+- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
 - **romWith()** (9 connections) — `tests/bus030_logic.cpp`
 - **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
 - **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
@@ -15,34 +21,49 @@
 - **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
 - **testTt()** (8 connections) — `tests/bus030_logic.cpp`
 - **expect()** (7 connections) — `tests/bus030_logic.cpp`
+- **.megaSteReset()** (5 connections) — `src/core/Bus.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.processIack()** (4 connections) — `src/io/Scc.hpp`
+- **.reset()** (4 connections) — `src/io/Scu.hpp`
+- **.setSpeakerGate()** (3 connections) — `src/core/Crossbar.hpp`
 - **vector** (2 connections)
 - **2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT** (2 connections) — `CHANGELOG.md`
-- **initializer_list** (1 connections)
-- **Machine** (1 connections)
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 650](Community_650.md) (8 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
-- [Community 619](Community_619.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 10](Community_10.md) (16 shared connections)
+- [Community 653](Community_653.md) (12 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
+- [Community 27](Community_27.md) (9 shared connections)
+- [Community 136](Community_136.md) (8 shared connections)
+- [Community 37](Community_37.md) (6 shared connections)
+- [Community 153](Community_153.md) (6 shared connections)
+- [Community 467](Community_467.md) (6 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
+- [Community 230](Community_230.md) (5 shared connections)
+- [Community 93](Community_93.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Blitter.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/io/Scc.hpp`
+- `src/io/Scu.hpp`
 - `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (62%)
-- INFERRED: 26 (38%)
+- EXTRACTED: 64 (27%)
+- INFERRED: 171 (73%)
 - AMBIGUOUS: 0 (0%)
 
 ---

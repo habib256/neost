@@ -1,26 +1,28 @@
 # Community 609
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_REPLAY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_RETAINED** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_SPECULATIVE** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_EXECUTION_PHASE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
+- **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
+- **Bureau sur Mega STE, TT et Falcon** (1 connections) — `docs/LIBRETRO.md`
+- **Configuration matérielle par liste** (1 connections) — `docs/LIBRETRO.md`
+- **Mesure sur Atari ST** (1 connections) — `docs/LIBRETRO.md`
+- **Récupération après arrêt du CPU** (1 connections) — `docs/LIBRETRO.md`
+- **Réglages de la souris relative** (1 connections) — `docs/LIBRETRO.md`
+- **État de réveil vidéo ST** (1 connections) — `docs/LIBRETRO.md`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `docs/LIBRETRO.md`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

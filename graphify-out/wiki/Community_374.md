@@ -1,39 +1,49 @@
 # Community 374
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
-- **main()** (6 connections) — `tools/run_bus030_bench.py`
-- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
-- **bus030_prg()** (4 connections) — `tools/run_bus030_bench.py`
-- **prg()** (4 connections) — `tools/run_bus030_bench.py`
-- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
-- **run()** (3 connections) — `tools/run_bus030_bench.py`
-- **w()** (3 connections) — `tools/run_bus030_bench.py`
-- **machines()** (2 connections) — `tools/run_bus030_bench.py`
-- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
-- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
-- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
-- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
+- **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
+- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
+- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
+- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
+- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
+- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
+- **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
+- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
+- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **Shifter** (1 connections)
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
+- [Community 79](Community_79.md) (9 shared connections)
+- [Community 43](Community_43.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_bus030_bench.py`
+- `src/core/Framing.cpp`
+- `src/core/Shifter.hpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 34 (56%)
+- INFERRED: 27 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

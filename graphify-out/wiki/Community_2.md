@@ -1,6 +1,6 @@
 # Community 2
 
-> 186 nodes
+> 185 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **Mode** (129 connections)
 - **MoiraDasmFPU_cpp.h** (15 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Mode** (14 connections)
-- **.isValidExtFPU()** (13 connections) — `extern/moira/Moira/Moira.h`
 - **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::dasmFDbcc()** (9 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Moira::dasmFMove()** (9 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
@@ -29,22 +28,23 @@
 - **Moira::dasmDivl()** (8 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
 - **Moira::dasmFBcc()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Moira::dasmFMovecr()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
-- *... and 161 more nodes in this community*
+- **Moira::dasmFScc()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
+- *... and 160 more nodes in this community*
 
 ## Relationships
 
 - [Community 0](Community_0.md) (150 shared connections)
-- [Community 112](Community_112.md) (83 shared connections)
-- [Community 18](Community_18.md) (78 shared connections)
+- [Community 112](Community_112.md) (76 shared connections)
+- [Community 18](Community_18.md) (55 shared connections)
 - [Community 284](Community_284.md) (50 shared connections)
 - [Community 9](Community_9.md) (46 shared connections)
 - [Community 109](Community_109.md) (36 shared connections)
 - [Community 4](Community_4.md) (36 shared connections)
 - [Community 134](Community_134.md) (36 shared connections)
-- [Community 16](Community_16.md) (34 shared connections)
-- [Community 391](Community_391.md) (32 shared connections)
+- [Community 16](Community_16.md) (35 shared connections)
+- [Community 391](Community_391.md) (34 shared connections)
+- [Community 65](Community_65.md) (29 shared connections)
 - [Community 63](Community_63.md) (19 shared connections)
-- [Community 85](Community_85.md) (18 shared connections)
 
 ## Source Files
 
@@ -60,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 1588 (97%)
-- INFERRED: 54 (3%)
+- EXTRACTED: 1587 (97%)
+- INFERRED: 48 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

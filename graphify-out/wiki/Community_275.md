@@ -1,51 +1,50 @@
 # Community 275
 
-> 16 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
-- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
-- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
-- **.resetHw()** (3 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
+- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
+- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
+- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
+- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
+- **.keyEvent()** (3 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (3 connections) — `src/io/Isp1160.hpp`
+- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
+- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
+- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
+- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
+- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (14 shared connections)
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 304](Community_304.md) (2 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 45](Community_45.md) (20 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/io/Isp1160.cpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (48%)
-- INFERRED: 32 (52%)
+- EXTRACTED: 50 (82%)
+- INFERRED: 11 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

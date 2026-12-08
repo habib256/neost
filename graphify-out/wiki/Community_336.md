@@ -1,11 +1,12 @@
 # Community 336
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **private_assets.sh** (1 connections) — `tools/private_assets.sh`
-- **private_assets.sh script** (1 connections) — `tools/private_assets.sh`
+- **private_assets.sh** (2 connections) — `tools/private_assets.sh`
+- **allowed()** (2 connections) — `tools/private_assets.sh`
+- **private_assets.sh script** (2 connections) — `tools/private_assets.sh`
 
 ## Relationships
 
@@ -17,7 +18,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,24 +1,25 @@
 # Community 670
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **KeyChar** (3 connections) — `src/gui/HeatMapHarness.cpp`
-- **ch** (1 connections) — `src/gui/HeatMapHarness.cpp`
-- **key** (1 connections) — `src/gui/HeatMapHarness.cpp`
+- **PointerAction** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapHarness.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

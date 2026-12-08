@@ -1,27 +1,31 @@
 # Community 621
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
-- **cycle** (1 connections) — `src/core/YM2149.hpp`
-- **reg** (1 connections) — `src/core/YM2149.hpp`
-- **val** (1 connections) — `src/core/YM2149.hpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 138](Community_138.md) (9 shared connections)
+- [Community 117](Community_117.md) (6 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

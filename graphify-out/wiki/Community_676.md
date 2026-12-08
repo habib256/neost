@@ -1,26 +1,26 @@
 # Community 676
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
-- **.Fresh()** (2 connections) — `tests/dsp56001_logic.cpp`
-- **d** (1 connections) — `tests/dsp56001_logic.cpp`
+- **Checks** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.expect()** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **count** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dsp56001_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

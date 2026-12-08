@@ -1,27 +1,26 @@
 # Community 677
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
+- **Checks** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **count** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_selection_logic.cpp`
 
 ## Relationships
 
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/headless/Observe.hpp`
+- `tests/fdc_selection_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

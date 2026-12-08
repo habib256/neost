@@ -1,24 +1,25 @@
 # Community 660
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_vr_frame_state** (3 connections) — `src/libretro/libretro.h`
-- **eyes** (1 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
+- **DtaResult** (4 connections) — `src/io/GemdosHd.hpp`
+- **Error** (1 connections) — `src/io/GemdosHd.hpp`
+- **Ok** (1 connections) — `src/io/GemdosHd.hpp`
+- **Skip** (1 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

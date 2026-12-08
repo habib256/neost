@@ -1,35 +1,42 @@
 # Community 415
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
-- **Crossbar** (2 connections) — `src/core/AudioMix.hpp`
+- **.insert()** (15 connections) — `src/io/CdRom.hpp`
+- **Session** (6 connections) — `src/io/CdImage.hpp`
+- **.sessions()** (5 connections) — `src/io/CdImage.hpp`
+- **.clearTransfer()** (4 connections) — `src/io/CdRom.hpp`
+- **.swap()** (4 connections) — `src/io/CdImage.hpp`
+- **vector** (4 connections)
+- **CdRom::abortCommand()** (3 connections) — `src/io/CdRom.cpp`
 - **function** (1 connections)
-- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
-- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
-- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
-- **output** (1 connections) — `src/core/AudioMix.hpp`
-- **t0** (1 connections) — `src/core/AudioMix.hpp`
-- **t1** (1 connections) — `src/core/AudioMix.hpp`
+- **string** (1 connections)
+- **firstTrack** (1 connections) — `src/io/CdImage.hpp`
+- **lastTrack** (1 connections) — `src/io/CdImage.hpp`
+- **leadOut** (1 connections) — `src/io/CdImage.hpp`
+- **number** (1 connections) — `src/io/CdImage.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 104](Community_104.md) (6 shared connections)
+- [Community 131](Community_131.md) (5 shared connections)
+- [Community 184](Community_184.md) (4 shared connections)
+- [Community 53](Community_53.md) (3 shared connections)
+- [Community 290](Community_290.md) (2 shared connections)
 - [Community 248](Community_248.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.hpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.cpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (62%)
+- INFERRED: 13 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

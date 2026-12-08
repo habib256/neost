@@ -1,60 +1,63 @@
 # Community 170
 
-> 21 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **bit** (9 connections)
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **string** (1 connections)
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **string** (29 connections)
+- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
+- **stat** (7 connections) — `src/libretro/libretro.h`
+- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
+- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
+- **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
+- **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
+- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
+- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
+- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
+- **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
+- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
+- **clip_to_83()** (3 connections) — `src/io/GemdosHd.cpp`
+- **host2atari()** (3 connections) — `src/io/GemdosHd.cpp`
+- **hostAttrRead()** (3 connections) — `src/io/GemdosHd.cpp`
+- **access** (3 connections) — `src/io/Ncr5380.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 63](Community_63.md) (10 shared connections)
-- [Community 98](Community_98.md) (9 shared connections)
-- [Community 139](Community_139.md) (7 shared connections)
-- [Community 202](Community_202.md) (7 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 264](Community_264.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 370](Community_370.md) (2 shared connections)
-- [Community 551](Community_551.md) (2 shared connections)
+- [Community 111](Community_111.md) (25 shared connections)
+- [Community 17](Community_17.md) (11 shared connections)
+- [Community 211](Community_211.md) (8 shared connections)
+- [Community 419](Community_419.md) (4 shared connections)
+- [Community 423](Community_423.md) (3 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 620](Community_620.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `CHANGELOG.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 78 (74%)
+- INFERRED: 28 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,49 +1,55 @@
 # Community 197
 
-> 20 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **run_os_judges.py** (28 connections) — `tools/run_os_judges.py`
-- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
-- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
-- **rom()** (6 connections) — `tools/run_os_judges.py`
-- **headless()** (5 connections) — `tools/run_os_judges.py`
-- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
-- **launcher()** (5 connections) — `tools/run_os_judges.py`
-- **main()** (5 connections) — `tools/run_os_judges.py`
-- **media()** (5 connections) — `tools/run_os_judges.py`
-- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
-- **make_image()** (4 connections) — `tools/run_os_judges.py`
-- **prg()** (4 connections) — `tools/run_os_judges.py`
-- **words()** (4 connections) — `tools/run_os_judges.py`
-- **mget()** (3 connections) — `tools/run_os_judges.py`
-- **sha256()** (3 connections) — `tools/run_os_judges.py`
-- **typed()** (2 connections) — `tools/run_os_judges.py`
-- **Mxalloc(16 Kio, ST) ; [Mfree] ; lecture du bloc ; Cconws ; Pterm0.** (1 connections) — `tools/run_os_judges.py`
-- **PRG d'AUTO : Mshrink à 2 Kio, puis Pexec(0, path, args) et Pterm0.** (1 connections) — `tools/run_os_judges.py`
+- **VideoCounter** (29 connections) — `src/core/Shifter.hpp`
+- **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
+- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
+- **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
+- **.advanceLine()** (2 connections) — `src/core/Shifter.hpp`
+- **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
+- **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
+- **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
+- **.restart()** (2 connections) — `src/core/Shifter.hpp`
+- **.setLineForTest()** (2 connections) — `src/core/Shifter.hpp`
+- **.read()** (1 connections) — `src/core/Shifter.hpp`
+- **delayedAddr** (1 connections) — `src/core/Shifter.hpp`
+- **delayedOffset** (1 connections) — `src/core/Shifter.hpp`
+- **frameBase** (1 connections) — `src/core/Shifter.hpp`
+- **kAddrMask** (1 connections) — `src/core/Shifter.hpp`
+- **lineBase** (1 connections) — `src/core/Shifter.hpp`
+- **lineY** (1 connections) — `src/core/Shifter.hpp`
+- **restartBase** (1 connections) — `src/core/Shifter.hpp`
+- **restartLine** (1 connections) — `src/core/Shifter.hpp`
+- **stopInc** (1 connections) — `src/core/Shifter.hpp`
+- **DelayedAbsolute** (1 connections) — `src/core/Shifter.hpp`
+- **DelayedRelative** (1 connections) — `src/core/Shifter.hpp`
+- **Immediate** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 118](Community_118.md) (9 shared connections)
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 36](Community_36.md) (5 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 186](Community_186.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 74](Community_74.md) (4 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 219](Community_219.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_os_judges.py`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

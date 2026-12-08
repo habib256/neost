@@ -1,18 +1,25 @@
 # Community 241
 
-> 17 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
-- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
-- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **.portAvailable()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
+- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
 - **size_t** (1 connections)
 - **vector** (1 connections)
+- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
+- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
+- **src** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
 - **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 - **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 - **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
@@ -24,28 +31,23 @@
 
 ## Relationships
 
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 300](Community_300.md) (2 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 300](Community_300.md) (1 shared connections)
 - [Community 247](Community_247.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `src/audio/GmSynth.cpp`
 - `src/audio/MidiInHost.hpp`
 - `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (70%)
-- INFERRED: 11 (30%)
+- EXTRACTED: 33 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

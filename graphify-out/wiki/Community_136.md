@@ -1,76 +1,78 @@
 # Community 136
 
-> 118 nodes
+> 227 nodes
 
 ## Key Concepts
 
+- **appInit()** (80 connections) — `src/gui/AppInit.cpp`
 - **Frame** (72 connections) — `src/gui/AppLoop.cpp`
+- **App.cpp** (70 connections) — `src/gui/App.cpp`
+- **.machineType()** (49 connections) — `src/core/Machine.hpp`
 - **App** (47 connections)
+- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
 - **saveConfig()** (40 connections) — `src/gui/App.cpp`
 - **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
 - **appLoop()** (27 connections) — `src/gui/AppLoop.cpp`
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **drawStatusBar()** (20 connections) — `src/gui/AppLoop.cpp`
+- **runKioskMenu()** (20 connections) — `src/gui/AppLoop.cpp`
 - **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **.mountedPath()** (18 connections) — `src/io/Fdc.hpp`
 - **string** (18 connections)
 - **drawMenuBar()** (17 connections) — `src/gui/AppLoop.cpp`
 - **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
-- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
+- **KioskNav** (16 connections) — `src/gui/AppLoop.cpp`
 - **resolveData()** (16 connections) — `src/gui/App.cpp`
 - **appShutdown()** (16 connections) — `src/gui/AppLoop.cpp`
 - **drawDesktopChrome()** (16 connections) — `src/gui/AppLoop.cpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
 - **.colorMonitor()** (14 connections) — `src/io/Mfp.hpp`
 - **applyRequests()** (14 connections) — `src/gui/AppLoop.cpp`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
 - **consumeConfigRequests()** (13 connections) — `src/gui/AppLoop.cpp`
-- **drawToolbar()** (13 connections) — `src/gui/AppLoop.cpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **consumeStorageRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **loadQuickState()** (11 connections) — `src/gui/AppLoop.cpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **consumeMachineRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- *... and 93 more nodes in this community*
+- *... and 202 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (48 shared connections)
-- [Community 509](Community_509.md) (24 shared connections)
-- [Community 1](Community_1.md) (19 shared connections)
-- [Community 175](Community_175.md) (16 shared connections)
-- [Community 58](Community_58.md) (16 shared connections)
-- [Community 40](Community_40.md) (15 shared connections)
-- [Community 158](Community_158.md) (15 shared connections)
-- [Community 94](Community_94.md) (15 shared connections)
-- [Community 184](Community_184.md) (14 shared connections)
-- [Community 153](Community_153.md) (13 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 373](Community_373.md) (10 shared connections)
+- [Community 550](Community_550.md) (93 shared connections)
+- [Community 153](Community_153.md) (63 shared connections)
+- [Community 93](Community_93.md) (43 shared connections)
+- [Community 184](Community_184.md) (34 shared connections)
+- [Community 10](Community_10.md) (34 shared connections)
+- [Community 1](Community_1.md) (31 shared connections)
+- [Community 496](Community_496.md) (26 shared connections)
+- [Community 79](Community_79.md) (23 shared connections)
+- [Community 62](Community_62.md) (22 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 94](Community_94.md) (16 shared connections)
+- [Community 373](Community_373.md) (14 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
-- `docs/CASE_STUDIES.md`
+- `docs/IMPLEMENTED.md`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 - `src/audio/Audio.hpp`
+- `src/audio/DriveSound.hpp`
 - `src/audio/MidiOutHost.hpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Rewind.hpp`
 - `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/KioskMenu.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.hpp`
-- `src/main.cpp`
-- `src/util/DesktopPointer.hpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/HeatMapHarness.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 301 (51%)
-- INFERRED: 288 (49%)
+- EXTRACTED: 573 (49%)
+- INFERRED: 586 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

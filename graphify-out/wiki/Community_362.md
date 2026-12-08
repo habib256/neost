@@ -12,9 +12,9 @@
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
 - **sstream** (7 connections)
-- **.count()** (6 connections) — `src/core/Symbols.hpp`
 - **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
 - **string** (6 connections)
+- **charconv** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
 - **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
 - **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 121](Community_121.md) (6 shared connections)
-- [Community 650](Community_650.md) (5 shared connections)
-- [Community 293](Community_293.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 91](Community_91.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
+- [Community 550](Community_550.md) (8 shared connections)
+- [Community 121](Community_121.md) (5 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 221](Community_221.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
+- [Community 187](Community_187.md) (2 shared connections)
+- [Community 294](Community_294.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 164](Community_164.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (72%)
-- INFERRED: 29 (28%)
+- EXTRACTED: 81 (77%)
+- INFERRED: 24 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---
