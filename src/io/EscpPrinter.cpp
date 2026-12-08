@@ -8,6 +8,8 @@
 // =============================================================================
 #include "io/EscpPrinter.hpp"
 
+#include <cstring>
+
 #include <algorithm>
 #include <cmath>
 
@@ -52,8 +54,48 @@ constexpr int kPinPitch = EscpPrinter::kDpiY / 72;
 
 EscpPrinter::EscpPrinter() { powerOn(); }
 
+const EscpModel* EscpPrinter::findModel(const char* key) {
+    if (!key) return nullptr;
+    for (const EscpModel& m : kEscpModels)
+        if (!std::strcmp(m.key, key)) return &m;
+    return nullptr;
+}
+
+bool EscpPrinter::setModel(const char* key) {
+    const EscpModel* m = findModel(key);
+    if (!m) return false;
+    eject();
+    model_ = m;
+    page_.bands.assign(m->color ? page_.ink.size() : 0, 0);
+    wait_ = Wait::None;
+    dataLeft_ = 0;
+    for (int i = 0; i < 4; ++i) reassign_[i] = i;
+    initialize();
+    ++revision_;
+    return true;
+}
+
+// Couleur d'une case. Ruban noir : du blanc au noir selon l'encre. Ruban de couleur :
+// mélange soustractif des bandes frappées (jaune + magenta = rouge, etc. ; C-194).
+// [F] Teintes pleines et sans recouvrement partiel ; la bande noire l'emporte.
+uint32_t EscpPrinter::Page::argb(std::size_t cell) const {
+    const unsigned a = ink[cell];
+    unsigned r = 0, g = 0, b = 0;
+    const uint8_t band = bands.empty() ? uint8_t(kBlack) : bands[cell];
+    if (!(band & kBlack)) {
+        r = (band & kCyan) ? 0 : 255;
+        g = (band & kMagenta) ? 0 : 255;
+        b = (band & kYellow) ? 0 : 255;
+    }
+    r = 255 - a * (255 - r) / 255;
+    g = 255 - a * (255 - g) / 255;
+    b = 255 - a * (255 - b) / 255;
+    return 0xFF000000u | r << 16 | g << 8 | b;
+}
+
 void EscpPrinter::powerOn() {
     page_.ink.assign(std::size_t(kPageW) * kPageH, 0);
+    page_.bands.assign(model_->color ? page_.ink.size() : 0, 0);
     dirty_ = false;
     ejected_ = 0;
     bytes_ = 0;
@@ -75,7 +117,43 @@ void EscpPrinter::initialize() {
     elite_ = condensed_ = wide_ = wideLine_ = false;
     bold_ = doubleStrike_ = italic_ = underline_ = false;
     script_ = 0;
+    nlq_ = false;
+    band_ = kBlack;
+    extraSpace_ = 0;
+    bottomMargin_ = 0;
+    defaultTabs();
     x_ = 0;
+}
+
+// Taquets par défaut : toutes les huit colonnes (C-62), comptées à 10 cpi.
+void EscpPrinter::defaultTabs() {
+    tabs_.clear();
+    for (int col = 8; col * 24 < kPrintW; col += 8) tabs_.push_back(col * 24);
+}
+
+// ESC D n1 … nk NUL (C-62) : taquets aux colonnes n, au pas du moment, depuis la marge
+// gauche. Une valeur plus petite que la précédente clôt la liste, comme NUL ; 32 au plus.
+// Changer de pas ensuite ne les déplace pas : ils sont gardés en cases.
+void EscpPrinter::setTabs() {
+    tabs_.clear();
+    const double pitch = charAdvance();
+    int previous = 0;
+    for (uint8_t n : args_) {
+        if (n == 0 || n <= previous || tabs_.size() >= 32) break;
+        tabs_.push_back(int(n * pitch));
+        previous = n;
+    }
+}
+
+// HT (C-43) : au taquet suivant ; sans taquet avant la marge droite, la commande est
+// ignorée (C-62).
+void EscpPrinter::horizontalTab() {
+    for (int t : tabs_) {
+        if (leftMargin_ + t > x_ + 0.5) {
+            if (leftMargin_ + t <= rightMargin_) x_ = leftMargin_ + t;
+            return;
+        }
+    }
 }
 
 // Avance d'un caractère, en cases de 1/240 de pouce : 10 cpi (ESC P, C-101), 12 cpi
@@ -84,6 +162,7 @@ void EscpPrinter::initialize() {
 double EscpPrinter::charAdvance() const {
     double a = elite_ ? 20.0 : 24.0;
     if (condensed_) a = elite_ ? 12.0 : 14.0;
+    a += extraSpace_;                      // ESC SP (C-109), doublé en largeur double
     if (wide_ || wideLine_) a *= 2;
     return a;
 }
@@ -100,6 +179,7 @@ void EscpPrinter::dot(double x, int y) {
             if (px < 0 || px >= kPageW) continue;
             uint8_t& cell = page_.ink[std::size_t(py) * kPageW + std::size_t(px)];
             cell = uint8_t(std::min(255, int(cell) + kBlob[dy + 1][dx + 1]));
+            if (!page_.bands.empty()) page_.bands[std::size_t(py) * kPageW + std::size_t(px)] |= band_;
         }
     }
     dirty_ = true;
@@ -111,6 +191,7 @@ void EscpPrinter::newPage() {
         ++ejected_;
         if (sink_) sink_(page_, ejected_);
         std::fill(page_.ink.begin(), page_.ink.end(), uint8_t(0));
+        std::fill(page_.bands.begin(), page_.bands.end(), uint8_t(0));
         dirty_ = false;
         ++revision_;
     }
@@ -128,7 +209,8 @@ void EscpPrinter::lineFeed(int units) {
     y_ += units;
     wideLine_ = false;                     // SO ne vaut que pour la ligne (C-140)
     if (y_ < 0) y_ = 0;
-    if (y_ + 9 * kPinPitch > pageLength_) newPage();
+    // Marge du bas (ESC N, C-18) : les n dernières lignes de la page sont sautées.
+    if (y_ + 9 * kPinPitch > pageLength_ - bottomMargin_) newPage();
 }
 
 void EscpPrinter::carriageReturn() {       // CR (C-25)
@@ -147,7 +229,8 @@ void EscpPrinter::printChar(uint8_t c) {
         lineFeed(lineSpacing_);
     }
     const uint8_t* glyph = kFont[ch - 0x20];
-    const double column = advance / 6.0;           // cinq colonnes et un blanc
+    // Cinq colonnes et un blanc ; l'espace de ESC SP s'ajoute après le caractère.
+    const double column = (advance - extraSpace_ * ((wide_ || wideLine_) ? 2 : 1)) / 6.0;
     const int passes = (wide_ || wideLine_) ? 2 : 1;
     for (int col = 0; col < 5; ++col) {
         for (int row = 0; row < 7; ++row) {
@@ -164,7 +247,10 @@ void EscpPrinter::printChar(uint8_t c) {
                 // Gras (ESC E, C-110) : chaque point répété un demi-pas plus loin.
                 if (bold_) dot(px + 2, py);
                 // Double frappe (ESC G, C-121) : second passage décalé de 1/216 de pouce.
-                if (doubleStrike_) dot(px, py + 1);
+                // Pas de double frappe en qualité courrier (C-94).
+                if (doubleStrike_ && !nlq_) dot(px, py + 1);
+                // [F] Qualité courrier (ESC x) : second passage décalé d'une demi-case.
+                if (nlq_) dot(px + 1, py + 1);
             }
         }
     }
@@ -194,13 +280,7 @@ void EscpPrinter::beginGraphics(int dpi, unsigned columns, bool ninePin) {
 void EscpPrinter::control(uint8_t c) {
     switch (c) {
     case 0x08: x_ = std::max<double>(leftMargin_, x_ - charAdvance()); break;      // BS (C-48)
-    case 0x09: {                                                                   // HT (C-43)
-        // Taquets par défaut : toutes les huit colonnes. ESC D n'est pas retenu.
-        const double tab = 8 * (elite_ ? 20.0 : 24.0);
-        x_ = (std::floor((x_ - leftMargin_) / tab) + 1) * tab + leftMargin_;
-        if (x_ > rightMargin_) x_ = rightMargin_;
-        break;
-    }
+    case 0x09: horizontalTab(); break;                                             // HT (C-43)
     case 0x0A: lineFeed(lineSpacing_); break;                                      // LF (C-27)
     case 0x0B: lineFeed(lineSpacing_); break;       // VT sans taquets : un saut de ligne (C-45)
     case 0x0C: newPage(); carriageReturn(); break;                                 // FF (C-29)
@@ -218,6 +298,8 @@ void EscpPrinter::control(uint8_t c) {
 void EscpPrinter::escape(uint8_t c) {
     wait_ = Wait::None;
     command_ = c;
+    // Commande absente de ce modèle (io/EscpModels.hpp) : perdue, paramètres compris.
+    if (!model_->hasEsc(c)) return;
     switch (c) {
     case '@': initialize(); break;                                                 // C-198
     case '0': lineSpacing_ = kDpiY / 8; break;                                     // C-51
@@ -232,7 +314,7 @@ void EscpPrinter::escape(uint8_t c) {
     case 'M': elite_ = true; break;                                                // C-103
     case 'P': elite_ = false; break;                                               // C-101
     case 'T': script_ = 0; break;                                                  // C-131
-    case 'O': break;                                // marge du bas : non tenue (C-19)
+    case 'O': bottomMargin_ = 0; break;                                            // C-20
     case 0x0E: wideLine_ = true; break;             // ESC SO (C-142)
     case 0x0F: condensed_ = true; break;            // ESC SI (C-136)
     case '6': case '7': case '8': case '9': case '<': case '=': case '>': case '#':
@@ -241,7 +323,7 @@ void EscpPrinter::escape(uint8_t c) {
     case '3': case 'A': case 'J': case 'j': case '-': case 'W': case 'S': case '!':
     case 'C': case 'N': case 'Q': case 'l': case 'R': case 'U': case 's': case 'x':
     case 'k': case 'p': case ' ': case 'a': case 't': case 'I': case 'm': case 'i':
-    case 0x19: case '%': case '/': case 'w': case 'g':
+    case 0x19: case '%': case '/': case 'w': case 'g': case 'r':
         need(1);
         break;
     // Deux octets.
@@ -273,6 +355,38 @@ void EscpPrinter::finishArgs() {
     case '-': underline_ = (a & 1) != 0; break;                 // C-125
     case 'W': wide_ = (a & 1) != 0; break;                      // C-146
     case 'S': script_ = (a & 1) ? 2 : 1; break;                 // 0 exposant, 1 indice (C-129)
+    case 'x': nlq_ = model_->nlq && (a & 1) != 0; break;        // 0/48 brouillon, 1/49 courrier (C-94)
+    case ' ': if (a <= 127) extraSpace_ = a * 2; break;         // n/120 de pouce (C-109)
+    case 'r':                                                   // couleur du ruban (C-194)
+        if (model_->color && a <= 6) {
+            static constexpr uint8_t kBands[7] = {kBlack, kMagenta, kCyan, kMagenta | kCyan,
+                                                  kYellow, kYellow | kMagenta, kYellow | kCyan};
+            band_ = kBands[a];
+        }
+        break;
+    case 'N':                                                   // marge du bas, en lignes (C-18)
+        if (a >= 1 && a <= 127 && a * lineSpacing_ < pageLength_) bottomMargin_ = a * lineSpacing_;
+        break;
+    case 'f':                                                   // ESC f m n (C-47)
+        if (args_[1] > 127) break;
+        if (a == 0) {                                           // n espaces au pas du moment
+            x_ = std::min<double>(rightMargin_, x_ + args_[1] * charAdvance());
+        } else if (a == 1) {                                    // n sauts de ligne, puis la marge
+            for (unsigned i = 0; i < args_[1]; ++i) lineFeed(lineSpacing_);
+            carriageReturn();
+        }
+        break;
+    case 'e':
+        // ESC e m n (C-69) : taquets à intervalle fixe. [F] La page se contredit sur m
+        // (« Parameter range » : 0 = horizontal ; « Function » : 0 = vertical). On suit
+        // la plage des paramètres, dont les bornes de n dépendent du pas. Tranché par :
+        // le manuel de la RX-80. Les taquets verticaux ne sont pas tenus.
+        if (a == 0 && args_[1] >= 1) {
+            tabs_.clear();
+            const int step = int(args_[1] * charAdvance());
+            for (int t = step; t < kPrintW && tabs_.size() < 32; t += step) tabs_.push_back(t);
+        }
+        break;
     case '!':                                                   // sélection groupée (C-118)
         elite_ = a & 0x01;
         condensed_ = a & 0x04;
@@ -284,10 +398,10 @@ void EscpPrinter::finishArgs() {
         break;
     case 'C':                                                   // longueur de page (C-13, C-15)
         if (a == 0) { need(1); command_ = 0xC0; return; }       // ESC C NUL n : en pouces
-        if (a <= 127) pageLength_ = std::min(kPageH, a * lineSpacing_);
+        if (a <= 127) { pageLength_ = std::min(kPageH, a * lineSpacing_); bottomMargin_ = 0; }
         break;
     case 0xC0:
-        if (a >= 1 && a <= 22) pageLength_ = std::min(kPageH, a * kDpiY);
+        if (a >= 1 && a <= 22) { pageLength_ = std::min(kPageH, a * kDpiY); bottomMargin_ = 0; }
         break;
     case 'Q':                                                   // marge droite, en colonnes (C-21)
         if (a * charAdvance() > leftMargin_) rightMargin_ = std::min<int>(kPrintW, int(a * charAdvance()));
@@ -315,8 +429,10 @@ void EscpPrinter::finishArgs() {
         const unsigned columns = (unsigned(args_[1]) | unsigned(args_[2]) << 8) & 0x1FFF;
         // Densité inconnue : les colonnes annoncées sont tout de même consommées, sans
         // quoi les octets d'image seraient imprimés comme du texte.
-        beginGraphics(kDensity[a <= 7 ? a : 0], columns, false);
-        if (a > 7) dataStep_ = 0;
+        // Il en va de même d'une densité que ce modèle n'a pas (m = 7 hors EX-800).
+        const bool known = a <= 7 && (model_->densities >> a & 1);
+        beginGraphics(kDensity[known ? a : 0], columns, false);
+        if (!known) dataStep_ = -1;                             // données à jeter
         break;
     }
     case '^': {                                                 // 9 aiguilles, deux octets par colonne (C-191)
@@ -367,7 +483,10 @@ void EscpPrinter::put(uint8_t byte) {
         if (command_ == 'D' || command_ == 'B' || command_ == 'b') {
             // Liste close par NUL, 32 taquets au plus (C-61) : au-delà, on rend la main.
             args_.push_back(byte);
-            if (byte == 0 || args_.size() > 64) wait_ = Wait::None;
+            if (byte == 0 || args_.size() > 64) {
+                wait_ = Wait::None;
+                if (command_ == 'D') setTabs();
+            }
             return;
         }
         args_.push_back(byte);

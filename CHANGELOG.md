@@ -40,6 +40,26 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Sept modèles d’imprimantes Epson
+
+L’imprimante se choisit maintenant parmi sept modèles 9 aiguilles : FX-80, RX-80, JX-80,
+LX-800, EX-800, LX-810 et ActionPrinter 2000 (`--printer-model`, liste *Model* de la
+fenêtre *Printer*, clé `printer_model=`). Chaque modèle n’accepte que les commandes de sa
+colonne du tableau des commandes d’Epson ([B] « ESC/P Reference Manual », p. T-22 à T-37),
+relevée par `tools/escp_model_table.py` et non recopiée à la main. Conséquence visible :
+l’FX-80 de 1983 ignore `ESC !`, `ESC $` et `ESC \`, qu’elle acceptait à tort la veille ;
+un pilote qui les emploie veut une EX-800.
+
+Nouveau : ruban de couleur de la JX-80 et de l’EX-800 (`ESC r`, feuilles PNG en couleur),
+qualité courrier (`ESC x`, rendu [F]), taquets `ESC D`, marge du bas `ESC N`, espacement
+`ESC SP`, sauts `ESC e/f` de la RX-80. Le manuel se contredit en trois endroits, corrigés
+et notés [F]. Aucune ROM d’imprimante n’est utilisée : NeoST interprète le flux ESC/P.
+Au passage, le build Windows de la fenêtre de l’imprimante est réparé
+(`GL_CLAMP_TO_EDGE` absent de l’en-tête GL de MinGW).
+
+Juges : 135 contrôles dans `neost-selftest`, et `tools/run_printer.py` imprime une page en
+couleur sur une JX-80 à travers le BIOS d’EmuTOS.
+
 ## 2026-12-08 — Imprimante Epson FX-80
 
 - NeoST a une imprimante : une Epson FX-80 sur le port parallèle. Les octets

@@ -160,6 +160,11 @@ public:
     // créé, ou si une feuille n'a pas pu être écrite depuis le dernier appel.
     // Capture brute et FX-80 peuvent être actives ensemble.
     bool setPrinterPages(const std::string& dir);
+    // Modèle de l'imprimante (clé de io/EscpModels.hpp : fx80, rx80, jx80, lx800, ex800,
+    // lx810, ap2000). Vaut pour l'imprimante branchée et pour les suivantes. Faux si la
+    // clé est inconnue.
+    bool setPrinterModel(const std::string& key);
+    const std::string& printerModel() const { return printerModel_; }
     EscpPrinter* pagePrinter() { return pagePrinter_.get(); }
     const std::string& printerPagesDir() const { return printerPagesDir_; }
     // À chaud : LMC1992 préservé. Mega STE : $FF8E21 → 0 (8 MHz, cache invalidé,
@@ -929,6 +934,7 @@ private:
     std::FILE* printerFile_ = nullptr;   // imprimante Centronics : fichier de capture (nul = désactivée)
     std::unique_ptr<EscpPrinter> pagePrinter_;   // FX-80 : feuilles en PNG (nul = débranchée)
     std::string printerPagesDir_;
+    std::string printerModel_ = "fx80";
     bool printerPageFailed_ = false;     // une feuille n'a pas pu être écrite
     // Ligne BUSY du port parallèle (GPIP0) selon qu'une imprimante est branchée.
     // [E] Centronics : une imprimante en ligne qui attend un octet tient BUSY bas ; sans

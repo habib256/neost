@@ -81,6 +81,7 @@ int testEscpPrinter() {
         const int dpi[] = {60, 120, 120, 240, 80, 72, 90, 144};
         for (int m = 0; m < 8; ++m) {
             EscpPrinter q;
+            if (m == 7) q.setModel("ex800");         // 144 dpi : l'EX-800 seule (T-27)
             send(q, {0x1B, '*', m, 240, 0});
             for (int i = 0; i < 240; ++i) q.put(0xFF);
             char name[64];
@@ -108,6 +109,7 @@ int testEscpPrinter() {
     {   // Styles : chacun dépose plus d'encre que le caractère nu, au même endroit.
         auto inked = [&](std::initializer_list<int> before) {
             EscpPrinter p;
+            p.setModel("ex800");                     // ESC ! n'existe pas sur l'FX-80 (T-24)
             send(p, before);
             text(p, "H");
             return area(p, 0, 0, 60, 30);
@@ -122,6 +124,7 @@ int testEscpPrinter() {
     }
     {   // Positions et marges.
         EscpPrinter p;
+        p.setModel("ex800");                         // ESC $ et ESC \ : absents de l'FX-80
         send(p, {0x1B, '$', 30, 0});
         check("ESC $ : n/60 de pouce", int(p.headX()), 120);
         send(p, {0x1B, '\\', 0xF6, 0xFF});
@@ -187,11 +190,127 @@ int testEscpPrinter() {
         check("marges incohérentes ignorées", int(m.headX()), 24);
         // Caractères définis par l'utilisateur : leurs données ne s'impriment pas.
         EscpPrinter u;
+        u.setModel("ex800");                         // ESC & : absent de l'FX-80
         send(u, {0x1B, '&', 0, 'A', 'A'});
         for (int i = 0; i < 12; ++i) u.put(0xFF);
         check("ESC & : données consommées, rien d'imprimé", u.pageDirty(), 0);
         text(u, "A");
         check("ESC & : le texte reprend ensuite", int(u.headX()), 24);
+    }
+    {   // Modèles : chacun n'accepte que les commandes de sa colonne du tableau d'Epson
+        // (« Command Table », « 9-Pin Printers », T-22 à T-37).
+        check("sept modèles", kEscpModelCount, 7);
+        check("le modèle par défaut est l'FX-80", std::string(EscpPrinter().model().key) == "fx80", 1);
+        check("clé inconnue refusée", EscpPrinter().setModel("lq500"), 0);
+        struct Has { const char* key; char cmd; bool want; };
+        const Has table[] = {
+            {"fx80", '!', false}, {"fx80", '$', false}, {"fx80", 'D', true},  {"fx80", 'j', true},
+            {"fx80", 'x', false}, {"fx80", 'r', false}, {"fx80", '3', true},  {"fx80", 'K', true},
+            {"rx80", 'D', false}, {"rx80", 'f', true},  {"rx80", 'e', true},  {"rx80", '^', false},
+            {"jx80", 'r', true},  {"jx80", 'x', false}, {"lx800", 'x', true}, {"lx800", 'r', false},
+            {"lx800", '!', true}, {"lx800", '$', false}, {"lx800", 'H', true}, {"lx800", 'Z', true},
+            {"ex800", 'x', true}, {"ex800", 'r', true}, {"ex800", '$', true}, {"ex800", ' ', true},
+            {"lx810", 'm', false}, {"ap2000", 'm', true}, {"ap2000", 'j', false},
+        };
+        for (const Has& h : table) {
+            char name[64];
+            std::snprintf(name, sizeof name, "%s : ESC %c %s", h.key, h.cmd, h.want ? "présent" : "absent");
+            check(name, EscpPrinter::findModel(h.key)->hasEsc(uint8_t(h.cmd)), h.want);
+        }
+        // Commande absente : ESC et l'octet de commande sont perdus, le paramètre s'imprime.
+        EscpPrinter f;
+        send(f, {0x1B, '!', 'A'});
+        check("FX-80 : ESC ! ignoré, son paramètre s'imprime", int(f.headX()), 24);
+        check("… comme un caractère", f.pageDirty(), 1);
+        EscpPrinter e; e.setModel("ex800");
+        send(e, {0x1B, '!', 0x01}); text(e, "A");
+        check("EX-800 : ESC ! 1 passe à 12 cpi", int(e.headX()), 20);
+        // Densité 7 (144 dpi) : l'EX-800 seule ; ailleurs les colonnes sont consommées.
+        EscpPrinter d7;
+        send(d7, {0x1B, '*', 7, 2, 0, 0xFF, 0xFF});
+        check("FX-80 : ESC * 7 consommé sans rien imprimer", d7.pageDirty(), 0);
+        check("… sans déplacer la tête", int(d7.headX()), 0);
+        // Changer de modèle éjecte la feuille en cours ; les compteurs continuent.
+        unsigned ejected = 0;
+        EscpPrinter c;
+        c.setPageSink([&](const EscpPrinter::Page&, unsigned n) { ejected = n; });
+        text(c, "A");
+        check("changement de modèle accepté", c.setModel("jx80"), 1);
+        check("… la feuille en cours est éjectée", ejected, 1);
+        check("… la nouvelle est blanche", c.pageDirty(), 0);
+        text(c, "A"); c.eject();
+        check("… la numérotation continue", ejected, 2);
+    }
+    {   // Couleur (ESC r, C-194) : JX-80 et EX-800.
+        EscpPrinter p; p.setModel("jx80");
+        auto colorOf = [&](int n) {
+            EscpPrinter q; q.setModel("jx80");
+            send(q, {0x1B, 'r', n, 0x1B, 'K', 1, 0, 0x80});
+            return q.page().argb(std::size_t(EscpPrinter::kLeftEdge)) & 0xFFFFFF;
+        };
+        check("ESC r 0 : noir", colorOf(0), 0x000000);
+        check("ESC r 1 : magenta", colorOf(1), 0xFF00FF);
+        check("ESC r 2 : cyan", colorOf(2), 0x00FFFF);
+        check("ESC r 3 : violet", colorOf(3), 0x0000FF);
+        check("ESC r 4 : jaune", colorOf(4), 0xFFFF00);
+        check("ESC r 5 : rouge", colorOf(5), 0xFF0000);
+        check("ESC r 6 : vert", colorOf(6), 0x00FF00);
+        check("ESC r 7 : hors plage, le noir reste", colorOf(7), 0x000000);
+        send(p, {0x1B, 'r', 4, 0x1B, 'K', 1, 0, 0x80, 0x0D, 0x1B, 'r', 2, 0x1B, 'K', 1, 0, 0x80});
+        check("jaune puis cyan au même endroit : vert",
+              p.page().argb(std::size_t(EscpPrinter::kLeftEdge)) & 0xFFFFFF, 0x00FF00);
+        check("papier : blanc", p.page().argb(0) & 0xFFFFFF, 0xFFFFFF);
+        EscpPrinter l; l.setModel("lx800");
+        check("ruban noir : pas de plan de couleur", l.page().bands.size(), 0);
+        send(l, {0x1B, 'K', 1, 0, 0x80});
+        check("ruban noir : point noir", l.page().argb(std::size_t(EscpPrinter::kLeftEdge)) & 0xFFFFFF, 0x000000);
+    }
+    {   // Qualité courrier, espacement, taquets, marge du bas, sauts.
+        auto inked = [&](const char* model, std::initializer_list<int> before) {
+            EscpPrinter p; p.setModel(model);
+            send(p, before);
+            text(p, "H");
+            return area(p, 0, 0, 60, 30);
+        };
+        check("LX-800 : ESC x 1 dépose plus d'encre", inked("lx800", {0x1B, 'x', 1}) > inked("lx800", {}), 1);
+        check("LX-800 : ESC x 0 revient au brouillon", inked("lx800", {0x1B, 'x', 1, 0x1B, 'x', 0}), inked("lx800", {}));
+        check("ESC x '1' (49) vaut 1", inked("lx800", {0x1B, 'x', 49}), inked("lx800", {0x1B, 'x', 1}));
+        check("pas de double frappe en qualité courrier (C-94)",
+              inked("lx800", {0x1B, 'x', 1, 0x1B, 'G'}), inked("lx800", {0x1B, 'x', 1}));
+        EscpPrinter s; s.setModel("ex800");
+        send(s, {0x1B, ' ', 6}); text(s, "AB");
+        check("ESC SP 6 : 6/120 de pouce par caractère", int(s.headX()), 2 * (24 + 12));
+        EscpPrinter t;
+        send(t, {0x09});
+        check("HT : taquet par défaut à la colonne 8", int(t.headX()), 192);
+        send(t, {0x1B, 'D', 5, 20, 0, 0x0D, 0x09});
+        check("ESC D 5 20 : premier taquet", int(t.headX()), 120);
+        send(t, {0x09});
+        check("ESC D 5 20 : second taquet", int(t.headX()), 480);
+        send(t, {0x09});
+        check("HT sans taquet suivant : ignoré", int(t.headX()), 480);
+        send(t, {0x0D, 0x1B, 'M', 0x09});
+        check("changer de pas ne déplace pas les taquets", int(t.headX()), 120);
+        send(t, {0x1B, 'D', 0, 0x0D, 0x09});
+        check("ESC D NUL : plus aucun taquet", int(t.headX()), 0);
+        EscpPrinter b;
+        unsigned pages = 0;
+        b.setPageSink([&](const EscpPrinter::Page&, unsigned n) { pages = n; });
+        send(b, {0x1B, 'N', 6});                     // six lignes de marge en bas : un pouce
+        text(b, "A");
+        for (int i = 0; i < 59; ++i) send(b, {0x0A});
+        check("ESC N 6 : la 60e ligne tient encore", pages, 0);
+        send(b, {0x0A});
+        check("ESC N 6 : la 61e passe à la feuille suivante", pages, 1);
+        check("… en haut de page", b.headY(), 0);
+        EscpPrinter r; r.setModel("rx80");
+        send(r, {0x1B, 'f', 0, 5});
+        check("RX-80 : ESC f 0 5 avance de cinq espaces", int(r.headX()), 120);
+        send(r, {0x1B, 'f', 1, 3});
+        check("RX-80 : ESC f 1 3 saute trois lignes", r.headY(), 108);
+        check("… et revient à la marge", int(r.headX()), 0);
+        send(r, {0x1B, 'e', 0, 4, 0x09});
+        check("RX-80 : ESC e 0 4 pose un taquet toutes les quatre colonnes", int(r.headX()), 96);
     }
     std::printf("[escp-printer] %d checks, %d FAIL\n", checks, failures);
     return failures;

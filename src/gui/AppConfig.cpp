@@ -485,6 +485,7 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("showKbd=", 0) == 0) c.showKbd = (line.substr(8) == "1");
     else if (line.rfind("showPrinter=", 0) == 0) c.showPrinter = (line.substr(12) == "1");
     else if (line.rfind("printer_fx80=", 0) == 0) c.printerFx80 = (line.substr(13) == "1");
+    else if (line.rfind("printer_model=", 0) == 0) c.printerModel = line.substr(14);
     else if (line.rfind("showCfg=", 0) == 0) c.showCfg = (line.substr(8) == "1");
     else if (line.rfind("showFloppy=", 0) == 0) c.showFloppy = (line.substr(11) == "1");
     else if (line.rfind("uiVersion=", 0) == 0) c.uiVersion = configInt(line.substr(10));
@@ -648,6 +649,7 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
           << "\nshowKbd=" << (w.showKbd ? 1 : 0)
           << "\nshowPrinter=" << (w.showPrinter ? 1 : 0)
           << "\nprinter_fx80=" << (w.printerFx80 ? 1 : 0)
+          << "\nprinter_model=" << oneLine(w.printerModel)
           << "\nshowCfg=" << (w.showCfg ? 1 : 0)
           << "\nshowFloppy=" << (w.showFloppy ? 1 : 0)
           << "\nuiVersion=" << w.uiVersion

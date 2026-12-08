@@ -327,6 +327,7 @@ struct App {
     bool showKbd = false;                  // fenêtre clavier virtuel (photo pic/, touches cliquables)
     bool showPrinter = false;              // fenêtre de l'imprimante (gui/PrinterWindow)
     bool printerOn = false;                // FX-80 branchée sur le port parallèle (printer_fx80=)
+    std::string printerModel = "fx80";     // modèle de l'imprimante (printer_model=)
     bool showCfg = true;                   // fenêtre Configuration
     bool showFloppy = true;                // fenêtre indépendante des disquettes
     int  cfgPage = 0;                      // page courante de la fenêtre Configuration

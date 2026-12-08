@@ -164,6 +164,8 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
                 "  --run-frames N        quit after N emulated frames (harness use)\n"
                 "  --printer-fx80        plug the Epson FX-80 printer and open its window; printed\n"
                 "                        sheets are saved as PNG in the printouts folder\n"
+                "  --printer-model M     same, with another Epson: fx80, rx80, jx80, lx800, ex800,\n"
+                "                        lx810, ap2000\n"
                 "  --no-config           built-in defaults: neost.cfg is neither read nor written\n"
                 "                        (harness use)\n"
                 "  --shot PATH           dump the ST framebuffer as PPM before that exit\n"
@@ -214,6 +216,8 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
         else if (a == "--no-config") { A.noConfig = true; A.harnessRun = true; }
         //   --printer-fx80 : imprimante branchée et fenêtre ouverte, sans passer par le menu.
         else if (a == "--printer-fx80") { A.printerOn = true; A.showPrinter = true; }
+        //   --printer-model M : modèle de l'imprimante (io/EscpModels.hpp), la branche aussi.
+        else if (a == "--printer-model" && i + 1 < argc) { A.printerModel = argv[++i]; A.printerOn = true; A.showPrinter = true; }
         else if (a == "--rewind-at" && i + 1 < argc) A.rewindAt = std::atol(argv[++i]);   // harnais : même requête que Ctrl+Alt+R
         else if (a == "--shot" && i + 1 < argc)       A.shotPath = argv[++i];
         else if (a == "--shot-window" && i + 3 < argc) {   // PREFIX FROM COUNT
@@ -380,7 +384,7 @@ int appInit(App& A, int argc, char** argv) {
     A.showHeat = cfg.showHeat; A.heatOpts = cfg.heatOpts;
     A.showJoy = cfg.showJoy; A.showCfg = cfg.showCfg; A.showFloppy = cfg.showFloppy;
     A.showKbd = cfg.showKbd;
-    A.showPrinter = cfg.showPrinter; A.printerOn = cfg.printerFx80;
+    A.showPrinter = cfg.showPrinter; A.printerOn = cfg.printerFx80; A.printerModel = cfg.printerModel;
     // Disposition ancrée : un imgui.ini écrit par une version antérieure garde des
     // nœuds pour des fenêtres qui n'existent plus (Disk/Cart Library) et ne connaît
     // pas la fenêtre Configuration — qui flotterait alors au-dessus de l'écran ST.
@@ -605,6 +609,8 @@ int appInit(App& A, int argc, char** argv) {
         A.envOverrides.acsi = hd; cfg.acsi = hd;
     }
     // Imprimante FX-80 branchée à la dernière session (printer_fx80=).
+    // Modèle inconnu (fichier édité à la main, version future) : retour à l'FX-80.
+    if (!machine.setPrinterModel(A.printerModel)) A.printerModel = machine.printerModel();
     if (A.printerOn) printerApply(A, machine);
     if (!cfg.gemdos.empty()) {
         if (!cartPath.empty())

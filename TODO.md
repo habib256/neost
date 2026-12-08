@@ -438,8 +438,11 @@ le cœur. → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
   ESC/P 9 aiguilles (cf. `docs/IMPLEMENTED.md`). Restent : la police de la ROM de l'FX-80 à la
   place de la matrice 5 × 7 générique ([F] ; tranché par un dump de la ROM de caractères) ;
   les caractères accentués (jeux internationaux `ESC R`, table du ST contre table Epson) ;
-  les taquets `ESC D` et `ESC B` ; la qualité courrier `ESC x` ; un débit réel optionnel
-  (BUSY tenue le temps d'une ligne) ; l'ACK sur GPIP1 du Falcon ; la sortie PDF multipage ;
+  les taquets verticaux `ESC B` ; une vraie police de qualité courrier pour `ESC x` ;
+  l'espacement proportionnel `ESC p` ; un débit réel optionnel (BUSY tenue le temps d'une
+  ligne, à la vitesse `draftCps` du modèle) ; le comportement exact d'une commande absente
+  d'un modèle ([F]) ; les manuels de la LX-800 et de la RX-80 pour trancher les trois
+  contradictions du manuel de référence (`ESC H`, `ESC Z`, sens de `m` dans `ESC e`) ; l'ACK sur GPIP1 du Falcon ; la sortie PDF multipage ;
   l'imprimante dans le cœur libretro, le web et Android. À essayer sur de vrais logiciels :
   copie d'écran Alt+Help du TOS, 1st Word Plus, pilote `FX80.SYS` de GDOS.
 - **Clés cartouche au reset à chaud** · P3 ⏸ source · [E] — gardées depuis le 2026-11-11 sur la foi
