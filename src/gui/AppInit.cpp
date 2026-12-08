@@ -363,6 +363,10 @@ int appInit(App& A, int argc, char** argv) {
         }
     }
     // Préférences mémorisées (dernier ROM + type de moniteur).
+    // --no-config se lit ICI : la ligne de commande n'est analysée qu'après le chargement
+    // des préférences (parseCommandLine, plus bas), où l'option arrivait donc trop tard.
+    for (int i = 1; i < argc; ++i)
+        if (std::string(argv[i]) == "--no-config") A.noConfig = A.harnessRun = true;
     A.cfg = A.noConfig ? Config{} : loadConfig(exeDir);
     Config& cfg = A.cfg;
     A.netDomainsSaved = cfg.netAllowDomains;
