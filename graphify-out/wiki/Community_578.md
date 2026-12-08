@@ -1,9 +1,10 @@
 # Community 578
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
+- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 - **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 - **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 - **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
@@ -17,8 +18,12 @@
 
 ## Relationships
 
-- [Community 248](Community_248.md) (5 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
 - [Community 44](Community_44.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
 
 ## Source Files
 
@@ -26,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

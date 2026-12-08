@@ -1,49 +1,65 @@
 # Community 140
 
-> 19 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **machineLabel()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_environment()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanCartridgeFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanInstalledDisks()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **scanTosFiles()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **tosAvailableFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **buildOptions()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **registerDiskControl()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_environment_t** (1 connections)
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
+- **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
+- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **.updateClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 57](Community_57.md) (21 shared connections)
-- [Community 24](Community_24.md) (17 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 631](Community_631.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 7](Community_7.md) (27 shared connections)
+- [Community 495](Community_495.md) (16 shared connections)
+- [Community 464](Community_464.md) (15 shared connections)
+- [Community 413](Community_413.md) (11 shared connections)
+- [Community 470](Community_470.md) (8 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 589](Community_589.md) (7 shared connections)
+- [Community 281](Community_281.md) (6 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 248](Community_248.md) (4 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 213](Community_213.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 145 (80%)
+- INFERRED: 37 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 85
 
-> 104 nodes
+> 103 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.abort()** (7 connections) — `src/io/FalconIde.hpp`
 - **.currentGeometry()** (7 connections) — `src/io/FalconIde.hpp`
 - **.readCycle()** (7 connections) — `src/io/FalconIde.hpp`
-- *... and 79 more nodes in this community*
+- *... and 78 more nodes in this community*
 
 ## Relationships
 
 - [Community 103](Community_103.md) (11 shared connections)
 - [Community 214](Community_214.md) (10 shared connections)
 - [Community 147](Community_147.md) (9 shared connections)
-- [Community 548](Community_548.md) (9 shared connections)
+- [Community 172](Community_172.md) (8 shared connections)
 - [Community 53](Community_53.md) (8 shared connections)
 - [Community 292](Community_292.md) (8 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
-- [Community 172](Community_172.md) (7 shared connections)
-- [Community 248](Community_248.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
+- [Community 548](Community_548.md) (8 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 445](Community_445.md) (4 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
 - [Community 653](Community_653.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
 
 ## Source Files
 
@@ -59,7 +59,7 @@
 ## Audit Trail
 
 - EXTRACTED: 234 (62%)
-- INFERRED: 144 (38%)
+- INFERRED: 143 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,37 @@
 # Community 564
 
-> 2 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **stContentRegion()** (5 connections) — `src/gui/StScreenView.cpp`
-- **Machine** (1 connections)
+- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StScreenView.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (75%)
-- INFERRED: 1 (25%)
+- EXTRACTED: 20 (87%)
+- INFERRED: 3 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

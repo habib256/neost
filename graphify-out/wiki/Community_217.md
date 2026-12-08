@@ -1,18 +1,12 @@
 # Community 217
 
-> 38 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **Unit** (36 connections) — `src/io/FalconIde.hpp`
-- **Phase** (7 connections) — `src/io/FalconIde.hpp`
 - **array** (2 connections)
 - **vector** (1 connections)
-- **Busy** (1 connections) — `src/io/FalconIde.hpp`
-- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
-- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
-- **Idle** (1 connections) — `src/io/FalconIde.hpp`
-- **Packet** (1 connections) — `src/io/FalconIde.hpp`
 - **action** (1 connections) — `src/io/FalconIde.hpp`
 - **block** (1 connections) — `src/io/FalconIde.hpp`
 - **buf** (1 connections) — `src/io/FalconIde.hpp`
@@ -29,11 +23,18 @@
 - **head** (1 connections) — `src/io/FalconIde.hpp`
 - **irq** (1 connections) — `src/io/FalconIde.hpp`
 - **keepSettings** (1 connections) — `src/io/FalconIde.hpp`
-- *... and 13 more nodes in this community*
+- **lba** (1 connections) — `src/io/FalconIde.hpp`
+- **len** (1 connections) — `src/io/FalconIde.hpp`
+- **limit** (1 connections) — `src/io/FalconIde.hpp`
+- **multiple** (1 connections) — `src/io/FalconIde.hpp`
+- **packet** (1 connections) — `src/io/FalconIde.hpp`
+- **pendingError** (1 connections) — `src/io/FalconIde.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 85](Community_85.md) (3 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 - [Community 332](Community_332.md) (1 shared connections)
 - [Community 282](Community_282.md) (1 shared connections)
 - [Community 284](Community_284.md) (1 shared connections)
@@ -44,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 41 (95%)
+- EXTRACTED: 35 (95%)
 - INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 

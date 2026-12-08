@@ -1,16 +1,19 @@
 # Community 106
 
-> 51 nodes
+> 56 nodes
 
 ## Key Concepts
 
 - **StePads** (56 connections) — `src/io/StePads.hpp`
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
+- **15. E/S : imprimante, joypads, joysticks — `Machine.cpp`, `StePads.hpp`, `JoystickInput.hpp` ↔ `psg.c`, `printer.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.parallelPortRead()** (4 connections) — `src/core/Machine.hpp`
+- **.setParallelJoysticks()** (4 connections) — `src/core/Machine.hpp`
 - **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
 - **.sel()** (4 connections) — `src/io/StePads.hpp`
 - **.readDirections()** (3 connections) — `src/io/StePads.hpp`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
 - **.stickData()** (2 connections) — `src/io/StePads.hpp`
 - **.noteLowByteRead()** (1 connections) — `src/io/StePads.hpp`
 - **.readLightpen()** (1 connections) — `src/io/StePads.hpp`
@@ -26,34 +29,33 @@
 - **ANALOG_MID** (1 connections) — `src/io/StePads.hpp`
 - **ANALOG_MIN** (1 connections) — `src/io/StePads.hpp`
 - **DOWN** (1 connections) — `src/io/StePads.hpp`
-- **FIRE** (1 connections) — `src/io/StePads.hpp`
-- **hasAnalog_** (1 connections) — `src/io/StePads.hpp`
-- **JAG_0** (1 connections) — `src/io/StePads.hpp`
-- *... and 26 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 579](Community_579.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 - [Community 503](Community_503.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 - [Community 44](Community_44.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Machine.hpp`
 - `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (79%)
-- INFERRED: 15 (21%)
+- EXTRACTED: 65 (86%)
+- INFERRED: 11 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

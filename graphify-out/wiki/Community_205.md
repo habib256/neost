@@ -6,15 +6,15 @@
 
 - **HLine** (21 connections) — `src/core/Videl.hpp`
 - **Timing** (21 connections) — `src/core/Videl.hpp`
+- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
 - **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (7 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.divider()** (6 connections) — `src/core/Videl.hpp`
-- **timing()** (6 connections) — `src/core/VideoGlue.hpp`
 - **.cyclesPerPixel()** (5 connections) — `src/core/Videl.hpp`
 - **.baseHz()** (4 connections) — `src/core/Videl.hpp`
 - **.counter()** (4 connections) — `src/core/Videl.hpp`
+- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
 - **Videl::divider()** (4 connections) — `src/core/Videl.cpp`
 - **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
-- **.beginVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
 - **Layout** (1 connections)
 - **clk25** (1 connections) — `src/core/Videl.hpp`
 - **cpp** (1 connections) — `src/core/Videl.hpp`
@@ -33,31 +33,25 @@
 
 ## Relationships
 
-- [Community 183](Community_183.md) (9 shared connections)
-- [Community 162](Community_162.md) (8 shared connections)
+- [Community 162](Community_162.md) (11 shared connections)
+- [Community 183](Community_183.md) (8 shared connections)
 - [Community 155](Community_155.md) (3 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
 - [Community 316](Community_316.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
 - [Community 435](Community_435.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/HATARI_DIVERGENCES.md`
-- `src/core/Shifter.hpp`
 - `src/core/Videl.cpp`
 - `src/core/Videl.hpp`
-- `src/core/VideoGlue.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (73%)
-- INFERRED: 19 (27%)
+- EXTRACTED: 53 (74%)
+- INFERRED: 19 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

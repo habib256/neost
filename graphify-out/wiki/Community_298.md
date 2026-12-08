@@ -1,6 +1,6 @@
 # Community 298
 
-> 42 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.syncDsp()** (7 connections) — `src/core/Machine.hpp`
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
 - **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
-- *... and 17 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (33 shared connections)
-- [Community 32](Community_32.md) (7 shared connections)
-- [Community 133](Community_133.md) (6 shared connections)
-- [Community 248](Community_248.md) (6 shared connections)
+- [Community 163](Community_163.md) (32 shared connections)
+- [Community 32](Community_32.md) (8 shared connections)
 - [Community 10](Community_10.md) (5 shared connections)
-- [Community 44](Community_44.md) (5 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 445](Community_445.md) (4 shared connections)
+- [Community 327](Community_327.md) (5 shared connections)
+- [Community 133](Community_133.md) (5 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
 - [Community 289](Community_289.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 632](Community_632.md) (2 shared connections)
 
 ## Source Files
 
@@ -60,7 +60,7 @@
 ## Audit Trail
 
 - EXTRACTED: 135 (57%)
-- INFERRED: 103 (43%)
+- INFERRED: 101 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

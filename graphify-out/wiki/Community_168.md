@@ -1,46 +1,69 @@
 # Community 168
 
-> 20 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **parseRamBytes()** (16 connections) — `src/core/MachineType.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **ramLabel()** (11 connections) — `src/core/MachineType.hpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- **size_t** (10 connections)
+- **.loadTos()** (9 connections) — `src/core/Bus.hpp`
+- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
+- **machineSummary()** (9 connections) — `src/gui/MachineSummary.hpp`
+- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
+- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
+- **Types de machine & mémoire** (8 connections) — `docs/IMPLEMENTED.md`
+- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
+- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
+- **.loadTos()** (6 connections) — `src/core/Machine.hpp`
+- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
+- **parseRamBytesOrZero()** (5 connections) — `src/core/MachineType.hpp`
+- **tosImageBase()** (4 connections) — `src/core/MachineType.hpp`
+- **1. Bus & mémoire (ioMem.c, cpu/memory.c, stMemory.c)** (4 connections) — `docs/HATARI_MAPPING.md`
+- **Blitter** (4 connections) — `docs/IMPLEMENTED.md`
+- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **string** (3 connections)
+- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 214](Community_214.md) (20 shared connections)
+- [Community 175](Community_175.md) (11 shared connections)
+- [Community 18](Community_18.md) (11 shared connections)
+- [Community 550](Community_550.md) (10 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
+- [Community 44](Community_44.md) (6 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 373](Community_373.md) (3 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
+- [Community 503](Community_503.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/acsi_write_destination_logic.cpp`
+- `CHANGELOG.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/TosChoice.cpp`
+- `src/gui/App.cpp`
+- `src/gui/MachineSummary.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 74 (46%)
+- INFERRED: 87 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

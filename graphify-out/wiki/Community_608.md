@@ -1,26 +1,32 @@
 # Community 608
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **count** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
+- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
+- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
+- **path** (2 connections)
+- **string** (2 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 445](Community_445.md) (4 shared connections)
+- [Community 228](Community_228.md) (4 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (54%)
+- INFERRED: 11 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

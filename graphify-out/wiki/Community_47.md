@@ -39,12 +39,12 @@
 - [Community 230](Community_230.md) (7 shared connections)
 - [Community 114](Community_114.md) (5 shared connections)
 - [Community 44](Community_44.md) (3 shared connections)
-- [Community 248](Community_248.md) (3 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
 - [Community 468](Community_468.md) (2 shared connections)
 - [Community 236](Community_236.md) (2 shared connections)
 - [Community 18](Community_18.md) (2 shared connections)
-- [Community 445](Community_445.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
 
 ## Source Files
 

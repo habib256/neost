@@ -1,12 +1,11 @@
 # Community 37
 
-> 83 nodes
+> 74 nodes
 
 ## Key Concepts
 
 - **Blitter** (57 connections) — `src/core/Blitter.hpp`
 - **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
 - **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
 - **.onSlice()** (11 connections) — `src/core/Blitter.hpp`
@@ -29,29 +28,29 @@
 - **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
 - **.runSlice()** (6 connections) — `src/core/Blitter.hpp`
 - **.writeRegisters()** (6 connections) — `src/core/Blitter.hpp`
-- *... and 58 more nodes in this community*
+- **.program()** (6 connections) — `tests/selftest_logic.cpp`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (18 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 248](Community_248.md) (8 shared connections)
-- [Community 653](Community_653.md) (7 shared connections)
-- [Community 44](Community_44.md) (7 shared connections)
+- [Community 6](Community_6.md) (20 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
 - [Community 14](Community_14.md) (7 shared connections)
+- [Community 653](Community_653.md) (6 shared connections)
 - [Community 230](Community_230.md) (6 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
+- [Community 553](Community_553.md) (5 shared connections)
 - [Community 327](Community_327.md) (4 shared connections)
 - [Community 130](Community_130.md) (4 shared connections)
 - [Community 292](Community_292.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 170](Community_170.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Blitter.cpp`
 - `src/core/Blitter.hpp`
@@ -63,8 +62,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 147 (50%)
-- INFERRED: 145 (50%)
+- EXTRACTED: 126 (48%)
+- INFERRED: 137 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

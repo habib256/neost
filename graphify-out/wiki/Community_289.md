@@ -1,12 +1,13 @@
 # Community 289
 
-> 44 nodes
+> 45 nodes
 
 ## Key Concepts
 
 - **runSeed()** (31 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **.core()** (11 connections) — `src/io/Dsp56001.hpp`
 - **measureMips()** (9 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
 - **Dsp56001::Core::ssiIntRun()** (8 connections) — `src/io/Dsp56001.cpp`
 - **Mem** (7 connections) — `tools/dsp_lockstep/snap.hpp`
 - **Diff** (7 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
@@ -28,18 +29,16 @@
 - **.dsp_core_ssi_Receive_SCK()** (3 connections) — `src/io/Dsp56001Core.hpp`
 - **alu_defined()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **hatariRead()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hatariReadMem()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- *... and 19 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
+- [Community 293](Community_293.md) (18 shared connections)
 - [Community 163](Community_163.md) (14 shared connections)
-- [Community 293](Community_293.md) (13 shared connections)
 - [Community 31](Community_31.md) (8 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
 - [Community 77](Community_77.md) (7 shared connections)
-- [Community 445](Community_445.md) (5 shared connections)
 - [Community 32](Community_32.md) (4 shared connections)
-- [Community 133](Community_133.md) (3 shared connections)
 - [Community 298](Community_298.md) (3 shared connections)
 - [Community 97](Community_97.md) (2 shared connections)
 - [Community 437](Community_437.md) (1 shared connections)
@@ -47,6 +46,7 @@
 
 ## Source Files
 
+- `src/core/Crossbar.hpp`
 - `src/io/Dsp56001.cpp`
 - `src/io/Dsp56001.hpp`
 - `src/io/Dsp56001Core.hpp`
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 80 (65%)
-- INFERRED: 43 (35%)
+- EXTRACTED: 82 (64%)
+- INFERRED: 47 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

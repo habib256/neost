@@ -1,6 +1,6 @@
 # Community 214
 
-> 210 nodes
+> 193 nodes
 
 ## Key Concepts
 
@@ -15,45 +15,44 @@
 - **runDueFrames()** (33 connections) — `src/gui/AppLoop.cpp`
 - **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
 - **appLoop()** (27 connections) — `src/gui/AppLoop.cpp`
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
 - **drawStatusBar()** (20 connections) — `src/gui/AppLoop.cpp`
 - **runKioskMenu()** (20 connections) — `src/gui/AppLoop.cpp`
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
 - **.mountedPath()** (18 connections) — `src/io/Fdc.hpp`
 - **string** (18 connections)
 - **drawMenuBar()** (17 connections) — `src/gui/AppLoop.cpp`
-- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
 - **KioskNav** (16 connections) — `src/gui/AppLoop.cpp`
 - **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
 - **machineName()** (16 connections) — `src/core/MachineType.hpp`
 - **resolveData()** (16 connections) — `src/gui/App.cpp`
 - **appShutdown()** (16 connections) — `src/gui/AppLoop.cpp`
-- *... and 185 more nodes in this community*
+- **drawDesktopChrome()** (16 connections) — `src/gui/AppLoop.cpp`
+- **.colorMonitor()** (14 connections) — `src/io/Mfp.hpp`
+- **applyRequests()** (14 connections) — `src/gui/AppLoop.cpp`
+- **consumeConfigRequests()** (13 connections) — `src/gui/AppLoop.cpp`
+- *... and 168 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (92 shared connections)
+- [Community 550](Community_550.md) (81 shared connections)
 - [Community 10](Community_10.md) (31 shared connections)
-- [Community 40](Community_40.md) (29 shared connections)
-- [Community 175](Community_175.md) (29 shared connections)
+- [Community 26](Community_26.md) (27 shared connections)
 - [Community 87](Community_87.md) (27 shared connections)
-- [Community 44](Community_44.md) (23 shared connections)
-- [Community 1](Community_1.md) (21 shared connections)
-- [Community 48](Community_48.md) (21 shared connections)
-- [Community 93](Community_93.md) (17 shared connections)
-- [Community 18](Community_18.md) (17 shared connections)
-- [Community 26](Community_26.md) (16 shared connections)
-- [Community 373](Community_373.md) (16 shared connections)
+- [Community 93](Community_93.md) (22 shared connections)
+- [Community 373](Community_373.md) (21 shared connections)
+- [Community 168](Community_168.md) (20 shared connections)
+- [Community 40](Community_40.md) (19 shared connections)
+- [Community 101](Community_101.md) (18 shared connections)
+- [Community 48](Community_48.md) (18 shared connections)
+- [Community 44](Community_44.md) (18 shared connections)
+- [Community 172](Community_172.md) (17 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
 - `docs/IMPLEMENTED.md`
 - `extern/moira/Moira/FPU/FpuEnv.h`
-- `src/android/main_android.cpp`
 - `src/audio/Audio.hpp`
+- `src/audio/DriveSound.hpp`
 - `src/audio/MidiOutHost.cpp`
 - `src/audio/MidiOutHost.hpp`
 - `src/core/Bus.hpp`
@@ -64,15 +63,16 @@
 - `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
-- `src/gui/AppConfig.hpp`
 - `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/ConfigWindow.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/JoyMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 496 (42%)
-- INFERRED: 672 (58%)
+- EXTRACTED: 463 (43%)
+- INFERRED: 608 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

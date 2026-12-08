@@ -1,47 +1,60 @@
 # Community 242
 
-> 14 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
-- **.peek16()** (7 connections) — `src/core/Bus.hpp`
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **time_t** (3 connections)
-- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
-- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
+- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
+- **.setMonitorButton()** (6 connections) — `src/io/Mfp.hpp`
+- **.setRs232Ri()** (6 connections) — `src/io/Mfp.hpp`
+- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
+- **.onPortA()** (5 connections) — `src/io/PortDevices.hpp`
+- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
+- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
+- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
+- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **Mfp** (3 connections)
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **size_t** (2 connections)
+- **Mfp** (1 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 128](Community_128.md) (10 shared connections)
-- [Community 17](Community_17.md) (9 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 319](Community_319.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 6](Community_6.md) (13 shared connections)
+- [Community 93](Community_93.md) (9 shared connections)
+- [Community 327](Community_327.md) (7 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `src/core/DmaSound.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/PortDevices.hpp`
+- `src/net/HayesModem.cpp`
+- `tests/mfp_gpip_composite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (66%)
-- INFERRED: 15 (34%)
+- EXTRACTED: 39 (56%)
+- INFERRED: 31 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

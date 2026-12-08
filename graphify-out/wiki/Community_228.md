@@ -25,10 +25,10 @@
 
 - [Community 550](Community_550.md) (6 shared connections)
 - [Community 376](Community_376.md) (5 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
-- [Community 445](Community_445.md) (3 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
+- [Community 608](Community_608.md) (4 shared connections)
+- [Community 445](Community_445.md) (4 shared connections)
 - [Community 70](Community_70.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
