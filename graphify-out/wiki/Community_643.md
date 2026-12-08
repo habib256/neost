@@ -1,26 +1,26 @@
 # Community 643
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.traceClockNow()** (2 connections) — `src/core/Cpu68k.hpp`
-- **Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)** (2 connections) — `CHANGELOG.md`
+- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Cpu68k.hpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

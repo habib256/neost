@@ -1,47 +1,59 @@
 # Community 123
 
-> 21 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **testPacing()** (16 connections) — `tests/selftest_logic.cpp`
+- **AudioPacer** (14 connections) — `src/core/Pacing.hpp`
+- **FramePacer** (10 connections) — `src/core/Pacing.hpp`
+- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
+- **.resync()** (6 connections) — `src/core/Pacing.hpp`
+- **.runDue()** (6 connections) — `src/core/Pacing.hpp`
+- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
+- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
+- **.due()** (5 connections) — `src/core/Pacing.hpp`
+- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
+- **.advance()** (3 connections) — `src/core/Pacing.hpp`
+- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
+- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
+- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
+- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- **.carry()** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
+- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
+- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
+- **nextMs_** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 553](Community_553.md) (5 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 125](Community_125.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 43 (65%)
+- INFERRED: 23 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

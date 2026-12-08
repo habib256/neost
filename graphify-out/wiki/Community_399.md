@@ -1,41 +1,33 @@
 # Community 399
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
-- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
-- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
-- **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
-- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
-- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **Shifter** (1 connections)
+- **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
+- **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
+- **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
+- **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
+- **vector** (2 connections)
+- **string** (1 connections)
+- **snd_seq_t** (1 connections)
+- **client** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **ep** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **port** (1 connections) — `src/audio/MidiAlsa.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (9 shared connections)
-- [Community 314](Community_314.md) (8 shared connections)
-- [Community 503](Community_503.md) (4 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 300](Community_300.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.cpp`
-- `src/core/Shifter.hpp`
+- `src/audio/MidiAlsa.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (61%)
-- INFERRED: 17 (39%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

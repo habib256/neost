@@ -1,58 +1,52 @@
 # Community 168
 
-> 28 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
-- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sciFramingError()** (4 connections) — `src/io/Ikbd.cpp`
-- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::chaosRead()** (3 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
-- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::transbeauce2Read()** (3 connections) — `src/io/Ikbd.cpp`
-- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
-- **joyProbe_** (3 connections) — `src/io/Ikbd.hpp`
-- *... and 3 more nodes in this community*
+- **Rig** (26 connections) — `tests/fdc_live_media_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_live_media_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_live_media_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **live** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (26 shared connections)
-- [Community 136](Community_136.md) (23 shared connections)
-- [Community 13](Community_13.md) (10 shared connections)
-- [Community 327](Community_327.md) (8 shared connections)
-- [Community 359](Community_359.md) (5 shared connections)
-- [Community 409](Community_409.md) (4 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
+- [Community 627](Community_627.md) (5 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (72%)
-- INFERRED: 36 (28%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

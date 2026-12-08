@@ -1,10 +1,9 @@
 # Community 180
 
-> 62 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
 - **Fpu.cpp** (36 connections) — `src/io/Fpu.cpp`
 - **.command()** (17 connections) — `src/io/Fpu.hpp`
 - **Ext** (14 connections) — `src/io/Fpu.hpp`
@@ -29,22 +28,23 @@
 - **.toE()** (5 connections) — `src/io/Fpu.hpp`
 - **.condition()** (4 connections) — `src/io/Fpu.hpp`
 - **.fmtLen()** (4 connections) — `src/io/Fpu.hpp`
-- *... and 37 more nodes in this community*
+- **.toF()** (4 connections) — `src/io/Fpu.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
+- [Community 178](Community_178.md) (27 shared connections)
 - [Community 15](Community_15.md) (5 shared connections)
-- [Community 442](Community_442.md) (4 shared connections)
-- [Community 447](Community_447.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
 - [Community 510](Community_510.md) (3 shared connections)
-- [Community 296](Community_296.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 447](Community_447.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 542](Community_542.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 124 (69%)
-- INFERRED: 57 (31%)
+- EXTRACTED: 97 (65%)
+- INFERRED: 52 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,36 +4,37 @@
 
 ## Key Concepts
 
-- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
-- **main()** (6 connections) — `tools/run_bus030_bench.py`
-- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
-- **bus030_prg()** (4 connections) — `tools/run_bus030_bench.py`
-- **prg()** (4 connections) — `tools/run_bus030_bench.py`
-- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
-- **run()** (3 connections) — `tools/run_bus030_bench.py`
-- **w()** (3 connections) — `tools/run_bus030_bench.py`
-- **machines()** (2 connections) — `tools/run_bus030_bench.py`
-- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
-- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
-- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
-- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
+- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
+- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
+- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_bus030_bench.py`
+- `tests/scc_mie_ius_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

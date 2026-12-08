@@ -4,40 +4,42 @@
 
 ## Key Concepts
 
-- **import_atari_legend.py** (16 connections) — `tools/import_atari_legend.py`
-- **import_demozoo.py** (10 connections) — `tools/import_demozoo.py`
-- **main()** (7 connections) — `tools/import_atari_legend.py`
-- **csv** (7 connections)
-- **gzip** (6 connections)
-- **make_catalogue()** (5 connections) — `tools/import_atari_legend.py`
-- **read_export()** (5 connections) — `tools/import_atari_legend.py`
-- **recognise()** (4 connections) — `tools/import_atari_legend.py`
-- **main()** (4 connections) — `tools/import_demozoo.py`
-- **read_export()** (4 connections) — `tools/import_demozoo.py`
-- **game_label()** (3 connections) — `tools/import_atari_legend.py`
-- **label()** (3 connections) — `tools/import_atari_legend.py`
-- **decode()** (3 connections) — `tools/import_demozoo.py`
-- **add()** (1 connections) — `tools/import_atari_legend.py`
-- **Reconnaît les disquettes locales dans un export public Atari Legend (CC BY-NC-…** (1 connections) — `tools/import_atari_legend.py`
-- **Extrait le catalogue ST/E de l'export PostgreSQL public de Demozoo.** (1 connections) — `tools/import_demozoo.py`
+- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (12 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 446](Community_446.md) (2 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 299](Community_299.md) (2 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/import_atari_legend.py`
-- `tools/import_demozoo.py`
+- `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (75%)
+- INFERRED: 8 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

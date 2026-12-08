@@ -1,6 +1,6 @@
 # Community 149
 
-> 74 nodes
+> 75 nodes
 
 ## Key Concepts
 
@@ -29,15 +29,17 @@
 - **main()** (5 connections) — `tools/compare_screenshot.py`
 - **_read_png()** (5 connections) — `tools/compare_screenshot.py`
 - **UnsupportedPng** (4 connections) — `tools/compare_screenshot.py`
-- *... and 49 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
 - [Community 20](Community_20.md) (18 shared connections)
-- [Community 26](Community_26.md) (10 shared connections)
 - [Community 3](Community_3.md) (7 shared connections)
+- [Community 226](Community_226.md) (4 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
 - [Community 299](Community_299.md) (3 shared connections)
-- [Community 186](Community_186.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
 - [Community 23](Community_23.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
@@ -52,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 187 (99%)
+- EXTRACTED: 188 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

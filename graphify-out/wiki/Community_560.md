@@ -1,27 +1,34 @@
 # Community 560
 
-> 2 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.setDmaFixture()** (3 connections) — `src/io/Fdc.hpp`
-- **LE MEGASTE AU BANC FIELD SERVICE — suite Q 12/12, l'objectif de tête du TODO est ATTEINT (2026-08-27)** (2 connections) — `CHANGELOG.md`
+- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.vbl()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
+- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
+- `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 9 (64%)
+- INFERRED: 5 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

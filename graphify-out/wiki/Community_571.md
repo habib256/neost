@@ -1,25 +1,30 @@
 # Community 571
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
+- **cmap_codepoints()** (5 connections) — `tools/check_icon_glyphs.py`
+- **icon_macros()** (4 connections) — `tools/check_icon_glyphs.py`
+- **main()** (3 connections) — `tools/check_icon_glyphs.py`
+- **Path** (1 connections)
+- **Codepoints couverts par la table cmap (format 4) d'un .ttf.** (1 connections) — `tools/check_icon_glyphs.py`
+- **ICON_FA_* → codepoint, décodé depuis les octets UTF-8 littéraux.** (1 connections) — `tools/check_icon_glyphs.py`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_capacity_limit_logic.cpp`
+- `tools/check_icon_glyphs.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

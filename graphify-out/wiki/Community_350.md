@@ -1,41 +1,49 @@
 # Community 350
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (15 connections) — `tests/ikbd_pause_logic.cpp`
-- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.due()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_pause_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_pause_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_pause_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_pause_logic.cpp`
+- **.videl()** (21 connections) — `src/core/Bus.hpp`
+- **.serializeVidelFrame()** (16 connections) — `src/core/Shifter.hpp`
+- **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
+- **Shifter::videlFrameShown()** (8 connections) — `src/core/Shifter.cpp`
+- **.pictureHeight()** (5 connections) — `src/core/Videl.hpp`
+- **.hasPicture()** (4 connections) — `src/core/Videl.hpp`
+- **.rdVidel()** (3 connections) — `src/core/Bus.hpp`
+- **.wrVidel()** (3 connections) — `src/core/Bus.hpp`
+- **.blankVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
+- **.falconMonitorType()** (2 connections) — `src/core/Bus.hpp`
+- **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
+- **Videl** (2 connections)
+- **StateArchive** (2 connections)
 
 ## Relationships
 
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 155](Community_155.md) (11 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 162](Community_162.md) (4 shared connections)
+- [Community 542](Community_542.md) (3 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_pause_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (76%)
-- INFERRED: 5 (24%)
+- EXTRACTED: 23 (35%)
+- INFERRED: 42 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

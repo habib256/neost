@@ -1,35 +1,35 @@
 # Community 333
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
-- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
-- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
-- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
-- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
-- **None** (1 connections) — `src/io/PortDevices.hpp`
-- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
-- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
-- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
-- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
-- **Urc** (1 connections) — `src/io/PortDevices.hpp`
+- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
+- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **string** (3 connections)
+- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **size_t** (2 connections)
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 93](Community_93.md) (2 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

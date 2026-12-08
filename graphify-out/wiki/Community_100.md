@@ -1,65 +1,56 @@
 # Community 100
 
-> 28 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **App::toggleFullscreen()** (7 connections) — `src/gui/App.cpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **GLFWwindow** (7 connections)
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- **hostWindowFocused()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- **loadTexture()** (3 connections) — `src/gui/KeyboardWindow.cpp`
-- **Machine** (3 connections)
-- **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- **sendKey()** (2 connections) — `src/gui/InputCallbacks.cpp`
-- *... and 3 more nodes in this community*
+- **Mt32Synth** (41 connections) — `src/audio/Mt32Synth.hpp`
+- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
+- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
+- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
+- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::available()** (4 connections) — `src/audio/Mt32Synth.cpp`
+- **.lastError()** (4 connections) — `src/audio/Mt32Synth.hpp`
+- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
+- **.byteAt()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **.model()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **string** (3 connections)
+- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::clearEvents()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::panic()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **dataBytesFor()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **ROMImage** (2 connections)
+- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (15 shared connections)
-- [Community 550](Community_550.md) (13 shared connections)
-- [Community 503](Community_503.md) (4 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 622](Community_622.md) (3 shared connections)
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 216](Community_216.md) (3 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
+- [Community 214](Community_214.md) (7 shared connections)
+- [Community 62](Community_62.md) (6 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/util/DesktopPointer.hpp`
+- `src/audio/Mt32Synth.cpp`
+- `src/audio/Mt32Synth.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (49%)
-- INFERRED: 64 (51%)
+- EXTRACTED: 82 (87%)
+- INFERRED: 12 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

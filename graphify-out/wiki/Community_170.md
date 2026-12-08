@@ -1,10 +1,11 @@
 # Community 170
 
-> 46 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **Source** (52 connections) — `src/core/Scheduler.hpp`
+- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
 - **ACSI_IRQ** (1 connections) — `src/core/Scheduler.hpp`
 - **BLITTER** (1 connections) — `src/core/Scheduler.hpp`
 - **DMASND** (1 connections) — `src/core/Scheduler.hpp`
@@ -28,8 +29,7 @@
 - **SCC_RX_A** (1 connections) — `src/core/Scheduler.hpp`
 - **SCC_RX_B** (1 connections) — `src/core/Scheduler.hpp`
 - **SCC_TX_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_TX_B** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 21 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
@@ -44,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (100%)
+- EXTRACTED: 53 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

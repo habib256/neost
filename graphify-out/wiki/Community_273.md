@@ -1,45 +1,37 @@
 # Community 273
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
-- **compile()** (4 connections) — `src/android/main_android.cpp`
-- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
-- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
-- **initGl()** (3 connections) — `src/android/main_android.cpp`
-- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
-- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
-- **displaySize()** (2 connections) — `src/android/main_android.cpp`
-- **SDL_Keysym** (1 connections)
-- **SDL_Scancode** (1 connections)
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
-- **Uint8** (1 connections)
-- **imgui_impl_opengl3** (1 connections)
-- **imgui_impl_sdl2** (1 connections)
-- **sdl** (1 connections)
-- **sdl_opengles2** (1 connections)
+- **Reader** (17 connections) — `src/io/CompDisks.cpp`
+- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
+- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
+- **.str()** (6 connections) — `src/io/CompDisks.cpp`
+- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
+- **.take()** (4 connections) — `src/io/CompDisks.cpp`
+- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
+- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
+- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
+- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
+- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
+- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
+- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
+- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
+- **size_t** (1 connections)
+- **i_** (1 connections) — `src/io/CompDisks.cpp`
 
 ## Relationships
 
-- [Community 503](Community_503.md) (25 shared connections)
-- [Community 550](Community_550.md) (11 shared connections)
-- [Community 553](Community_553.md) (5 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 193](Community_193.md) (11 shared connections)
 
 ## Source Files
 
-- `src/android/main_android.cpp`
+- `src/io/CompDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (100%)
+- EXTRACTED: 40 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

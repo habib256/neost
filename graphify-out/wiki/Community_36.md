@@ -1,64 +1,56 @@
 # Community 36
 
-> 51 nodes
+> 63 nodes
 
 ## Key Concepts
 
-- **MidiRing** (40 connections) — `src/net/MidiRing.hpp`
-- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **.setMidiSinkTimed()** (7 connections) — `src/io/MidiAcia.hpp`
-- **.ingest()** (6 connections) — `src/net/MidiRing.hpp`
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.encode()** (5 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
-- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **.open()** (3 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
-- **Sorties MIDI hôte : synthé GM, port CoreMIDI, Roland MT-32/CM-32L (Munt) — livraison sans gigue (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
-- **vector** (1 connections)
-- **deque** (1 connections)
-- **string** (1 connections)
-- *... and 26 more nodes in this community*
+- **MeasurementCases** (30 connections) — `tools/check_compare_titles.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
+- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
+- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (5 connections) — `tools/midi_compare.py`
+- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
+- **short_name()** (5 connections) — `tools/midi_simplify.py`
+- **.run_manifest()** (4 connections) — `tools/check_compare_titles.py`
+- **.simplify_cli()** (4 connections) — `tools/check_compare_titles.py`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 47](Community_47.md) (9 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 25](Community_25.md) (5 shared connections)
-- [Community 71](Community_71.md) (4 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 26](Community_26.md) (9 shared connections)
+- [Community 226](Community_226.md) (6 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 149](Community_149.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 299](Community_299.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/gui/App.cpp`
-- `src/io/MidiAcia.hpp`
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (73%)
-- INFERRED: 26 (27%)
+- EXTRACTED: 153 (96%)
+- INFERRED: 6 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

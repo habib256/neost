@@ -1,12 +1,13 @@
 # Community 173
 
-> 44 nodes
+> 45 nodes
 
 ## Key Concepts
 
 - **DockLayout.cpp** (15 connections) — `src/gui/DockLayout.cpp`
 - **ImGuiProbe.cpp** (15 connections) — `src/gui/ImGuiProbe.cpp`
 - **Item** (12 connections) — `src/gui/ImGuiProbe.hpp`
+- **cstdarg** (9 connections)
 - **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
 - **ImGuiProbe.hpp** (6 connections) — `src/gui/ImGuiProbe.hpp`
 - **imgui_internal** (6 connections)
@@ -28,19 +29,22 @@
 - **items()** (3 connections) — `src/gui/ImGuiProbe.cpp`
 - **onNewFrame()** (3 connections) — `src/gui/ImGuiProbe.cpp`
 - **visibleLabel()** (3 connections) — `src/gui/ImGuiProbe.cpp`
-- **ImGuiID** (3 connections)
-- *... and 19 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (9 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 293](Community_293.md) (5 shared connections)
 - [Community 553](Community_553.md) (4 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)
 - [Community 216](Community_216.md) (2 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 622](Community_622.md) (1 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 81 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 89 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

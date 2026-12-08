@@ -1,6 +1,6 @@
 # Community 17
 
-> 115 nodes
+> 116 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **.reg()** (5 connections) — `src/io/GemdosHd.hpp`
 - **function** (5 connections)
 - **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::partitionCount()** (3 connections) — `src/io/GemdosHd.cpp`
 - **.setAutoStartFilter()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setClockProvider()** (3 connections) — `src/io/GemdosHd.hpp`
@@ -28,23 +29,22 @@
 - **.clampToSandbox()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.clampToSandboxUnchecked()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.clearAutoStart()** (1 connections) — `src/io/GemdosHd.hpp`
-- **.createHostFileName()** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 90 more nodes in this community*
+- *... and 91 more nodes in this community*
 
 ## Relationships
 
-- [Community 111](Community_111.md) (46 shared connections)
-- [Community 104](Community_104.md) (16 shared connections)
+- [Community 111](Community_111.md) (48 shared connections)
+- [Community 104](Community_104.md) (15 shared connections)
 - [Community 400](Community_400.md) (8 shared connections)
 - [Community 160](Community_160.md) (7 shared connections)
 - [Community 212](Community_212.md) (7 shared connections)
 - [Community 230](Community_230.md) (6 shared connections)
 - [Community 550](Community_550.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 622](Community_622.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 296](Community_296.md) (2 shared connections)
+- [Community 649](Community_649.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 545](Community_545.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 219 (93%)
+- EXTRACTED: 221 (93%)
 - INFERRED: 16 (7%)
 - AMBIGUOUS: 0 (0%)
 

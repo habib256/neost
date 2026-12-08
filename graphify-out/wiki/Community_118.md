@@ -1,23 +1,20 @@
 # Community 118
 
-> 38 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **render_shaders.py** (25 connections) — `tools/render_shaders.py`
 - **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
 - **main()** (11 connections) — `tools/render_shaders.py`
-- **expand()** (8 connections) — `tools/slang_to_glsl.py`
 - **generate()** (7 connections) — `tools/slang_to_glsl.py`
 - **Pass** (6 connections) — `tools/slang_to_glsl.py`
 - **read_preset()** (6 connections) — `tools/render_shaders.py`
 - **render_glsl()** (6 connections) — `tools/render_shaders.py`
-- **slang_program()** (6 connections) — `tools/render_shaders.py`
 - **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
 - **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
 - **render_slang()** (5 connections) — `tools/render_shaders.py`
 - **translate_preset()** (5 connections) — `tools/slang_to_glsl.py`
-- **parameter_defaults()** (4 connections) — `tools/render_shaders.py`
 - **pass_sizes()** (4 connections) — `tools/render_shaders.py`
 - **glsl_program()** (3 connections) — `tools/render_shaders.py`
 - **set_uniform()** (3 connections) — `tools/render_shaders.py`
@@ -29,14 +26,17 @@
 - **next_pow2()** (2 connections) — `tools/render_shaders.py`
 - **preset_paths()** (2 connections) — `tools/render_shaders.py`
 - **pot_tex()** (2 connections) — `tools/render_shaders.py`
-- *... and 13 more nodes in this community*
+- **.__init__()** (2 connections) — `tools/slang_to_glsl.py`
+- **dim()** (1 connections) — `tools/render_shaders.py`
+- **.check_vertex()** (1 connections) — `tools/slang_to_glsl.py`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (20 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
+- [Community 20](Community_20.md) (22 shared connections)
+- [Community 226](Community_226.md) (4 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
 
 ## Source Files
@@ -46,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 94 (99%)
+- EXTRACTED: 86 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

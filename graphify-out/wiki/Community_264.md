@@ -1,6 +1,6 @@
 # Community 264
 
-> 64 nodes
+> 63 nodes
 
 ## Key Concepts
 
@@ -11,9 +11,7 @@
 - **.flags()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.collectFlags()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
 - **.toInt64Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.toInt64()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **FpuEnv::acos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **FpuEnv::asin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **FpuEnv::atan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **FpuEnv::atanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
@@ -29,18 +27,18 @@
 - **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **FpuEnv::sin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- *... and 39 more nodes in this community*
+- **FpuEnv::sincos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **FpuEnv::sinh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 202](Community_202.md) (62 shared connections)
-- [Community 63](Community_63.md) (59 shared connections)
-- [Community 139](Community_139.md) (28 shared connections)
-- [Community 98](Community_98.md) (17 shared connections)
+- [Community 202](Community_202.md) (61 shared connections)
+- [Community 63](Community_63.md) (58 shared connections)
+- [Community 139](Community_139.md) (34 shared connections)
+- [Community 98](Community_98.md) (12 shared connections)
+- [Community 97](Community_97.md) (4 shared connections)
 - [Community 284](Community_284.md) (3 shared connections)
-- [Community 228](Community_228.md) (2 shared connections)
-- [Community 192](Community_192.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
 - [Community 4](Community_4.md) (2 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
 
@@ -54,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 209 (84%)
-- INFERRED: 40 (16%)
+- EXTRACTED: 206 (84%)
+- INFERRED: 38 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---
