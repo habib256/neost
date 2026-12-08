@@ -1,53 +1,59 @@
 # Community 193
 
-> 20 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
-- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onTxEmpty()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::scheduleCpuTx()** (5 connections) — `src/io/Ikbd.cpp`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.warmReset()** (4 connections) — `src/io/MidiAcia.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
-- **.resetHw()** (3 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
+- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
+- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
+- **.epoch()** (8 connections) — `src/core/HeatMap.hpp`
+- **heatJump()** (8 connections) — `src/gui/HeatMapCanvas.cpp`
+- **HeatWindow** (7 connections)
+- **heatHere()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **heatZoomTo()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **labelBox()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **heatFreeTextures()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
+- **heatGoSpot()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **uploadTexture()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
+- **HeatMap** (2 connections)
+- **ImVec2** (2 connections)
+- **vector** (1 connections)
+- **App** (1 connections)
+- **GLuint** (1 connections)
+- **ImU32** (1 connections)
+- **Layout** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 36](Community_36.md) (19 shared connections)
-- [Community 7](Community_7.md) (15 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 627](Community_627.md) (4 shared connections)
-- [Community 25](Community_25.md) (4 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 121](Community_121.md) (14 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 362](Community_362.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
+- [Community 633](Community_633.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/MidiAcia.hpp`
+- `src/core/HeatMap.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (54%)
-- INFERRED: 36 (46%)
+- EXTRACTED: 64 (70%)
+- INFERRED: 27 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

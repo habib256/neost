@@ -1,28 +1,31 @@
 # Community 620
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
-- **colour** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **index** (1 connections) — `src/core/Shifter.hpp`
-- **pc** (1 connections) — `src/core/Shifter.hpp`
+- **ikbd_irq_timing_logic.cpp** (7 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **testIkbdIrqTiming()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **main()** (2 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

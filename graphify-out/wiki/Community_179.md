@@ -1,19 +1,18 @@
 # Community 179
 
-> 19 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **Falcon030 expérimental** (16 connections) — `docs/FALCON_BRINGUP.md`
 - **testFalconHostBusCycles()** (13 connections) — `tests/dsp56001_logic.cpp`
-- **.falconBusControl()** (4 connections) — `src/core/Bus.hpp`
 - **Cycles de bus du 68030** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **Falcon à 68040, générique, expérimental** (4 connections) — `docs/FALCON_BRINGUP.md`
-- **Blitter::accessCycles()** (3 connections) — `src/core/Blitter.cpp`
-- **Port hôte vu du 68030** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030** (2 connections) — `CHANGELOG.md`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Ce que montre le banc (2026-12-05)** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Critères de clôture du profil expérimental** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Disque IDE** (1 connections) — `docs/FALCON_BRINGUP.md`
@@ -26,30 +25,29 @@
 
 ## Relationships
 
-- [Community 296](Community_296.md) (3 shared connections)
 - [Community 163](Community_163.md) (3 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
 - [Community 627](Community_627.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
 - [Community 230](Community_230.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 622](Community_622.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
-- `src/core/Blitter.cpp`
-- `src/core/Bus.hpp`
 - `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (64%)
-- INFERRED: 16 (36%)
+- EXTRACTED: 25 (64%)
+- INFERRED: 14 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

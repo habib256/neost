@@ -1,34 +1,46 @@
 # Community 508
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Checksummer** (6 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Moira::checksum()** (4 connections) — `extern/moira/Moira/Moira.cpp`
-- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.checksum()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **value** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
+- **string** (10 connections)
+- **.metaOf()** (7 connections) — `src/io/GemdosContent.hpp`
+- **.saw()** (5 connections) — `src/io/GemdosContent.hpp`
+- **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
+- **.firstNotice()** (4 connections) — `src/io/GemdosContent.hpp`
+- **.seen()** (4 connections) — `src/io/GemdosContent.hpp`
+- **GemdosContent::GuestEdit::GuestEdit()** (4 connections) — `src/io/GemdosContent.cpp`
+- **file** (4 connections) — `src/io/CdImage.hpp`
+- **.replaced()** (3 connections) — `src/io/GemdosContent.hpp`
+- **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
+- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
 
 ## Relationships
 
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 153](Community_153.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
+- [Community 360](Community_360.md) (11 shared connections)
+- [Community 399](Community_399.md) (8 shared connections)
+- [Community 430](Community_430.md) (3 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.cpp`
-- `extern/moira/Moira/MoiraSerialization.h`
+- `src/io/CdImage.hpp`
+- `src/io/GemdosContent.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 43 (83%)
+- INFERRED: 9 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

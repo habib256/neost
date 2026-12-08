@@ -1,36 +1,29 @@
 # Community 604
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
-- **string** (3 connections)
-- **string** (2 connections)
-- **2026-11-18 — Web : save-states, TOS déposé, capture d'écran** (2 connections) — `CHANGELOG.md`
+- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
+- **CPpmd7_Context_Ref** (1 connections)
+- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
+- **UInt16** (1 connections)
 
 ## Relationships
 
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
+- `extern/lzma/Ppmd7.h`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (60%)
-- INFERRED: 8 (40%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -34,8 +34,9 @@
 ## Relationships
 
 - [Community 85](Community_85.md) (9 shared connections)
-- [Community 627](Community_627.md) (4 shared connections)
-- [Community 482](Community_482.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
 
 ## Source Files
 

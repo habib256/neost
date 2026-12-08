@@ -1,39 +1,35 @@
 # Community 504
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **cassert** (7 connections)
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 482](Community_482.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
+- [Community 332](Community_332.md) (7 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_writetrack_test.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

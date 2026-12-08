@@ -1,60 +1,71 @@
 # Community 633
 
-> 28 nodes
+> 82 nodes
 
 ## Key Concepts
 
+- **main()** (98 connections) — `src/headless/main_headless.cpp`
+- **Rewind** (34 connections) — `src/core/Rewind.hpp`
 - **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **.blocker()** (15 connections) — `src/core/Rewind.hpp`
+- **.onFrame()** (15 connections) — `src/core/Rewind.hpp`
+- **.stepBack()** (15 connections) — `src/core/Rewind.hpp`
+- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
+- **Snap** (8 connections) — `src/core/Rewind.hpp`
+- **.setEnabled()** (7 connections) — `src/core/Rewind.hpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **.active()** (7 connections) — `src/io/GemdosHd.hpp`
 - **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
 - **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
 - **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
 - **.close()** (4 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.close()** (2 connections) — `src/core/Tracer.hpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
-- **Tracer** (2 connections)
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- *... and 3 more nodes in this community*
+- **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
+- [Community 550](Community_550.md) (19 shared connections)
+- [Community 214](Community_214.md) (16 shared connections)
+- [Community 10](Community_10.md) (14 shared connections)
+- [Community 87](Community_87.md) (13 shared connections)
+- [Community 93](Community_93.md) (7 shared connections)
+- [Community 622](Community_622.md) (6 shared connections)
 - [Community 128](Community_128.md) (6 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 503](Community_503.md) (5 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 220](Community_220.md) (5 shared connections)
+- [Community 587](Community_587.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Cpu68k.hpp`
+- `docs/TT_BRINGUP.md`
+- `src/audio/MidiInHost.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Rewind.cpp`
+- `src/core/Rewind.hpp`
 - `src/core/Tracer.cpp`
 - `src/core/Tracer.hpp`
-- `src/headless/Observe.hpp`
+- `src/gui/App.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (76%)
-- INFERRED: 13 (24%)
+- EXTRACTED: 158 (55%)
+- INFERRED: 130 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

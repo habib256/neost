@@ -1,61 +1,59 @@
 # Community 10
 
-> 288 nodes
+> 271 nodes
 
 ## Key Concepts
 
-- **Machine** (364 connections) — `src/core/Machine.hpp`
+- **Machine** (360 connections) — `src/core/Machine.hpp`
 - **Machine.cpp** (106 connections) — `src/core/Machine.cpp`
-- **.serializeState()** (69 connections) — `src/core/Machine.hpp`
-- **.reconfigure()** (54 connections) — `src/core/Machine.hpp`
-- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
+- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
 - **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
-- **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
-- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
 - **.loadStateBody_()** (21 connections) — `src/core/Machine.hpp`
 - **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
-- **.saveState()** (21 connections) — `src/core/Machine.hpp`
 - **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
-- **.loadState()** (19 connections) — `src/core/Machine.hpp`
 - **.parkedInInstruction()** (18 connections) — `src/core/Machine.hpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
+- **.saveState()** (17 connections) — `src/core/Machine.hpp`
+- **.loadState()** (16 connections) — `src/core/Machine.hpp`
+- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
 - **size_t** (16 connections)
-- **.adjustMachineForTos()** (15 connections) — `src/core/Machine.hpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
+- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
+- **main()** (14 connections) — `src/web/main_web.cpp`
 - **.appendState_()** (12 connections) — `src/core/Machine.hpp`
-- **.resolveQuartz()** (12 connections) — `src/core/Machine.hpp`
-- **.falconNvram()** (12 connections) — `src/core/Bus.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **.setClocks()** (11 connections) — `src/core/Machine.hpp`
-- **.falcon040()** (11 connections) — `src/core/Bus.hpp`
-- *... and 263 more nodes in this community*
+- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
+- **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
+- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
+- **.setClocks()** (10 connections) — `src/core/Machine.hpp`
+- **.switchTos()** (10 connections) — `src/core/Machine.hpp`
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
+- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
+- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
+- **.stateWithMediaConfig()** (9 connections) — `src/core/Machine.hpp`
+- *... and 246 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (57 shared connections)
-- [Community 214](Community_214.md) (41 shared connections)
-- [Community 54](Community_54.md) (25 shared connections)
-- [Community 61](Community_61.md) (24 shared connections)
-- [Community 622](Community_622.md) (24 shared connections)
-- [Community 87](Community_87.md) (23 shared connections)
-- [Community 496](Community_496.md) (20 shared connections)
-- [Community 653](Community_653.md) (18 shared connections)
-- [Community 8](Community_8.md) (18 shared connections)
-- [Community 94](Community_94.md) (17 shared connections)
-- [Community 438](Community_438.md) (16 shared connections)
-- [Community 587](Community_587.md) (16 shared connections)
+- [Community 292](Community_292.md) (63 shared connections)
+- [Community 6](Community_6.md) (35 shared connections)
+- [Community 622](Community_622.md) (30 shared connections)
+- [Community 87](Community_87.md) (29 shared connections)
+- [Community 54](Community_54.md) (19 shared connections)
+- [Community 214](Community_214.md) (17 shared connections)
+- [Community 633](Community_633.md) (14 shared connections)
+- [Community 627](Community_627.md) (14 shared connections)
+- [Community 496](Community_496.md) (14 shared connections)
+- [Community 230](Community_230.md) (14 shared connections)
+- [Community 189](Community_189.md) (13 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
 - `docs/TT_BRINGUP.md`
-- `src/android/main_android.cpp`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
 - `src/core/DmaSound.hpp`
 - `src/core/EmuFiber.cpp`
 - `src/core/EmuFiber.hpp`
@@ -65,14 +63,16 @@
 - `src/core/Shifter.hpp`
 - `src/core/StateArchive.hpp`
 - `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/headless/TtLan.cpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 681 (58%)
-- INFERRED: 492 (42%)
+- EXTRACTED: 644 (64%)
+- INFERRED: 358 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

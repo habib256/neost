@@ -1,54 +1,47 @@
 # Community 235
 
-> 19 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **.ok()** (32 connections) — `src/core/StateArchive.hpp`
-- **testSsiErrors()** (24 connections) — `tests/dsp56001_logic.cpp`
-- **.peek()** (23 connections) — `src/io/Dsp56001.hpp`
-- **testSsiPccAndClock()** (22 connections) — `tests/dsp56001_logic.cpp`
-- **testSciTransfer()** (16 connections) — `tests/dsp56001_logic.cpp`
-- **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
-- **testHostileStates()** (15 connections) — `tests/dsp56001_logic.cpp`
-- **.serialize()** (11 connections) — `src/io/Dsp56001.hpp`
-- **.consumed()** (10 connections) — `src/core/StateArchive.hpp`
-- **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
-- **.ssiTxFrameSync()** (7 connections) — `src/io/Dsp56001.hpp`
-- **Space** (6 connections) — `src/io/Dsp56001.hpp`
-- **.ssiReceive()** (6 connections) — `src/io/Dsp56001.hpp`
-- **.ssiRxFrameSync()** (6 connections) — `src/io/Dsp56001.hpp`
-- **movepReg()** (6 connections) — `tests/dsp56001_logic.cpp`
-- **StateArchive** (1 connections)
-- **P** (1 connections) — `src/io/Dsp56001.hpp`
-- **X** (1 connections) — `src/io/Dsp56001.hpp`
-- **Y** (1 connections) — `src/io/Dsp56001.hpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- **Machine** (2 connections)
+- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
+- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
+- **b** (1 connections) — `tests/heatmap_logic.cpp`
+- **base** (1 connections) — `tests/heatmap_logic.cpp`
+- **bytes** (1 connections) — `tests/heatmap_logic.cpp`
+- **end** (1 connections) — `tests/heatmap_logic.cpp`
+- **fault** (1 connections) — `tests/heatmap_logic.cpp`
+- **handler** (1 connections) — `tests/heatmap_logic.cpp`
+- **loadPc** (1 connections) — `tests/heatmap_logic.cpp`
+- **table** (1 connections) — `tests/heatmap_logic.cpp`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (53 shared connections)
-- [Community 298](Community_298.md) (13 shared connections)
-- [Community 10](Community_10.md) (13 shared connections)
-- [Community 653](Community_653.md) (11 shared connections)
-- [Community 32](Community_32.md) (10 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 41](Community_41.md) (6 shared connections)
-- [Community 77](Community_77.md) (5 shared connections)
-- [Community 289](Community_289.md) (5 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
+- [Community 553](Community_553.md) (6 shared connections)
 - [Community 230](Community_230.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
-- `src/io/Dsp56001.hpp`
-- `tests/dsp56001_logic.cpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (36%)
-- INFERRED: 114 (64%)
+- EXTRACTED: 37 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

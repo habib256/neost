@@ -13,7 +13,6 @@
 - **cycles()** (11 connections) — `src/io/FalconIde.cpp`
 - **.loadBlock()** (10 connections) — `src/io/FalconIde.hpp`
 - **.powerOnUnit()** (10 connections) — `src/io/FalconIde.hpp`
-- **.serialize()** (10 connections) — `src/io/FalconIde.hpp`
 - **.mountCdRom()** (9 connections) — `src/io/FalconIde.hpp`
 - **.dataLength()** (9 connections) — `src/io/CdRom.hpp`
 - **.present()** (9 connections) — `src/io/FalconIde.hpp`
@@ -29,22 +28,23 @@
 - **.readCycle()** (7 connections) — `src/io/FalconIde.hpp`
 - **.reschedule()** (7 connections) — `src/io/FalconIde.hpp`
 - **.writeData()** (7 connections) — `src/io/FalconIde.hpp`
+- **.selectedIndex()** (7 connections) — `src/io/FalconIde.hpp`
 - *... and 83 more nodes in this community*
 
 ## Relationships
 
-- [Community 622](Community_622.md) (13 shared connections)
-- [Community 103](Community_103.md) (10 shared connections)
+- [Community 622](Community_622.md) (18 shared connections)
+- [Community 292](Community_292.md) (10 shared connections)
 - [Community 147](Community_147.md) (9 shared connections)
+- [Community 103](Community_103.md) (9 shared connections)
 - [Community 548](Community_548.md) (9 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
 - [Community 53](Community_53.md) (8 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 442](Community_442.md) (5 shared connections)
+- [Community 553](Community_553.md) (5 shared connections)
 - [Community 217](Community_217.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
-- [Community 627](Community_627.md) (4 shared connections)
-- [Community 496](Community_496.md) (4 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 237 (64%)
-- INFERRED: 131 (36%)
+- EXTRACTED: 236 (65%)
+- INFERRED: 128 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

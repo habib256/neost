@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 364 connections · `src/core/Machine.hpp`
+> God node · 360 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -46,23 +46,22 @@
 - .stateMatchesSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`
-- .saveState() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
-- .loadState() `EXTRACTED`
 - .runFrame() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
+- .saveState() `EXTRACTED`
 - .saveStateWithMedia() `EXTRACTED`
+- .loadState() `EXTRACTED`
 - *…and 181 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - FalconIde `EXTRACTED`
 - loadContent() `INFERRED`
 - MachineType `EXTRACTED`
-- testTosImageLoad() `INFERRED`
 - PortDevices `EXTRACTED`
 - CartridgeKey `EXTRACTED`
 - main() `INFERRED`
@@ -75,11 +74,12 @@
 - adoptStateMachine() `INFERRED`
 - FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
-- testDataCycle030() `INFERRED`
-- testDataCycleNested030() `INFERRED`
 - testFalconHostBusCycles() `INFERRED`
 - testTtCback() `INFERRED`
-- *…and 63 more `references` connection(s) not listed (lowest-degree first to go)*
+- string `EXTRACTED`
+- stepTimes() `INFERRED`
+- runStops() `INFERRED`
+- *…and 59 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -1,47 +1,49 @@
 # Community 502
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.serialize()** (13 connections) — `src/core/DmaSound.hpp`
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.objVec()** (8 connections) — `src/core/StateArchive.hpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **StateArchive** (1 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
+- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
+- **.peripheralReset()** (6 connections) — `src/core/Bus.hpp`
+- **3. MFP 68901 (mfp.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **9. CPU / cycles / ordonnanceur (cycInt.c, cycles.c, clocks_timings.c, hatari-glue.c, newcpu.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **USART MFP — réception (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
+- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.iackSyncAfter()** (3 connections) — `src/core/Cpu68k.cpp`
+- **.onSerialTxEvent()** (2 connections) — `src/io/Mfp.hpp`
+- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **Suites de cet audit** (1 connections) — `docs/HATARI_MAPPING.md`
 
 ## Relationships
 
-- [Community 627](Community_627.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 291](Community_291.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
-- `src/core/StateArchive.hpp`
-- `tests/dmasound_mono_logic.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (56%)
-- INFERRED: 16 (44%)
+- EXTRACTED: 22 (51%)
+- INFERRED: 21 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

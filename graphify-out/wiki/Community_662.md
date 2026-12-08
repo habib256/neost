@@ -1,24 +1,27 @@
 # Community 662
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_set_audio_sample_batch()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_audio_sample_batch_t** (1 connections)
+- **PinClock** (5 connections) — `src/io/Scc.hpp`
+- **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
+- **div** (1 connections) — `src/io/Scc.hpp`
+- **hz** (1 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

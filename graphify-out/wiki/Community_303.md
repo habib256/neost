@@ -29,7 +29,7 @@
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files

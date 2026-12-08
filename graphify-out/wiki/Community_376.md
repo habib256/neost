@@ -1,6 +1,6 @@
 # Community 376
 
-> 43 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -28,23 +28,23 @@
 - **isZip()** (3 connections) — `src/util/Archive.cpp`
 - **size_t** (3 connections)
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- **.SevenZip()** (2 connections) — `src/util/Archive.cpp`
-- *... and 18 more nodes in this community*
+- **size** (2 connections) — `src/util/Archive.cpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
 - [Community 255](Community_255.md) (5 shared connections)
 - [Community 538](Community_538.md) (5 shared connections)
 - [Community 166](Community_166.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 122](Community_122.md) (2 shared connections)
+- [Community 122](Community_122.md) (4 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 - [Community 39](Community_39.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
 - [Community 223](Community_223.md) (1 shared connections)
+- [Community 531](Community_531.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 105 (85%)
-- INFERRED: 18 (15%)
+- EXTRACTED: 105 (87%)
+- INFERRED: 16 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

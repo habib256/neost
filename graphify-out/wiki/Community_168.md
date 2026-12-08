@@ -12,8 +12,7 @@
 
 ## Relationships
 
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
 - [Community 91](Community_91.md) (1 shared connections)
 - [Community 253](Community_253.md) (1 shared connections)
 

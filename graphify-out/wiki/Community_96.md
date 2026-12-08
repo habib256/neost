@@ -1,64 +1,61 @@
 # Community 96
 
-> 53 nodes
+> 59 nodes
 
 ## Key Concepts
 
 - **Fdc.hpp** (50 connections) — `src/io/Fdc.hpp`
-- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
-- **.parse()** (9 connections) — `src/io/StxImage.hpp`
-- **WrittenTrack.hpp** (8 connections) — `src/io/WrittenTrack.hpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **vector** (5 connections)
+- **DriveSound** (23 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
+- **.init()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (5 connections) — `src/audio/DriveSound.hpp`
 - **Bus** (4 connections) — `src/io/Fdc.hpp`
 - **Mfp** (4 connections) — `src/io/Fdc.hpp`
 - **YM2149** (4 connections) — `src/io/Fdc.hpp`
 - **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (3 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
-- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (2 connections) — `src/io/StxImage.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **StxImage::sides()** (1 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (1 connections) — `src/io/StxImage.cpp`
-- **initializer_list** (1 connections)
-- **vector** (1 connections)
-- **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
-- **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
-- *... and 28 more nodes in this community*
+- **DriveSound.hpp** (4 connections) — `src/audio/DriveSound.hpp`
+- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (2 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **miniaudio** (2 connections)
+- **.motorStop()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 247](Community_247.md) (17 shared connections)
-- [Community 550](Community_550.md) (11 shared connections)
-- [Community 442](Community_442.md) (8 shared connections)
+- [Community 550](Community_550.md) (8 shared connections)
+- [Community 553](Community_553.md) (8 shared connections)
 - [Community 12](Community_12.md) (7 shared connections)
-- [Community 466](Community_466.md) (7 shared connections)
-- [Community 482](Community_482.md) (5 shared connections)
-- [Community 117](Community_117.md) (4 shared connections)
-- [Community 293](Community_293.md) (4 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 464](Community_464.md) (2 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 442](Community_442.md) (6 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
-- `src/io/WrittenTrack.cpp`
-- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 131 (96%)
-- INFERRED: 5 (4%)
+- EXTRACTED: 101 (93%)
+- INFERRED: 8 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

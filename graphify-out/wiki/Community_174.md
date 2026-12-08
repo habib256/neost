@@ -1,61 +1,53 @@
 # Community 174
 
-> 23 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **neostUpdateIpl()** (14 connections) — `src/core/Cpu68k.cpp`
-- **.activate()** (12 connections) — `src/core/Cpu68k.hpp`
-- **.disassemble()** (10 connections) — `src/core/Cpu68k.hpp`
-- **Machine::rollFrameInInstruction_()** (8 connections) — `src/core/Machine.cpp`
-- **Cpu68k::raiseHbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::raiseVbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **recomputePinNextDue()** (7 connections) — `src/core/Cpu68k.cpp`
-- **.armHblPinAt()** (6 connections) — `src/core/Cpu68k.hpp`
-- **pinsAtCycle()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.armVblPinAt()** (5 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::Cpu68k()** (5 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::updateIplNow()** (5 connections) — `src/core/Cpu68k.cpp`
-- **Le CPU (Moira, cycle-exact)** (5 connections) — `DEV.md`
-- **.resumeFromHost()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.translate()** (4 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::updateIpl()** (4 connections) — `src/core/Cpu68k.cpp`
-- **raiseWindowDefers()** (4 connections) — `src/core/Cpu68k.cpp`
-- **.initCore()** (3 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::initCore()** (3 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::reset()** (3 connections) — `src/core/Cpu68k.cpp`
-- **.onFiber()** (2 connections) — `src/core/EmuFiber.hpp`
-- **Bus** (2 connections)
-- **Autostart `--auto`, EMail 1.56, chasse aux bugs (2026-10-24)** (2 connections) — `CHANGELOG.md`
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **press()** (13 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **joy_log()** (6 connections) — `tools/run_libretro.py`
+- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
+- **fire()** (4 connections) — `tools/run_libretro.py`
+- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
+- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **shift()** (1 connections) — `tools/run_libretro.py`
+- **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
+- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
+- **Le Shift du clavier virtuel est indépendant de la touche physique.** (1 connections) — `tools/run_libretro.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (31 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 438](Community_438.md) (3 shared connections)
-- [Community 66](Community_66.md) (3 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 172](Community_172.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 646](Community_646.md) (22 shared connections)
+- [Community 71](Community_71.md) (6 shared connections)
+- [Community 64](Community_64.md) (5 shared connections)
+- [Community 481](Community_481.md) (2 shared connections)
+- [Community 351](Community_351.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (69%)
-- INFERRED: 30 (31%)
+- EXTRACTED: 85 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---
