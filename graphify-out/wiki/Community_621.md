@@ -1,26 +1,28 @@
 # Community 621
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **PinClock** (5 connections) — `src/io/Scc.hpp`
-- **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
-- **div** (1 connections) — `src/io/Scc.hpp`
-- **hz** (1 connections) — `src/io/Scc.hpp`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
+- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
 
 ## Relationships
 
-- [Community 402](Community_402.md) (4 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
+- `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 3 (50%)
+- INFERRED: 3 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # Community 137
 
-> 25 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
+- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
 - **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
 - **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
@@ -17,8 +17,8 @@
 - **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
 - **string** (7 connections)
-- **dial_** (5 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
 - **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
 - **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
@@ -26,20 +26,21 @@
 - **.answer()** (3 connections) — `src/net/HayesModem.hpp`
 - **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
 - **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (24 shared connections)
+- [Community 56](Community_56.md) (25 shared connections)
 - [Community 255](Community_255.md) (9 shared connections)
 - [Community 313](Community_313.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
 - [Community 58](Community_58.md) (3 shared connections)
 - [Community 47](Community_47.md) (3 shared connections)
+- [Community 402](Community_402.md) (3 shared connections)
 - [Community 460](Community_460.md) (3 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
 - [Community 556](Community_556.md) (2 shared connections)
 - [Community 227](Community_227.md) (1 shared connections)
 - [Community 399](Community_399.md) (1 shared connections)
@@ -52,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 91 (73%)
-- INFERRED: 34 (27%)
+- EXTRACTED: 95 (73%)
+- INFERRED: 36 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

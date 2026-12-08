@@ -194,6 +194,11 @@ void MidiRing::close() {
     flush();
     if (neonet::socketValid(fd_)) { neonet::sockClose(fd_); fd_ = neonet::kInvalidSocket; }
     peerAddrLen_ = 0;
+    // Les octets reçus de l'anneau fermé ne sortent plus : tryPop les livrait encore à
+    // l'ACIA après la coupure, puis en tête de l'anneau suivant.
+    jitter_.clear();
+    haveSrc_ = false;
+    haveOldSession_ = false;
 }
 
 void MidiRing::sendByte(uint8_t b) {
@@ -231,7 +236,15 @@ void MidiRing::poll(const std::function<bool(uint8_t)>& accept) {
         const int rc = int(::recvfrom(fd_, buf, sizeof buf, 0,
                                       reinterpret_cast<sockaddr*>(&from), &fromLen));
 #endif
-        if (rc <= 0) break;
+        // Un datagramme UDP vide est légal et recvfrom rend alors 0 : le prendre pour « plus
+        // rien à lire » arrêtait la collecte, un datagramme vide par trame suffisait à
+        // retenir tout ce qui le suivait. Il passe à ingest, qui le compte mal formé.
+#ifdef _WIN32
+        // [B] Microsoft Learn, « recvfrom function (winsock2.h) » : un datagramme plus long
+        // que le tampon est tronqué et l'appel échoue en WSAEMSGSIZE ; il est consommé.
+        if (rc < 0 && WSAGetLastError() == WSAEMSGSIZE) { ++stats_.malformed; continue; }
+#endif
+        if (rc < 0) break;
         // Source = adresse IPv4 + port, en octets réseau.
         std::string source(reinterpret_cast<const char*>(&from.sin_addr), sizeof from.sin_addr);
         source.append(reinterpret_cast<const char*>(&from.sin_port), sizeof from.sin_port);

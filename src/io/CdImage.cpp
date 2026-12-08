@@ -48,11 +48,25 @@ std::vector<std::string> words(const std::string& line) {
     }
     return w;
 }
+// Entier décimal de un à trois chiffres, sans signe ni suite. atoi et sscanf(%u) lisaient
+// « 1x » comme 1, « -0 » comme 0 et 4294967297 comme 1 : une feuille abîmée montait un
+// disque faux au lieu d'être refusée.
+bool parseNum(const std::string& s, unsigned& out) {
+    if (s.empty() || s.size() > 3) return false;
+    unsigned v = 0;
+    for (char c : s) {
+        if (c < '0' || c > '9') return false;
+        v = v * 10 + unsigned(c - '0');
+    }
+    out = v;
+    return true;
+}
 // « mm:ss:ff » en secteurs (75 par seconde). Faux si mal formé.
 bool parseMsf(const std::string& s, uint32_t& out) {
+    const std::size_t a = s.find(':'), b = a == std::string::npos ? a : s.find(':', a + 1);
     unsigned m = 0, sec = 0, f = 0;
-    char tail = 0;
-    if (std::sscanf(s.c_str(), "%u:%u:%u%c", &m, &sec, &f, &tail) != 3 || sec >= 60 || f >= 75 || m > 99)
+    if (b == std::string::npos || !parseNum(s.substr(0, a), m) || !parseNum(s.substr(a + 1, b - a - 1), sec)
+        || !parseNum(s.substr(b + 1), f) || sec >= 60 || f >= 75 || m > 99)
         return false;
     out = (m * 60 + sec) * 75 + f;
     return true;
@@ -160,9 +174,9 @@ bool CdImage::openCue(const std::string& path) {
         const std::string key = upper(w[0]);
         if (key == "REM") {
             if (w.size() >= 3 && upper(w[1]) == "SESSION") {
-                const int s = std::atoi(w[2].c_str());
-                if (s < session || s > 99) return bad("sessions must ascend from 1");
-                session = s;
+                unsigned s = 0;
+                if (!parseNum(w[2], s) || int(s) < session || s > 99) return bad("sessions must ascend from 1");
+                session = int(s);
             }
         } else if (key == "FILE") {
             if (w.size() < 3) return bad("FILE needs a name and a type");
@@ -178,7 +192,9 @@ bool CdImage::openCue(const std::string& path) {
             if (pfiles.empty()) return bad("TRACK before FILE");
             if (w.size() < 3) return bad("TRACK needs a number and a type");
             PTrack t;
-            t.number = std::atoi(w[1].c_str());
+            unsigned number = 0;
+            if (!parseNum(w[1], number)) return bad("track number out of 1-99");
+            t.number = int(number);
             t.file = int(pfiles.size() - 1);
             t.session = session;
             const std::string type = upper(w[2]);
@@ -195,9 +211,10 @@ bool CdImage::openCue(const std::string& path) {
             ptracks.push_back(t);
         } else if (key == "INDEX") {
             if (ptracks.empty() || w.size() < 3) return bad("INDEX outside a track");
-            const int n = std::atoi(w[1].c_str());
+            unsigned un = 0;
             uint32_t pos;
-            if (n < 0 || n > 99 || !parseMsf(w[2], pos)) return bad("bad INDEX");
+            if (!parseNum(w[1], un) || un > 99 || !parseMsf(w[2], pos)) return bad("bad INDEX");
+            const int n = int(un);
             PTrack& t = ptracks.back();
             // FILE entre TRACK et son premier INDEX : la piste est dans le nouveau fichier.
             if (t.idx.empty() && t.file != int(pfiles.size()) - 1) {
@@ -294,14 +311,21 @@ bool CdImage::openCue(const std::string& path) {
         if (lastInFile) {
             const File& f = files_[std::size_t(t.file)];
             const uint64_t end = f.dataOffset + f.size;
-            p.flen = end > p.offset ? uint32_t((end - p.offset) / t.size) : 0;
+            // Compté sur 64 bits avant d'être borné : tronqué à 32 bits, un fichier de plus
+            // de 2^32 secteurs donnait un disque de quelques blocs, et la somme des pistes
+            // pouvait repasser sous kMaxLba.
+            const uint64_t sectors = end > p.offset ? (end - p.offset) / t.size : 0;
+            if (sectors > kMaxLba) return fail("cue sheet: disc longer than 99 minutes");
+            p.flen = uint32_t(sectors);
         } else {
             p.flen = ptracks[i + 1].idx.front().second - p.fstart;
         }
-        // Le premier bloc de l'index 1 doit être dans le fichier.
+        // Le premier bloc de l'index 1 doit être dans la piste : ses blocs du fichier, puis son
+        // post-gap. Un POSTGAP non nul levait tout le contrôle ; l'index 1 pouvait alors
+        // tomber après la fin de la piste (début rendu par READ TOC au-delà de sa fin).
         uint32_t one = 0;
         for (const auto& x : t.idx) if (x.first == 1) one = x.second;
-        if (one - p.fstart >= p.flen && t.postgap == 0)
+        if (one - p.fstart >= uint64_t(p.flen) + t.postgap)
             return fail("cue sheet: track " + std::to_string(t.number) + " lies past the end of its file");
     }
 

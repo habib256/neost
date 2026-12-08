@@ -1,33 +1,37 @@
 # Community 422
 
-> 6 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 162](Community_162.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (75%)
-- INFERRED: 3 (25%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

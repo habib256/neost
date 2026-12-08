@@ -1,42 +1,41 @@
 # Community 351
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **testHostFrontend()** (12 connections) — `tests/host_frontend_logic.cpp`
-- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
-- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.release()** (3 connections) — `src/gui/StKeys.hpp`
-- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
-- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **holding_** (1 connections) — `src/gui/StKeys.hpp`
-- **kept_** (1 connections) — `src/gui/StKeys.hpp`
+- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Mode** (3 connections)
+- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 300](Community_300.md) (3 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 2](Community_2.md) (8 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
-- `src/gui/StKeys.hpp`
-- `tests/host_frontend_logic.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (52%)
-- INFERRED: 12 (48%)
+- EXTRACTED: 27 (82%)
+- INFERRED: 6 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

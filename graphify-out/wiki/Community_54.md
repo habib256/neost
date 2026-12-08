@@ -1,69 +1,61 @@
 # Community 54
 
-> 90 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **main()** (8 connections) — `tools/run_netusbee_boot.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- *... and 65 more nodes in this community*
+- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
+- **.updateClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.addOcfDelay()** (3 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (25 shared connections)
-- [Community 20](Community_20.md) (13 shared connections)
-- [Community 226](Community_226.md) (10 shared connections)
-- [Community 34](Community_34.md) (8 shared connections)
-- [Community 46](Community_46.md) (6 shared connections)
-- [Community 186](Community_186.md) (6 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
-- [Community 204](Community_204.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 7](Community_7.md) (34 shared connections)
+- [Community 65](Community_65.md) (25 shared connections)
+- [Community 304](Community_304.md) (16 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 212](Community_212.md) (11 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
+- [Community 318](Community_318.md) (4 shared connections)
+- [Community 306](Community_306.md) (4 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_sting_test.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_nat_sting.py`
-- `tools/run_netusbee_boot.py`
+- `docs/HATARI_MAPPING.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 256 (96%)
-- INFERRED: 12 (4%)
+- EXTRACTED: 153 (78%)
+- INFERRED: 44 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

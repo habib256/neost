@@ -12,6 +12,7 @@
 #include "net/HayesModem.hpp"
 
 #include <algorithm>
+#include <atomic>
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
@@ -24,6 +25,9 @@
 #include "NatAllowlist.h"   // nat::domainAllowed (extern/nat, même règle que le NAT)
 
 namespace {
+std::atomic<int> gDialThreads{0};                // fils de numérotation encore en vie
+HayesModem::Connector gConnector;                // lu et posé sur le fil d'émulation
+
 void mtrace(const char* what, const std::string& detail) {
     static const bool on = std::getenv("NEOST_NET_TRACE") != nullptr;
     if (on) std::fprintf(stderr, "[modem] %s %s\n", what, detail.c_str());
@@ -200,6 +204,8 @@ bool HayesModem::setAllowedDomains(const std::string& text) {
     return !barred_;
 }
 
+void HayesModem::setConnectorForTest(Connector connector) { gConnector = std::move(connector); }
+
 void HayesModem::dial(const std::string& target) {
     // ATD[T|P] hôte:port — la partie numérotation tolère espaces et virgules.
     std::string t;
@@ -230,20 +236,44 @@ void HayesModem::dial(const std::string& target) {
         return;
     }
 
+    // Un abandon (tout octet émis pendant l'établissement) rend la main au modem mais pas
+    // son fil hôte, qui vit jusqu'à l'issue de la résolution et de la connexion. Un
+    // programme invité qui enchaîne « ATD… » et un octet en créait des centaines par
+    // seconde de temps série, sans plafond.
+    if (gDialThreads.load() >= kMaxDialThreads) {
+        std::fprintf(stderr, "[WARN] Net: modem dial to %s refused — %d earlier dials still pending\n",
+                     host.c_str(), kMaxDialThreads);
+        sendStr("NO CARRIER");
+        return;
+    }
+    // [E] Usage Hayes : numéroter prend la ligne, un appel entrant ne peut plus sonner.
+    // L'appelant est rejeté ; sans cela RING arrivait dans le flux de l'appel sortant, et
+    // sous ATS0 la sonnerie suivante décrochait en fermant l'appel établi.
+    dropIncoming();
+
     // La résolution DNS et la connexion (jusqu'à 5 s) tournent hors du fil
     // d'émulation : elles le gelaient, GUI compris. L'issue est relevée par poll().
     auto job = std::make_shared<DialJob>();
+    const Connector connect = gConnector ? gConnector : Connector(neonet::tcpConnect);
+    ++gDialThreads;
     try {
-        std::thread([job, host, port] {
+        std::thread([job, host, port, connect] {
             std::string err;
-            const neonet::SocketHandle fd = neonet::tcpConnect(host, port, 5000, err);
-            std::lock_guard<std::mutex> lk(job->m);
-            if (job->cancelled) { neonet::sockClose(fd); return; }
-            job->fd = fd;
-            job->err = err;
-            job->done = true;
+            const neonet::SocketHandle fd = connect(host, port, 5000, err);
+            {
+                std::lock_guard<std::mutex> lk(job->m);
+                if (job->cancelled) {
+                    neonet::sockClose(fd);
+                } else {
+                    job->fd = fd;
+                    job->err = err;
+                    job->done = true;
+                }
+            }
+            --gDialThreads;
         }).detach();
     } catch (const std::system_error&) {
+        --gDialThreads;
         mtrace("dial failed:", "cannot start the dial thread");
         sendStr("NO CARRIER");
         return;

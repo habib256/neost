@@ -1,26 +1,30 @@
 # Community 587
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
-- **Les écarts restants, inscrits en référence** (1 connections) — `docs/GLUE_SWEEP.md`
-- **Résultat (2026-11-04)** (1 connections) — `docs/GLUE_SWEEP.md`
-- **Sur un écran entier à 60 Hz** (1 connections) — `docs/GLUE_SWEEP.md`
+- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
+- **cmap_codepoints()** (5 connections) — `tools/check_icon_glyphs.py`
+- **icon_macros()** (4 connections) — `tools/check_icon_glyphs.py`
+- **main()** (3 connections) — `tools/check_icon_glyphs.py`
+- **Path** (1 connections)
+- **Codepoints couverts par la table cmap (format 4) d'un .ttf.** (1 connections) — `tools/check_icon_glyphs.py`
+- **ICON_FA_* → codepoint, décodé depuis les octets UTF-8 littéraux.** (1 connections) — `tools/check_icon_glyphs.py`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/GLUE_SWEEP.md`
+- `tools/check_icon_glyphs.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

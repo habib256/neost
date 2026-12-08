@@ -1,26 +1,31 @@
 # Community 679
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
-- **Mfp** (1 connections)
-- **Rtc** (1 connections)
-- **Scheduler** (1 connections)
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
+- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
 
 ## Relationships
 
-- [Community 124](Community_124.md) (2 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.hpp`
+- `docs/IMPLEMENTED.md`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (17%)
+- INFERRED: 10 (83%)
 - AMBIGUOUS: 0 (0%)
 
 ---

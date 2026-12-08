@@ -4,41 +4,47 @@
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
+- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
+- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
+- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
+- **.resetHw()** (3 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 398](Community_398.md) (2 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
+- [Community 7](Community_7.md) (12 shared connections)
+- [Community 54](Community_54.md) (11 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 65](Community_65.md) (5 shared connections)
+- [Community 306](Community_306.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (75%)
-- INFERRED: 8 (25%)
+- EXTRACTED: 33 (53%)
+- INFERRED: 29 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

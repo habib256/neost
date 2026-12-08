@@ -1,55 +1,37 @@
 # Community 418
 
-> 20 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
-- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
-- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
-- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
-- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
-- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
-- **Rtc** (7 connections)
-- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
-- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
-- **DateTime** (5 connections)
-- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
-- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
-- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
-- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
-- **.encode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
+- **main()** (7 connections) — `tools/check_hog_park.py`
+- **run()** (5 connections) — `tools/check_hog_park.py`
+- **hashes()** (2 connections) — `tools/check_hog_park.py`
+- **Path** (2 connections)
+- **mvb()** (1 connections) — `tools/check_hog_park.py`
+- **mvl()** (1 connections) — `tools/check_hog_park.py`
+- **mvw()** (1 connections) — `tools/check_hog_park.py`
+- **check()** (1 connections) — `tools/check_hog_park.py`
+- **CompletedProcess** (1 connections)
+- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
 
 ## Relationships
 
-- [Community 116](Community_116.md) (18 shared connections)
-- [Community 613](Community_613.md) (10 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 676](Community_676.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/FalconNvram.cpp`
-- `src/io/FalconNvram.hpp`
-- `src/io/Rtc.hpp`
+- `tools/check_hog_park.py`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (73%)
-- INFERRED: 22 (27%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

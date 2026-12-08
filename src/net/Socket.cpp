@@ -29,6 +29,18 @@
 
 namespace neonet {
 
+namespace {
+void setBlocking(SocketHandle fd, bool blocking) {
+#ifdef _WIN32
+    u_long nonBlocking = blocking ? 0 : 1;
+    ioctlsocket(SOCKET(fd), FIONBIO, &nonBlocking);
+#else
+    const int fl = fcntl(fd, F_GETFL, 0);
+    if (fl >= 0) fcntl(fd, F_SETFL, blocking ? fl & ~O_NONBLOCK : fl | O_NONBLOCK);
+#endif
+}
+}  // namespace
+
 void netInitOnce() {
 #ifdef _WIN32
     static bool done = false;
@@ -220,17 +232,28 @@ SocketHandle tcpListen(int port, bool loopbackOnly, int& boundPort, std::string&
         return kInvalidSocket;
     }
     boundPort = ntohs(a.sin_port);
+    // accept() ne doit jamais attendre : cf. sockAcceptPending.
+    setBlocking(fd, false);
     return fd;
 }
 
 SocketHandle sockAcceptPending(SocketHandle listenFd) {
     if (!socketValid(listenFd) || !sockHasData(listenFd)) return kInvalidSocket;
+    // Entre le poll et accept, l'appelant peut être reparti (RST) : la connexion sort de la
+    // file et, sur une écoute bloquante, accept attendait l'appel suivant en gelant le fil
+    // d'émulation ([B] Stevens, UNIX Network Programming vol. 1, 3e éd., § 16.6). L'écoute
+    // est donc non bloquante (tcpListen). La connexion acceptée est remise en mode bloquant :
+    // sous BSD et macOS elle hérite du mode de l'écoute, et sockSend/sockRecv l'attendent.
 #ifdef _WIN32
     const SOCKET s = ::accept(SOCKET(listenFd), nullptr, nullptr);
-    return s == INVALID_SOCKET ? kInvalidSocket : static_cast<SocketHandle>(s);
+    if (s == INVALID_SOCKET) return kInvalidSocket;
+    const SocketHandle fd = static_cast<SocketHandle>(s);
 #else
-    return ::accept(listenFd, nullptr, nullptr);
+    const SocketHandle fd = ::accept(listenFd, nullptr, nullptr);
+    if (!socketValid(fd)) return kInvalidSocket;
 #endif
+    setBlocking(fd, true);
+    return fd;
 }
 
 } // namespace neonet

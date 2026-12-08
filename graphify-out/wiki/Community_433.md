@@ -1,42 +1,36 @@
 # Community 433
 
-> 8 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
-- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
-- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
-- **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
+- **Restart** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **entrySsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **entryUsp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **fault** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **framePC** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **frameSp** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **frameSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **pre** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **preSr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **valid** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 276](Community_276.md) (3 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (58%)
-- INFERRED: 11 (42%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

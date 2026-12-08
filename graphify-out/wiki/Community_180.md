@@ -1,53 +1,45 @@
 # Community 180
 
-> 24 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **run_all.py** (19 connections) — `tools/run_all.py`
+- **main()** (7 connections) — `tools/run_all.py`
+- **run_tier()** (5 connections) — `tools/run_all.py`
+- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
+- **gui_available()** (4 connections) — `tools/run_all.py`
+- **report_guards()** (4 connections) — `tools/run_all.py`
+- **run_step()** (4 connections) — `tools/run_all.py`
+- **check_guard_registry()** (3 connections) — `tools/run_all.py`
+- **install_hook()** (3 connections) — `tools/run_all.py`
+- **Quatre bugs d'outillage que Windows a mis au jour** (3 connections) — `CHANGELOG.md`
+- **fast_tier_proprietary()** (2 connections) — `tools/run_all.py`
+- **Path** (1 connections)
+- **None si le boot GUI peut tourner, sinon la raison du SKIP (recensée).** (1 connections) — `tools/run_all.py`
+- **Mur du palier, puis les contrôles à rejustifier (information, jamais un échec).** (1 connections) — `tools/run_all.py`
+- **Lance une étape en recopiant sa sortie ; rend (code, couverture partielle…** (1 connections) — `tools/run_all.py`
+- **datetime** (1 connections)
 
 ## Relationships
 
-- [Community 319](Community_319.md) (27 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 353](Community_353.md) (2 shared connections)
-- [Community 628](Community_628.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 226](Community_226.md) (6 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `CHANGELOG.md`
+- `tools/run_all.py`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (92%)
-- INFERRED: 5 (8%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

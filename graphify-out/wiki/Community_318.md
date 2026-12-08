@@ -4,44 +4,43 @@
 
 ## Key Concepts
 
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
-- **random** (8 connections)
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
-- **.cmd()** (4 connections) — `tools/drive_explore.py`
-- **.fields()** (3 connections) — `tools/drive_explore.py`
-- **.close()** (2 connections) — `tools/drive_explore.py`
-- **.tail()** (2 connections) — `tools/drive_explore.py`
-- **key_of()** (1 connections) — `tools/drive_explore.py`
-- **score_of()** (1 connections) — `tools/drive_explore.py`
-- **.__init__()** (1 connections) — `tools/drive_explore.py`
-- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
-- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
+- **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
+- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
+- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.dispatchCommand()** (2 connections) — `src/io/Ikbd.hpp`
+- **.commandLengthForTest()** (2 connections) — `src/io/Ikbd.hpp`
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
 
 ## Relationships
 
-- [Community 73](Community_73.md) (3 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 334](Community_334.md) (4 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 383](Community_383.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
-- `tools/make_blitter_programs.py`
+- `src/io/Ikbd.hpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/ikbd_output_capacity_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (66%)
+- INFERRED: 10 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

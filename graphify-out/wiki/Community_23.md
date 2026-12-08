@@ -1,60 +1,55 @@
 # Community 23
 
-> 24 nodes
+> 72 nodes
 
 ## Key Concepts
 
-- **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
-- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
-- **.serialize()** (13 connections) — `src/io/Scc.hpp`
-- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
-- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
-- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
-- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
-- **testSccStatusModes()** (7 connections) — `tests/scc_status_modes_logic.cpp`
-- **.rr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **scc_status_modes_logic.cpp** (4 connections) — `tests/scc_status_modes_logic.cpp`
-- **.arm()** (3 connections) — `tests/scc_serial_logic.cpp`
-- **main()** (2 connections) — `tests/scc_break_status_logic.cpp`
-- **main()** (2 connections) — `tests/scc_eom_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_ext_status_logic.cpp`
-- **main()** (2 connections) — `tests/scc_serial_logic.cpp`
-- **main()** (2 connections) — `tests/scc_status_modes_logic.cpp`
-- **vector** (1 connections)
-- **StateArchive** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **output** (1 connections) — `tests/scc_serial_logic.cpp`
-- **scc** (1 connections) — `tests/scc_serial_logic.cpp`
-- **sched** (1 connections) — `tests/scc_serial_logic.cpp`
+- **MMU040** (40 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMU040.cpp** (21 connections) — `extern/moira/Moira/MMU/MMU040.cpp`
+- **MMU** (17 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **Atc040Entry** (13 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMU.h** (8 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.peek()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.translate()** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.peek()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.translate()** (6 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **TTResult** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcFind()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.testTT()** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **MMU040.h** (5 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **optional** (5 connections)
+- **.atcFindFree()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcFindUnused()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcInsert()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.reset()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.test()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.walk()** (4 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.isEnabled()** (4 connections) — `extern/moira/Moira/MMU/MMU.h`
+- **.atcFlushPage()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.atcTouch()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- **.readDescriptor()** (3 connections) — `extern/moira/Moira/MMU/MMU040.h`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 402](Community_402.md) (13 shared connections)
-- [Community 653](Community_653.md) (13 shared connections)
-- [Community 460](Community_460.md) (11 shared connections)
-- [Community 562](Community_562.md) (7 shared connections)
-- [Community 627](Community_627.md) (7 shared connections)
-- [Community 398](Community_398.md) (6 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
+- [Community 2](Community_2.md) (20 shared connections)
+- [Community 284](Community_284.md) (14 shared connections)
+- [Community 370](Community_370.md) (6 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/scc_break_status_logic.cpp`
-- `tests/scc_eom_reset_logic.cpp`
-- `tests/scc_ext_status_logic.cpp`
-- `tests/scc_serial_logic.cpp`
-- `tests/scc_status_modes_logic.cpp`
+- `extern/moira/Moira/MMU/MMU.h`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/MMU/MMU040.cpp`
+- `extern/moira/Moira/MMU/MMU040.h`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (45%)
-- INFERRED: 52 (55%)
+- EXTRACTED: 145 (94%)
+- INFERRED: 10 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

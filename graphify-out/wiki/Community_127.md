@@ -1,6 +1,6 @@
 # Community 127
 
-> 26 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **Server.cpp** (18 connections) — `src/headless/Server.cpp`
 - **Slot** (8 connections) — `src/headless/Server.cpp`
 - **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
-- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
 - **applyJoy()** (6 connections) — `src/headless/Server.cpp`
 - **arity()** (5 connections) — `src/headless/Server.cpp`
 - **string** (5 connections)
@@ -29,22 +28,22 @@
 - **joy1** (1 connections) — `src/headless/Server.cpp`
 - **joyKnown** (1 connections) — `src/headless/Server.cpp`
 - **used** (1 connections) — `src/headless/Server.cpp`
-- *... and 1 more nodes in this community*
+- **iostream** (1 connections)
 
 ## Relationships
 
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
-- [Community 636](Community_636.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 161](Community_161.md) (2 shared connections)
 - [Community 47](Community_47.md) (2 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (62%)
-- INFERRED: 29 (38%)
+- EXTRACTED: 47 (65%)
+- INFERRED: 25 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

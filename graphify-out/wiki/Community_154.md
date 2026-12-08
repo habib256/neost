@@ -1,10 +1,11 @@
 # Community 154
 
-> 17 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **Chantier CLOSURE (Sync) — état de l'enquête** (12 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Cycle Timer B (2026-08-11 soir) — portage posé, activation à débugger** (5 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Cycle 6 (2026-08-12) — le hachis cerné : motifs de transitoires hors répertoire** (4 connections) — `docs/CLOSURE_CHANTIER.md`
 - **.lineLenEnv()** (3 connections) — `src/core/Shifter.hpp`
@@ -18,18 +19,21 @@
 - **Cycle 6 — confirmations finales (couleurs décalées)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Cycle 6 — RÉSOLUTION : le port manquant du scroll hardware STF (X-DISTING)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Cycle Timer B, suite (débogage) — état précis** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Diags ajoutés au Cycle 5** (1 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Diags AJOUTÉS pendant l'enquête (commités ou à committer)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Découverte complémentaire : le chronomètre = Timer B** (1 connections) — `docs/CLOSURE_CHANTIER.md`
 - **Recettes de reproduction (30 s)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Recettes oracle du Cycle 5** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Reste ouvert : hachis du logo (effet 2) — dossier de mesures** (1 connections) — `docs/CLOSURE_CHANTIER.md`
 
 ## Relationships
 
 - [Community 5](Community_5.md) (2 shared connections)
 - [Community 371](Community_371.md) (2 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
@@ -38,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (76%)
-- INFERRED: 6 (24%)
+- EXTRACTED: 22 (76%)
+- INFERRED: 7 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

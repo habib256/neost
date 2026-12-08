@@ -85,6 +85,26 @@ int testArchiveTotal() {
     eq("une disquette", int64_t(disks.size()), 1);
     // Plus gros qu'une image montable (Fdc::loadImage, 8 Mo) : pas extrait.
     eq("membre de 9 Mo", unpack({"big.st"}, 9u << 20, 9u << 20, disks), false);
+    // Chasse du 2026-12-08 : l'archive était lue en entier avant tout contrôle. Un fichier
+    // creux de plus de 1 Gio occupait autant de mémoire avant d'être refusé comme « pas un
+    // zip » ; un dossier nommé .zip passait pour un fichier illisible. Échoue sans le
+    // correctif (message). Sans fichier creux (resize_file refusé), premier cas sauté.
+    {
+        const fs::path big = dir / "big.zip";
+        { std::ofstream o(big, std::ios::binary); o << "PK"; }
+        std::error_code ec;
+        fs::resize_file(big, (uint64_t(1) << 30) + 1, ec);
+        if (!ec) {
+            std::string err;
+            eq("archive de plus de 1 Gio", neost::archive::unpackFloppies(big.string(), (dir / "cache").string(), disks, &err), false);
+            eq("refusée sur sa taille", err.find("too large") != std::string::npos, true);
+        }
+        fs::remove(big, ec);
+        fs::create_directory(dir / "folder.zip", ec);
+        std::string err;
+        eq("dossier nommé .zip", neost::archive::unpackFloppies((dir / "folder.zip").string(), (dir / "cache").string(), disks, &err), false);
+        eq("refusé comme non-fichier", err.find("not a regular file") != std::string::npos, true);
+    }
     std::printf("[archive-total] %d checks, %d FAIL\n", checks, failures);
     return failures;
 }

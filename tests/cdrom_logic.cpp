@@ -514,6 +514,48 @@ int testCdRom() {
         sense(late);
         rd = run(late, {0x28, 0, 0, 0, 0, 21, 0, 0, 1, 0, 0, 0});
         check("FILE avant l'INDEX 01 : bloc lu dans le second fichier", rd.size() == 2048 && rd[7] == pat(1001, 7), 1);
+        // Chasse du 2026-12-08, feuilles hostiles. Chaque refus échoue sans son correctif.
+        {
+            { std::ofstream f(dir / "two.bin", std::ios::binary);
+              const std::vector<char> z(2352 * 900, 0);
+              f.write(z.data(), std::streamsize(z.size())); }
+            auto refused = [&](const char* name, const std::string& sheet) {
+                std::ofstream(dir / name) << sheet;
+                CdRom x(CdRom::Transport::Atapi);
+                return x.insert((dir / name).string()) ? 0 : 1;
+            };
+            const std::string head = "FILE \"two.bin\" BINARY\n";
+            // INDEX 01 au-delà des blocs de sa piste : POSTGAP levait le contrôle, et la
+            // piste 1 partait du LBA 750 pour finir au LBA 376.
+            check("INDEX 01 après la fin de sa piste : refusé",
+                  refused("past.cue", head + "  TRACK 01 AUDIO\n    INDEX 00 00:00:00\n    INDEX 01 00:10:00\n"
+                                             "    POSTGAP 00:00:01\n  TRACK 02 AUDIO\n    INDEX 01 00:05:00\n"), 1);
+            check("POSTGAP après des blocs présents : accepté",
+                  refused("post.cue", head + "  TRACK 01 AUDIO\n    INDEX 01 00:00:00\n    POSTGAP 00:02:00\n"), 0);
+            // Nombres : sscanf(%u) et atoi lisaient 4294967297 comme 1, « -0 » comme 0 et
+            // « 1x » comme 1.
+            check("trame hors de 32 bits : refusée",
+                  refused("wrap.cue", head + "  TRACK 01 AUDIO\n    INDEX 01 00:00:4294967297\n"), 1);
+            check("seconde signée : refusée",
+                  refused("sign.cue", head + "  TRACK 01 AUDIO\n    INDEX 01 00:-0:00\n"), 1);
+            check("numéro de piste suivi d'une lettre : refusé",
+                  refused("trk.cue", head + "  TRACK 1x AUDIO\n    INDEX 01 00:00:00\n"), 1);
+            check("numéro d'index suivi d'une lettre : refusé",
+                  refused("idx.cue", head + "  TRACK 01 AUDIO\n    INDEX 1x 00:00:00\n"), 1);
+            check("numéro de session suivi d'une lettre : refusé",
+                  refused("ses.cue", "REM SESSION 1x\n" + head + "  TRACK 01 AUDIO\n    INDEX 01 00:00:00\n"), 1);
+            check("nombres à un chiffre : acceptés",
+                  refused("one.cue", "REM SESSION 1\n" + head + "  TRACK 1 AUDIO\n    INDEX 1 0:0:0\n"), 0);
+            // Fichier de plus de 2^32 secteurs (creux) : le compte, tronqué à 32 bits, donnait
+            // un disque de 20 blocs. Sans fichier creux (resize_file refusé), cas sauté.
+            { std::ofstream f(dir / "huge.bin", std::ios::binary); }
+            std::error_code ec;
+            fs::resize_file(dir / "huge.bin", ((uint64_t(1) << 32) + 20) * 2048, ec);
+            if (!ec)
+                check("fichier de plus de 2^32 secteurs : refusé",
+                      refused("huge.cue", "FILE \"huge.bin\" BINARY\n  TRACK 01 MODE1/2048\n    INDEX 01 00:00:00\n"), 1);
+            fs::remove(dir / "huge.bin", ec);
+        }
     }
 
     // --- ATAPI sur le port IDE du Falcon --------------------------------------------------
