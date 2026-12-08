@@ -31,15 +31,8 @@ jobs:
       - name: Dépendances
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
-          # Le miroir Azure a consommé les 30 min du job le 2026-11-05, le miroir EC2
-          # (us-west-2.ec2.archive.ubuntu.com) le 2026-12-08, deux fois : tout miroir régional
-          # est remplacé par l'archive principale.
-          # Conserver la sélection de suites du runner, changer seulement le miroir.
-          for source in /etc/apt/apt-mirrors*.txt /etc/apt/sources.list.d/ubuntu.sources; do
-            if [ -f "$source" ]; then
-              sudo sed -i -E 's@http://[a-z0-9.-]+\.archive\.ubuntu\.com/ubuntu@http://archive.ubuntu.com/ubuntu@g' "$source"
-            fi
-          done
+          # Miroir régional remplacé et téléchargements bornés : .github/apt-main-mirror.sh.
+          bash .github/apt-main-mirror.sh
           sudo apt-get update -o Acquire::Retries=3 -o Acquire::http::Timeout=30
           sudo apt-get install -y --no-install-recommends -o Acquire::Retries=3 \
             -o Acquire::http::Timeout=30 cmake g++ ffmpeg
@@ -91,7 +84,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Outils
         # libarchive-tools : bsdtar écrit le .7z du cas « sevenzip_disk ».
-        run: sudo apt-get update && sudo apt-get install -y glslang-tools libarchive-tools
+        run: bash .github/apt-main-mirror.sh && sudo apt-get update && sudo apt-get install -y glslang-tools libarchive-tools
       - name: Compiler le module
         run: |
           cmake -B build -DCMAKE_BUILD_TYPE=Release -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON
@@ -131,6 +124,7 @@ jobs:
         run: |
           # Dépôt Microsoft de l'image runner : inutile ici, et ses 403 font échouer l'update.
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
+          bash .github/apt-main-mirror.sh
           sudo apt-get update -o Acquire::Retries=3
           sudo apt-get install -y --no-install-recommends \
             cmake g++ libglfw3-dev libgl1-mesa-dev python3-pil ffmpeg
@@ -204,6 +198,7 @@ jobs:
       - name: Dépendances
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
+          bash .github/apt-main-mirror.sh
           sudo apt-get update -o Acquire::Retries=3
           sudo apt-get install -y --no-install-recommends \
             cmake g++ make autoconf flex bison help2man perl libfl-dev zlib1g-dev libglfw3-dev libgl1-mesa-dev
@@ -259,6 +254,7 @@ jobs:
         run: |
           # Dépôt Microsoft de l'image runner : inutile ici, et ses 403 font échouer l'update.
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
+          bash .github/apt-main-mirror.sh
           sudo apt-get update -o Acquire::Retries=3
           # libasound2-dev : sans elle, CMake ne définit pas NEOST_MIDI_ALSA et le
           # backend MIDI ALSA (MidiInHost, MidiOutHost, MidiAlsa.hpp) n'était compilé
@@ -342,6 +338,7 @@ jobs:
         run: |
           # Dépôt Microsoft de l'image runner : inutile ici, et ses 403 font échouer l'update.
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
+          bash .github/apt-main-mirror.sh
           sudo apt-get update -o Acquire::Retries=3
           # ffmpeg : requis depuis que trace_odd est une référence ORACLE (PNG, 2026-08-29)
           # — compare_screenshot.py s'en sert pour lire les PNG ; sans lui le palier fast
