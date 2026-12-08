@@ -178,6 +178,10 @@ FAST = [
      [sys.executable, str(TOOLS / "check_hd_image.py")]),
     ("Contrôle structurel FAT12 (cas limites)",
      [sys.executable, str(TOOLS / "check_fat12_structure.py")]),
+    # Serveur HTTP local : fetch_disk.py écrasait une image du dossier visé (dont les
+    # étalons) et gardait une page d'erreur comme disquette.
+    ("Téléchargement de disquettes face à un serveur hostile (tailles, noms, écrasements)",
+     [sys.executable, str(TOOLS / "check_fetch_disk.py")]),
     ("Disquette livrée (disks/diskA.st : FAT12 valide, conforme au générateur)",
      [sys.executable, str(TOOLS / "check_disk_assets.py")]),
     # Détecteur de wakestate de Troed : longueur d'une ligne composée, sans Hatari ni disque privé.

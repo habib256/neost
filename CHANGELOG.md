@@ -18,6 +18,17 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Téléchargement de disquettes face à un serveur hostile
+
+- `tools/fetch_disk.py` ne remplace plus un fichier du dossier visé : une
+  image homonyme reçoit un suffixe, et deux homonymes d’une même archive sont
+  gardés tous les deux. La réponse est bornée à 64 Mo et chaque image à 8 Mo,
+  taille réelle comprise. Une page d’erreur n’est plus enregistrée comme
+  disquette. Seuls les liens http et https sont suivis.
+- `tools/fetch_etalons.py` ne renomme que le fichier qui vient d’être
+  téléchargé. Il prenait la première image du dossier, donc parfois un autre
+  étalon.
+
 ## 2026-12-08 — Entrées hostiles : feuilles .cue, archives, modem et anneau MIDI
 
 - Une feuille `.cue` est refusée quand l’index 1 d’une piste tombe après sa
