@@ -1,25 +1,30 @@
 # Community 620
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
-- **early_frame()** (1 connections) — `tools/run_libretro.py`
-- **left_down()** (1 connections) — `tools/run_libretro.py`
-- **La souris relative reste disponible avant GEM et reprend le bouton au…** (1 connections) — `tools/run_libretro.py`
+- **MidiAcia.hpp** (12 connections) — `src/io/MidiAcia.hpp`
+- **ACIA_IRQ** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_OVRN** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_RDRF** (1 connections) — `src/io/MidiAcia.cpp`
+- **ACIA_TDRE** (1 connections) — `src/io/MidiAcia.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/MidiAcia.cpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

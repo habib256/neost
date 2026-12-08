@@ -1,6 +1,6 @@
 # Community 435
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
@@ -13,6 +13,7 @@
 - **.loadProm()** (2 connections) — `src/io/Ne2000.hpp`
 - **.powerUpConfig()** (2 connections) — `src/io/Ne2000.hpp`
 - **.reset()** (2 connections) — `src/io/Ne2000.hpp`
+- **.nicReset()** (2 connections) — `src/net/NetBackend.hpp`
 
 ## Relationships
 
@@ -24,11 +25,12 @@
 
 - `src/io/Ne2000.cpp`
 - `src/io/Ne2000.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 20 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

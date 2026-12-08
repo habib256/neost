@@ -1,6 +1,6 @@
 # Community 69
 
-> 50 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -23,24 +23,24 @@
 - **Log** (5 connections) — `tools/libretro_fuzz.py`
 - **.__init__()** (5 connections) — `tools/libretro_frontend.py`
 - **.ram()** (4 connections) — `tools/libretro_frontend.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
 - **.key()** (3 connections) — `tools/libretro_frontend.py`
 - **.set_option()** (3 connections) — `tools/libretro_frontend.py`
 - **.tap()** (3 connections) — `tools/libretro_frontend.py`
 - **.touch()** (3 connections) — `tools/libretro_frontend.py`
 - **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- **classify()** (2 connections) — `tools/libretro_corpus.py`
-- *... and 25 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (12 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
+- [Community 646](Community_646.md) (11 shared connections)
+- [Community 80](Community_80.md) (7 shared connections)
+- [Community 212](Community_212.md) (6 shared connections)
 - [Community 76](Community_76.md) (6 shared connections)
-- [Community 80](Community_80.md) (6 shared connections)
+- [Community 589](Community_589.md) (6 shared connections)
 - [Community 129](Community_129.md) (5 shared connections)
 - [Community 24](Community_24.md) (4 shared connections)
-- [Community 233](Community_233.md) (3 shared connections)
-- [Community 589](Community_589.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
 - [Community 495](Community_495.md) (1 shared connections)
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 97 (68%)
-- INFERRED: 45 (32%)
+- EXTRACTED: 100 (69%)
+- INFERRED: 45 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

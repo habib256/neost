@@ -4,63 +4,69 @@
 
 ## Key Concepts
 
-- **MoiraDataflow_cpp.h** (69 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.getFC()** (14 connections) — `extern/moira/Moira/Moira.h`
-- **.addrMask()** (12 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
-- **.dsack()** (10 connections) — `src/core/Cpu68k.cpp`
-- **willAccessBus()** (9 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **.watchAccessRead()** (6 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.didReachWatchpoint()** (6 connections) — `src/core/Cpu68k.cpp`
-- **didAccessBus()** (6 connections) — `extern/moira/Moira/MoiraInterface.h`
-- **Mode** (6 connections)
-- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
-- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **WRITE()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **.translate()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **.getIRD()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::completesDataCycle()** (4 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **selftest_logic.cpp** (121 connections) — `tests/selftest_logic.cpp`
+- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
+- **checkBool()** (50 connections) — `tests/selftest_logic.cpp`
+- **.run()** (33 connections) — `src/core/Cpu68k.hpp`
+- **parseConfigLine()** (29 connections) — `src/gui/AppConfig.cpp`
+- **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
+- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
+- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
+- **.saveState()** (21 connections) — `src/core/Machine.hpp`
+- **checkInt()** (20 connections) — `tests/selftest_logic.cpp`
+- **testFalcon040Profile()** (19 connections) — `tests/selftest_logic.cpp`
+- **.read32()** (17 connections) — `src/core/Bus.hpp`
+- **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
+- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testConfigParser()** (14 connections) — `tests/selftest_logic.cpp`
+- **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
+- **testTtCback()** (13 connections) — `tests/tt_ciin_logic.cpp`
+- **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
+- **testGmSynth()** (11 connections) — `tests/selftest_logic.cpp`
+- **.setBreakpoint()** (10 connections) — `src/core/Cpu68k.hpp`
+- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
+- **testTtCiin()** (10 connections) — `tests/tt_ciin_logic.cpp`
+- **loadProfileInto()** (8 connections) — `src/gui/AppConfig.cpp`
+- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
 - *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (48 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
-- [Community 4](Community_4.md) (10 shared connections)
-- [Community 391](Community_391.md) (9 shared connections)
-- [Community 16](Community_16.md) (9 shared connections)
-- [Community 428](Community_428.md) (7 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 284](Community_284.md) (5 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 653](Community_653.md) (67 shared connections)
+- [Community 447](Community_447.md) (30 shared connections)
+- [Community 10](Community_10.md) (24 shared connections)
+- [Community 550](Community_550.md) (24 shared connections)
+- [Community 373](Community_373.md) (24 shared connections)
+- [Community 230](Community_230.md) (23 shared connections)
+- [Community 27](Community_27.md) (20 shared connections)
+- [Community 460](Community_460.md) (19 shared connections)
+- [Community 701](Community_701.md) (15 shared connections)
+- [Community 23](Community_23.md) (9 shared connections)
+- [Community 281](Community_281.md) (8 shared connections)
+- [Community 332](Community_332.md) (8 shared connections)
 
 ## Source Files
 
-- `docs/CPU_SWAP_GATE.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraInterface.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/gui/AppConfig.cpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/StKeysSymbolic.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/psg_odd_write_logic.cpp`
+- `tests/selftest_logic.cpp`
+- `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 155 (64%)
-- INFERRED: 89 (36%)
+- EXTRACTED: 349 (55%)
+- INFERRED: 284 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

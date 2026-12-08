@@ -1,32 +1,29 @@
 # Community 572
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (8 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **Blitter** (1 connections)
+- **Bus** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 650](Community_650.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `tests/blitter_reset_retention_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (86%)
-- INFERRED: 2 (14%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

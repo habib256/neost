@@ -1,20 +1,13 @@
 # Community 241
 
-> 29 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **Device** (16 connections) — `src/audio/MidiInHost.hpp`
-- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
 - **Want** (9 connections) — `src/audio/MidiInHost.hpp`
-- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
 - **string** (3 connections)
 - **vector** (3 connections)
-- **vector** (3 connections)
-- **string** (2 connections)
-- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
 - **closing** (1 connections) — `src/audio/MidiInHost.hpp`
 - **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
 - **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
@@ -29,25 +22,22 @@
 - **name** (1 connections) — `src/audio/MidiInHost.hpp`
 - **uid** (1 connections) — `src/audio/MidiInHost.hpp`
 - **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 220](Community_220.md) (8 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
+- [Community 220](Community_220.md) (5 shared connections)
+- [Community 410](Community_410.md) (2 shared connections)
 - [Community 104](Community_104.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
 - `src/audio/MidiInHost.hpp`
-- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

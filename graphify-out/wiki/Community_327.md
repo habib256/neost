@@ -1,38 +1,47 @@
 # Community 327
 
-> 15 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **pthread_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **thread** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
+- **.render()** (6 connections) — `src/audio/Audio.hpp`
+- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.pull()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.push()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.reset()** (2 connections) — `src/core/Pacing.hpp`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
+- **vector** (1 connections)
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (2 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/audio/Audio.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

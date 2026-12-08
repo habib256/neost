@@ -1,49 +1,60 @@
 # Community 275
 
-> 17 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
-- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sciFramingError()** (4 connections) — `src/io/Ikbd.cpp`
-- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
-- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
-- **.onResetResponse()** (2 connections) — `src/io/Ikbd.hpp`
-- **.onRxDeliver()** (2 connections) — `src/io/Ikbd.hpp`
+- **run()** (26 connections) — `src/headless/Server.cpp`
+- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
+- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
+- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
+- **arity()** (5 connections) — `src/headless/Server.cpp`
+- **string** (5 connections)
+- **.setStePads()** (4 connections) — `src/core/Machine.hpp`
+- **words()** (4 connections) — `src/headless/Server.cpp`
+- **parseLong()** (3 connections) — `src/headless/Server.cpp`
+- **reply()** (3 connections) — `src/headless/Server.cpp`
+- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
+- **vector** (3 connections)
+- **.setStePadButtons()** (2 connections) — `src/core/Bus.hpp`
+- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
+- **Machine** (2 connections)
+- **data** (2 connections) — `src/headless/Server.cpp`
+- **size_t** (1 connections)
+- **Options** (1 connections)
+- **frame** (1 connections) — `src/headless/Server.cpp`
+- **joy0** (1 connections) — `src/headless/Server.cpp`
+- **joy1** (1 connections) — `src/headless/Server.cpp`
+- **joyKnown** (1 connections) — `src/headless/Server.cpp`
+- **used** (1 connections) — `src/headless/Server.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (16 shared connections)
-- [Community 125](Community_125.md) (15 shared connections)
-- [Community 6](Community_6.md) (12 shared connections)
-- [Community 383](Community_383.md) (6 shared connections)
-- [Community 313](Community_313.md) (4 shared connections)
-- [Community 354](Community_354.md) (2 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 643](Community_643.md) (8 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 45](Community_45.md) (3 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 496](Community_496.md) (3 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/headless/Server.cpp`
 - `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (66%)
-- INFERRED: 28 (34%)
+- EXTRACTED: 38 (57%)
+- INFERRED: 29 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

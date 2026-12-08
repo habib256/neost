@@ -1,51 +1,52 @@
 # Community 383
 
-> 17 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
-- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
-- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
-- **joyProbe_** (3 connections) — `src/io/Ikbd.hpp`
-- **.liftPause()** (2 connections) — `src/io/Ikbd.hpp`
-- **bcdCheck()** (2 connections) — `src/io/Ikbd.cpp`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **testHostFrontend()** (12 connections) — `tests/host_frontend_logic.cpp`
+- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
+- **.tryPop()** (7 connections) — `src/audio/MidiInHost.hpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.release()** (3 connections) — `src/gui/StKeys.hpp`
+- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
+- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **holding_** (1 connections) — `src/gui/StKeys.hpp`
+- **kept_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 125](Community_125.md) (9 shared connections)
-- [Community 275](Community_275.md) (6 shared connections)
-- [Community 354](Community_354.md) (6 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 313](Community_313.md) (2 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 300](Community_300.md) (3 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 138](Community_138.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 45](Community_45.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/gui/App.cpp`
+- `src/gui/NavRepeat.hpp`
+- `src/gui/StKeys.hpp`
+- `tests/host_frontend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (73%)
-- INFERRED: 17 (27%)
+- EXTRACTED: 18 (45%)
+- INFERRED: 22 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

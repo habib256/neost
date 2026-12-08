@@ -1,33 +1,35 @@
 # Community 607
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
+- **.fifoRefill()** (3 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
+- **Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **.startNewFrame()** (2 connections) — `src/core/DmaSound.hpp`
 
 ## Relationships
 
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 419](Community_419.md) (2 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 618](Community_618.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_ack_priority_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/DmaSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 5 (28%)
+- INFERRED: 13 (72%)
 - AMBIGUOUS: 0 (0%)
 
 ---

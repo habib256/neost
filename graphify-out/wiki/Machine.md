@@ -1,13 +1,12 @@
 # Machine
 
-> God node · 355 connections · `src/core/Machine.hpp`
+> God node · 322 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
 ## Connections by Relation
 
 ### contains
-- Machine.hpp `EXTRACTED`
 - Machine.hpp `EXTRACTED`
 - SessionConfig `EXTRACTED`
 - StateBases `EXTRACTED`
@@ -45,18 +44,18 @@
 - .restartLostSession_() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
-- .loadStateBody_() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`
 - .saveState() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
+- .loadStateBody_() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .loadState() `EXTRACTED`
+- .runFrame() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
 - .saveStateWithMedia() `EXTRACTED`
-- .keyEvent() `EXTRACTED`
-- *…and 181 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 151 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - FalconIde `EXTRACTED`
@@ -79,7 +78,7 @@
 - testDataCycleNested030() `INFERRED`
 - testFalconHostBusCycles() `INFERRED`
 - testTtCback() `INFERRED`
-- *…and 54 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 52 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

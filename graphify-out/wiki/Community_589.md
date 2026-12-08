@@ -1,59 +1,60 @@
 # Community 589
 
-> 47 nodes
+> 62 nodes
 
 ## Key Concepts
 
+- **write_prg()** (76 connections) — `tools/run_libretro.py`
 - **write_floppy()** (39 connections) — `tools/run_libretro.py`
+- **run_falcon040.py** (17 connections) — `tools/run_falcon040.py`
 - **case_drive_overlay()** (11 connections) — `tools/run_libretro.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **main()** (9 connections) — `tools/run_falcon040.py`
 - **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
 - **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
 - **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
 - **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **_be32()** (6 connections) — `tools/run_libretro.py`
+- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
 - **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_playlist_hardware()** (6 connections) — `tools/run_libretro.py`
+- **run()** (5 connections) — `tools/run_falcon040.py`
 - **case_autorun()** (5 connections) — `tools/run_libretro.py`
 - **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
 - **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
 - **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
 - **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
 - **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
-- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
-- **setup()** (4 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
-- **_env()** (4 connections) — `tools/run_libretro.py`
-- **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
-- **frames_to_title()** (3 connections) — `tools/run_libretro.py`
-- **floppy()** (3 connections) — `tools/run_libretro.py`
-- **badge()** (2 connections) — `tools/run_libretro.py`
-- **_env()** (2 connections) — `tools/run_libretro.py`
-- **pixels()** (2 connections) — `tools/run_libretro.py`
-- *... and 22 more nodes in this community*
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (35 shared connections)
-- [Community 24](Community_24.md) (14 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
-- [Community 233](Community_233.md) (2 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
+- [Community 646](Community_646.md) (61 shared connections)
+- [Community 24](Community_24.md) (13 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 46](Community_46.md) (8 shared connections)
+- [Community 204](Community_204.md) (6 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
+- [Community 8](Community_8.md) (6 shared connections)
+- [Community 48](Community_48.md) (6 shared connections)
+- [Community 140](Community_140.md) (6 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 233](Community_233.md) (3 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 
 ## Source Files
 
+- `tools/run_falcon040.py`
 - `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 130 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 231 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

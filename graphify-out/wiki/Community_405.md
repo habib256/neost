@@ -4,34 +4,44 @@
 
 ## Key Concepts
 
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
+- **.write()** (6 connections) — `src/io/TtRtc.hpp`
+- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
+- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
+- **.loadBatteryImage()** (3 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::batteryImage()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
+- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
+- **string** (1 connections)
+- **string_view** (1 connections)
 
 ## Relationships
 
-- [Community 402](Community_402.md) (6 shared connections)
+- [Community 124](Community_124.md) (10 shared connections)
+- [Community 400](Community_400.md) (10 shared connections)
+- [Community 613](Community_613.md) (3 shared connections)
 - [Community 460](Community_460.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 625](Community_625.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 626](Community_626.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 648](Community_648.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_stop_logic.cpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (85%)
-- INFERRED: 4 (15%)
+- EXTRACTED: 39 (81%)
+- INFERRED: 9 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

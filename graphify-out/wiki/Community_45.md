@@ -1,58 +1,70 @@
 # Community 45
 
-> 71 nodes
+> 106 nodes
 
 ## Key Concepts
 
 - **Isp1160** (82 connections) — `src/io/Isp1160.hpp`
+- **runDueFrames()** (33 connections) — `src/gui/AppLoop.cpp`
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **.attach()** (8 connections) — `src/io/Isp1160.hpp`
+- **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
+- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
 - **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
-- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
-- **.keyEvent()** (3 connections) — `src/io/Isp1160.hpp`
-- **.mouseEvent()** (3 connections) — `src/io/Isp1160.hpp`
-- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
-- **.setClock()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **.poll()** (2 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
-- **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
-- **function** (2 connections)
-- *... and 46 more nodes in this community*
+- *... and 81 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (15 shared connections)
-- [Community 157](Community_157.md) (7 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
-- [Community 22](Community_22.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 378](Community_378.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 136](Community_136.md) (22 shared connections)
+- [Community 460](Community_460.md) (17 shared connections)
+- [Community 10](Community_10.md) (17 shared connections)
+- [Community 40](Community_40.md) (9 shared connections)
+- [Community 89](Community_89.md) (9 shared connections)
+- [Community 447](Community_447.md) (8 shared connections)
+- [Community 550](Community_550.md) (8 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 52](Community_52.md) (6 shared connections)
+- [Community 93](Community_93.md) (6 shared connections)
+- [Community 1](Community_1.md) (5 shared connections)
+- [Community 189](Community_189.md) (5 shared connections)
 
 ## Source Files
 
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/Dsp56001.hpp`
 - `src/io/Isp1160.cpp`
 - `src/io/Isp1160.hpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (86%)
-- INFERRED: 17 (14%)
+- EXTRACTED: 176 (48%)
+- INFERRED: 190 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

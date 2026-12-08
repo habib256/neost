@@ -1,10 +1,9 @@
 # Community 399
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
 - **follow()** (8 connections) — `tests/hog_rig.hpp`
 - **unpark()** (7 connections) — `tests/hog_rig.hpp`
 - **park()** (6 connections) — `tests/hog_rig.hpp`
@@ -19,12 +18,12 @@
 
 ## Relationships
 
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 314](Community_314.md) (4 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
+- [Community 701](Community_701.md) (8 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,8 +32,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (65%)
-- INFERRED: 15 (35%)
+- EXTRACTED: 21 (58%)
+- INFERRED: 15 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---
