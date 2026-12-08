@@ -1,6 +1,6 @@
 # Community 47
 
-> 61 nodes
+> 59 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
 - **unistd** (13 connections)
 - **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
-- **Socket.hpp** (11 connections) — `src/net/Socket.hpp`
 - **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
 - **TtLan.hpp** (8 connections) — `src/headless/TtLan.hpp`
 - **cerrno** (8 connections)
@@ -26,32 +25,32 @@
 - **in** (5 connections)
 - **winsock2** (5 connections)
 - **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
-- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
 - **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
 - **sockAcceptPending()** (4 connections) — `src/net/Socket.cpp`
-- *... and 36 more nodes in this community*
+- **sockShutdown()** (4 connections) — `src/net/Socket.cpp`
+- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (26 shared connections)
+- [Community 550](Community_550.md) (21 shared connections)
 - [Community 553](Community_553.md) (19 shared connections)
-- [Community 291](Community_291.md) (11 shared connections)
-- [Community 56](Community_56.md) (8 shared connections)
-- [Community 293](Community_293.md) (6 shared connections)
-- [Community 332](Community_332.md) (5 shared connections)
+- [Community 482](Community_482.md) (11 shared connections)
+- [Community 142](Community_142.md) (9 shared connections)
+- [Community 56](Community_56.md) (7 shared connections)
 - [Community 204](Community_204.md) (4 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
 - [Community 28](Community_28.md) (2 shared connections)
-- [Community 504](Community_504.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
 - [Community 227](Community_227.md) (2 shared connections)
 - [Community 103](Community_103.md) (2 shared connections)
+- [Community 161](Community_161.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/headless/TtLan.cpp`
 - `src/headless/TtLan.hpp`
-- `src/io/Scc.hpp`
 - `src/net/MidiRing.cpp`
 - `src/net/Socket.cpp`
 - `src/net/Socket.hpp`
@@ -61,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 202 (91%)
-- INFERRED: 20 (9%)
+- EXTRACTED: 194 (91%)
+- INFERRED: 19 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

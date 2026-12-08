@@ -1,59 +1,64 @@
 # Community 142
 
-> 67 nodes
+> 61 nodes
 
 ## Key Concepts
 
-- **write_prg()** (76 connections) — `tools/run_libretro.py`
-- **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
-- **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
-- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
-- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
-- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
-- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
-- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
-- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
-- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
-- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
-- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
-- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
-- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
-- **case_fast_floppy_idle()** (4 connections) — `tools/run_libretro.py`
-- **case_midi_in()** (4 connections) — `tools/run_libretro.py`
-- **case_needs_ste()** (4 connections) — `tools/run_libretro.py`
-- *... and 42 more nodes in this community*
+- **MidiRing** (40 connections) — `src/net/MidiRing.hpp`
+- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
+- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **.ingest()** (6 connections) — `src/net/MidiRing.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.encode()** (5 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
+- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
+- **.open()** (3 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
+- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (57 shared connections)
-- [Community 247](Community_247.md) (14 shared connections)
-- [Community 262](Community_262.md) (7 shared connections)
-- [Community 52](Community_52.md) (6 shared connections)
-- [Community 46](Community_46.md) (6 shared connections)
-- [Community 471](Community_471.md) (5 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 139](Community_139.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
+- [Community 47](Community_47.md) (9 shared connections)
+- [Community 175](Community_175.md) (6 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/EXTENSIONS.md`
+- `src/audio/MidiInHost.hpp`
+- `src/gui/App.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 197 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 82 (71%)
+- INFERRED: 33 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

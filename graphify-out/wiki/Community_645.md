@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **Checks** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **count** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

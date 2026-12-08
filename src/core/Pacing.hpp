@@ -150,9 +150,8 @@ inline int64_t frameNanos (int64_t frameCycles) {
 // qu'un bloc du backend `block`, sinon le callback suivant recouperait aussitôt.
 inline uint32_t refillThreshold(bool played, uint32_t dryFrames, uint32_t block,
                                 uint32_t prime, uint32_t recover, uint32_t longGap) {
-    if (!played) return prime;
-    const uint32_t want = dryFrames >= longGap ? prime : recover;
-    return want > block ? want : block;
+    const uint32_t want = !played || dryFrames >= longGap ? prime : recover;
+    return std::max(want, block);
 }
 
 // Fondu linéaire de `n` frames stéréo entrelacées (n ≤ frames du bloc) : `up` = entrée

@@ -18,6 +18,20 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Cas limites de la souris, de l’audio et du retour arrière
+
+- La souris conserve sa fraction de déplacement après une mesure non finie et
+  borne les grands deltas. Un relâchement reste transmis si la géométrie
+  disparaît entre l’appui et le relâchement. Une projection CRT non finie est
+  écartée avant la conversion en coordonnées Atari.
+- L’amorçage audio tient compte de la taille du premier bloc, dans la limite de
+  l’anneau. Les sons du lecteur reconnaissent les échantillons de déplacement ou
+  de démarrage installés seuls. Le bruit du moteur monte et descend en 10 ms
+  à la fréquence audio négociée.
+- Le retour arrière passe à la capture précédente même avec une capture par
+  trame. Il signale la fin de l’historique et vide celui-ci dès qu’un média
+  incompatible est présent à une frontière de trame.
+
 ## 2026-12-08 — Configurations et profils de session
 
 - Un profil mémorise les cibles SCSI et les lecteurs CD absents, ainsi que

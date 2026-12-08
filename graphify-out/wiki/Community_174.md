@@ -1,68 +1,68 @@
 # Community 174
 
-> 43 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **.machineType()** (49 connections) — `src/core/Machine.hpp`
-- **DebugReport.cpp** (33 connections) — `src/core/DebugReport.cpp`
-- **drawStatusBar()** (20 connections) — `src/gui/AppLoop.cpp`
-- **report()** (19 connections) — `src/core/DebugReport.cpp`
-- **Out** (18 connections) — `src/core/DebugReport.cpp`
-- **Machine** (17 connections)
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
-- **.falconNvram()** (12 connections) — `src/core/Bus.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
-- **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
-- **views()** (9 connections) — `src/core/DebugReport.cpp`
-- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
-- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
-- **cpuView()** (8 connections) — `src/core/DebugReport.cpp`
-- **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
-- **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
-- **string** (8 connections)
-- **.mountedPath()** (7 connections) — `src/io/Ncr5380.hpp`
-- **NvramImage** (7 connections) — `src/core/DebugReport.hpp`
-- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
-- **available()** (5 connections) — `src/core/DebugReport.cpp`
-- **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
-- **scuView()** (5 connections) — `src/core/DebugReport.cpp`
-- *... and 18 more nodes in this community*
+- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
+- **Machine** (15 connections)
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
+- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
+- **.inserted()** (9 connections) — `src/io/Fdc.hpp`
+- **.finishFrame()** (8 connections) — `src/core/Shifter.hpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
+- **.motorOn()** (5 connections) — `src/io/Fdc.hpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
+- **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (5 connections) — `CHANGELOG.md`
+- **Synchronisation CPU dans Vector Rally et Obsession** (5 connections) — `docs/LIBRETRO.md`
+- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **ttNvramAttach()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
+- **performanceEnabled()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_data()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 175](Community_175.md) (20 shared connections)
-- [Community 214](Community_214.md) (15 shared connections)
-- [Community 496](Community_496.md) (12 shared connections)
-- [Community 172](Community_172.md) (8 shared connections)
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 85](Community_85.md) (6 shared connections)
-- [Community 155](Community_155.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 626](Community_626.md) (4 shared connections)
+- [Community 52](Community_52.md) (25 shared connections)
+- [Community 496](Community_496.md) (7 shared connections)
+- [Community 128](Community_128.md) (6 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
+- [Community 314](Community_314.md) (4 shared connections)
+- [Community 503](Community_503.md) (4 shared connections)
+- [Community 248](Community_248.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 446](Community_446.md) (3 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 203](Community_203.md) (3 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/LIBRETRO.md`
+- `src/android/main_android.cpp`
 - `src/core/Bus.hpp`
-- `src/core/DebugReport.cpp`
-- `src/core/DebugReport.hpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/MediaPages.cpp`
-- `src/io/Ncr5380.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/Fdc.hpp`
 - `src/libretro/neost_libretro.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 141 (53%)
-- INFERRED: 125 (47%)
+- EXTRACTED: 89 (55%)
+- INFERRED: 73 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

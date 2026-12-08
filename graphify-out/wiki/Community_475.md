@@ -1,33 +1,29 @@
 # Community 475
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
-- **raw()** (3 connections) — `tools/make_selftest_cart.py`
-- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
-- **main()** (3 connections) — `tools/make_selftest_cart.py`
-- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
-- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
-- **br()** (1 connections) — `tools/make_selftest_cart.py`
-- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
-- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **CustomW** (8 connections) — `src/io/Ikbd.hpp`
+- **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_DRAGONNELS** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_FROGGIES** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_IGNORE** (1 connections) — `src/io/Ikbd.hpp`
+- **CW_NONE** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 207](Community_207.md) (2 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_selftest_cart.py`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

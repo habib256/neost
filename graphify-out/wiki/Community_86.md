@@ -32,10 +32,9 @@
 ## Relationships
 
 - [Community 88](Community_88.md) (4 shared connections)
-- [Community 613](Community_613.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 613](Community_613.md) (3 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files

@@ -1,42 +1,28 @@
 # Community 582
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
-- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
-- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
-- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
-- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
+- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 622](Community_622.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 430](Community_430.md) (2 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `docs/HATARI_MAPPING.md`
-- `src/io/GemdosHd.hpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (41%)
-- INFERRED: 13 (59%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

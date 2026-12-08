@@ -1,6 +1,6 @@
 # Community 53
 
-> 134 nodes
+> 132 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **.ready()** (10 connections) — `src/io/CdRom.hpp`
 - **.reply()** (10 connections) — `src/io/CdRom.hpp`
 - **.cmdPlay()** (9 connections) — `src/io/CdRom.hpp`
+- **.eject()** (9 connections) — `src/io/CdRom.hpp`
 - **be16()** (9 connections) — `src/io/CdRom.cpp`
 - **.advanceAudio()** (8 connections) — `src/io/CdRom.hpp`
 - **.cmdMechanismStatus()** (8 connections) — `src/io/CdRom.hpp`
@@ -28,21 +29,20 @@
 - **.putQ()** (7 connections) — `src/io/CdRom.hpp`
 - **.lbaToMsf()** (6 connections) — `src/io/CdImage.hpp`
 - **.audioFrame()** (6 connections) — `src/io/CdRom.hpp`
-- **.buildStreamBlock()** (6 connections) — `src/io/CdRom.hpp`
-- *... and 109 more nodes in this community*
+- *... and 107 more nodes in this community*
 
 ## Relationships
 
 - [Community 131](Community_131.md) (36 shared connections)
-- [Community 548](Community_548.md) (21 shared connections)
+- [Community 548](Community_548.md) (20 shared connections)
+- [Community 85](Community_85.md) (8 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
-- [Community 85](Community_85.md) (6 shared connections)
-- [Community 172](Community_172.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 553](Community_553.md) (5 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 482](Community_482.md) (2 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 263 (71%)
-- INFERRED: 110 (29%)
+- EXTRACTED: 260 (70%)
+- INFERRED: 112 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,47 @@
 # Community 262
 
-> 30 nodes
+> 37 nodes
 
 ## Key Concepts
 
+- **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
 - **iso_image()** (15 connections) — `tools/run_cdrom.py`
 - **main()** (15 connections) — `tools/run_cdrom.py`
 - **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
-- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
 - **audio_track()** (7 connections) — `tools/run_cdrom.py`
 - **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **judge()** (6 connections) — `tools/run_cdrom.py`
 - **judge_audio()** (6 connections) — `tools/run_cdrom.py`
 - **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
+- **judge_sound()** (5 connections) — `tools/run_cdrom.py`
+- **read_wav()** (5 connections) — `tools/run_cdrom.py`
 - **audio_commands()** (4 connections) — `tools/run_cdrom.py`
+- **both16()** (4 connections) — `tools/run_cdrom.py`
+- **both32()** (4 connections) — `tools/run_cdrom.py`
+- **dir_record()** (4 connections) — `tools/run_cdrom.py`
 - **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
-- **drvmap()** (4 connections) — `tools/run_libretro.py`
+- **commands()** (3 connections) — `tools/run_cdrom.py`
 - **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
 - **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
+- **run()** (3 connections) — `tools/run_cdrom.py`
+- **send()** (2 connections) — `tools/run_cdrom.py`
+- **scsi_length()** (2 connections) — `tools/run_cdrom.py`
+- **Path** (2 connections)
 - **body()** (1 connections) — `tools/run_cdrom.py`
 - **put()** (1 connections) — `tools/run_cdrom.py`
-- **want()** (1 connections) — `tools/run_cdrom.py`
-- **psg_adc()** (1 connections) — `tools/run_libretro.py`
-- **Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une…** (1 connections) — `tools/run_cdrom.py`
-- **Codec du Falcon : ADC sur la prise micro des deux voies ($FF8938 = 0), cadence…** (1 connections) — `tools/run_cdrom.py`
-- **Codec sorti du silence ($FF8921 = 3), ADC laissé sur le PSG ($FF8938 = 3,…** (1 connections) — `tools/run_cdrom.py`
-- **Rend (image, LBA du fichier témoin). Racine au bloc 20, fichier au bloc 21.** (1 connections) — `tools/run_cdrom.py`
-- **Cœur avec EmuTOS 512 Kio (TT ou Falcon) ; None si la ROM n'est pas déposée.** (1 connections) — `tools/run_libretro.py`
-- *... and 5 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 204](Community_204.md) (20 shared connections)
-- [Community 646](Community_646.md) (15 shared connections)
-- [Community 142](Community_142.md) (7 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
+- [Community 646](Community_646.md) (13 shared connections)
+- [Community 204](Community_204.md) (11 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
 - [Community 80](Community_80.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 85 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 100 (95%)
+- INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

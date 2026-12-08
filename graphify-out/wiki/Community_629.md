@@ -1,29 +1,25 @@
 # Community 629
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **data** (1 connections) — `src/libretro/libretro.h`
-- **meta** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **failed** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (3 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
-- **b** (1 connections) — `src/core/HeatMapView.hpp`
-- **g** (1 connections) — `src/core/HeatMapView.hpp`
-- **r** (1 connections) — `src/core/HeatMapView.hpp`
+- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 

@@ -542,6 +542,10 @@ static void testMouseScale() {
       checkBool("vitesse NaN → défaut, pas de NaN propagé", d == 10 && std::isfinite(a), true); }
     { double a = std::nan(""); const int d = step(10, 1.0f, a);
       checkBool("reste NaN assaini", d == 10 && std::isfinite(a), true); }
+    { double a = 0.5; const int d = step(std::nan(""), 1.0f, a);
+      checkBool("delta NaN ignoré, fraction conservée", d == 0 && a == 0.5, true); }
+    { double a = 0; const int d = step(1e40, 4.0f, a);
+      checkBool("delta fini hors plage saturé", d == (1 << 20) && a == 0, true); }
 }
 
 // -----------------------------------------------------------------------------
@@ -605,6 +609,7 @@ static void testAudioRefill() {
     using neost::pacing::refillThreshold;
     // 48 kHz : coussin 4080 frames (85 ms), reprise courte 960 (20 ms), coupure ≥ 2400 (50 ms).
     checkInt("avant la 1re lecture : coussin complet", refillThreshold(false, 0, 441, 4080, 960, 2400), 4080);
+    checkInt("premier bloc plus grand que le coussin", refillThreshold(false, 0, 4096, 960, 960, 2400), 4096);
     checkInt("micro-décrochage (10 ms à sec) : reprise courte", refillThreshold(true, 480, 441, 4080, 960, 2400), 960);
     checkInt("vraie coupure (200 ms à sec) : coussin complet", refillThreshold(true, 9600, 441, 4080, 960, 2400), 4080);
     checkInt("jamais moins qu'un bloc backend", refillThreshold(true, 0, 2048, 4080, 960, 2400), 2048);

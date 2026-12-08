@@ -57,7 +57,9 @@ void Audio::render(float* out, uint32_t frames, uint32_t /*sampleRate*/) {
         // demande courante (cf. neost::pacing::refillThreshold).
         const uint32_t threshold = neost::pacing::refillThreshold(
             played_, dryFrames_, frames, primeSamples_, recoverSamples_, longGapFrames_);
-        if (ring_.available() < size_t(threshold) * 2) {
+        // Un bloc plus grand que l'anneau est servi avec le silence de pull().
+        const size_t needed = std::min(ring_.capacity(), size_t(threshold) * 2);
+        if (ring_.available() < needed) {
             std::fill(out, out + need, 0.0f);
             if (played_ && dryFrames_ < 0x7FFFFFFFu - frames) dryFrames_ += frames;
             return;

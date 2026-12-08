@@ -4,10 +4,10 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.expect()** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **count** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
@@ -15,7 +15,7 @@
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 

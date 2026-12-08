@@ -1,33 +1,30 @@
 # Community 537
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **initializer_list** (1 connections)
+- **path** (1 connections)
 - **vector** (1 connections)
-- **Sector** (1 connections)
 
 ## Relationships
 
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 168](Community_168.md) (1 shared connections)
-- [Community 436](Community_436.md) (1 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
-- `src/io/WrittenTrack.hpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **DtaResult** (4 connections) — `src/io/GemdosHd.hpp`
-- **Error** (1 connections) — `src/io/GemdosHd.hpp`
-- **Ok** (1 connections) — `src/io/GemdosHd.hpp`
-- **Skip** (1 connections) — `src/io/GemdosHd.hpp`
+- **Checks** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **count** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_media_change_logic.cpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 

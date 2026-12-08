@@ -1,26 +1,28 @@
 # Community 671
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **count** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
+- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_timing_logic.cpp`
+- `docs/IMPLEMENTED.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (40%)
+- INFERRED: 3 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

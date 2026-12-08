@@ -84,6 +84,7 @@ bool DriveSoundMix::readWav(const std::string& path, uint32_t rate, std::vector<
 
 bool DriveSoundMix::load(const std::string& dir, uint32_t rate) {
     reset();
+    motorRamp_ = rate ? 100.0f / float(rate) : 1.0f;  // 10 ms
     readWav(dir + "/drive_spin.wav", rate, spin_);
     readWav(dir + "/drive_startup.wav", rate, startup_);
     readWav(dir + "/drive_seek.wav", rate, seek_);
@@ -122,12 +123,11 @@ void DriveSoundMix::setMotor(bool on) {
 
 void DriveSoundMix::mix(float* stereo, int frames, float gain) {
     if (frames <= 0) return;
-    // Rampe de ~10 ms à 48 kHz sur l'entrée et la sortie du ronron.
-    constexpr float kRamp = 1.0f / 480.0f;
+    // Même durée de rampe à l'entrée et à la sortie du ronron.
     for (int i = 0; i < frames; ++i) {
         float s = 0.0f;
         const float target = motor_ ? 1.0f : 0.0f;
-        motorLevel_ += std::clamp(target - motorLevel_, -kRamp, kRamp);
+        motorLevel_ += std::clamp(target - motorLevel_, -motorRamp_, motorRamp_);
         if (motorLevel_ > 0.0f && !spin_.empty()) {
             s += spin_[spinPos_] * motorLevel_;
             if (++spinPos_ >= spin_.size()) spinPos_ = 0;

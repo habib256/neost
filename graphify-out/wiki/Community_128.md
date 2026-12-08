@@ -1,62 +1,62 @@
 # Community 128
 
-> 38 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
-- **string** (7 connections)
-- **sstream** (7 connections)
-- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
-- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
-- **ki()** (5 connections) — `src/io/DongleTable.cpp`
-- **lower()** (5 connections) — `src/io/DongleTable.cpp`
-- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
-- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
-- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
-- **trim()** (4 connections) — `src/io/DongleTable.cpp`
-- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
-- **vector** (2 connections)
-- **Device** (2 connections)
-- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
-- **Cubase2** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 13 more nodes in this community*
+- **notify()** (26 connections) — `src/libretro/neost_libretro.cpp`
+- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **logf()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (10 connections)
+- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **undoRestartFor()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **machineLabel()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **publishMemoryMap()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **restartSnapshot()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
+- **parseRam()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **loadContentOrDrop()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_cheat_set()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 93](Community_93.md) (10 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 587](Community_587.md) (4 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 355](Community_355.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 496](Community_496.md) (31 shared connections)
+- [Community 52](Community_52.md) (30 shared connections)
+- [Community 10](Community_10.md) (14 shared connections)
+- [Community 87](Community_87.md) (8 shared connections)
+- [Community 446](Community_446.md) (7 shared connections)
+- [Community 451](Community_451.md) (7 shared connections)
+- [Community 172](Community_172.md) (6 shared connections)
+- [Community 174](Community_174.md) (6 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 203](Community_203.md) (4 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 168](Community_168.md) (3 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
+- `src/core/Machine.cpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 139 (73%)
+- INFERRED: 52 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

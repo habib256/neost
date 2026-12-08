@@ -1,60 +1,68 @@
 # Community 67
 
-> 51 nodes
+> 117 nodes
 
 ## Key Concepts
 
-- **Core** (42 connections) — `tools/libretro_frontend.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **sandbox()** (12 connections) — `tools/run_libretro.py`
-- **.load()** (11 connections) — `tools/libretro_frontend.py`
-- **.run()** (11 connections) — `tools/libretro_frontend.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- **.close()** (7 connections) — `tools/libretro_frontend.py`
-- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
-- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
-- **child()** (6 connections) — `tools/libretro_fuzz.py`
-- **Log** (5 connections) — `tools/libretro_fuzz.py`
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **main()** (5 connections) — `tools/libretro_fuzz.py`
-- **.ram()** (4 connections) — `tools/libretro_frontend.py`
-- **.key()** (3 connections) — `tools/libretro_frontend.py`
-- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
-- **.tap()** (3 connections) — `tools/libretro_frontend.py`
-- **.touch()** (3 connections) — `tools/libretro_frontend.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- *... and 26 more nodes in this community*
+- **Mt32Synth** (41 connections) — `src/audio/Mt32Synth.hpp`
+- **GmSynth** (37 connections) — `src/audio/GmSynth.hpp`
+- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
+- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
+- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
+- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
+- **Parser** (15 connections) — `src/audio/MidiMessageParser.hpp`
+- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
+- **.byte()** (8 connections) — `src/audio/MidiMessageParser.hpp`
+- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
+- **.open()** (6 connections) — `src/audio/GmSynth.hpp`
+- **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
+- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **.byteAt()** (5 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
+- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
+- **.isOpen()** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
+- **Mt32Synth::available()** (4 connections) — `src/audio/Mt32Synth.cpp`
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (14 shared connections)
-- [Community 186](Community_186.md) (8 shared connections)
-- [Community 80](Community_80.md) (7 shared connections)
-- [Community 76](Community_76.md) (6 shared connections)
-- [Community 150](Community_150.md) (5 shared connections)
-- [Community 247](Community_247.md) (4 shared connections)
-- [Community 142](Community_142.md) (4 shared connections)
-- [Community 262](Community_262.md) (3 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 214](Community_214.md) (14 shared connections)
+- [Community 87](Community_87.md) (13 shared connections)
+- [Community 94](Community_94.md) (10 shared connections)
+- [Community 38](Community_38.md) (9 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 553](Community_553.md) (5 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 482](Community_482.md) (3 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `src/audio/Audio.hpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/Mt32Synth.cpp`
+- `src/audio/Mt32Synth.hpp`
+- `src/core/Rewind.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (68%)
-- INFERRED: 47 (32%)
+- EXTRACTED: 175 (70%)
+- INFERRED: 75 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

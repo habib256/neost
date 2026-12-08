@@ -1,26 +1,27 @@
 # Community 668
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.setHeatMap()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.heatFlush()** (2 connections) — `src/core/Cpu68k.hpp`
+- **HeatMap** (2 connections)
 
 ## Relationships
 
-- [Community 171](Community_171.md) (2 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 468](Community_468.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

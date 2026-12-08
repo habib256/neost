@@ -1,47 +1,43 @@
 # Community 234
 
-> 21 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.reg()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.command()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.finish()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **live** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **psg** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
-- **sched** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
+- **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
+- **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **.resumeFromBreak()** (5 connections) — `src/io/Dsp56001.hpp`
+- **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
+- **Machine** (4 connections)
+- **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
+- **.clearBreakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
+- **string** (2 connections)
+- **App** (2 connections)
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 327](Community_327.md) (3 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 32](Community_32.md) (10 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 77](Community_77.md) (2 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_data_crc_write_logic.cpp`
+- `src/gui/ChipWindows.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 31 (63%)
+- INFERRED: 18 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -200,8 +200,12 @@ static void feedMouse(App& A) {
             pointer.reset();
         } else if (!pointer.clicks.empty()) {
             const auto action = pointer.clicks.front();
-            if (machine.desktopMouseMove(action.x, action.y, action.left, action.right))
+            if (!action.positioned) {
+                machine.mouseEvent(0, 0, action.left, action.right);
                 pointer.clicks.pop_front();
+            } else if (machine.desktopMouseMove(action.x, action.y, action.left, action.right)) {
+                pointer.clicks.pop_front();
+            }
         } else if (pointer.hovered || pointer.leftHeld || pointer.rightHeld) {
             double mx, my; hostCursorPos(window, &mx, &my);
             int x, y;

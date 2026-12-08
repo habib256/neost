@@ -1,12 +1,14 @@
 # Community 117
 
-> 35 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **StxImage** (65 connections) — `src/io/StxImage.hpp`
+- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
 - **.overlayBytes()** (4 connections) — `src/io/StxImage.hpp`
 - **2026-11-25 — Écritures des disquettes protégées dans l'état** (4 connections) — `CHANGELOG.md`
+- **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
 - **Positionnement : un cœur ST qui n'est pas Hatari** (2 connections) — `docs/LIBRETRO.md`
 - **.sides()** (1 connections) — `src/io/StxImage.hpp`
 - **.tracksPerSide()** (1 connections) — `src/io/StxImage.hpp`
@@ -27,24 +29,22 @@
 - **FLAG_RECORD_TYPE** (1 connections) — `src/io/StxImage.hpp`
 - **FLAG_RNF** (1 connections) — `src/io/StxImage.hpp`
 - **FLAG_VARIABLE_TIME** (1 connections) — `src/io/StxImage.hpp`
-- **hostCompanion_** (1 connections) — `src/io/StxImage.hpp`
-- **imagingTool_** (1 connections) — `src/io/StxImage.hpp`
-- *... and 10 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 168](Community_168.md) (14 shared connections)
-- [Community 482](Community_482.md) (7 shared connections)
-- [Community 152](Community_152.md) (3 shared connections)
-- [Community 248](Community_248.md) (2 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
+- [Community 176](Community_176.md) (10 shared connections)
+- [Community 301](Community_301.md) (6 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Community 579](Community_579.md) (2 shared connections)
+- [Community 168](Community_168.md) (2 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
 - [Community 95](Community_95.md) (1 shared connections)
 - [Community 613](Community_613.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 313](Community_313.md) (1 shared connections)
-- [Community 582](Community_582.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 63 (88%)
-- INFERRED: 9 (12%)
+- EXTRACTED: 65 (86%)
+- INFERRED: 11 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

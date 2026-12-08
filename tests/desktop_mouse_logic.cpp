@@ -31,6 +31,16 @@ int testDesktopMouse() {
     for(int i=0;i<2;++i) { p.button(false,true,516,326); p.button(false,false,516,326); }
     eq("double clic conservé",p.clicks.size(),4);
     eq("premier appui",p.clicks[0].left,true); eq("premier relâchement",p.clicks[1].left,false);
+    p.reset();
+    p.hovered = true;
+    p.button(false, true, 516, 326);
+    p.x1 = p.x0;
+    p.button(false, false, 516, 326);
+    eq("relâchement après disparition de la géométrie", p.leftHeld, false);
+    eq("relâchement sans position reste en file", p.clicks.size() == 2 && !p.clicks.back().positioned, true);
+    p.x1 = 932;
+    p.barrel = std::nan("");
+    eq("transformation CRT non finie refusée", p.point(516, 326, x, y), false);
     for (const auto model : {MachineType::St, MachineType::Falcon}) {
         auto m=std::make_unique<Machine>(1024u*1024u,CpuCore::Moira,model);
         auto& bus=m->bus;

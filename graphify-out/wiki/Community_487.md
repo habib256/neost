@@ -1,34 +1,28 @@
 # Community 487
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
-- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
-- **.event()** (5 connections) — `src/gui/StKeys.hpp`
-- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
-- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
-- **.press()** (2 connections) — `src/gui/StKeys.hpp`
-- **.held()** (1 connections) — `src/gui/StKeys.hpp`
-- **.release()** (1 connections) — `src/gui/StKeys.hpp`
-- **array** (1 connections)
-- **KeyCount** (1 connections)
-- **held_** (1 connections) — `src/gui/StKeys.hpp`
+- **setMouseCaptured()** (5 connections) — `src/web/main_web.cpp`
+- **onKey()** (4 connections) — `src/web/main_web.cpp`
+- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
+- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
+- **GLFWwindow** (3 connections)
+- **EM_BOOL** (1 connections)
+- **EmscriptenPointerlockChangeEvent** (1 connections)
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
+- [Community 68](Community_68.md) (5 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

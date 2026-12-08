@@ -30,7 +30,7 @@ public:
     // Charge drive_spin, drive_startup, drive_seek et drive_click (.wav PCM 8 ou 16
     // bits, mono ou stéréo) de `dir`, rééchantillonnés à `rate`. Faux si aucun.
     bool load(const std::string& dir, uint32_t rate);
-    bool loaded() const { return !spin_.empty() || !click_.empty(); }
+    bool loaded() const { return !spin_.empty() || !startup_.empty() || !seek_.empty() || !click_.empty(); }
 
     void onEvent(FdcSound e);
     void setMotor(bool on);
@@ -47,6 +47,7 @@ private:
     std::vector<Voice> voices_;
     bool motor_ = false;
     std::size_t spinPos_ = 0;
+    float motorRamp_ = 1.0f;
     float motorLevel_ = 0.0f;   // rampe d'entrée et de sortie du ronron (pas de clic)
 };
 
