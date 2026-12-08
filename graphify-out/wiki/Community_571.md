@@ -1,29 +1,32 @@
 # Community 571
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Import pour la 0.7.0** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-03 : `57a7035f` → `5011f37f`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-06 : `5011f37f` → `b0c0c0f7`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Mise à jour amont du 2026-12-08 : `b0c0c0f7` → `6fe85982`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **w()** (4 connections) — `tools/make_overscan_lr.py`
+- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
+- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
+- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
+- **l()** (2 connections) — `tools/make_overscan_lr.py`
+- **label()** (2 connections) — `tools/make_overscan_lr.py`
+- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
 
 ## Relationships
 
-- [Community 391](Community_391.md) (3 shared connections)
-- [Community 217](Community_217.md) (2 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/NEOST_VENDOR.md`
+- `tools/make_overscan_lr.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (60%)
-- INFERRED: 4 (40%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,39 @@
 # Community 383
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
-- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
-- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
-- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **run_bus030_bench.py** (16 connections) — `tools/run_bus030_bench.py`
+- **main()** (6 connections) — `tools/run_bus030_bench.py`
+- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **bus030_prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **prg()** (4 connections) — `tools/run_bus030_bench.py`
+- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
+- **run()** (3 connections) — `tools/run_bus030_bench.py`
+- **w()** (3 connections) — `tools/run_bus030_bench.py`
+- **machines()** (2 connections) — `tools/run_bus030_bench.py`
+- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
+- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
+- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
+- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 38](Community_38.md) (5 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Scc.hpp`
+- `tools/run_bus030_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (56%)
-- INFERRED: 17 (44%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

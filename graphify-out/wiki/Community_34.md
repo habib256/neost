@@ -1,6 +1,6 @@
 # Community 34
 
-> 74 nodes
+> 66 nodes
 
 ## Key Concepts
 
@@ -14,8 +14,6 @@
 - **main()** (11 connections) — `tools/audit_vbl_witness.py`
 - **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
 - **main()** (9 connections) — `tools/run_stcpu_bench.py`
-- **build_stcpu_bench.py** (9 connections) — `tools/build_stcpu_bench.py`
-- **test_stcpu_driver.py** (9 connections) — `tools/test_stcpu_driver.py`
 - **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
 - **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
 - **build()** (7 connections) — `tools/make_stcpu_raster.py`
@@ -28,23 +26,25 @@
 - **main()** (6 connections) — `tools/run_vbl_entry_probe.py`
 - **program()** (6 connections) — `tools/run_vbl_entry_probe.py`
 - **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
-- **build()** (5 connections) — `tools/build_stcpu_bench.py`
-- *... and 49 more nodes in this community*
+- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
+- **build()** (5 connections) — `tools/make_stcpu_rom.py`
+- **build()** (5 connections) — `tools/make_stcpu_snd.py`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (27 shared connections)
-- [Community 20](Community_20.md) (18 shared connections)
-- [Community 3](Community_3.md) (14 shared connections)
-- [Community 36](Community_36.md) (9 shared connections)
-- [Community 204](Community_204.md) (8 shared connections)
+- [Community 20](Community_20.md) (36 shared connections)
+- [Community 54](Community_54.md) (17 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
+- [Community 36](Community_36.md) (7 shared connections)
+- [Community 46](Community_46.md) (6 shared connections)
 - [Community 186](Community_186.md) (4 shared connections)
-- [Community 46](Community_46.md) (4 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/audit_vbl_witness.py`
-- `tools/build_stcpu_bench.py`
 - `tools/make_rtl_screen.py`
 - `tools/make_stcpu_raster.py`
 - `tools/make_stcpu_rom.py`
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 216 (98%)
-- INFERRED: 4 (2%)
+- EXTRACTED: 198 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

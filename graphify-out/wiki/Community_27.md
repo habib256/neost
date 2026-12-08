@@ -1,6 +1,6 @@
 # Community 27
 
-> 163 nodes
+> 117 nodes
 
 ## Key Concepts
 
@@ -8,55 +8,50 @@
 - **Cpu68k.cpp** (116 connections) — `src/core/Cpu68k.cpp`
 - **drawDebugger()** (26 connections) — `src/gui/DebugWindows.cpp`
 - **.addBusWaitCycles()** (14 connections) — `src/core/Cpu68k.hpp`
-- **neostUpdateIpl()** (14 connections) — `src/core/Cpu68k.cpp`
-- **.activate()** (12 connections) — `src/core/Cpu68k.hpp`
 - **.busClockNow()** (10 connections) — `src/core/Cpu68k.hpp`
 - **.disassemble()** (10 connections) — `src/core/Cpu68k.hpp`
-- **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
-- **Machine::rollFrameInInstruction_()** (8 connections) — `src/core/Machine.cpp`
-- **Fault** (7 connections) — `src/core/Cpu68k.hpp`
-- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::raiseHbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **Cpu68k::raiseVbl()** (7 connections) — `src/core/Cpu68k.cpp`
-- **recomputePinNextDue()** (7 connections) — `src/core/Cpu68k.cpp`
-- **.armHblPinAt()** (6 connections) — `src/core/Cpu68k.hpp`
 - **.setBusSpeed()** (6 connections) — `src/core/Cpu68k.hpp`
 - **.setWatchRange()** (6 connections) — `src/core/Cpu68k.hpp`
-- **pinsAtCycle()** (6 connections) — `src/core/Cpu68k.cpp`
-- **.armVblPinAt()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.clearWatchRange()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.normalizeWatchRange()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.setCore()** (5 connections) — `src/core/Cpu68k.hpp`
 - **.setHeatMap()** (5 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::Cpu68k()** (5 connections) — `src/core/Cpu68k.cpp`
-- *... and 138 more nodes in this community*
+- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **Fdc::registerWait()** (5 connections) — `src/io/Fdc.cpp`
+- **.debugBreakHit()** (5 connections) — `src/core/Machine.hpp`
+- **testFdcForceInterrupt()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.clearBreakpoint()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.hasBreakpoint()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.watchRangeByIndex()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.watchRangeHit()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.watchRangeKind()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.archHash()** (4 connections) — `src/core/Machine.hpp`
+- **Cpu68k::addAciaWaitCycles()** (4 connections) — `src/core/Cpu68k.cpp`
+- **Cpu68k::cyclesIntoInstr()** (4 connections) — `src/core/Cpu68k.cpp`
+- **Shifter::syncCpuBus()** (4 connections) — `src/core/Shifter.cpp`
+- **.wrFalconCfg()** (3 connections) — `src/core/Bus.hpp`
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (34 shared connections)
-- [Community 10](Community_10.md) (17 shared connections)
-- [Community 230](Community_230.md) (14 shared connections)
-- [Community 632](Community_632.md) (13 shared connections)
-- [Community 23](Community_23.md) (12 shared connections)
-- [Community 14](Community_14.md) (11 shared connections)
-- [Community 447](Community_447.md) (10 shared connections)
-- [Community 9](Community_9.md) (10 shared connections)
-- [Community 460](Community_460.md) (10 shared connections)
-- [Community 66](Community_66.md) (9 shared connections)
-- [Community 121](Community_121.md) (9 shared connections)
-- [Community 91](Community_91.md) (6 shared connections)
+- [Community 247](Community_247.md) (28 shared connections)
+- [Community 447](Community_447.md) (18 shared connections)
+- [Community 14](Community_14.md) (18 shared connections)
+- [Community 118](Community_118.md) (15 shared connections)
+- [Community 230](Community_230.md) (15 shared connections)
+- [Community 37](Community_37.md) (14 shared connections)
+- [Community 460](Community_460.md) (13 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
+- [Community 18](Community_18.md) (9 shared connections)
+- [Community 121](Community_121.md) (8 shared connections)
+- [Community 79](Community_79.md) (7 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `docs/IMPLEMENTED.md`
-- `extern/moira/Moira/Moira.h`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Tracer.hpp`
 - `src/gui/DebugWindows.cpp`
@@ -65,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 362 (64%)
-- INFERRED: 205 (36%)
+- EXTRACTED: 302 (62%)
+- INFERRED: 183 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

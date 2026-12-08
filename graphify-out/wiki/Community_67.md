@@ -33,12 +33,11 @@
 
 ## Relationships
 
-- [Community 54](Community_54.md) (10 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 204](Community_204.md) (4 shared connections)
+- [Community 20](Community_20.md) (14 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
 - [Community 321](Community_321.md) (2 shared connections)
 - [Community 186](Community_186.md) (2 shared connections)
-- [Community 701](Community_701.md) (2 shared connections)
 - [Community 140](Community_140.md) (2 shared connections)
 - [Community 157](Community_157.md) (2 shared connections)
 

@@ -7,13 +7,13 @@
 - **main_web.cpp** (94 connections) — `src/web/main_web.cpp`
 - **EMSCRIPTEN_KEEPALIVE** (46 connections)
 - **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
 - **presentFrame()** (8 connections) — `src/web/main_web.cpp`
 - **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
 - **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
 - **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
 - **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **Disque dur GEMDOS (émulation HD façon Hatari)** (6 connections) — `docs/IMPLEMENTED.md`
+- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
+- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (6 connections) — `CHANGELOG.md`
 - **announceDriveA()** (5 connections) — `src/web/main_web.cpp`
 - **neost_load_state()** (5 connections) — `src/web/main_web.cpp`
 - **neost_load_tos()** (5 connections) — `src/web/main_web.cpp`
@@ -24,38 +24,38 @@
 - **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
 - **touchLeft()** (5 connections) — `src/web/main_web.cpp`
 - **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
 - **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
 - **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
 - **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
 - **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
+- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
 - *... and 50 more nodes in this community*
 
 ## Relationships
 
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 460](Community_460.md) (7 shared connections)
 - [Community 93](Community_93.md) (6 shared connections)
-- [Community 184](Community_184.md) (5 shared connections)
+- [Community 158](Community_158.md) (6 shared connections)
 - [Community 462](Community_462.md) (5 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 460](Community_460.md) (5 shared connections)
-- [Community 158](Community_158.md) (4 shared connections)
-- [Community 701](Community_701.md) (4 shared connections)
+- [Community 447](Community_447.md) (4 shared connections)
+- [Community 118](Community_118.md) (4 shared connections)
 - [Community 130](Community_130.md) (4 shared connections)
-- [Community 447](Community_447.md) (3 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 123](Community_123.md) (2 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
 - [Community 189](Community_189.md) (2 shared connections)
+- [Community 701](Community_701.md) (2 shared connections)
+- [Community 434](Community_434.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
+- `src/io/GemdosHd.hpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 209 (88%)
-- INFERRED: 29 (12%)
+- EXTRACTED: 210 (89%)
+- INFERRED: 25 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

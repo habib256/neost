@@ -33,9 +33,9 @@
 
 ## Relationships
 
-- [Community 220](Community_220.md) (7 shared connections)
+- [Community 220](Community_220.md) (8 shared connections)
 - [Community 550](Community_550.md) (4 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
 - [Community 288](Community_288.md) (1 shared connections)
 - [Community 104](Community_104.md) (1 shared connections)
 

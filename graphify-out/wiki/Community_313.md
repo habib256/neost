@@ -1,32 +1,33 @@
 # Community 313
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
-- **.SevenZip()** (2 connections) — `src/util/Archive.cpp`
-- **.~SevenZip()** (2 connections) — `src/util/Archive.cpp`
-- **CSzArEx** (1 connections)
-- **UInt32** (1 connections)
-- **blockIndex** (1 connections) — `src/util/Archive.cpp`
-- **db** (1 connections) — `src/util/Archive.cpp`
-- **look** (1 connections) — `src/util/Archive.cpp`
-- **lookBuf** (1 connections) — `src/util/Archive.cpp`
-- **mem** (1 connections) — `src/util/Archive.cpp`
-- **outBuffer** (1 connections) — `src/util/Archive.cpp`
-- **outBufferSize** (1 connections) — `src/util/Archive.cpp`
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
 
 ## Relationships
 
-- [Community 376](Community_376.md) (3 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Archive.cpp`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 

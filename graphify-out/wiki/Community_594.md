@@ -4,27 +4,26 @@
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **vector** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
+- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
+- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
+- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,50 +1,50 @@
 # Community 36
 
-> 111 nodes
+> 78 nodes
 
 ## Key Concepts
 
 - **shutil** (93 connections)
 - **compare_titles.py** (35 connections) — `tools/compare_titles.py`
 - **compare_sound.py** (27 connections) — `tools/compare_sound.py`
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
 - **title_cmd.py** (20 connections) — `tools/title_cmd.py`
-- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
 - **compare()** (13 connections) — `tools/compare_sound.py`
 - **main()** (12 connections) — `tools/check_compare_titles.py`
 - **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
 - **build_parser()** (11 connections) — `tools/title_cmd.py`
 - **one()** (11 connections) — `tools/compare_titles.py`
-- **main()** (11 connections) — `tools/run_stblitter_bench.py`
 - **hatari_shots()** (10 connections) — `tools/compare_titles.py`
 - **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
 - **main()** (9 connections) — `tools/compare_titles.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
 - **finish_args()** (8 connections) — `tools/title_cmd.py`
 - **best_match()** (8 connections) — `tools/compare_titles.py`
 - **neost_frames()** (8 connections) — `tools/compare_titles.py`
 - **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **main()** (8 connections) — `tools/libretro_netplay.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- *... and 86 more nodes in this community*
+- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
+- **main()** (8 connections) — `tools/trace_tos206_boot.py`
+- **Path** (8 connections)
+- **parse_mem()** (7 connections) — `tools/title_cmd.py`
+- **swap_copy()** (6 connections) — `tools/title_cmd.py`
+- **envelope()** (6 connections) — `tools/compare_sound.py`
+- **pixel_difference()** (6 connections) — `tools/compare_titles.py`
+- **Path** (6 connections)
+- **check_sound_capture()** (5 connections) — `tools/check_compare_titles.py`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (52 shared connections)
-- [Community 54](Community_54.md) (43 shared connections)
-- [Community 204](Community_204.md) (16 shared connections)
-- [Community 226](Community_226.md) (13 shared connections)
-- [Community 186](Community_186.md) (13 shared connections)
-- [Community 46](Community_46.md) (9 shared connections)
-- [Community 34](Community_34.md) (9 shared connections)
-- [Community 193](Community_193.md) (7 shared connections)
-- [Community 69](Community_69.md) (7 shared connections)
-- [Community 76](Community_76.md) (7 shared connections)
-- [Community 646](Community_646.md) (5 shared connections)
+- [Community 20](Community_20.md) (44 shared connections)
+- [Community 54](Community_54.md) (30 shared connections)
+- [Community 3](Community_3.md) (13 shared connections)
+- [Community 46](Community_46.md) (11 shared connections)
+- [Community 186](Community_186.md) (8 shared connections)
+- [Community 76](Community_76.md) (8 shared connections)
+- [Community 39](Community_39.md) (8 shared connections)
+- [Community 34](Community_34.md) (7 shared connections)
 - [Community 49](Community_49.md) (4 shared connections)
+- [Community 30](Community_30.md) (4 shared connections)
+- [Community 113](Community_113.md) (3 shared connections)
+- [Community 157](Community_157.md) (3 shared connections)
 
 ## Source Files
 
@@ -52,18 +52,13 @@
 - `tools/check_compare_titles.py`
 - `tools/compare_sound.py`
 - `tools/compare_titles.py`
-- `tools/libretro_corpus.py`
-- `tools/libretro_netplay.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/run_libretro.py`
-- `tools/run_stblitter_bench.py`
 - `tools/title_cmd.py`
 - `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 435 (97%)
-- INFERRED: 12 (3%)
+- EXTRACTED: 313 (96%)
+- INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

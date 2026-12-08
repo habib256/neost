@@ -1,30 +1,28 @@
 # Community 620
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **MidiAcia.hpp** (12 connections) — `src/io/MidiAcia.hpp`
-- **ACIA_IRQ** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_OVRN** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_RDRF** (1 connections) — `src/io/MidiAcia.cpp`
-- **ACIA_TDRE** (1 connections) — `src/io/MidiAcia.cpp`
+- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
+- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
+- **base_height** (1 connections) — `src/libretro/libretro.h`
+- **base_width** (1 connections) — `src/libretro/libretro.h`
+- **max_height** (1 connections) — `src/libretro/libretro.h`
+- **max_width** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/MidiAcia.cpp`
-- `src/io/MidiAcia.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,30 +1,29 @@
 # Community 628
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Key** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **name** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **sc** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **sticky** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **x0** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **x1** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **y0** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **y1** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **_env()** (2 connections) — `tools/run_libretro.py`
+- **frames()** (1 connections) — `tools/run_libretro.py`
+- **_video()** (1 connections) — `tools/run_libretro.py`
+- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/KeyboardWindow.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

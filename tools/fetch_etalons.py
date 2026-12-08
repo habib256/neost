@@ -19,12 +19,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = Path(__file__).resolve().parent / "etalons.json"
 UA = {"User-Agent": "Mozilla/5.0 (NeoST etalon fetcher)"}
+MAX_DOWNLOAD = 64 << 20     # réponse HTTP entière
+MAX_IMAGE = 8 << 20         # une image disquette (borne de Fdc::loadImage)
 
 
 def download_zip_member(url: str, member: str, dest: Path) -> None:
     print(f"  ↓ {url}")
     req = urllib.request.Request(url, headers=UA)
-    data = urllib.request.urlopen(req, timeout=90).read()
+    # Mêmes bornes que fetch_disk.py : le serveur n'est pas de confiance (réponse de 64 Mo
+    # au plus, image de 8 Mo au plus sur sa taille réelle).
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        data = resp.read(MAX_DOWNLOAD + 1)
+    if len(data) > MAX_DOWNLOAD:
+        raise RuntimeError(f"réponse de plus de {MAX_DOWNLOAD >> 20} Mo")
     if data[:2] != b"PK":
         raise RuntimeError("archive ZIP attendue")
     zf = zipfile.ZipFile(io.BytesIO(data))
@@ -32,8 +39,12 @@ def download_zip_member(url: str, member: str, dest: Path) -> None:
     key = member.lower()
     if key not in names:
         raise RuntimeError(f"{member} absent de l'archive ({zf.namelist()[:5]}…)")
+    with zf.open(names[key]) as source:
+        image = source.read(MAX_IMAGE + 1)
+    if len(image) > MAX_IMAGE:
+        raise RuntimeError(f"{member} dépasse {MAX_IMAGE >> 20} Mo")
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(zf.read(names[key]))
+    dest.write_bytes(image)
     print(f"  → {dest.relative_to(ROOT)}")
 
 

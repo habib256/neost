@@ -1,12 +1,13 @@
 # Community 220
 
-> 73 nodes
+> 74 nodes
 
 ## Key Concepts
 
 - **MidiInHost** (68 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
 - **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
+- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
 - **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
 - **vector** (7 connections)
@@ -28,23 +29,22 @@
 - **string** (3 connections)
 - **size_t** (3 connections)
 - **asoundlib** (3 connections)
-- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
-- *... and 48 more nodes in this community*
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 241](Community_241.md) (7 shared connections)
-- [Community 58](Community_58.md) (7 shared connections)
+- [Community 241](Community_241.md) (8 shared connections)
 - [Community 550](Community_550.md) (6 shared connections)
+- [Community 62](Community_62.md) (5 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
 - [Community 104](Community_104.md) (3 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 701](Community_701.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 447](Community_447.md) (3 shared connections)
+- [Community 300](Community_300.md) (3 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 300](Community_300.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
+- [Community 701](Community_701.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 142 (88%)
-- INFERRED: 20 (12%)
+- EXTRACTED: 143 (86%)
+- INFERRED: 23 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

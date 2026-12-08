@@ -1,50 +1,50 @@
 # Community 548
 
-> 110 nodes
+> 115 nodes
 
 ## Key Concepts
 
-- **Ncr5380** (96 connections) — `src/io/Ncr5380.hpp`
+- **Ncr5380** (85 connections) — `src/io/Ncr5380.hpp`
 - **Ncr5380.cpp** (28 connections) — `src/io/Ncr5380.cpp`
 - **.transferByte()** (21 connections) — `src/io/Ncr5380.hpp`
+- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
 - **.checkState()** (14 connections) — `src/io/Ncr5380.hpp`
 - **.runDma()** (14 connections) — `src/io/TtScsi.hpp`
+- **.changeCdRom()** (12 connections) — `src/io/Ncr5380.hpp`
 - **Labels** (10 connections) — `src/io/Ncr5380.hpp`
+- **.dataLength()** (10 connections) — `src/io/CdRom.hpp`
 - **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
 - **Phase** (8 connections) — `src/io/Ncr5380.hpp`
-- **.serializeChip()** (8 connections) — `src/io/Ncr5380.hpp`
+- **.mountCdRom()** (8 connections) — `src/io/Ncr5380.hpp`
 - **.writeReg()** (8 connections) — `src/io/Ncr5380.hpp`
-- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
 - **.changePhase()** (7 connections) — `src/io/Ncr5380.hpp`
-- **.serialize()** (7 connections) — `src/io/TtScsi.hpp`
-- **.serializeFalcon()** (7 connections) — `src/io/Ncr5380.hpp`
 - **.mount()** (6 connections) — `src/io/Ncr5380.hpp`
+- **.dataOut()** (6 connections) — `src/io/CdRom.hpp`
+- **.hasImage()** (6 connections) — `src/io/CdRom.hpp`
+- **.removalPrevented()** (6 connections) — `src/io/CdRom.hpp`
 - **.isCd()** (6 connections) — `src/io/Ncr5380.hpp`
 - **Ncr5380::unmount()** (6 connections) — `src/io/Ncr5380.cpp`
-- **.execute()** (5 connections) — `src/io/CdRom.hpp`
+- **.packetChunk()** (5 connections) — `src/io/FalconIde.hpp`
+- **.falconScsiDmaReady()** (5 connections) — `src/io/Fdc.hpp`
 - **.dmaOut()** (5 connections) — `src/io/Ncr5380.hpp`
 - **.dmaRequest()** (5 connections) — `src/io/Ncr5380.hpp`
-- **.serializeOffset()** (5 connections) — `src/io/Ncr5380.hpp`
-- **.dataOut()** (5 connections) — `src/io/CdRom.hpp`
 - **.dataLength()** (5 connections) — `src/io/Ncr5380.hpp`
-- **Ncr5380::select()** (5 connections) — `src/io/Ncr5380.cpp`
-- **Direction** (4 connections) — `src/io/Ncr5380.hpp`
-- *... and 85 more nodes in this community*
+- *... and 90 more nodes in this community*
 
 ## Relationships
 
 - [Community 103](Community_103.md) (26 shared connections)
-- [Community 12](Community_12.md) (12 shared connections)
-- [Community 53](Community_53.md) (12 shared connections)
-- [Community 292](Community_292.md) (10 shared connections)
-- [Community 184](Community_184.md) (9 shared connections)
-- [Community 290](Community_290.md) (9 shared connections)
+- [Community 53](Community_53.md) (20 shared connections)
+- [Community 292](Community_292.md) (13 shared connections)
 - [Community 64](Community_64.md) (9 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 185](Community_185.md) (3 shared connections)
-- [Community 205](Community_205.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
+- [Community 158](Community_158.md) (6 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 12](Community_12.md) (5 shared connections)
+- [Community 191](Community_191.md) (5 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 
 ## Source Files
 
@@ -58,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 186 (66%)
-- INFERRED: 95 (34%)
+- EXTRACTED: 188 (64%)
+- INFERRED: 104 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

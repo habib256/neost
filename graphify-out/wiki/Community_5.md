@@ -1,50 +1,50 @@
 # Community 5
 
-> 135 nodes
+> 125 nodes
 
 ## Key Concepts
 
-- **Shifter** (287 connections) — `src/core/Shifter.hpp`
+- **Shifter** (267 connections) — `src/core/Shifter.hpp`
 - **Shifter::videoCounter()** (7 connections) — `src/core/VideoCounter.cpp`
 - **function** (6 connections)
 - **Shifter::beginTtFrame()** (5 connections) — `src/core/Shifter.cpp`
 - **Shifter::beamPos()** (4 connections) — `src/core/VideoCounter.cpp`
 - **beamClock_** (4 connections) — `src/core/Shifter.hpp`
 - **.configureTtFrame()** (3 connections) — `src/core/Shifter.hpp`
+- **Shifter::glueLineBytes()** (3 connections) — `src/core/VideoGlue.cpp`
+- **.liveTop()** (3 connections) — `src/core/Shifter.hpp`
 - **.setLiveFrameClock()** (3 connections) — `src/core/Shifter.hpp`
 - **.ttVideoCounter()** (2 connections) — `src/core/Shifter.hpp`
+- **Shifter::applyShifterBusAlignment()** (2 connections) — `src/core/Shifter.cpp`
+- **Shifter::blankVidelFrame()** (2 connections) — `src/core/Shifter.cpp`
 - **Shifter::commitAnchor()** (2 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::configureTtFrame()** (2 connections) — `src/core/Shifter.cpp`
+- **Shifter::finishTtFrame()** (2 connections) — `src/core/Shifter.cpp`
 - **Shifter::lineBorder336()** (2 connections) — `src/core/VideoGlue.cpp`
 - **Shifter::lineState()** (2 connections) — `src/core/VideoCounter.cpp`
+- **.liveHeight()** (2 connections) — `src/core/Shifter.hpp`
 - **.setBeamClock()** (2 connections) — `src/core/Shifter.hpp`
 - **.setHblShorten()** (2 connections) — `src/core/Shifter.hpp`
 - **.setLineGeom()** (2 connections) — `src/core/Shifter.hpp`
 - **Shifter::setWakeState()** (2 connections) — `src/core/VideoGlue.cpp`
 - **Shifter::traceSyncWrites()** (2 connections) — `src/core/VideoCounter.cpp`
 - **Shifter::ttVideoCounter()** (2 connections) — `src/core/VideoCounter.cpp`
-- **.applyShifterBusAlignment()** (1 connections) — `src/core/Shifter.hpp`
-- **.beforeTtPaletteChange()** (1 connections) — `src/core/Shifter.hpp`
-- **.beforeTtPaletteChange()** (1 connections) — `src/core/Shifter.hpp`
-- **.beginFrame()** (1 connections) — `src/core/Shifter.hpp`
-- **.beginTtFrame()** (1 connections) — `src/core/Shifter.hpp`
-- **.beginVidelFrame()** (1 connections) — `src/core/Shifter.hpp`
-- **.blankVidelFrame()** (1 connections) — `src/core/Shifter.hpp`
-- *... and 110 more nodes in this community*
+- *... and 100 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (37 shared connections)
-- [Community 74](Community_74.md) (35 shared connections)
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 123](Community_123.md) (12 shared connections)
+- [Community 88](Community_88.md) (30 shared connections)
+- [Community 74](Community_74.md) (27 shared connections)
+- [Community 276](Community_276.md) (12 shared connections)
+- [Community 127](Community_127.md) (11 shared connections)
+- [Community 123](Community_123.md) (11 shared connections)
 - [Community 100](Community_100.md) (9 shared connections)
-- [Community 154](Community_154.md) (8 shared connections)
-- [Community 127](Community_127.md) (7 shared connections)
-- [Community 371](Community_371.md) (7 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 154](Community_154.md) (7 shared connections)
+- [Community 460](Community_460.md) (6 shared connections)
 - [Community 155](Community_155.md) (6 shared connections)
-- [Community 396](Community_396.md) (4 shared connections)
-- [Community 197](Community_197.md) (4 shared connections)
-- [Community 668](Community_668.md) (4 shared connections)
+- [Community 371](Community_371.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 288 (92%)
-- INFERRED: 26 (8%)
+- EXTRACTED: 276 (91%)
+- INFERRED: 26 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

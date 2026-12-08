@@ -1,26 +1,26 @@
 # Community 629
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -17,7 +17,7 @@ def main(gui: str) -> int:
             window = Path(f"{prefix}00000.ppm")
             expected_error = f"FAILED window shot {window}" if bad_window else f"FAILED shot {shot}"
             result = subprocess.run([gui, "roms/etos192us.img", "disks/diskA.st",
-                                     "--run-frames", "2", "--shot", str(shot),
+                                     "--no-config", "--run-frames", "2", "--shot", str(shot),
                                      "--shot-window", str(prefix), "1", "1"],
                                     cwd=root, capture_output=True, text=True, timeout=60)
             saved = shot if bad_window else window

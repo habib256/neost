@@ -1,65 +1,53 @@
 # Community 43
 
-> 74 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **CrtEffectStack** (51 connections) — `src/gui/CrtEffectStack.h`
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **Frontend & outillage** (17 connections) — `docs/IMPLEMENTED.md`
-- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
-- **composeAux()** (4 connections) — `src/io/JoystickInput.hpp`
-- **resolveAssign()** (4 connections) — `src/io/JoystickInput.hpp`
-- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **readAux()** (3 connections) — `src/io/JoystickInput.hpp`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **string** (2 connections)
-- **App** (2 connections)
-- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (2 connections) — `CHANGELOG.md`
 - **.initialize()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.CrtEffectStack()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.operator=()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.outputHeight()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.outputWidth()** (1 connections) — `src/gui/CrtEffectStack.h`
-- **string** (1 connections)
-- *... and 49 more nodes in this community*
+- **errorMsg** (1 connections) — `src/gui/CrtEffectStack.h`
+- **failedH** (1 connections) — `src/gui/CrtEffectStack.h`
+- **failedW** (1 connections) — `src/gui/CrtEffectStack.h`
+- **fbo** (1 connections) — `src/gui/CrtEffectStack.h`
+- **firstFrame** (1 connections) — `src/gui/CrtEffectStack.h`
+- **initialized** (1 connections) — `src/gui/CrtEffectStack.h`
+- **outH** (1 connections) — `src/gui/CrtEffectStack.h`
+- **outputTex** (1 connections) — `src/gui/CrtEffectStack.h`
+- **outW** (1 connections) — `src/gui/CrtEffectStack.h`
+- **params** (1 connections) — `src/gui/CrtEffectStack.h`
+- **pingPongIdx** (1 connections) — `src/gui/CrtEffectStack.h`
+- **program** (1 connections) — `src/gui/CrtEffectStack.h`
+- **ready** (1 connections) — `src/gui/CrtEffectStack.h`
+- **uBarrel** (1 connections) — `src/gui/CrtEffectStack.h`
+- **uBrightness** (1 connections) — `src/gui/CrtEffectStack.h`
+- **uCenterLighting** (1 connections) — `src/gui/CrtEffectStack.h`
+- **uContrast** (1 connections) — `src/gui/CrtEffectStack.h`
+- **uHue** (1 connections) — `src/gui/CrtEffectStack.h`
+- **uLuminanceGain** (1 connections) — `src/gui/CrtEffectStack.h`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 123](Community_123.md) (5 shared connections)
-- [Community 434](Community_434.md) (4 shared connections)
-- [Community 177](Community_177.md) (3 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 373](Community_373.md) (2 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 558](Community_558.md) (4 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Shifter.hpp`
 - `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
-- `src/gui/CrtUi.cpp`
-- `src/io/JoystickInput.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (77%)
-- INFERRED: 28 (23%)
+- EXTRACTED: 49 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

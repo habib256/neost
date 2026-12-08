@@ -6,7 +6,6 @@
 
 - **BitmapExplorerState** (14 connections) — `src/gui/DebugWindows.cpp`
 - **vector** (1 connections)
-- **GlScreen** (1 connections)
 - **addr** (1 connections) — `src/gui/DebugWindows.cpp`
 - **argb** (1 connections) — `src/gui/DebugWindows.cpp`
 - **bytes** (1 connections) — `src/gui/DebugWindows.cpp`
@@ -18,10 +17,11 @@
 - **tex** (1 connections) — `src/gui/DebugWindows.cpp`
 - **valid** (1 connections) — `src/gui/DebugWindows.cpp`
 - **zoom** (1 connections) — `src/gui/DebugWindows.cpp`
+- **GlScreen** (1 connections)
 
 ## Relationships
 
-- [Community 650](Community_650.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 

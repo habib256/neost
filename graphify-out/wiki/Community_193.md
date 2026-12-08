@@ -1,61 +1,54 @@
 # Community 193
 
-> 46 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
-- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
-- **time** (20 connections)
 - **main()** (11 connections) — `tools/cpu_swap_gate.py`
-- **host_info()** (10 connections) — `tools/run_perfbench.py`
 - **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
 - **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
 - **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
 - **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **budget()** (6 connections) — `tools/run_perfbench.py`
-- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
-- **measure_load()** (6 connections) — `tools/run_perfbench.py`
-- **run()** (6 connections) — `tools/run_perfbench.py`
 - **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
 - **run()** (5 connections) — `tools/cpu_swap_gate.py`
-- **host_label()** (5 connections) — `tools/libretro_bench.py`
-- **platform** (5 connections)
 - **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
 - **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
 - **build()** (4 connections) — `tools/cpu_swap_gate.py`
-- **build()** (4 connections) — `tools/cpu_swap_gate.py`
-- **main()** (4 connections) — `tools/run_perfbench.py`
-- **measure_all()** (4 connections) — `tools/run_perfbench.py`
-- **run_timed()** (4 connections) — `tools/run_perfbench.py`
 - **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
-- *... and 21 more nodes in this community*
+- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
+- **build()** (3 connections) — `tools/cpu_swap_gate.py`
+- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
+- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
+- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
+- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
+- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
+- **dataclasses** (1 connections)
+- **typing** (1 connections)
 
 ## Relationships
 
-- [Community 20](Community_20.md) (16 shared connections)
-- [Community 54](Community_54.md) (15 shared connections)
-- [Community 46](Community_46.md) (7 shared connections)
-- [Community 36](Community_36.md) (7 shared connections)
-- [Community 204](Community_204.md) (6 shared connections)
-- [Community 76](Community_76.md) (5 shared connections)
-- [Community 192](Community_192.md) (2 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
-- [Community 484](Community_484.md) (1 shared connections)
+- [Community 20](Community_20.md) (8 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
 - [Community 49](Community_49.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/cpu_swap_gate.py`
-- `tools/libretro_bench.py`
-- `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 133 (92%)
-- INFERRED: 11 (8%)
+- EXTRACTED: 58 (87%)
+- INFERRED: 9 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

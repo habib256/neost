@@ -45,7 +45,7 @@ def main() -> int:
     if not Path(a.gui).exists():
         print(f"GUI absent : {a.gui}", file=sys.stderr)
         return 2
-    args = [a.gui, a.rom, "--run-frames", "700", "--heat-at", "5", "open"]
+    args = [a.gui, a.rom, "--no-config", "--run-frames", "700", "--heat-at", "5", "open"]
     for command in SCRIPT:
         args += ["--heat-at", "300", command]
     with tempfile.TemporaryDirectory() as cfg:

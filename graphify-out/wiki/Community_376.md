@@ -1,11 +1,12 @@
 # Community 376
 
-> 44 nodes
+> 54 nodes
 
 ## Key Concepts
 
 - **Archive.cpp** (31 connections) — `src/util/Archive.cpp`
 - **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
+- **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
 - **.open()** (13 connections) — `src/util/Archive.hpp`
 - **.extract()** (11 connections) — `src/util/Archive.hpp`
 - **vector** (11 connections)
@@ -28,23 +29,22 @@
 - **le32()** (4 connections) — `src/util/Archive.cpp`
 - **safeMemberPath()** (4 connections) — `src/util/Archive.cpp`
 - **szError()** (4 connections) — `src/util/Archive.cpp`
-- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- *... and 19 more nodes in this community*
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 701](Community_701.md) (13 shared connections)
+- [Community 550](Community_550.md) (15 shared connections)
+- [Community 538](Community_538.md) (5 shared connections)
 - [Community 166](Community_166.md) (5 shared connections)
-- [Community 538](Community_538.md) (4 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 313](Community_313.md) (3 shared connections)
+- [Community 399](Community_399.md) (4 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 229](Community_229.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 349](Community_349.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 - [Community 100](Community_100.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 127 (86%)
-- INFERRED: 21 (14%)
+- EXTRACTED: 140 (87%)
+- INFERRED: 21 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

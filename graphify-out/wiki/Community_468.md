@@ -1,6 +1,6 @@
 # Community 468
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
 - **.detach()** (4 connections) — `src/core/HeatSession.hpp`
 - **.release()** (4 connections) — `src/core/HeatSession.hpp`
-- **.setScheduler()** (3 connections) — `src/core/HeatMap.hpp`
 - **.attached()** (2 connections) — `src/core/HeatSession.hpp`
 - **.attaches()** (2 connections) — `src/core/HeatSession.hpp`
 - **.~Session()** (2 connections) — `src/core/HeatSession.hpp`
@@ -33,25 +32,25 @@
 
 - [Community 141](Community_141.md) (12 shared connections)
 - [Community 221](Community_221.md) (5 shared connections)
-- [Community 650](Community_650.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.hpp`
-- `src/core/HeatMap.hpp`
 - `src/core/HeatSession.hpp`
 - `src/core/Machine.hpp`
 - `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (57%)
-- INFERRED: 26 (43%)
+- EXTRACTED: 33 (56%)
+- INFERRED: 26 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

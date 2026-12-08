@@ -1,65 +1,68 @@
 # Community 158
 
-> 80 nodes
+> 83 nodes
 
 ## Key Concepts
 
 - **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
 - **main()** (54 connections) — `src/android/main_android.cpp`
-- **Touch** (18 connections) — `src/android/main_android.cpp`
+- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
 - **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
 - **string** (12 connections)
+- **string** (12 connections)
+- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
 - **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
+- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
+- **.cdRomId()** (10 connections) — `src/io/Ncr5380.hpp`
+- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
 - **prepareData()** (9 connections) — `src/android/main_android.cpp`
+- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
 - **applyOutput()** (8 connections) — `src/android/main_android.cpp`
 - **loadDongles()** (8 connections) — `src/android/main_android.cpp`
 - **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
+- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
+- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
+- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
+- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
 - **currentDongles()** (7 connections) — `src/android/main_android.cpp`
 - **Machine** (7 connections)
-- **Finger** (6 connections) — `src/android/main_android.cpp`
-- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
-- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
-- **injectClick()** (5 connections) — `src/android/main_android.cpp`
-- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
-- **readAsset()** (5 connections) — `src/android/main_android.cpp`
-- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
-- *... and 55 more nodes in this community*
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 136](Community_136.md) (10 shared connections)
-- [Community 184](Community_184.md) (9 shared connections)
+- [Community 136](Community_136.md) (29 shared connections)
+- [Community 10](Community_10.md) (25 shared connections)
+- [Community 447](Community_447.md) (16 shared connections)
+- [Community 550](Community_550.md) (12 shared connections)
 - [Community 93](Community_93.md) (9 shared connections)
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 58](Community_58.md) (6 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 447](Community_447.md) (4 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 189](Community_189.md) (4 shared connections)
-- [Community 68](Community_68.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
+- [Community 64](Community_64.md) (8 shared connections)
+- [Community 58](Community_58.md) (7 shared connections)
+- [Community 184](Community_184.md) (6 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
+- [Community 460](Community_460.md) (6 shared connections)
+- [Community 68](Community_68.md) (6 shared connections)
+- [Community 496](Community_496.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/android/main_android.cpp`
-- `src/core/Bus.hpp`
+- `src/core/DebugReport.cpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/gui/App.cpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 175 (66%)
-- INFERRED: 90 (34%)
+- EXTRACTED: 209 (60%)
+- INFERRED: 141 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---
