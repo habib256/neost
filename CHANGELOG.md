@@ -18,6 +18,23 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Scripts shell de mesure, de restauration et d’installation
+
+- `tools/spec512_flicker_check.sh` ne rend plus « 0 flicker » quand la mesure
+  n’a pas eu lieu (ROM ou disque absent, émulateur en échec, aucune capture)
+  et sort en code 1 quand il en voit. Le comptage passe par
+  `tools/ppm_flicker.py` : ImageMagick 7 rend « 21845 (21845) », que le script
+  lisait comme une absence de flicker.
+- `tools/beamsync_diff.sh` écrit ses traces dans un dossier neuf. Un échec de
+  NeoST ou de Hatari ne laisse plus afficher les traces de la course
+  précédente. Les chemins absolus sont acceptés.
+- `tools/private_assets.sh unpack` refuse une archive dont un membre sort des
+  chemins privés attendus, ou qui contient des liens. Elle était extraite
+  telle quelle à la racine du dépôt.
+- `tools/setup_hatari.sh` met de côté (`git stash`) l’arbre instrumenté quand
+  l’épingle a changé : le checkout échouait à chaque relance.
+  `tools/setup_devkits.sh` reprend un clone resté sans commit.
+
 ## 2026-12-08 — Aides réseau et lecteur d’AppImage face à des entrées forgées
 
 - `tools/net_localdns.py` et `tools/net_gateway80.py` écoutent toujours sur

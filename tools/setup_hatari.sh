@@ -49,6 +49,16 @@ fi
 
 echo "→ mise à la version épinglée ${PIN:0:12}"
 git -C "$DIR" fetch --tags origin
+# Épingle déplacée : l'arbre porte l'instrumentation de l'ANCIENNE épingle, et git refuse le
+# checkout dès que la nouvelle version touche un fichier instrumenté — le script s'arrêtait
+# là à chaque relance. Les modifications locales sont mises de côté (git stash, relisibles
+# par « git -C extern/hatari stash list ») ; l'instrumentation de la nouvelle épingle est
+# appliquée ensuite, ci-dessous.
+HAVE=$(git -C "$DIR" rev-parse -q --verify HEAD 2>/dev/null || true)
+if [[ "$HAVE" != "$PIN" && -n "$(git -C "$DIR" status --porcelain --untracked-files=no)" ]]; then
+  echo "→ modifications locales de ${HAVE:0:12} mises de côté (git stash)"
+  git -C "$DIR" stash push --quiet -m "setup_hatari: tree at ${HAVE:0:12} before moving to ${PIN:0:12}"
+fi
 git -C "$DIR" checkout --detach "$PIN"
 
 # Instrumentation NeoST de l'oracle (événements souris de la fifo, script joystick
