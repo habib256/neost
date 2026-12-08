@@ -1,60 +1,51 @@
 # Community 264
 
-> 59 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **FpuEnv** (135 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.toInt64()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **FpuEnv::asin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::atan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::atanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::cos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::cosh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::etox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::etoxm1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::log10()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::log2()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::logn()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::lognp1()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **FpuEnv::sin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::sincos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::sinh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tentox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::twotox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- *... and 34 more nodes in this community*
+- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 202](Community_202.md) (58 shared connections)
-- [Community 63](Community_63.md) (46 shared connections)
-- [Community 139](Community_139.md) (37 shared connections)
-- [Community 98](Community_98.md) (9 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 407](Community_407.md) (2 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
+- [Community 114](Community_114.md) (5 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuEnv.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 195 (88%)
-- INFERRED: 26 (12%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

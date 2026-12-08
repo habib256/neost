@@ -1,32 +1,25 @@
 # Community 645
 
-> 8 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
-- **bra_s()** (2 connections) — `tools/make_poll_test.py`
-- **l()** (2 connections) — `tools/make_poll_test.py`
-- **label()** (2 connections) — `tools/make_poll_test.py`
-- **wsum()** (2 connections) — `tools/make_poll_test.py`
+- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
+- **ma_device** (1 connections)
+- **ma_uint32** (1 connections)
 
 ## Relationships
 
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_poll_test.py`
+- `src/audio/Audio.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

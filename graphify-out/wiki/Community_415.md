@@ -1,12 +1,11 @@
 # Community 415
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
 - **mfp_rx_overrun_logic.cpp** (6 connections) — `tests/mfp_rx_overrun_logic.cpp`
-- **testMfpRxOverrun()** (5 connections) — `tests/mfp_rx_overrun_logic.cpp`
 - **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
 - **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
 - **main()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
@@ -22,8 +21,8 @@
 
 ## Relationships
 
-- [Community 467](Community_467.md) (3 shared connections)
 - [Community 653](Community_653.md) (3 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
 
 ## Source Files
@@ -32,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

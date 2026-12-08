@@ -1,29 +1,25 @@
 # Community 642
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **case_disk_control_state()** (5 connections) — `tools/run_libretro.py`
+- **legacy()** (1 connections) — `tools/run_libretro.py`
+- **tray()** (1 connections) — `tools/run_libretro.py`
+- **Les états rétablissent le disque monté, le tiroir et la sélection en attente.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 613](Community_613.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,64 +1,73 @@
 # Community 287
 
-> 45 nodes
+> 53 nodes
 
 ## Key Concepts
 
 - **machineHas68030()** (45 connections) — `src/core/MachineType.hpp`
-- **run()** (26 connections) — `src/headless/Server.cpp`
-- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
+- **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
+- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
 - **.width()** (14 connections) — `src/core/Shifter.hpp`
 - **.height()** (12 connections) — `src/core/Shifter.hpp`
+- **.pixels()** (12 connections) — `src/core/Shifter.hpp`
 - **frameRect()** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **Rect** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
 - **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **Slot** (8 connections) — `src/headless/Server.cpp`
+- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
+- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
+- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
+- **beginDraw()** (8 connections) — `src/gui/AppLoop.cpp`
+- **applyPointer()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.peek16()** (7 connections) — `src/core/Bus.hpp`
+- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
 - **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
-- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **string** (5 connections)
-- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **words()** (4 connections) — `src/headless/Server.cpp`
-- **parseLong()** (3 connections) — `src/headless/Server.cpp`
-- **reply()** (3 connections) — `src/headless/Server.cpp`
-- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
-- *... and 20 more nodes in this community*
+- **.desktopLineABase_()** (6 connections) — `src/core/Machine.hpp`
+- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (21 shared connections)
-- [Community 136](Community_136.md) (13 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 447](Community_447.md) (8 shared connections)
-- [Community 374](Community_374.md) (7 shared connections)
-- [Community 23](Community_23.md) (7 shared connections)
-- [Community 161](Community_161.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
+- [Community 496](Community_496.md) (15 shared connections)
+- [Community 70](Community_70.md) (14 shared connections)
+- [Community 5](Community_5.md) (13 shared connections)
+- [Community 23](Community_23.md) (11 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 170](Community_170.md) (6 shared connections)
+- [Community 85](Community_85.md) (5 shared connections)
+- [Community 153](Community_153.md) (5 shared connections)
+- [Community 103](Community_103.md) (4 shared connections)
+- [Community 45](Community_45.md) (4 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 43](Community_43.md) (4 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/LIBRETRO.md`
+- `src/core/Bus.hpp`
+- `src/core/Framing.cpp`
+- `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
 - `src/core/Shifter.hpp`
-- `src/headless/Server.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/headless/Observe.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.hpp`
 - `src/io/Ikbd.hpp`
 - `src/libretro/libretro.h`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (54%)
-- INFERRED: 86 (46%)
+- EXTRACTED: 125 (48%)
+- INFERRED: 138 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

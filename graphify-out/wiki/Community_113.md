@@ -1,66 +1,62 @@
 # Community 113
 
-> 30 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
-- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.peripheralReset()** (6 connections) — `src/core/Bus.hpp`
-- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
-- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
-- **P3 — Comportement / protocole (IRQ, registres, resets)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
-- **.checkPendingInterrupts()** (4 connections) — `src/io/Mfp.hpp`
-- **.read8()** (4 connections) — `src/core/YM2149.hpp`
-- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.addMfpWaitCycles()** (3 connections) — `src/core/Cpu68k.hpp`
-- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **portReadHook_** (2 connections) — `src/core/YM2149.hpp`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 5 more nodes in this community*
+- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
+- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
+- **main()** (14 connections) — `tools/run_fx68k_bench.py`
+- **main()** (11 connections) — `tools/run_stblitter_bench.py`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **build()** (8 connections) — `tools/make_fx68k_programs.py`
+- **random** (8 connections)
+- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
+- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
+- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
+- **build_rtl()** (4 connections) — `tools/run_stblitter_bench.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **main()** (3 connections) — `tools/make_fx68k_programs.py`
+- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
+- **compare()** (3 connections) — `tools/run_stblitter_bench.py`
+- **parse()** (3 connections) — `tools/run_stblitter_bench.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (10 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 114](Community_114.md) (5 shared connections)
-- [Community 28](Community_28.md) (5 shared connections)
-- [Community 37](Community_37.md) (3 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
-- [Community 371](Community_371.md) (2 shared connections)
+- [Community 20](Community_20.md) (13 shared connections)
+- [Community 54](Community_54.md) (12 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 107](Community_107.md) (6 shared connections)
+- [Community 73](Community_73.md) (4 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/FALCON_BRINGUP.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Mfp.hpp`
+- `tools/drive_explore.py`
+- `tools/make_blitter_programs.py`
+- `tools/make_fx68k_programs.py`
+- `tools/run_fx68k_bench.py`
+- `tools/run_stblitter_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (44%)
-- INFERRED: 53 (56%)
+- EXTRACTED: 118 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

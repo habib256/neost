@@ -1,12 +1,11 @@
 # Community 53
 
-> 148 nodes
+> 146 nodes
 
 ## Key Concepts
 
 - **CdRom** (146 connections) — `src/io/CdRom.hpp`
 - **CdRom.cpp** (59 connections) — `src/io/CdRom.cpp`
-- **CdImage.cpp** (31 connections) — `src/io/CdImage.cpp`
 - **.executeCommand()** (22 connections) — `src/io/CdRom.hpp`
 - **.cmdReadSubChannel()** (17 connections) — `src/io/CdRom.hpp`
 - **.cmdReadCd()** (12 connections) — `src/io/CdRom.hpp`
@@ -15,7 +14,6 @@
 - **.cmdReadHeader()** (10 connections) — `src/io/CdRom.hpp`
 - **.ready()** (10 connections) — `src/io/CdRom.hpp`
 - **.reply()** (10 connections) — `src/io/CdRom.hpp`
-- **testCdRom()** (10 connections) — `tests/cdrom_logic.cpp`
 - **.cmdPlay()** (9 connections) — `src/io/CdRom.hpp`
 - **.eject()** (9 connections) — `src/io/CdRom.hpp`
 - **be16()** (9 connections) — `src/io/CdRom.cpp`
@@ -29,36 +27,36 @@
 - **.cmdModeSense()** (7 connections) — `src/io/CdRom.hpp`
 - **.cmdPlayTrackIndex()** (7 connections) — `src/io/CdRom.hpp`
 - **.putQ()** (7 connections) — `src/io/CdRom.hpp`
-- *... and 123 more nodes in this community*
+- **.lbaToMsf()** (6 connections) — `src/io/CdImage.hpp`
+- **.audioFrame()** (6 connections) — `src/io/CdRom.hpp`
+- *... and 121 more nodes in this community*
 
 ## Relationships
 
-- [Community 131](Community_131.md) (41 shared connections)
-- [Community 548](Community_548.md) (15 shared connections)
-- [Community 64](Community_64.md) (11 shared connections)
-- [Community 292](Community_292.md) (10 shared connections)
-- [Community 550](Community_550.md) (8 shared connections)
-- [Community 650](Community_650.md) (6 shared connections)
-- [Community 184](Community_184.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
+- [Community 131](Community_131.md) (37 shared connections)
+- [Community 548](Community_548.md) (22 shared connections)
+- [Community 64](Community_64.md) (7 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 701](Community_701.md) (2 shared connections)
+- [Community 184](Community_184.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.cpp`
 - `src/io/CdImage.hpp`
 - `src/io/CdRom.cpp`
 - `src/io/CdRom.hpp`
 - `src/io/Rtc.hpp`
-- `tests/cdrom_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 301 (71%)
-- INFERRED: 122 (29%)
+- EXTRACTED: 276 (70%)
+- INFERRED: 116 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

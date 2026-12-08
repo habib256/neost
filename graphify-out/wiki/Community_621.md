@@ -1,29 +1,27 @@
 # Community 621
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Ne2000.hpp** (7 connections) — `src/io/Ne2000.hpp`
-- **NetBackend** (5 connections) — `src/io/Ne2000.hpp`
-- **.backend()** (2 connections) — `src/io/Ne2000.hpp`
+- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
+- **Next** (1 connections) — `src/libretro/Osk.hpp`
+- **Previous** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (3 shared connections)
-- [Community 650](Community_650.md) (3 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.hpp`
+- `src/libretro/Osk.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

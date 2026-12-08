@@ -1,30 +1,32 @@
 # Community 478
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
-- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
-- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
-- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 650](Community_650.md) (2 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

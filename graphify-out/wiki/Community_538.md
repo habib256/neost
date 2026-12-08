@@ -1,61 +1,61 @@
 # Community 538
 
-> 50 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **SRes** (44 connections) — `extern/lzma/7zTypes.h`
 - **7zTypes.h** (42 connections) — `extern/lzma/7zTypes.h`
-- **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
-- **ILookInStreamPtr** (9 connections)
 - **Z7_C_IFACE_DECL()** (8 connections) — `extern/lzma/7zTypes.h`
-- **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
-- **memSeek()** (5 connections) — `src/util/Archive.cpp`
-- **LookInStream_LookRead()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
-- **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
-- **ISeqInStreamPtr** (4 connections)
-- **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **LookToRead2_Skip()** (3 connections) — `extern/lzma/7zStream.c`
-- **SecToRead_Read()** (3 connections) — `extern/lzma/7zStream.c`
-- **SeqInStream_ReadMax()** (3 connections) — `extern/lzma/7zStream.c`
-- **memRead()** (3 connections) — `src/util/Archive.cpp`
-- **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
-- **Int64** (3 connections) — `extern/lzma/7zTypes.h`
+- **7z.h** (4 connections) — `extern/lzma/7z.h`
 - **SecToLook_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
 - **SecToRead_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
-- *... and 25 more nodes in this community*
+- **CSecToLook** (2 connections) — `extern/lzma/7zTypes.h`
+- **CSecToRead** (2 connections) — `extern/lzma/7zTypes.h`
+- **stddef** (2 connections)
+- **ISzAlloc** (1 connections) — `extern/lzma/7zTypes.h`
+- **ISeekInStream** (1 connections)
+- **INT** (1 connections) — `extern/lzma/7zTypes.h`
+- **Int16** (1 connections) — `extern/lzma/7zTypes.h`
+- **INT_PTR** (1 connections) — `extern/lzma/7zTypes.h`
+- **LONG** (1 connections) — `extern/lzma/7zTypes.h`
+- **LONG_PTR** (1 connections) — `extern/lzma/7zTypes.h`
+- **LPVOID** (1 connections) — `extern/lzma/7zTypes.h`
+- **SIZE_T** (1 connections) — `extern/lzma/7zTypes.h`
+- **UInt16** (1 connections) — `extern/lzma/7zTypes.h`
+- **UInt32** (1 connections) — `extern/lzma/7zTypes.h`
+- **UINT_PTR** (1 connections) — `extern/lzma/7zTypes.h`
+- **ULONG** (1 connections) — `extern/lzma/7zTypes.h`
+- **WRes** (1 connections) — `extern/lzma/7zTypes.h`
+- **IByteIn** (1 connections)
+- **IByteOut** (1 connections)
+- **ICompressProgress** (1 connections)
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (20 shared connections)
-- [Community 283](Community_283.md) (8 shared connections)
-- [Community 285](Community_285.md) (8 shared connections)
-- [Community 376](Community_376.md) (5 shared connections)
-- [Community 223](Community_223.md) (4 shared connections)
+- [Community 299](Community_299.md) (6 shared connections)
+- [Community 349](Community_349.md) (5 shared connections)
+- [Community 223](Community_223.md) (3 shared connections)
 - [Community 531](Community_531.md) (2 shared connections)
 - [Community 263](Community_263.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
+- [Community 283](Community_283.md) (2 shared connections)
+- [Community 376](Community_376.md) (2 shared connections)
 - [Community 461](Community_461.md) (1 shared connections)
 - [Community 159](Community_159.md) (1 shared connections)
 - [Community 61](Community_61.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
 
 ## Source Files
 
+- `extern/lzma/7z.h`
 - `extern/lzma/7zStream.c`
 - `extern/lzma/7zTypes.h`
-- `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 138 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 57 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

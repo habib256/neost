@@ -7,11 +7,11 @@
 - **GemdosHd** (229 connections) — `src/io/GemdosHd.hpp`
 - **.reg()** (5 connections) — `src/io/GemdosHd.hpp`
 - **function** (5 connections)
-- **.normalizeAutoStartProgram()** (3 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::partitionCount()** (3 connections) — `src/io/GemdosHd.cpp`
 - **.setAutoStartFilter()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setClockProvider()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setFloppyProvider()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.installSystemCart()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.setDeskResolution()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.areg()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.dreg()** (2 connections) — `src/io/GemdosHd.hpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 111](Community_111.md) (45 shared connections)
-- [Community 419](Community_419.md) (16 shared connections)
+- [Community 111](Community_111.md) (43 shared connections)
+- [Community 419](Community_419.md) (12 shared connections)
+- [Community 401](Community_401.md) (9 shared connections)
 - [Community 482](Community_482.md) (8 shared connections)
 - [Community 160](Community_160.md) (7 shared connections)
-- [Community 470](Community_470.md) (7 shared connections)
 - [Community 230](Community_230.md) (6 shared connections)
 - [Community 550](Community_550.md) (4 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 496](Community_496.md) (3 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
+- [Community 447](Community_447.md) (4 shared connections)
+- [Community 470](Community_470.md) (4 shared connections)
+- [Community 618](Community_618.md) (2 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 233 (95%)
-- INFERRED: 12 (5%)
+- EXTRACTED: 231 (95%)
+- INFERRED: 13 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

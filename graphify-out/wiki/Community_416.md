@@ -4,33 +4,44 @@
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **StateArchive** (1 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
+- [Community 282](Community_282.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_mono_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/core/StateArchive.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 10 (37%)
+- INFERRED: 17 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

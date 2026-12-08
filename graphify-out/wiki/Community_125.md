@@ -1,60 +1,61 @@
 # Community 125
 
-> 41 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
-- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onTxEmpty()** (5 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::scheduleCpuTx()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
-- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
-- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.updateClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- *... and 16 more nodes in this community*
+- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **NBIT()** (18 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **ZERO()** (14 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVUL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **CARRY()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **MSBIT()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (34 shared connections)
-- [Community 275](Community_275.md) (15 shared connections)
-- [Community 313](Community_313.md) (14 shared connections)
-- [Community 354](Community_354.md) (14 shared connections)
-- [Community 6](Community_6.md) (10 shared connections)
-- [Community 383](Community_383.md) (9 shared connections)
-- [Community 467](Community_467.md) (6 shared connections)
-- [Community 350](Community_350.md) (4 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 334](Community_334.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 2](Community_2.md) (24 shared connections)
+- [Community 112](Community_112.md) (8 shared connections)
+- [Community 98](Community_98.md) (8 shared connections)
+- [Community 4](Community_4.md) (8 shared connections)
+- [Community 16](Community_16.md) (6 shared connections)
+- [Community 65](Community_65.md) (6 shared connections)
+- [Community 97](Community_97.md) (4 shared connections)
+- [Community 139](Community_139.md) (3 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
+- [Community 57](Community_57.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 152 (82%)
-- INFERRED: 33 (18%)
+- EXTRACTED: 142 (92%)
+- INFERRED: 12 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

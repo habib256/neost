@@ -1,28 +1,29 @@
 # Community 590
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
-- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
-- **until()** (1 connections) — `tools/run_libretro.py`
-- **Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à…** (1 connections) — `tools/run_libretro.py`
-- **Écritures jetées puis gardées en cours de partie, en A puis en B : la copie…** (1 connections) — `tools/run_libretro.py`
+- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 589](Community_589.md) (1 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 72](Community_72.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/stx_sector_rewrite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

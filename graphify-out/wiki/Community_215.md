@@ -1,6 +1,6 @@
 # Community 215
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
 - **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
 - **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
@@ -29,10 +28,10 @@
 ## Relationships
 
 - [Community 114](Community_114.md) (4 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (84%)
-- INFERRED: 6 (16%)
+- EXTRACTED: 31 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

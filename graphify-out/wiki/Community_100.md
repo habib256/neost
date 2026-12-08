@@ -1,50 +1,50 @@
 # Community 100
 
-> 71 nodes
+> 77 nodes
 
 ## Key Concepts
 
 - **cstdlib** (67 connections)
 - **Log.hpp** (53 connections) — `src/util/Log.hpp`
 - **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
+- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
 - **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
-- **Cpu68k.hpp** (34 connections) — `src/core/Cpu68k.hpp`
+- **Cpu68k.hpp** (35 connections) — `src/core/Cpu68k.hpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
 - **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
-- **Cpu68k.hpp** (16 connections) — `src/core/Cpu68k.hpp`
+- **UltraSatan.cpp** (21 connections) — `src/io/UltraSatan.cpp`
+- **YM2149.hpp** (15 connections) — `src/core/YM2149.hpp`
 - **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **UltraSatan.hpp** (12 connections) — `src/io/UltraSatan.hpp`
 - **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
+- **.parse()** (9 connections) — `src/io/StxImage.hpp`
 - **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
-- **cstdarg** (9 connections)
 - **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
 - **registry()** (5 connections) — `src/util/Unknowns.hpp`
 - **Registrar** (4 connections) — `src/util/Unknowns.hpp`
 - **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **verboseFlag()** (4 connections) — `src/util/Log.hpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **verilated** (4 connections)
-- **SpreadTable** (3 connections) — `src/core/ShifterInternal.hpp`
-- *... and 46 more nodes in this community*
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (40 shared connections)
-- [Community 550](Community_550.md) (31 shared connections)
-- [Community 650](Community_650.md) (24 shared connections)
-- [Community 74](Community_74.md) (19 shared connections)
+- [Community 460](Community_460.md) (59 shared connections)
+- [Community 550](Community_550.md) (37 shared connections)
+- [Community 701](Community_701.md) (30 shared connections)
+- [Community 74](Community_74.md) (20 shared connections)
+- [Community 137](Community_137.md) (19 shared connections)
 - [Community 88](Community_88.md) (14 shared connections)
+- [Community 29](Community_29.md) (14 shared connections)
 - [Community 5](Community_5.md) (13 shared connections)
-- [Community 447](Community_447.md) (9 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 127](Community_127.md) (7 shared connections)
-- [Community 396](Community_396.md) (5 shared connections)
-- [Community 155](Community_155.md) (4 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
+- [Community 289](Community_289.md) (13 shared connections)
+- [Community 127](Community_127.md) (6 shared connections)
+- [Community 486](Community_486.md) (6 shared connections)
+- [Community 643](Community_643.md) (6 shared connections)
 
 ## Source Files
 
@@ -54,18 +54,23 @@
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 - `src/core/VideoGlue.hpp`
-- `src/util/Log.cpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
+- `src/io/UltraSatan.cpp`
+- `src/io/UltraSatan.hpp`
 - `src/util/Log.hpp`
 - `src/util/Unknowns.hpp`
 - `tests/gemdos_directory_entries_logic.cpp`
 - `tests/machine_timer_b_aer_logic.cpp`
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/dsp_lockstep/snap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 392 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 458 (99%)
+- INFERRED: 6 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

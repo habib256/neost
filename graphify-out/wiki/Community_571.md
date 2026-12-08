@@ -4,26 +4,29 @@
 
 ## Key Concepts
 
-- **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **string** (3 connections)
-- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
-- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
-- **forwards** (1 connections) — `src/net/NatBackend.hpp`
-- **restricted** (1 connections) — `src/net/NatBackend.hpp`
+- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
+- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
+- **Mono** (1 connections) — `src/core/Bus.hpp`
+- **Rgb** (1 connections) — `src/core/Bus.hpp`
+- **Tv** (1 connections) — `src/core/Bus.hpp`
+- **Vga** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.hpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,26 @@
 # Community 626
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Snap** (8 connections) — `src/core/Rewind.hpp`
-- **shared_ptr** (1 connections)
-- **vector** (1 connections)
-- **MediaCopy** (1 connections)
-- **MediaCopy** (1 connections)
-- **disk** (1 connections) — `src/core/Rewind.hpp`
-- **state** (1 connections) — `src/core/Rewind.hpp`
-- **stxWrites** (1 connections) — `src/core/Rewind.hpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Rewind.hpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,11 +1,10 @@
 # Community 419
 
-> 40 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **string** (29 connections)
-- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
 - **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
 - **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
 - **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
@@ -29,22 +28,23 @@
 - **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
 - **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
 - **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 15 more nodes in this community*
+- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 111](Community_111.md) (32 shared connections)
-- [Community 17](Community_17.md) (16 shared connections)
+- [Community 111](Community_111.md) (27 shared connections)
+- [Community 17](Community_17.md) (12 shared connections)
 - [Community 482](Community_482.md) (5 shared connections)
 - [Community 211](Community_211.md) (4 shared connections)
-- [Community 470](Community_470.md) (3 shared connections)
+- [Community 401](Community_401.md) (3 shared connections)
 - [Community 230](Community_230.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
+- [Community 470](Community_470.md) (2 shared connections)
 - [Community 61](Community_61.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
+- [Community 607](Community_607.md) (2 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 98 (71%)
-- INFERRED: 40 (29%)
+- EXTRACTED: 87 (70%)
+- INFERRED: 37 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

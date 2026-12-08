@@ -9,11 +9,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 UP="${NEOST_MOIRA_UPSTREAM:-$ROOT/extern/moira-upstream}"
 OUT="$ROOT/build-moira-runner"
 JOBS="${NEOST_MOIRA_JOBS:-4}"
-PIN=b0c0c0f78a0e17f547f177ab706cda1ea4b06110
+PIN=6fe859828f40fcc7d307d731ef4028fa2eb94edb
 URL=https://github.com/dirkwhoffmann/Moira.git
-# Musashi/ (façade Musashi de l'amont) et Tests/Facade : requis par le CMakeLists
-# racine et par Tests/CMakeLists depuis b4ef10cb (épingle 57a7035f).
-TEST_DIRS=(Musashi Tests/Common Tests/Facade Tests/Random Tests/Sequence Tests/Smoke
+# Adapters/Musashi (façade Musashi de l'amont) et Tests/Adapters : requis par le
+# CMakeLists racine et par Tests/CMakeLists. Ils s'appelaient Musashi/ et Tests/Facade
+# jusqu'à la restructuration 7813c92 (épingle 6fe85982).
+TEST_DIRS=(Adapters Tests/Adapters Tests/Common Tests/Random Tests/Sequence Tests/Smoke
            Tests/SST Tests/ThirdParty Tests/Unit)
 
 variants=(vendored)

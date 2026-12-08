@@ -1446,7 +1446,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 88;
+static constexpr uint16_t kStateVersion = 89;
 // Deux bits libres dans les flags de configuration. L'ancien état par défaut
 // (WS3 = 0) garde le même format et la même empreinte.
 constexpr uint8_t kWakeStateMask = 0xC0;
@@ -1455,6 +1455,8 @@ static int wakeStateFromFlags(uint8_t flags) {
     constexpr int states[] = {3, 1, 2, 4};
     return states[flags >> 6];
 }
+// v89 : ATC du 68040 à ensembles (Moira 6fe85982) : compteurs de remplacement, plus de bit
+// d'historique par entrée.
 // v88 : Falcon à 68040 générique : processeur et fréquence dans l'octet de configuration,
 // taille et contenu de la RAM rapide, MMU et FPU du 68040 dans la section CPU.
 // v87 : horloge interne du SSI du DSP56001 (SCKD, prochaine frontière de mot, créneau, broches pilotées par la matrice) ; reset individuel par PCC ; v86 : réception du SSI du DSP56001 échantillonnée au début du mot (RE, Dsp56001::Core::Ssi::rxLatch) ; v85 : drapeaux d'erreur du SSI du DSP56001 (séquences d'effacement de ROE et TUE, créneau en cours désactivé par TSR) ; v84 : diviseur de la source du BRG du SCC (Scc::Chn::brgSourceDiv : /RTxCB du TT = TCCLK, sortie du Timer C du MFP-TT) ; v83 : reste de la conversion FCCLK → bus porté entre événements du FDC du Falcon (Fdc), pas de la sonde du PSG du Falcon sur la grille de CLK2, 250 000 Hz (PsgAdcTap) ; v82 : PCLK du SCC du Falcon à 8 000 000 Hz (source du BRG et diviseurs série sauvés : un état v81 du Falcon au BRG sur PCLK serait refusé) ; v81 : premier mot de la liaison DMA → DSP en handshake à 32 MHz (Crossbar), créneau du SSI désactivé par TSR (Dsp56001), lignes du VIDEL à fenêtre visible, LWD et drapeaux verticaux, registres verticaux de la trame (Videl) ; v80 : grille ligne à ligne du VIDEL (lignes latchées et référence de la trame) ; v79 : lecture audio des lecteurs de CD (statut, position datée, page 0Eh) et tranche de READ CD (CdRom) ; v78 : sonde du PSG pour l'ADC du codec du Falcon (PsgAdcTap), SCI du DSP56001 ; v77 : émission du SSI chargée au début du créneau (Crossbar : frontières de mots, mot émis en attente) ; v76 : lecteurs de CD-ROM (ATAPI de l'IDE du Falcon, cible SCSI du 5380 du TT et du Falcon : identité et état), réglages gardés par SET FEATURES 66h (IDE) ; v75 : DS1287 du Falcon, copie interne arrêtée et heure écrite sous SET (FalconNvram) ; bordures datées du VIDEL et horloge externe, image affichée en pleine trame, tampon ST du Shifter hors de l'état du Falcon ; v74 : balayage du VIDEL en cours de trame (lignes rendues, mode latché, palette datée du DE) ; v73 : champ ID d'une piste .st réécrite (Fdc), disques durs à calque : le calque et sa base dans l'état autonome v4, ceux du TT compris (Acsi::DiskBase) ; v72 : INF virtuel du démarrage automatique (GemdosHd) ; v71 : trame de bus error autoportante du 68030 (complétion seule, fautes imbriquées, RM) ; v70 : cycle de donnée fautif du 68030 (DataCycle) ; v69 : Moira 6, prélecture EDB et registres CPU par champ.

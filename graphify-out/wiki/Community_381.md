@@ -1,36 +1,38 @@
 # Community 381
 
-> 13 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Dossiers des releases passées (archive)** (7 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Le JOUR J 0.6.1 — dossier de la release précédente (préparé le 2026-09-01)** (6 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Ce que la 0.6.1 emporte, déjà dans `main`** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Le JOUR J 0.6.2 — dossier préparé le 2026-10-20** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.6.3 — préparé le 2026-11-10** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.6.4 — 2026-11-11** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.6.5 — 2026-11-13** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Dossier 0.7.0 — 2026-11-29** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **✅ Fait le 2026-09-02 — le dernier blocage est soldé** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Le numéro : `0.6.1`** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Les trois pas qu'on saute, dans l'ordre** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
+- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
+- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
+- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_content_disposition_names_the_image()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_direct_image_does_not_overwrite()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_error_page_is_not_saved_as_a_disk()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
+- **.test_page_links_keep_http_only()** (2 connections) — `tools/check_fetch_disk.py`
+- **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
+- **.setUpClass()** (1 connections) — `tools/check_fetch_disk.py`
+- **.tearDownClass()** (1 connections) — `tools/check_fetch_disk.py`
 
 ## Relationships
 
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
 
 ## Source Files
 
-- `docs/archive/RELEASES_PASSEES.md`
+- `tools/check_fetch_disk.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

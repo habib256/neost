@@ -1,55 +1,63 @@
 # Community 175
 
-> 33 nodes
+> 50 nodes
 
 ## Key Concepts
 
+- **drawConfigWindow()** (43 connections) — `src/gui/ConfigWindow.cpp`
 - **FloppyCompatibility** (30 connections) — `src/gui/MediaPages.hpp`
 - **drawFloppyPage()** (12 connections) — `src/gui/MediaPages.cpp`
+- **drawHardDiskPage()** (9 connections) — `src/gui/MediaPages.cpp`
+- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
 - **string** (8 connections)
+- **drawFloppyWindow()** (7 connections) — `src/gui/ConfigWindow.cpp`
 - **findFloppyCompatibility()** (7 connections) — `src/gui/MediaPages.cpp`
 - **drawFloppyCompatibility()** (6 connections) — `src/gui/MediaPages.cpp`
 - **floppyProfileRom()** (6 connections) — `src/gui/MediaPages.cpp`
+- **pickRomForMachine()** (5 connections) — `src/gui/ConfigWindow.cpp`
+- **drawNetworkPage()** (5 connections) — `src/gui/MediaPages.cpp`
 - **floppySearchKey()** (5 connections) — `src/gui/MediaPages.cpp`
 - **IconButton()** (5 connections) — `src/gui/UiCommon.cpp`
+- **MidiOutHost::portAvailable()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **machineLabel()** (4 connections) — `src/gui/ConfigWindow.cpp`
+- **sameRom()** (4 connections) — `src/gui/ConfigWindow.cpp`
 - **drawCartPage()** (4 connections) — `src/gui/MediaPages.cpp`
+- **hardDiskDriveLetters()** (4 connections) — `src/gui/MediaPages.cpp`
 - **matchingFloppyGames()** (4 connections) — `src/gui/MediaPages.cpp`
-- **optional** (1 connections)
-- **size_t** (1 connections)
-- **optional** (1 connections)
-- **crc** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultPc** (1 connections) — `src/gui/MediaPages.hpp`
-- **filename** (1 connections) — `src/gui/MediaPages.hpp`
-- **minimumRam** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemEmuTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemMachine** (1 connections) — `src/gui/MediaPages.hpp`
-- **problemTos** (1 connections) — `src/gui/MediaPages.hpp`
-- **size** (1 connections) — `src/gui/MediaPages.hpp`
-- **symptom** (1 connections) — `src/gui/MediaPages.hpp`
-- **testedCountry** (1 connections) — `src/gui/MediaPages.hpp`
-- *... and 8 more nodes in this community*
+- **ConfigUi** (4 connections)
+- **MidiOutHost::destinationsAvailable()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- **pathEntryRow()** (3 connections) — `src/gui/MediaPages.cpp`
+- **string** (3 connections)
+- **ConfigUi** (3 connections)
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (11 shared connections)
-- [Community 550](Community_550.md) (10 shared connections)
+- [Community 136](Community_136.md) (19 shared connections)
+- [Community 701](Community_701.md) (12 shared connections)
+- [Community 550](Community_550.md) (8 shared connections)
+- [Community 70](Community_70.md) (6 shared connections)
+- [Community 93](Community_93.md) (6 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 45](Community_45.md) (4 shared connections)
+- [Community 447](Community_447.md) (4 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
 - [Community 187](Community_187.md) (2 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 
 ## Source Files
 
+- `src/audio/MidiOutHost.cpp`
+- `src/gui/ConfigWindow.cpp`
 - `src/gui/MediaPages.cpp`
 - `src/gui/MediaPages.hpp`
 - `src/gui/UiCommon.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (82%)
-- INFERRED: 12 (18%)
+- EXTRACTED: 102 (67%)
+- INFERRED: 51 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

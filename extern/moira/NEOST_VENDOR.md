@@ -12,9 +12,42 @@ Hoffmann](https://github.com/dirkwhoffmann/Moira/tree/c6fbb4eaaaf831ce1f4b11a7b1
 commit `c6fbb4eaaaf831ce1f4b11a7b13442e67fa42d00`. Le dépôt contient le cœur
 et sa licence MIT. Les bancs tiers de l'amont se construisent séparément.
 
+### Mise à jour amont du 2026-12-08 : `b0c0c0f7` → `6fe85982`
+
+Épingle courante : master amont `6fe859828f40fcc7d307d731ef4028fa2eb94edb`
+(« Improved 68040 MMU performance »). Cinq commits, trois fichiers de `Moira/` :
+
+- `MMU/MMU040.cpp` et `MMU/MMU040.h` (`6fe8598`) : les ATC du 68040 deviennent des caches
+  à 16 ensembles de 4 voies ([B] MC68040UM § 3.3), le succès d'ATC est traité en ligne, le
+  reste par `translateSlow`. Les deux fichiers étaient identiques à l'amont : repris tels
+  quels.
+- `MoiraExec_cpp.h` (`9518a44`, « Fixed CHK instruction timing ») : le 68010 prend aussi la
+  branche de dépassement de CHK. Fusion à trois voies par `git merge-file`, sans conflit.
+  Le 68000 et le 68030 de NeoST gardent leur chemin : la condition ne change que pour un
+  68010, que NeoST n'instancie pas.
+
+**État interne nouveau, sérialisé.** Chaque ATC reçoit un compteur de remplacement de
+2 bits (`icounter`, `dcounter`) et ses entrées perdent le bit `history`. `serialize040`
+(`src/core/Cpu68k.cpp`) suit : les deux compteurs entrent dans l'état, bornés à 3 au
+chargement, et le bit d'historique en sort. Le format d'état passe à **v89** ; un état v88
+se reprend avec le binaire qui l'a créé. Seuls les états d'un Falcon à 68040 changent de
+contenu, mais la version est commune à toutes les machines.
+
+Aucun patch local ajouté ni retiré.
+
+Vérifications du 2026-12-08, médias publics seulement (worktree sans TOS Atari ni jeux) :
+la porte CPU compare à `7b31c5fd` et retrouve les mêmes empreintes pour 46 étalons et
+41 sondes Mega STE ; `run_falcon040.py` passe, reprise d'état MMU actif comprise ; le
+palier `fast` refuse un état v88. Le banc Moira réussit six suites sur sept, comme à
+l'épingle précédente : dans `Unit` (191 cas sur 192), seul le sous-cas « 68030 pipe
+stages » échoue, sur les deux mêmes assertions. Les parcours de jeu et la collection de
+la porte, qui demandent les médias privés, n'ont pas été rejoués. `tools/run_moira_runner.sh`
+suit la restructuration amont (`Musashi/` → `Adapters/Musashi`, `Tests/Facade` →
+`Tests/Adapters`).
+
 ### Mise à jour amont du 2026-12-06 : `5011f37f` → `b0c0c0f7`
 
-Épingle courante : master amont `b0c0c0f78a0e17f547f177ab706cda1ea4b06110`.
+Épingle de cette mise à jour : master amont `b0c0c0f78a0e17f547f177ab706cda1ea4b06110`.
 La [PR #59](https://github.com/dirkwhoffmann/Moira/pull/59) correspond au code MMU
 déjà embarqué. La [PR #60](https://github.com/dirkwhoffmann/Moira/pull/60) termine
 l'instruction reprise dans `execRte` avant la prochaine frontière d'interruption,

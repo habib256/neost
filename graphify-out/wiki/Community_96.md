@@ -1,62 +1,58 @@
 # Community 96
 
-> 59 nodes
+> 40 nodes
 
 ## Key Concepts
 
 - **Fdc.hpp** (50 connections) — `src/io/Fdc.hpp`
-- **DriveSound** (23 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
-- **DriveSound.hpp** (7 connections) — `src/audio/DriveSound.hpp`
-- **.init()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
+- **WrittenTrack.hpp** (8 connections) — `src/io/WrittenTrack.hpp`
 - **Bus** (4 connections) — `src/io/Fdc.hpp`
 - **Mfp** (4 connections) — `src/io/Fdc.hpp`
 - **YM2149** (4 connections) — `src/io/Fdc.hpp`
-- **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
 - **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
-- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **miniaudio** (2 connections)
-- **.motorStop()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
-- *... and 34 more nodes in this community*
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (1 connections)
+- **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_SPINUP** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_UPDATETRACK** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_VERIFY** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_A0** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_A1** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_CSACSI** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_FLOPPY** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_SCREG** (1 connections) — `src/io/Fdc.cpp`
+- **DMA_WRBIT** (1 connections) — `src/io/Fdc.cpp`
+- **INT_COND_IMMEDIATE** (1 connections) — `src/io/Fdc.cpp`
+- **INT_COND_IP** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_COMPLETE** (1 connections) — `src/io/Fdc.cpp`
+- **IRQ_FORCED** (1 connections) — `src/io/Fdc.cpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (10 shared connections)
-- [Community 460](Community_460.md) (8 shared connections)
-- [Community 94](Community_94.md) (6 shared connections)
+- [Community 460](Community_460.md) (9 shared connections)
+- [Community 550](Community_550.md) (9 shared connections)
 - [Community 12](Community_12.md) (6 shared connections)
-- [Community 650](Community_650.md) (6 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 701](Community_701.md) (2 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 - [Community 100](Community_100.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 436](Community_436.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (93%)
-- INFERRED: 8 (7%)
+- EXTRACTED: 73 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

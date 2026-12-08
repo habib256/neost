@@ -1,28 +1,17 @@
 # Community 568
 
-> 10 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **fdc_written_marks_logic.cpp** (15 connections) — `tests/fdc_written_marks_logic.cpp`
-- **testFdcWrittenMarks()** (6 connections) — `tests/fdc_written_marks_logic.cpp`
 - **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **crc16()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **field()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **vector** (2 connections)
 - **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 - **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 - **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
@@ -30,8 +19,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

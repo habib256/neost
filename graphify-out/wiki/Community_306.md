@@ -1,57 +1,44 @@
 # Community 306
 
-> 37 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
-- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
-- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
-- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
-- **function** (5 connections)
-- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
-- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
-- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
-- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
-- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
-- **Callback** (2 connections)
-- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
-- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
-- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
-- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
-- **A42 soldé : l'élection de l'IRQ MFP voit enfin tout le lot de dispatch (2026-09-03)** (2 connections) — `CHANGELOG.md`
-- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
-- **array** (1 connections)
-- **armed_** (1 connections) — `src/core/Scheduler.hpp`
-- **cb_** (1 connections) — `src/core/Scheduler.hpp`
-- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
-- **dispatchDepth_** (1 connections) — `src/core/Scheduler.hpp`
-- **dispatchEnd_** (1 connections) — `src/core/Scheduler.hpp`
-- **due_** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 12 more nodes in this community*
+- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Relationships
 
-- [Community 467](Community_467.md) (19 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Scheduler.hpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (89%)
-- INFERRED: 9 (11%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

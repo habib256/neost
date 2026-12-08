@@ -1,58 +1,58 @@
 # Community 212
 
-> 18 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
-- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
-- **cassert** (7 connections)
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **stdexcept** (5 connections)
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **type_traits** (4 connections)
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
-- **MoiraSerialize_cpp.h** (2 connections) — `extern/moira/Moira/MoiraSerialize_cpp.h`
-- **MoiraCore68000.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68000.cpp`
-- **MoiraCore68010.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68010.cpp`
-- **MoiraCore68020.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68020.cpp`
+- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
+- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
+- **default_module()** (10 connections) — `tools/run_libretro.py`
+- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (8 connections) — `tools/libretro_netplay.py`
+- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (7 connections) — `tools/libretro_corpus.py`
+- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
+- **multiprocessing** (7 connections)
+- **play()** (5 connections) — `tools/libretro_netplay.py`
+- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
+- **make_core()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **run_plain()** (4 connections) — `tools/libretro_sync_campaign.py`
+- **main()** (4 connections) — `tools/run_libretro.py`
+- **inputs()** (3 connections) — `tools/libretro_netplay.py`
+- **inputs()** (3 connections) — `tools/libretro_sync_campaign.py`
+- **contact_sheet()** (2 connections) — `tools/libretro_corpus.py`
+- **Campagne de compatibilité du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_corpus.py`
+- **Banc netplay du cœur libretro : deux joueurs, deux processus, mêmes entrées.…** (1 connections) — `tools/libretro_netplay.py`
+- **Script d'entrées, fonction de la seule trame : joystick, souris, clic.** (1 connections) — `tools/libretro_netplay.py`
+- **Anticipation simulée ; rend la première trame où la RAM diffère de `ref`, ou…** (1 connections) — `tools/libretro_sync_campaign.py`
+- **Campagne de synchronisation du cœur libretro sur une collection de disquettes.…** (1 connections) — `tools/libretro_sync_campaign.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (9 shared connections)
-- [Community 550](Community_550.md) (8 shared connections)
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 391](Community_391.md) (4 shared connections)
-- [Community 284](Community_284.md) (4 shared connections)
-- [Community 428](Community_428.md) (4 shared connections)
-- [Community 650](Community_650.md) (4 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
+- [Community 20](Community_20.md) (18 shared connections)
+- [Community 54](Community_54.md) (15 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 80](Community_80.md) (3 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraConfig.h`
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `extern/moira/Moira/MoiraSerialize_cpp.h`
-- `tests/stx_writetrack_test.cpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_netplay.py`
+- `tools/libretro_sync_campaign.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (98%)
+- EXTRACTED: 105 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
