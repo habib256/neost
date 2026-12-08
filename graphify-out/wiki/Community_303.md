@@ -1,43 +1,45 @@
 # Community 303
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
-- **main()** (15 connections) — `tools/run_falcon_sound.py`
-- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
-- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
-- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
-- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
-- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
-- **wave** (3 connections)
-- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
-- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
-- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
-- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
-- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
-- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
+- **Automatiser Hatari (oracle de référence)** (18 connections) — `docs/HATARI_AUTOMATION.md`
+- **Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)** (3 connections) — `docs/HATARI_AUTOMATION.md`
+- **Autres signaux (sans image)** (2 connections) — `docs/HATARI_AUTOMATION.md`
+- **Comparaison temporelle des IRQ** (2 connections) — `docs/HATARI_AUTOMATION.md`
+- **⚠ Hatari n'est PAS déterministe d'un run à l'autre (et ça change la méthode)** (2 connections) — `docs/HATARI_AUTOMATION.md`
+- **Contrôler les références SANS les écraser (`--oracle-check`, A11)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **CPU et cache MegaSTE à 16 MHz** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Injection d'entrée headless — l'oracle appuie sur les touches TOUT SEUL (A11, 2026-09-01)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **⚠ L'oracle local est PATCHÉ (et le patch, lui, est versionné)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Options machine utiles** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Oracle en TT et en Falcon (EmuTOS 512 Ko, 2026-11-11)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Piloter l'oracle au JOYSTICK (et pas seulement au clavier)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Pièges vérifiés** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Recette headless : boot → image PNG** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Rejouer la souris et vérifier les étapes (2026-11-05)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Récupérer un EmuTOS récent (libre, GPL)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Se procurer l'oracle (rien ne le fait à votre place)** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Suite de tests d'Hatari rejouée sous NeoST** (1 connections) — `docs/HATARI_AUTOMATION.md`
+- **Traces de référence pour `trace_diff` (2026-11-12)** (1 connections) — `docs/HATARI_AUTOMATION.md`
 
 ## Relationships
 
-- [Community 51](Community_51.md) (10 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
-- [Community 247](Community_247.md) (6 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 471](Community_471.md) (4 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 226](Community_226.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `docs/HATARI_AUTOMATION.md`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (83%)
+- INFERRED: 4 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

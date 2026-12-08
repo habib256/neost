@@ -1,49 +1,49 @@
 # Community 206
 
-> 18 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **function** (8 connections)
-- **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
-- **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
-- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setPortBSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setPrinterSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
-- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
-- **.setPortReadHook()** (2 connections) — `src/core/YM2149.hpp`
-- **vector** (1 connections)
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
 - **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
+- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (6 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 212](Community_212.md) (3 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
-- `tests/psg_odd_write_logic.cpp`
-- `tests/psg_reset_logic.cpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (68%)
-- INFERRED: 12 (32%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

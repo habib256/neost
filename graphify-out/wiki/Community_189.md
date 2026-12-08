@@ -1,53 +1,47 @@
 # Community 189
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
-- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
-- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
-- **Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)** (3 connections) — `docs/HATARI_AUTOMATION.md`
-- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.byteCount()** (2 connections) — `src/io/Acsi.hpp`
-- **.setIcdOk()** (2 connections) — `src/io/Acsi.hpp`
-- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
+- **compile()** (4 connections) — `src/android/main_android.cpp`
+- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
+- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
+- **initGl()** (3 connections) — `src/android/main_android.cpp`
+- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
+- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
+- **displaySize()** (2 connections) — `src/android/main_android.cpp`
+- **SDL_Keysym** (1 connections)
+- **SDL_Scancode** (1 connections)
+- **GLenum** (1 connections)
+- **GLuint** (1 connections)
+- **Uint8** (1 connections)
+- **imgui_impl_opengl3** (1 connections)
+- **imgui_impl_sdl2** (1 connections)
+- **sdl** (1 connections)
+- **sdl_opengles2** (1 connections)
 
 ## Relationships
 
-- [Community 103](Community_103.md) (12 shared connections)
-- [Community 12](Community_12.md) (10 shared connections)
-- [Community 82](Community_82.md) (4 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
+- [Community 101](Community_101.md) (24 shared connections)
+- [Community 550](Community_550.md) (9 shared connections)
+- [Community 248](Community_248.md) (4 shared connections)
+- [Community 445](Community_445.md) (4 shared connections)
+- [Community 190](Community_190.md) (2 shared connections)
+- [Community 178](Community_178.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 - [Community 172](Community_172.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_AUTOMATION.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/android/main_android.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (38%)
-- INFERRED: 36 (62%)
+- EXTRACTED: 66 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

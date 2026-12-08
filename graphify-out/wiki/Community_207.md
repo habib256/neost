@@ -1,6 +1,6 @@
 # Community 207
 
-> 83 nodes
+> 86 nodes
 
 ## Key Concepts
 
@@ -24,27 +24,27 @@
 - **neost_cmd()** (8 connections) — `tools/title_cmd.py`
 - **main()** (8 connections) — `tools/trace_tos206_boot.py`
 - **Path** (8 connections)
+- **run_midi_sequencer.py** (8 connections) — `tools/run_midi_sequencer.py`
 - **compare()** (7 connections) — `tools/midi_compare.py`
 - **parse_mem()** (7 connections) — `tools/title_cmd.py`
 - **swap_copy()** (6 connections) — `tools/title_cmd.py`
 - **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
-- **best_match()** (6 connections) — `tools/compare_titles.py`
-- *... and 58 more nodes in this community*
+- *... and 61 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (41 shared connections)
-- [Community 226](Community_226.md) (27 shared connections)
-- [Community 20](Community_20.md) (15 shared connections)
+- [Community 350](Community_350.md) (39 shared connections)
+- [Community 471](Community_471.md) (30 shared connections)
+- [Community 226](Community_226.md) (17 shared connections)
+- [Community 41](Community_41.md) (13 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
 - [Community 169](Community_169.md) (9 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 350](Community_350.md) (8 shared connections)
+- [Community 69](Community_69.md) (8 shared connections)
 - [Community 8](Community_8.md) (7 shared connections)
-- [Community 80](Community_80.md) (7 shared connections)
-- [Community 41](Community_41.md) (6 shared connections)
-- [Community 247](Community_247.md) (6 shared connections)
 - [Community 49](Community_49.md) (5 shared connections)
 - [Community 76](Community_76.md) (5 shared connections)
+- [Community 30](Community_30.md) (4 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
 
 ## Source Files
 
@@ -53,12 +53,13 @@
 - `tools/compare_sound.py`
 - `tools/compare_titles.py`
 - `tools/midi_compare.py`
+- `tools/run_midi_sequencer.py`
 - `tools/title_cmd.py`
 - `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 330 (97%)
+- EXTRACTED: 340 (97%)
 - INFERRED: 10 (3%)
 - AMBIGUOUS: 0 (0%)
 

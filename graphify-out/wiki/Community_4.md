@@ -1,6 +1,6 @@
 # Community 4
 
-> 94 nodes
+> 96 nodes
 
 ## Key Concepts
 
@@ -26,40 +26,42 @@
 - **MoiraInterface.h** (7 connections) — `extern/moira/Moira/MoiraInterface.h`
 - **write** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.peripheralReset()** (6 connections) — `src/core/Bus.hpp`
 - **Moira::jumpToVector()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::execTrapv()** (5 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::writeStackFrame0000()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- *... and 69 more nodes in this community*
+- **9. CPU / cycles / ordonnanceur (cycInt.c, cycles.c, clocks_timings.c, hatari-glue.c, newcpu.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (36 shared connections)
+- [Community 2](Community_2.md) (35 shared connections)
 - [Community 16](Community_16.md) (19 shared connections)
 - [Community 166](Community_166.md) (15 shared connections)
-- [Community 370](Community_370.md) (9 shared connections)
-- [Community 9](Community_9.md) (8 shared connections)
-- [Community 284](Community_284.md) (7 shared connections)
-- [Community 112](Community_112.md) (7 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
+- [Community 9](Community_9.md) (9 shared connections)
+- [Community 112](Community_112.md) (9 shared connections)
+- [Community 370](Community_370.md) (8 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
+- [Community 391](Community_391.md) (4 shared connections)
 - [Community 134](Community_134.md) (3 shared connections)
-- [Community 160](Community_160.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
 - [Community 0](Community_0.md) (2 shared connections)
-- [Community 137](Community_137.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/HATARI_MAPPING.md`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
 - `extern/moira/Moira/MoiraExceptions_cpp.h`
 - `extern/moira/Moira/MoiraExec_cpp.h`
 - `extern/moira/Moira/MoiraInterface.h`
 - `extern/moira/Moira/MoiraTypes.h`
+- `src/core/Bus.hpp`
 - `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 189 (72%)
-- INFERRED: 75 (28%)
+- EXTRACTED: 192 (70%)
+- INFERRED: 82 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

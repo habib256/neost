@@ -1,28 +1,26 @@
 # Community 557
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **Checks** (5 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (3 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

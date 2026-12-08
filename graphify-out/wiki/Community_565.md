@@ -4,25 +4,29 @@
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/HeatMap.hpp`
-- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
-- **Disk** (1 connections) — `src/core/HeatMap.hpp`
-- **Host** (1 connections) — `src/core/HeatMap.hpp`
-- **None** (1 connections) — `src/core/HeatMap.hpp`
-- **Sound** (1 connections) — `src/core/HeatMap.hpp`
+- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Machine** (1 connections)
+- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (82%)
+- INFERRED: 2 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

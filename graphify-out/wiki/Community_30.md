@@ -1,6 +1,6 @@
 # Community 30
 
-> 76 nodes
+> 77 nodes
 
 ## Key Concepts
 
@@ -29,18 +29,19 @@
 - **main()** (6 connections) — `tools/run_bus030_bench.py`
 - **judge()** (6 connections) — `tools/run_gemdos_clock.py`
 - **make_icon.py** (6 connections) — `packaging/make_icon.py`
-- *... and 51 more nodes in this community*
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 471](Community_471.md) (15 shared connections)
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 8](Community_8.md) (7 shared connections)
+- [Community 471](Community_471.md) (10 shared connections)
+- [Community 8](Community_8.md) (9 shared connections)
+- [Community 41](Community_41.md) (8 shared connections)
 - [Community 169](Community_169.md) (7 shared connections)
+- [Community 350](Community_350.md) (5 shared connections)
 - [Community 20](Community_20.md) (4 shared connections)
-- [Community 207](Community_207.md) (3 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
+- [Community 207](Community_207.md) (4 shared connections)
 - [Community 226](Community_226.md) (2 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
 - [Community 149](Community_149.md) (1 shared connections)
 
 ## Source Files
@@ -55,7 +56,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 177 (83%)
+- EXTRACTED: 179 (83%)
 - INFERRED: 36 (17%)
 - AMBIGUOUS: 0 (0%)
 

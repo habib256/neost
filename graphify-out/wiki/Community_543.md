@@ -1,28 +1,59 @@
 # Community 543
 
-> 4 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Space** (6 connections) — `src/io/Dsp56001.hpp`
-- **P** (1 connections) — `src/io/Dsp56001.hpp`
-- **X** (1 connections) — `src/io/Dsp56001.hpp`
-- **Y** (1 connections) — `src/io/Dsp56001.hpp`
+- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
+- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
+- **GlueLine** (6 connections) — `src/core/Shifter.hpp`
+- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
+- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
+- **SyncWrite** (5 connections) — `src/core/Shifter.hpp`
+- **capW** (1 connections) — `src/core/DmaSound.hpp`
+- **cycle** (1 connections) — `src/core/DmaSound.hpp`
+- **end** (1 connections) — `src/core/DmaSound.hpp`
+- **kind** (1 connections) — `src/core/DmaSound.hpp`
+- **mode** (1 connections) — `src/core/DmaSound.hpp`
+- **repeat** (1 connections) — `src/core/DmaSound.hpp`
+- **start** (1 connections) — `src/core/DmaSound.hpp`
+- **colour** (1 connections) — `src/core/Shifter.hpp`
+- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
+- **index** (1 connections) — `src/core/Shifter.hpp`
+- **pc** (1 connections) — `src/core/Shifter.hpp`
+- **borderMask** (1 connections) — `src/core/Shifter.hpp`
+- **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
+- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
+- **isRes** (1 connections) — `src/core/Shifter.hpp`
+- **val** (1 connections) — `src/core/Shifter.hpp`
+- **cycle** (1 connections) — `src/core/YM2149.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
+- `docs/IMPLEMENTED.md`
+- `src/core/DmaSound.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (75%)
+- INFERRED: 9 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

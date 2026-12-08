@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **DtaResult** (4 connections) — `src/io/GemdosHd.hpp`
-- **Error** (1 connections) — `src/io/GemdosHd.hpp`
-- **Ok** (1 connections) — `src/io/GemdosHd.hpp`
-- **Skip** (1 connections) — `src/io/GemdosHd.hpp`
+- **Checks** (4 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **failed** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.hpp`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 

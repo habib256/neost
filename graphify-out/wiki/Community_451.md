@@ -4,26 +4,25 @@
 
 ## Key Concepts
 
-- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
+- **retro_video_decode_frame** (6 connections) — `src/libretro/libretro.h`
+- **hardware** (1 connections) — `src/libretro/libretro.h`
+- **height** (1 connections) — `src/libretro/libretro.h`
+- **planes** (1 connections) — `src/libretro/libretro.h`
+- **strides** (1 connections) — `src/libretro/libretro.h`
+- **width** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 212](Community_212.md) (2 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_extended_read_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

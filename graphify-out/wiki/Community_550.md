@@ -1,6 +1,6 @@
 # Community 550
 
-> 190 nodes
+> 184 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **main_headless.cpp** (69 connections) — `src/headless/main_headless.cpp`
 - **AppInit.cpp** (64 connections) — `src/gui/AppInit.cpp`
 - **App.hpp** (52 connections) — `src/gui/App.hpp`
+- **MachineType.hpp** (48 connections) — `src/core/MachineType.hpp`
 - **cmath** (40 connections)
 - **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
 - **cstddef** (32 connections)
@@ -20,7 +21,6 @@
 - **chrono** (28 connections)
 - **MidiEndpoint.hpp** (25 connections) — `src/audio/MidiEndpoint.hpp`
 - **cctype** (25 connections)
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
 - **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
 - **HeatMapWindowState.hpp** (22 connections) — `src/gui/HeatMapWindowState.hpp`
 - **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
@@ -29,27 +29,26 @@
 - **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
 - **MidiOutHost.hpp** (19 connections) — `src/audio/MidiOutHost.hpp`
 - **imgui** (19 connections)
-- *... and 165 more nodes in this community*
+- *... and 159 more nodes in this community*
 
 ## Relationships
 
-- [Community 359](Community_359.md) (184 shared connections)
-- [Community 248](Community_248.md) (117 shared connections)
-- [Community 214](Community_214.md) (61 shared connections)
-- [Community 44](Community_44.md) (34 shared connections)
-- [Community 293](Community_293.md) (33 shared connections)
-- [Community 18](Community_18.md) (29 shared connections)
-- [Community 177](Community_177.md) (23 shared connections)
-- [Community 57](Community_57.md) (21 shared connections)
-- [Community 291](Community_291.md) (20 shared connections)
-- [Community 121](Community_121.md) (19 shared connections)
-- [Community 618](Community_618.md) (16 shared connections)
+- [Community 248](Community_248.md) (200 shared connections)
+- [Community 445](Community_445.md) (128 shared connections)
+- [Community 214](Community_214.md) (92 shared connections)
+- [Community 44](Community_44.md) (33 shared connections)
+- [Community 293](Community_293.md) (29 shared connections)
+- [Community 291](Community_291.md) (27 shared connections)
+- [Community 57](Community_57.md) (23 shared connections)
+- [Community 121](Community_121.md) (21 shared connections)
+- [Community 175](Community_175.md) (17 shared connections)
+- [Community 300](Community_300.md) (16 shared connections)
+- [Community 40](Community_40.md) (16 shared connections)
 - [Community 1](Community_1.md) (16 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `extern/moira/Moira/MoiraSerialization.h`
 - `src/BuildInfo.hpp`
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
@@ -63,16 +62,17 @@
 - `src/audio/MidiInHost.hpp`
 - `src/audio/MidiMessageParser.hpp`
 - `src/audio/MidiOutHost.hpp`
-- `src/audio/MidiTimecode.hpp`
 - `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
 - `src/audio/SampleRing.hpp`
+- `src/core/AudioMix.hpp`
 - `src/core/BitmapView.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1693 (100%)
-- INFERRED: 6 (0%)
+- EXTRACTED: 1706 (100%)
+- INFERRED: 7 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

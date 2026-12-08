@@ -1,37 +1,46 @@
 # Community 319
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
-- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
-- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Disque dur GEMDOS (émulation HD façon Hatari)** (6 connections) — `docs/IMPLEMENTED.md`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setAutoStart()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 212](Community_212.md) (6 shared connections)
-- [Community 248](Community_248.md) (3 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 128](Community_128.md) (3 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 435](Community_435.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_mie_ius_logic.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 14 (47%)
+- INFERRED: 16 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

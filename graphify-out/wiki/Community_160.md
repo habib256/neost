@@ -1,76 +1,64 @@
 # Community 160
 
-> 67 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **.reset()** (56 connections) — `src/core/Machine.hpp`
-- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
 - **Scu** (17 connections) — `src/io/Scu.hpp`
-- **Vidéo (Shifter)** (16 connections) — `docs/IMPLEMENTED.md`
-- **bus030_logic.cpp** (13 connections) — `tests/bus030_logic.cpp`
-- **stepTimes()** (11 connections) — `tests/bus030_logic.cpp`
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
-- **testBus030Cycles()** (10 connections) — `tests/bus030_logic.cpp`
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
-- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
-- **romWith()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
-- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
-- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
-- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
-- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
-- **expect()** (7 connections) — `tests/bus030_logic.cpp`
-- **Cœur & boot** (7 connections) — `docs/IMPLEMENTED.md`
-- **.read8()** (6 connections) — `src/io/MidiAcia.hpp`
-- **Disque dur GEMDOS (émulation HD façon Hatari)** (6 connections) — `docs/IMPLEMENTED.md`
-- *... and 42 more nodes in this community*
+- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
+- **Architecture** (8 connections) — `DEV.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
+- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
+- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
+- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
+- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/io/Scu.hpp`
+- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **gpr1** (1 connections) — `src/io/Scu.hpp`
+- **gpr2** (1 connections) — `src/io/Scu.hpp`
+- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
+- **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (21 shared connections)
-- [Community 14](Community_14.md) (15 shared connections)
-- [Community 44](Community_44.md) (13 shared connections)
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 23](Community_23.md) (7 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 327](Community_327.md) (7 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 25](Community_25.md) (6 shared connections)
-- [Community 7](Community_7.md) (6 shared connections)
-- [Community 154](Community_154.md) (4 shared connections)
-- [Community 214](Community_214.md) (4 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 104](Community_104.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 435](Community_435.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CYCLE_ACCURACY.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/audio/Audio.hpp`
-- `src/core/Blitter.cpp`
+- `DEV.md`
 - `src/core/Bus.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/MidiAcia.hpp`
-- `src/io/Scc.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/io/GemdosHd.hpp`
 - `src/io/Scu.hpp`
-- `tests/bus030_logic.cpp`
-- `tools/libretro_frontend.py`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 117 (38%)
-- INFERRED: 187 (62%)
+- EXTRACTED: 45 (67%)
+- INFERRED: 22 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

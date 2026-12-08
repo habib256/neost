@@ -1,12 +1,11 @@
 # Community 256
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **Convergence Moira ↔ WinUAE — chantier « full timing-engine » (beam-sync)** (10 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - **7. CHANTIER RESTANT (plus de deadlock, mais EL scramble en jeu)** (4 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- **⭐ ÉTAT COURANT (posé le 2026-08-27 — lire CECI avant tout le reste)** (4 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - **1. L'outil n°1 — harnais différentiel de cycles (Moira ↔ WinUAE)** (2 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - **2. Carte des divergences (source-grounded, 3 agents — file:line des DEUX côtés)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - **3. Vérités MESURÉES cette session (corrigent la mémoire)** (1 connections) — `docs/MOIRA_WINUAE_CONVERGENCE.md`
@@ -20,10 +19,8 @@
 
 - [Community 6](Community_6.md) (2 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,8 +28,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (65%)
-- INFERRED: 6 (35%)
+- EXTRACTED: 11 (79%)
+- INFERRED: 3 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

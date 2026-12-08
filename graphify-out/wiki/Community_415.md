@@ -1,37 +1,34 @@
 # Community 415
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
-- **crc32()** (7 connections) — `src/util/Crc32.cpp`
-- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
-- **size_t** (5 connections)
-- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
-- **tables()** (4 connections) — `src/util/Crc32.cpp`
-- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
-- **Tables** (3 connections) — `src/util/Crc32.cpp`
-- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
-- **multModP()** (3 connections) — `src/util/Crc32.cpp`
-- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
-- **t** (1 connections) — `src/util/Crc32.cpp`
+- **Checksummer** (6 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Moira::checksum()** (4 connections) — `extern/moira/Moira/Moira.cpp`
+- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.checksum()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **value** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
 
 ## Relationships
 
-- [Community 229](Community_229.md) (1 shared connections)
-- [Community 351](Community_351.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
 
 ## Source Files
 
-- `src/util/Crc32.cpp`
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/MoiraSerialization.h`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 18 (90%)
+- INFERRED: 2 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

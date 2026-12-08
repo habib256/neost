@@ -1,58 +1,59 @@
 # Community 61
 
-> 49 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **MidiRing** (40 connections) — `src/net/MidiRing.hpp`
-- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **.ingest()** (6 connections) — `src/net/MidiRing.hpp`
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.encode()** (5 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
-- **.open()** (3 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
-- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
-- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
-- **string** (3 connections)
-- **be32()** (2 connections) — `src/net/MidiRing.cpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
-- **.close()** (1 connections) — `src/net/MidiRing.hpp`
-- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
-- **vector** (1 connections)
-- **deque** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
-- **fd_** (1 connections) — `src/net/MidiRing.hpp`
-- *... and 24 more nodes in this community*
+- **Rtc** (58 connections) — `src/io/Rtc.hpp`
+- **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
+- **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
+- **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
+- **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
+- **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
+- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
+- **Rtc::getDateTime()** (5 connections) — `src/io/Rtc.cpp`
+- **.hour24()** (4 connections) — `src/io/Rtc.hpp`
+- **Rtc::tickOneSecond()** (4 connections) — `src/io/Rtc.cpp`
+- **DateTime** (4 connections)
+- **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
+- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
+- **.rebaseClock()** (3 connections) — `src/io/Rtc.hpp`
+- **.setFalconCalendar()** (3 connections) — `src/io/Rtc.hpp`
+- **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
+- **function** (2 connections)
+- **now_** (2 connections) — `src/io/Rtc.hpp`
+- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.initFromHostTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.subsecondTicks()** (1 connections) — `src/io/Rtc.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 291](Community_291.md) (9 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
+- [Community 44](Community_44.md) (22 shared connections)
+- [Community 165](Community_165.md) (7 shared connections)
+- [Community 124](Community_124.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `src/io/Rtc.cpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (75%)
-- INFERRED: 22 (25%)
+- EXTRACTED: 76 (71%)
+- INFERRED: 31 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

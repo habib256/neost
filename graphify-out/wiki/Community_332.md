@@ -1,61 +1,34 @@
 # Community 332
 
-> 23 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Fdc::onFdcEvent()** (17 connections) — `src/io/Fdc.cpp`
-- **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
-- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **.indexCheckUpdate()** (5 connections) — `src/io/Fdc.hpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
-- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
-- **.updateMotorStop()** (3 connections) — `src/io/Fdc.hpp`
-- **.updateWriteSectors()** (3 connections) — `src/io/Fdc.hpp`
-- **.updateWriteTrack()** (3 connections) — `src/io/Fdc.hpp`
-- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
-- **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.updateReadSectors()** (2 connections) — `src/io/Fdc.hpp`
-- **.updateReadTrack()** (2 connections) — `src/io/Fdc.hpp`
-- **.updateRestore()** (2 connections) — `src/io/Fdc.hpp`
-- **.updateSeek()** (2 connections) — `src/io/Fdc.hpp`
-- **.updateStep()** (2 connections) — `src/io/Fdc.hpp`
-- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Action** (12 connections) — `src/io/FalconIde.hpp`
+- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
+- **Complete** (1 connections) — `src/io/FalconIde.hpp`
+- **None** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
+- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (25 shared connections)
-- [Community 82](Community_82.md) (5 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Scc.hpp`
-- `src/io/StxImage.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (57%)
-- INFERRED: 36 (43%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,24 +4,23 @@
 
 ## Key Concepts
 
-- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
-- **cycle** (1 connections) — `src/core/YM2149.hpp`
-- **reg** (1 connections) — `src/core/YM2149.hpp`
-- **val** (1 connections) — `src/core/YM2149.hpp`
+- **retro_vfs_authorized_location** (4 connections) — `src/libretro/libretro.h`
+- **flags** (1 connections) — `src/libretro/libretro.h`
+- **label** (1 connections) — `src/libretro/libretro.h`
+- **path** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

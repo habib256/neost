@@ -1,15 +1,15 @@
 # Community 94
 
-> 77 nodes
+> 74 nodes
 
 ## Key Concepts
 
 - **Audio** (59 connections) — `src/audio/Audio.hpp`
 - **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
 - **FalconAudio** (14 connections) — `src/core/AudioMix.hpp`
-- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
 - **.render()** (5 connections) — `src/audio/Audio.hpp`
 - **Audio::Audio()** (5 connections) — `src/audio/Audio.cpp`
+- **.setDmaGate()** (4 connections) — `src/audio/Audio.hpp`
 - **.setFalconSource()** (4 connections) — `src/audio/Audio.hpp`
 - **.setGm()** (4 connections) — `src/audio/Audio.hpp`
 - **.setMt32()** (4 connections) — `src/audio/Audio.hpp`
@@ -29,22 +29,20 @@
 - **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
 - **.pull()** (2 connections) — `src/audio/SampleRing.hpp`
 - **.push()** (2 connections) — `src/audio/SampleRing.hpp`
-- *... and 52 more nodes in this community*
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (11 shared connections)
-- [Community 18](Community_18.md) (6 shared connections)
+- [Community 550](Community_550.md) (13 shared connections)
+- [Community 214](Community_214.md) (13 shared connections)
 - [Community 87](Community_87.md) (5 shared connections)
-- [Community 214](Community_214.md) (5 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
 - [Community 621](Community_621.md) (2 shared connections)
-- [Community 184](Community_184.md) (2 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 160](Community_160.md) (2 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 631](Community_631.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 110 (87%)
-- INFERRED: 16 (13%)
+- EXTRACTED: 104 (85%)
+- INFERRED: 18 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

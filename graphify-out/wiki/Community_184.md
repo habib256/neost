@@ -1,56 +1,52 @@
 # Community 184
 
-> 19 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **AudioPacer** (14 connections) — `src/core/Pacing.hpp`
-- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
-- **Cœur libretro** (5 connections) — `TODO.md`
-- **string** (4 connections)
-- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
-- **.carry()** (1 connections) — `src/core/Pacing.hpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
-- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
-- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (5 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 92](Community_92.md) (2 shared connections)
-- [Community 631](Community_631.md) (2 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 327](Community_327.md) (5 shared connections)
+- [Community 135](Community_135.md) (3 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `src/android/AndroidMenu.cpp`
-- `src/core/Pacing.hpp`
-- `src/io/MediaScan.cpp`
+- `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (64%)
-- INFERRED: 18 (36%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

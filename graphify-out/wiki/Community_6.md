@@ -1,66 +1,78 @@
 # Community 6
 
-> 219 nodes
+> 294 nodes
 
 ## Key Concepts
 
 - **Mfp** (292 connections) — `src/io/Mfp.hpp`
+- **.liveNow()** (97 connections) — `src/core/Scheduler.hpp`
 - **Mfp.cpp** (73 connections) — `src/io/Mfp.cpp`
+- **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
+- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
+- **.firingDue()** (23 connections) — `src/core/Scheduler.hpp`
 - **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (21 connections) — `CHANGELOG.md`
 - **.gpipSetLine()** (20 connections) — `src/io/Mfp.hpp`
 - **Refermés** (20 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.raiseAt()** (19 connections) — `src/io/Mfp.hpp`
+- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
 - **Écarts voulus — ne pas réaligner** (18 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.writeTimerCtrl()** (16 connections) — `src/io/Mfp.hpp`
+- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
 - **.scheduleTimerAt()** (15 connections) — `src/io/Mfp.hpp`
 - **.storeStoppedCounter()** (15 connections) — `src/io/Mfp.hpp`
 - **.updatePulseGate()** (15 connections) — `src/io/Mfp.hpp`
 - **Mfp::mfpSelfTest()** (15 connections) — `src/io/Mfp.cpp`
 - **.timerCtrl()** (14 connections) — `src/io/Mfp.hpp`
+- **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
 - **.gpipInput()** (13 connections) — `src/io/Mfp.hpp`
 - **.readTimerData()** (13 connections) — `src/io/Mfp.hpp`
 - **.timerA_setLineInput()** (13 connections) — `src/io/Mfp.hpp`
-- **.updateIrq()** (13 connections) — `src/io/Mfp.hpp`
-- **.advanceSerialTx()** (12 connections) — `src/io/Mfp.hpp`
-- **.onTimerExpire()** (10 connections) — `src/io/Mfp.hpp`
-- **.hblankAt()** (9 connections) — `src/io/Mfp.hpp`
-- **.setTbiLine()** (9 connections) — `src/io/Mfp.hpp`
-- **.timerPulseMode()** (9 connections) — `src/io/Mfp.hpp`
-- **.updateTimers()** (9 connections) — `src/io/Mfp.hpp`
-- **.gpipEdges()** (8 connections) — `src/io/Mfp.hpp`
-- **.gpipUpdateInterrupt()** (8 connections) — `src/io/Mfp.hpp`
-- *... and 194 more nodes in this community*
+- *... and 269 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (65 shared connections)
-- [Community 327](Community_327.md) (58 shared connections)
-- [Community 46](Community_46.md) (53 shared connections)
-- [Community 44](Community_44.md) (8 shared connections)
-- [Community 93](Community_93.md) (8 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 7](Community_7.md) (7 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 172](Community_172.md) (5 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 212](Community_212.md) (5 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
+- [Community 327](Community_327.md) (88 shared connections)
+- [Community 653](Community_653.md) (65 shared connections)
+- [Community 10](Community_10.md) (42 shared connections)
+- [Community 7](Community_7.md) (41 shared connections)
+- [Community 44](Community_44.md) (23 shared connections)
+- [Community 23](Community_23.md) (19 shared connections)
+- [Community 37](Community_37.md) (18 shared connections)
+- [Community 25](Community_25.md) (17 shared connections)
+- [Community 161](Community_161.md) (15 shared connections)
+- [Community 27](Community_27.md) (14 shared connections)
+- [Community 81](Community_81.md) (14 shared connections)
+- [Community 93](Community_93.md) (13 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `DEV.md`
 - `docs/CASE_STUDIES.md`
 - `docs/HATARI_DIVERGENCES.md`
 - `docs/HATARI_MAPPING.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Cpu68k.hpp`
+- `src/core/DebugReport.cpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 - `src/io/Mfp.cpp`
 - `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 386 (54%)
-- INFERRED: 330 (46%)
+- EXTRACTED: 545 (45%)
+- INFERRED: 677 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,68 @@
 # Community 48
 
-> 48 nodes
+> 76 nodes
 
 ## Key Concepts
 
+- **main()** (98 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (29 connections) — `src/core/Rewind.hpp`
+- **Tracer** (23 connections) — `src/core/Tracer.hpp`
 - **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
 - **.blocker()** (15 connections) — `src/core/Rewind.hpp`
 - **testMediaState()** (12 connections) — `tests/libretro_frontier_logic.cpp`
 - **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
-- **consumeSessionRequests()** (9 connections) — `src/gui/AppLoop.cpp`
-- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
 - **Snap** (7 connections) — `src/core/Rewind.hpp`
-- **.setEnabled()** (6 connections) — `src/audio/DriveSound.hpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
 - **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
-- **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
-- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.close()** (4 connections) — `src/core/Tracer.hpp`
+- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
 - **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
-- **.enabled()** (4 connections) — `src/core/Rewind.hpp`
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
 - **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
 - **writeFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
-- **.trim()** (3 connections) — `src/core/Rewind.hpp`
-- **.stxWrites()** (3 connections) — `src/io/Fdc.hpp`
-- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
-- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **size_t** (3 connections)
-- **vector** (3 connections)
-- **Machine** (3 connections)
-- **.mediaGeneration()** (2 connections) — `src/io/Fdc.hpp`
-- *... and 23 more nodes in this community*
+- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
+- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (17 shared connections)
-- [Community 18](Community_18.md) (10 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 190](Community_190.md) (6 shared connections)
-- [Community 177](Community_177.md) (5 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 359](Community_359.md) (3 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
+- [Community 214](Community_214.md) (21 shared connections)
+- [Community 550](Community_550.md) (14 shared connections)
+- [Community 445](Community_445.md) (9 shared connections)
+- [Community 291](Community_291.md) (8 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 93](Community_93.md) (7 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
+- [Community 220](Community_220.md) (6 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 175](Community_175.md) (5 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
+- `src/audio/MidiInHost.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
-- `src/gui/AppLoop.cpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/gui/App.cpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
 - `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (58%)
-- INFERRED: 60 (42%)
+- EXTRACTED: 156 (58%)
+- INFERRED: 113 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

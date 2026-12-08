@@ -1,46 +1,47 @@
 # Community 353
 
-> 17 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **CellRef** (17 connections) — `src/core/HeatMapView.hpp`
-- **CellRange** (13 connections) — `src/core/HeatMapView.hpp`
-- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
-- **RangeSummary** (7 connections) — `src/core/HeatMapView.hpp`
-- **spanCells()** (6 connections) — `src/core/HeatMapView.cpp`
-- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **valid** (1 connections) — `src/core/HeatMapView.hpp`
-- **cell** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **counts** (1 connections) — `src/core/HeatMapView.hpp`
-- **touched** (1 connections) — `src/core/HeatMapView.hpp`
+- **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **falconCpuIs040()** (5 connections) — `src/core/MachineType.hpp`
+- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
+- **falconCpuName()** (4 connections) — `src/core/MachineType.hpp`
+- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (9 shared connections)
-- [Community 114](Community_114.md) (6 shared connections)
-- [Community 121](Community_121.md) (5 shared connections)
-- [Community 221](Community_221.md) (4 shared connections)
-- [Community 60](Community_60.md) (3 shared connections)
-- [Community 74](Community_74.md) (3 shared connections)
-- [Community 236](Community_236.md) (1 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (83%)
-- INFERRED: 8 (17%)
+- EXTRACTED: 20 (57%)
+- INFERRED: 15 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

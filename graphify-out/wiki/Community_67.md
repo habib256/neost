@@ -1,56 +1,62 @@
 # Community 67
 
-> 44 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **Frame** (72 connections) — `src/gui/AppLoop.cpp`
-- **string** (2 connections)
-- **array** (1 connections)
-- **ConfigUi** (1 connections)
-- **cfgUi** (1 connections) — `src/gui/AppLoop.cpp`
-- **cH** (1 connections) — `src/gui/AppLoop.cpp`
-- **color** (1 connections) — `src/gui/AppLoop.cpp`
-- **cTop** (1 connections) — `src/gui/AppLoop.cpp`
-- **cW** (1 connections) — `src/gui/AppLoop.cpp`
-- **fbh** (1 connections) — `src/gui/AppLoop.cpp`
-- **fbw** (1 connections) — `src/gui/AppLoop.cpp`
-- **kH** (1 connections) — `src/gui/AppLoop.cpp`
-- **kTop** (1 connections) — `src/gui/AppLoop.cpp`
-- **kW** (1 connections) — `src/gui/AppLoop.cpp`
-- **menuH** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqCdAudio** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEject** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectAcsi** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectB** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectCart** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectGemdos** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectIde** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectScsi** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectScsiIds** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqFalconMonitor** (1 connections) — `src/gui/AppLoop.cpp`
-- *... and 19 more nodes in this community*
+- **Core** (40 connections) — `tools/libretro_frontend.py`
+- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
+- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
+- **sandbox()** (12 connections) — `tools/run_libretro.py`
+- **.load()** (11 connections) — `tools/libretro_frontend.py`
+- **.run()** (11 connections) — `tools/libretro_frontend.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
+- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
+- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
+- **.close()** (7 connections) — `tools/libretro_frontend.py`
+- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
+- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
+- **child()** (6 connections) — `tools/libretro_fuzz.py`
+- **case_video_formats()** (6 connections) — `tools/run_libretro.py`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **main()** (5 connections) — `tools/libretro_fuzz.py`
+- **.ram()** (4 connections) — `tools/libretro_frontend.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **.key()** (3 connections) — `tools/libretro_frontend.py`
+- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
+- **.tap()** (3 connections) — `tools/libretro_frontend.py`
+- **.touch()** (3 connections) — `tools/libretro_frontend.py`
+- **classify()** (2 connections) — `tools/libretro_corpus.py`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (21 shared connections)
-- [Community 618](Community_618.md) (2 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 247](Community_247.md) (15 shared connections)
+- [Community 350](Community_350.md) (7 shared connections)
+- [Community 80](Community_80.md) (7 shared connections)
+- [Community 76](Community_76.md) (6 shared connections)
+- [Community 150](Community_150.md) (5 shared connections)
+- [Community 262](Community_262.md) (3 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 434](Community_434.md) (2 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
+- [Community 207](Community_207.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 575](Community_575.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/AppLoop.cpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_fuzz.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 102 (71%)
+- INFERRED: 42 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

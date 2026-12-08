@@ -1,35 +1,34 @@
 # Community 442
 
-> 6 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
-- **clampAudioLatencyMs()** (3 connections) — `src/gui/AppConfig.hpp`
-- **heatMapScriptCommandValid()** (2 connections) — `src/gui/HeatMapHarness.cpp`
-- **App** (2 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **Reader** (13 connections) — `src/io/CompDisks.cpp`
+- **.skipValue()** (6 connections) — `src/io/CompDisks.cpp`
+- **.eat()** (5 connections) — `src/io/CompDisks.cpp`
+- **.str()** (5 connections) — `src/io/CompDisks.cpp`
+- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
+- **.ws()** (4 connections) — `src/io/CompDisks.cpp`
+- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
+- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
+- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
+- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
+- **size_t** (1 connections)
+- **i_** (1 connections) — `src/io/CompDisks.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 187](Community_187.md) (10 shared connections)
 
 ## Source Files
 
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
-- `src/gui/HeatMapHarness.cpp`
+- `src/io/CompDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (62%)
-- INFERRED: 5 (38%)
+- EXTRACTED: 29 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

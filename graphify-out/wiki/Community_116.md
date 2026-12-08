@@ -1,58 +1,58 @@
 # Community 116
 
-> 27 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **.writeControl()** (33 connections) — `src/io/Scc.hpp`
-- **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
-- **.updateRR0()** (18 connections) — `src/io/Scc.hpp`
-- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
-- **.processTX()** (14 connections) — `src/io/Scc.hpp`
-- **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
-- **.writeDataReg()** (12 connections) — `src/io/Scc.hpp`
-- **.updateRR3()** (10 connections) — `src/io/Scc.hpp`
-- **.finishSdlcFrame()** (9 connections) — `src/io/Scc.hpp`
-- **.refreshRx()** (9 connections) — `src/io/Scc.hpp`
-- **.setDcdInput()** (8 connections) — `src/io/Scc.hpp`
-- **.transmitAllowed()** (8 connections) — `src/io/Scc.hpp`
-- **.updateRR3Bit()** (8 connections) — `src/io/Scc.hpp`
-- **.updateRR0Clear()** (8 connections) — `src/io/Scc.hpp`
-- **.copyTdrTsr()** (7 connections) — `src/io/Scc.hpp`
-- **.updateRR0Set()** (7 connections) — `src/io/Scc.hpp`
-- **.intSourcesChange()** (6 connections) — `src/io/Scc.hpp`
-- **.updateRR0LatchOff()** (6 connections) — `src/io/Scc.hpp`
-- **.updateRts()** (6 connections) — `src/io/Scc.hpp`
-- **.handleWrite()** (5 connections) — `src/io/Scc.hpp`
-- **.breakStatusAllowed()** (4 connections) — `src/io/Scc.hpp`
-- **.getCTS()** (4 connections) — `src/io/Scc.hpp`
-- **.intSourcesClear()** (4 connections) — `src/io/Scc.hpp`
-- **.intSourcesSet()** (3 connections) — `src/io/Scc.hpp`
-- **appendWireByte()** (3 connections) — `src/io/Scc.cpp`
-- *... and 2 more nodes in this community*
+- **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
+- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
+- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
+- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
+- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
+- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
+- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
+- **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
+- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **App** (3 connections)
+- **GlScreen** (3 connections)
+- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
+- **Shifter** (1 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 81](Community_81.md) (34 shared connections)
-- [Community 187](Community_187.md) (31 shared connections)
-- [Community 167](Community_167.md) (24 shared connections)
-- [Community 212](Community_212.md) (7 shared connections)
-- [Community 23](Community_23.md) (7 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
+- [Community 314](Community_314.md) (7 shared connections)
+- [Community 503](Community_503.md) (6 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.cpp`
-- `src/io/Scc.hpp`
+- `src/core/Framing.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (33%)
-- INFERRED: 120 (67%)
+- EXTRACTED: 46 (54%)
+- INFERRED: 39 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,13 +1,11 @@
 # Community 152
 
-> 51 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **Track** (34 connections) — `src/io/StxImage.hpp`
 - **Sector** (21 connections) — `src/io/StxImage.hpp`
-- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
 - **bitPosition** (1 connections) — `src/io/StxImage.hpp`
 - **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
 - **dataOffset** (1 connections) — `src/io/StxImage.hpp`
@@ -29,28 +27,23 @@
 - **added** (1 connections) — `src/io/StxImage.hpp`
 - **blockSize** (1 connections) — `src/io/StxImage.hpp`
 - **capturedDensity** (1 connections) — `src/io/StxImage.hpp`
-- *... and 26 more nodes in this community*
+- **capturedTrackCycles** (1 connections) — `src/io/StxImage.hpp`
+- **capturedTrackStable** (1 connections) — `src/io/StxImage.hpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
 - [Community 117](Community_117.md) (5 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
-- [Community 631](Community_631.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (85%)
-- INFERRED: 10 (15%)
+- EXTRACTED: 54 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

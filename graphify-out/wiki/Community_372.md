@@ -1,36 +1,47 @@
 # Community 372
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **.read8()** (7 connections) — `src/io/Fpu.hpp`
-- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
-- **.rdFpu()** (3 connections) — `src/core/Bus.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
+- **bus030_logic.cpp** (13 connections) — `tests/bus030_logic.cpp`
+- **stepTimes()** (11 connections) — `tests/bus030_logic.cpp`
+- **testBus030Cycles()** (10 connections) — `tests/bus030_logic.cpp`
+- **romWith()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
+- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
+- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
+- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
+- **expect()** (7 connections) — `tests/bus030_logic.cpp`
+- **vector** (2 connections)
+- **2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT** (2 connections) — `CHANGELOG.md`
+- **initializer_list** (1 connections)
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 158](Community_158.md) (5 shared connections)
-- [Community 180](Community_180.md) (3 shared connections)
-- [Community 296](Community_296.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 44](Community_44.md) (8 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Fpu.hpp`
+- `CHANGELOG.md`
+- `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (68%)
-- INFERRED: 7 (32%)
+- EXTRACTED: 42 (62%)
+- INFERRED: 26 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---
