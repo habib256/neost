@@ -20,6 +20,7 @@
 // =============================================================================
 #pragma once
 
+#include <algorithm>
 #include <cmath>
 
 namespace neost::mousescale {
@@ -40,9 +41,12 @@ inline int step(double raw, float speed, double& acc) {
     if (speed < kMin) speed = kMin;
     if (speed > kMax) speed = kMax;
     if (!std::isfinite(acc)) acc = 0.0;          // idem, par prudence sur l'état
-    acc += raw * static_cast<double>(speed);
-    const int whole = static_cast<int>(acc);      // troncature VERS ZÉRO (garde le signe)
-    acc -= static_cast<double>(whole);
+    if (!std::isfinite(raw)) return 0;
+    // Même plafond qu'un déplacement accumulé par l'IKBD.
+    constexpr double kMaxDelta = 1 << 20;
+    const double scaled = std::clamp(raw * speed + acc, -kMaxDelta, kMaxDelta);
+    const int whole = static_cast<int>(scaled);   // troncature vers zéro
+    acc = scaled - whole;
     return whole;
 }
 

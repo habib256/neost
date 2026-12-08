@@ -18,6 +18,7 @@ void Rewind::setEnabled(bool on) {
 void Rewind::clear() {
     ring_.clear();
     since_ = 0;
+    justRestored_ = false;
 }
 
 const char* Rewind::blocker(const Machine& m) {
@@ -55,9 +56,10 @@ void Rewind::trim() {
 
 void Rewind::onFrame(Machine& m) {
     if (!enabled_) return;
+    justRestored_ = false;
+    if (blocker(m)) { clear(); return; }
     if (since_ < interval_) ++since_;
     if (since_ < interval_) return;
-    if (blocker(m)) { clear(); return; }
     if (m.fdc.stxCommandActive()) return;      // réessai à la trame suivante
     if (m.parkedInInstruction()) return;       // instruction garée (blit HOG) : idem
 
@@ -100,7 +102,8 @@ bool Rewind::stepBack(Machine& m, std::string* why) {
     // on recule au précédent. Sans cela, un second appui resterait sur place.
     // Le retrait n'a lieu qu'UNE FOIS la cible acceptée (plus bas) : retiré d'emblée,
     // chaque appui sur un état refusé rognait l'anneau d'un instantané.
-    const bool skipLast = since_ < interval_ / 2 && ring_.size() > 1;
+    if (justRestored_ && ring_.size() == 1) return fail("Nothing to rewind");
+    const bool skipLast = ring_.size() > 1 && (since_ == 0 || since_ < interval_ / 2);
     const Snap& target = skipLast ? ring_[ring_.size() - 2] : ring_.back();
     // L'en-tête AVANT le média : restoreMedia réécrit l'image et son fichier hôte, et un
     // état refusé ensuite (clé, carte réseau ou cartouche changée depuis la capture)
@@ -116,5 +119,6 @@ bool Rewind::stepBack(Machine& m, std::string* why) {
                     : m.lastLoadReset() ? "State refused; the machine was reset" : "State refused");
     if (skipLast) ring_.pop_back();
     since_ = 0;
+    justRestored_ = true;
     return true;
 }

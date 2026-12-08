@@ -63,6 +63,7 @@ private:
 
     std::deque<Snap> ring_;
     bool        enabled_ = false;
+    bool        justRestored_ = false;         // aucun progrès depuis la dernière reprise
     int         interval_ = kDefaultInterval;
     int         since_ = 0;                    // trames depuis le dernier instantané ou retour
     std::size_t budget_ = kDefaultBudget;

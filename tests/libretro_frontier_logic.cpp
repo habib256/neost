@@ -19,12 +19,14 @@
 //  Sans ROM : la Machine tourne sur une ROM nulle (BRA sur place), comme
 //  machine_fdc_media_vbl_logic.cpp.
 // =============================================================================
+#include "audio/DriveSoundMix.hpp"
 #include "core/Machine.hpp"
 #include "core/Rewind.hpp"
 #include "util/Log.hpp"
 #include "core/Pacing.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -229,6 +231,56 @@ int testMediaState() {
 
     other.reset();
     m.reset();
+
+    {
+        auto machine = makeMachine();
+        Rewind rewind;
+        rewind.setEnabled(true);
+        rewind.setInterval(1);
+        for (int i = 0; i < 2; ++i) {
+            machine->bus.ram[0x1000] = uint8_t(i);
+            rewind.onFrame(*machine);
+        }
+        check(rewind.stepBack(*machine) && machine->bus.ram[0x1000] == 0,
+              "rewind with interval one goes to the previous snapshot");
+        check(!rewind.stepBack(*machine), "rewind at the oldest snapshot reports no progress");
+
+        rewind.clear();
+        rewind.setInterval(2);
+        rewind.onFrame(*machine);
+        rewind.onFrame(*machine);
+        machine->enableUltraSatan();
+        rewind.onFrame(*machine);
+        machine->disableUltraSatan();
+        check(rewind.count() == 0, "a blocker present for one frame clears rewind history");
+    }
+
+    {
+        // WAV PCM mono 8 bits, 48 kHz, deux échantillons constants à 0,5.
+        const std::vector<uint8_t> wav = {
+            'R','I','F','F', 38,0,0,0, 'W','A','V','E', 'f','m','t',' ', 16,0,0,0,
+            1,0, 1,0, 0x80,0xBB,0,0, 0x80,0xBB,0,0, 1,0, 8,0,
+            'd','a','t','a', 2,0,0,0, 192,192
+        };
+        neost::DriveSoundMix drive;
+        writeFile((dir / "drive_seek.wav").string(), wav);
+        check(drive.load(dir.string(), 48000), "a standalone seek sound is recognised");
+        drive.onEvent(FdcSound::Seek);
+        float seek[2] = {};
+        drive.mix(seek, 1, 1.0f);
+        check(seek[0] == 0.5f && seek[1] == 0.5f, "a standalone seek sound is played");
+
+        fs::remove(dir / "drive_seek.wav", ec);
+        writeFile((dir / "drive_spin.wav").string(), wav);
+        check(drive.load(dir.string(), 96000), "load spin sound at 96 kHz");
+        drive.setMotor(true);
+        std::vector<float> spin(2 * 960);
+        drive.mix(spin.data(), 960, 1.0f);
+        check(std::abs(spin[2 * 479] - 0.25f) < 0.001f
+           && std::abs(spin[2 * 959] - 0.5f) < 0.001f,
+              "spin gain reaches half at 5 ms and full at 10 ms");
+    }
+
     fs::remove_all(dir, ec);
     std::printf("[media-state] %s\n", failures ? "FAIL" : "ok");
     return failures;
