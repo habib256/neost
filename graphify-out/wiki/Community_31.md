@@ -1,6 +1,6 @@
 # Community 31
 
-> 442 nodes
+> 441 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **.periphRun()** (3 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_read_host()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
@@ -29,7 +28,8 @@
 - **.dsp_pm_3()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_pm_4x()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_pm_5()** (2 connections) — `src/io/Dsp56001Core.hpp`
-- *... and 417 more nodes in this community*
+- **.dsp_reset()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- *... and 416 more nodes in this community*
 
 ## Relationships
 
@@ -54,7 +54,7 @@
 ## Audit Trail
 
 - EXTRACTED: 958 (100%)
-- INFERRED: 1 (0%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

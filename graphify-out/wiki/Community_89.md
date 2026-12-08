@@ -1,11 +1,14 @@
 # Community 89
 
-> 45 nodes
+> 48 nodes
 
 ## Key Concepts
 
 - **Ne2000** (91 connections) — `src/io/Ne2000.hpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **.enableEtherNec()** (8 connections) — `src/core/Machine.hpp`
 - **NetBackend** (4 connections) — `src/io/Ne2000.hpp`
+- **.setEnabled()** (3 connections) — `src/io/Ne2000.hpp`
 - **.backend()** (2 connections) — `src/io/Ne2000.hpp`
 - **.irqAsserted()** (2 connections) — `src/io/Ne2000.hpp`
 - **.poll()** (1 connections) — `src/io/Ne2000.hpp`
@@ -26,10 +29,7 @@
 - **dcr_** (1 connections) — `src/io/Ne2000.hpp`
 - **imr_** (1 connections) — `src/io/Ne2000.hpp`
 - **irq_** (1 connections) — `src/io/Ne2000.hpp`
-- **isr_** (1 connections) — `src/io/Ne2000.hpp`
-- **kDefaultMac** (1 connections) — `src/io/Ne2000.hpp`
-- **kMemSize** (1 connections) — `src/io/Ne2000.hpp`
-- *... and 20 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
@@ -37,20 +37,25 @@
 - [Community 483](Community_483.md) (12 shared connections)
 - [Community 587](Community_587.md) (7 shared connections)
 - [Community 40](Community_40.md) (7 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Machine.hpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (94%)
-- INFERRED: 6 (6%)
+- EXTRACTED: 94 (85%)
+- INFERRED: 16 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

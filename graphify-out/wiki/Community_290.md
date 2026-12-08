@@ -1,43 +1,35 @@
 # Community 290
 
-> 19 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Sector** (21 connections) — `src/io/StxImage.hpp`
-- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
-- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
-- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
-- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **pData** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **readTime** (1 connections) — `src/io/StxImage.hpp`
-- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 402](Community_402.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

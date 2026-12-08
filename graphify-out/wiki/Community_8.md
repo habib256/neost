@@ -1,72 +1,63 @@
 # Community 8
 
-> 85 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
 - **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
-- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
-- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
-- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
-- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
-- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
-- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
-- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
-- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
-- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
-- **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
-- **Machine::armDspSlice()** (8 connections) — `src/core/Machine.cpp`
-- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
-- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
-- **.setJoystick()** (7 connections) — `src/io/Ikbd.hpp`
-- **.tbiLevelAt()** (7 connections) — `src/core/Machine.hpp`
-- **.timerBEdgeCycle()** (7 connections) — `src/core/Machine.hpp`
-- **Ikbd::stopJoystickSampling()** (7 connections) — `src/io/Ikbd.cpp`
-- **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
-- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
-- *... and 60 more nodes in this community*
+- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
+- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
+- **.beginFrame_()** (6 connections) — `src/core/Machine.hpp`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
+- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
+- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
+- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (4 connections) — `docs/PERFORMANCE.md`
+- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
+- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
+- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (48 shared connections)
-- [Community 10](Community_10.md) (39 shared connections)
-- [Community 627](Community_627.md) (28 shared connections)
-- [Community 5](Community_5.md) (14 shared connections)
+- [Community 627](Community_627.md) (26 shared connections)
 - [Community 13](Community_13.md) (12 shared connections)
-- [Community 402](Community_402.md) (11 shared connections)
-- [Community 37](Community_37.md) (11 shared connections)
-- [Community 243](Community_243.md) (9 shared connections)
-- [Community 25](Community_25.md) (9 shared connections)
-- [Community 7](Community_7.md) (8 shared connections)
-- [Community 102](Community_102.md) (7 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 38](Community_38.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
-- `docs/IMPLEMENTED.md`
+- `docs/PERFORMANCE.md`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
 - `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 197 (44%)
-- INFERRED: 247 (56%)
+- EXTRACTED: 94 (73%)
+- INFERRED: 35 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

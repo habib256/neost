@@ -1,13 +1,11 @@
 # Community 48
 
-> 71 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
 - **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
 - **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
-- **main()** (20 connections) — `tools/run_falcon_dsp.py`
 - **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
 - **M68** (17 connections) — `tools/run_falcon_dsp.py`
 - **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
@@ -19,7 +17,6 @@
 - **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
 - **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
 - **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
-- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
 - **.label()** (7 connections) — `tools/run_falcon_dsp.py`
 - **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
 - **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
@@ -27,20 +24,23 @@
 - **.l()** (6 connections) — `tools/run_falcon_dsp.py`
 - **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
 - **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
-- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
 - **lod()** (5 connections) — `tools/run_falcon_dsp.py`
-- *... and 46 more nodes in this community*
+- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
+- **wave** (5 connections)
+- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
+- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (31 shared connections)
-- [Community 44](Community_44.md) (6 shared connections)
-- [Community 34](Community_34.md) (6 shared connections)
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 118](Community_118.md) (3 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
-- [Community 422](Community_422.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 3](Community_3.md) (25 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 181 (81%)
-- INFERRED: 43 (19%)
+- EXTRACTED: 128 (78%)
+- INFERRED: 37 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

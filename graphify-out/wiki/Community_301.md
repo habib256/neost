@@ -1,6 +1,6 @@
 # Community 301
 
-> 18 nodes
+> 17 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **deny()** (2 connections) — `tools/check_hd_image.py`
 - **.test_missing_mmd()** (2 connections) — `tools/check_hd_image.py`
 - **.test_multibyte_batch()** (2 connections) — `tools/check_hd_image.py`
-- **.test_uppercase_donor_extension()** (2 connections) — `tools/check_hd_image.py`
 - **sub()** (2 connections) — `tools/dsp_lockstep/patch_hatari.py`
 - **patch_hatari.py** (2 connections) — `tools/dsp_lockstep/patch_hatari.py`
 - **.setUp()** (1 connections) — `tools/check_hd_image.py`
@@ -25,8 +24,8 @@
 
 ## Relationships
 
-- [Community 46](Community_46.md) (4 shared connections)
-- [Community 422](Community_422.md) (1 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
 
 ## Source Files
 
@@ -35,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 34 (92%)
+- EXTRACTED: 33 (92%)
 - INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 

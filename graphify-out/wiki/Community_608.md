@@ -1,42 +1,34 @@
 # Community 608
 
-> 8 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **main()** (11 connections) — `tests/midi_ring_logic.cpp`
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.tryPop()** (5 connections) — `src/net/MidiRing.hpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **.poll()** (4 connections) — `src/net/MidiRing.hpp`
-- **.open()** (3 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
+- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
 
 ## Relationships
 
-- [Community 58](Community_58.md) (8 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 558](Community_558.md) (2 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `src/core/Bus.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/TtRtc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (42%)
-- INFERRED: 19 (58%)
+- EXTRACTED: 6 (46%)
+- INFERRED: 7 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 297
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
@@ -11,17 +11,19 @@
 - **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **type_traits** (3 connections)
 - **runtime_error** (1 connections)
 
 ## Relationships
 
-- [Community 428](Community_428.md) (4 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
 - [Community 98](Community_98.md) (3 shared connections)
-- [Community 370](Community_370.md) (3 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
 - [Community 51](Community_51.md) (2 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
@@ -29,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 26 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

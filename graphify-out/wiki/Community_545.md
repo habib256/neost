@@ -1,41 +1,38 @@
 # Community 545
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
-- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
-- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
-- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
+- **Dsp56001** (1 connections) — `tools/dsp_lockstep/snap.hpp`
+- **hostIrq()** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **dsp_core** (1 connections)
+- **dsp_cpu** (1 connections)
+- **opnames** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 102](Community_102.md) (10 shared connections)
-- [Community 158](Community_158.md) (8 shared connections)
-- [Community 275](Community_275.md) (2 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 224](Community_224.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
+- [Community 289](Community_289.md) (13 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 188](Community_188.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 260](Community_260.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/dsp_lockstep/snap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (67%)
-- INFERRED: 17 (33%)
+- EXTRACTED: 33 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

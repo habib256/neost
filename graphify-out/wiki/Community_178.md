@@ -1,54 +1,39 @@
 # Community 178
 
-> 24 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Tracer** (23 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.close()** (4 connections) — `src/core/Tracer.hpp`
-- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (2 connections) — `src/core/Tracer.hpp`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
-- **ownsFile_** (1 connections) — `src/core/Tracer.hpp`
+- **CycleBenchCases** (17 connections) — `tools/check_cyclebench.py`
+- **.reject_update()** (10 connections) — `tools/check_cyclebench.py`
+- **.invoke()** (6 connections) — `tools/check_cyclebench.py`
+- **.test_stale_trace()** (3 connections) — `tools/check_cyclebench.py`
+- **.write_trace()** (3 connections) — `tools/check_cyclebench.py`
+- **.simulate()** (2 connections) — `tools/check_cyclebench.py`
+- **.test_alias_labels()** (2 connections) — `tools/check_cyclebench.py`
+- **.test_clock_goes_backwards()** (2 connections) — `tools/check_cyclebench.py`
+- **.test_empty_update()** (2 connections) — `tools/check_cyclebench.py`
+- **.test_extra_unreferenced_loop()** (2 connections) — `tools/check_cyclebench.py`
+- **.test_halt_after_valid_loops()** (2 connections) — `tools/check_cyclebench.py`
+- **.test_interpass_gaps()** (2 connections) — `tools/check_cyclebench.py`
+- **.test_missing_clock()** (2 connections) — `tools/check_cyclebench.py`
+- **.test_tied_periods()** (2 connections) — `tools/check_cyclebench.py`
+- **.test_unknown_option()** (2 connections) — `tools/check_cyclebench.py`
+- **.test_valid_capture()** (2 connections) — `tools/check_cyclebench.py`
+- **.setUp()** (1 connections) — `tools/check_cyclebench.py`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (6 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/headless/Observe.hpp`
+- `tools/check_cyclebench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (76%)
-- INFERRED: 10 (24%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -40,10 +40,9 @@
 - [Community 2](Community_2.md) (9 shared connections)
 - [Community 74](Community_74.md) (3 shared connections)
 - [Community 284](Community_284.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
 - [Community 588](Community_588.md) (1 shared connections)
 - [Community 97](Community_97.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
 
 ## Source Files
 

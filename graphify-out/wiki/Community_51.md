@@ -1,78 +1,78 @@
 # Community 51
 
-> 182 nodes
+> 127 nodes
 
 ## Key Concepts
 
 - **cstdio** (282 connections)
 - **vector** (238 connections)
-- **algorithm** (140 connections)
 - **Mfp.hpp** (107 connections) — `src/io/Mfp.hpp`
-- **Bus.hpp** (105 connections) — `src/core/Bus.hpp`
-- **cstring** (99 connections)
-- **cstdlib** (67 connections)
 - **Pacing.hpp** (64 connections) — `src/core/Pacing.hpp`
-- **Scheduler.hpp** (59 connections) — `src/core/Scheduler.hpp`
-- **StateArchive.hpp** (55 connections) — `src/core/StateArchive.hpp`
-- **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
 - **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
-- **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
-- **YM2149.hpp** (47 connections) — `src/core/YM2149.hpp`
-- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
-- **Cpu68k.hpp** (36 connections) — `src/core/Cpu68k.hpp`
-- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
 - **Ikbd.hpp** (31 connections) — `src/io/Ikbd.hpp`
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
-- **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
-- **Shifter.hpp** (22 connections) — `src/core/Shifter.hpp`
-- **DmaSound.hpp** (22 connections) — `src/core/DmaSound.hpp`
-- **UltraSatan.cpp** (21 connections) — `src/io/UltraSatan.cpp`
+- **utility** (27 connections)
 - **MidiAcia.hpp** (21 connections) — `src/io/MidiAcia.hpp`
-- **Acsi.hpp** (17 connections) — `src/io/Acsi.hpp`
-- *... and 157 more nodes in this community*
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **initializer_list** (15 connections)
+- **ikbd_monitor_logic.cpp** (12 connections) — `tests/ikbd_monitor_logic.cpp`
+- **ikbd_keycode_logic.cpp** (12 connections) — `tests/ikbd_keycode_logic.cpp`
+- **midi_ring_logic.cpp** (11 connections) — `tests/midi_ring_logic.cpp`
+- **ikbd_sci_reset_logic.cpp** (10 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **ikbd_sci_framing_logic.cpp** (10 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **ikbd_response_logic.cpp** (10 connections) — `tests/ikbd_response_logic.cpp`
+- **ikbd_output_capacity_logic.cpp** (9 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **selftest_scc.cpp** (9 connections) — `tests/selftest_scc.cpp`
+- **ikbd_mouse_monitor_logic.cpp** (8 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **ikbd_pause_logic.cpp** (8 connections) — `tests/ikbd_pause_logic.cpp`
+- **midi_tx_phase_logic.cpp** (8 connections) — `tests/midi_tx_phase_logic.cpp`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **mfp_internal_loopback_logic.cpp** (7 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **midi_serial_logic.cpp** (7 connections) — `tests/midi_serial_logic.cpp`
+- **midi_tx_control_logic.cpp** (7 connections) — `tests/midi_tx_control_logic.cpp`
+- *... and 102 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (220 shared connections)
-- [Community 399](Community_399.md) (132 shared connections)
-- [Community 627](Community_627.md) (126 shared connections)
-- [Community 14](Community_14.md) (41 shared connections)
-- [Community 653](Community_653.md) (31 shared connections)
-- [Community 475](Community_475.md) (30 shared connections)
-- [Community 47](Community_47.md) (24 shared connections)
-- [Community 37](Community_37.md) (23 shared connections)
-- [Community 177](Community_177.md) (18 shared connections)
-- [Community 103](Community_103.md) (18 shared connections)
-- [Community 13](Community_13.md) (17 shared connections)
-- [Community 70](Community_70.md) (17 shared connections)
+- [Community 460](Community_460.md) (132 shared connections)
+- [Community 550](Community_550.md) (121 shared connections)
+- [Community 653](Community_653.md) (76 shared connections)
+- [Community 399](Community_399.md) (69 shared connections)
+- [Community 627](Community_627.md) (45 shared connections)
+- [Community 402](Community_402.md) (36 shared connections)
+- [Community 47](Community_47.md) (13 shared connections)
+- [Community 134](Community_134.md) (11 shared connections)
+- [Community 334](Community_334.md) (11 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 38](Community_38.md) (8 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.cpp`
-- `src/core/Blitter.cpp`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.hpp`
+- `CHANGELOG.md`
+- `extern/moira/Moira/MoiraDebugger.h`
 - `src/core/Pacing.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/Scheduler.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterInternal.hpp`
-- `src/core/StateArchive.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
-- `src/core/VideoGlue.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Scc.hpp`
+- `tests/acia_odd_byte_logic.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
+- `tests/ikbd_acia_init_logic.cpp`
+- `tests/ikbd_acia_reset_logic.cpp`
+- `tests/ikbd_autosend_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/ikbd_irq_timing_logic.cpp`
+- `tests/ikbd_keycode_logic.cpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/ikbd_output_capacity_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2075 (100%)
-- INFERRED: 7 (0%)
+- EXTRACTED: 1077 (99%)
+- INFERRED: 10 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
