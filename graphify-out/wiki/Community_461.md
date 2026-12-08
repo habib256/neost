@@ -1,29 +1,37 @@
 # Community 461
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **HayesModem::DialJob** (9 connections) — `src/net/HayesModem.cpp`
-- **mutex** (1 connections)
-- **cancelled** (1 connections) — `src/net/HayesModem.cpp`
-- **done** (1 connections) — `src/net/HayesModem.cpp`
-- **err** (1 connections) — `src/net/HayesModem.cpp`
-- **fd** (1 connections) — `src/net/HayesModem.cpp`
-- **m** (1 connections) — `src/net/HayesModem.cpp`
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
+- **main()** (7 connections) — `tools/check_hog_park.py`
+- **run()** (5 connections) — `tools/check_hog_park.py`
+- **hashes()** (2 connections) — `tools/check_hog_park.py`
+- **Path** (2 connections)
+- **mvb()** (1 connections) — `tools/check_hog_park.py`
+- **mvl()** (1 connections) — `tools/check_hog_park.py`
+- **mvw()** (1 connections) — `tools/check_hog_park.py`
+- **check()** (1 connections) — `tools/check_hog_park.py`
+- **CompletedProcess** (1 connections)
+- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
+- `tools/check_hog_park.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

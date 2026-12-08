@@ -1,25 +1,30 @@
 # Community 562
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **node** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **x** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **y** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_live_media_logic.cpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

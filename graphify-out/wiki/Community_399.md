@@ -1,24 +1,21 @@
 # Community 399
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
 - **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
 - **lines()** (5 connections) — `tools/make_doublerez_test.py`
-- **make_doublerez_test.py** (5 connections) — `tools/make_doublerez_test.py`
 - **relative()** (4 connections) — `tools/make_doublerez_test.py`
 - **w()** (4 connections) — `tools/make_doublerez_test.py`
 - **delay()** (3 connections) — `tools/make_doublerez_test.py`
 - **label()** (3 connections) — `tools/make_doublerez_test.py`
 - **Path** (1 connections)
-- **Disquette libre, STE : résolutions mêlées dans une trame, compteur écrit en…** (1 connections) — `tools/make_doublerez_test.py`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
 
 ## Source Files
 
@@ -26,8 +23,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

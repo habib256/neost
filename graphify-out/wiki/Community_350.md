@@ -1,39 +1,42 @@
 # Community 350
 
-> 12 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
-- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
-- **run_server()** (4 connections) — `tools/run_server_equiv.py`
-- **check()** (2 connections) — `tools/run_server_equiv.py`
-- **md5()** (2 connections) — `tools/run_server_equiv.py`
-- **Exception** (1 connections)
-- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
-- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
-- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_server_equiv.py`
+- `tests/scc_rx_stop_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (72%)
+- INFERRED: 9 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,60 +1,54 @@
 # Community 184
 
-> 22 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
-- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
-- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
-- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **TtLan** (14 connections) — `src/headless/TtLan.hpp`
+- **.open()** (6 connections) — `src/headless/TtLan.hpp`
+- **.send()** (5 connections) — `src/headless/TtLan.hpp`
 - **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
-- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
-- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **function** (3 connections)
-- **Scc** (3 connections)
-- **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
+- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
+- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
+- **Scc** (3 connections) — `src/headless/TtLan.hpp`
+- **YM2149** (3 connections) — `src/headless/TtLan.hpp`
+- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- **TtLan::lanSelected()** (3 connections) — `src/headless/TtLan.cpp`
+- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
 - **function** (2 connections)
-- **unique_ptr** (2 connections)
-- **ch_** (1 connections) — `src/net/HayesModem.cpp`
+- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
+- **.operator=()** (1 connections) — `src/headless/TtLan.hpp`
+- **vector** (1 connections)
+- **sockaddr_in** (1 connections)
+- **socket_** (1 connections) — `src/headless/TtLan.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (13 shared connections)
-- [Community 18](Community_18.md) (6 shared connections)
-- [Community 56](Community_56.md) (4 shared connections)
-- [Community 543](Community_543.md) (3 shared connections)
-- [Community 140](Community_140.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 293](Community_293.md) (5 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/core/YM2149.hpp`
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (65%)
-- INFERRED: 25 (35%)
+- EXTRACTED: 32 (71%)
+- INFERRED: 13 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

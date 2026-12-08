@@ -4,46 +4,42 @@
 
 ## Key Concepts
 
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
-- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
-- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
-- **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
-- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
-- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
-- **.resetHw()** (3 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
+- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
+- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
+- **YM2149** (1 connections)
+- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
 
 ## Relationships
 
-- [Community 52](Community_52.md) (11 shared connections)
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 166](Community_166.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 28](Community_28.md) (3 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `CHANGELOG.md`
+- `src/core/PsgAdcTap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (48%)
-- INFERRED: 32 (52%)
+- EXTRACTED: 24 (75%)
+- INFERRED: 8 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

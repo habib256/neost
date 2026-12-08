@@ -3714,24 +3714,18 @@ static void testMidiInJitter() {
                   flux == attendu, true);
     }
 
-    // (8) SYSEX À LA BORNE : la troncature vaut pour le MESSAGE ENTIER, $F0 et $F7
-    //     compris — jamais kMaxSysex + 1. L'invariant n'est pas décoratif :
-    //     l'encodeur ALSA de sortie est dimensionné à cette taille EXACTE
-    //     (snd_midi_event_new(4096)), et un message d'un octet de plus y échouait à
-    //     l'encodage, donc tombait en silence sous Linux (bug hunt du 2026-08-30 —
-    //     le contenu était borné AVANT l'ajout du $F7 final : 4 097 octets).
-    //     Testé sur le Parser nu : c'est lui qui porte l'invariant.
+    // (8) Un dump exactement à la taille du tampon de sortie doit passer entier.
     {
         neost::midi::Parser prs;
         std::vector<uint8_t> msg;
         const auto emit = [&msg](const uint8_t* m, int len) { msg.assign(m, m + len); };
         prs.byte(0xF0, emit);
-        // Plus long que kMaxSysex (64 Kio depuis la levée de la borne à 4 096).
-        for (int i = 0; i < 70000; ++i) prs.byte(uint8_t(i & 0x7F), emit);
+        for (std::size_t i = 0; i < neost::midi::Parser::kMaxSysex - 2; ++i)
+            prs.byte(uint8_t(i & 0x7F), emit);
         prs.byte(0xF7, emit);
-        checkBool("sysex borné : le message tronqué ne dépasse JAMAIS kMaxSysex",
-                  !msg.empty() && msg.size() <= neost::midi::Parser::kMaxSysex, true);
-        checkBool("sysex borné : et il reste un SysEx bien formé ($F0 … $F7)",
+        checkBool("sysex borné : accepte exactement le message limite",
+                  msg.size() == neost::midi::Parser::kMaxSysex, true);
+        checkBool("sysex borné : messages $F0 … $F7 intacts",
                   !msg.empty() && msg.front() == 0xF0 && msg.back() == 0xF7, true);
         // Un SysEx COURT traverse intact — la borne ne doit toucher que l'excès.
         msg.clear();

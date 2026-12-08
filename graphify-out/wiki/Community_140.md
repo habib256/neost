@@ -1,62 +1,53 @@
 # Community 140
 
-> 33 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **main()** (98 connections) — `src/headless/main_headless.cpp`
-- **Tracer** (23 connections) — `src/core/Tracer.hpp`
-- **Tracer.hpp** (8 connections) — `src/core/Tracer.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **.close()** (4 connections) — `src/core/Tracer.hpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
-- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (2 connections) — `src/core/Tracer.hpp`
-- **usage()** (2 connections) — `src/headless/main_headless.cpp`
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- *... and 8 more nodes in this community*
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.startLine()** (9 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **.lineIsFrame()** (6 connections) — `src/core/Videl.hpp`
+- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (5 connections) — `src/core/Videl.hpp`
+- **VIDEL** (4 connections) — `docs/FALCON_BRINGUP.md`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (13 shared connections)
-- [Community 175](Community_175.md) (11 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 291](Community_291.md) (6 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 93](Community_93.md) (5 shared connections)
-- [Community 220](Community_220.md) (4 shared connections)
-- [Community 128](Community_128.md) (4 shared connections)
-- [Community 362](Community_362.md) (4 shared connections)
-- [Community 163](Community_163.md) (4 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 40](Community_40.md) (3 shared connections)
+- [Community 183](Community_183.md) (13 shared connections)
+- [Community 162](Community_162.md) (8 shared connections)
+- [Community 155](Community_155.md) (4 shared connections)
+- [Community 205](Community_205.md) (3 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/headless/main_headless.cpp`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 86 (55%)
-- INFERRED: 69 (45%)
+- EXTRACTED: 41 (71%)
+- INFERRED: 17 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

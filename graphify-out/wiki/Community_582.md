@@ -1,34 +1,31 @@
 # Community 582
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
-- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
-- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
+- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
+- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau.** (1 connections) — `tools/run_libretro.py`
+- **Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et…** (1 connections) — `tools/run_libretro.py`
+- **Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM —…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 124](Community_124.md) (2 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 622](Community_622.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/TtRtc.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (46%)
-- INFERRED: 7 (54%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

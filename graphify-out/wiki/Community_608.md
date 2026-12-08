@@ -4,19 +4,19 @@
 
 ## Key Concepts
 
-- **Kind** (5 connections) — `src/core/HeatMap.hpp`
-- **Exec** (1 connections) — `src/core/HeatMap.hpp`
-- **Master** (1 connections) — `src/core/HeatMap.hpp`
-- **Read** (1 connections) — `src/core/HeatMap.hpp`
-- **Write** (1 connections) — `src/core/HeatMap.hpp`
+- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_sample_batch_multi_float_t** (1 connections)
+- **retro_audio_sample_batch_multi_int16_t** (1 connections)
+- **batch_float** (1 connections) — `src/libretro/libretro.h`
+- **batch_int16** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

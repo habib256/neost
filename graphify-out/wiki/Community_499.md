@@ -1,27 +1,47 @@
 # Community 499
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **mapHovered** (1 connections) — `src/gui/App.hpp`
-- **popupOpen** (1 connections) — `src/gui/App.hpp`
-- **windowFocused** (1 connections) — `src/gui/App.hpp`
-- **windowHovered** (1 connections) — `src/gui/App.hpp`
+- **FalconCpu** (11 connections) — `src/core/MachineType.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **falconCpuIs040()** (5 connections) — `src/core/MachineType.hpp`
+- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
+- **falconCpuName()** (4 connections) — `src/core/MachineType.hpp`
+- **Cpu68k::falconCpu()** (3 connections) — `src/core/Cpu68k.cpp`
+- **Mc68030** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68040** (1 connections) — `src/core/MachineType.hpp`
+- **Mc68LC040** (1 connections) — `src/core/MachineType.hpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (57%)
+- INFERRED: 15 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

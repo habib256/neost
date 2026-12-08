@@ -1,26 +1,32 @@
 # Community 568
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **case_ctr_floppy()** (5 connections) — `tools/run_libretro.py`
-- **pack()** (1 connections) — `tools/run_libretro.py`
-- **record()** (1 connections) — `tools/run_libretro.py`
-- **La disquette CT Raw passe par le chargement, Disc Control et les états.** (1 connections) — `tools/run_libretro.py`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

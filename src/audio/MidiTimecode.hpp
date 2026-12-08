@@ -130,7 +130,7 @@ public:
         if (!validRate(r)) r = 0;
         if (r == rate_) return;
         rate_ = r;
-        if (running_) startSchedule(lastSeenCycle_);   // nouvelle cadence, même temps
+        if (running_) startSchedule(std::max(lastSeenCycle_, advancedCycle_));
     }
     int rate() const { return rate_; }
     bool running() const { return running_; }
@@ -138,7 +138,7 @@ public:
     // Un octet émis par le ST, au cycle `cycle` (croissant). Peut émettre un Full Frame.
     template <typename Emit>
     void observe(uint8_t b, int64_t cycle, const Emit& emit) {
-        if (cycle < lastSeenCycle_ - slack()) reset();   // l'horloge a reculé (cf. advance)
+        if (cycle < std::max(lastSeenCycle_, advancedCycle_) - slack()) reset();
         lastSeenCycle_ = cycle;
         if (b >= 0xF8) { realtime(b, cycle, emit); return; }
         // Song Position Pointer : F2 lsb msb. Tout autre statut l'interrompt ; les
@@ -196,6 +196,7 @@ public:
         running_ = armed_ = false; clocks_ = -1; nextClock_ = 0; hist_.clear();
         songAtStop_ = 0.0; lastClockCycle_ = -1; clockPeriod_ = 0; sppNeed_ = 0;
         lastSeenCycle_ = 0;
+        advancedCycle_ = -1;
     }
 
 private:

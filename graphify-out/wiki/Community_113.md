@@ -1,63 +1,60 @@
 # Community 113
 
-> 39 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
-- **.portFromId()** (7 connections) — `src/io/PortDevices.hpp`
-- **string** (7 connections)
-- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
-- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
-- **ki()** (5 connections) — `src/io/DongleTable.cpp`
-- **lower()** (5 connections) — `src/io/DongleTable.cpp`
-- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
-- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
-- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
-- **trim()** (4 connections) — `src/io/DongleTable.cpp`
-- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
-- **vector** (2 connections)
-- **Device** (2 connections)
-- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 14 more nodes in this community*
+- **Rtc** (58 connections) — `src/io/Rtc.hpp`
+- **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
+- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
+- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
+- **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
+- **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
+- **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
+- **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
+- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
+- **Rtc::getDateTime()** (5 connections) — `src/io/Rtc.cpp`
+- **TtRtc::advanceCalendar()** (5 connections) — `src/io/TtRtc.cpp`
+- **.hour24()** (4 connections) — `src/io/Rtc.hpp`
+- **Rtc::tickOneSecond()** (4 connections) — `src/io/Rtc.cpp`
+- **DateTime** (4 connections)
+- **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
+- **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
+- **.rebaseClock()** (3 connections) — `src/io/Rtc.hpp`
+- **.setFalconCalendar()** (3 connections) — `src/io/Rtc.hpp`
+- **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
+- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.initFromHostTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.subsecondTicks()** (1 connections) — `src/io/Rtc.hpp`
+- **Rtc::Rtc()** (1 connections) — `src/io/Rtc.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 93](Community_93.md) (11 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 587](Community_587.md) (4 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 61](Community_61.md) (27 shared connections)
+- [Community 165](Community_165.md) (11 shared connections)
+- [Community 124](Community_124.md) (6 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
-- `src/io/PortDevices.hpp`
+- `src/io/Rtc.cpp`
+- `src/io/Rtc.hpp`
+- `src/io/TtRtc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 76 (61%)
+- INFERRED: 49 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

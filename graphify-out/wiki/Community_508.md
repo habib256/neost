@@ -1,28 +1,36 @@
 # Community 508
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
+- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
+- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
+- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
+- **displaySize()** (3 connections) — `src/web/main_web.cpp`
+- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_fullscreen()** (3 connections) — `src/web/main_web.cpp`
+- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
+- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
+- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 68](Community_68.md) (12 shared connections)
+- [Community 314](Community_314.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/libretro_frontend.py`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 20 (77%)
+- INFERRED: 6 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

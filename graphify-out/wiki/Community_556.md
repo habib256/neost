@@ -1,28 +1,34 @@
 # Community 556
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
-- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
+- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
+- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
+- **.arm()** (3 connections) — `tests/scc_serial_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **output** (1 connections) — `tests/scc_serial_logic.cpp`
+- **scc** (1 connections) — `tests/scc_serial_logic.cpp`
+- **sched** (1 connections) — `tests/scc_serial_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
+- `tests/scc_serial_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

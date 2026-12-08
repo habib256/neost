@@ -1,47 +1,59 @@
 # Community 62
 
-> 14 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
-- **random** (8 connections)
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
-- **.cmd()** (4 connections) — `tools/drive_explore.py`
-- **.fields()** (3 connections) — `tools/drive_explore.py`
-- **.close()** (2 connections) — `tools/drive_explore.py`
-- **.tail()** (2 connections) — `tools/drive_explore.py`
-- **key_of()** (1 connections) — `tools/drive_explore.py`
-- **score_of()** (1 connections) — `tools/drive_explore.py`
-- **.__init__()** (1 connections) — `tools/drive_explore.py`
-- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
-- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
+- **CPUModel** (37 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **parse()** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **MoiraInit_cpp.h** (16 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isValidExtFPU()** (6 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::createJumpTable1()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable10()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable11()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable12()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable2()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable3()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable4()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable5()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable6()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable7()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable8()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::createJumpTable9()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
+- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Mode** (3 connections)
+- **.getDasmModel()** (2 connections) — `extern/moira/Moira/Moira.h`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 73](Community_73.md) (3 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 16](Community_16.md) (12 shared connections)
+- [Community 2](Community_2.md) (11 shared connections)
+- [Community 370](Community_370.md) (5 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 0](Community_0.md) (4 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
-- `tools/make_blitter_programs.py`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecFPU_cpp.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
+- `extern/moira/Moira/MoiraInit_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 102 (94%)
+- INFERRED: 7 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

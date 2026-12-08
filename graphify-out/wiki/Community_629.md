@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **failed** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_logic.cpp`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 

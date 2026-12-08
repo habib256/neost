@@ -18,6 +18,18 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — WAV et transport MIDI hôtes
+
+- Les sons de lecteur respectent les longueurs RIFF et refusent les blocs
+  tronqués et les trames PCM incomplètes. Le rééchantillonnage conserve les
+  sons plus courts qu’un échantillon de sortie.
+- Le MTC garde le premier Start après un reset ou un retour arrière. Un
+  changement de cadence repart de la position courante.
+- Un appareil MIDI renommé conserve sa connexion si son identifiant et sa
+  référence sont stables. Un doublon d’identifiant ne prend pas un autre
+  appareil du même nom. Un SysEx trop long est rejeté en entier, avec reprise
+  du décodage au message suivant.
+
 ## 2026-12-08 — Plein écran web et lecture des fichiers hôtes
 
 - Le canevas WebAssembly suit la résolution émulée en plein écran et conserve

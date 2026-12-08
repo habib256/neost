@@ -1,6 +1,6 @@
 # Community 124
 
-> 51 nodes
+> 55 nodes
 
 ## Key Concepts
 
@@ -9,11 +9,11 @@
 - **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
 - **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
-- **TtRtc.hpp** (9 connections) — `src/io/TtRtc.hpp`
 - **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
 - **.write()** (6 connections) — `src/io/TtRtc.hpp`
 - **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
 - **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
 - **.updating()** (5 connections) — `src/io/TtRtc.hpp`
 - **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
@@ -29,22 +29,22 @@
 - **Scheduler** (2 connections) — `src/io/TtRtc.hpp`
 - **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
 - **.decode()** (2 connections) — `src/io/TtRtc.hpp`
-- *... and 26 more nodes in this community*
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 61](Community_61.md) (6 shared connections)
-- [Community 553](Community_553.md) (4 shared connections)
+- [Community 113](Community_113.md) (6 shared connections)
+- [Community 25](Community_25.md) (5 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
 - [Community 14](Community_14.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 582](Community_582.md) (2 shared connections)
-- [Community 537](Community_537.md) (2 shared connections)
+- [Community 442](Community_442.md) (3 shared connections)
+- [Community 622](Community_622.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 - [Community 8](Community_8.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 111 (86%)
-- INFERRED: 18 (14%)
+- EXTRACTED: 109 (85%)
+- INFERRED: 19 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

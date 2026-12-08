@@ -1,8 +1,9 @@
 // =============================================================================
 //  DriveSoundMix.cpp — cf. DriveSoundMix.hpp.
 //
-//  Format : [B] Microsoft « Multimedia Programming Interface and Data Specifications
-//  1.0 », RIFF WAVE, bloc « fmt » (PCM = 1) et bloc « data » ; 8 bits non signé,
+//  Format : [B] IBM/Microsoft « Multimedia Programming Interface and Data Specifications
+//  1.0 » (1991), « Chunks » et « Waveform Audio File Format » : RIFF WAVE,
+//  bloc « fmt » (PCM = 1) et bloc « data » ; 8 bits non signé,
 //  16 bits signé petit-boutiste.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
@@ -35,19 +36,24 @@ bool DriveSoundMix::readWav(const std::string& path, uint32_t rate, std::vector<
     if (d.size() < 12 || std::string(d.begin(), d.begin() + 4) != "RIFF" ||
         std::string(d.begin() + 8, d.begin() + 12) != "WAVE")
         return false;
-    uint16_t fmt = 0, channels = 0, bits = 0;
+    const uint32_t riffSize = le32(d.data() + 4);
+    if (riffSize < 4 || riffSize > d.size() - 8) return false;
+    const std::size_t riffEnd = 8 + std::size_t(riffSize);
+    uint16_t fmt = 0, channels = 0, bits = 0, blockAlign = 0;
     uint32_t srcRate = 0;
     const uint8_t* data = nullptr;
     std::size_t dataLen = 0;
-    for (std::size_t p = 12; p + 8 <= d.size();) {
+    for (std::size_t p = 12; p < riffEnd;) {
+        if (riffEnd - p < 8) return false;
         const std::string id(d.begin() + std::ptrdiff_t(p), d.begin() + std::ptrdiff_t(p + 4));
         const uint32_t len = le32(d.data() + p + 4);
         const std::size_t body = p + 8;
-        if (body + len > d.size()) break;
+        if (len > riffEnd - body || (len & 1u) > riffEnd - body - len) return false;
         if (id == "fmt " && len >= 16) {
             fmt = le16(d.data() + body);
             channels = le16(d.data() + body + 2);
             srcRate = le32(d.data() + body + 4);
+            blockAlign = le16(d.data() + body + 12);
             bits = le16(d.data() + body + 14);
         } else if (id == "data") {
             data = d.data() + body;
@@ -58,7 +64,10 @@ bool DriveSoundMix::readWav(const std::string& path, uint32_t rate, std::vector<
     if (fmt != 1 || !data || channels < 1 || channels > 2 || (bits != 8 && bits != 16) || !srcRate || !rate)
         return false;
     const std::size_t bytes = bits / 8u * channels;
+    if (blockAlign != bytes || dataLen == 0 || dataLen % bytes != 0) return false;
     const std::size_t n = dataLen / bytes;
+    const uint64_t resampledFrames = std::max<uint64_t>(1, uint64_t(n) * rate / srcRate);
+    if (resampledFrames > out.max_size()) return false;
     std::vector<float> mono(n);
     for (std::size_t i = 0; i < n; ++i) {
         float acc = 0.0f;
@@ -70,7 +79,7 @@ bool DriveSoundMix::readWav(const std::string& path, uint32_t rate, std::vector<
     }
     // Rééchantillonnage linéaire au débit de sortie (bruits mécaniques : suffisant).
     const double step = double(srcRate) / double(rate);
-    const std::size_t m = std::size_t(double(n) / step);
+    const std::size_t m = std::size_t(resampledFrames);
     out.resize(m);
     for (std::size_t i = 0; i < m; ++i) {
         const double x = double(i) * step;

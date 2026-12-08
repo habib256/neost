@@ -262,6 +262,36 @@ int testMediaState() {
             1,0, 1,0, 0x80,0xBB,0,0, 0x80,0xBB,0,0, 1,0, 8,0,
             'd','a','t','a', 2,0,0,0, 192,192
         };
+        const auto probe = (dir / "probe.wav").string();
+        std::vector<float> pcm;
+        auto sample = wav;
+        sample[4] = 28;
+        writeFile(probe, sample);
+        check(!neost::DriveSoundMix::readWav(probe, 48000, pcm),
+              "WAV: data beyond the declared RIFF boundary is ignored");
+        sample = wav;
+        sample.insert(sample.end(), {'J','U','N','K', 4,0,0,0, 0});
+        sample[4] = uint8_t(sample.size() - 8);
+        writeFile(probe, sample);
+        check(!neost::DriveSoundMix::readWav(probe, 48000, pcm),
+              "WAV: truncated chunk after valid PCM is refused");
+        sample = wav;
+        sample[4] = 40;
+        sample[22] = 2;  // stéréo 8 bits, une trame et un canal seul
+        sample[28] = 0x00; sample[29] = 0x77; sample[30] = 0x01;  // 96 000 octets/s
+        sample[32] = 2;
+        sample[40] = 3;
+        sample.insert(sample.end(), {192, 0});
+        writeFile(probe, sample);
+        check(!neost::DriveSoundMix::readWav(probe, 48000, pcm),
+              "WAV: a partial stereo frame is refused");
+        sample = wav;
+        sample[40] = 1;
+        sample[45] = 0;  // bourrage du bloc de longueur impaire
+        writeFile(probe, sample);
+        check(neost::DriveSoundMix::readWav(probe, 11025, pcm) && pcm == std::vector<float>{0.5f},
+              "WAV: a one-sample clip survives downsampling");
+
         neost::DriveSoundMix drive;
         writeFile((dir / "drive_seek.wav").string(), wav);
         check(drive.load(dir.string(), 48000), "a standalone seek sound is recognised");

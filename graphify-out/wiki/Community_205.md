@@ -1,16 +1,17 @@
 # Community 205
 
-> 38 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **HLine** (21 connections) — `src/core/Videl.hpp`
 - **Timing** (21 connections) — `src/core/Videl.hpp`
+- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
 - **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (7 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.divider()** (6 connections) — `src/core/Videl.hpp`
 - **.cyclesPerPixel()** (5 connections) — `src/core/Videl.hpp`
 - **.baseHz()** (4 connections) — `src/core/Videl.hpp`
-- **.counter()** (4 connections) — `src/core/Videl.hpp`
+- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
 - **Videl::divider()** (4 connections) — `src/core/Videl.cpp`
 - **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
 - **.beginVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
@@ -28,19 +29,19 @@
 - **units** (1 connections) — `src/core/Videl.hpp`
 - **valid** (1 connections) — `src/core/Videl.hpp`
 - **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
-- **dbl** (1 connections) — `src/core/Videl.hpp`
-- *... and 13 more nodes in this community*
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
 - [Community 162](Community_162.md) (9 shared connections)
-- [Community 183](Community_183.md) (8 shared connections)
-- [Community 155](Community_155.md) (3 shared connections)
+- [Community 183](Community_183.md) (7 shared connections)
+- [Community 155](Community_155.md) (4 shared connections)
+- [Community 140](Community_140.md) (3 shared connections)
 - [Community 316](Community_316.md) (1 shared connections)
 - [Community 137](Community_137.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 589](Community_589.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 50 (76%)
-- INFERRED: 16 (24%)
+- EXTRACTED: 54 (76%)
+- INFERRED: 17 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

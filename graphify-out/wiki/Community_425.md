@@ -39,12 +39,12 @@
 - [Community 550](Community_550.md) (5 shared connections)
 - [Community 410](Community_410.md) (3 shared connections)
 - [Community 432](Community_432.md) (3 shared connections)
+- [Community 482](Community_482.md) (3 shared connections)
 - [Community 492](Community_492.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 482](Community_482.md) (2 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
 - [Community 595](Community_595.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
