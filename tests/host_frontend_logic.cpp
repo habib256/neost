@@ -112,6 +112,37 @@ int testHostFrontend() {
         }
     }
 
+    {
+        using neost::midi::mtc::Generator;
+        for (const bool explicitReset : {true, false}) {
+            Generator g(24000);
+            g.setRate(24);
+            long quarters = 0;
+            const auto emit = [&](const uint8_t*, int len, int64_t) { if (len == 2) ++quarters; };
+            g.advance(48000, emit);
+            if (explicitReset) g.reset();
+            g.observe(0xFA, 100, emit);
+            g.observe(0xF8, 200, emit);
+            g.advance(200, emit);
+            eq(explicitReset ? "mtc: Start survives the first frame after reset"
+                             : "mtc: a Start after rewind uses the new timeline",
+               g.running() && quarters == 1, 1);
+        }
+
+        Generator g(24000);
+        g.setRate(24);
+        std::vector<int64_t> quarters;
+        const auto emit = [&](const uint8_t*, int len, int64_t c) { if (len == 2) quarters.push_back(c); };
+        g.observe(0xFA, 0, emit);
+        g.observe(0xF8, 100, emit);
+        g.advance(4100, emit);
+        quarters.clear();
+        g.setRate(25);
+        g.advance(5100, emit);
+        eq("mtc: changing rates does not replay Quarter Frames from the old timeline",
+           !quarters.empty() && quarters.front() >= 4100, 1);
+    }
+
     // ── MIDI IN : le statut tu est rappelé ──────────────────────────────────
     {
         MidiInHost in;
@@ -134,6 +165,19 @@ int testHostFrontend() {
         std::this_thread::sleep_for(std::chrono::milliseconds(320));
         note(64);
         eq("midi-in: status recalled after a silence", statuses(), 1);
+    }
+
+    {
+        neost::midi::Parser parser;
+        std::vector<std::vector<uint8_t>> messages;
+        const auto emit = [&](const uint8_t* msg, int len) { messages.emplace_back(msg, msg + len); };
+        parser.byte(0xF0, emit);
+        for (std::size_t n = 0; n < neost::midi::Parser::kMaxSysex; ++n) parser.byte(0x01, emit);
+        parser.byte(0xF8, emit);  // le rejet du dump ne doit pas retarder l'horloge
+        parser.byte(0xF7, emit);
+        for (uint8_t b : {0x90, 60, 100}) parser.byte(b, emit);
+        eq("midi: an oversized SysEx is dropped as a message and decoding resumes",
+           messages == std::vector<std::vector<uint8_t>>{{0xF8}, {0x90, 60, 100}}, 1);
     }
 
     // ── Reconnexion sans couper ce qui est ouvert ───────────────────────────
@@ -162,6 +206,14 @@ int testHostFrontend() {
         eq("reconnect: the stale one reopens, the other is kept", r[0] == -1 && r[1] == 1, 1);
         eq("reconnect: unknown handles (winmm) compare as before",
            needsReconnect(want, have, {{"Synth", "1", 0, 10}, {"Busy", "2", 1}}), 0);
+        const std::vector<Endpoint> renamed = {{"New name", "1", 10}};
+        const std::vector<OpenEndpoint> known = {{"Synth", "1", 0, 10}};
+        eq("reconnect: renaming a live endpoint keeps the connection",
+           !needsReconnect({{"Synth", "1"}}, renamed, known)
+               && keepOpen({0}, renamed, known)[0] == 0, 1);
+        eq("reconnect: a duplicate configured id cannot capture an unrelated twin",
+           matchEndpoints({{"Pad", "1"}, {"Pad", "1"}}, {{"Pad", "1"}, {"Pad", "2"}})
+               == std::vector<int>{0, -1}, 1);
     }
 
     // ── Menu de la borne : ce qui est tenu avant l'ouverture n'est pas un appui ─

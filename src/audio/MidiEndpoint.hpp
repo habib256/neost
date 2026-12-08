@@ -27,6 +27,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 namespace neost::midi {
@@ -51,8 +52,9 @@ struct OpenEndpoint {
 
 // Le point ouvert est-il ENCORE celui que l'hôte énumère ?
 inline bool sameEndpoint(const OpenEndpoint& open, const Endpoint& ep) {
-    return open.name == ep.name && open.uid == ep.uid &&
-           (!open.handle || !ep.handle || open.handle == ep.handle);
+    if (open.handle && ep.handle && open.handle != ep.handle) return false;
+    if (!open.uid.empty() || !ep.uid.empty()) return open.uid == ep.uid;
+    return open.name == ep.name;
 }
 
 // Un appareil VOULU par la configuration.
@@ -73,14 +75,19 @@ inline std::vector<int> matchEndpoints(const std::vector<Wanted>& want,
                                        const std::vector<Endpoint>& have) {
     std::vector<int> out(want.size(), -1);
     std::vector<bool> taken(have.size(), false);
+    std::vector<bool> duplicated(want.size(), false);
+    std::unordered_set<std::string> configuredIds;
 
     for (std::size_t w = 0; w < want.size(); ++w) {
         if (want[w].uid.empty()) continue;
+        // La première ligne possède l'identifiant. Un doublon ne doit pas
+        // récupérer un autre appareil par le repli sur le nom.
+        if (!configuredIds.insert(want[w].uid).second) { duplicated[w] = true; continue; }
         for (std::size_t e = 0; e < have.size(); ++e)
             if (!taken[e] && have[e].uid == want[w].uid) { out[w] = int(e); taken[e] = true; break; }
     }
     for (std::size_t w = 0; w < want.size(); ++w) {
-        if (out[w] >= 0) continue;
+        if (out[w] >= 0 || duplicated[w]) continue;
         for (std::size_t e = 0; e < have.size(); ++e)
             if (!taken[e] && have[e].name == want[w].name) { out[w] = int(e); taken[e] = true; break; }
     }

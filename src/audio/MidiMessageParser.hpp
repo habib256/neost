@@ -59,16 +59,9 @@ inline int shortMessageLength(uint8_t status) {
 // chaque message complet, statut inclus — jamais un fragment.
 class Parser {
 public:
-    // kMaxSysex : un dump de patch tient largement dedans ; au-delà on tronque
-    // plutôt que de laisser un émetteur muet (ou malveillant) faire grossir un
-    // tampon sans fin. La borne vaut pour le MESSAGE ENTIER, $F0 et $F7 compris —
-    // c'est un INVARIANT dont les consommateurs dépendent : l'encodeur ALSA de
-    // sortie est dimensionné à cette taille exacte (snd_midi_event_new(65536),
-    // MidiOutHost), et un message d'un octet de plus y échouait à l'encodage,
-    // donc tombait en silence (bug hunt du 2026-08-30 : le contenu était borné à
-    // kMaxSysex AVANT l'ajout du $F7 final — le message tronqué faisait 4 097).
-    // 64 Kio : la banque de 32 voix d'un DX7 fait 4 104 octets et un dump d'échantillonneur
-    // bien plus — à 4 096 le message était tronqué, $F7 recollé, somme de contrôle fausse.
+    // Le plafond inclut $F0 et $F7 et correspond au tampon de l'encodeur ALSA.
+    // Si le dump dépasse ce plafond, on le rejette en entier : recoller $F7
+    // sur les premiers octets transmettrait un dump aux données incomplètes.
     // [B] MIDI 1.0, System Exclusive : aucune longueur maximale.
     static constexpr std::size_t kMaxSysex = 65536;
 
@@ -77,19 +70,29 @@ public:
         if (b >= 0xF8) { emit(&b, 1); return; }      // temps réel : passe-droit total
         if (inSysex_) {
             if (b == 0xF7) {                         // fin normale
-                sysex_.push_back(b);
-                emit(sysex_.data(), int(sysex_.size()));
+                if (!sysexTooLong_) {
+                    sysex_.push_back(b);
+                    emit(sysex_.data(), int(sysex_.size()));
+                }
                 sysex_.clear(); inSysex_ = false;
             } else if (b & 0x80) {                   // statut : SysEx INTERROMPU
                 sysex_.clear(); inSysex_ = false;
                 byte(b, emit);                       // l'octet vaut pour lui-même
             } else if (sysex_.size() < kMaxSysex - 1) {   // -1 : place du $F7 final
                 sysex_.push_back(b);
+            } else {
+                sysexTooLong_ = true;
             }
             return;
         }
         if (b & 0x80) {
-            if (b == 0xF0) { inSysex_ = true; sysex_.assign(1, b); status_ = 0; return; }
+            if (b == 0xF0) {
+                inSysex_ = true;
+                sysexTooLong_ = false;
+                sysex_.assign(1, b);
+                status_ = 0;
+                return;
+            }
             status_ = b; needed_ = dataBytesFor(b); got_ = 0;
             if (needed_ == 0) { emit(&b, 1); status_ = 0; }
             return;
@@ -106,13 +109,13 @@ public:
 
     // Remet le décodeur au repos (changement de source, panique, débranchement) :
     // sans ça, un SysEx interrompu laisserait l'analyse au milieu d'un message.
-    void reset() { status_ = 0; needed_ = 0; got_ = 0; inSysex_ = false; sysex_.clear(); }
+    void reset() { status_ = 0; needed_ = 0; got_ = 0; inSysex_ = sysexTooLong_ = false; sysex_.clear(); }
 
 private:
     uint8_t status_ = 0;              // statut courant (running status)
     int     needed_ = 0, got_ = 0;
     uint8_t data_[2] = {0, 0};
-    bool    inSysex_ = false;
+    bool    inSysex_ = false, sysexTooLong_ = false;
     std::vector<uint8_t> sysex_;
 };
 
