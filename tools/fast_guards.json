@@ -182,6 +182,10 @@
       "since": "2026-12-08",
       "last_real_catch": null
     },
+    "Fuzzing du lecteur de CD (.cue, SCSI/ATAPI) et de l'USB du NetUSBee": {
+      "since": "2026-12-08",
+      "last_real_catch": null
+    },
     "NAT intégré : protocoles, fragments, IPv6 et redirections locales": {
       "since": "2026-11-09",
       "last_real_catch": null

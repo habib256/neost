@@ -40,6 +40,15 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Harnais de fuzz des périphériques, version de l’APK Android
+
+- `neost-fuzz-devices` (palier `fast`) rejoue sous graine fixe les deux harnais
+  de la chasse : feuilles `.cue` et commandes du lecteur de CD, accès à l’USB
+  du NetUSBee.
+- L’APK Android annonçait la version 0.6 depuis quatre releases. Elle suit
+  maintenant celle du projet, et `tools/check_release.py` le vérifie.
+- `tools/fetch_etalons.py` borne ce qu’il télécharge, comme `fetch_disk.py`.
+
 ## 2026-12-08 — Moira amont `6fe85982`, format d’état v89
 
 - Le cœur suit le master de Dirk W. Hoffmann : ATC du 68040 à 16 ensembles de

@@ -73,6 +73,10 @@ FAST = [
     # ROM factice, aucune dépendance ; 150 itérations par étage (~2 s).
     ("Fuzzing du chargement des états (état nu, état avec média, fichiers hors dossier)",
      [str(ROOT / "build" / ("neost-fuzz-state" + _EXE)), "--iters", "150"]),
+    # Chasse du 2026-12-08 : feuilles .cue tirées d'une grammaire puis commandes SCSI et
+    # ATAPI, et PTD semi-structurés de l'ISP1160. Graine fixe ; MORDANT sous ASan/UBSan.
+    ("Fuzzing du lecteur de CD (.cue, SCSI/ATAPI) et de l'USB du NetUSBee",
+     [str(ROOT / "build" / ("neost-fuzz-devices" + _EXE)), "--iters", "300"]),
     # A20 : WRITE TRACK STX (reinterpretSaveTrack + round-trip .wd1772) sur une image
     # FORGÉE en mémoire — le seul test du parseur Pasti, resté EXCLUDE_FROM_ALL et
     # jamais lancé jusqu'à l'audit du 2026-08-27.

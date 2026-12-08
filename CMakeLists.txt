@@ -625,6 +625,14 @@ target_include_directories(neost-fuzz-state PRIVATE "${CMAKE_SOURCE_DIR}/src")
 set_source_files_properties(tests/fuzz_state.cpp
     PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
 
+# neost-fuzz-devices — FUZZING du lecteur de CD (feuilles .cue, commandes SCSI/ATAPI) et de
+# l'USB du NetUSBee (ISP1160, périphériques). Fichiers temporaires seulement. Palier `fast`.
+add_executable(neost-fuzz-devices tests/fuzz_devices.cpp)
+target_link_libraries(neost-fuzz-devices PRIVATE neost_core)
+target_include_directories(neost-fuzz-devices PRIVATE "${CMAKE_SOURCE_DIR}/src")
+set_source_files_properties(tests/fuzz_devices.cpp
+    PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
+
 # =============================================================================
 #  neost-stx-test — test autonome de la ré-interprétation WRITE TRACK (StxImage).
 #  Ne dépend QUE de StxImage (aucun GUI, aucun Moira). Lancer :

@@ -85,6 +85,21 @@ def main() -> int:
     if cmake_ver != top:
         errors.append(f"CMakeLists dit {cmake_ver}, la dernière release du CHANGELOG est {top}")
 
+    # L'APK Android annonce sa version à part (packaging/android/app/build.gradle) : elle
+    # était restée à 0.6 pendant quatre releases, sans que rien ne le signale.
+    gradle = ROOT / "packaging" / "android" / "app" / "build.gradle"
+    if gradle.exists():
+        text = gradle.read_text(encoding="utf-8")
+        name = re.search(r"versionName\s+'([^']+)'", text)
+        code = re.search(r"versionCode\s+(\d+)", text)
+        p = parts(cmake_ver) + (0,) * (3 - len(parts(cmake_ver)))
+        if not name or name.group(1) != cmake_ver:
+            errors.append(f"CMakeLists dit {cmake_ver}, l'APK Android annonce versionName "
+                          f"{name.group(1) if name else 'INTROUVABLE'} (packaging/android/app/build.gradle)")
+        if not code or int(code.group(1)) != p[0] * 10000 + p[1] * 100 + p[2]:
+            errors.append(f"versionCode de l'APK Android : {code.group(1) if code else 'INTROUVABLE'}, "
+                          f"attendu {p[0] * 10000 + p[1] * 100 + p[2]} pour {cmake_ver}")
+
     # Trous de numérotation : 0.5.2 → 0.5.4 est LÉGITIME s'il est expliqué, et une
     # faute s'il ne l'est pas. C'est le cas exact relevé par l'audit.
     skipped_note = SKIPPED_TITLE in chlog
