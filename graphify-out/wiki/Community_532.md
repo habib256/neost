@@ -1,10 +1,11 @@
 # Community 532
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **Le mode serveur de `neost-headless` : piloter NeoST depuis l'extérieur** (13 connections) — `docs/SERVER.md`
+- **SERVER.md** (5 connections) — `docs/SERVER.md`
 - **10. Outils — `memdiff`, `explore`** (3 connections) — `docs/SERVER.md`
 - **5. Le mode serveur — `--server`** (3 connections) — `docs/SERVER.md`
 - **3. Injecter les entrées** (2 connections) — `docs/SERVER.md`
@@ -25,8 +26,9 @@
 
 ## Relationships
 
+- [Community 232](Community_232.md) (3 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
 - [Community 8](Community_8.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 22 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,26 @@
 # Community 543
 
-> 9 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **vector** (6 connections)
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (76%)
-- INFERRED: 5 (24%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,52 +1,67 @@
 # Community 71
 
-> 41 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **osk_core()** (17 connections) — `tools/run_libretro.py`
-- **osk_typed()** (17 connections) — `tools/run_libretro.py`
-- **osk_parts()** (10 connections) — `tools/run_libretro.py`
-- **play()** (10 connections) — `tools/run_libretro.py`
-- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
-- **osk_script()** (7 connections) — `tools/run_libretro.py`
-- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
-- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
-- **show_and_type()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_pointer()** (4 connections) — `tools/run_libretro.py`
-- **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
-- **after()** (2 connections) — `tools/run_libretro.py`
-- **block()** (2 connections) — `tools/run_libretro.py`
-- **hold()** (2 connections) — `tools/run_libretro.py`
-- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
-- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
-- *... and 16 more nodes in this community*
+- **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
+- **.onSlice()** (11 connections) — `src/core/Blitter.hpp`
+- **8. Blitter (blitter.c)** (11 connections) — `docs/HATARI_MAPPING.md`
+- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
+- **Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25)** (10 connections) — `CHANGELOG.md`
+- **.readWord()** (9 connections) — `src/core/Blitter.hpp`
+- **.writeWord()** (9 connections) — `src/core/Blitter.hpp`
+- **.rebaseQuantumAndSync()** (9 connections) — `src/core/Cpu68k.hpp`
+- **Blitter::start()** (9 connections) — `src/core/Blitter.cpp`
+- **.inRun()** (9 connections) — `src/core/Cpu68k.hpp`
+- **.noteCpuBusAccess()** (8 connections) — `src/core/Blitter.hpp`
+- **Blitter::onSlice()** (8 connections) — `src/core/Blitter.cpp`
+- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
+- **.runSlice()** (6 connections) — `src/core/Blitter.hpp`
+- **8. Blitter — `Blitter.cpp` ↔ `blitter.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Fdc::registerWait()** (5 connections) — `src/io/Fdc.cpp`
+- **blitWordFault()** (5 connections) — `src/core/Blitter.cpp`
+- **.armPreStartWindow()** (4 connections) — `src/core/Blitter.hpp`
+- **.finishTransfer()** (4 connections) — `src/core/Blitter.hpp`
+- **.start()** (4 connections) — `src/core/Blitter.hpp`
+- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
+- **.accessCycles()** (3 connections) — `src/core/Blitter.hpp`
+- **accessObserver** (3 connections) — `src/core/Blitter.hpp`
+- **Le blitter a enfin un étalon — et il trouve une divergence (A1+A2+A3) (2026-08-26)** (3 connections) — `CHANGELOG.md`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (22 shared connections)
-- [Community 174](Community_174.md) (6 shared connections)
-- [Community 351](Community_351.md) (3 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 37](Community_37.md) (20 shared connections)
+- [Community 27](Community_27.md) (12 shared connections)
+- [Community 293](Community_293.md) (9 shared connections)
+- [Community 607](Community_607.md) (5 shared connections)
+- [Community 170](Community_170.md) (4 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 154](Community_154.md) (3 shared connections)
+- [Community 627](Community_627.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `src/core/Blitter.cpp`
+- `src/core/Blitter.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Scheduler.hpp`
+- `src/io/Fdc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 52 (37%)
+- INFERRED: 89 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

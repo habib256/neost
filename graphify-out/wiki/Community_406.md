@@ -1,41 +1,33 @@
 # Community 406
 
-> 12 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **CellRange** (13 connections) — `src/core/HeatMapView.hpp`
-- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
-- **RangeSummary** (7 connections) — `src/core/HeatMapView.hpp`
-- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **valid** (1 connections) — `src/core/HeatMapView.hpp`
-- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **counts** (1 connections) — `src/core/HeatMapView.hpp`
-- **touched** (1 connections) — `src/core/HeatMapView.hpp`
+- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
+- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
+- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 442](Community_442.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (81%)
-- INFERRED: 5 (19%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

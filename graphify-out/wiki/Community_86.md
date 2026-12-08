@@ -1,6 +1,6 @@
 # Community 86
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **.seek()** (3 connections) — `tests/stx_absent_track_logic.cpp`
 - **.seekVerify()** (3 connections) — `tests/stx_absent_track_logic.cpp`
 - **.irq()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_absent_track_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
@@ -43,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 49 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

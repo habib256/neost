@@ -1,9 +1,10 @@
 # Community 425
 
-> 20 nodes
+> 32 nodes
 
 ## Key Concepts
 
+- **InputMap.cpp** (75 connections) — `src/libretro/InputMap.cpp`
 - **helpLines()** (13 connections) — `src/libretro/InputMap.cpp`
 - **publishDescriptors()** (11 connections) — `src/libretro/InputMap.cpp`
 - **resolvedBind()** (11 connections) — `src/libretro/InputMap.cpp`
@@ -20,21 +21,30 @@
 - **oskBindings()** (5 connections) — `src/libretro/InputMap.cpp`
 - **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
 - **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
+- **resolvedPortsSwapped()** (4 connections) — `src/libretro/InputMap.cpp`
 - **array** (4 connections)
+- **addMouseStick()** (3 connections) — `src/libretro/InputMap.cpp`
 - **readsPad()** (3 connections) — `src/libretro/InputMap.cpp`
+- **resetRuntime()** (3 connections) — `src/libretro/InputMap.cpp`
+- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
+- **validOn()** (3 connections) — `src/libretro/InputMap.cpp`
 - **applyTurbo()** (2 connections) — `src/libretro/InputMap.cpp`
-- **retro_environment_t** (2 connections)
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 294](Community_294.md) (26 shared connections)
-- [Community 273](Community_273.md) (4 shared connections)
-- [Community 410](Community_410.md) (2 shared connections)
-- [Community 432](Community_432.md) (2 shared connections)
-- [Community 492](Community_492.md) (1 shared connections)
+- [Community 294](Community_294.md) (24 shared connections)
+- [Community 410](Community_410.md) (11 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 432](Community_432.md) (4 shared connections)
+- [Community 442](Community_442.md) (4 shared connections)
+- [Community 492](Community_492.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
 - [Community 246](Community_246.md) (1 shared connections)
 - [Community 595](Community_595.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 85 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 149 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

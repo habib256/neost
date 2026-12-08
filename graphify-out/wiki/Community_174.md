@@ -1,53 +1,53 @@
 # Community 174
 
-> 36 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
-- **press()** (13 connections) — `tools/run_libretro.py`
-- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
-- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
-- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
-- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
-- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
-- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
-- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
-- **joy_log()** (6 connections) — `tools/run_libretro.py`
-- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
-- **osk_flags()** (6 connections) — `tools/run_libretro.py`
-- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
-- **descriptor()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
-- **fire()** (4 connections) — `tools/run_libretro.py`
-- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
-- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
-- **show_performance()** (2 connections) — `tools/run_libretro.py`
-- **shift()** (1 connections) — `tools/run_libretro.py`
-- **text_mask()** (1 connections) — `tools/run_libretro.py`
-- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
-- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
-- **Le Shift du clavier virtuel est indépendant de la touche physique.** (1 connections) — `tools/run_libretro.py`
-- *... and 11 more nodes in this community*
+- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **.attach()** (8 connections) — `src/io/Isp1160.hpp`
+- **.cartRead()** (6 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
+- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
+- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
+- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
+- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
+- **.keyEvent()** (3 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (3 connections) — `src/io/Isp1160.hpp`
+- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
+- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
+- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
+- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
+- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
+- **string** (1 connections)
+- **Kind** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (22 shared connections)
-- [Community 71](Community_71.md) (6 shared connections)
-- [Community 64](Community_64.md) (5 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 351](Community_351.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
+- [Community 45](Community_45.md) (21 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/Isp1160.cpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 53 (79%)
+- INFERRED: 14 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

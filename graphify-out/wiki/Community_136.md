@@ -1,11 +1,12 @@
 # Community 136
 
-> 39 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **.onSerialEvent()** (28 connections) — `src/io/Scc.hpp`
 - **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
+- **testSccSerial()** (19 connections) — `tests/scc_serial_logic.cpp`
 - **.receiveByte()** (18 connections) — `src/io/Scc.hpp`
 - **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
 - **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
@@ -21,7 +22,6 @@
 - **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
 - **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
 - **.irqActive()** (8 connections) — `src/io/Scc.hpp`
-- **.updateRR0Clear()** (8 connections) — `src/io/Scc.hpp`
 - **.serialWriteByte()** (6 connections) — `src/io/Scc.hpp`
 - **.startRxFrame()** (6 connections) — `src/io/Scc.hpp`
 - **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
@@ -29,21 +29,21 @@
 - **.receiveSdlcFrame()** (5 connections) — `src/io/Scc.hpp`
 - **.pclkHz()** (5 connections) — `src/io/Scc.hpp`
 - **.sdlcRxPending()** (5 connections) — `src/io/Scc.hpp`
-- *... and 14 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (82 shared connections)
-- [Community 627](Community_627.md) (17 shared connections)
-- [Community 23](Community_23.md) (16 shared connections)
-- [Community 192](Community_192.md) (10 shared connections)
-- [Community 553](Community_553.md) (10 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 509](Community_509.md) (4 shared connections)
+- [Community 18](Community_18.md) (77 shared connections)
+- [Community 627](Community_627.md) (21 shared connections)
+- [Community 23](Community_23.md) (18 shared connections)
+- [Community 553](Community_553.md) (12 shared connections)
+- [Community 607](Community_607.md) (8 shared connections)
+- [Community 192](Community_192.md) (8 shared connections)
+- [Community 653](Community_653.md) (6 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
+- [Community 662](Community_662.md) (3 shared connections)
 - [Community 292](Community_292.md) (3 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
+- [Community 509](Community_509.md) (3 shared connections)
 - [Community 296](Community_296.md) (2 shared connections)
 
 ## Source Files
@@ -56,11 +56,12 @@
 - `tests/scc_eom_reset_logic.cpp`
 - `tests/scc_ext_status_logic.cpp`
 - `tests/scc_rx_parity_logic.cpp`
+- `tests/scc_serial_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (37%)
-- INFERRED: 156 (63%)
+- EXTRACTED: 89 (35%)
+- INFERRED: 164 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

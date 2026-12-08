@@ -1,31 +1,31 @@
 # Community 477
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **DebugWindows.hpp** (11 connections) — `src/gui/DebugWindows.hpp`
+- **DebugWindows.hpp** (7 connections) — `src/gui/DebugWindows.hpp`
+- **App** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
+- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 442](Community_442.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `src/gui/DebugWindows.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

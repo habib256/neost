@@ -1,6 +1,6 @@
 # Community 232
 
-> 40 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **LIBRETRO.md** (6 connections) — `docs/LIBRETRO.md`
 - **STCPU_BENCH.md** (6 connections) — `docs/STCPU_BENCH.md`
 - **HATARI_AUTOMATION.md** (5 connections) — `docs/HATARI_AUTOMATION.md`
-- *... and 15 more nodes in this community*
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
 - [Community 352](Community_352.md) (4 shared connections)
-- [Community 371](Community_371.md) (2 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
+- [Community 532](Community_532.md) (3 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 411](Community_411.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
 - [Community 100](Community_100.md) (1 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
 - [Community 154](Community_154.md) (1 shared connections)
+- [Community 351](Community_351.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 197 (100%)
+- EXTRACTED: 195 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

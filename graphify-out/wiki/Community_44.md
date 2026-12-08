@@ -1,54 +1,55 @@
 # Community 44
 
-> 23 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **threading** (9 connections)
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **main()** (5 connections) — `tools/make_sting_test.py`
-- **handle()** (5 connections) — `tools/net_gateway80.py`
-- **net_gateway80.py** (5 connections) — `tools/net_gateway80.py`
-- **alloc()** (2 connections) — `tools/make_sting_test.py`
-- **set_fat()** (2 connections) — `tools/make_sting_test.py`
-- **pump()** (2 connections) — `tools/net_gateway80.py`
-- **chain()** (2 connections) — `tools/run_nat_sting.py`
-- **replace()** (2 connections) — `tools/run_nat_sting.py`
-- **cl_off()** (1 connections) — `tools/make_sting_test.py`
-- **entry()** (1 connections) — `tools/make_sting_test.py`
-- **rd()** (1 connections) — `tools/make_sting_test.py`
-- **serve()** (1 connections) — `tools/run_nat_sting.py`
-- **find()** (1 connections) — `tools/run_nat_sting.py`
-- **STinG/ENEC → NAT → HTTP loopback, avec DNS localhost, sans accès Internet. Le…** (1 connections) — `tools/run_nat_sting.py`
-- **Remplace AUTO/STGTEST.PRG dans les clusters déjà alloués du FAT12.** (1 connections) — `tools/run_nat_sting.py`
+- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
+- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
+- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
+- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
+- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
+- **.readSectorStx()** (8 connections) — `src/io/Fdc.hpp`
+- **.stOverrideFound()** (8 connections) — `src/io/Fdc.hpp`
+- **.bytesPerTrack()** (7 connections) — `src/io/Fdc.hpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (11 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 288](Community_288.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 299](Community_299.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 12](Community_12.md) (63 shared connections)
+- [Community 39](Community_39.md) (54 shared connections)
+- [Community 117](Community_117.md) (6 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_sting_test.py`
-- `tools/net_gateway80.py`
-- `tools/run_nat_sting.py`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 207 (74%)
+- INFERRED: 73 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

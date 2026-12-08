@@ -1,50 +1,52 @@
 # Community 115
 
-> 43 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **Bus** (4 connections)
-- **Scheduler** (4 connections)
-- **.send()** (3 connections) — `tests/selftest_logic.cpp`
-- **.run()** (3 connections) — `tests/selftest_logic.cpp`
-- **Blitter** (3 connections)
-- **DmaSound** (3 connections)
-- **Fdc** (3 connections)
-- **Ikbd** (3 connections)
-- **Mfp** (3 connections)
-- **YM2149** (3 connections)
-- **.BlitRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.poke16()** (1 connections) — `tests/selftest_logic.cpp`
-- **.peek16()** (1 connections) — `tests/selftest_logic.cpp`
-- **.program()** (1 connections) — `tests/selftest_logic.cpp`
-- **.SndRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setStart()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setEnd()** (1 connections) — `tests/selftest_logic.cpp`
-- **.FdcRig()** (1 connections) — `tests/selftest_logic.cpp`
-- **.settle()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setMode()** (1 connections) — `tests/selftest_logic.cpp`
-- **.setDmaAddr()** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 18 more nodes in this community*
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.alu()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.to_htx()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
+- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.movei()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.movep_imm()** (3 connections) — `tools/run_falcon_dsp.py`
+- **.movep_to()** (3 connections) — `tools/run_falcon_dsp.py`
+- **.wait_pp()** (3 connections) — `tools/run_falcon_dsp.py`
+- **.__init__()** (1 connections) — `tools/run_falcon_dsp.py`
+- **._target()** (1 connections) — `tools/run_falcon_dsp.py`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 653](Community_653.md) (12 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 200](Community_200.md) (18 shared connections)
+- [Community 645](Community_645.md) (11 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 47 (35%)
+- INFERRED: 86 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

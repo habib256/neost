@@ -1,10 +1,11 @@
 # Community 49
 
-> 34 nodes
+> 53 nodes
 
 ## Key Concepts
 
 - **run_etalons.py** (32 connections) — `tools/run_etalons.py`
+- **Automatiser Hatari (oracle de référence)** (18 connections) — `docs/HATARI_AUTOMATION.md`
 - **run_one()** (14 connections) — `tools/run_etalons.py`
 - **main()** (13 connections) — `tools/run_etalons.py`
 - **run_timed()** (10 connections) — `tools/run_etalons.py`
@@ -28,30 +29,31 @@
 - **rom_is_free()** (3 connections) — `tools/run_etalons.py`
 - **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
 - **run_selftest()** (3 connections) — `tools/run_etalons.py`
-- **ladder_summary()** (2 connections) — `tools/run_etalons.py`
-- *... and 9 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
+- [Community 226](Community_226.md) (10 shared connections)
 - [Community 299](Community_299.md) (2 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 607](Community_607.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_AUTOMATION.md`
 - `tools/run_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 110 (95%)
+- INFERRED: 6 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

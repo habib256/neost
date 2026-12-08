@@ -1,16 +1,16 @@
 # Community 41
 
-> 40 nodes
+> 43 nodes
 
 ## Key Concepts
 
 - **.write8()** (23 connections) — `src/core/DmaSound.hpp`
 - **Audio** (18 connections) — `docs/IMPLEMENTED.md`
 - **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
 - **.fifoRefill()** (9 connections) — `src/core/DmaSound.hpp`
 - **.read8()** (9 connections) — `src/core/DmaSound.hpp`
 - **.liveCounter()** (8 connections) — `src/core/DmaSound.hpp`
-- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
 - **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
 - **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
 - **.resbReset()** (7 connections) — `src/core/DmaSound.hpp`
@@ -28,23 +28,23 @@
 - **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
 - **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
 - **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
-- **testTtDmaSoundClock()** (4 connections) — `tests/tt_dmasound_clock_logic.cpp`
-- *... and 15 more nodes in this community*
+- **.reset()** (4 connections) — `src/io/Mfp.hpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (23 shared connections)
+- [Community 13](Community_13.md) (22 shared connections)
 - [Community 176](Community_176.md) (13 shared connections)
-- [Community 6](Community_6.md) (10 shared connections)
-- [Community 28](Community_28.md) (6 shared connections)
-- [Community 371](Community_371.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
-- [Community 293](Community_293.md) (3 shared connections)
-- [Community 400](Community_400.md) (3 shared connections)
-- [Community 8](Community_8.md) (3 shared connections)
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 607](Community_607.md) (9 shared connections)
+- [Community 627](Community_627.md) (7 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 82](Community_82.md) (5 shared connections)
+- [Community 400](Community_400.md) (4 shared connections)
+- [Community 8](Community_8.md) (4 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
+- [Community 241](Community_241.md) (3 shared connections)
+- [Community 625](Community_625.md) (3 shared connections)
+- [Community 70](Community_70.md) (3 shared connections)
 
 ## Source Files
 
@@ -59,12 +59,13 @@
 - `src/core/DmaSound.cpp`
 - `src/core/DmaSound.hpp`
 - `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
 - `tests/tt_dmasound_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (40%)
-- INFERRED: 104 (60%)
+- EXTRACTED: 79 (43%)
+- INFERRED: 106 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---
