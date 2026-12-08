@@ -251,6 +251,9 @@ struct App {
     bool winGeomValid = false;
     bool fullscreen = false;               // plein écran avec souris capturée
     bool fullscreenToggleReq = false;      // Alt+Entrée, appliqué entre deux trames
+    // Onglets au premier plan à l'entrée en plein écran, remis au retour (DockLayout.hpp).
+    std::vector<std::string> frontTabs;
+    int frontTabsFrames = 0;               // trames de remise restantes (0 = rien à remettre)
 
     // ─── Entrées : souris, clavier, manettes ─────────────────────────────────
     Ikbd* ikbd = nullptr;                  // cible des callbacks clavier/souris GLFW

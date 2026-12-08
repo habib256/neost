@@ -1,10 +1,11 @@
 # Community 571
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
 - **Options** (6 connections) — `src/net/NatBackend.hpp`
+- **string** (3 connections)
 - **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
 - **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
 - **forwards** (1 connections) — `src/net/NatBackend.hpp`
@@ -13,6 +14,7 @@
 ## Relationships
 
 - [Community 40](Community_40.md) (2 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
 
 ## Source Files
 
@@ -20,7 +22,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

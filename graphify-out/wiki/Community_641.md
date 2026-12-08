@@ -1,24 +1,36 @@
 # Community 641
 
-> 2 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **retro_set_audio_sample_batch()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_audio_sample_batch_t** (1 connections)
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (74%)
+- INFERRED: 5 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

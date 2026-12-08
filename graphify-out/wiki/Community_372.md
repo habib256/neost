@@ -1,39 +1,40 @@
 # Community 372
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
-- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
-- **vector** (3 connections)
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **longName** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
-- **hi** (1 connections) — `src/core/Bus.hpp`
-- **lo** (1 connections) — `src/core/Bus.hpp`
-- **name** (1 connections) — `src/core/Bus.hpp`
+- **Rig** (16 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.edge()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.deadline()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.selectStart()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.arm()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.count()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.cycle()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **unique_ptr** (1 connections)
+- **Geometry** (1 connections)
+- **Machine** (1 connections)
+- **frameStart** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **geometry** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **live** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **machine** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (76%)
+- INFERRED: 5 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,29 @@
 # Community 679
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
-- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
-- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
+- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
+- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
+- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
+- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
+- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.hpp`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

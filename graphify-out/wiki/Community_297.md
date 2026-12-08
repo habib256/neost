@@ -4,36 +4,36 @@
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **quartzInfo()** (4 connections) — `src/core/Pacing.hpp`
+- **parseQuartz()** (3 connections) — `src/core/Pacing.hpp`
+- **setQuartzGlobal()** (3 connections) — `src/core/Pacing.hpp`
+- **quartz()** (2 connections) — `src/core/Pacing.hpp`
+- **Pal** (1 connections) — `src/core/Pacing.hpp`
+- **Q32042** (1 connections) — `src/core/Pacing.hpp`
+- **Q32216** (1 connections) — `src/core/Pacing.hpp`
+- **busHz** (1 connections) — `src/core/Pacing.hpp`
+- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
+- **label** (1 connections) — `src/core/Pacing.hpp`
+- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
+- **name** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 334](Community_334.md) (3 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 460](Community_460.md) (6 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_mouse_monitor_logic.cpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (79%)
-- INFERRED: 4 (21%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

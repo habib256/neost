@@ -1,47 +1,36 @@
 # Community 369
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
+- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
+- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
+- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
+- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
+- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
+- **None** (1 connections) — `src/io/PortDevices.hpp`
+- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
+- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
+- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
+- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
+- **Urc** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (7 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 657](Community_657.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

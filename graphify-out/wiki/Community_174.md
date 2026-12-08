@@ -1,6 +1,6 @@
 # Community 174
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **main()** (13 connections) — `tools/run_spec512_truth.py`
 - **Fat** (6 connections) — `tools/run_spec512_truth.py`
 - **.walk()** (5 connections) — `tools/run_spec512_truth.py`
-- **finish_results()** (5 connections) — `tools/run_spec512_truth.py`
 - **screen_area()** (4 connections) — `tools/run_spec512_truth.py`
 - **decode_spc()** (3 connections) — `tools/run_spec512_truth.py`
 - **decode_spu()** (3 connections) — `tools/run_spec512_truth.py`
@@ -18,13 +17,12 @@
 - **Path** (2 connections)
 - **.__init__()** (1 connections) — `tools/run_spec512_truth.py`
 - **Couleur RVB 3 bits par pixel (une valeur par composante), décalée de `shift`…** (1 connections) — `tools/run_spec512_truth.py`
-- **Comparer uniquement les machines exécutées, sans masquer leurs régressions.** (1 connections) — `tools/run_spec512_truth.py`
 - **FAT12 d'une disquette .ST, en lecture.** (1 connections) — `tools/run_spec512_truth.py`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (9 shared connections)
-- [Community 226](Community_226.md) (4 shared connections)
+- [Community 54](Community_54.md) (7 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
 - [Community 3](Community_3.md) (3 shared connections)
 
 ## Source Files
@@ -33,7 +31,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 41 (95%)
+- EXTRACTED: 38 (95%)
 - INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 

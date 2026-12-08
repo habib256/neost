@@ -1,58 +1,59 @@
 # Community 550
 
-> 249 nodes
+> 187 nodes
 
 ## Key Concepts
 
-- **vector** (260 connections)
-- **cstdint** (180 connections)
-- **string** (165 connections)
-- **Machine.hpp** (99 connections) — `src/core/Machine.hpp`
-- **App.cpp** (70 connections) — `src/gui/App.cpp`
+- **string** (168 connections)
+- **algorithm** (143 connections)
+- **Machine.hpp** (97 connections) — `src/core/Machine.hpp`
+- **filesystem** (84 connections)
 - **main_headless.cpp** (70 connections) — `src/headless/main_headless.cpp`
-- **StateArchive.hpp** (64 connections) — `src/core/StateArchive.hpp`
 - **AppInit.cpp** (64 connections) — `src/gui/AppInit.cpp`
-- **memory** (62 connections)
-- **functional** (51 connections)
-- **App.hpp** (49 connections) — `src/gui/App.hpp`
-- **HeatMapView.hpp** (49 connections) — `src/core/HeatMapView.hpp`
-- **HeatMapView.hpp** (47 connections) — `src/core/HeatMapView.hpp`
-- **array** (43 connections)
+- **memory** (64 connections)
+- **fstream** (51 connections)
+- **App.hpp** (50 connections) — `src/gui/App.hpp`
 - **cmath** (41 connections)
-- **cstddef** (41 connections)
-- **App.hpp** (38 connections) — `src/gui/App.hpp`
 - **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
-- **chrono** (30 connections)
+- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
 - **ConfigWindow.cpp** (29 connections) — `src/gui/ConfigWindow.cpp`
+- **chrono** (29 connections)
 - **MidiEndpoint.hpp** (28 connections) — `src/audio/MidiEndpoint.hpp`
 - **cctype** (26 connections)
-- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
 - **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
 - **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
-- *... and 224 more nodes in this community*
+- **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
+- **AppConfig.hpp** (21 connections) — `src/gui/AppConfig.hpp`
+- **iterator** (20 connections)
+- **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
+- **imgui** (19 connections)
+- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
+- *... and 162 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (189 shared connections)
-- [Community 650](Community_650.md) (155 shared connections)
-- [Community 136](Community_136.md) (56 shared connections)
-- [Community 574](Community_574.md) (50 shared connections)
-- [Community 447](Community_447.md) (37 shared connections)
-- [Community 653](Community_653.md) (34 shared connections)
-- [Community 177](Community_177.md) (33 shared connections)
-- [Community 47](Community_47.md) (33 shared connections)
-- [Community 434](Community_434.md) (31 shared connections)
-- [Community 452](Community_452.md) (28 shared connections)
-- [Community 496](Community_496.md) (23 shared connections)
-- [Community 164](Community_164.md) (22 shared connections)
+- [Community 460](Community_460.md) (194 shared connections)
+- [Community 650](Community_650.md) (187 shared connections)
+- [Community 136](Community_136.md) (61 shared connections)
+- [Community 653](Community_653.md) (44 shared connections)
+- [Community 100](Community_100.md) (31 shared connections)
+- [Community 47](Community_47.md) (31 shared connections)
+- [Community 447](Community_447.md) (26 shared connections)
+- [Community 121](Community_121.md) (21 shared connections)
+- [Community 94](Community_94.md) (21 shared connections)
+- [Community 496](Community_496.md) (20 shared connections)
+- [Community 177](Community_177.md) (17 shared connections)
+- [Community 300](Community_300.md) (16 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/BuildInfo.hpp`
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
+- `src/audio/Audio.cpp`
 - `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
 - `src/audio/GmSynth.hpp`
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiDeviceProfiles.hpp`
@@ -63,16 +64,15 @@
 - `src/audio/MidiTimecode.hpp`
 - `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
-- `src/core/Blitter.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DebugReport.hpp`
-- `src/core/EmuFiber.hpp`
+- `src/core/Framing.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Rewind.hpp`
+- `src/core/Symbols.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2431 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 1770 (99%)
+- INFERRED: 12 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

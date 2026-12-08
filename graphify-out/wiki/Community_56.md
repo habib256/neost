@@ -1,6 +1,6 @@
 # Community 56
 
-> 49 nodes
+> 47 nodes
 
 ## Key Concepts
 
@@ -8,13 +8,11 @@
 - **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
 - **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
 - **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.pollRing()** (2 connections) — `src/net/HayesModem.hpp`
 - **.connected()** (2 connections) — `src/net/HayesModem.hpp`
 - **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
 - **HayesModem::flushPlus()** (2 connections) — `src/net/HayesModem.cpp`
 - **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
 - **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **toSt_** (2 connections) — `src/net/HayesModem.hpp`
 - **.answer()** (1 connections) — `src/net/HayesModem.hpp`
 - **.cancelDial()** (1 connections) — `src/net/HayesModem.hpp`
 - **.dropIncoming()** (1 connections) — `src/net/HayesModem.hpp`
@@ -29,7 +27,9 @@
 - **shared_ptr** (1 connections)
 - **string** (1 connections)
 - **vector** (1 connections)
-- *... and 24 more nodes in this community*
+- **Connector** (1 connections)
+- **DialJob** (1 connections)
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
@@ -37,11 +37,11 @@
 - [Community 47](Community_47.md) (5 shared connections)
 - [Community 255](Community_255.md) (4 shared connections)
 - [Community 400](Community_400.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
 - [Community 227](Community_227.md) (2 shared connections)
-- [Community 562](Community_562.md) (2 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 85 (83%)
-- INFERRED: 17 (17%)
+- EXTRACTED: 84 (84%)
+- INFERRED: 16 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -9,6 +9,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #include "gui/App.hpp"
+#include "gui/DockLayout.hpp"   // onglets au premier plan à travers le plein écran
 #include "util/Log.hpp"
 #include "gui/MachineSummary.hpp"
 
@@ -1063,11 +1064,13 @@ void App::toggleFullscreen() {
         winGeomValid = true;
         glfwSetWindowAttrib(window, GLFW_AUTO_ICONIFY, GLFW_FALSE);
         glfwSetWindowMonitor(window, mon, 0, 0, mode->width, mode->height, mode->refreshRate);
+        rememberFrontTabs(*this);                // les fenêtres ne sont plus soumises ensuite
         fullscreen = true;
     } else {
         glfwSetWindowMonitor(window, nullptr, winX, winY, winW, winH, GLFW_DONT_CARE);
         glfwSetWindowAttrib(window, GLFW_AUTO_ICONIFY, GLFW_TRUE);
         fullscreen = false;
+        frontTabsFrames = 8;                     // remise des onglets, cf. restoreFrontTabs
     }
     mouseCaptured = fullscreen;
     hostSetCursorMode(window, fullscreen);   // run piloté : le vrai pointeur reste libre

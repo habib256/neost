@@ -1,26 +1,28 @@
 # Community 669
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **Phase** (7 connections) — `src/io/FalconIde.hpp`
+- **Busy** (1 connections) — `src/io/FalconIde.hpp`
+- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
+- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
+- **Idle** (1 connections) — `src/io/FalconIde.hpp`
+- **Packet** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

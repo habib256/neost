@@ -18,6 +18,13 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Onglets conservés à travers le plein écran
+
+- Au retour du plein écran, chaque groupe d’onglets retrouve la fenêtre qui
+  était devant. La carte de chaleur rangée en onglet avec l’écran du ST
+  passait devant lui, ou était ressortie de son groupe. Banc :
+  `tools/run_fullscreen_tabs.py`.
+
 ## 2026-12-08 — Chasse à seize agents : puces du Falcon et du TT, libretro, interface, livraison
 
 - DSP56001 : un `WAIT` placé sous un `REP`, interruption déjà armée, gelait

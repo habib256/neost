@@ -1,6 +1,6 @@
 # Community 171
 
-> 28 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -17,42 +17,37 @@
 - **dimUsedCases()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stImage()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxReadOnlyCase()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mediaCopyGeneration()** (5 connections) — `src/io/Fdc.hpp`
 - **readFile()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **stxImage()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **bareMachine()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **vector** (4 connections)
 - **noDiskCases()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.equal()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **unique_ptr** (1 connections)
-- *... and 3 more nodes in this community*
+- **count** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Machine** (1 connections)
 
 ## Relationships
 
-- [Community 650](Community_650.md) (6 shared connections)
 - [Community 550](Community_550.md) (6 shared connections)
+- [Community 460](Community_460.md) (6 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
 - [Community 39](Community_39.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 389](Community_389.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
+- [Community 697](Community_697.md) (2 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 - [Community 299](Community_299.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
 - `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (97%)
+- EXTRACTED: 90 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

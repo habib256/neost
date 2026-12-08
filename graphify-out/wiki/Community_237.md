@@ -1,14 +1,12 @@
 # Community 237
 
-> 28 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **TODO — NeoST** (12 connections) — `TODO.md`
 - **3. 🔬 Fidélité au silicium, hors cœur — par puce** (8 connections) — `TODO.md`
 - **1. Feuille de route du TT030** (6 connections) — `TODO.md`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
-- **10. Suites du Falcon expérimental et travaux communs** (4 connections) — `TODO.md`
 - **4. 🕹️ Logithèque — ce qui doit tourner comme sur la machine** (3 connections) — `TODO.md`
 - **5. 🪜 Harnais et preuve** (3 connections) — `TODO.md`
 - **6. 🔌 Extensions — matériel réel, OFF par défaut** (3 connections) — `TODO.md`
@@ -29,20 +27,19 @@
 - **Monter l'échelle** (1 connections) — `TODO.md`
 - **Priorité actuelle — Atari TT030** (1 connections) — `TODO.md`
 - **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- *... and 3 more nodes in this community*
+- **Références du projet** (1 connections) — `TODO.md`
+- **Réseau, stockage, ports** (1 connections) — `TODO.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
 - [Community 296](Community_296.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
 - [Community 191](Community_191.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (79%)
-- INFERRED: 8 (21%)
+- EXTRACTED: 30 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,48 @@
 # Community 190
 
-> 5 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
-- **string** (3 connections)
-- **string** (2 connections)
-- **2026-11-18 — Web : save-states, TOS déposé, capture d'écran** (2 connections) — `CHANGELOG.md`
+- **fx68k_bench.cpp** (19 connections) — `tools/fx68k_bench.cpp`
+- **Access** (10 connections) — `tools/fx68k_bench.cpp`
+- **cpuCycle()** (6 connections) — `tools/fx68k_bench.cpp`
+- **main()** (6 connections) — `tools/fx68k_bench.cpp`
+- **observe()** (6 connections) — `tools/fx68k_bench.cpp`
+- **halfCycle()** (4 connections) — `tools/fx68k_bench.cpp`
+- **setIpl()** (4 connections) — `tools/fx68k_bench.cpp`
+- **IrqEv** (3 connections) — `tools/fx68k_bench.cpp`
+- **emit()** (3 connections) — `tools/fx68k_bench.cpp`
+- **size** (3 connections) — `tools/fx68k_bench.cpp`
+- **arbitrate()** (2 connections) — `tools/fx68k_bench.cpp`
+- **berrWindow()** (2 connections) — `tools/fx68k_bench.cpp`
+- **ramWord()** (2 connections) — `tools/fx68k_bench.cpp`
+- **data** (2 connections) — `tools/fx68k_bench.cpp`
+- **addr** (1 connections) — `tools/fx68k_bench.cpp`
+- **emitted** (1 connections) — `tools/fx68k_bench.cpp`
+- **fc** (1 connections) — `tools/fx68k_bench.cpp`
+- **read** (1 connections) — `tools/fx68k_bench.cpp`
+- **strobed** (1 connections) — `tools/fx68k_bench.cpp`
+- **t** (1 connections) — `tools/fx68k_bench.cpp`
+- **level** (1 connections) — `tools/fx68k_bench.cpp`
+- **t** (1 connections) — `tools/fx68k_bench.cpp`
+- **vfx68k** (1 connections)
 
 ## Relationships
 
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 184](Community_184.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 609](Community_609.md) (2 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
+- `tools/fx68k_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (60%)
-- INFERRED: 8 (40%)
+- EXTRACTED: 44 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,45 +1,64 @@
 # Community 123
 
-> 20 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
-- **main()** (14 connections) — `tools/run_fx68k_bench.py`
-- **build()** (8 connections) — `tools/make_fx68k_programs.py`
-- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
-- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
-- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
-- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
-- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
-- **main()** (3 connections) — `tools/make_fx68k_programs.py`
-- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
-- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
-- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
-- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
-- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
-- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
-- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
-- **Path** (2 connections)
-- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
-- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
-- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
+- **Machine::onHbl()** (21 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
+- **.frameTimingChanged()** (6 connections) — `src/core/Shifter.hpp`
+- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.frame()** (5 connections) — `src/core/Shifter.hpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **.liveTop()** (4 connections) — `src/core/Shifter.hpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
+- **.liveHeight()** (2 connections) — `src/core/Shifter.hpp`
+- **Commentaires code (signalés au passage)** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Frame** (1 connections)
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (9 shared connections)
-- [Community 107](Community_107.md) (6 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
+- [Community 5](Community_5.md) (16 shared connections)
+- [Community 6](Community_6.md) (14 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 74](Community_74.md) (7 shared connections)
+- [Community 371](Community_371.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 447](Community_447.md) (3 shared connections)
+- [Community 88](Community_88.md) (3 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/make_fx68k_programs.py`
-- `tools/run_fx68k_bench.py`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 71 (62%)
+- INFERRED: 44 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

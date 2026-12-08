@@ -1,49 +1,50 @@
 # Community 94
 
-> 63 nodes
+> 128 nodes
 
 ## Key Concepts
 
+- **appInit()** (80 connections) — `src/gui/AppInit.cpp`
+- **App.cpp** (71 connections) — `src/gui/App.cpp`
 - **Audio** (62 connections) — `src/audio/Audio.hpp`
-- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **Audio::Audio()** (5 connections) — `src/audio/Audio.cpp`
-- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
-- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
-- **.setDmaGate()** (4 connections) — `src/audio/Audio.hpp`
-- **.setFalconSource()** (4 connections) — `src/audio/Audio.hpp`
-- **function** (3 connections)
-- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
-- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
-- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
-- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
-- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
-- **.start()** (2 connections) — `src/audio/Audio.hpp`
-- **.start()** (2 connections) — `src/audio/Audio.hpp`
-- **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **.ok()** (2 connections) — `src/audio/Audio.hpp`
-- **.rate()** (2 connections) — `src/audio/Audio.hpp`
-- **Audio::stop()** (2 connections) — `src/audio/Audio.cpp`
-- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
-- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
-- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
-- **.stop()** (1 connections) — `src/audio/Audio.hpp`
-- **.latencyMs()** (1 connections) — `src/audio/Audio.hpp`
-- **atomic** (1 connections)
-- *... and 38 more nodes in this community*
+- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
+- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
+- **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
+- **string** (18 connections)
+- **resolveData()** (16 connections) — `src/gui/App.cpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
+- **.falconNvram()** (12 connections) — `src/core/Bus.hpp`
+- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
+- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
+- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
+- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
+- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
+- **romLoadable()** (9 connections) — `src/gui/App.cpp`
+- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
+- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
+- **consumeApplyRequests()** (9 connections) — `src/gui/AppLoop.cpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- *... and 103 more nodes in this community*
 
 ## Relationships
 
-- [Community 452](Community_452.md) (10 shared connections)
-- [Community 447](Community_447.md) (9 shared connections)
-- [Community 136](Community_136.md) (5 shared connections)
-- [Community 62](Community_62.md) (4 shared connections)
-- [Community 290](Community_290.md) (3 shared connections)
-- [Community 650](Community_650.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 438](Community_438.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 136](Community_136.md) (82 shared connections)
+- [Community 10](Community_10.md) (39 shared connections)
+- [Community 447](Community_447.md) (34 shared connections)
+- [Community 550](Community_550.md) (21 shared connections)
+- [Community 62](Community_62.md) (18 shared connections)
+- [Community 1](Community_1.md) (17 shared connections)
+- [Community 157](Community_157.md) (13 shared connections)
+- [Community 452](Community_452.md) (11 shared connections)
+- [Community 496](Community_496.md) (11 shared connections)
+- [Community 373](Community_373.md) (9 shared connections)
+- [Community 96](Community_96.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
 
 ## Source Files
 
@@ -51,11 +52,27 @@
 - `packaging/raspberry/README.md`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Rewind.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/HeatMapHarness.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (84%)
-- INFERRED: 17 (16%)
+- EXTRACTED: 302 (48%)
+- INFERRED: 323 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,36 @@
 # Community 381
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
-- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **main()** (4 connections) — `tools/run_hatari_suite.py`
-- **expected_lines()** (3 connections) — `tools/run_hatari_suite.py`
-- **CompletedProcess** (2 connections)
-- **Path** (2 connections)
-- **serial/ : le programme émet sur son port, l'octet qui sort doit égaler…** (1 connections) — `tools/run_hatari_suite.py`
-- **Le headless a-t-il échoué ? Son code de sortie était ignoré : une capture…** (1 connections) — `tools/run_hatari_suite.py`
+- **Dossiers des releases passées (archive)** (7 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Le JOUR J 0.6.1 — dossier de la release précédente (préparé le 2026-09-01)** (6 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Ce que la 0.6.1 emporte, déjà dans `main`** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Le JOUR J 0.6.2 — dossier préparé le 2026-10-20** (2 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Dossier 0.6.3 — préparé le 2026-11-10** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Dossier 0.6.4 — 2026-11-11** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Dossier 0.6.5 — 2026-11-13** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Dossier 0.7.0 — 2026-11-29** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **✅ Fait le 2026-09-02 — le dernier blocage est soldé** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Le numéro : `0.6.1`** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Les trois pas qu'on saute, dans l'ordre** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **Notes de release, EN ANGLAIS, prêtes à coller** (1 connections) — `docs/archive/RELEASES_PASSEES.md`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_hatari_suite.py`
+- `docs/archive/RELEASES_PASSEES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

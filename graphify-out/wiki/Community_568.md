@@ -1,28 +1,37 @@
 # Community 568
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **HMIDIOUT** (1 connections)
-- **MIDIHDR** (1 connections)
-- **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **h** (1 connections) — `src/audio/MidiOutHost.cpp`
-- **hdr** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **fdc_written_marks_logic.cpp** (15 connections) — `tests/fdc_written_marks_logic.cpp`
+- **testFdcWrittenMarks()** (6 connections) — `tests/fdc_written_marks_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **crc16()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **field()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
+- **vector** (2 connections)
+- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 61](Community_61.md) (2 shared connections)
+- [Community 460](Community_460.md) (6 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.cpp`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

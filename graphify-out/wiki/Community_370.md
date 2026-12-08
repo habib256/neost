@@ -1,6 +1,6 @@
 # Community 370
 
-> 44 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isValidExtFPU()** (6 connections) — `extern/moira/Moira/MoiraExecFPU_cpp.h`
 - **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::createJumpTable1()** (3 connections) — `extern/moira/Moira/MoiraInit_cpp.h`
@@ -29,30 +28,32 @@
 - **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 - **Mode** (3 connections)
 - **.getDasmModel()** (2 connections) — `extern/moira/Moira/Moira.h`
-- *... and 19 more nodes in this community*
+- **.getModel()** (2 connections) — `extern/moira/Moira/Moira.h`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
 - [Community 16](Community_16.md) (12 shared connections)
-- [Community 2](Community_2.md) (11 shared connections)
+- [Community 2](Community_2.md) (9 shared connections)
 - [Community 428](Community_428.md) (5 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 0](Community_0.md) (4 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
+- [Community 112](Community_112.md) (3 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecFPU_cpp.h`
 - `extern/moira/Moira/MoiraInfo_cpp.h`
 - `extern/moira/Moira/MoiraInit_cpp.h`
 - `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 102 (94%)
-- INFERRED: 7 (6%)
+- EXTRACTED: 97 (93%)
+- INFERRED: 7 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

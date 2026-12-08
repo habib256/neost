@@ -1,32 +1,33 @@
 # Community 236
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **DockLayout.cpp** (15 connections) — `src/gui/DockLayout.cpp`
+- **DockLayout.cpp** (17 connections) — `src/gui/DockLayout.cpp`
 - **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
+- **App** (6 connections)
+- **DockLayout.hpp** (5 connections) — `src/gui/DockLayout.hpp`
 - **keepOffStScreen()** (4 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_WriteAll()** (4 connections) — `src/gui/DockLayout.cpp`
-- **ImGuiSettingsHandler** (4 connections)
-- **App** (4 connections)
 - **ImGuiContext** (4 connections)
+- **ImGuiSettingsHandler** (4 connections)
 - **applyDockLayout()** (3 connections) — `src/gui/DockLayout.cpp`
 - **registerWindowSettings()** (3 connections) — `src/gui/DockLayout.cpp`
+- **rememberFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
+- **restoreFrontTabs()** (3 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
-- **DockLayout.hpp** (3 connections) — `src/gui/DockLayout.hpp`
-- **App** (2 connections) — `src/gui/DockLayout.hpp`
-- **DockLayout.hpp** (2 connections) — `src/gui/DockLayout.hpp`
+- **App** (1 connections) — `src/gui/DockLayout.hpp`
 - **ImGuiTextBuffer** (1 connections)
 
 ## Relationships
 
+- [Community 136](Community_136.md) (5 shared connections)
 - [Community 550](Community_550.md) (5 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
 - [Community 177](Community_177.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
 
@@ -37,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 34 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 38 (86%)
+- INFERRED: 6 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

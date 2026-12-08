@@ -1,52 +1,52 @@
 # Community 194
 
-> 25 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **run_os_judges.py** (28 connections) — `tools/run_os_judges.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- **case_mint()** (9 connections) — `tools/run_os_judges.py`
+- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
+- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
+- **rom()** (6 connections) — `tools/run_os_judges.py`
+- **headless()** (5 connections) — `tools/run_os_judges.py`
+- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
+- **launcher()** (5 connections) — `tools/run_os_judges.py`
+- **main()** (5 connections) — `tools/run_os_judges.py`
+- **media()** (5 connections) — `tools/run_os_judges.py`
+- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
+- **make_image()** (4 connections) — `tools/run_os_judges.py`
+- **prg()** (4 connections) — `tools/run_os_judges.py`
+- **words()** (4 connections) — `tools/run_os_judges.py`
+- **mget()** (3 connections) — `tools/run_os_judges.py`
+- **sha256()** (3 connections) — `tools/run_os_judges.py`
+- **run()** (3 connections) — `tools/run_tt_probes.py`
+- **typed()** (2 connections) — `tools/run_os_judges.py`
+- **Mxalloc(16 Kio, ST) ; [Mfree] ; lecture du bloc ; Cconws ; Pterm0.** (1 connections) — `tools/run_os_judges.py`
+- **PRG d'AUTO : Mshrink à 2 Kio, puis Pexec(0, path, args) et Pterm0.** (1 connections) — `tools/run_os_judges.py`
 
 ## Relationships
 
-- [Community 334](Community_334.md) (5 shared connections)
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 20](Community_20.md) (14 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_force_interrupt_logic.cpp`
+- `tools/run_os_judges.py`
+- `tools/run_tt_probes.py`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 75 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

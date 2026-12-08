@@ -3177,7 +3177,10 @@ void appLoop(App& A) {
         ImGui_ImplOpenGL2_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
-        if (!A.kiosk && !A.fullscreen) drawDesktopChrome(A, F);   // plein écran : aucun chrome ImGui
+        if (!A.kiosk && !A.fullscreen) {
+            drawDesktopChrome(A, F);                               // plein écran : aucun chrome ImGui
+            restoreFrontTabs(A);                                   // onglets d'avant le plein écran
+        }
 
         // KIOSK : aucun chrome dessiné, mais on garde le nœud d'ancrage VIVANT
         // (KeepAliveOnly ne soumet rien de visible). Sans ça, un aller-retour

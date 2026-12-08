@@ -118,6 +118,11 @@ void keepOffStScreen(App& A, const char* title) {
 #ifdef IMGUI_HAS_DOCK
     if (!A.dockId || !A.dockBottomId || !(ImGui::GetIO().ConfigFlags & ImGuiConfigFlags_DockingEnable)) return;
     if (ImGui::DockBuilderGetNode(A.dockBottomId)) return;          // le nœud bas existe
+    // Retour du plein écran : les fenêtres n'y sont pas soumises, donc aucune n'est
+    // « déjà affichée » à la première trame du bureau. Sans cette garde, une fenêtre que
+    // l'utilisateur avait rangée en onglet avec l'écran du ST en était ressortie vers un
+    // nouveau nœud bas, et passait devant.
+    if (A.frontTabsFrames > 0) return;
     ImGuiWindow* w = ImGui::FindWindowByName(title);
     if (w && w->WasActive) return;                                  // déjà affichée
     ImGuiDockNode* central = ImGui::DockBuilderGetCentralNode(A.dockId);
@@ -168,4 +173,31 @@ void renderDockSpace(App& A, bool visible) {
 #else
     (void)visible;
 #endif
+}
+
+void rememberFrontTabs(App& A) {
+    A.frontTabs.clear();
+    A.frontTabsFrames = 0;
+    ImGuiContext* g = ImGui::GetCurrentContext();
+    if (!g) return;
+    std::string focused;
+    for (ImGuiWindow* w : g->Windows) {
+        // Onglet visible d'un groupe ancré, dessiné à la dernière trame.
+        if (!(w->Active || w->WasActive) || !w->DockIsActive || !w->DockTabIsVisible) continue;
+        if (g->NavWindow && g->NavWindow->RootWindow == w) focused = w->Name;
+        else A.frontTabs.emplace_back(w->Name);
+    }
+    // La fenêtre qui avait le clavier passe en dernier : c'est elle qui garde le focus.
+    if (!focused.empty()) A.frontTabs.push_back(focused);
+}
+
+void restoreFrontTabs(App& A) {
+    if (A.frontTabsFrames <= 0) return;
+    // Un onglet qui réapparaît dans son groupe y prend le premier plan (ImGui sélectionne
+    // l'onglet ajouté) : la dernière fenêtre soumise passait devant celle qui y était.
+    // La remise est répétée quelques trames, le temps que toutes soient revenues.
+    for (const std::string& name : A.frontTabs)
+        if (ImGuiWindow* w = ImGui::FindWindowByName(name.c_str()); w && w->Active)
+            ImGui::FocusWindow(w);
+    if (--A.frontTabsFrames == 0) A.frontTabs.clear();
 }

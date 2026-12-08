@@ -1,6 +1,6 @@
 # Community 137
 
-> 31 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -20,6 +20,7 @@
 - **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
 - **vector** (5 connections)
 - **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
 - **wr32be()** (4 connections) — `src/io/StxImage.cpp`
 - **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
 - **crc16()** (3 connections) — `src/io/StxImage.cpp`
@@ -28,23 +29,22 @@
 - **Sector** (3 connections)
 - **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
 - **rd16be()** (2 connections) — `src/io/StxImage.cpp`
-- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
-- *... and 6 more nodes in this community*
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 117](Community_117.md) (13 shared connections)
+- [Community 117](Community_117.md) (14 shared connections)
 - [Community 486](Community_486.md) (9 shared connections)
-- [Community 389](Community_389.md) (4 shared connections)
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 - [Community 243](Community_243.md) (2 shared connections)
-- [Community 650](Community_650.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
 - [Community 438](Community_438.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 - [Community 39](Community_39.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 89 (77%)
-- INFERRED: 26 (23%)
+- EXTRACTED: 90 (76%)
+- INFERRED: 28 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

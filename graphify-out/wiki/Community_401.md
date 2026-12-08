@@ -1,35 +1,37 @@
 # Community 401
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.start()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **.due()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **live** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
-- **sound** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
+- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 402](Community_402.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/scc_channel_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 25 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

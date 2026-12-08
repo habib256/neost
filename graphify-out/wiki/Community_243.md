@@ -1,15 +1,10 @@
 # Community 243
 
-> 20 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **SaveSector** (17 connections) — `src/io/StxImage.hpp`
-- **vector** (6 connections)
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
 - **bitPos** (1 connections) — `src/io/StxImage.hpp`
 - **data** (1 connections) — `src/io/StxImage.hpp`
 - **dataMark** (1 connections) — `src/io/StxImage.hpp`
@@ -21,19 +16,14 @@
 - **side** (1 connections) — `src/io/StxImage.hpp`
 - **track** (1 connections) — `src/io/StxImage.hpp`
 - **used** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 117](Community_117.md) (4 shared connections)
 - [Community 137](Community_137.md) (2 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 486](Community_486.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
 - [Community 152](Community_152.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

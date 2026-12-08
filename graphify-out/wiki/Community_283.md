@@ -1,51 +1,48 @@
 # Community 283
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
-- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
-- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
-- **charconv** (6 connections)
-- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
-- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
-- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
-- **FalconNvram::batteryImage()** (3 connections) — `src/io/FalconNvram.cpp`
-- **FalconNvram::factoryImage()** (3 connections) — `src/io/FalconNvram.cpp`
-- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
-- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.encode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.setBootVideoMode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **FalconNvram::reset()** (2 connections) — `src/io/FalconNvram.cpp`
-- **array** (1 connections)
-- **string** (1 connections)
+- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
+- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
+- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
+- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
+- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
+- **ILookInStreamPtr** (6 connections)
+- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
+- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
+- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
+- **7z.h** (4 connections) — `extern/lzma/7z.h`
+- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
+- **CSzFolder** (2 connections)
+- **UInt32** (2 connections)
+- **CSzCoderInfo** (1 connections)
+- **CSzAr** (1 connections)
+- **IByteInPtr** (1 connections)
 
 ## Relationships
 
-- [Community 116](Community_116.md) (11 shared connections)
-- [Community 248](Community_248.md) (9 shared connections)
-- [Community 613](Community_613.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 625](Community_625.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 349](Community_349.md) (17 shared connections)
+- [Community 538](Community_538.md) (8 shared connections)
+- [Community 223](Community_223.md) (5 shared connections)
+- [Community 305](Community_305.md) (4 shared connections)
+- [Community 285](Community_285.md) (3 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 159](Community_159.md) (2 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconNvram.cpp`
-- `src/io/FalconNvram.hpp`
+- `extern/lzma/7z.h`
+- `extern/lzma/7zDec.c`
+- `extern/lzma/7zTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 65 (94%)
+- INFERRED: 4 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---
