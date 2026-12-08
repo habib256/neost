@@ -1,38 +1,46 @@
 # Community 327
 
-> 11 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
-- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
+- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
+- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
+- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
+- **size_t** (2 connections)
 
 ## Relationships
 
-- [Community 553](Community_553.md) (7 shared connections)
-- [Community 596](Community_596.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
+- [Community 136](Community_136.md) (14 shared connections)
+- [Community 7](Community_7.md) (14 shared connections)
+- [Community 168](Community_168.md) (8 shared connections)
+- [Community 213](Community_213.md) (2 shared connections)
+- [Community 409](Community_409.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 197](Community_197.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_deleted_track_logic.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 45 (65%)
+- INFERRED: 24 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

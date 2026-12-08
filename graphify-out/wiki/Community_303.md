@@ -1,46 +1,48 @@
 # Community 303
 
-> 11 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **vector** (6 connections)
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
+- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
+- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
+- **charconv** (6 connections)
+- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
+- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
+- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
+- **FalconNvram::factoryImage()** (3 connections) — `src/io/FalconNvram.cpp`
+- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
+- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
+- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.encode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.setBootVideoMode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **FalconNvram::reset()** (2 connections) — `src/io/FalconNvram.cpp`
+- **array** (1 connections)
 
 ## Relationships
 
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 184](Community_184.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
+- [Community 165](Community_165.md) (11 shared connections)
+- [Community 353](Community_353.md) (9 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 442](Community_442.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
+- [Community 294](Community_294.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
+- `src/io/FalconNvram.cpp`
+- `src/io/FalconNvram.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (61%)
-- INFERRED: 12 (39%)
+- EXTRACTED: 52 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

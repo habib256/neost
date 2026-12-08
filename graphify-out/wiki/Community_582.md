@@ -1,33 +1,27 @@
 # Community 582
 
-> 9 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 596](Community_596.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_ack_priority_logic.cpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

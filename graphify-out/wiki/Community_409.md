@@ -1,39 +1,40 @@
 # Community 409
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.audioFrame()** (6 connections) — `src/io/CdRom.hpp`
-- **.serializeIdentity()** (6 connections) — `src/io/CdRom.hpp`
-- **.isOpen()** (6 connections) — `src/io/CdImage.hpp`
-- **.mediumPresent()** (6 connections) — `src/io/CdRom.hpp`
-- **CdRom::imageFingerprint()** (5 connections) — `src/io/CdRom.cpp`
-- **.totalBytes()** (3 connections) — `src/io/CdImage.hpp`
-- **volumeGain()** (2 connections) — `src/io/CdRom.cpp`
-- **StateArchive** (2 connections)
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
+- **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
+- **.addOcfDelay()** (3 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 115](Community_115.md) (6 shared connections)
-- [Community 53](Community_53.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 131](Community_131.md) (3 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
+- [Community 7](Community_7.md) (9 shared connections)
+- [Community 136](Community_136.md) (8 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 168](Community_168.md) (4 shared connections)
+- [Community 359](Community_359.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.hpp`
-- `src/io/CdRom.cpp`
-- `src/io/CdRom.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (48%)
-- INFERRED: 15 (52%)
+- EXTRACTED: 25 (57%)
+- INFERRED: 19 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

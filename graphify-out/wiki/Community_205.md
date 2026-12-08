@@ -1,45 +1,47 @@
 # Community 205
 
-> 20 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **midi_simplify.py** (13 connections) — `tools/midi_simplify.py`
-- **build()** (7 connections) — `tools/midi_simplify.py`
-- **build_per_channel()** (7 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (7 connections) — `tools/midi_simplify.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **parse()** (6 connections) — `tools/midi_simplify.py`
-- **clamp_tempo()** (4 connections) — `tools/midi_simplify.py`
-- **wr_vlq()** (4 connections) — `tools/midi_simplify.py`
-- **short_name()** (3 connections) — `tools/midi_simplify.py`
-- **mtrk()** (2 connections) — `tools/midi_simplify.py`
-- **is_off()** (2 connections) — `tools/midi_simplify.py`
-- **rank()** (2 connections) — `tools/midi_simplify.py`
-- **rd_vlq()** (2 connections) — `tools/midi_simplify.py`
-- **is_on()** (1 connections) — `tools/midi_simplify.py`
-- **Rend le flux de notes « monophonique par hauteur », comme le jouait un…** (1 connections) — `tools/midi_simplify.py`
-- **Ramène tout tempo > MAX_BPM dans la plage du séquenceur en doublant les durées.…** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 0, division `ppqn`, statut courant, une seule piste.** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 1, une piste PAR CANAL MIDI (+ une piste de tempo). Pourquoi cette…** (1 connections) — `tools/midi_simplify.py`
-- **Nom 8.3 majuscule, unique — le GEMDOS ne montre rien d'autre. Un « préfixe…** (1 connections) — `tools/midi_simplify.py`
-- **(division, [(temps_absolu, ordre, octets_de_l_événement)]) — SysEx exclus.** (1 connections) — `tools/midi_simplify.py`
+- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 299](Community_299.md) (2 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/midi_simplify.py`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 31 (84%)
+- INFERRED: 6 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

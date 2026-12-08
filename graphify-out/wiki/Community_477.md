@@ -1,31 +1,33 @@
 # Community 477
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **DebugWindows.hpp** (11 connections) — `src/gui/DebugWindows.hpp`
-- **DebugWindows.hpp** (7 connections) — `src/gui/DebugWindows.hpp`
-- **App** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
-- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
+- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (1 connections)
+- **Sector** (1 connections)
 
 ## Relationships
 
-- [Community 550](Community_550.md) (3 shared connections)
 - [Community 442](Community_442.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 184](Community_184.md) (1 shared connections)
+- [Community 436](Community_436.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.hpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

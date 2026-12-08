@@ -4,62 +4,48 @@
 
 ## Key Concepts
 
-- **.videl()** (22 connections) — `src/core/Bus.hpp`
-- **Machine::onHbl()** (21 connections) — `src/core/Machine.cpp`
-- **.runTo()** (11 connections) — `src/core/Crossbar.hpp`
-- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
-- **.lineStartAt_()** (8 connections) — `src/core/Machine.hpp`
-- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
-- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
-- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **.videlGrid()** (7 connections) — `src/core/Shifter.hpp`
-- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
-- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
-- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
-- **.rdVidel()** (3 connections) — `src/core/Bus.hpp`
-- **.wrVidel()** (3 connections) — `src/core/Bus.hpp`
-- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
-- **Videl** (3 connections)
-- **.falconMonitorType()** (2 connections) — `src/core/Bus.hpp`
-- **.falconMonitorType()** (2 connections) — `src/core/Bus.hpp`
-- **.retimeVidelLine_()** (2 connections) — `src/core/Machine.hpp`
-- **.run()** (2 connections) — `tests/crossbar_logic.cpp`
-- **Videl** (2 connections)
+- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (12 shared connections)
-- [Community 13](Community_13.md) (11 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 70](Community_70.md) (6 shared connections)
-- [Community 155](Community_155.md) (5 shared connections)
-- [Community 138](Community_138.md) (5 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
+- [Community 88](Community_88.md) (5 shared connections)
+- [Community 627](Community_627.md) (5 shared connections)
+- [Community 135](Community_135.md) (3 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
-- `tests/crossbar_logic.cpp`
+- `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (50%)
-- INFERRED: 65 (50%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

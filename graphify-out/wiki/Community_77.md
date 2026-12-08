@@ -6,7 +6,7 @@
 
 - **Dsp56001.cpp** (102 connections) — `src/io/Dsp56001.cpp`
 - **.dsp_set_interrupt()** (21 connections) — `src/io/Dsp56001Core.hpp`
-- **DspSsiLink** (9 connections) — `src/io/Dsp56001.hpp`
+- **DspSsiLink** (8 connections) — `src/io/Dsp56001.hpp`
 - **Dsp56001::Core::dsp_reset()** (8 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::hardwareReset()** (8 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::ssiIntRun()** (8 connections) — `src/io/Dsp56001.cpp`
@@ -34,17 +34,17 @@
 ## Relationships
 
 - [Community 31](Community_31.md) (85 shared connections)
+- [Community 32](Community_32.md) (9 shared connections)
+- [Community 289](Community_289.md) (9 shared connections)
 - [Community 33](Community_33.md) (8 shared connections)
-- [Community 163](Community_163.md) (8 shared connections)
-- [Community 289](Community_289.md) (6 shared connections)
+- [Community 163](Community_163.md) (7 shared connections)
 - [Community 119](Community_119.md) (6 shared connections)
-- [Community 353](Community_353.md) (5 shared connections)
 - [Community 386](Community_386.md) (4 shared connections)
 - [Community 542](Community_542.md) (4 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 - [Community 442](Community_442.md) (2 shared connections)
 - [Community 553](Community_553.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 292 (98%)
+- EXTRACTED: 291 (98%)
 - INFERRED: 7 (2%)
 - AMBIGUOUS: 0 (0%)
 

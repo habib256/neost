@@ -1,12 +1,11 @@
 # Community 137
 
-> 25 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **.geometryFor()** (13 connections) — `src/core/Shifter.hpp`
+- **.geometryFor()** (12 connections) — `src/core/Shifter.hpp`
 - **.resizeFor()** (10 connections) — `src/core/Shifter.hpp`
-- **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
 - **FrameGeometry** (7 connections) — `src/core/Shifter.hpp`
 - **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
 - **Mode** (5 connections) — `src/core/Shifter.hpp`
@@ -14,7 +13,6 @@
 - **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
 - **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
 - **.lineBorder336()** (2 connections) — `src/core/Shifter.hpp`
-- **Geometry** (2 connections)
 - **Mode** (2 connections)
 - **Geometry** (2 connections)
 - **array** (1 connections)
@@ -32,15 +30,13 @@
 
 ## Relationships
 
-- [Community 5](Community_5.md) (11 shared connections)
+- [Community 5](Community_5.md) (9 shared connections)
 - [Community 542](Community_542.md) (6 shared connections)
-- [Community 138](Community_138.md) (4 shared connections)
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
+- [Community 70](Community_70.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
 - [Community 155](Community_155.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 44 (90%)
+- INFERRED: 5 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

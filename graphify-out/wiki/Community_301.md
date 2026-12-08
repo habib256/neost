@@ -1,37 +1,42 @@
 # Community 301
 
-> 12 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **HLine** (21 connections) — `src/core/Videl.hpp`
+- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
+- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
+- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cpp** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **half** (1 connections) — `src/core/Videl.hpp`
+- **hbb** (1 connections) — `src/core/Videl.hpp`
+- **hbe** (1 connections) — `src/core/Videl.hpp`
+- **len** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **uc** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 596](Community_596.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 162](Community_162.md) (6 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_control_logic.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 24 (77%)
+- INFERRED: 7 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

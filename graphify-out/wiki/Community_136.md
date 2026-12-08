@@ -1,51 +1,62 @@
 # Community 136
 
-> 27 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **Track** (21 connections) — `src/io/CdImage.hpp`
-- **Session** (6 connections) — `src/io/CdImage.hpp`
-- **Mode** (5 connections) — `src/io/CdImage.hpp`
-- **.sessions()** (5 connections) — `src/io/CdImage.hpp`
-- **vector** (4 connections)
-- **.rawStored()** (3 connections) — `src/io/CdImage.hpp`
-- **Audio** (1 connections) — `src/io/CdImage.hpp`
-- **Mode1** (1 connections) — `src/io/CdImage.hpp`
-- **Mode2** (1 connections) — `src/io/CdImage.hpp`
-- **firstTrack** (1 connections) — `src/io/CdImage.hpp`
-- **lastTrack** (1 connections) — `src/io/CdImage.hpp`
-- **leadOut** (1 connections) — `src/io/CdImage.hpp`
-- **number** (1 connections) — `src/io/CdImage.hpp`
-- **bigEndianAudio** (1 connections) — `src/io/CdImage.hpp`
-- **control** (1 connections) — `src/io/CdImage.hpp`
-- **end** (1 connections) — `src/io/CdImage.hpp`
-- **fileLba** (1 connections) — `src/io/CdImage.hpp`
-- **fileOffset** (1 connections) — `src/io/CdImage.hpp`
-- **fileSectors** (1 connections) — `src/io/CdImage.hpp`
-- **indexes** (1 connections) — `src/io/CdImage.hpp`
-- **isrc** (1 connections) — `src/io/CdImage.hpp`
-- **mode** (1 connections) — `src/io/CdImage.hpp`
-- **number** (1 connections) — `src/io/CdImage.hpp`
-- **region** (1 connections) — `src/io/CdImage.hpp`
-- **sectorSize** (1 connections) — `src/io/CdImage.hpp`
-- *... and 2 more nodes in this community*
+- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
+- **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **.updateClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **Ikbd::Ikbd()** (3 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::armCommonBootForTest()** (3 connections) — `src/io/Ikbd.cpp`
+- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
+- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
+- **.dispatchCommand()** (2 connections) — `src/io/Ikbd.hpp`
+- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 131](Community_131.md) (6 shared connections)
-- [Community 115](Community_115.md) (4 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
+- [Community 7](Community_7.md) (26 shared connections)
+- [Community 168](Community_168.md) (23 shared connections)
+- [Community 327](Community_327.md) (14 shared connections)
+- [Community 409](Community_409.md) (8 shared connections)
+- [Community 359](Community_359.md) (7 shared connections)
+- [Community 542](Community_542.md) (4 shared connections)
+- [Community 553](Community_553.md) (4 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 243](Community_243.md) (3 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 213](Community_213.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 138 (85%)
+- INFERRED: 24 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -22,12 +22,11 @@
 
 ## Relationships
 
-- [Community 553](Community_553.md) (7 shared connections)
+- [Community 442](Community_442.md) (7 shared connections)
+- [Community 553](Community_553.md) (3 shared connections)
 - [Community 169](Community_169.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
 
 ## Source Files
 

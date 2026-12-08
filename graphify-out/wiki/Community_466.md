@@ -1,29 +1,33 @@
 # Community 466
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
-- **day** (1 connections) — `src/io/UltraSatan.hpp`
-- **hour** (1 connections) — `src/io/UltraSatan.hpp`
-- **min** (1 connections) — `src/io/UltraSatan.hpp`
-- **month** (1 connections) — `src/io/UltraSatan.hpp`
-- **sec** (1 connections) — `src/io/UltraSatan.hpp`
-- **year** (1 connections) — `src/io/UltraSatan.hpp`
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
+- **ABS** (1 connections) — `src/io/Ikbd.hpp`
+- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
+- **OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **REL** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 29](Community_29.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 168](Community_168.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UltraSatan.hpp`
+- `CHANGELOG.md`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (70%)
+- INFERRED: 3 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

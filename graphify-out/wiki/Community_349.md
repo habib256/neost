@@ -5,7 +5,6 @@
 ## Key Concepts
 
 - **Byte** (36 connections) — `extern/lzma/7zTypes.h`
-- **ISzAllocPtr** (33 connections) — `extern/lzma/7zTypes.h`
 - **SizeT** (19 connections) — `extern/lzma/7zTypes.h`
 - **LzmaDec.c** (19 connections) — `extern/lzma/LzmaDec.c`
 - **Lzma2Dec.c** (14 connections) — `extern/lzma/Lzma2Dec.c`
@@ -29,23 +28,24 @@
 - **Lzma2Dec_Init()** (5 connections) — `extern/lzma/Lzma2Dec.c`
 - **Lzma2Dec_UpdateState()** (5 connections) — `extern/lzma/Lzma2Dec.c`
 - **LzmaDec_UpdateWithUncompressed()** (5 connections) — `extern/lzma/Lzma2Dec.c`
+- **LZMA_DECODE_REAL()** (5 connections) — `extern/lzma/LzmaDec.c`
 - *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 223](Community_223.md) (20 shared connections)
-- [Community 538](Community_538.md) (18 shared connections)
-- [Community 285](Community_285.md) (13 shared connections)
+- [Community 223](Community_223.md) (17 shared connections)
+- [Community 538](Community_538.md) (17 shared connections)
+- [Community 285](Community_285.md) (15 shared connections)
 - [Community 159](Community_159.md) (5 shared connections)
-- [Community 305](Community_305.md) (5 shared connections)
-- [Community 531](Community_531.md) (5 shared connections)
-- [Community 399](Community_399.md) (2 shared connections)
+- [Community 305](Community_305.md) (2 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
 - [Community 263](Community_263.md) (1 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
+- [Community 531](Community_531.md) (1 shared connections)
 
 ## Source Files
 
+- `extern/lzma/7zArcIn.c`
 - `extern/lzma/7zDec.c`
 - `extern/lzma/7zTypes.h`
 - `extern/lzma/Bra.c`
@@ -57,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 206 (95%)
+- EXTRACTED: 185 (95%)
 - INFERRED: 10 (5%)
 - AMBIGUOUS: 0 (0%)
 

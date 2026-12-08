@@ -1,62 +1,60 @@
 # Community 69
 
-> 41 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **MoiraALU_cpp.h** (42 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **i64** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **NBIT()** (18 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **ZERO()** (16 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **CLIP()** (15 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **READ()** (11 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::shift()** (8 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::execBitFieldEa()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::addsub()** (6 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::execMoveDisp()** (6 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::bitfield()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::cmp()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulls()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mullu()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::bcd()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divlu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divs()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::divu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::logic()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- *... and 16 more nodes in this community*
+- **Core** (42 connections) — `tools/libretro_frontend.py`
+- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
+- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
+- **sandbox()** (12 connections) — `tools/run_libretro.py`
+- **.load()** (11 connections) — `tools/libretro_frontend.py`
+- **.run()** (11 connections) — `tools/libretro_frontend.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
+- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
+- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
+- **.close()** (7 connections) — `tools/libretro_frontend.py`
+- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
+- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
+- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
+- **child()** (6 connections) — `tools/libretro_fuzz.py`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **.ram()** (4 connections) — `tools/libretro_frontend.py`
+- **.key()** (3 connections) — `tools/libretro_frontend.py`
+- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
+- **.tap()** (3 connections) — `tools/libretro_frontend.py`
+- **.touch()** (3 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **classify()** (2 connections) — `tools/libretro_corpus.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (27 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
-- [Community 4](Community_4.md) (9 shared connections)
-- [Community 98](Community_98.md) (8 shared connections)
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 228](Community_228.md) (6 shared connections)
-- [Community 97](Community_97.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 370](Community_370.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 139](Community_139.md) (3 shared connections)
-- [Community 134](Community_134.md) (2 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 226](Community_226.md) (7 shared connections)
+- [Community 23](Community_23.md) (7 shared connections)
+- [Community 76](Community_76.md) (6 shared connections)
+- [Community 80](Community_80.md) (6 shared connections)
+- [Community 158](Community_158.md) (5 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_fuzz.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 147 (85%)
-- INFERRED: 26 (15%)
+- EXTRACTED: 97 (67%)
+- INFERRED: 47 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

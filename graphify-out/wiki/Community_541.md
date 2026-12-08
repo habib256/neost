@@ -1,26 +1,27 @@
 # Community 541
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
-- **.Fresh()** (2 connections) — `tests/dsp56001_logic.cpp`
-- **d** (1 connections) — `tests/dsp56001_logic.cpp`
+- **Source** (6 connections) — `src/core/Crossbar.hpp`
+- **Adc** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
+- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/dsp56001_logic.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

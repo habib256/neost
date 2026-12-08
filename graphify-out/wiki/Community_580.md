@@ -1,11 +1,10 @@
 # Community 580
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
 - **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
-- **.advance()** (3 connections) — `tests/mfp_pulse_logic.cpp`
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
@@ -15,8 +14,9 @@
 
 ## Relationships
 
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
@@ -24,8 +24,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

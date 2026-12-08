@@ -1,20 +1,21 @@
 # Community 631
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **retro_vr_frame_state** (3 connections) — `src/libretro/libretro.h`
-- **eyes** (1 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
+- **OskHost** (2 connections) — `src/libretro/Osk.hpp`
+- **oskSetHost()** (2 connections) — `src/libretro/Osk.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 586](Community_586.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/libretro/Osk.cpp`
+- `src/libretro/Osk.hpp`
 
 ## Audit Trail
 

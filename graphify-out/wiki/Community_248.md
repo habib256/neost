@@ -1,39 +1,41 @@
 # Community 248
 
-> 12 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **ModemPort** (17 connections) — `src/net/HayesModem.hpp`
-- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
-- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (3 connections) — `src/net/HayesModem.hpp`
-- **unique_ptr** (3 connections)
-- **Mfp** (2 connections)
-- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
-- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
-- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
-- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
+- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
+- **array** (2 connections)
+- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
+- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
+- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
+- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
+- **icr** (1 connections) — `src/io/Ncr5380.hpp`
+- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
+- **input** (1 connections) — `src/io/Ncr5380.hpp`
+- **irq** (1 connections) — `src/io/Ncr5380.hpp`
+- **mode** (1 connections) — `src/io/Ncr5380.hpp`
+- **offset** (1 connections) — `src/io/Ncr5380.hpp`
+- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
+- **output** (1 connections) — `src/io/Ncr5380.hpp`
+- **phase** (1 connections) — `src/io/Ncr5380.hpp`
+- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
+- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
+- **target** (1 connections) — `src/io/Ncr5380.hpp`
+- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (4 shared connections)
-- [Community 242](Community_242.md) (3 shared connections)
-- [Community 442](Community_442.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

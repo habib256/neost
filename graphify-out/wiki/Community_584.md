@@ -1,6 +1,6 @@
 # Community 584
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **Window** (5 connections) — `src/libretro/Osk.hpp`
 - **size_t** (2 connections)
 - **string** (2 connections)
+- **optional** (1 connections)
 - **vector** (1 connections)
 - **available** (1 connections) — `src/libretro/Osk.hpp`
 - **drive** (1 connections) — `src/libretro/Osk.hpp`
@@ -28,12 +29,11 @@
 - **save** (1 connections) — `src/libretro/Osk.hpp`
 - **count** (1 connections) — `src/libretro/Osk.hpp`
 - **mean** (1 connections) — `src/libretro/Osk.hpp`
-- **peak** (1 connections) — `src/libretro/Osk.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 442](Community_442.md) (3 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
 
 ## Source Files
 

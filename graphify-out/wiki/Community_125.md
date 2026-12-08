@@ -1,50 +1,58 @@
 # Community 125
 
-> 25 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_live_media_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_live_media_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_live_media_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **live** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
+- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
+- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
+- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
+- **A42 soldé : l'élection de l'IRQ MFP voit enfin tout le lot de dispatch (2026-09-03)** (2 connections) — `CHANGELOG.md`
+- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
+- **array** (1 connections)
+- **armed_** (1 connections) — `src/core/Scheduler.hpp`
+- **cb_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchDepth_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchEnd_** (1 connections) — `src/core/Scheduler.hpp`
+- **due_** (1 connections) — `src/core/Scheduler.hpp`
+- **FALCON_SOURCE_END** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 627](Community_627.md) (6 shared connections)
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 627](Community_627.md) (13 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 243](Community_243.md) (5 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 442](Community_442.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_live_media_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 71 (91%)
+- INFERRED: 7 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

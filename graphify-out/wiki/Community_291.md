@@ -1,64 +1,43 @@
 # Community 291
 
-> 26 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.pressButton()** (7 connections) — `src/io/PortDevices.hpp`
-- **.onVbl()** (6 connections) — `src/io/PortDevices.hpp`
-- **.setMonitorButton()** (6 connections) — `src/io/Mfp.hpp`
-- **.setRs232Ri()** (6 connections) — `src/io/Mfp.hpp`
-- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
-- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
-- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
-- **.onPortA()** (4 connections) — `src/io/PortDevices.hpp`
-- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
-- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **.serialBaud()** (3 connections) — `src/io/Mfp.hpp`
-- **Mfp** (3 connections)
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
-- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
-- **size_t** (2 connections)
-- **Mfp** (1 connections)
-- *... and 1 more nodes in this community*
+- **import_atari_legend.py** (16 connections) — `tools/import_atari_legend.py`
+- **import_demozoo.py** (10 connections) — `tools/import_demozoo.py`
+- **main()** (7 connections) — `tools/import_atari_legend.py`
+- **csv** (7 connections)
+- **gzip** (6 connections)
+- **make_catalogue()** (5 connections) — `tools/import_atari_legend.py`
+- **read_export()** (5 connections) — `tools/import_atari_legend.py`
+- **recognise()** (4 connections) — `tools/import_atari_legend.py`
+- **main()** (4 connections) — `tools/import_demozoo.py`
+- **read_export()** (4 connections) — `tools/import_demozoo.py`
+- **game_label()** (3 connections) — `tools/import_atari_legend.py`
+- **label()** (3 connections) — `tools/import_atari_legend.py`
+- **decode()** (3 connections) — `tools/import_demozoo.py`
+- **add()** (1 connections) — `tools/import_atari_legend.py`
+- **Reconnaît les disquettes locales dans un export public Atari Legend (CC BY-NC-…** (1 connections) — `tools/import_atari_legend.py`
+- **Extrait le catalogue ST/E de l'export PostgreSQL public de Demozoo.** (1 connections) — `tools/import_demozoo.py`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (14 shared connections)
-- [Community 93](Community_93.md) (9 shared connections)
-- [Community 627](Community_627.md) (8 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 20](Community_20.md) (12 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 446](Community_446.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 299](Community_299.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/PortDevices.hpp`
-- `src/net/HayesModem.cpp`
-- `tests/mfp_gpip_composite_logic.cpp`
+- `tools/import_atari_legend.py`
+- `tools/import_demozoo.py`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (55%)
-- INFERRED: 37 (45%)
+- EXTRACTED: 51 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

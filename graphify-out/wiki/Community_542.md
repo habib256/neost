@@ -1,74 +1,77 @@
 # Community 542
 
-> 58 nodes
+> 80 nodes
 
 ## Key Concepts
 
-- **cstring** (99 connections)
 - **cstdlib** (67 connections)
+- **Log.hpp** (53 connections) — `src/util/Log.hpp`
+- **Moira.cpp** (51 connections) — `extern/moira/Moira/Moira.cpp`
 - **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
 - **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
-- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
-- **Shifter.hpp** (22 connections) — `src/core/Shifter.hpp`
-- **StScreenView.cpp** (13 connections) — `src/gui/StScreenView.cpp`
-- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
-- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
+- **Unknowns.hpp** (23 connections) — `src/util/Unknowns.hpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **Moira.h** (17 connections) — `extern/moira/Moira/Moira.h`
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
-- **cpu_glue_logic.cpp** (10 connections) — `tests/cpu_glue_logic.cpp`
-- **moira_bare_bench.cpp** (9 connections) — `tools/moira_bare_bench.cpp`
+- **BitmapView.hpp** (10 connections) — `src/core/BitmapView.hpp`
+- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
 - **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
-- **Framing.hpp** (9 connections) — `src/core/Framing.hpp`
-- **glue_bare_bench.cpp** (8 connections) — `tools/glue_bare_bench.cpp`
+- **cstdarg** (9 connections)
 - **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **Framing.cpp** (6 connections) — `src/core/Framing.cpp`
-- **Dsp56001Disasm.cpp** (6 connections) — `src/io/Dsp56001Disasm.cpp`
+- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **MoiraConfig.h** (7 connections) — `extern/moira/Moira/MoiraConfig.h`
+- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
+- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
+- **** (5 connections) — `src/core/YM2149.cpp`
 - **registry()** (5 connections) — `src/util/Unknowns.hpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
-- *... and 33 more nodes in this community*
+- **MoiraMacros.h** (5 connections) — `extern/moira/Moira/MoiraMacros.h`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (41 shared connections)
-- [Community 442](Community_442.md) (24 shared connections)
-- [Community 550](Community_550.md) (21 shared connections)
-- [Community 293](Community_293.md) (20 shared connections)
-- [Community 138](Community_138.md) (17 shared connections)
+- [Community 550](Community_550.md) (36 shared connections)
+- [Community 553](Community_553.md) (33 shared connections)
+- [Community 442](Community_442.md) (28 shared connections)
+- [Community 16](Community_16.md) (19 shared connections)
+- [Community 28](Community_28.md) (17 shared connections)
+- [Community 70](Community_70.md) (14 shared connections)
+- [Community 289](Community_289.md) (13 shared connections)
 - [Community 5](Community_5.md) (12 shared connections)
-- [Community 70](Community_70.md) (12 shared connections)
-- [Community 116](Community_116.md) (8 shared connections)
-- [Community 8](Community_8.md) (7 shared connections)
-- [Community 137](Community_137.md) (6 shared connections)
-- [Community 396](Community_396.md) (6 shared connections)
-- [Community 155](Community_155.md) (5 shared connections)
+- [Community 138](Community_138.md) (12 shared connections)
+- [Community 116](Community_116.md) (11 shared connections)
+- [Community 284](Community_284.md) (9 shared connections)
+- [Community 370](Community_370.md) (8 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.cpp`
-- `src/core/Framing.hpp`
+- `extern/moira/Moira/Moira.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraConfig.h`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
+- `extern/moira/Moira/MoiraMacros.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `src/core/BitmapView.hpp`
 - `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
 - `src/core/ShifterInternal.hpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 - `src/core/VideoGlue.hpp`
-- `src/gui/StScreenView.cpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Disasm.cpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
 - `src/util/Unknowns.hpp`
-- `tests/cpu_glue_logic.cpp`
-- `tools/glue_bare_bench.cpp`
-- `tools/moira_bare_bench.cpp`
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 429 (99%)
+- EXTRACTED: 487 (99%)
 - INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
