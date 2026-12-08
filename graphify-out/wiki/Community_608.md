@@ -1,25 +1,31 @@
 # Community 608
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **vector** (1 connections)
+- **path** (1 connections)
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

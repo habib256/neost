@@ -1,28 +1,62 @@
 # Community 42
 
-> 6 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
+- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
+- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
+- **lines()** (5 connections) — `tools/make_doublerez_test.py`
+- **relative()** (4 connections) — `tools/make_doublerez_test.py`
+- **w()** (4 connections) — `tools/make_doublerez_test.py`
+- **w()** (4 connections) — `tools/make_overscan_lr.py`
+- **w()** (4 connections) — `tools/make_poll_entry_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **delay()** (3 connections) — `tools/make_doublerez_test.py`
+- **label()** (3 connections) — `tools/make_doublerez_test.py`
+- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
+- **w()** (3 connections) — `tools/make_freqswitch_test.py`
+- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
+- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
+- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_spec512_test.py`
+- **w()** (3 connections) — `tools/make_spec512_test.py`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 3](Community_3.md) (48 shared connections)
+- [Community 70](Community_70.md) (11 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 108](Community_108.md) (4 shared connections)
+- [Community 645](Community_645.md) (4 shared connections)
+- [Community 657](Community_657.md) (3 shared connections)
+- [Community 674](Community_674.md) (2 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 679](Community_679.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `tools/make_doublerez_test.py`
+- `tools/make_freqswitch_test.py`
+- `tools/make_overscan_lr.py`
+- `tools/make_poll_entry_test.py`
+- `tools/make_respulse_test.py`
+- `tools/make_spec512_test.py`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 83 (53%)
+- INFERRED: 74 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

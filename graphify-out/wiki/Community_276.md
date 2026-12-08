@@ -1,49 +1,44 @@
 # Community 276
 
-> 22 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
+- **main()** (8 connections) — `tools/run_glue_sweep.py`
+- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
+- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
+- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
+- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
+- **one()** (4 connections) — `tools/run_glue_sweep.py`
+- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
+- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
+- **compare()** (2 connections) — `tools/run_glue_sweep.py`
+- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
+- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
+- **Path** (1 connections)
+- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
+- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
+- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
 
 ## Relationships
 
-- [Community 228](Community_228.md) (3 shared connections)
-- [Community 334](Community_334.md) (3 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 20](Community_20.md) (8 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `tools/probe_vroom_intro_glue.py`
+- `tools/run_glue_sweep.py`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,54 +1,51 @@
 # Community 176
 
-> 32 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **ColumnImage** (21 connections) — `src/core/HeatMapView.hpp`
-- **HeatCell** (10 connections) — `src/core/HeatMapView.hpp`
-- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
-- **testPalette()** (7 connections) — `tests/heatmapview_logic.cpp`
-- **glowImage()** (6 connections) — `src/core/HeatMapView.cpp`
-- **glowColor()** (5 connections) — `src/core/HeatMapView.cpp`
-- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
-- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
-- **palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
-- **Rgb** (1 connections)
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
-- **h** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
-- **px** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- **y0** (1 connections) — `src/core/HeatMapView.hpp`
-- **y1** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 7 more nodes in this community*
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Mode** (1 connections)
 
 ## Relationships
 
-- [Community 82](Community_82.md) (13 shared connections)
-- [Community 141](Community_141.md) (6 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
+- [Community 2](Community_2.md) (19 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 42 (79%)
+- INFERRED: 11 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

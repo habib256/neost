@@ -1,35 +1,37 @@
 # Community 542
 
-> 5 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
-- **.fifoRefill()** (3 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
-- **Le fetch du son DMA se mesure enfin — et c'est l'oracle qui ne se reproduit pas (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.startNewFrame()** (2 connections) — `src/core/DmaSound.hpp`
+- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
+- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
+- [Community 460](Community_460.md) (6 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/DmaSound.hpp`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (28%)
-- INFERRED: 13 (72%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

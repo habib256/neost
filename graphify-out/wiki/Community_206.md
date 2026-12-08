@@ -1,12 +1,11 @@
 # Community 206
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **UsbDevice.cpp** (23 connections) — `src/io/UsbDevice.cpp`
 - **.bulk()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
 - **.report()** (5 connections) — `src/io/UsbDevice.hpp`
 - **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
 - **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
@@ -30,14 +29,11 @@
 
 ## Relationships
 
-- [Community 22](Community_22.md) (12 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
+- [Community 22](Community_22.md) (11 shared connections)
+- [Community 157](Community_157.md) (3 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
@@ -47,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (91%)
+- EXTRACTED: 48 (91%)
 - INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 

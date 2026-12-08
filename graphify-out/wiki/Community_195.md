@@ -6,10 +6,10 @@
 
 - **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 - **vector** (1 connections)
 - **Scc** (1 connections)
 - **Scheduler** (1 connections)
@@ -21,10 +21,9 @@
 
 ## Relationships
 
+- [Community 402](Community_402.md) (5 shared connections)
 - [Community 460](Community_460.md) (3 shared connections)
-- [Community 562](Community_562.md) (3 shared connections)
 - [Community 653](Community_653.md) (3 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
 
 ## Source Files
 
@@ -32,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (85%)
-- INFERRED: 4 (15%)
+- EXTRACTED: 23 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

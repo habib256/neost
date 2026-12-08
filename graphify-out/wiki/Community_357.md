@@ -6,7 +6,6 @@
 
 - **BitmapView.cpp** (16 connections) — `src/core/BitmapView.cpp`
 - **BitmapLayout** (11 connections) — `src/core/BitmapView.hpp`
-- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
 - **videlBitmapPalette()** (10 connections) — `src/core/BitmapView.cpp`
 - **bitmapPlanes()** (8 connections) — `src/core/BitmapView.cpp`
 - **videlBitmapLayout()** (8 connections) — `src/core/BitmapView.cpp`
@@ -24,6 +23,7 @@
 - **bitmapPixelIndex()** (3 connections) — `src/core/BitmapView.cpp`
 - **ttBitmapLayout()** (3 connections) — `src/core/BitmapView.cpp`
 - **Interfaces** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **Bus** (2 connections)
 - **Videl** (2 connections)
 - **size_t** (1 connections)
 - **height** (1 connections) — `src/core/BitmapView.hpp`
@@ -33,18 +33,16 @@
 
 ## Relationships
 
-- [Community 162](Community_162.md) (7 shared connections)
-- [Community 155](Community_155.md) (5 shared connections)
-- [Community 184](Community_184.md) (5 shared connections)
-- [Community 434](Community_434.md) (3 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
+- [Community 650](Community_650.md) (6 shared connections)
+- [Community 162](Community_162.md) (6 shared connections)
+- [Community 155](Community_155.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
 - [Community 183](Community_183.md) (2 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
 - [Community 88](Community_88.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,13 +50,12 @@
 - `docs/FALCON_BRINGUP.md`
 - `src/core/BitmapView.cpp`
 - `src/core/BitmapView.hpp`
-- `src/core/DebugReport.cpp`
 - `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (70%)
-- INFERRED: 24 (30%)
+- EXTRACTED: 54 (74%)
+- INFERRED: 19 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

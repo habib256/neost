@@ -1,6 +1,6 @@
 # Community 486
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
@@ -9,14 +9,17 @@
 - **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
 - **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
 - **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
 - **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
 - **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- **present** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
 - [Community 137](Community_137.md) (9 shared connections)
-- [Community 117](Community_117.md) (6 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
+- [Community 117](Community_117.md) (7 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
 
 ## Source Files
 
@@ -24,8 +27,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 25 (76%)
+- INFERRED: 8 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

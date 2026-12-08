@@ -1,12 +1,11 @@
 # Community 374
 
-> 29 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
 - **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
-- **GlScreen** (10 connections) — `src/gui/StScreenView.hpp`
 - **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
 - **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
 - **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
@@ -14,37 +13,32 @@
 - **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
 - **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
 - **.snapLiveTop()** (6 connections) — `src/core/Shifter.hpp`
-- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
 - **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
 - **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
 - **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
 - **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **App** (3 connections)
 - **GlScreen** (3 connections)
-- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.init()** (2 connections) — `src/gui/StScreenView.hpp`
-- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
 - **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
 - **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **GLuint** (2 connections)
 - **Shifter** (1 connections)
-- *... and 4 more nodes in this community*
+- **GLuint** (1 connections)
 
 ## Relationships
 
 - [Community 5](Community_5.md) (11 shared connections)
 - [Community 287](Community_287.md) (7 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 43](Community_43.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 205](Community_205.md) (2 shared connections)
-- [Community 74](Community_74.md) (2 shared connections)
+- [Community 136](Community_136.md) (5 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
 - [Community 609](Community_609.md) (2 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,12 +46,11 @@
 - `src/core/Shifter.hpp`
 - `src/gui/CrtEffectStack.h`
 - `src/gui/StScreenView.cpp`
-- `src/gui/StScreenView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (60%)
-- INFERRED: 38 (40%)
+- EXTRACTED: 46 (57%)
+- INFERRED: 34 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

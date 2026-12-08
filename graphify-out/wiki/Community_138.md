@@ -1,6 +1,6 @@
 # Community 138
 
-> 26 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -27,24 +27,24 @@
 - **.answer()** (3 connections) — `src/net/HayesModem.hpp`
 - **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
 - **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 1 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
 - [Community 56](Community_56.md) (26 shared connections)
-- [Community 400](Community_400.md) (12 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
+- [Community 400](Community_400.md) (9 shared connections)
+- [Community 447](Community_447.md) (5 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 402](Community_402.md) (3 shared connections)
 - [Community 47](Community_47.md) (2 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
+- [Community 650](Community_650.md) (2 shared connections)
 - [Community 556](Community_556.md) (2 shared connections)
 - [Community 227](Community_227.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
 - [Community 452](Community_452.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 94 (72%)
-- INFERRED: 37 (28%)
+- EXTRACTED: 97 (72%)
+- INFERRED: 38 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

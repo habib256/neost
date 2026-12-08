@@ -1,47 +1,61 @@
 # Community 91
 
-> 15 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
-- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
-- **provisionSaveFloppy()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **writeSaveFloppy()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
-- **string** (2 connections)
-- **size_t** (1 connections)
+- **DebugReport.cpp** (33 connections) — `src/core/DebugReport.cpp`
+- **report()** (19 connections) — `src/core/DebugReport.cpp`
+- **Out** (18 connections) — `src/core/DebugReport.cpp`
+- **Machine** (17 connections)
+- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
+- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
+- **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
+- **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
+- **sccView()** (10 connections) — `src/core/DebugReport.cpp`
+- **views()** (9 connections) — `src/core/DebugReport.cpp`
+- **cpuView()** (8 connections) — `src/core/DebugReport.cpp`
+- **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
+- **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
+- **string** (8 connections)
+- **NvramImage** (8 connections) — `src/core/DebugReport.hpp`
+- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
+- **available()** (5 connections) — `src/core/DebugReport.cpp`
+- **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
+- **scuView()** (5 connections) — `src/core/DebugReport.cpp`
+- **translationLine()** (5 connections) — `src/core/DebugReport.cpp`
+- **parseHex()** (4 connections) — `src/core/DebugReport.cpp`
+- **toHex()** (4 connections) — `src/core/DebugReport.cpp`
+- **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
+- **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
+- **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (23 shared connections)
-- [Community 594](Community_594.md) (6 shared connections)
-- [Community 376](Community_376.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 650](Community_650.md) (1 shared connections)
-- [Community 574](Community_574.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 136](Community_136.md) (7 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 184](Community_184.md) (5 shared connections)
+- [Community 402](Community_402.md) (5 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 163](Community_163.md) (4 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 650](Community_650.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 155](Community_155.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `src/core/DebugReport.cpp`
+- `src/core/DebugReport.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (81%)
-- INFERRED: 13 (19%)
+- EXTRACTED: 115 (73%)
+- INFERRED: 42 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

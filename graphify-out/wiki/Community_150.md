@@ -1,69 +1,64 @@
 # Community 150
 
-> 25 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **.reset()** (56 connections) — `src/core/Machine.hpp`
-- **.hardReset()** (55 connections) — `src/core/Machine.hpp`
-- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
-- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
-- **.reset()** (14 connections) — `src/core/Blitter.hpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
-- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
-- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
-- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
-- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
-- **.megaSteReset()** (6 connections) — `src/core/Bus.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.powerOnDsp()** (4 connections) — `src/core/Machine.hpp`
-- **.processIack()** (4 connections) — `src/io/Scc.hpp`
-- **.reset()** (4 connections) — `src/io/Scu.hpp`
-- **.megaSteCacheFlush()** (3 connections) — `src/core/Bus.hpp`
-- **.setSpeakerGate()** (3 connections) — `src/core/Crossbar.hpp`
-- **.setTaiDelay()** (3 connections) — `src/core/DmaSound.hpp`
-- **.syncState()** (3 connections) — `src/io/Scu.hpp`
-- **size_t** (2 connections)
-- **Bug hunt 11ᵉ passe : 24 correctifs sur six sous-systèmes, save-state v51 (2026-10-20)** (2 connections) — `CHANGELOG.md`
-- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.coreChecksum()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **size_t** (4 connections)
+- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
+- **Questions du 68000** (4 connections) — `TODO.md`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **vector** (3 connections)
+- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **9. 🔁 Validation du port et questions du 68000** (3 connections) — `TODO.md`
+- **.consumed()** (2 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Dette de l'adaptateur CPU** (2 connections) — `TODO.md`
+- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **length** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **position** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **addr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **completed** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **data** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (16 shared connections)
-- [Community 6](Community_6.md) (14 shared connections)
-- [Community 653](Community_653.md) (13 shared connections)
-- [Community 14](Community_14.md) (9 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 447](Community_447.md) (9 shared connections)
-- [Community 230](Community_230.md) (8 shared connections)
-- [Community 37](Community_37.md) (7 shared connections)
-- [Community 467](Community_467.md) (7 shared connections)
-- [Community 402](Community_402.md) (6 shared connections)
-- [Community 281](Community_281.md) (6 shared connections)
-- [Community 189](Community_189.md) (5 shared connections)
+- [Community 284](Community_284.md) (6 shared connections)
+- [Community 16](Community_16.md) (4 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
+- `TODO.md`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/io/Scc.hpp`
-- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (18%)
-- INFERRED: 209 (82%)
+- EXTRACTED: 45 (75%)
+- INFERRED: 15 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,73 +1,61 @@
 # Community 38
 
-> 46 nodes
+> 63 nodes
 
 ## Key Concepts
 
-- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
-- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
-- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
-- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
-- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
-- **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
-- **.fifoRefill()** (7 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (7 connections) — `src/core/DmaSound.hpp`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.liveCounter()** (6 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (6 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
-- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **.resbReset()** (5 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (5 connections) — `src/core/DmaSound.hpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
-- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
-- **.onHbl()** (4 connections) — `src/core/DmaSound.hpp`
-- *... and 21 more nodes in this community*
+- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
+- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
+- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
+- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
+- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (22 shared connections)
-- [Community 6](Community_6.md) (13 shared connections)
-- [Community 115](Community_115.md) (12 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
-- [Community 539](Community_539.md) (5 shared connections)
-- [Community 467](Community_467.md) (4 shared connections)
-- [Community 371](Community_371.md) (4 shared connections)
-- [Community 150](Community_150.md) (3 shared connections)
-- [Community 191](Community_191.md) (3 shared connections)
-- [Community 334](Community_334.md) (3 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
+- [Community 12](Community_12.md) (74 shared connections)
+- [Community 39](Community_39.md) (53 shared connections)
+- [Community 114](Community_114.md) (6 shared connections)
+- [Community 619](Community_619.md) (3 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 137](Community_137.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 568](Community_568.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
-- `docs/CYCLE_ACCURACY.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
-- `docs/STCPU_BENCH.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Mfp.hpp`
-- `tests/selftest_logic.cpp`
-- `tests/tt_dmasound_clock_logic.cpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (45%)
-- INFERRED: 102 (55%)
+- EXTRACTED: 231 (71%)
+- INFERRED: 95 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

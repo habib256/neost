@@ -1,26 +1,32 @@
 # Community 645
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
-- **extensions** (1 connections) — `src/libretro/libretro.h`
-- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
-- **persistent_data** (1 connections) — `src/libretro/libretro.h`
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **w()** (4 connections) — `tools/make_poll_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
+- **bra_s()** (2 connections) — `tools/make_poll_test.py`
+- **l()** (2 connections) — `tools/make_poll_test.py`
+- **label()** (2 connections) — `tools/make_poll_test.py`
+- **wsum()** (2 connections) — `tools/make_poll_test.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tools/make_poll_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

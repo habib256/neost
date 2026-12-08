@@ -4,35 +4,42 @@
 
 ## Key Concepts
 
-- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
-- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
-- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
-- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
-- **.file()** (3 connections) — `tests/selftest_logic.cpp`
-- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
-- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
-- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
-- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
-- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
-- **img** (1 connections) — `tests/selftest_logic.cpp`
-- **kData** (1 connections) — `tests/selftest_logic.cpp`
-- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
-- **next** (1 connections) — `tests/selftest_logic.cpp`
-- **slot** (1 connections) — `tests/selftest_logic.cpp`
+- **run_all.py** (19 connections) — `tools/run_all.py`
+- **main()** (7 connections) — `tools/run_all.py`
+- **run_tier()** (5 connections) — `tools/run_all.py`
+- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
+- **gui_available()** (4 connections) — `tools/run_all.py`
+- **report_guards()** (4 connections) — `tools/run_all.py`
+- **run_step()** (4 connections) — `tools/run_all.py`
+- **check_guard_registry()** (3 connections) — `tools/run_all.py`
+- **install_hook()** (3 connections) — `tools/run_all.py`
+- **Quatre bugs d'outillage que Windows a mis au jour** (3 connections) — `CHANGELOG.md`
+- **fast_tier_proprietary()** (2 connections) — `tools/run_all.py`
+- **Path** (1 connections)
+- **None si le boot GUI peut tourner, sinon la raison du SKIP (recensée).** (1 connections) — `tools/run_all.py`
+- **Mur du palier, puis les contrôles à rejustifier (information, jamais un échec).** (1 connections) — `tools/run_all.py`
+- **Lance une étape en recopiant sa sortie ; rend (code, couverture partielle…** (1 connections) — `tools/run_all.py`
 
 ## Relationships
 
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 712](Community_712.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `CHANGELOG.md`
+- `tools/run_all.py`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

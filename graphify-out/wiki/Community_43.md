@@ -1,18 +1,17 @@
 # Community 43
 
-> 67 nodes
+> 66 nodes
 
 ## Key Concepts
 
 - **CrtEffectStack** (51 connections) — `src/gui/CrtEffectStack.h`
 - **CrtParams** (22 connections) — `src/gui/CrtParams.h`
 - **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
-- **CrtUi.cpp** (8 connections) — `src/gui/CrtUi.cpp`
 - **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
 - **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
 - **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
 - **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
 - **string** (2 connections)
 - **App** (2 connections)
@@ -29,20 +28,20 @@
 - **firstFrame** (1 connections) — `src/gui/CrtEffectStack.h`
 - **initialized** (1 connections) — `src/gui/CrtEffectStack.h`
 - **outH** (1 connections) — `src/gui/CrtEffectStack.h`
-- *... and 42 more nodes in this community*
+- **outputTex** (1 connections) — `src/gui/CrtEffectStack.h`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 374](Community_374.md) (4 shared connections)
+- [Community 374](Community_374.md) (5 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
 - [Community 177](Community_177.md) (3 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
 - [Community 164](Community_164.md) (1 shared connections)
 - [Community 609](Community_609.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 86 (90%)
-- INFERRED: 10 (10%)
+- EXTRACTED: 81 (88%)
+- INFERRED: 11 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

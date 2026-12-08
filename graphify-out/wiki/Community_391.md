@@ -36,21 +36,20 @@
 - [Community 2](Community_2.md) (30 shared connections)
 - [Community 16](Community_16.md) (14 shared connections)
 - [Community 18](Community_18.md) (9 shared connections)
-- [Community 428](Community_428.md) (8 shared connections)
-- [Community 284](Community_284.md) (6 shared connections)
 - [Community 4](Community_4.md) (6 shared connections)
+- [Community 284](Community_284.md) (5 shared connections)
 - [Community 112](Community_112.md) (4 shared connections)
-- [Community 134](Community_134.md) (4 shared connections)
+- [Community 212](Community_212.md) (4 shared connections)
+- [Community 134](Community_134.md) (3 shared connections)
 - [Community 9](Community_9.md) (3 shared connections)
 - [Community 281](Community_281.md) (3 shared connections)
 - [Community 653](Community_653.md) (3 shared connections)
-- [Community 63](Community_63.md) (2 shared connections)
+- [Community 428](Community_428.md) (2 shared connections)
 
 ## Source Files
 
 - `extern/moira/Moira/Cache/Cache.cpp`
 - `extern/moira/Moira/Cache/Cache.h`
-- `extern/moira/Moira/MMU/MMU.h`
 - `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
@@ -60,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 194 (68%)
-- INFERRED: 90 (32%)
+- EXTRACTED: 195 (69%)
+- INFERRED: 88 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---
