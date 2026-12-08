@@ -1,34 +1,28 @@
 # Community 446
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **TosInfo** (13 connections) — `src/core/TosChoice.hpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (1 connections)
-- **country** (1 connections) — `src/core/TosChoice.hpp`
-- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
-- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
-- **size** (1 connections) — `src/core/TosChoice.hpp`
-- **ver** (1 connections) — `src/core/TosChoice.hpp`
+- **MegaSteBusComparison** (7 connections) — `tools/test_timing_oracle.py`
+- **.check()** (5 connections) — `tools/test_timing_oracle.py`
+- **.test_changed_program_rejected()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_exact_reference_and_probe_identity()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_missing_sample_rejected()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_one_cycle_and_clock_domain_errors_rejected()** (2 connections) — `tools/test_timing_oracle.py`
+- **.setUpClass()** (1 connections) — `tools/test_timing_oracle.py`
 
 ## Relationships
 
-- [Community 175](Community_175.md) (4 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/TosChoice.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tools/test_timing_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

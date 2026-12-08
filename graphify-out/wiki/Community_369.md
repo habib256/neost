@@ -1,41 +1,37 @@
 # Community 369
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Mode** (3 connections)
-- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **ChipWindows.cpp** (16 connections) — `src/gui/ChipWindows.cpp`
+- **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
+- **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
+- **Machine** (4 connections)
+- **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
+- **string** (2 connections)
+- **App** (2 connections)
 
 ## Relationships
 
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 112](Community_112.md) (1 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInfo_cpp.h`
+- `src/gui/ChipWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (87%)
-- INFERRED: 4 (13%)
+- EXTRACTED: 33 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

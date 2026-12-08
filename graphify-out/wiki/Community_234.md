@@ -4,57 +4,47 @@
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **bit** (9 connections)
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **string** (1 connections)
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **iso_image()** (15 connections) — `tools/run_cdrom.py`
+- **main()** (15 connections) — `tools/run_cdrom.py`
+- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **audio_track()** (7 connections) — `tools/run_cdrom.py`
+- **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
+- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
+- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
+- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **body()** (1 connections) — `tools/run_cdrom.py`
+- **put()** (1 connections) — `tools/run_cdrom.py`
+- **want()** (1 connections) — `tools/run_cdrom.py`
+- **psg_adc()** (1 connections) — `tools/run_libretro.py`
+- **Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une…** (1 connections) — `tools/run_cdrom.py`
+- **Codec du Falcon : ADC sur la prise micro des deux voies ($FF8938 = 0), cadence…** (1 connections) — `tools/run_cdrom.py`
+- **Codec sorti du silence ($FF8921 = 3), ADC laissé sur le PSG ($FF8938 = 3,…** (1 connections) — `tools/run_cdrom.py`
+- **Rend (image, LBA du fichier témoin). Racine au bloc 20, fichier au bloc 21.** (1 connections) — `tools/run_cdrom.py`
+- **Disques compacts dans Disc Control : une liste .m3u de deux disques (`.cue`…** (1 connections) — `tools/run_libretro.py`
+- **Une piste CD lue par le 68030, d'abord via Audio In, puis via le micro.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (10 shared connections)
-- [Community 98](Community_98.md) (9 shared connections)
-- [Community 36](Community_36.md) (7 shared connections)
-- [Community 202](Community_202.md) (7 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 370](Community_370.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 264](Community_264.md) (2 shared connections)
-- [Community 482](Community_482.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
+- [Community 204](Community_204.md) (20 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 64](Community_64.md) (3 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 61 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

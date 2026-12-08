@@ -32,10 +32,10 @@
 
 - [Community 22](Community_22.md) (12 shared connections)
 - [Community 40](Community_40.md) (2 shared connections)
-- [Community 482](Community_482.md) (2 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 140](Community_140.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files

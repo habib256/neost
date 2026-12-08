@@ -1,28 +1,62 @@
 # Community 140
 
-> 5 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **Dest** (6 connections) — `src/core/Crossbar.hpp`
-- **Dac** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
-- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
+- **main()** (98 connections) — `src/headless/main_headless.cpp`
+- **Tracer** (23 connections) — `src/core/Tracer.hpp`
+- **Tracer.hpp** (8 connections) — `src/core/Tracer.hpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.close()** (4 connections) — `src/core/Tracer.hpp`
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
+- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
+- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
+- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
+- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
+- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
+- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
+- **.~Tracer()** (2 connections) — `src/core/Tracer.hpp`
+- **usage()** (2 connections) — `src/headless/main_headless.cpp`
+- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
+- **string** (1 connections)
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 550](Community_550.md) (13 shared connections)
+- [Community 175](Community_175.md) (11 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 291](Community_291.md) (6 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 93](Community_93.md) (5 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 128](Community_128.md) (4 shared connections)
+- [Community 362](Community_362.md) (4 shared connections)
+- [Community 163](Community_163.md) (4 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 86 (55%)
+- INFERRED: 69 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

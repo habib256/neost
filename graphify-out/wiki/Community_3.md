@@ -1,6 +1,6 @@
 # Community 3
 
-> 250 nodes
+> 242 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,25 @@
 - **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
 - **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
 - **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
-- *... and 225 more nodes in this community*
+- *... and 217 more nodes in this community*
 
 ## Relationships
 
-- [Community 195](Community_195.md) (27 shared connections)
-- [Community 44](Community_44.md) (20 shared connections)
+- [Community 195](Community_195.md) (25 shared connections)
+- [Community 44](Community_44.md) (18 shared connections)
+- [Community 34](Community_34.md) (16 shared connections)
 - [Community 20](Community_20.md) (16 shared connections)
+- [Community 204](Community_204.md) (15 shared connections)
 - [Community 46](Community_46.md) (12 shared connections)
-- [Community 226](Community_226.md) (12 shared connections)
-- [Community 204](Community_204.md) (12 shared connections)
-- [Community 18](Community_18.md) (9 shared connections)
+- [Community 646](Community_646.md) (9 shared connections)
+- [Community 186](Community_186.md) (8 shared connections)
 - [Community 108](Community_108.md) (7 shared connections)
 - [Community 149](Community_149.md) (7 shared connections)
-- [Community 62](Community_62.md) (6 shared connections)
 - [Community 102](Community_102.md) (6 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
 
 ## Source Files
 
-- `tools/appimage_ls.py`
 - `tools/make_blankline_test.py`
 - `tools/make_blitter_test.py`
 - `tools/make_cycle_bench.py`
@@ -68,10 +67,11 @@
 - `tools/make_spec512_view.py`
 - `tools/make_trace_odd_test.py`
 - `tools/make_vblank_test.py`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 598 (76%)
+- EXTRACTED: 581 (76%)
 - INFERRED: 187 (24%)
 - AMBIGUOUS: 0 (0%)
 

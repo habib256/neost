@@ -1,48 +1,55 @@
 # Community 215
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
+- **Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)** (5 connections) — `DEV.md`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **.start()** (3 connections) — `src/audio/Audio.hpp`
+- **Borne Raspberry Pi : démarrage direct + latence audio réglable (2026-08-02)** (3 connections) — `CHANGELOG.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 194](Community_194.md) (1 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `packaging/raspberry/README.md`
+- `src/audio/Audio.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 21 (62%)
+- INFERRED: 13 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

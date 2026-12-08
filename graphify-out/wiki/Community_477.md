@@ -1,9 +1,10 @@
 # Community 477
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
+- **fdc_track_id_location_logic.cpp** (14 connections) — `tests/fdc_track_id_location_logic.cpp`
 - **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
 - **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
 - **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
@@ -15,9 +16,12 @@
 
 ## Relationships
 
-- [Community 553](Community_553.md) (4 shared connections)
+- [Community 553](Community_553.md) (7 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
 
 ## Source Files
 
@@ -25,8 +29,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

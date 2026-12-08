@@ -1,30 +1,25 @@
 # Community 542
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
-- **cmap_codepoints()** (5 connections) — `tools/check_icon_glyphs.py`
-- **icon_macros()** (4 connections) — `tools/check_icon_glyphs.py`
-- **main()** (3 connections) — `tools/check_icon_glyphs.py`
-- **Path** (1 connections)
-- **Codepoints couverts par la table cmap (format 4) d'un .ttf.** (1 connections) — `tools/check_icon_glyphs.py`
-- **ICON_FA_* → codepoint, décodé depuis les octets UTF-8 littéraux.** (1 connections) — `tools/check_icon_glyphs.py`
+- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
+- **percent** (1 connections) — `src/libretro/libretro.h`
+- **seconds** (1 connections) — `src/libretro/libretro.h`
+- **state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_icon_glyphs.py`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

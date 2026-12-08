@@ -1,50 +1,33 @@
 # Community 389
 
-> 16 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.stop()** (6 connections) — `tests/dmasound_mono_logic.cpp`
-- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **.setTaiDelay()** (3 connections) — `src/core/DmaSound.hpp`
-- **main()** (2 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **Mfp** (1 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
+- **scan()** (6 connections) — `tools/fix_short_reloc.py`
+- **bpb()** (4 connections) — `tools/fix_short_reloc.py`
+- **read_file()** (4 connections) — `tools/fix_short_reloc.py`
+- **next_cluster()** (3 connections) — `tools/fix_short_reloc.py`
+- **entries()** (2 connections) — `tools/fix_short_reloc.py`
+- **main()** (2 connections) — `tools/fix_short_reloc.py`
+- **Taille d'un cluster en octets, début de la racine, entrées de la racine, début…** (1 connections) — `tools/fix_short_reloc.py`
+- **Le contenu suivi jusqu'à size + 4 octets, pour voir ce qui suit la fin du…** (1 connections) — `tools/fix_short_reloc.py`
 
 ## Relationships
 
-- [Community 653](Community_653.md) (8 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
-- [Community 158](Community_158.md) (3 shared connections)
-- [Community 401](Community_401.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 649](Community_649.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
-- `tests/dmasound_mono_logic.cpp`
+- `tools/fix_short_reloc.py`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (50%)
-- INFERRED: 24 (50%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

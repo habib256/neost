@@ -1,48 +1,27 @@
 # Community 504
 
-> 19 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **.SdlcRig()** (7 connections) — `tests/tt_sdlc_logic.cpp`
-- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **function** (5 connections)
-- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.setSdlcSink()** (4 connections) — `src/io/Scc.hpp`
-- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
-- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **vector** (3 connections)
-- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **** (5 connections) — `src/io/Ikbd.cpp`
+- **ACIA_IRQ** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_OVRN** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_RDRF** (1 connections) — `src/io/Ikbd.cpp`
+- **ACIA_TDRE** (1 connections) — `src/io/Ikbd.cpp`
 
 ## Relationships
 
-- [Community 631](Community_631.md) (6 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/tt_sdlc_logic.cpp`
+- `src/io/Ikbd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

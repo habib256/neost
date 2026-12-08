@@ -1,31 +1,27 @@
 # Community 589
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
-- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
-- **string** (3 connections)
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **Ikbd::Ikbd()** (3 connections) — `src/io/Ikbd.cpp`
+- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

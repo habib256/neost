@@ -1,38 +1,51 @@
 # Community 290
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
-- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
-- **scc_channel_reset_logic.cpp** (6 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.videl()** (21 connections) — `src/core/Bus.hpp`
+- **.serializeVidelFrame()** (16 connections) — `src/core/Shifter.hpp`
+- **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
+- **Shifter::videlFrameShown()** (8 connections) — `src/core/Shifter.cpp`
+- **.pictureHeight()** (5 connections) — `src/core/Videl.hpp`
+- **.hasPicture()** (4 connections) — `src/core/Videl.hpp`
+- **.rdVidel()** (3 connections) — `src/core/Bus.hpp`
+- **.wrVidel()** (3 connections) — `src/core/Bus.hpp`
+- **.blankVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **.falconMonitorType()** (2 connections) — `src/core/Bus.hpp`
+- **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
+- **Videl** (2 connections)
+- **StateArchive** (2 connections)
 
 ## Relationships
 
-- [Community 631](Community_631.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 553](Community_553.md) (3 shared connections)
+- [Community 155](Community_155.md) (11 shared connections)
+- [Community 5](Community_5.md) (7 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 293](Community_293.md) (5 shared connections)
+- [Community 162](Community_162.md) (4 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 357](Community_357.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_channel_reset_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (88%)
-- INFERRED: 4 (12%)
+- EXTRACTED: 25 (36%)
+- INFERRED: 44 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

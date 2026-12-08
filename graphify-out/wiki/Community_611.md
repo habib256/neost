@@ -1,26 +1,24 @@
 # Community 611
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_COUNT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **case_touch_pointer()** (4 connections) — `tools/run_libretro.py`
+- **white()** (1 connections) — `tools/run_libretro.py`
+- **Option « Touch moves the GEM pointer » : un double tap sur l'icône du lecteur A…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

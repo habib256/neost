@@ -1,6 +1,6 @@
 # Community 286
 
-> 22 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -8,8 +8,9 @@
 - **Disque SCSI** (5 connections) — `docs/TT_BRINGUP.md`
 - **Affichage TT-medium et TT-low** (4 connections) — `docs/TT_BRINGUP.md`
 - **Carte mémoire et expiration du bus** (3 connections) — `docs/TT_BRINGUP.md`
+- **Interruptions et horloge** (3 connections) — `docs/TT_BRINGUP.md`
 - **Amorçage avec EmuTOS** (2 connections) — `docs/TT_BRINGUP.md`
-- **Ports série Serial 1, Serial 2 et Modem 2** (2 connections) — `docs/TT_BRINGUP.md`
+- **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
 - **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
@@ -25,16 +26,17 @@
 - **Relever les alias sur une carte 2 + 2 Mio** (1 connections) — `docs/TT_BRINGUP.md`
 - **Sauvegarde et vérification de la reprise** (1 connections) — `docs/TT_BRINGUP.md`
 - **Sources** (1 connections) — `docs/TT_BRINGUP.md`
+- **Stimuli de mesure pour vidéo, DMA et interruptions** (1 connections) — `docs/TT_BRINGUP.md`
 - **Systèmes et pilotes réels** (1 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 - [Community 245](Community_245.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 622](Community_622.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
@@ -43,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 27 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

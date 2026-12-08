@@ -4,19 +4,19 @@
 
 ## Key Concepts
 
-- **Banc du blitter — NeoST contre `stBlitter.sv` et fx68k** (5 connections) — `docs/STBLITTER_BENCH.md`
-- **Ce que le banc a trouvé (2026-11-04)** (1 connections) — `docs/STBLITTER_BENCH.md`
-- **Ce qui manque** (1 connections) — `docs/STBLITTER_BENCH.md`
-- **Comment** (1 connections) — `docs/STBLITTER_BENCH.md`
-- **Pourquoi** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **mapHovered** (1 connections) — `src/gui/App.hpp`
+- **popupOpen** (1 connections) — `src/gui/App.hpp`
+- **windowFocused** (1 connections) — `src/gui/App.hpp`
+- **windowHovered** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/STBLITTER_BENCH.md`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 

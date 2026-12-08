@@ -1,6 +1,6 @@
 # Community 53
 
-> 132 nodes
+> 130 nodes
 
 ## Key Concepts
 
@@ -22,29 +22,28 @@
 - **.cmdRead()** (8 connections) — `src/io/CdRom.hpp`
 - **.stopAudio()** (8 connections) — `src/io/CdRom.hpp`
 - **.tracks()** (8 connections) — `src/io/CdImage.hpp`
-- **.readRaw()** (7 connections) — `src/io/CdImage.hpp`
 - **.audioLbaAt()** (7 connections) — `src/io/CdRom.hpp`
 - **.cmdModeSense()** (7 connections) — `src/io/CdRom.hpp`
 - **.cmdPlayTrackIndex()** (7 connections) — `src/io/CdRom.hpp`
 - **.putQ()** (7 connections) — `src/io/CdRom.hpp`
 - **.lbaToMsf()** (6 connections) — `src/io/CdImage.hpp`
 - **.audioFrame()** (6 connections) — `src/io/CdRom.hpp`
-- *... and 107 more nodes in this community*
+- **.failIllegalMode()** (6 connections) — `src/io/CdRom.hpp`
+- *... and 105 more nodes in this community*
 
 ## Relationships
 
 - [Community 131](Community_131.md) (36 shared connections)
-- [Community 85](Community_85.md) (14 shared connections)
-- [Community 548](Community_548.md) (13 shared connections)
+- [Community 548](Community_548.md) (18 shared connections)
+- [Community 85](Community_85.md) (7 shared connections)
 - [Community 292](Community_292.md) (7 shared connections)
-- [Community 482](Community_482.md) (4 shared connections)
+- [Community 293](Community_293.md) (4 shared connections)
+- [Community 622](Community_622.md) (3 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 - [Community 553](Community_553.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 260 (70%)
-- INFERRED: 112 (30%)
+- EXTRACTED: 256 (71%)
+- INFERRED: 107 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

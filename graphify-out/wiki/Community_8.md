@@ -1,62 +1,71 @@
 # Community 8
 
-> 47 nodes
+> 79 nodes
 
 ## Key Concepts
 
-- **Core** (42 connections) — `tools/libretro_frontend.py`
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
-- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
-- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
-- **sandbox()** (12 connections) — `tools/run_libretro.py`
-- **.load()** (11 connections) — `tools/libretro_frontend.py`
-- **.run()** (11 connections) — `tools/libretro_frontend.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
-- **run_one()** (10 connections) — `tools/libretro_corpus.py`
-- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
-- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
-- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
-- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
-- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
-- **.close()** (7 connections) — `tools/libretro_frontend.py`
-- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
-- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
-- **child()** (6 connections) — `tools/libretro_fuzz.py`
-- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
-- **.ram()** (4 connections) — `tools/libretro_frontend.py`
-- **drvmap()** (4 connections) — `tools/run_libretro.py`
-- **.key()** (3 connections) — `tools/libretro_frontend.py`
-- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
-- **.tap()** (3 connections) — `tools/libretro_frontend.py`
-- **.touch()** (3 connections) — `tools/libretro_frontend.py`
-- *... and 22 more nodes in this community*
+- **machineHas68030()** (45 connections) — `src/core/MachineType.hpp`
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (25 connections) — `src/core/Bus.hpp`
+- **.read8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.busFault()** (19 connections) — `src/core/Bus.hpp`
+- **.wide32()** (19 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.peek8()** (15 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (13 connections) — `src/core/Bus.hpp`
+- **.peekMapped8()** (12 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
+- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
+- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
+- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
+- **.addressMask()** (9 connections) — `src/core/Bus.hpp`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (17 shared connections)
-- [Community 18](Community_18.md) (9 shared connections)
-- [Community 262](Community_262.md) (9 shared connections)
-- [Community 80](Community_80.md) (7 shared connections)
-- [Community 186](Community_186.md) (6 shared connections)
-- [Community 76](Community_76.md) (6 shared connections)
-- [Community 57](Community_57.md) (5 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 14](Community_14.md) (48 shared connections)
+- [Community 293](Community_293.md) (28 shared connections)
+- [Community 653](Community_653.md) (22 shared connections)
+- [Community 175](Community_175.md) (22 shared connections)
+- [Community 100](Community_100.md) (13 shared connections)
+- [Community 27](Community_27.md) (12 shared connections)
+- [Community 230](Community_230.md) (8 shared connections)
+- [Community 141](Community_141.md) (7 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
 
 ## Source Files
 
-- `tools/libretro_corpus.py`
-- `tools/libretro_frontend.py`
-- `tools/libretro_fuzz.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/DebugWindows.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (73%)
-- INFERRED: 44 (27%)
+- EXTRACTED: 168 (36%)
+- INFERRED: 294 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

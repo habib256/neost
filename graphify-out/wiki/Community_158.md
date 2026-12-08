@@ -1,59 +1,54 @@
 # Community 158
 
-> 34 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **DmaSound.cpp** (51 connections) — `src/core/DmaSound.cpp`
-- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
-- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
-- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
-- **.advanceMicrowire()** (7 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::armFrameEnd()** (6 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::catchUpMicrowire()** (6 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
-- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::onMicrowireShift()** (5 connections) — `src/core/DmaSound.cpp`
-- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
-- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
-- **.decodeMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
-- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::onTaiRise()** (3 connections) — `src/core/DmaSound.cpp`
-- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
-- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
-- **.syncAudioFromCpu()** (2 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::decodeMicrowire()** (2 connections) — `src/core/DmaSound.cpp`
-- *... and 9 more nodes in this community*
+- **midi_compare.py** (16 connections) — `tools/midi_compare.py`
+- **MeasurementCases** (13 connections) — `tools/check_compare_titles.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_smf()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (5 connections) — `tools/midi_compare.py`
+- **.smf()** (4 connections) — `tools/check_compare_titles.py`
+- **.test_audio_constant_active_envelope_has_no_correlation()** (4 connections) — `tools/check_compare_titles.py`
+- **notes_of()** (4 connections) — `tools/midi_compare.py`
+- **.test_audio_halt_with_exit_zero_is_a_capture_error()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_midi_pedal_during_the_final_held_note()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_png_rejects_incomplete_capture()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_smf_rejects_missing_or_truncated_tracks()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_smf_type_two_is_not_one_timeline()** (3 connections) — `tools/check_compare_titles.py`
+- **_read_smf_track()** (3 connections) — `tools/midi_compare.py`
+- **hatari()** (2 connections) — `tools/check_compare_titles.py`
+- **.test_midi_invalid_clock_or_decreasing_timestamp()** (2 connections) — `tools/check_compare_titles.py`
+- **linfit()** (2 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (2 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (2 connections) — `tools/midi_compare.py`
+- **.setUp()** (1 connections) — `tools/check_compare_titles.py`
+- **hatari()** (1 connections) — `tools/check_compare_titles.py`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (28 shared connections)
-- [Community 82](Community_82.md) (13 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 553](Community_553.md) (6 shared connections)
-- [Community 34](Community_34.md) (5 shared connections)
-- [Community 389](Community_389.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 482](Community_482.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 149](Community_149.md) (3 shared connections)
+- [Community 195](Community_195.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 288](Community_288.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (75%)
-- INFERRED: 32 (25%)
+- EXTRACTED: 67 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,29 @@
 # Community 462
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
+- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
+- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
+- **base_height** (1 connections) — `src/libretro/libretro.h`
+- **base_width** (1 connections) — `src/libretro/libretro.h`
+- **max_height** (1 connections) — `src/libretro/libretro.h`
+- **max_width** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 631](Community_631.md) (3 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_ack_priority_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

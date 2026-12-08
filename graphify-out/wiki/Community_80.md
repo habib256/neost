@@ -1,6 +1,6 @@
 # Community 80
 
-> 63 nodes
+> 65 nodes
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - **stage_tails()** (6 connections) — `tools/libretro_fuzz.py`
 - **state_core()** (6 connections) — `tools/libretro_fuzz.py`
 - **state_report()** (6 connections) — `tools/libretro_fuzz.py`
+- **run_case()** (6 connections) — `tools/run_libretro.py`
 - **Log** (5 connections) — `tools/libretro_fuzz.py`
 - **digest()** (5 connections) — `tools/libretro_fuzz.py`
 - **main()** (5 connections) — `tools/libretro_fuzz.py`
@@ -28,21 +29,19 @@
 - **first_diff()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_cheats()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_content()** (4 connections) — `tools/libretro_fuzz.py`
-- **stage_profiles()** (4 connections) — `tools/libretro_fuzz.py`
-- *... and 38 more nodes in this community*
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (13 shared connections)
-- [Community 8](Community_8.md) (7 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 186](Community_186.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 333](Community_333.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 646](Community_646.md) (16 shared connections)
+- [Community 64](Community_64.md) (7 shared connections)
+- [Community 186](Community_186.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
+- [Community 255](Community_255.md) (2 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 - [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
@@ -53,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 153 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 158 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,50 +1,50 @@
 # Community 646
 
-> 124 nodes
+> 180 nodes
 
 ## Key Concepts
 
 - **run_libretro.py** (217 connections) — `tools/run_libretro.py`
 - **core()** (118 connections) — `tools/run_libretro.py`
+- **write_prg()** (76 connections) — `tools/run_libretro.py`
+- **write_floppy()** (39 connections) — `tools/run_libretro.py`
+- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **_be32()** (6 connections) — `tools/run_libretro.py`
+- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_playlist_hardware()** (6 connections) — `tools/run_libretro.py`
 - **_cheat()** (6 connections) — `tools/run_libretro.py`
-- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
+- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
 - **case_cheats()** (5 connections) — `tools/run_libretro.py`
 - **case_cheats_unload()** (5 connections) — `tools/run_libretro.py`
-- **case_ctr_floppy()** (5 connections) — `tools/run_libretro.py`
-- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
-- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
-- **case_drive_b()** (4 connections) — `tools/run_libretro.py`
-- **case_french_messages()** (4 connections) — `tools/run_libretro.py`
-- **case_host_input()** (4 connections) — `tools/run_libretro.py`
-- **case_needs_ste()** (4 connections) — `tools/run_libretro.py`
-- **case_osd_errors_only()** (4 connections) — `tools/run_libretro.py`
-- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
-- **case_probe_kept()** (4 connections) — `tools/run_libretro.py`
-- **case_ram_sizes()** (4 connections) — `tools/run_libretro.py`
-- **case_state_replay()** (4 connections) — `tools/run_libretro.py`
-- **case_state_size_fixed()** (4 connections) — `tools/run_libretro.py`
-- **case_touch_pointer()** (4 connections) — `tools/run_libretro.py`
-- **case_video_wake_state()** (4 connections) — `tools/run_libretro.py`
-- **case_aspect_tv()** (3 connections) — `tools/run_libretro.py`
-- **case_audio_sample_rate()** (3 connections) — `tools/run_libretro.py`
-- **case_boot_ntsc()** (3 connections) — `tools/run_libretro.py`
-- *... and 99 more nodes in this community*
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
+- *... and 155 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (65 shared connections)
-- [Community 57](Community_57.md) (24 shared connections)
-- [Community 262](Community_262.md) (24 shared connections)
-- [Community 127](Community_127.md) (20 shared connections)
-- [Community 8](Community_8.md) (17 shared connections)
-- [Community 80](Community_80.md) (13 shared connections)
-- [Community 333](Community_333.md) (12 shared connections)
-- [Community 204](Community_204.md) (8 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 487](Community_487.md) (7 shared connections)
-- [Community 186](Community_186.md) (6 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
+- [Community 116](Community_116.md) (34 shared connections)
+- [Community 64](Community_64.md) (26 shared connections)
+- [Community 71](Community_71.md) (23 shared connections)
+- [Community 139](Community_139.md) (22 shared connections)
+- [Community 80](Community_80.md) (16 shared connections)
+- [Community 234](Community_234.md) (12 shared connections)
+- [Community 255](Community_255.md) (12 shared connections)
+- [Community 46](Community_46.md) (11 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 149](Community_149.md) (8 shared connections)
+- [Community 186](Community_186.md) (7 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 415 (100%)
+- EXTRACTED: 568 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,21 +1,16 @@
 # Community 604
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
-- **_env()** (4 connections) — `tools/run_libretro.py`
-- **_env()** (2 connections) — `tools/run_libretro.py`
-- **frames()** (1 connections) — `tools/run_libretro.py`
-- **_video()** (1 connections) — `tools/run_libretro.py`
-- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
+- **case_state_replay()** (4 connections) — `tools/run_libretro.py`
+- **scripted()** (1 connections) — `tools/run_libretro.py`
+- **Un état repris rejoue à l'identique (exécution anticipée, retour arrière,…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
@@ -23,8 +18,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,28 @@
 # Community 192
 
-> 20 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **EventRig** (13 connections) — `tests/fdc_timing_logic.cpp`
-- **CpuRig** (13 connections) — `tests/fdc_timing_logic.cpp`
-- **.CpuRig()** (4 connections) — `tests/fdc_timing_logic.cpp`
-- **Bus** (2 connections)
-- **Fdc** (2 connections)
-- **Mfp** (2 connections)
-- **YM2149** (2 connections)
-- **Cpu68k** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **cpu** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **bus** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **live** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **busHz** (1 connections) — `src/core/Pacing.hpp`
+- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
+- **label** (1 connections) — `src/core/Pacing.hpp`
+- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
+- **name** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
 - [Community 553](Community_553.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_timing_logic.cpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

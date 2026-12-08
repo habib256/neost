@@ -1,67 +1,56 @@
 # Community 136
 
-> 36 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- *... and 11 more nodes in this community*
+- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
+- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
+- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
+- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
+- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
+- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
+- **run()** (7 connections) — `tools/run_falcon_demos.py`
+- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
+- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
+- **run_title()** (5 connections) — `tools/run_falcon_demos.py`
+- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
+- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
+- **main()** (4 connections) — `tools/run_falcon_demos.py`
+- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
+- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
+- **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
+- **Path** (2 connections)
+- **one()** (1 connections) — `tools/run_falcon_demos.py`
+- **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
+- **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
+- **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
+- **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
+- **Démos de la scène sur le STE, le Falcon030 et le TT030 : lancement par le…** (1 connections) — `tools/run_falcon_demos.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 61](Community_61.md) (27 shared connections)
-- [Community 653](Community_653.md) (14 shared connections)
-- [Community 553](Community_553.md) (7 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 474](Community_474.md) (1 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 646](Community_646.md) (7 shared connections)
+- [Community 186](Community_186.md) (6 shared connections)
+- [Community 288](Community_288.md) (5 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Rtc.hpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_elapsed_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
-- `tests/selftest_logic.cpp`
+- `tools/run_falcon_demos.py`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (53%)
-- INFERRED: 62 (47%)
+- EXTRACTED: 83 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

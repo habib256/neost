@@ -1,44 +1,63 @@
 # Community 113
 
-> 15 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **.geometryFor()** (12 connections) — `src/core/Shifter.hpp`
-- **FrameGeometry** (7 connections) — `src/core/Shifter.hpp`
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
-- **Geometry** (2 connections)
-- **Geometry** (1 connections)
-- **ah** (1 connections) — `src/core/Shifter.hpp`
-- **h** (1 connections) — `src/core/Shifter.hpp`
-- **w** (1 connections) — `src/core/Shifter.hpp`
-- **x** (1 connections) — `src/core/Shifter.hpp`
-- **y** (1 connections) — `src/core/Shifter.hpp`
-- **High** (1 connections) — `src/core/Shifter.hpp`
-- **Low** (1 connections) — `src/core/Shifter.hpp`
-- **Medium** (1 connections) — `src/core/Shifter.hpp`
+- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
+- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
+- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
+- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
+- **.portFromId()** (7 connections) — `src/io/PortDevices.hpp`
+- **string** (7 connections)
+- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
+- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
+- **ki()** (5 connections) — `src/io/DongleTable.cpp`
+- **lower()** (5 connections) — `src/io/DongleTable.cpp`
+- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
+- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
+- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
+- **trim()** (4 connections) — `src/io/DongleTable.cpp`
+- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
+- **vector** (2 connections)
+- **Device** (2 connections)
+- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
-- [Community 138](Community_138.md) (2 shared connections)
-- [Community 293](Community_293.md) (2 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
+- [Community 93](Community_93.md) (11 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 587](Community_587.md) (4 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 299](Community_299.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `src/gui/App.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/DongleTable.cpp`
+- `src/io/DongleTable.hpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 98 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

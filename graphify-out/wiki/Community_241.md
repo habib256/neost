@@ -1,67 +1,64 @@
 # Community 241
 
-> 29 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
+- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
 - **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **testAcsiTransfer()** (10 connections) — `tests/acsi_transfer_logic.cpp`
+- **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
+- **.status()** (9 connections) — `src/io/Acsi.hpp`
 - **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
 - **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
 - **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
-- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
-- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
+- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
+- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
+- **.onAcsiIrq()** (3 connections) — `src/io/Fdc.hpp`
+- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
+- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
+- **.markDmaRangeError()** (3 connections) — `src/io/Acsi.hpp`
 - **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
-- **YM2149** (1 connections)
-- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- *... and 4 more nodes in this community*
+- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **main()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (10 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 248](Community_248.md) (3 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 165](Community_165.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 12](Community_12.md) (25 shared connections)
+- [Community 103](Community_103.md) (21 shared connections)
+- [Community 548](Community_548.md) (8 shared connections)
+- [Community 88](Community_88.md) (6 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `TODO.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/core/PsgAdcTap.hpp`
+- `src/io/Acsi.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Scc.hpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (63%)
-- INFERRED: 29 (37%)
+- EXTRACTED: 70 (49%)
+- INFERRED: 73 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

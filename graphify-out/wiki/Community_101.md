@@ -1,51 +1,43 @@
 # Community 101
 
-> 25 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Mode** (1 connections)
 
 ## Relationships
 
-- [Community 88](Community_88.md) (5 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 553](Community_553.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 2](Community_2.md) (18 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_force_interrupt_logic.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 35 (70%)
+- INFERRED: 15 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

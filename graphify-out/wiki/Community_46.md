@@ -33,15 +33,15 @@
 
 ## Relationships
 
-- [Community 20](Community_20.md) (24 shared connections)
+- [Community 20](Community_20.md) (22 shared connections)
 - [Community 3](Community_3.md) (12 shared connections)
-- [Community 26](Community_26.md) (12 shared connections)
-- [Community 204](Community_204.md) (9 shared connections)
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 62](Community_62.md) (5 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 646](Community_646.md) (11 shared connections)
+- [Community 186](Community_186.md) (9 shared connections)
+- [Community 76](Community_76.md) (5 shared connections)
 - [Community 195](Community_195.md) (5 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 288](Community_288.md) (2 shared connections)
 - [Community 149](Community_149.md) (2 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
 

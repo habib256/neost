@@ -1,43 +1,45 @@
 # Community 299
 
-> 15 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **string** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
-- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
-- **map** (1 connections)
-- **size_t** (1 connections)
-- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
-- **files_** (1 connections) — `src/io/GemdosContent.hpp`
-- **path_** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 201](Community_201.md) (10 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 587](Community_587.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 503](Community_503.md) (2 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 400](Community_400.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 18 (50%)
+- INFERRED: 18 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

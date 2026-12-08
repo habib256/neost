@@ -1,53 +1,36 @@
 # Community 207
 
-> 27 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **midi_compare.py** (16 connections) — `tools/midi_compare.py`
-- **MeasurementCases** (13 connections) — `tools/check_compare_titles.py`
-- **compare()** (8 connections) — `tools/midi_compare.py`
-- **read_smf()** (8 connections) — `tools/midi_compare.py`
-- **read_log()** (7 connections) — `tools/midi_compare.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
-- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
-- **main()** (5 connections) — `tools/midi_compare.py`
-- **to_smf()** (5 connections) — `tools/midi_compare.py`
-- **.smf()** (4 connections) — `tools/check_compare_titles.py`
-- **.test_audio_constant_active_envelope_has_no_correlation()** (4 connections) — `tools/check_compare_titles.py`
-- **notes_of()** (4 connections) — `tools/midi_compare.py`
-- **.test_audio_halt_with_exit_zero_is_a_capture_error()** (3 connections) — `tools/check_compare_titles.py`
-- **.test_midi_pedal_during_the_final_held_note()** (3 connections) — `tools/check_compare_titles.py`
-- **.test_smf_rejects_missing_or_truncated_tracks()** (3 connections) — `tools/check_compare_titles.py`
-- **.test_smf_type_two_is_not_one_timeline()** (3 connections) — `tools/check_compare_titles.py`
-- **_read_smf_track()** (3 connections) — `tools/midi_compare.py`
-- **hatari()** (2 connections) — `tools/check_compare_titles.py`
-- **.test_midi_invalid_clock_or_decreasing_timestamp()** (2 connections) — `tools/check_compare_titles.py`
-- **linfit()** (2 connections) — `tools/midi_compare.py`
-- **rd_vlq()** (2 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (2 connections) — `tools/midi_compare.py`
-- **.setUp()** (1 connections) — `tools/check_compare_titles.py`
-- **hatari()** (1 connections) — `tools/check_compare_titles.py`
-- **Compare ce qu'un séquenceur ST a RÉELLEMENT émis (journal `neost-headless…** (1 connections) — `tools/midi_compare.py`
-- *... and 2 more nodes in this community*
+- **UnitView** (14 connections) — `src/io/FalconIde.hpp`
+- **command** (1 connections) — `src/io/FalconIde.hpp`
+- **count** (1 connections) — `src/io/FalconIde.hpp`
+- **cylHi** (1 connections) — `src/io/FalconIde.hpp`
+- **cylLo** (1 connections) — `src/io/FalconIde.hpp`
+- **error** (1 connections) — `src/io/FalconIde.hpp`
+- **feature** (1 connections) — `src/io/FalconIde.hpp`
+- **head** (1 connections) — `src/io/FalconIde.hpp`
+- **irq** (1 connections) — `src/io/FalconIde.hpp`
+- **lba** (1 connections) — `src/io/FalconIde.hpp`
+- **phase** (1 connections) — `src/io/FalconIde.hpp`
+- **remaining** (1 connections) — `src/io/FalconIde.hpp`
+- **sector** (1 connections) — `src/io/FalconIde.hpp`
+- **status** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 26](Community_26.md) (8 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 149](Community_149.md) (3 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_compare.py`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

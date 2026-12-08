@@ -1,69 +1,59 @@
 # Community 82
 
-> 43 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
-- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
-- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (12 connections) — `CHANGELOG.md`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (10 connections) — `src/core/Machine.hpp`
-- **.fifoRefill()** (9 connections) — `src/core/DmaSound.hpp`
-- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
-- **.liveCounter()** (8 connections) — `src/core/DmaSound.hpp`
-- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
-- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
-- **.armFrameEnd()** (7 connections) — `src/core/DmaSound.hpp`
-- **.resbReset()** (7 connections) — `src/core/DmaSound.hpp`
-- **.updateDac()** (7 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::onFetchEvent()** (7 connections) — `src/core/DmaSound.cpp`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.lmcYmFactor()** (6 connections) — `src/core/DmaSound.hpp`
-- **.startNewFrame()** (6 connections) — `src/core/DmaSound.hpp`
-- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **.onHbl()** (5 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
-- **testTtDmaSoundClock()** (4 connections) — `tests/tt_dmasound_clock_logic.cpp`
-- *... and 18 more nodes in this community*
+- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (5 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
+- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
+- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (21 shared connections)
-- [Community 158](Community_158.md) (13 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 34](Community_34.md) (6 shared connections)
-- [Community 175](Community_175.md) (6 shared connections)
-- [Community 28](Community_28.md) (5 shared connections)
-- [Community 248](Community_248.md) (4 shared connections)
-- [Community 321](Community_321.md) (4 shared connections)
-- [Community 558](Community_558.md) (4 shared connections)
-- [Community 401](Community_401.md) (3 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
+- [Community 56](Community_56.md) (24 shared connections)
+- [Community 184](Community_184.md) (13 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 140](Community_140.md) (3 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
+- [Community 553](Community_553.md) (2 shared connections)
+- [Community 461](Community_461.md) (2 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
-- `docs/STCPU_BENCH.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `tests/selftest_logic.cpp`
-- `tests/tt_dmasound_clock_logic.cpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (37%)
-- INFERRED: 120 (63%)
+- EXTRACTED: 91 (73%)
+- INFERRED: 34 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

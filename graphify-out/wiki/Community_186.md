@@ -1,70 +1,78 @@
 # Community 186
 
-> 91 nodes
+> 151 nodes
 
 ## Key Concepts
 
+- **argparse** (154 connections)
 - **json** (93 connections)
+- **hashlib** (49 connections)
+- **run_timing_oracle.py** (32 connections) — `tools/run_timing_oracle.py`
 - **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **run_all.py** (19 connections) — `tools/run_all.py`
 - **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
+- **run_megaste_blitter_checks.py** (17 connections) — `tools/run_megaste_blitter_checks.py`
+- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
 - **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
+- **run_game_replay.py** (15 connections) — `tools/run_game_replay.py`
 - **libretro_netplay.py** (14 connections) — `tools/libretro_netplay.py`
 - **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **check_doc_claims.py** (13 connections) — `tools/check_doc_claims.py`
+- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
+- **parse()** (12 connections) — `tools/trace_diff.py`
+- **analyze_megaste_blitter_gap.py** (12 connections) — `tools/analyze_megaste_blitter_gap.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
+- **main()** (11 connections) — `tools/audit_vbl_witness.py`
+- **read_transfer_trace()** (11 connections) — `tools/run_timing_oracle.py`
+- **run_mfp_iack_probe.py** (11 connections) — `tools/run_mfp_iack_probe.py`
+- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
+- **build()** (10 connections) — `tools/make_timing_probe.py`
 - **default_module()** (10 connections) — `tools/run_libretro.py`
-- **collections** (10 connections)
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
-- **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **run_cyclebench.py** (9 connections) — `tools/run_cyclebench.py`
-- **main()** (8 connections) — `tools/libretro_netplay.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/libretro_corpus.py`
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/run_all.py`
-- **measure()** (7 connections) — `tools/run_cyclebench.py`
-- **multiprocessing** (7 connections)
-- **main()** (6 connections) — `tools/make_ref_traces.py`
-- **check_env_locks.py** (6 connections) — `tools/check_env_locks.py`
-- *... and 66 more nodes in this community*
+- **main()** (10 connections) — `tools/run_megaste_blitter_checks.py`
+- **capture()** (10 connections) — `tools/run_timing_oracle.py`
+- *... and 126 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (43 shared connections)
-- [Community 26](Community_26.md) (42 shared connections)
-- [Community 195](Community_195.md) (25 shared connections)
-- [Community 69](Community_69.md) (17 shared connections)
-- [Community 102](Community_102.md) (10 shared connections)
-- [Community 226](Community_226.md) (7 shared connections)
-- [Community 8](Community_8.md) (6 shared connections)
-- [Community 646](Community_646.md) (6 shared connections)
-- [Community 76](Community_76.md) (5 shared connections)
-- [Community 62](Community_62.md) (4 shared connections)
-- [Community 80](Community_80.md) (3 shared connections)
-- [Community 360](Community_360.md) (2 shared connections)
+- [Community 20](Community_20.md) (89 shared connections)
+- [Community 26](Community_26.md) (40 shared connections)
+- [Community 195](Community_195.md) (40 shared connections)
+- [Community 288](Community_288.md) (32 shared connections)
+- [Community 204](Community_204.md) (25 shared connections)
+- [Community 76](Community_76.md) (23 shared connections)
+- [Community 34](Community_34.md) (16 shared connections)
+- [Community 69](Community_69.md) (15 shared connections)
+- [Community 102](Community_102.md) (14 shared connections)
+- [Community 127](Community_127.md) (13 shared connections)
+- [Community 44](Community_44.md) (12 shared connections)
+- [Community 46](Community_46.md) (9 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/check_doc_claims.py`
+- `tools/analyze_megaste_blitter_gap.py`
+- `tools/audit_tos_patches.py`
+- `tools/audit_vbl_witness.py`
 - `tools/check_env_locks.py`
+- `tools/classify_selftests.py`
 - `tools/libretro_corpus.py`
 - `tools/libretro_netplay.py`
 - `tools/libretro_sync_campaign.py`
 - `tools/make_ref_traces.py`
+- `tools/make_timing_probe.py`
 - `tools/probe_vroom_intro_glue.py`
-- `tools/run_all.py`
 - `tools/run_cyclebench.py`
+- `tools/run_game_replay.py`
 - `tools/run_glue_sweep.py`
 - `tools/run_libretro.py`
+- `tools/run_megaste_blitter_checks.py`
+- `tools/run_megaste_bus_oracle.py`
+- `tools/run_mfp_iack_probe.py`
+- `tools/run_netusbee_boot.py`
+- `tools/run_timing_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 344 (98%)
-- INFERRED: 6 (2%)
+- EXTRACTED: 743 (99%)
+- INFERRED: 5 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

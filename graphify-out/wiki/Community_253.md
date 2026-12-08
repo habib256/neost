@@ -1,38 +1,71 @@
 # Community 253
 
-> 16 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **Reader** (17 connections) — `src/io/CompDisks.cpp`
-- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
-- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
-- **.str()** (6 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
-- **.take()** (4 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
-- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
-- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
-- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
-- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
-- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
-- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
-- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
-- **size_t** (1 connections)
-- **i_** (1 connections) — `src/io/CompDisks.cpp`
+- **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
+- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
+- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
+- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
+- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
+- **.desktopMouse_()** (8 connections) — `src/core/Machine.hpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.peek16()** (7 connections) — `src/core/Bus.hpp`
+- **.mountedPath()** (7 connections) — `src/io/Ncr5380.hpp`
+- **.desktopLineABase_()** (6 connections) — `src/core/Machine.hpp`
+- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
+- **.setMediaPathResolver()** (6 connections) — `src/io/Fdc.hpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
+- **Cœur libretro** (5 connections) — `TODO.md`
+- **.mmuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
+- **.floppyCommandActive()** (4 connections) — `src/io/Fdc.hpp`
+- **.setOverlayOrigin()** (4 connections) — `src/io/Ncr5380.hpp`
+- **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
+- **string** (4 connections)
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
+- **.voidWrites()** (3 connections) — `src/core/Bus.hpp`
+- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 123](Community_123.md) (11 shared connections)
+- [Community 496](Community_496.md) (14 shared connections)
+- [Community 103](Community_103.md) (8 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 548](Community_548.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/LIBRETRO.md`
+- `src/android/AndroidMenu.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/MediaScan.cpp`
+- `src/io/Ncr5380.hpp`
+- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 53 (40%)
+- INFERRED: 79 (60%)
 - AMBIGUOUS: 0 (0%)
 
 ---

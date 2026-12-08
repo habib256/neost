@@ -1,11 +1,11 @@
 # Community 110
 
-> 50 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **check_web_jspi.mjs** (32 connections) — `tools/check_web_jspi.mjs`
-- **main()** (22 connections) — `tools/check_web_jspi.mjs`
+- **check_web_jspi.mjs** (33 connections) — `tools/check_web_jspi.mjs`
+- **main()** (23 connections) — `tools/check_web_jspi.mjs`
 - **Bidi** (9 connections) — `tools/check_web_jspi.mjs`
 - **Cdp** (9 connections) — `tools/check_web_jspi.mjs`
 - **.send()** (8 connections) — `tools/check_web_jspi.mjs`
@@ -29,7 +29,7 @@
 - **blitStats()** (2 connections) — `tools/check_web_jspi.mjs`
 - **.addInit()** (2 connections) — `tools/check_web_jspi.mjs`
 - **.ev()** (2 connections) — `tools/check_web_jspi.mjs`
-- *... and 25 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
@@ -41,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 91 (98%)
+- EXTRACTED: 93 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

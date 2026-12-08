@@ -1,52 +1,59 @@
 # Community 127
 
-> 39 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **osk_core()** (17 connections) — `tools/run_libretro.py`
-- **osk_typed()** (17 connections) — `tools/run_libretro.py`
-- **osk_parts()** (10 connections) — `tools/run_libretro.py`
-- **play()** (10 connections) — `tools/run_libretro.py`
-- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
-- **osk_script()** (7 connections) — `tools/run_libretro.py`
-- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
-- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
-- **show_and_type()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_pointer()** (4 connections) — `tools/run_libretro.py`
-- **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
-- **after()** (2 connections) — `tools/run_libretro.py`
-- **block()** (2 connections) — `tools/run_libretro.py`
-- **hold()** (2 connections) — `tools/run_libretro.py`
-- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
-- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
-- **Machine (NSTM, sa taille est en tête) et bloc du clavier virtuel d'un état.** (1 connections) — `tools/run_libretro.py`
-- *... and 14 more nodes in this community*
+- **run_os_judges.py** (28 connections) — `tools/run_os_judges.py`
+- **import_atari_legend.py** (16 connections) — `tools/import_atari_legend.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- **import_demozoo.py** (10 connections) — `tools/import_demozoo.py`
+- **case_mint()** (9 connections) — `tools/run_os_judges.py`
+- **main()** (7 connections) — `tools/import_atari_legend.py`
+- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
+- **csv** (7 connections)
+- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
+- **rom()** (6 connections) — `tools/run_os_judges.py`
+- **gzip** (6 connections)
+- **make_catalogue()** (5 connections) — `tools/import_atari_legend.py`
+- **read_export()** (5 connections) — `tools/import_atari_legend.py`
+- **headless()** (5 connections) — `tools/run_os_judges.py`
+- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
+- **launcher()** (5 connections) — `tools/run_os_judges.py`
+- **main()** (5 connections) — `tools/run_os_judges.py`
+- **media()** (5 connections) — `tools/run_os_judges.py`
+- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
+- **recognise()** (4 connections) — `tools/import_atari_legend.py`
+- **main()** (4 connections) — `tools/import_demozoo.py`
+- **read_export()** (4 connections) — `tools/import_demozoo.py`
+- **make_image()** (4 connections) — `tools/run_os_judges.py`
+- **prg()** (4 connections) — `tools/run_os_judges.py`
+- **words()** (4 connections) — `tools/run_os_judges.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (20 shared connections)
-- [Community 262](Community_262.md) (6 shared connections)
-- [Community 333](Community_333.md) (3 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 57](Community_57.md) (1 shared connections)
+- [Community 20](Community_20.md) (16 shared connections)
+- [Community 186](Community_186.md) (13 shared connections)
+- [Community 288](Community_288.md) (7 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tools/import_atari_legend.py`
+- `tools/import_demozoo.py`
+- `tools/run_os_judges.py`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 123 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---
