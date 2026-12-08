@@ -4,26 +4,24 @@
 
 ## Key Concepts
 
-- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
-- **HeatMap** (2 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/HeatReport.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (71%)
-- INFERRED: 2 (29%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

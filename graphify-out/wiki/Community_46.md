@@ -1,6 +1,6 @@
 # Community 46
 
-> 74 nodes
+> 73 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,25 @@
 - **probe_donor()** (6 connections) — `tools/make_hd_image.py`
 - **run_batched()** (6 connections) — `tools/make_hd_image.py`
 - **main()** (6 connections) — `tools/run_tt_scsi.py`
-- *... and 49 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (33 shared connections)
-- [Community 226](Community_226.md) (24 shared connections)
-- [Community 26](Community_26.md) (23 shared connections)
-- [Community 3](Community_3.md) (19 shared connections)
-- [Community 204](Community_204.md) (9 shared connections)
-- [Community 193](Community_193.md) (8 shared connections)
+- [Community 20](Community_20.md) (43 shared connections)
+- [Community 226](Community_226.md) (22 shared connections)
+- [Community 3](Community_3.md) (16 shared connections)
+- [Community 204](Community_204.md) (14 shared connections)
+- [Community 118](Community_118.md) (13 shared connections)
+- [Community 26](Community_26.md) (8 shared connections)
 - [Community 44](Community_44.md) (8 shared connections)
-- [Community 186](Community_186.md) (7 shared connections)
 - [Community 30](Community_30.md) (7 shared connections)
+- [Community 193](Community_193.md) (6 shared connections)
 - [Community 54](Community_54.md) (6 shared connections)
-- [Community 36](Community_36.md) (5 shared connections)
-- [Community 34](Community_34.md) (5 shared connections)
+- [Community 8](Community_8.md) (5 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
 
 ## Source Files
 
-- `tools/check_hd_image.py`
 - `tools/drive_explore.py`
 - `tools/make_blitter_programs.py`
 - `tools/make_hd_image.py`
@@ -59,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 320 (100%)
+- EXTRACTED: 319 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

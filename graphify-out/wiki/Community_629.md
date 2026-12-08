@@ -1,37 +1,28 @@
 # Community 629
 
-> 10 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **fdc_written_marks_logic.cpp** (15 connections) — `tests/fdc_written_marks_logic.cpp`
-- **testFdcWrittenMarks()** (6 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **crc16()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **field()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **vector** (2 connections)
-- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **ikbd_monitor_machine_logic.cpp** (6 connections) — `tests/ikbd_monitor_machine_logic.cpp`
+- **testIkbdMonitorMachine()** (3 connections) — `tests/ikbd_monitor_machine_logic.cpp`
+- **main()** (2 connections) — `tests/ikbd_monitor_machine_logic.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (5 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `tests/ikbd_monitor_machine_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 7 (88%)
+- INFERRED: 1 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

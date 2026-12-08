@@ -1,42 +1,47 @@
 # Community 214
 
-> 15 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.load()** (6 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.save()** (5 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.responseDue()** (3 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.status()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **vector** (2 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **k** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **ScreenGeometry** (11 connections) — `src/core/HeatMapView.hpp`
+- **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
+- **testScreenSpot()** (6 connections) — `tests/heatmapview_logic.cpp`
+- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
+- **CellSpan** (4 connections) — `src/core/HeatMapView.hpp`
+- **stScreenGeometry()** (4 connections) — `src/core/HeatMapView.cpp`
+- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
+- **end** (1 connections) — `src/core/HeatMapView.hpp`
+- **first** (1 connections) — `src/core/HeatMapView.hpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **lines** (1 connections) — `src/core/HeatMapView.hpp`
+- **planes** (1 connections) — `src/core/HeatMapView.hpp`
+- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
+- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **block** (1 connections) — `src/core/HeatMapView.hpp`
+- **line** (1 connections) — `src/core/HeatMapView.hpp`
+- **plane** (1 connections) — `src/core/HeatMapView.hpp`
+- **shown** (1 connections) — `src/core/HeatMapView.hpp`
+- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 627](Community_627.md) (7 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 141](Community_141.md) (5 shared connections)
+- [Community 287](Community_287.md) (4 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_cpu_serial_logic.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (66%)
-- INFERRED: 10 (34%)
+- EXTRACTED: 29 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 362
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **.load()** (8 connections) — `src/core/Symbols.hpp`
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
+- **.count()** (6 connections) — `src/core/Symbols.hpp`
 - **string** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
 - **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
@@ -28,20 +29,19 @@
 - **string** (1 connections)
 - **addressMask_** (1 connections) — `src/core/Symbols.hpp`
 - **byName_** (1 connections) — `src/core/Symbols.hpp`
-- **addr** (1 connections) — `src/core/Symbols.hpp`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 121](Community_121.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 71](Community_71.md) (4 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 - [Community 165](Community_165.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
 - [Community 399](Community_399.md) (1 shared connections)
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (75%)
-- INFERRED: 19 (25%)
+- EXTRACTED: 58 (71%)
+- INFERRED: 24 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

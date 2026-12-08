@@ -1,6 +1,6 @@
 # Community 155
 
-> 47 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **checkMode()** (10 connections) — `tests/videl_logic.cpp`
 - **w16()** (10 connections) — `tests/videl_logic.cpp`
 - **.frameTiming()** (9 connections) — `src/core/Videl.hpp`
-- *... and 22 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
 - [Community 162](Community_162.md) (28 shared connections)
-- [Community 183](Community_183.md) (17 shared connections)
-- [Community 292](Community_292.md) (8 shared connections)
-- [Community 653](Community_653.md) (8 shared connections)
-- [Community 460](Community_460.md) (7 shared connections)
+- [Community 183](Community_183.md) (18 shared connections)
+- [Community 653](Community_653.md) (9 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
 - [Community 5](Community_5.md) (6 shared connections)
+- [Community 399](Community_399.md) (5 shared connections)
 - [Community 14](Community_14.md) (5 shared connections)
-- [Community 120](Community_120.md) (5 shared connections)
 - [Community 242](Community_242.md) (4 shared connections)
+- [Community 270](Community_270.md) (4 shared connections)
 - [Community 357](Community_357.md) (3 shared connections)
 - [Community 597](Community_597.md) (3 shared connections)
-- [Community 270](Community_270.md) (2 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 145 (51%)
-- INFERRED: 137 (49%)
+- EXTRACTED: 149 (52%)
+- INFERRED: 136 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

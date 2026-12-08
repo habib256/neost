@@ -1,6 +1,6 @@
 # Community 69
 
-> 50 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,21 @@
 - **.touch()** (3 connections) — `tools/libretro_frontend.py`
 - **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
 - **classify()** (2 connections) — `tools/libretro_corpus.py`
-- *... and 25 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (12 shared connections)
+- [Community 646](Community_646.md) (11 shared connections)
+- [Community 80](Community_80.md) (7 shared connections)
 - [Community 44](Community_44.md) (7 shared connections)
 - [Community 226](Community_226.md) (6 shared connections)
 - [Community 76](Community_76.md) (6 shared connections)
-- [Community 80](Community_80.md) (6 shared connections)
 - [Community 129](Community_129.md) (5 shared connections)
 - [Community 24](Community_24.md) (4 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 - [Community 26](Community_26.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 667](Community_667.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
+- [Community 563](Community_563.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 97 (67%)
-- INFERRED: 47 (33%)
+- EXTRACTED: 98 (68%)
+- INFERRED: 47 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

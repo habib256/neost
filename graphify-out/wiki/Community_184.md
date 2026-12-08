@@ -1,13 +1,23 @@
 # Community 184
 
-> 15 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
+- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
 - **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
 - **.reset()** (4 connections) — `src/io/TtScsi.hpp`
+- **Bus** (4 connections)
+- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
+- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
 - **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
 - **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
 - **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
@@ -22,30 +32,35 @@
 
 ## Relationships
 
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 548](Community_548.md) (4 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
+- [Community 548](Community_548.md) (5 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 351](Community_351.md) (1 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 649](Community_649.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 185](Community_185.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 - `src/core/DebugReport.cpp`
+- `src/core/Shifter.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/TtRtc.cpp`
 - `src/io/TtScsi.cpp`
 - `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (54%)
-- INFERRED: 26 (46%)
+- EXTRACTED: 52 (49%)
+- INFERRED: 55 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

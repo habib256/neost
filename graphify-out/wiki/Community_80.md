@@ -1,10 +1,11 @@
 # Community 80
 
-> 52 nodes
+> 56 nodes
 
 ## Key Concepts
 
 - **libretro_fuzz.py** (48 connections) — `tools/libretro_fuzz.py`
+- **Game** (11 connections) — `tools/libretro_frontend.py`
 - **clear_inputs()** (11 connections) — `tools/libretro_fuzz.py`
 - **set_inputs()** (11 connections) — `tools/libretro_fuzz.py`
 - **scripted()** (10 connections) — `tools/libretro_fuzz.py`
@@ -28,21 +29,21 @@
 - **stage_content()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_profiles()** (4 connections) — `tools/libretro_fuzz.py`
 - **fresh()** (4 connections) — `tools/libretro_fuzz.py`
-- **stage_states()** (4 connections) — `tools/libretro_fuzz.py`
-- *... and 27 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (7 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
+- [Community 646](Community_646.md) (10 shared connections)
+- [Community 69](Community_69.md) (7 shared connections)
 - [Community 226](Community_226.md) (5 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
 - [Community 20](Community_20.md) (3 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 200](Community_200.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 190](Community_190.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 132 (99%)
+- EXTRACTED: 146 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

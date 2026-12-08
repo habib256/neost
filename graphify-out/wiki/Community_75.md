@@ -33,7 +33,7 @@
 - [Community 451](Community_451.md) (3 shared connections)
 - [Community 104](Community_104.md) (2 shared connections)
 - [Community 51](Community_51.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 373](Community_373.md) (1 shared connections)

@@ -1,6 +1,6 @@
 # Community 117
 
-> 85 nodes
+> 90 nodes
 
 ## Key Concepts
 
@@ -29,36 +29,39 @@
 - **.onVbl()** (5 connections) — `src/core/Machine.hpp`
 - **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
 - **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
-- *... and 60 more nodes in this community*
+- *... and 65 more nodes in this community*
 
 ## Relationships
 
-- [Community 140](Community_140.md) (27 shared connections)
-- [Community 12](Community_12.md) (15 shared connections)
+- [Community 140](Community_140.md) (28 shared connections)
+- [Community 12](Community_12.md) (16 shared connections)
 - [Community 152](Community_152.md) (5 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
+- [Community 636](Community_636.md) (4 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
 - [Community 653](Community_653.md) (3 shared connections)
 - [Community 496](Community_496.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 191](Community_191.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
+- `docs/LIBRETRO.md`
 - `src/core/Machine.hpp`
+- `src/io/Acsi.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/StxImage.cpp`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 146 (67%)
-- INFERRED: 71 (33%)
+- EXTRACTED: 150 (66%)
+- INFERRED: 77 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

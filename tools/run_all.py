@@ -168,6 +168,8 @@ FAST = [
     # Disquette livrée dans TOUS les paquets : elle avait été écrasée par un test
     # d'écriture secteur et n'était plus lisible sous TOS (issue #38), sans qu'aucun
     # palier ne relise jamais cette image.
+    ("Import de l’export MariaDB Atari Legend",
+     [sys.executable, str(TOOLS / "check_atari_legend.py")]),
     ("Import des catalogues de disquettes TOSEC et No-Intro",
      [sys.executable, str(TOOLS / "check_floppy_dats.py")]),
     ("Génération d’images ACSI (dossiers, donneur et publication)",

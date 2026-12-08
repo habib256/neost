@@ -1,45 +1,68 @@
 # Community 157
 
-> 18 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **NetBackend** (9 connections) — `src/net/NetBackend.hpp`
-- **NetBackendLoop** (8 connections) — `src/net/NetBackend.hpp`
-- **NetBackendNull** (5 connections) — `src/net/NetBackend.hpp`
-- **Ne2000::poll()** (5 connections) — `src/io/Ne2000.cpp`
-- **vector** (3 connections)
-- **.recv()** (2 connections) — `src/net/NetBackend.hpp`
-- **.send()** (2 connections) — `src/net/NetBackend.hpp`
-- **.poll()** (2 connections) — `src/net/NetBackend.hpp`
-- **.recv()** (2 connections) — `src/net/NetBackend.hpp`
-- **.recv()** (2 connections) — `src/net/NetBackend.hpp`
-- **.name()** (1 connections) — `src/net/NetBackend.hpp`
-- **.~NetBackend()** (1 connections) — `src/net/NetBackend.hpp`
-- **.name()** (1 connections) — `src/net/NetBackend.hpp`
-- **.send()** (1 connections) — `src/net/NetBackend.hpp`
-- **.name()** (1 connections) — `src/net/NetBackend.hpp`
-- **.send()** (1 connections) — `src/net/NetBackend.hpp`
-- **deque** (1 connections)
-- **q_** (1 connections) — `src/net/NetBackend.hpp`
+- **.write8()** (19 connections) — `src/core/Shifter.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **Vidéo (Shifter)** (16 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (12 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.onHbl()** (10 connections) — `src/core/Machine.hpp`
+- **.videoCounter()** (10 connections) — `src/core/Shifter.hpp`
+- **.writeShifterRes()** (8 connections) — `src/core/Shifter.hpp`
+- **Shifter::writeVideoCounterByte()** (7 connections) — `src/core/VideoCounter.cpp`
+- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
+- **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
+- **.beamPos()** (4 connections) — `src/core/Shifter.hpp`
+- **.commitScanline()** (4 connections) — `src/core/Shifter.hpp`
+- **.syncCpuBus()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::beforeTtPaletteChange()** (4 connections) — `src/core/Shifter.cpp`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
+- **.beamLineActive()** (3 connections) — `src/core/Shifter.hpp`
+- **.writeVideoCounterByte()** (3 connections) — `src/core/Shifter.hpp`
+- **A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11)** (3 connections) — `CHANGELOG.md`
+- **P1 — Registres vidéo STE : 2 restes** (3 connections) — `docs/CYCLE_ACCURACY.md`
+- **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
+- **.baseWritten()** (2 connections) — `src/core/Shifter.hpp`
+- **hblShorten_** (2 connections) — `src/core/Shifter.hpp`
+- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 483](Community_483.md) (2 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 89](Community_89.md) (1 shared connections)
+- [Community 5](Community_5.md) (14 shared connections)
+- [Community 70](Community_70.md) (12 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 399](Community_399.md) (5 shared connections)
+- [Community 396](Community_396.md) (4 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 153](Community_153.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 154](Community_154.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/net/NetBackend.hpp`
+- `CHANGELOG.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 42 (34%)
+- INFERRED: 82 (66%)
 - AMBIGUOUS: 0 (0%)
 
 ---

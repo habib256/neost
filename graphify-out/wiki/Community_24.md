@@ -1,6 +1,6 @@
 # Community 24
 
-> 42 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -21,6 +21,7 @@
 - **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
 - **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
 - **drvmap()** (4 connections) — `tools/run_libretro.py`
+- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
 - **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
 - **alloc()** (2 connections) — `tools/run_libretro.py`
 - **fat()** (2 connections) — `tools/run_libretro.py`
@@ -28,8 +29,7 @@
 - **copy_of()** (1 connections) — `tools/run_libretro.py`
 - **play()** (1 connections) — `tools/run_libretro.py`
 - **disk_copy()** (1 connections) — `tools/run_libretro.py`
-- **entry()** (1 connections) — `tools/run_libretro.py`
-- *... and 17 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
@@ -39,16 +39,19 @@
 - [Community 190](Community_190.md) (3 shared connections)
 - [Community 85](Community_85.md) (2 shared connections)
 - [Community 101](Community_101.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
 - [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 106 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

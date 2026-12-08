@@ -1,6 +1,6 @@
 # Community 653
 
-> 199 nodes
+> 252 nodes
 
 ## Key Concepts
 
@@ -9,70 +9,70 @@
 - **.loader()** (127 connections) — `src/core/StateArchive.hpp`
 - **selftest_logic.cpp** (121 connections) — `tests/selftest_logic.cpp`
 - **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
-- **.reset()** (56 connections) — `src/core/Machine.hpp`
-- **.hardReset()** (55 connections) — `src/core/Machine.hpp`
+- **Rtc** (58 connections) — `src/io/Rtc.hpp`
 - **checkBool()** (50 connections) — `tests/selftest_logic.cpp`
-- **.write8()** (47 connections) — `src/core/Bus.hpp`
-- **.read8()** (38 connections) — `src/core/Bus.hpp`
+- **.ok()** (32 connections) — `src/core/StateArchive.hpp`
+- **Shifter::glueSelfTest()** (28 connections) — `src/core/VideoGlue.cpp`
 - **.read16()** (27 connections) — `src/core/Bus.hpp`
-- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
 - **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
-- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
 - **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **.saveState()** (21 connections) — `src/core/Machine.hpp`
 - **checkInt()** (20 connections) — `tests/selftest_logic.cpp`
+- **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
 - **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
-- **testFalcon040Profile()** (19 connections) — `tests/selftest_logic.cpp`
+- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
 - **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
 - **.read32()** (17 connections) — `src/core/Bus.hpp`
 - **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
 - **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
 - **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
-- *... and 174 more nodes in this community*
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testMmioFidelity()** (13 connections) — `tests/mmio_fidelity_logic.cpp`
+- *... and 227 more nodes in this community*
 
 ## Relationships
 
-- [Community 627](Community_627.md) (107 shared connections)
-- [Community 51](Community_51.md) (76 shared connections)
+- [Community 51](Community_51.md) (98 shared connections)
+- [Community 627](Community_627.md) (92 shared connections)
+- [Community 460](Community_460.md) (71 shared connections)
 - [Community 230](Community_230.md) (48 shared connections)
-- [Community 10](Community_10.md) (45 shared connections)
-- [Community 460](Community_460.md) (42 shared connections)
-- [Community 402](Community_402.md) (41 shared connections)
-- [Community 399](Community_399.md) (32 shared connections)
-- [Community 23](Community_23.md) (30 shared connections)
-- [Community 125](Community_125.md) (29 shared connections)
-- [Community 550](Community_550.md) (29 shared connections)
-- [Community 27](Community_27.md) (28 shared connections)
-- [Community 14](Community_14.md) (22 shared connections)
+- [Community 550](Community_550.md) (47 shared connections)
+- [Community 87](Community_87.md) (31 shared connections)
+- [Community 10](Community_10.md) (26 shared connections)
+- [Community 23](Community_23.md) (24 shared connections)
+- [Community 292](Community_292.md) (22 shared connections)
+- [Community 27](Community_27.md) (20 shared connections)
+- [Community 163](Community_163.md) (19 shared connections)
+- [Community 14](Community_14.md) (17 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `docs/TT_BRINGUP.md`
 - `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
 - `src/core/Machine.hpp`
 - `src/core/StateArchive.hpp`
+- `src/core/VideoGlue.cpp`
 - `src/core/YM2149.hpp`
-- `src/headless/main_headless.cpp`
+- `src/io/Rtc.cpp`
 - `src/io/Rtc.hpp`
-- `src/io/Scc.hpp`
-- `src/io/Scu.hpp`
-- `tests/acia_odd_byte_logic.cpp`
+- `src/io/TtRtc.cpp`
 - `tests/acsi_write_destination_logic.cpp`
 - `tests/blitter_reset_instruction_logic.cpp`
 - `tests/blitter_share_gap_logic.cpp`
-- `tests/bus_mmio_mirror_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/dmasound_mmio_state_logic.cpp`
+- `tests/dmasound_state_bounds_logic.cpp`
+- `tests/falcon_nvram_logic.cpp`
+- `tests/falcon_scsi_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 777 (51%)
-- INFERRED: 749 (49%)
+- EXTRACTED: 926 (61%)
+- INFERRED: 583 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

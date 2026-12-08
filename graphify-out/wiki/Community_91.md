@@ -1,50 +1,62 @@
 # Community 91
 
-> 25 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **.synthesizeFrame()** (12 connections) — `src/core/YM2149.hpp`
+- **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
+- **.ym250Hz()** (7 connections) — `src/core/YM2149.hpp`
+- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
+- **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
+- **.tapRaw()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **.dacTable()** (4 connections) — `src/core/YM2149.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
+- **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
+- **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
+- **.tick250()** (3 connections) — `src/core/YM2149.hpp`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
+- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
+- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
+- **rndCompute()** (2 connections) — `src/core/YM2149.cpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 627](Community_627.md) (6 shared connections)
-- [Community 276](Community_276.md) (5 shared connections)
-- [Community 135](Community_135.md) (3 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 28](Community_28.md) (21 shared connections)
+- [Community 13](Community_13.md) (9 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 351](Community_351.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 399](Community_399.md) (2 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 422](Community_422.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 63 (62%)
+- INFERRED: 39 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

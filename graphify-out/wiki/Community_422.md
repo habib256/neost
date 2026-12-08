@@ -1,41 +1,48 @@
 # Community 422
 
-> 16 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **run_spec512_truth.py** (16 connections) — `tools/run_spec512_truth.py`
-- **main()** (13 connections) — `tools/run_spec512_truth.py`
-- **Fat** (6 connections) — `tools/run_spec512_truth.py`
-- **.walk()** (5 connections) — `tools/run_spec512_truth.py`
-- **finish_results()** (5 connections) — `tools/run_spec512_truth.py`
-- **screen_area()** (4 connections) — `tools/run_spec512_truth.py`
-- **decode_spc()** (3 connections) — `tools/run_spec512_truth.py`
-- **decode_spu()** (3 connections) — `tools/run_spec512_truth.py`
-- **.read()** (3 connections) — `tools/run_spec512_truth.py`
-- **read_ppm()** (3 connections) — `tools/run_spec512_truth.py`
-- **render()** (3 connections) — `tools/run_spec512_truth.py`
-- **Path** (2 connections)
-- **.__init__()** (1 connections) — `tools/run_spec512_truth.py`
-- **Couleur RVB 3 bits par pixel (une valeur par composante), décalée de `shift`…** (1 connections) — `tools/run_spec512_truth.py`
-- **Comparer uniquement les machines exécutées, sans masquer leurs régressions.** (1 connections) — `tools/run_spec512_truth.py`
-- **FAT12 d'une disquette .ST, en lecture.** (1 connections) — `tools/run_spec512_truth.py`
+- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
+- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
+- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
+- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
+- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
+- **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 226](Community_226.md) (7 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
+- [Community 12](Community_12.md) (11 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 276](Community_276.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_spec512_truth.py`
+- `TODO.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 23 (55%)
+- INFERRED: 19 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

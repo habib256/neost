@@ -1,67 +1,66 @@
 # Community 81
 
-> 43 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
-- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
-- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
-- **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
-- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
-- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
-- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
-- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
-- **.mbit()** (4 connections) — `src/core/Bus.hpp`
-- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
-- **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
-- **size_t** (4 connections)
-- **Bus** (4 connections)
-- **.ttVideoPalette()** (3 connections) — `src/core/Bus.hpp`
-- **Le Bus** (3 connections) — `DEV.md`
-- *... and 18 more nodes in this community*
+- **runKioskMenu()** (20 connections) — `src/gui/AppLoop.cpp`
+- **KioskNav** (16 connections) — `src/gui/AppLoop.cpp`
+- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
+- **kioskScanDisks()** (10 connections) — `src/gui/KioskMenu.cpp`
+- **kioskPageList()** (9 connections) — `src/gui/AppLoop.cpp`
+- **kioskPageRomDirs()** (9 connections) — `src/gui/AppLoop.cpp`
+- **joyResolveRoles()** (9 connections) — `src/gui/JoyMap.cpp`
+- **kioskPageBrowse()** (8 connections) — `src/gui/AppLoop.cpp`
+- **kioskPageJoy()** (7 connections) — `src/gui/AppLoop.cpp`
+- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
+- **JoyMap.cpp** (7 connections) — `src/gui/JoyMap.cpp`
+- **.device()** (6 connections) — `src/io/Isp1160.hpp`
+- **joymapSerialize()** (6 connections) — `src/gui/JoyMap.cpp`
+- **drawKioskDiskMenu()** (6 connections) — `src/gui/KioskMenu.cpp`
+- **joyGuid()** (5 connections) — `src/gui/JoyMap.cpp`
+- **joymapParse()** (5 connections) — `src/gui/JoyMap.cpp`
+- **kioskScanBrowse()** (5 connections) — `src/gui/KioskMenu.cpp`
+- **App** (5 connections)
+- **kioskPageQuit()** (4 connections) — `src/gui/AppLoop.cpp`
+- **kioskPruneRomDirs()** (4 connections) — `src/gui/KioskMenu.cpp`
+- **FPU transcendantes bit-exact, suite Hatari rejouée, nouveaux étalons et sondes (2026-10-20)** (4 connections) — `CHANGELOG.md`
+- **kioskComputeShortcuts()** (3 connections) — `src/gui/KioskMenu.cpp`
+- **kioskMoveKey()** (3 connections) — `src/gui/KioskMenu.hpp`
+- **string** (3 connections)
+- **string** (3 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (17 shared connections)
-- [Community 460](Community_460.md) (12 shared connections)
-- [Community 23](Community_23.md) (8 shared connections)
-- [Community 653](Community_653.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 184](Community_184.md) (3 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
+- [Community 136](Community_136.md) (30 shared connections)
+- [Community 550](Community_550.md) (17 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 124](Community_124.md) (2 shared connections)
-- [Community 185](Community_185.md) (2 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/BitmapView.cpp`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/io/TtRtc.hpp`
-- `src/io/TtScsi.hpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `src/core/Machine.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/JoyMap.cpp`
+- `src/gui/KioskMenu.cpp`
+- `src/gui/KioskMenu.hpp`
+- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (55%)
-- INFERRED: 63 (45%)
+- EXTRACTED: 73 (54%)
+- INFERRED: 62 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

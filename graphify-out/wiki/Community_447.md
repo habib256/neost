@@ -1,11 +1,13 @@
 # Community 447
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **main()** (18 connections) — `tests/hayes_modem_logic.cpp`
+- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
 - **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
+- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
 - **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
 - **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
 - **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
@@ -13,23 +15,27 @@
 - **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
 - **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
 - **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 56](Community_56.md) (5 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
+- [Community 56](Community_56.md) (9 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
 - [Community 255](Community_255.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
 - [Community 136](Community_136.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
 - [Community 227](Community_227.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
 - `src/io/Scc.hpp`
 - `src/net/HayesModem.cpp`
 - `src/net/HayesModem.hpp`
@@ -37,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 14 (45%)
-- INFERRED: 17 (55%)
+- EXTRACTED: 19 (49%)
+- INFERRED: 20 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---
