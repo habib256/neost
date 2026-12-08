@@ -168,6 +168,8 @@ FAST = [
     # palier ne relise jamais cette image.
     ("Import des catalogues de disquettes TOSEC et No-Intro",
      [sys.executable, str(TOOLS / "check_floppy_dats.py")]),
+    ("Génération d’images ACSI (dossiers, donneur et publication)",
+     [sys.executable, str(TOOLS / "check_hd_image.py")]),
     ("Contrôle structurel FAT12 (cas limites)",
      [sys.executable, str(TOOLS / "check_fat12_structure.py")]),
     ("Disquette livrée (disks/diskA.st : FAT12 valide, conforme au générateur)",
