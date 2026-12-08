@@ -1,40 +1,40 @@
 # Community 325
 
-> 13 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **MemoryMap** (20 connections) — `src/core/HeatMapView.hpp`
-- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
-- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
-- **addressDigits** (1 connections) — `src/core/HeatMapView.hpp`
-- **falconFastRam** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **base2** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **data** (1 connections) — `src/core/HeatMapView.hpp`
-- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **half** (1 connections) — `src/core/HeatMapView.hpp`
-- **window** (1 connections) — `src/core/HeatMapView.hpp`
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **size_t** (2 connections)
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (6 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 287](Community_287.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
+- [Community 332](Community_332.md) (7 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

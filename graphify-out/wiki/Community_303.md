@@ -1,39 +1,49 @@
 # Community 303
 
-> 13 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
+- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
+- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
+- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
+- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
+- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
+- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
 
 ## Relationships
 
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 89](Community_89.md) (17 shared connections)
+- [Community 483](Community_483.md) (9 shared connections)
+- [Community 51](Community_51.md) (5 shared connections)
+- [Community 587](Community_587.md) (3 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_control_logic.cpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (84%)
-- INFERRED: 4 (16%)
+- EXTRACTED: 52 (81%)
+- INFERRED: 12 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

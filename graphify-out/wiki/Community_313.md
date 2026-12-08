@@ -1,24 +1,20 @@
 # Community 313
 
-> 26 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **ModemPort** (15 connections) — `src/net/HayesModem.hpp`
-- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
 - **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
+- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
 - **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
-- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **function** (3 connections)
-- **Scc** (3 connections)
-- **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
 - **.setDcd()** (2 connections) — `src/net/HayesModem.hpp`
 - **unique_ptr** (2 connections)
 - **unique_ptr** (2 connections)
@@ -29,28 +25,33 @@
 - **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
 - **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
 - **Mfp** (1 connections)
-- *... and 1 more nodes in this community*
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (17 shared connections)
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 483](Community_483.md) (1 shared connections)
+- [Community 196](Community_196.md) (5 shared connections)
+- [Community 56](Community_56.md) (4 shared connections)
+- [Community 255](Community_255.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
 - [Community 298](Community_298.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
-- [Community 178](Community_178.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
+- `src/gui/App.cpp`
 - `src/net/HayesModem.cpp`
 - `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (84%)
-- INFERRED: 9 (16%)
+- EXTRACTED: 38 (68%)
+- INFERRED: 18 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

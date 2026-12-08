@@ -1,44 +1,44 @@
 # Community 625
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
+- **.render()** (11 connections) — `src/core/Crossbar.hpp`
 - **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
-- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
-- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
+- **.adcConvert()** (5 connections) — `src/core/Crossbar.hpp`
+- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
+- **micLevel** (3 connections) — `src/core/Crossbar.hpp`
+- **.codecMuted()** (2 connections) — `src/core/Crossbar.hpp`
+- **psgLevel** (2 connections) — `src/core/Crossbar.hpp`
+- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
+- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Headphone** (1 connections) — `src/core/Crossbar.hpp`
 - **Monitor** (1 connections) — `src/core/Crossbar.hpp`
 - **Speaker** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 649](Community_649.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/main_android.cpp`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
 - `src/core/Crossbar.hpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (62%)
-- INFERRED: 10 (38%)
+- EXTRACTED: 18 (58%)
+- INFERRED: 13 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

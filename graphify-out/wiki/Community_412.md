@@ -1,48 +1,42 @@
 # Community 412
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
-- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
-- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
-- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
-- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
-- **emscripten** (2 connections)
-- **mman** (1 connections)
-- **pthread** (1 connections)
-- **ucontext** (1 connections)
+- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Mode** (3 connections)
+- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (7 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 575](Community_575.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 542](Community_542.md) (2 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 126](Community_126.md) (1 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 2](Community_2.md) (8 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 27 (82%)
+- INFERRED: 6 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

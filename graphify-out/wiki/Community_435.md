@@ -18,11 +18,11 @@
 
 ## Relationships
 
-- [Community 51](Community_51.md) (7 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
+- [Community 51](Community_51.md) (8 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
 - [Community 72](Community_72.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
 - [Community 653](Community_653.md) (1 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
 
 ## Source Files
 

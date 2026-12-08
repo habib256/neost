@@ -5,9 +5,11 @@ import argparse
 import hashlib
 import io
 import json
+import shutil
 import struct
 import subprocess
 import unittest
+import wave
 import zlib
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -241,6 +243,83 @@ class MeasurementCases(unittest.TestCase):
                 events = [(0, "90 3C 40"), *pedal, (250, "80 3C 00")]
                 log.write_text("# cpu_hz=1000\n" + "".join(f"{t} {b}\n" for t, msg in events for b in msg.split()))
                 self.assertEqual(midi_compare.compare(log, song, 5, 1, 0, 12), expected)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg unavailable")
+    def test_audio_opposite_stereo_channels(self):
+        path = self.work / "stereo.wav"
+        with wave.open(str(path), "wb") as wav:
+            wav.setparams((2, 2, compare_sound.RATE, 0, "NONE", ""))
+            wav.writeframes(struct.pack("<hhhh", 1000, -1000, -1000, 1000) * (compare_sound.WINDOW // 2))
+        self.assertAlmostEqual(compare_sound.envelope(path)[0], 1000, delta=1)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg unavailable")
+    def test_audio_mono_gain_and_stereo_dc(self):
+        for channels, frame, expected in ((1, (1000, -1000), 1000), (2, (500, -500, 500, -500), 0)):
+            path = self.work / "control.wav"
+            with wave.open(str(path), "wb") as wav:
+                wav.setparams((channels, 2, compare_sound.RATE, 0, "NONE", ""))
+                wav.writeframes(struct.pack("<" + "h" * len(frame), *frame) * (compare_sound.WINDOW // 2))
+            self.assertAlmostEqual(compare_sound.envelope(path)[0], expected, delta=1)
+
+    def test_audio_tied_periodic_shifts(self):
+        repeated = [100, 200] * 50
+        self.assertEqual(compare_sound.best_shift(repeated, repeated, 1)[1], 0)
+
+    def test_audio_constant_fractional_envelope(self):
+        self.assertIsNone(compare_sound.correlation([100.2] * 26, [100.2] * 26))
+
+    def assert_sound_option_rejected(self, option, value):
+        disk = self.work / "test.st"
+        disk.touch()
+        argv = ["compare_sound.py", str(self.work / "out"), str(disk), option, value]
+        with patch.object(compare_sound.sys, "argv", argv), patch.object(compare_sound, "HATARI", disk), \
+                patch.object(compare_sound, "HEADLESS", disk), patch.object(compare_sound.shutil, "which", return_value="ffmpeg"), \
+                patch.object(compare_sound, "compare", return_value={"verdict": "ok"}) as capture, \
+                self.assertRaises(SystemExit) as exc:
+            compare_sound.main()
+        self.assertEqual(exc.exception.code, 2)
+        capture.assert_not_called()
+
+    def test_audio_window_option(self):
+        self.assert_sound_option_rejected("--window", "nan")
+
+    def test_audio_correlation_option(self):
+        self.assert_sound_option_rejected("--min-corr", "-1.2")
+
+    def test_audio_jobs_option(self):
+        self.assert_sound_option_rejected("--jobs", "0")
+
+    def test_audio_frames_option(self):
+        self.assert_sound_option_rejected("--frames", "0")
+
+    def test_audio_missing_launch_disk(self):
+        result = compare_sound.compare(self.work / "absent.st", SimpleNamespace(launch=True))
+        self.assertEqual(result["verdict"], "error")
+
+    def test_audio_same_name_different_disks(self):
+        paths = []
+        for directory in ("a", "b"):
+            path = self.work / directory / "game.st"
+            path.parent.mkdir()
+            path.touch()
+            paths.append(path)
+        rows = [compare_sound.compare(p, SimpleNamespace(launch=True)) for p in paths]
+        self.assertNotEqual(rows[0], rows[1])
+
+    def test_audio_fifo_write_error(self):
+        disk = self.work / "original.st"
+        disk.touch()
+        args = SimpleNamespace(rom="tos.img", machine="st", mem="1m", frames=100, auto=None)
+        with patch.object(compare_sound.subprocess, "Popen") as start, \
+                patch.object(compare_sound.os, "open", return_value=42), \
+                patch.object(compare_sound.os, "write", side_effect=BrokenPipeError), \
+                patch.object(compare_sound.os, "close") as close:
+            proc = start.return_value
+            proc.poll.return_value = None
+            with self.assertRaises(BrokenPipeError):
+                compare_sound.run_hatari(disk, args, self.work, self.work / "h.wav")
+            close.assert_called_once_with(42)
+            proc.wait.assert_called()
 
     def test_audio_halt_with_exit_zero_is_a_capture_error(self):
         path = self.work / "d.st"

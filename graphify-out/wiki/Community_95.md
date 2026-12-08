@@ -1,10 +1,11 @@
 # Community 95
 
-> 43 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **FloppyDisk** (37 connections) — `src/io/Fdc.hpp`
+- **Fdc::MediaCopy** (12 connections) — `src/io/Fdc.cpp`
 - **string** (9 connections)
 - **StOverrideTrack** (8 connections) — `src/io/Fdc.hpp`
 - **.mountAcsi()** (6 connections) — `src/io/Fdc.hpp`
@@ -15,6 +16,7 @@
 - **Fdc::stOverrideHere()** (3 connections) — `src/io/Fdc.cpp`
 - **vector** (3 connections)
 - **.mountedCompanionPath()** (2 connections) — `src/io/Fdc.hpp`
+- **map** (1 connections)
 - **map** (1 connections)
 - **unique_ptr** (1 connections)
 - **density** (1 connections) — `src/io/Fdc.hpp`
@@ -27,21 +29,18 @@
 - **FMT_MSA** (1 connections) — `src/io/Fdc.hpp`
 - **FMT_ST** (1 connections) — `src/io/Fdc.hpp`
 - **IMG_ST** (1 connections) — `src/io/Fdc.hpp`
-- **IMG_STX** (1 connections) — `src/io/Fdc.hpp`
-- **msaSides** (1 connections) — `src/io/Fdc.hpp`
-- *... and 18 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (13 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 197](Community_197.md) (2 shared connections)
+- [Community 12](Community_12.md) (14 shared connections)
+- [Community 39](Community_39.md) (6 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 636](Community_636.md) (2 shared connections)
 - [Community 117](Community_117.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 178](Community_178.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 - [Community 496](Community_496.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
 - [Community 392](Community_392.md) (1 shared connections)
 - [Community 136](Community_136.md) (1 shared connections)
 
@@ -52,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 66 (93%)
-- INFERRED: 5 (7%)
+- EXTRACTED: 77 (94%)
+- INFERRED: 5 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

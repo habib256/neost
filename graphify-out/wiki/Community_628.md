@@ -1,30 +1,30 @@
 # Community 628
 
-> 3 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **.attachUltraSatan()** (4 connections) — `src/io/Fdc.hpp`
-- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
-- **UltraSatan** (1 connections)
+- **After** (9 connections) — `src/io/Fpu.hpp`
+- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
+- **GenOp** (1 connections) — `src/io/Fpu.hpp`
+- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
+- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
+- **None** (1 connections) — `src/io/Fpu.hpp`
+- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 178](Community_178.md) (1 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 180](Community_180.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/io/Fdc.hpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (43%)
-- INFERRED: 4 (57%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

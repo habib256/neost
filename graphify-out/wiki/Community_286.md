@@ -1,6 +1,6 @@
 # Community 286
 
-> 24 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,8 @@
 - **Carte mémoire et expiration du bus** (3 connections) — `docs/TT_BRINGUP.md`
 - **Interruptions et horloge** (3 connections) — `docs/TT_BRINGUP.md`
 - **Amorçage avec EmuTOS** (2 connections) — `docs/TT_BRINGUP.md`
+- **Relevé d’amorçage** (2 connections) — `docs/TT_BRINGUP.md`
+- **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
 - **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
 - **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
@@ -27,16 +29,16 @@
 - **Sauvegarde et vérification de la reprise** (1 connections) — `docs/TT_BRINGUP.md`
 - **Sources** (1 connections) — `docs/TT_BRINGUP.md`
 - **Stimuli de mesure pour vidéo, DMA et interruptions** (1 connections) — `docs/TT_BRINGUP.md`
-- **Systèmes et pilotes réels** (1 connections) — `docs/TT_BRINGUP.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
 - [Community 245](Community_245.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 27 (84%)
+- INFERRED: 5 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

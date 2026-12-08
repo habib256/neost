@@ -1,6 +1,6 @@
 # Community 142
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
 - **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
 - **.restart()** (2 connections) — `src/core/Shifter.hpp`
-- **.setLineForTest()** (2 connections) — `src/core/Shifter.hpp`
 - **.read()** (1 connections) — `src/core/Shifter.hpp`
 - **delayedAddr** (1 connections) — `src/core/Shifter.hpp`
 - **delayedOffset** (1 connections) — `src/core/Shifter.hpp`
@@ -31,16 +30,14 @@
 
 ## Relationships
 
-- [Community 70](Community_70.md) (7 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
+- [Community 70](Community_70.md) (6 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 137](Community_137.md) (3 shared connections)
 - [Community 138](Community_138.md) (2 shared connections)
-- [Community 137](Community_137.md) (2 shared connections)
-- [Community 542](Community_542.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
 - [Community 219](Community_219.md) (1 shared connections)
 - [Community 396](Community_396.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 636](Community_636.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 36 (78%)
+- INFERRED: 10 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---
