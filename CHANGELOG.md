@@ -1,10 +1,32 @@
 # Changelog — NeoST
 
 (c) 2026 VERHILLE Arnaud. **La chronologie** : releases, puis les chantiers datés dans
-l'ordre inverse. Version courante : **0.7.1**.
+l'ordre inverse. Version courante : **0.7.2**.
 
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
+
+## 0.7.2 — Falcon à 68040 expérimental, robustesse face aux entrées hostiles (2026-12-08)
+
+**Les profils TT030 et Falcon030 restent expérimentaux.**
+
+- **Falcon030 à 68040 générique**, expérimental : `--falcon-cpu 68040|68lc040`, à 16 ou
+  32 MHz, avec RAM rapide. Ce n’est ni une Afterburner040 ni une CT60.
+- **TT et Falcon** : changement de CD en cours de session, SSI du DSP56001 d’après le
+  manuel, SCC du TT sur son horloge la plus lente. Un programme DSP ne peut plus geler
+  l’émulateur.
+- **Closure (Sync)** : logos nets sur STE, Mega STE et STF en état de réveil 2.
+- **Robustesse** : feuilles `.cue`, archives de disquettes, images STX, états
+  sauvegardés, modem Hayes, anneau MIDI et NAT résistent aux entrées forgées trouvées
+  par plusieurs passes de relecture adversariale.
+- **Interface** : les onglets gardent leur place à travers le plein écran ; une image de
+  disque dur ne se monte plus sur deux unités ; l’éditeur de NVRAM suit la machine.
+- **Lancement** : `./run.sh` et `./setup.sh` fonctionnent avec le bash 3.2 de macOS.
+- **Cœur** : Moira suit le master amont `6fe85982`.
+
+Le format d'état passe à **v89** : un état de la 0.7.1 se reprend avec le binaire qui l'a
+créé. [Détail par puce](docs/IMPLEMENTED.md) ·
+[Notes de version en anglais](docs/release-notes/0.7.2.md)
 
 ## 0.7.1 — puces du TT030 et du Falcon030, toujours expérimentaux (2026-12-05)
 
