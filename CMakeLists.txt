@@ -579,7 +579,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/ikbd_monitor_machine_logic.cpp tests/ikbd_autosend_logic.cpp tests/dmasound_mono_logic.cpp tests/shifter_state_geometry_logic.cpp
     tests/host_frontend_logic.cpp src/audio/MidiInHost.cpp
     src/audio/GmSynth.cpp src/gui/AppConfig.cpp src/gui/StKeysSymbolic.cpp
-    src/libretro/InputMap.cpp src/libretro/Osk.cpp)
+    src/libretro/InputMap.cpp src/libretro/Osk.cpp src/libretro/Cheats.cpp)
 target_link_libraries(neost-selftest PRIVATE neost_core)
 target_include_directories(neost-selftest PRIVATE "${CMAKE_SOURCE_DIR}/src"
     "${CMAKE_SOURCE_DIR}/extern/tsf"

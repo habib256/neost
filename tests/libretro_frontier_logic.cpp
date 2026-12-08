@@ -26,6 +26,8 @@
 #include "core/Pacing.hpp"
 #include "io/StJoyBits.hpp"
 #include "libretro/InputMap.hpp"
+#include "libretro/Cheats.hpp"
+#include "libretro/Osk.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -492,5 +494,107 @@ int testLibretroInputEdgeCases() {
     resetRuntime();
 
     std::printf("[libretro-input] 10 cases, %d FAIL\n", failures);
+    return failures;
+}
+
+namespace {
+// Q dans le clavier virtuel américain à 320 × 200 (X=28, Y=164).
+bool pointerDown = false;
+int16_t oskPointer(unsigned, unsigned device, unsigned index, unsigned id) {
+    if (device != RETRO_DEVICE_POINTER || index != 0) return 0;
+    if (id == RETRO_DEVICE_ID_POINTER_PRESSED) return pointerDown;
+    if (id == RETRO_DEVICE_ID_POINTER_X) return -27000;
+    if (id == RETRO_DEVICE_ID_POINTER_Y) return 21000;
+    return 0;
+}
+}  // namespace
+
+int testLibretroCheatsAndKeyboard() {
+    using namespace neost::lr;
+    int failures = 0;
+    auto check = [&](bool ok, const char* label) {
+        if (!ok) {
+            ++failures;
+            std::fprintf(stderr, "[libretro-cheats-osk] FAIL %s\n", label);
+        }
+    };
+    std::vector<CheatWrite> writes;
+    std::string err;
+    check(parseCheat("\xEF\xBB\xBF" "$600:5A", writes, err) && writes.size() == 1 &&
+          writes[0].addr == 0x600 && writes[0].value == 0x5A,
+          "1: a UTF-8 BOM leaves the first cheat readable");
+    check(parseCheat("600 5A 601 A5", writes, err) && writes.size() == 2 &&
+          writes[0].value == 0x5A && writes[1].addr == 0x601 && writes[1].value == 0xA5,
+          "2: multiple space-delimited writes on one line");
+    check(parseCheat("600 5A 601=A5 602 FF", writes, err) && writes.size() == 3 &&
+          writes[1].value == 0xA5 && writes[2].addr == 0x602,
+          "3: both assignment styles can be pasted together");
+    check(parseCheat("600 ? FF 5A", writes, err) && writes.size() == 1 &&
+          writes[0].conditional && writes[0].compare == 0xFF && writes[0].value == 0x5A,
+          "4: conditional space-delimited write with spaces around the question mark");
+    const bool refused = !parseCheat("600:5A + broken", writes, err) && writes.empty() && !err.empty();
+    check(refused && parseCheat("600:5A", writes, err) && err.empty(),
+          "5: successful retry clears the previous error");
+
+    const std::vector<uint32_t> frame(320 * 200);
+    auto compose = [&] { composeOverlay(frame.data(), 320, 320, 200, {}, {}); };
+    auto open = [&] {
+        pointerDown = false;
+        oskReset({});
+        oskToggle();
+        compose();
+    };
+    oskReset({});
+    compose();
+    helpToggle();
+    pointerDown = true;
+    const auto dismiss = oskInput(0, oskPointer);
+    oskToggle();
+    const auto stillDown = oskInput(0, oskPointer);
+    check(dismiss.pointerOwned && stillDown.pointerOwned && !oskKeyHeld(0x10),
+          "6: a contact that dismissed help cannot type after opening the keyboard");
+
+    open();
+    pointerDown = true;
+    oskInput(0, oskPointer);
+    const bool touching = oskKeyHeld(0x10);
+    const auto disconnected = oskInput(0, nullptr);
+    check(touching && !oskKeyHeld(0x10) && !disconnected.busy,
+          "7: disconnecting pointer input releases the virtual key");
+
+    oskReset({});
+    oskUseDefaultBinding(true);
+    constexpr uint32_t l3 = 1u << RETRO_DEVICE_ID_JOYPAD_L3;
+    oskInput(l3, nullptr);
+    oskUseDefaultBinding(false);
+    oskInput(l3, nullptr);
+    oskUseDefaultBinding(true);
+    oskInput(0, nullptr);
+    check(!oskOpen() && !helpOpen(), "8: an interrupted L3 gesture cannot toggle the overlay");
+
+    open();
+    oskReset({});
+    oskToggle();
+    pointerDown = true;
+    const auto beforeVideo = oskInput(0, oskPointer);
+    check(!beforeVideo.pointerOwned && !oskKeyHeld(0x10),
+          "9: a new session cannot hit-test an old framebuffer");
+
+    open();
+    constexpr uint32_t right = 1u << RETRO_DEVICE_ID_JOYPAD_RIGHT;
+    constexpr uint32_t down = 1u << RETRO_DEVICE_ID_JOYPAD_DOWN;
+    auto cursor = [] {
+        std::array<uint8_t, kOskStateBytes> state{};
+        oskSave(state.data());
+        return state[11];
+    };
+    oskInput(right, nullptr);
+    oskInput(right | down, nullptr);
+    const uint8_t before = cursor();
+    oskInput(right, nullptr);
+    check(cursor() != before, "10: releasing the newer direction resumes the one still held");
+    oskReset({});
+    pointerDown = false;
+    std::printf("[libretro-cheats-osk] 10 cases, %d FAIL\n", failures);
     return failures;
 }

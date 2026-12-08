@@ -744,7 +744,13 @@ void oskOneShotToggle() {
 void helpToggle() { openHelp(!helpOpen()); }
 bool oskOpen() { return g.open != 0; }
 bool helpOpen() { return g.help != State::Help::Off; }
-void oskUseDefaultBinding(bool on) { g_defaultBinding = on; }
+void oskUseDefaultBinding(bool on) {
+    if (g_defaultBinding != on) {
+        g.l3Count = 0;
+        g.l3Used = 0;
+    }
+    g_defaultBinding = on;
+}
 void oskSetHost(const OskHost& host) { g_host = host; }
 void oskSetHelpControls(std::vector<std::pair<std::string, std::string>> lines) { g_controls = std::move(lines); }
 void oskSetPauseOnHelp(bool on) { g_pauseOnHelp = on; }
@@ -760,6 +766,7 @@ bool oskPaused() {
 
 void oskReset(const std::vector<uint8_t>& rom) {
     g = State{};
+    g_lastW = g_lastH = 0;
     g.cursor = uint8_t(kInitialCursor);
     g_leg = readLegends(rom);
     validateCursor();
@@ -795,12 +802,12 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
     // Liaison par défaut : L3 bref (au relâchement) = clavier ; L3 tenu = aide.
     if (g_defaultBinding) {
         constexpr uint32_t l3 = bit(RETRO_DEVICE_ID_JOYPAD_L3);
-        if (pad & l3) {
+        if ((pad & l3) && ((pressed & l3) || g.l3Count)) {
             if (g.l3Count < 0xFFFF) ++g.l3Count;
             if (g.l3Count == kLongPressFrames && !g.l3Used) { g.l3Used = 1; openHelp(!helpOpen()); }
         }
         if (released & l3) {
-            if (!g.l3Used) {
+            if (g.l3Count && !g.l3Used) {
                 if (helpOpen()) openHelp(false);
                 else oskToggle();
             }
@@ -840,11 +847,14 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
             releaseHeld(g.ptrKey);
             capture = false;
         }
-        // Le front du toucher ne sert que clavier ou aide ouverts : fermés, un doigt sur le
-        // GEM ne laisse rien dans l'état (même état qu'un cœur sans clavier virtuel).
-        const bool track = g.open || helpOpen();
+        // Un contact reçu par le clavier ou l'aide reste capturé jusqu'à son
+        // relâchement, même si le panneau a été fermé entre-temps.
+        const bool track = g.open || helpOpen() || capture;
         g.ptrFlags = uint8_t((track && down ? 1 : 0) | (two ? 2 : 0) | (capture ? 4 : 0));
         out.pointerOwned = capture;
+    } else {
+        releaseHeld(g.ptrKey);
+        g.ptrFlags = 0;
     }
 
     // Bouton relâché : sa touche aussi, même aide ouverte (ouverte pendant une frappe,
@@ -874,10 +884,13 @@ OskFilter oskInput(uint32_t pad, retro_input_state_t input) {
         out.pad = 0;
     } else if (g.open) {
         // Croix : un pas au front, puis répétition tant qu'elle est tenue.
-        unsigned dir = 0;
+        unsigned dir = 0, heldDir = 0;
         for (unsigned d : {RETRO_DEVICE_ID_JOYPAD_UP, RETRO_DEVICE_ID_JOYPAD_DOWN, RETRO_DEVICE_ID_JOYPAD_LEFT,
-                           RETRO_DEVICE_ID_JOYPAD_RIGHT})
+                           RETRO_DEVICE_ID_JOYPAD_RIGHT}) {
             if (pressed & bit(d)) dir = d + 1;
+            else if (pad & bit(d)) heldDir = d + 1;
+        }
+        if (!dir && g.repDir && (released & bit(g.repDir - 1u))) dir = heldDir;
         if (dir) { move(dir - 1); g.repDir = uint8_t(dir); g.repCount = 0; }
         else if (g.repDir && (pad & bit(g.repDir - 1u))) {
             if (g_repeatDelay && g.repCount < g_repeatDelay + g_repeatPeriod) ++g.repCount;

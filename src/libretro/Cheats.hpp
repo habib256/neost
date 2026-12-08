@@ -13,8 +13,8 @@
 //    AAAAAA VV          adresse et valeur séparées par une espace
 //    AAAAAA?CC:VV       écrit VV seulement si la RAM vaut CC (même taille que VV)
 //  La taille vient du nombre de chiffres de la valeur : 1-2 → octet, 3-4 → mot,
-//  5-8 → long mot. Plusieurs codes dans une entrée : séparés par `+`, `;`, `,` ou une
-//  fin de ligne (forme des fichiers .cht de RetroArch).
+//  5-8 → long mot. Plusieurs codes dans une entrée : séparés par une espace, `+`,
+//  `;`, `,` ou une fin de ligne (forme des fichiers .cht de RetroArch).
 //
 //  Déterminisme : l'ensemble actif est ordonné par index, appliqué à l'identique sur
 //  les trames montrées et cachées (anticipation, netplay). Les triches ne sont PAS dans
