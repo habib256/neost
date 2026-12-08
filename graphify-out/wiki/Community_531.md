@@ -1,58 +1,71 @@
 # Community 531
 
-> 30 nodes
+> 53 nodes
 
 ## Key Concepts
 
+- **Precomp.h** (18 connections) — `extern/lzma/Precomp.h`
 - **hatari_stubs.c** (15 connections) — `tools/dsp_lockstep/hatari_stubs.c`
+- **CpuArch.h** (11 connections) — `extern/lzma/CpuArch.h`
 - **7zAlloc.c** (10 connections) — `extern/lzma/7zAlloc.c`
+- **Bra.c** (8 connections) — `extern/lzma/Bra.c`
+- **Z7_BRANCH_FUNC_MAIN()** (7 connections) — `extern/lzma/Bra.c`
 - **prelude.h** (6 connections) — `tools/crossbar_diff/prelude.h`
 - **SzFree()** (4 connections) — `extern/lzma/7zAlloc.c`
 - **SzFreeTemp()** (4 connections) — `extern/lzma/7zAlloc.c`
+- **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
+- **Bra.h** (4 connections) — `extern/lzma/Bra.h`
 - **stdint** (4 connections)
 - **stdio** (4 connections)
+- **stdlib** (4 connections)
 - **retro_memory_status** (3 connections) — `src/libretro/libretro.h`
 - **Print_Alloc()** (3 connections) — `extern/lzma/7zAlloc.c`
 - **Print_Free()** (3 connections) — `extern/lzma/7zAlloc.c`
 - **SzAlloc()** (3 connections) — `extern/lzma/7zAlloc.c`
 - **SzAllocTemp()** (3 connections) — `extern/lzma/7zAlloc.c`
+- **Z7_CRC_NUM_TABLES_USE()** (3 connections) — `extern/lzma/7zCrcOpt.c`
 - **7zAlloc.h** (3 connections) — `extern/lzma/7zAlloc.h`
+- **7zCrcOpt.c** (3 connections) — `extern/lzma/7zCrcOpt.c`
+- **Ppmd.h** (3 connections) — `extern/lzma/Ppmd.h`
 - **free** (3 connections) — `src/libretro/libretro.h`
 - **stdbool** (3 connections)
-- **dsp56k_disasm()** (2 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **dsp56k_disasm_reg_compare()** (2 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **FILE** (2 connections)
-- **Log_Printf()** (1 connections) — `tools/crossbar_diff/prelude.h`
-- **DebugUI()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **dsp56k_disasm_init()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **dsp56k_disasm_reg_save()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **dsp56k_getInstructionText()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **DSP_SsiTransmit_SC1()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **DSP_SsiTransmit_SC2()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- *... and 5 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 285](Community_285.md) (4 shared connections)
+- [Community 285](Community_285.md) (7 shared connections)
+- [Community 349](Community_349.md) (6 shared connections)
+- [Community 223](Community_223.md) (5 shared connections)
+- [Community 538](Community_538.md) (5 shared connections)
 - [Community 83](Community_83.md) (3 shared connections)
-- [Community 351](Community_351.md) (3 shared connections)
-- [Community 538](Community_538.md) (2 shared connections)
+- [Community 305](Community_305.md) (3 shared connections)
+- [Community 351](Community_351.md) (2 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/lzma/7zAlloc.c`
 - `extern/lzma/7zAlloc.h`
+- `extern/lzma/7zCrcOpt.c`
+- `extern/lzma/Bra.c`
+- `extern/lzma/Bra.h`
+- `extern/lzma/Bra86.c`
+- `extern/lzma/BraIA64.c`
+- `extern/lzma/Compiler.h`
+- `extern/lzma/CpuArch.h`
+- `extern/lzma/Ppmd.h`
+- `extern/lzma/Precomp.h`
+- `extern/lzma/RotateDefs.h`
 - `src/libretro/libretro.h`
 - `tools/crossbar_diff/prelude.h`
 - `tools/dsp_lockstep/hatari_stubs.c`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 101 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

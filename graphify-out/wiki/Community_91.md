@@ -1,63 +1,66 @@
 # Community 91
 
-> 43 nodes
+> 54 nodes
 
 ## Key Concepts
 
+- **drawConfigWindow()** (43 connections) — `src/gui/ConfigWindow.cpp`
 - **FloppyCompatibility** (28 connections) — `src/gui/MediaPages.hpp`
+- **drawStatusBar()** (20 connections) — `src/gui/AppLoop.cpp`
+- **drawOverlays()** (13 connections) — `src/gui/AppLoop.cpp`
 - **drawFloppyPage()** (12 connections) — `src/gui/MediaPages.cpp`
+- **ramLabel()** (11 connections) — `src/core/MachineType.hpp`
 - **drawHardDiskPage()** (9 connections) — `src/gui/MediaPages.cpp`
-- **drawCpuState()** (8 connections) — `src/gui/DebugWindows.cpp`
+- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
 - **string** (8 connections)
+- **.active()** (7 connections) — `src/io/GemdosHd.hpp`
+- **drawFloppyWindow()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **machineLabel()** (7 connections) — `src/gui/ConfigWindow.cpp`
 - **findFloppyCompatibility()** (7 connections) — `src/gui/MediaPages.cpp`
-- **.removalPrevented()** (6 connections) — `src/io/CdRom.hpp`
 - **drawFloppyCompatibility()** (6 connections) — `src/gui/MediaPages.cpp`
 - **floppyProfileRom()** (6 connections) — `src/gui/MediaPages.cpp`
-- **cpuWindowTitle()** (5 connections) — `src/gui/DebugWindows.cpp`
+- **pickRomForMachine()** (5 connections) — `src/gui/ConfigWindow.cpp`
 - **drawNetworkPage()** (5 connections) — `src/gui/MediaPages.cpp`
 - **floppySearchKey()** (5 connections) — `src/gui/MediaPages.cpp`
 - **IconButton()** (5 connections) — `src/gui/UiCommon.cpp`
+- **MidiOutHost::portAvailable()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **sameRom()** (4 connections) — `src/gui/ConfigWindow.cpp`
 - **drawCartPage()** (4 connections) — `src/gui/MediaPages.cpp`
 - **hardDiskDriveLetters()** (4 connections) — `src/gui/MediaPages.cpp`
 - **matchingFloppyGames()** (4 connections) — `src/gui/MediaPages.cpp`
-- **pathEntryRow()** (3 connections) — `src/gui/MediaPages.cpp`
-- **Machine** (3 connections)
-- **ConfigUi** (3 connections)
-- **size_t** (1 connections)
-- **optional** (1 connections)
-- **size_t** (1 connections)
-- **Cpu68k** (1 connections)
-- **crc** (1 connections) — `src/gui/MediaPages.hpp`
-- **faultAddress** (1 connections) — `src/gui/MediaPages.hpp`
-- *... and 18 more nodes in this community*
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (15 shared connections)
-- [Community 550](Community_550.md) (15 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 550](Community_550.md) (22 shared connections)
+- [Community 175](Community_175.md) (16 shared connections)
+- [Community 214](Community_214.md) (16 shared connections)
+- [Community 172](Community_172.md) (11 shared connections)
+- [Community 93](Community_93.md) (6 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 548](Community_548.md) (3 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.cpp`
+- `src/audio/MidiOutHost.cpp`
+- `src/core/MachineType.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/ConfigWindow.cpp`
 - `src/gui/MediaPages.cpp`
 - `src/gui/MediaPages.hpp`
 - `src/gui/UiCommon.cpp`
-- `src/io/CdRom.hpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (71%)
-- INFERRED: 29 (29%)
+- EXTRACTED: 113 (57%)
+- INFERRED: 86 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

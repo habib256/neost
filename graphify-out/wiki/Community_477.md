@@ -1,27 +1,28 @@
 # Community 477
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_audio_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_audio_callback_t** (1 connections)
-- **retro_audio_set_state_callback_t** (1 connections)
-- **callback** (1 connections) — `src/libretro/libretro.h`
-- **set_state** (1 connections) — `src/libretro/libretro.h`
+- **Log.cpp** (7 connections) — `src/util/Log.cpp`
+- **err()** (3 connections) — `src/util/Log.cpp`
+- **verr()** (3 connections) — `src/util/Log.cpp`
+- **va_list** (1 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/util/Log.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

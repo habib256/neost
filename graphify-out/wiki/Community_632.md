@@ -1,61 +1,40 @@
 # Community 632
 
-> 28 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Cas tranchés — diagnostics de terrain** (29 connections) — `docs/CASE_STUDIES.md`
-- **.runFrame()** (18 connections) — `src/core/Machine.hpp`
-- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
+- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
+- **.modeMono()** (4 connections) — `src/core/Crossbar.hpp`
 - **Démos Falcon et TT (2026-12-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
-- **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
-- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
-- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (2 connections) — `CHANGELOG.md`
-- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
-- **Conseils de compatibilité affichés dans Floppies** (1 connections) — `docs/CASE_STUDIES.md`
-- **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
-- **Croisement des deux images et des deux TOS (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Elite sous TOS 2.06 : intro qualifiée et course rejouée (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Ika : affichage du bus CPU** (1 connections) — `docs/CASE_STUDIES.md`
-- **Infinite Live : comparaison temporelle du scroll** (1 connections) — `docs/CASE_STUDIES.md`
-- **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **.playPull()** (3 connections) — `src/core/Crossbar.hpp`
+- **.ssiPlayRequestHeld()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.recTracks()** (2 connections) — `src/core/Crossbar.hpp`
 - **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 18](Community_18.md) (8 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 82](Community_82.md) (6 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
-- `src/core/Machine.hpp`
+- `src/core/Crossbar.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (48%)
-- INFERRED: 33 (52%)
+- EXTRACTED: 15 (42%)
+- INFERRED: 21 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

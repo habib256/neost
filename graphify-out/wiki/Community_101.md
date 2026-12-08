@@ -1,15 +1,12 @@
 # Community 101
 
-> 37 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **main()** (54 connections) — `src/android/main_android.cpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **.resolveQuartz()** (12 connections) — `src/core/Machine.hpp`
+- **2026-12-04 — TT030 et Falcon030 : restes des lots** (18 connections) — `CHANGELOG.md`
 - **string** (12 connections)
-- **Quartz** (11 connections) — `src/core/Pacing.hpp`
 - **prepareData()** (9 connections) — `src/android/main_android.cpp`
 - **applyOutput()** (8 connections) — `src/android/main_android.cpp`
 - **loadDongles()** (8 connections) — `src/android/main_android.cpp`
@@ -18,7 +15,7 @@
 - **currentDongles()** (7 connections) — `src/android/main_android.cpp`
 - **Machine** (7 connections)
 - **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **quartzFromConfig()** (6 connections) — `src/gui/App.cpp`
+- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
 - **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
 - **copyAsset()** (5 connections) — `src/android/main_android.cpp`
 - **injectClick()** (5 connections) — `src/android/main_android.cpp`
@@ -27,36 +24,40 @@
 - **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
 - **saveHw()** (4 connections) — `src/android/main_android.cpp`
 - **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
+- **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
 - **cancelPendingInput()** (3 connections) — `src/android/main_android.cpp`
 - **fileSize()** (3 connections) — `src/android/main_android.cpp`
-- *... and 12 more nodes in this community*
+- **importDir()** (3 connections) — `src/android/main_android.cpp`
+- **readPad()** (3 connections) — `src/android/main_android.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (27 shared connections)
-- [Community 214](Community_214.md) (18 shared connections)
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 93](Community_93.md) (11 shared connections)
-- [Community 175](Community_175.md) (6 shared connections)
-- [Community 48](Community_48.md) (5 shared connections)
-- [Community 248](Community_248.md) (4 shared connections)
+- [Community 127](Community_127.md) (24 shared connections)
+- [Community 93](Community_93.md) (8 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 230](Community_230.md) (6 shared connections)
+- [Community 48](Community_48.md) (6 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 172](Community_172.md) (5 shared connections)
 - [Community 587](Community_587.md) (4 shared connections)
-- [Community 172](Community_172.md) (4 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 400](Community_400.md) (2 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 314](Community_314.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/android/main_android.cpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
 - `src/gui/App.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 120 (64%)
-- INFERRED: 67 (36%)
+- EXTRACTED: 94 (59%)
+- INFERRED: 65 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

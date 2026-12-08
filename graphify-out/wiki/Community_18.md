@@ -1,68 +1,61 @@
 # Community 18
 
-> 63 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **machineHas68030()** (45 connections) — `src/core/MachineType.hpp`
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (25 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (20 connections) — `src/core/Bus.hpp`
-- **.busFault()** (19 connections) — `src/core/Bus.hpp`
-- **.wide32()** (19 connections) — `src/core/Bus.hpp`
-- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **.peek8()** (15 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (13 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (12 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
-- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- **.addressMask()** (9 connections) — `src/core/Bus.hpp`
-- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
-- *... and 38 more nodes in this community*
+- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
+- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
+- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
+- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
+- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
+- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
+- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
+- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
+- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
+- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
+- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
+- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
+- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
+- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
+- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
+- **.liveDate()** (3 connections) — `src/core/Crossbar.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (83 shared connections)
-- [Community 230](Community_230.md) (29 shared connections)
-- [Community 44](Community_44.md) (12 shared connections)
-- [Community 168](Community_168.md) (11 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 82](Community_82.md) (7 shared connections)
-- [Community 141](Community_141.md) (7 shared connections)
-- [Community 175](Community_175.md) (7 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 128](Community_128.md) (4 shared connections)
-- [Community 138](Community_138.md) (4 shared connections)
+- [Community 133](Community_133.md) (37 shared connections)
+- [Community 82](Community_82.md) (18 shared connections)
+- [Community 632](Community_632.md) (8 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 533](Community_533.md) (4 shared connections)
+- [Community 298](Community_298.md) (3 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 218](Community_218.md) (2 shared connections)
+- [Community 448](Community_448.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/MachineType.hpp`
-- `src/gui/DebugWindows.cpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 139 (33%)
-- INFERRED: 288 (67%)
+- EXTRACTED: 109 (66%)
+- INFERRED: 57 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

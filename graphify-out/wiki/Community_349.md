@@ -36,12 +36,11 @@
 - [Community 223](Community_223.md) (17 shared connections)
 - [Community 538](Community_538.md) (17 shared connections)
 - [Community 285](Community_285.md) (15 shared connections)
-- [Community 351](Community_351.md) (5 shared connections)
+- [Community 531](Community_531.md) (6 shared connections)
 - [Community 305](Community_305.md) (2 shared connections)
 - [Community 550](Community_550.md) (2 shared connections)
 - [Community 263](Community_263.md) (1 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
 
 ## Source Files
 

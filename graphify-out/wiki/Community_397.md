@@ -24,7 +24,7 @@
 
 - [Community 550](Community_550.md) (4 shared connections)
 - [Community 44](Community_44.md) (2 shared connections)
-- [Community 445](Community_445.md) (2 shared connections)
+- [Community 248](Community_248.md) (2 shared connections)
 
 ## Source Files
 

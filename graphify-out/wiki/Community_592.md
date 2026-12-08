@@ -1,44 +1,26 @@
 # Community 592
 
-> 9 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **main()** (18 connections) — `tests/hayes_modem_logic.cpp`
-- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **case_disk_control_state()** (5 connections) — `tools/run_libretro.py`
+- **legacy()** (1 connections) — `tools/run_libretro.py`
+- **tray()** (1 connections) — `tools/run_libretro.py`
+- **Les états rétablissent le disque monté, le tiroir et la sélection en attente.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (5 shared connections)
-- [Community 291](Community_291.md) (4 shared connections)
-- [Community 264](Community_264.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 607](Community_607.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (45%)
-- INFERRED: 17 (55%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

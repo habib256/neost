@@ -1,67 +1,59 @@
 # Community 82
 
-> 48 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::onFdcEvent()** (17 connections) — `src/io/Fdc.cpp`
-- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
-- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
-- **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
-- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
-- **testAcsiTransfer()** (10 connections) — `tests/acsi_transfer_logic.cpp`
-- **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
-- **.status()** (9 connections) — `src/io/Acsi.hpp`
-- **.megaSteCacheFlushIfEnabled()** (9 connections) — `src/core/Bus.hpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
-- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
-- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.indexCheckUpdate()** (5 connections) — `src/io/Fdc.hpp`
-- **.setFdcLine()** (5 connections) — `src/io/Mfp.hpp`
-- **.acsiDmaTransfer()** (4 connections) — `src/io/Fdc.hpp`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
-- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
-- **size_t** (4 connections)
-- *... and 23 more nodes in this community*
+- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
+- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
+- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
+- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
+- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
+- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
+- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
+- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
+- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
+- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
+- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **Dest** (6 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
+- **Source** (6 connections)
+- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
+- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
+- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::dspSlots()** (5 connections) — `src/core/Crossbar.cpp`
+- **.dspXmitConnected()** (4 connections) — `src/core/Crossbar.hpp`
+- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
+- **Clock** (3 connections)
+- **.dspSlots()** (2 connections) — `src/core/Crossbar.hpp`
+- **.playTracks()** (2 connections) — `src/core/Crossbar.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (41 shared connections)
-- [Community 103](Community_103.md) (20 shared connections)
-- [Community 39](Community_39.md) (19 shared connections)
-- [Community 88](Community_88.md) (13 shared connections)
-- [Community 548](Community_548.md) (9 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 117](Community_117.md) (4 shared connections)
-- [Community 37](Community_37.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 435](Community_435.md) (2 shared connections)
+- [Community 133](Community_133.md) (28 shared connections)
+- [Community 18](Community_18.md) (18 shared connections)
+- [Community 153](Community_153.md) (7 shared connections)
+- [Community 632](Community_632.md) (6 shared connections)
+- [Community 533](Community_533.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 630](Community_630.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 482](Community_482.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/StxImage.hpp`
-- `tests/acsi_transfer_logic.cpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (46%)
-- INFERRED: 114 (54%)
+- EXTRACTED: 66 (52%)
+- INFERRED: 61 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

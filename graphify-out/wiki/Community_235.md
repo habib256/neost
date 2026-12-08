@@ -1,30 +1,41 @@
 # Community 235
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
-- **.size()** (4 connections) — `src/io/CompDisks.hpp`
-- **size_t** (2 connections)
-- **size** (2 connections) — `src/io/CompDisks.hpp`
-- **file_time_type** (1 connections)
-- **uintmax_t** (1 connections)
-- **checksum** (1 connections) — `src/io/CompDisks.hpp`
-- **modified** (1 connections) — `src/io/CompDisks.hpp`
+- **CellRange** (13 connections) — `src/core/HeatMapView.hpp`
+- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
+- **RangeSummary** (7 connections) — `src/core/HeatMapView.hpp`
+- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **valid** (1 connections) — `src/core/HeatMapView.hpp`
+- **anyTouched** (1 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **counts** (1 connections) — `src/core/HeatMapView.hpp`
+- **touched** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 187](Community_187.md) (4 shared connections)
+- [Community 114](Community_114.md) (4 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 22 (81%)
+- INFERRED: 5 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

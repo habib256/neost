@@ -1,67 +1,55 @@
 # Community 153
 
-> 36 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
-- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- *... and 11 more nodes in this community*
+- **testSsiErrors()** (24 connections) — `tests/dsp56001_logic.cpp`
+- **.peek()** (23 connections) — `src/io/Dsp56001.hpp`
+- **testSsiPccAndClock()** (22 connections) — `tests/dsp56001_logic.cpp`
+- **testSsi()** (16 connections) — `tests/dsp56001_logic.cpp`
+- **.serialize()** (11 connections) — `src/io/Dsp56001.hpp`
+- **.consumed()** (10 connections) — `src/core/StateArchive.hpp`
+- **movepImm()** (9 connections) — `tests/dsp56001_logic.cpp`
+- **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
+- **.ssiTxFrameSync()** (7 connections) — `src/io/Dsp56001.hpp`
+- **Space** (6 connections) — `src/io/Dsp56001.hpp`
+- **.ssiReceive()** (6 connections) — `src/io/Dsp56001.hpp`
+- **.ssiRxFrameSync()** (6 connections) — `src/io/Dsp56001.hpp`
+- **movepReg()** (6 connections) — `tests/dsp56001_logic.cpp`
+- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
+- **StateArchive** (1 connections)
+- **P** (1 connections) — `src/io/Dsp56001.hpp`
+- **X** (1 connections) — `src/io/Dsp56001.hpp`
+- **Y** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 61](Community_61.md) (20 shared connections)
-- [Community 44](Community_44.md) (15 shared connections)
-- [Community 327](Community_327.md) (11 shared connections)
-- [Community 165](Community_165.md) (8 shared connections)
-- [Community 553](Community_553.md) (7 shared connections)
-- [Community 248](Community_248.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 124](Community_124.md) (3 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 163](Community_163.md) (44 shared connections)
+- [Community 32](Community_32.md) (15 shared connections)
+- [Community 298](Community_298.md) (10 shared connections)
+- [Community 77](Community_77.md) (9 shared connections)
+- [Community 82](Community_82.md) (7 shared connections)
+- [Community 44](Community_44.md) (6 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 289](Community_289.md) (4 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Rtc.hpp`
-- `tests/falcon_nvram_logic.cpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_elapsed_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
+- `src/core/StateArchive.hpp`
+- `src/io/Dsp56001.hpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (44%)
-- INFERRED: 89 (56%)
+- EXTRACTED: 62 (44%)
+- INFERRED: 78 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

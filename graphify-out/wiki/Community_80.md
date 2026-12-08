@@ -1,6 +1,6 @@
 # Community 80
 
-> 53 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **stage_rollback()** (8 connections) — `tools/libretro_fuzz.py`
 - **stage_disk()** (7 connections) — `tools/libretro_fuzz.py`
 - **stage_reload()** (7 connections) — `tools/libretro_fuzz.py`
-- **AvInfo** (6 connections) — `tools/libretro_frontend.py`
 - **stage_osk()** (6 connections) — `tools/libretro_fuzz.py`
 - **stage_tails()** (6 connections) — `tools/libretro_fuzz.py`
 - **state_core()** (6 connections) — `tools/libretro_fuzz.py`
@@ -22,6 +21,7 @@
 - **main()** (5 connections) — `tools/libretro_fuzz.py`
 - **same_state()** (5 connections) — `tools/libretro_fuzz.py`
 - **stage_chaos()** (5 connections) — `tools/libretro_fuzz.py`
+- **asan_env()** (5 connections) — `tools/run_libretro.py`
 - **asan_python()** (5 connections) — `tools/run_libretro.py`
 - **first_diff()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_cheats()** (4 connections) — `tools/libretro_fuzz.py`
@@ -29,22 +29,22 @@
 - **stage_profiles()** (4 connections) — `tools/libretro_fuzz.py`
 - **fresh()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_states()** (4 connections) — `tools/libretro_fuzz.py`
-- *... and 28 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (11 shared connections)
-- [Community 67](Community_67.md) (7 shared connections)
+- [Community 646](Community_646.md) (13 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
 - [Community 471](Community_471.md) (4 shared connections)
-- [Community 247](Community_247.md) (3 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
 - [Community 76](Community_76.md) (2 shared connections)
-- [Community 350](Community_350.md) (2 shared connections)
 - [Community 369](Community_369.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
 - [Community 262](Community_262.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
 - [Community 207](Community_207.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 140 (99%)
+- EXTRACTED: 145 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

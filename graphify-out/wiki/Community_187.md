@@ -1,6 +1,6 @@
 # Community 187
 
-> 44 nodes
+> 63 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
 - **string** (22 connections)
 - **.readCatalogue()** (14 connections) — `src/io/CompDisks.hpp`
+- **Reader** (13 connections) — `src/io/CompDisks.cpp`
 - **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
 - **CompDiskInfo** (9 connections) — `src/io/CompDisks.hpp`
 - **.find()** (9 connections) — `src/io/CompDisks.hpp`
@@ -15,35 +16,33 @@
 - **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
 - **.load()** (7 connections) — `src/io/CompDisks.hpp`
 - **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
+- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
 - **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
 - **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
 - **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
+- **.skipValue()** (6 connections) — `src/io/CompDisks.cpp`
 - **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
 - **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
+- **.eat()** (5 connections) — `src/io/CompDisks.cpp`
+- **.str()** (5 connections) — `src/io/CompDisks.cpp`
 - **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
 - **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
 - **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
 - **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **Key** (4 connections) — `src/io/CompDisks.hpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- *... and 19 more nodes in this community*
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 442](Community_442.md) (10 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 172](Community_172.md) (5 shared connections)
 - [Community 44](Community_44.md) (5 shared connections)
-- [Community 235](Community_235.md) (4 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
 - [Community 91](Community_91.md) (2 shared connections)
-- [Community 445](Community_445.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
 - [Community 165](Community_165.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 121 (85%)
-- INFERRED: 21 (15%)
+- EXTRACTED: 145 (87%)
+- INFERRED: 21 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---
