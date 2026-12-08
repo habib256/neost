@@ -178,6 +178,86 @@ class ShellCases(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse((self.repo / "disks/st").exists())
 
+    # ---- run.sh -------------------------------------------------------------------------
+    def test_run_without_arguments_launches_the_emulator(self):
+        shutil.copy(TOOLS.parent / "run.sh", self.repo / "run.sh")
+        fake = self.repo.parent / "bin"
+        fake.mkdir()
+        cmake = fake / "cmake"
+        cmake.write_text('#!/bin/sh\necho "$@" > "$(dirname "$0")/cmake.args"\n')
+        cmake.chmod(0o755)
+        neost = self.repo / "build" / "neost"
+        neost.write_text('#!/bin/sh\necho "launched with $# arguments"\n')
+        neost.chmod(0o755)
+        env = {**os.environ, "PATH": f"{fake}{os.pathsep}{os.environ['PATH']}", "LANG": "en_US.UTF-8"}
+        env.pop("LC_ALL", None)
+        # /bin/bash d'abord : sous macOS c'est le bash 3.2, celui que le défaut touchait.
+        shell = "/bin/bash" if Path("/bin/bash").exists() else BASH
+        r = subprocess.run([shell, str(self.repo / "run.sh")], capture_output=True, env=env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn(b"launched with 0 arguments", r.stdout)
+        jobs = (fake / "cmake.args").read_text().split()
+        self.assertTrue(jobs[jobs.index("-j") + 1].isdigit(), jobs)
+        r = subprocess.run([shell, str(self.repo / "run.sh"), "a b", "c"], capture_output=True, env=env)
+        self.assertIn(b"launched with 2 arguments", r.stdout)
+
+    def test_setup_reaches_the_build(self):
+        shutil.copy(TOOLS.parent / "setup.sh", self.repo / "setup.sh")
+        fake = self.repo.parent / "bin"
+        fake.mkdir()
+        for name in ("cmake", "git"):
+            tool = fake / name
+            tool.write_text(f'#!/bin/sh\necho "$@" >> "$(dirname "$0")/{name}.args"\n')
+            tool.chmod(0o755)
+        env = {**os.environ, "PATH": f"{fake}{os.pathsep}{os.environ['PATH']}", "LANG": "en_US.UTF-8"}
+        env.pop("LC_ALL", None)
+        shell = "/bin/bash" if Path("/bin/bash").exists() else BASH
+        r = subprocess.run([shell, str(self.repo / "setup.sh"), "--no-deps"], capture_output=True, env=env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        calls = (fake / "cmake.args").read_text().splitlines()
+        self.assertEqual(len(calls), 2, calls)                  # configuration, puis compilation
+        build = calls[1].split()
+        self.assertTrue(build[build.index("-j") + 1].isdigit(), build)
+
+    # ---- lib_fetch_doc.sh (setup_silicon_refs.sh) ---------------------------------------
+    def fetch_doc(self, dest, digest, source, *extra):
+        script = f'source "{TOOLS / "lib_fetch_doc.sh"}"; fetch_doc "$1" "$2" "$3" ${{4:-}}'
+        return subprocess.run([BASH, "-c", script, "fetch", str(dest), digest, source.as_uri(), *extra],
+                              capture_output=True, text=True)
+
+    @unittest.skipUnless(shutil.which("curl"), "curl requis")
+    def test_pinned_document_download(self):
+        import gzip
+        import hashlib
+        good, bad = self.repo.parent / "good.pdf", self.repo.parent / "bad.pdf"
+        good.write_bytes(b"%PDF pinned document")
+        bad.write_bytes(b"<html>error page</html>")
+        digest = hashlib.sha256(good.read_bytes()).hexdigest()
+        dest = self.repo.parent / "docs" / "doc.pdf"
+        dest.parent.mkdir()
+        # Mauvais contenu : refusé, et RIEN ne reste sous le nom final.
+        self.assertNotEqual(self.fetch_doc(dest, digest, bad).returncode, 0)
+        self.assertEqual(list(dest.parent.iterdir()), [])
+        self.assertNotEqual(self.fetch_doc(dest, digest, self.repo.parent / "absent.pdf").returncode, 0)
+        self.assertEqual(list(dest.parent.iterdir()), [])
+        # Reste d'un transfert coupé : remplacé par le bon document au lieu de bloquer.
+        dest.write_bytes(b"%PDF pinn")
+        r = self.fetch_doc(dest, digest, good)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(dest.read_bytes(), good.read_bytes())
+        self.assertEqual(list(dest.parent.iterdir()), [dest])
+        # Présent et juste : pas de téléchargement (la source a disparu).
+        self.assertEqual(self.fetch_doc(dest, digest, self.repo.parent / "absent.pdf").returncode, 0)
+        # Un fichier faux n'est pas remplacé par un autre fichier faux.
+        dest.write_bytes(b"local scan")
+        self.assertNotEqual(self.fetch_doc(dest, digest, bad).returncode, 0)
+        self.assertEqual(dest.read_bytes(), b"local scan")
+        packed = self.repo.parent / "good.pdf.gz"
+        packed.write_bytes(gzip.compress(good.read_bytes()))
+        dest.unlink()
+        self.assertEqual(self.fetch_doc(dest, digest, packed, "gz").returncode, 0)
+        self.assertEqual(dest.read_bytes(), good.read_bytes())
+
 
 if __name__ == "__main__":
     unittest.main()

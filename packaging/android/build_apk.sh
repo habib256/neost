@@ -39,8 +39,10 @@ if [ -n "${NEOST_GRADLE_JOBS:-}" ]; then
 fi
 
 case "$VARIANT" in
-    debug)   ./gradlew "${GRADLE_ARGS[@]}" assembleDebug ;;
-    release) ./gradlew "${GRADLE_ARGS[@]}" assembleRelease ;;
+    # ${…[@]+…} : tableau vide (ni JAVA_HOME ni NEOST_GRADLE_JOBS) refusé par « set -u »
+    # sous le bash 3.2 de macOS.
+    debug)   ./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} assembleDebug ;;
+    release) ./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} assembleRelease ;;
     *) echo "usage: $0 [debug|release]" >&2; exit 1 ;;
 esac
 
