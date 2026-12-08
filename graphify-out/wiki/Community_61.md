@@ -1,73 +1,62 @@
 # Community 61
 
-> 47 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **runDueFrames()** (33 connections) — `src/gui/AppLoop.cpp`
-- **run()** (26 connections) — `src/headless/Server.cpp`
-- **mixEmulatedFrame()** (20 connections) — `src/core/AudioMix.cpp`
-- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
-- **Slot** (8 connections) — `src/headless/Server.cpp`
-- **FrameMixBuffers** (7 connections) — `src/core/AudioMix.hpp`
-- **.setJoystick()** (7 connections) — `src/io/Ikbd.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
-- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
-- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
-- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
-- **.resumeFromBreak()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.debugBreakHit()** (5 connections) — `src/core/Machine.hpp`
-- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
-- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **string** (5 connections)
-- **.clearEvents()** (4 connections) — `src/core/DmaSound.hpp`
-- **.delivered()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **.clearEvents()** (4 connections) — `src/core/YM2149.hpp`
-- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
-- **words()** (4 connections) — `src/headless/Server.cpp`
-- **.lateBytes()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **TtLan::lanSelected()** (3 connections) — `src/headless/TtLan.cpp`
-- *... and 22 more nodes in this community*
+- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
+- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
+- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **string** (7 connections)
+- **sstream** (7 connections)
+- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
+- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
+- **ki()** (5 connections) — `src/io/DongleTable.cpp`
+- **lower()** (5 connections) — `src/io/DongleTable.cpp`
+- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
+- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
+- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
+- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
+- **trim()** (4 connections) — `src/io/DongleTable.cpp`
+- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
+- **vector** (2 connections)
+- **vector** (2 connections)
+- **Device** (2 connections)
+- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **Auto** (1 connections) — `src/io/CartridgeKey.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 136](Community_136.md) (10 shared connections)
-- [Community 13](Community_13.md) (7 shared connections)
-- [Community 71](Community_71.md) (6 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 220](Community_220.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
+- [Community 93](Community_93.md) (10 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 189](Community_189.md) (4 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
+- [Community 477](Community_477.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/Server.cpp`
-- `src/headless/TtLan.cpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Ikbd.hpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/DongleTable.cpp`
+- `src/io/DongleTable.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (47%)
-- INFERRED: 94 (53%)
+- EXTRACTED: 94 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,46 @@
 # Community 318
 
-> 12 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **.hasNativeFrame()** (16 connections) — `src/core/Shifter.hpp`
-- **stContentRegion()** (15 connections) — `src/core/Framing.cpp`
-- **.pixels()** (12 connections) — `src/core/Shifter.hpp`
-- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
-- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
-- **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
-- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
-- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **Shifter** (1 connections)
+- **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
+- **.render()** (6 connections) — `src/audio/Audio.hpp`
+- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.pull()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.push()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.reset()** (2 connections) — `src/core/Pacing.hpp`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
+- **vector** (1 connections)
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (12 shared connections)
-- [Community 5](Community_5.md) (10 shared connections)
-- [Community 248](Community_248.md) (3 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.cpp`
-- `src/core/Shifter.hpp`
+- `src/audio/Audio.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (49%)
-- INFERRED: 29 (51%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

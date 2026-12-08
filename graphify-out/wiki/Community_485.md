@@ -1,34 +1,33 @@
 # Community 485
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bootDue()** (2 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **scheduler** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

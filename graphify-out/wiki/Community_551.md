@@ -1,11 +1,12 @@
 # Community 551
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
 - **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
 - **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **cassert** (7 connections)
 - **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
 - **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
 - **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
@@ -14,12 +15,15 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (3 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
 - [Community 51](Community_51.md) (2 shared connections)
-- [Community 399](Community_399.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
 - [Community 117](Community_117.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 134](Community_134.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
@@ -27,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 29 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

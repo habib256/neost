@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_response_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
+- **b** (1 connections) — `src/core/HeatMapView.hpp`
+- **g** (1 connections) — `src/core/HeatMapView.hpp`
+- **r** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 

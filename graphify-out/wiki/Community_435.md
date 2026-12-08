@@ -4,34 +4,34 @@
 
 ## Key Concepts
 
-- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
+- **size_t** (1 connections)
 - **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (5 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 72](Community_72.md) (2 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_rewrite_logic.cpp`
+- `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

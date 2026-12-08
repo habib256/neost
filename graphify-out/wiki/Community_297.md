@@ -1,38 +1,49 @@
 # Community 297
 
-> 9 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **type_traits** (3 connections)
-- **runtime_error** (1 connections)
+- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
+- **Column** (9 connections) — `src/core/HeatMapView.hpp`
+- **segmentOutline()** (8 connections) — `src/core/HeatMapView.cpp`
+- **rangeOutline()** (7 connections) — `src/core/HeatMapView.cpp`
+- **CanvasPoint** (5 connections) — `src/core/HeatMapView.hpp`
+- **columnY0()** (5 connections) — `src/core/HeatMapView.cpp`
+- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **x** (1 connections) — `src/core/HeatMapView.hpp`
+- **y** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **segs** (1 connections) — `src/core/HeatMapView.hpp`
+- **x** (1 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **row0** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (1 connections)
 
 ## Relationships
 
-- [Community 284](Community_284.md) (4 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 287](Community_287.md) (6 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraSerialization.h`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 41 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

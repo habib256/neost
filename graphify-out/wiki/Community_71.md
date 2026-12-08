@@ -1,71 +1,66 @@
 # Community 71
 
-> 78 nodes
+> 72 nodes
 
 ## Key Concepts
 
+- **main()** (98 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (31 connections) — `src/core/Rewind.hpp`
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
-- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
-- **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
+- **Tracer** (23 connections) — `src/core/Tracer.hpp`
 - **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
 - **.blocker()** (15 connections) — `src/core/Rewind.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
 - **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
-- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **.lastStateError()** (8 connections) — `src/core/Machine.hpp`
-- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
+- **.count()** (8 connections) — `src/core/Rewind.hpp`
 - **Snap** (7 connections) — `src/core/Rewind.hpp`
-- **App::toggleFullscreen()** (7 connections) — `src/gui/App.cpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **GLFWwindow** (7 connections)
-- **.device()** (6 connections) — `src/io/Isp1160.hpp`
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- *... and 53 more nodes in this community*
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.close()** (4 connections) — `src/core/Tracer.hpp`
+- **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
+- **.disableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
+- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **.ultraSatanEnabled()** (4 connections) — `src/core/Machine.hpp`
+- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (40 shared connections)
-- [Community 10](Community_10.md) (18 shared connections)
-- [Community 550](Community_550.md) (12 shared connections)
-- [Community 52](Community_52.md) (9 shared connections)
-- [Community 399](Community_399.md) (8 shared connections)
-- [Community 87](Community_87.md) (6 shared connections)
-- [Community 61](Community_61.md) (6 shared connections)
+- [Community 136](Community_136.md) (18 shared connections)
+- [Community 550](Community_550.md) (18 shared connections)
+- [Community 87](Community_87.md) (17 shared connections)
+- [Community 39](Community_39.md) (10 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 93](Community_93.md) (7 shared connections)
 - [Community 150](Community_150.md) (6 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 1](Community_1.md) (4 shared connections)
-- [Community 45](Community_45.md) (4 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
+- [Community 52](Community_52.md) (5 shared connections)
+- [Community 103](Community_103.md) (5 shared connections)
+- [Community 58](Community_58.md) (5 shared connections)
+- [Community 56](Community_56.md) (5 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 - `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/Isp1160.hpp`
-- `src/util/DesktopPointer.hpp`
-- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 148 (52%)
-- INFERRED: 139 (48%)
+- EXTRACTED: 141 (52%)
+- INFERRED: 130 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

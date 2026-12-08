@@ -1,60 +1,53 @@
 # Community 196
 
-> 26 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (35 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (5 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (5 connections) — `src/net/HayesModem.hpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 1 more nodes in this community*
+- **DriveSound** (20 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
+- **.init()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
+- **miniaudio** (2 connections)
+- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motorPlaying_** (1 connections) — `src/audio/DriveSound.hpp`
+- **seekPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **startupPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **tick_** (1 connections) — `src/audio/DriveSound.hpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (23 shared connections)
-- [Community 255](Community_255.md) (8 shared connections)
-- [Community 87](Community_87.md) (4 shared connections)
 - [Community 550](Community_550.md) (4 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 447](Community_447.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 313](Community_313.md) (2 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (72%)
-- INFERRED: 36 (28%)
+- EXTRACTED: 35 (81%)
+- INFERRED: 8 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

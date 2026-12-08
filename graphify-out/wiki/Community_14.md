@@ -1,62 +1,74 @@
 # Community 14
 
-> 183 nodes
+> 269 nodes
 
 ## Key Concepts
 
 - **Bus** (304 connections) — `src/core/Bus.hpp`
+- **Bus.cpp** (133 connections) — `src/core/Bus.cpp`
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
 - **.videl()** (21 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
+- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
-- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
-- **.serializeFalcon()** (7 connections) — `src/core/Bus.hpp`
-- **IoBlock** (6 connections) — `src/core/Bus.hpp`
-- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
-- **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **MmioRange** (5 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
-- **.rdDsp()** (5 connections) — `src/core/Bus.hpp`
-- **.rdIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.rdScc()** (5 connections) — `src/core/Bus.hpp`
-- **.wrDsp()** (5 connections) — `src/core/Bus.hpp`
-- **.wrIkbd()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMidi()** (5 connections) — `src/core/Bus.hpp`
-- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
-- **.wrScc()** (5 connections) — `src/core/Bus.hpp`
-- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
-- **.megaSteReset()** (5 connections) — `src/core/Bus.hpp`
-- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
-- **machineHasDsp()** (5 connections) — `src/core/MachineType.hpp`
-- **HeatHostScope** (4 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheFlush()** (4 connections) — `src/core/Bus.hpp`
-- **.readTtSccDma()** (4 connections) — `src/core/Bus.hpp`
-- *... and 158 more nodes in this community*
+- **.heatNoteRamCycle()** (8 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (8 connections) — `src/core/Bus.hpp`
+- **.ramCycleRead16()** (8 connections) — `src/core/Bus.hpp`
+- **ramBanks()** (8 connections) — `src/core/Bus.cpp`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- *... and 244 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (48 shared connections)
-- [Community 23](Community_23.md) (45 shared connections)
-- [Community 653](Community_653.md) (22 shared connections)
-- [Community 81](Community_81.md) (17 shared connections)
-- [Community 27](Community_27.md) (13 shared connections)
-- [Community 87](Community_87.md) (10 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 496](Community_496.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 191](Community_191.md) (5 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
+- [Community 230](Community_230.md) (80 shared connections)
+- [Community 87](Community_87.md) (32 shared connections)
+- [Community 460](Community_460.md) (31 shared connections)
+- [Community 27](Community_27.md) (22 shared connections)
+- [Community 153](Community_153.md) (17 shared connections)
+- [Community 653](Community_653.md) (17 shared connections)
+- [Community 184](Community_184.md) (10 shared connections)
+- [Community 12](Community_12.md) (10 shared connections)
+- [Community 296](Community_296.md) (9 shared connections)
+- [Community 37](Community_37.md) (9 shared connections)
+- [Community 13](Community_13.md) (9 shared connections)
+- [Community 79](Community_79.md) (8 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/BitmapView.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Scu.hpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 385 (80%)
-- INFERRED: 98 (20%)
+- EXTRACTED: 564 (66%)
+- INFERRED: 288 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

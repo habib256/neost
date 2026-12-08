@@ -1,59 +1,55 @@
 # Community 158
 
-> 27 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **.statusReply()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
-- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sciFramingError()** (4 connections) — `src/io/Ikbd.cpp`
-- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::chaosRead()** (3 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
-- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::transbeauce2Read()** (3 connections) — `src/io/Ikbd.cpp`
-- **kbdTraceEnabled()** (3 connections) — `src/io/Ikbd.cpp`
-- **joyProbe_** (3 connections) — `src/io/Ikbd.hpp`
-- **.liftPause()** (2 connections) — `src/io/Ikbd.hpp`
-- *... and 2 more nodes in this community*
+- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
+- **main()** (11 connections) — `tools/cpu_swap_gate.py`
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
+- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
+- **run()** (5 connections) — `tools/cpu_swap_gate.py`
+- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
+- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
+- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
+- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
+- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
+- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
+- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
+- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
+- **dataclasses** (1 connections)
+- **typing** (1 connections)
 
 ## Relationships
 
-- [Community 102](Community_102.md) (27 shared connections)
-- [Community 7](Community_7.md) (25 shared connections)
-- [Community 13](Community_13.md) (12 shared connections)
-- [Community 275](Community_275.md) (5 shared connections)
-- [Community 423](Community_423.md) (4 shared connections)
-- [Community 383](Community_383.md) (2 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 675](Community_675.md) (1 shared connections)
-- [Community 668](Community_668.md) (1 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
+- [Community 226](Community_226.md) (6 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 118](Community_118.md) (4 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `tools/cpu_swap_gate.py`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (73%)
-- INFERRED: 34 (27%)
+- EXTRACTED: 58 (85%)
+- INFERRED: 10 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

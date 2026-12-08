@@ -1,41 +1,46 @@
 # Community 170
 
-> 46 nodes
+> 79 nodes
 
 ## Key Concepts
 
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
 - **Source** (52 connections) — `src/core/Scheduler.hpp`
-- **ACSI_IRQ** (1 connections) — `src/core/Scheduler.hpp`
-- **BLITTER** (1 connections) — `src/core/Scheduler.hpp`
-- **DMASND** (1 connections) — `src/core/Scheduler.hpp`
-- **DSP** (1 connections) — `src/core/Scheduler.hpp`
-- **FDC** (1 connections) — `src/core/Scheduler.hpp`
-- **FDC_INDEX** (1 connections) — `src/core/Scheduler.hpp`
-- **HBL** (1 connections) — `src/core/Scheduler.hpp`
-- **IDE** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_AUTOSEND** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_MONITOR** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_RX** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_TX** (1 connections) — `src/core/Scheduler.hpp`
-- **MFP_IRQ** (1 connections) — `src/core/Scheduler.hpp`
-- **MICROWIRE** (1 connections) — `src/core/Scheduler.hpp`
-- **MIDI_RX** (1 connections) — `src/core/Scheduler.hpp`
-- **MIDI_TX** (1 connections) — `src/core/Scheduler.hpp`
-- **RENDER** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_BRG_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_BRG_B** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_RX_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_RX_B** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_TX_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_TX_B** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 21 more nodes in this community*
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
+- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
+- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
+- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
+- **array** (1 connections)
+- **armed_** (1 connections) — `src/core/Scheduler.hpp`
+- **cb_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchDepth_** (1 connections) — `src/core/Scheduler.hpp`
+- **dispatchEnd_** (1 connections) — `src/core/Scheduler.hpp`
+- **due_** (1 connections) — `src/core/Scheduler.hpp`
+- **FALCON_SOURCE_END** (1 connections) — `src/core/Scheduler.hpp`
+- **kInactive** (1 connections) — `src/core/Scheduler.hpp`
+- **kMfpTimerMask** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
+- [Community 627](Community_627.md) (18 shared connections)
+- [Community 243](Community_243.md) (6 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 119 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

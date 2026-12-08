@@ -1,17 +1,14 @@
 # Community 3
 
-> 247 nodes
+> 201 nodes
 
 ## Key Concepts
 
 - **struct** (207 connections)
 - **.code()** (75 connections) — `tools/run_falcon_dsp.py`
 - **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
-- **run_falcon_video.py** (34 connections) — `tools/run_falcon_video.py`
 - **D56** (28 connections) — `tools/run_falcon_dsp.py`
 - **main()** (20 connections) — `tools/run_falcon_dsp.py`
-- **main()** (15 connections) — `tools/run_falcon_video.py`
-- **_read_ppm()** (14 connections) — `tools/compare_screenshot.py`
 - **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
 - **.label()** (12 connections) — `tools/run_falcon_dsp.py`
 - **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
@@ -28,28 +25,30 @@
 - **.to_htx()** (10 connections) — `tools/run_falcon_dsp.py`
 - **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
 - **make_cycle_bench.py** (10 connections) — `tools/make_cycle_bench.py`
-- **check_vscan()** (9 connections) — `tools/run_falcon_video.py`
-- *... and 222 more nodes in this community*
+- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
+- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
+- *... and 176 more nodes in this community*
 
 ## Relationships
 
-- [Community 226](Community_226.md) (30 shared connections)
+- [Community 226](Community_226.md) (33 shared connections)
 - [Community 48](Community_48.md) (25 shared connections)
-- [Community 54](Community_54.md) (25 shared connections)
-- [Community 46](Community_46.md) (19 shared connections)
-- [Community 20](Community_20.md) (16 shared connections)
+- [Community 54](Community_54.md) (23 shared connections)
+- [Community 46](Community_46.md) (16 shared connections)
+- [Community 204](Community_204.md) (15 shared connections)
 - [Community 34](Community_34.md) (14 shared connections)
-- [Community 36](Community_36.md) (11 shared connections)
-- [Community 190](Community_190.md) (9 shared connections)
+- [Community 20](Community_20.md) (8 shared connections)
 - [Community 108](Community_108.md) (7 shared connections)
-- [Community 204](Community_204.md) (7 shared connections)
+- [Community 36](Community_36.md) (7 shared connections)
+- [Community 8](Community_8.md) (7 shared connections)
+- [Community 118](Community_118.md) (6 shared connections)
 - [Community 30](Community_30.md) (6 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
 
 ## Source Files
 
-- `tools/appimage_ls.py`
-- `tools/compare_screenshot.py`
+- `tools/fix_short_reloc.py`
 - `tools/make_blankline_test.py`
 - `tools/make_blitter_test.py`
 - `tools/make_cycle_bench.py`
@@ -68,11 +67,12 @@
 - `tools/make_scroll_test.py`
 - `tools/make_spec512_test.py`
 - `tools/make_spec512_view.py`
+- `tools/make_trace_odd_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 628 (81%)
-- INFERRED: 151 (19%)
+- EXTRACTED: 508 (77%)
+- INFERRED: 150 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

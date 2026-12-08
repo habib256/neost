@@ -1,26 +1,37 @@
 # Community 568
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
+- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
+- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 627](Community_627.md) (3 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_mmio_decode_logic.cpp`
+- `src/core/DmaSound.hpp`
+- `src/io/Mfp.hpp`
+- `tests/mfp_gpip_composite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (45%)
+- INFERRED: 11 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

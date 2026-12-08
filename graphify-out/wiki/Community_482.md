@@ -1,31 +1,33 @@
 # Community 482
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
-- **scan()** (6 connections) — `tools/fix_short_reloc.py`
-- **bpb()** (4 connections) — `tools/fix_short_reloc.py`
-- **read_file()** (4 connections) — `tools/fix_short_reloc.py`
-- **next_cluster()** (3 connections) — `tools/fix_short_reloc.py`
-- **entries()** (2 connections) — `tools/fix_short_reloc.py`
-- **main()** (2 connections) — `tools/fix_short_reloc.py`
-- **Taille d'un cluster en octets, début de la racine, entrées de la racine, début…** (1 connections) — `tools/fix_short_reloc.py`
-- **Le contenu suivi jusqu'à size + 4 octets, pour voir ce qui suit la fin du…** (1 connections) — `tools/fix_short_reloc.py`
+- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **size_t** (1 connections)
+- **error_code** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/fix_short_reloc.py`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

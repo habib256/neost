@@ -1,10 +1,15 @@
 # Community 241
 
-> 12 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (10 connections)
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -19,10 +24,11 @@
 
 ## Relationships
 
-- [Community 496](Community_496.md) (3 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 351](Community_351.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 496](Community_496.md) (8 shared connections)
+- [Community 153](Community_153.md) (3 shared connections)
+- [Community 649](Community_649.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
 
 ## Source Files
 
@@ -30,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 33 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

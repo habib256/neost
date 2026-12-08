@@ -1,59 +1,51 @@
 # Community 351
 
-> 28 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **undoRestartFor()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (7 connections)
-- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **total** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 3 more nodes in this community*
+- **.applyAudioPath()** (8 connections) — `src/core/Machine.hpp`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setHpfBypass()** (5 connections) — `src/core/YM2149.hpp`
+- **.reset()** (4 connections) — `src/io/Mfp.hpp`
+- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
+- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- **vector** (2 connections)
+- **YM2149** (1 connections)
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 649](Community_649.md) (16 shared connections)
-- [Community 496](Community_496.md) (12 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 88](Community_88.md) (4 shared connections)
-- [Community 636](Community_636.md) (4 shared connections)
-- [Community 239](Community_239.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
-- [Community 184](Community_184.md) (1 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 153](Community_153.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (82%)
-- INFERRED: 16 (18%)
+- EXTRACTED: 25 (57%)
+- INFERRED: 19 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

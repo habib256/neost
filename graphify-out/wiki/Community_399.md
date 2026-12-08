@@ -1,78 +1,78 @@
 # Community 399
 
-> 101 nodes
+> 90 nodes
 
 ## Key Concepts
 
-- **Machine.hpp** (99 connections) — `src/core/Machine.hpp`
-- **filesystem** (84 connections)
-- **memory** (55 connections)
-- **fstream** (51 connections)
-- **cmath** (41 connections)
-- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
-- **chrono** (28 connections)
-- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
-- **iterator** (19 connections)
-- **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
-- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
+- **cstring** (99 connections)
+- **cstdlib** (67 connections)
+- **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
+- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
+- **Cpu68k.hpp** (36 connections) — `src/core/Cpu68k.hpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
+- **Unknowns.hpp** (23 connections) — `src/util/Unknowns.hpp`
 - **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
-- **Dsp56001.hpp** (13 connections) — `src/io/Dsp56001.hpp`
+- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **gemdos_dta_reuse_logic.cpp** (12 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **tt_scsi_dmac_logic.cpp** (12 connections) — `tests/tt_scsi_dmac_logic.cpp`
-- **gemdos_names_logic.cpp** (12 connections) — `tests/gemdos_names_logic.cpp`
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
 - **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
-- **tt_scsi_target_logic.cpp** (11 connections) — `tests/tt_scsi_target_logic.cpp`
-- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
-- **gemdos_snapshot_logic.cpp** (10 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **cpu_glue_logic.cpp** (10 connections) — `tests/cpu_glue_logic.cpp`
-- *... and 76 more nodes in this community*
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
+- **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
+- **BitmapView.hpp** (10 connections) — `src/core/BitmapView.hpp`
+- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
+- **Site** (7 connections) — `src/util/Unknowns.hpp`
+- **testFalconIde()** (7 connections) — `tests/falcon_ide_logic.cpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **Dsp56001Disasm.cpp** (6 connections) — `src/io/Dsp56001Disasm.cpp`
+- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
+- **registry()** (5 connections) — `src/util/Unknowns.hpp`
+- *... and 65 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (107 shared connections)
-- [Community 51](Community_51.md) (69 shared connections)
-- [Community 460](Community_460.md) (69 shared connections)
-- [Community 653](Community_653.md) (32 shared connections)
-- [Community 684](Community_684.md) (15 shared connections)
-- [Community 461](Community_461.md) (10 shared connections)
-- [Community 47](Community_47.md) (9 shared connections)
-- [Community 71](Community_71.md) (8 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 185](Community_185.md) (7 shared connections)
-- [Community 649](Community_649.md) (7 shared connections)
-- [Community 121](Community_121.md) (6 shared connections)
+- [Community 550](Community_550.md) (65 shared connections)
+- [Community 460](Community_460.md) (47 shared connections)
+- [Community 51](Community_51.md) (32 shared connections)
+- [Community 70](Community_70.md) (20 shared connections)
+- [Community 653](Community_653.md) (14 shared connections)
+- [Community 289](Community_289.md) (14 shared connections)
+- [Community 138](Community_138.md) (12 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
+- [Community 137](Community_137.md) (6 shared connections)
+- [Community 157](Community_157.md) (5 shared connections)
+- [Community 155](Community_155.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/CartDevice.hpp`
-- `src/core/Machine.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Dsp56001Core.hpp`
+- `src/core/BitmapView.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/core/VideoGlue.hpp`
 - `src/io/Dsp56001Disasm.cpp`
-- `src/util/DesktopPointer.hpp`
-- `src/util/HostFile.cpp`
-- `tests/blitter_reset_instruction_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/cpu_glue_logic.cpp`
-- `tests/desktop_mouse_logic.cpp`
+- `src/util/Unknowns.hpp`
 - `tests/falcon_ide_logic.cpp`
-- `tests/falcon_nvram_logic.cpp`
-- `tests/falcon_scsi_logic.cpp`
-- `tests/gemdos_content_logic.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 - `tests/gemdos_drive_mapping_logic.cpp`
 - `tests/gemdos_dta_reuse_logic.cpp`
-- `tests/gemdos_names_logic.cpp`
-- `tests/gemdos_snapshot_logic.cpp`
-- `tests/hog_rig.hpp`
+- `tests/machine_timer_b_aer_logic.cpp`
+- `tools/crossbar_diff/crossbar_diff.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/dsp_lockstep/snap.hpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 688 (99%)
-- INFERRED: 9 (1%)
+- EXTRACTED: 508 (99%)
+- INFERRED: 6 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
