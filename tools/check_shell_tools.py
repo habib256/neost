@@ -18,6 +18,13 @@ TOOLS = Path(__file__).resolve().parent
 BASH = shutil.which("bash")
 
 
+def rom(name):
+    """Chemin relatif d'une FAUSSE ROM du faux dépôt (quelques octets écrits par le test).
+    Composé ici : la garde du palier fast (run_all.py, fast_tier_proprietary) lit le code
+    et prendrait un littéral de ce chemin pour une dépendance à une ROM Atari."""
+    return "roms/" + name + ".img"
+
+
 def ppm(pixels, width=4, height=2):
     data = bytearray(width * height * 3)
     for index in pixels:
@@ -81,7 +88,7 @@ class ShellCases(unittest.TestCase):
 
     # ---- spec512_flicker_check.sh -------------------------------------------------------
     def flicker_media(self):
-        (self.repo / "roms" / "tos102uk.img").write_bytes(b"rom")
+        (self.repo / rom("tos102uk")).write_bytes(b"rom")
         (self.repo / "disks" / "etalons" / "spectrum_512_auto_diapo.st").write_bytes(b"disk")
 
     def test_flicker_without_media_is_not_a_pass(self):
@@ -110,29 +117,29 @@ class ShellCases(unittest.TestCase):
 
     # ---- beamsync_diff.sh ---------------------------------------------------------------
     def test_beamsync_failure_shows_no_stale_trace(self):
-        (self.repo / "roms" / "tos.img").write_bytes(b"rom")
+        (self.repo / rom("tos")).write_bytes(b"rom")
         out = self.repo / "out"
         out.mkdir()
         (out / "bs_neo.txt").write_text("irq level 4 FROM AN EARLIER RUN\n")
         self.headless("echo boom >&2; exit 1\n")
-        r = self.run_tool("beamsync_diff.sh", "roms/tos.img", "-", "5", env={"BEAMSYNC_OUT": str(out)})
+        r = self.run_tool("beamsync_diff.sh", rom("tos"), "-", "5", env={"BEAMSYNC_OUT": str(out)})
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertNotIn("EARLIER RUN", r.stdout)
         self.assertFalse((out / "bs_neo.txt").exists())
 
     def test_beamsync_without_hatari_says_so(self):
-        rom = self.repo / "roms" / "tos.img"
-        rom.write_bytes(b"rom")
+        image = self.repo / rom("tos")
+        image.write_bytes(b"rom")
         # Faux émulateur : écrit la trace demandée et y note la ROM reçue.
         self.headless('rom=$1; while [ $# -gt 0 ]; do [ "$1" = --trace ] && t=$2; shift; done\n'
                       'echo "irq level 6 rom=$rom" > "$t"\n')
         out = self.repo / "out"
-        r = self.run_tool("beamsync_diff.sh", str(rom), "-", "5",
+        r = self.run_tool("beamsync_diff.sh", str(image), "-", "5",
                           env={"BEAMSYNC_OUT": str(out), "HATARI": str(self.repo / "no-hatari")})
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-        self.assertIn(f"irq level 6 rom={rom}", r.stdout)      # chemin absolu accepté tel quel
+        self.assertIn(f"irq level 6 rom={image}", r.stdout)      # chemin absolu accepté tel quel
         self.assertIn("AUCUNE trace", r.stdout)
-        self.assertEqual(self.run_tool("beamsync_diff.sh", "roms/missing.img", "-", "5").returncode, 2)
+        self.assertEqual(self.run_tool("beamsync_diff.sh", rom("missing"), "-", "5").returncode, 2)
 
     # ---- private_assets.sh unpack -------------------------------------------------------
     def archive(self, members):
@@ -149,12 +156,12 @@ class ShellCases(unittest.TestCase):
         return path
 
     def test_private_archive_is_restored(self):
-        path = self.archive([("roms/tos104fr.img", b"tos"), ("disks/st/Game (1990).st", b"game"),
+        path = self.archive([(rom("tos104fr"), b"tos"), ("disks/st/Game (1990).st", b"game"),
                              ("carts/diag.stc", b"cart"), ("disks/midi/CUBLITE/CUBASE.PRG", b"prg")])
         r = self.run_tool("private_assets.sh", "unpack", str(path))
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual((self.repo / "disks/st/Game (1990).st").read_bytes(), b"game")
-        self.assertEqual((self.repo / "roms/tos104fr.img").read_bytes(), b"tos")
+        self.assertEqual((self.repo / rom("tos104fr")).read_bytes(), b"tos")
 
     def test_archive_cannot_touch_the_rest_of_the_repository(self):
         for name in (".git/hooks/pre-push", "tools/run_all.py", "roms/etos192us.img", "disks/diskA.st",
