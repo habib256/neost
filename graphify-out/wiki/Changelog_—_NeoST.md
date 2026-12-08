@@ -1,6 +1,6 @@
 # Changelog — NeoST
 
-> God node · 465 connections · `CHANGELOG.md`
+> God node · 466 connections · `CHANGELOG.md`
 
 **Community:** [Community 130](Community_130.md)
 
@@ -27,7 +27,7 @@
 - A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28) `EXTRACTED`
 - Profils de réglages nommés (2026-08-10) `EXTRACTED`
 - Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02) `EXTRACTED`
-- *…and 445 more `contains` connection(s) not listed (lowest-degree first to go)*
+- *…and 446 more `contains` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

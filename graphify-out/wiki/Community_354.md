@@ -1,38 +1,48 @@
 # Community 354
 
-> 16 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Reader** (17 connections) — `src/io/CompDisks.cpp`
-- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
-- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
-- **.str()** (6 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
-- **.take()** (4 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
-- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
-- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
-- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
-- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
-- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
-- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
-- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
-- **size_t** (1 connections)
-- **i_** (1 connections) — `src/io/CompDisks.cpp`
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **Cœur & boot** (7 connections) — `docs/IMPLEMENTED.md`
+- **Le CPU (Moira, cycle-exact)** (5 connections) — `DEV.md`
+- **.disassemble()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **.endTimeslice()** (3 connections) — `src/core/Cpu68k.hpp`
+- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
+- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
+- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
+- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
 
 ## Relationships
 
-- [Community 215](Community_215.md) (11 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 447](Community_447.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 470](Community_470.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
+- `DEV.md`
+- `docs/IMPLEMENTED.md`
+- `extern/moira/Moira/Moira.h`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (56%)
+- INFERRED: 19 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,43 +1,43 @@
 # Community 273
 
-> 16 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
-- **string** (8 connections)
-- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **vector** (4 connections)
-- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **path** (3 connections)
-- **uintmax_t** (1 connections)
+- **Sector** (21 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 376](Community_376.md) (5 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 91](Community_91.md) (4 shared connections)
-- [Community 399](Community_399.md) (4 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 166](Community_166.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ArchiveDisks.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (83%)
-- INFERRED: 10 (17%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

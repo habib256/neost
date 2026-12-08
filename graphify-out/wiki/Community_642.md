@@ -1,29 +1,23 @@
 # Community 642
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
-- **string** (2 connections)
-- **Kind** (2 connections)
+- **retro_set_video_refresh()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_video_refresh_t** (1 connections)
 
 ## Relationships
 
-- [Community 206](Community_206.md) (2 shared connections)
-- [Community 22](Community_22.md) (2 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UsbDevice.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

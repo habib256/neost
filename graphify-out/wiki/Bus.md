@@ -1,12 +1,13 @@
 # Bus
 
-> God node · 304 connections · `src/core/Bus.hpp`
+> God node · 319 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
 ## Connections by Relation
 
 ### contains
+- Bus.hpp `EXTRACTED`
 - Bus.hpp `EXTRACTED`
 - MmioSlot `EXTRACTED`
 - IoBlock `EXTRACTED`
@@ -58,18 +59,18 @@
 - Bus::peripheralReset() `EXTRACTED`
 - .serialize() `EXTRACTED`
 - .loadTosImage() `EXTRACTED`
-- *…and 166 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 179 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - main() `EXTRACTED`
 - MachineType `EXTRACTED`
 - .serializeState() `INFERRED`
 - testTosImageLoad() `INFERRED`
+- TtRtc `EXTRACTED`
 - Fpu `EXTRACTED`
 - StePads `EXTRACTED`
 - .reset() `INFERRED`
 - .hardReset() `INFERRED`
-- TtRtc `EXTRACTED`
 - .reconfigure() `INFERRED`
 - FalconNvram `EXTRACTED`
 - TtScsi `EXTRACTED`
@@ -81,7 +82,7 @@
 - namedRanges() `INFERRED`
 - CartDevice `EXTRACTED`
 - machineSummary() `INFERRED`
-- *…and 27 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 28 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

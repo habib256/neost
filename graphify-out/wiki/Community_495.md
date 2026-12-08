@@ -1,61 +1,30 @@
 # Community 495
 
-> 36 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
-- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
-- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
-- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
-- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
-- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
-- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
-- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
-- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
-- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
-- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
-- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
-- **Source** (6 connections)
-- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
-- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
-- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
-- *... and 11 more nodes in this community*
+- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
+- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
+- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
+- **restarts()** (1 connections) — `tools/run_libretro.py`
+- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
+- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
+- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (46 shared connections)
-- [Community 61](Community_61.md) (17 shared connections)
-- [Community 167](Community_167.md) (6 shared connections)
-- [Community 163](Community_163.md) (5 shared connections)
-- [Community 604](Community_604.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 617](Community_617.md) (2 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
-- [Community 630](Community_630.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 118 (60%)
-- INFERRED: 79 (40%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

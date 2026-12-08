@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Unknowns.hpp** (23 connections) — `src/util/Unknowns.hpp`
+- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
 - **Site** (7 connections) — `src/util/Unknowns.hpp`
 - **registry()** (5 connections) — `src/util/Unknowns.hpp`
 - **Registrar** (4 connections) — `src/util/Unknowns.hpp`
@@ -20,16 +20,18 @@
 
 ## Relationships
 
-- [Community 460](Community_460.md) (8 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 115](Community_115.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 197](Community_197.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
 - [Community 77](Community_77.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
@@ -37,7 +39,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
+- EXTRACTED: 36 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

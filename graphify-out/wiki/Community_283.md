@@ -1,41 +1,51 @@
 # Community 283
 
-> 15 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.advance()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.edge()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.deadline()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.selectStart()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.arm()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.count()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **.cycle()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Geometry** (1 connections)
-- **Machine** (1 connections)
-- **frameStart** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **geometry** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **live** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **machine** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
+- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
+- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
+- **charconv** (6 connections)
+- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
+- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
+- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
+- **FalconNvram::batteryImage()** (3 connections) — `src/io/FalconNvram.cpp`
+- **FalconNvram::factoryImage()** (3 connections) — `src/io/FalconNvram.cpp`
+- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
+- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
+- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.encode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **.setBootVideoMode()** (2 connections) — `src/io/FalconNvram.hpp`
+- **FalconNvram::reset()** (2 connections) — `src/io/FalconNvram.cpp`
+- **array** (1 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 650](Community_650.md) (2 shared connections)
-- [Community 542](Community_542.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 116](Community_116.md) (11 shared connections)
+- [Community 248](Community_248.md) (9 shared connections)
+- [Community 613](Community_613.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
+- [Community 625](Community_625.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 294](Community_294.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_timer_b_aer_logic.cpp`
+- `src/io/FalconNvram.cpp`
+- `src/io/FalconNvram.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (70%)
-- INFERRED: 7 (30%)
+- EXTRACTED: 54 (93%)
+- INFERRED: 4 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

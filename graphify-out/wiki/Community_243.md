@@ -1,37 +1,48 @@
 # Community 243
 
-> 12 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **scc_first_error_reset_logic.cpp** (6 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
-- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **vector** (6 connections)
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- **present** (1 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 650](Community_650.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 117](Community_117.md) (4 shared connections)
+- [Community 137](Community_137.md) (2 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 486](Community_486.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_first_error_reset_logic.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (86%)
-- INFERRED: 4 (14%)
+- EXTRACTED: 29 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

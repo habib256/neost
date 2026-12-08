@@ -1,36 +1,65 @@
 # Community 113
 
-> 12 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.peripheralReset()** (6 connections) — `src/core/Bus.hpp`
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
+- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
+- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
+- **.read8()** (4 connections) — `src/core/YM2149.hpp`
+- **Faux positifs** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.addMfpWaitCycles()** (3 connections) — `src/core/Cpu68k.hpp`
+- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **portReadHook_** (2 connections) — `src/core/YM2149.hpp`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (4 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 23](Community_23.md) (10 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 114](Community_114.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 306](Community_306.md) (2 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
+- [Community 191](Community_191.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 45 (48%)
+- INFERRED: 48 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

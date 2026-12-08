@@ -1,26 +1,26 @@
 # Community 636
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
-- **Mfp** (1 connections)
-- **Rtc** (1 connections)
-- **Scheduler** (1 connections)
+- **.earliestEligible()** (2 connections) — `src/io/Mfp.hpp`
+- **A43, MFP : élection par priorité fixe, Fuzion à l'appui (2026-11-10)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 124](Community_124.md) (2 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.hpp`
+- `CHANGELOG.md`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

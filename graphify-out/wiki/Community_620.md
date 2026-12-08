@@ -1,22 +1,21 @@
 # Community 620
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **** (5 connections) — `src/core/YM2149.cpp`
-- **ENV_DOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GODOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GOUP** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_UP** (1 connections) — `src/core/YM2149.cpp`
+- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
+- **early_frame()** (1 connections) — `tools/run_libretro.py`
+- **left_down()** (1 connections) — `tools/run_libretro.py`
+- **La souris relative reste disponible avant GEM et reprend le bouton au…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 539](Community_539.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 

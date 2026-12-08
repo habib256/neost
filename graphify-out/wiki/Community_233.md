@@ -4,41 +4,48 @@
 
 ## Key Concepts
 
-- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **map** (1 connections)
-- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **iso_image()** (15 connections) — `tools/run_cdrom.py`
+- **main()** (15 connections) — `tools/run_cdrom.py`
+- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **audio_track()** (7 connections) — `tools/run_cdrom.py`
+- **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
+- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
+- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
+- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **body()** (1 connections) — `tools/run_cdrom.py`
+- **put()** (1 connections) — `tools/run_cdrom.py`
+- **want()** (1 connections) — `tools/run_cdrom.py`
+- **psg_adc()** (1 connections) — `tools/run_libretro.py`
+- **Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une…** (1 connections) — `tools/run_cdrom.py`
+- **Codec du Falcon : ADC sur la prise micro des deux voies ($FF8938 = 0), cadence…** (1 connections) — `tools/run_cdrom.py`
+- **Codec sorti du silence ($FF8921 = 3), ADC laissé sur le PSG ($FF8938 = 3,…** (1 connections) — `tools/run_cdrom.py`
+- **Rend (image, LBA du fichier témoin). Racine au bloc 20, fichier au bloc 21.** (1 connections) — `tools/run_cdrom.py`
+- **Disques compacts dans Disc Control : une liste .m3u de deux disques (`.cue`…** (1 connections) — `tools/run_libretro.py`
+- **Une piste CD lue par le 68030, d'abord via Audio In, puis via le micro.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 289](Community_289.md) (2 shared connections)
-- [Community 399](Community_399.md) (1 shared connections)
+- [Community 204](Community_204.md) (20 shared connections)
+- [Community 646](Community_646.md) (9 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 589](Community_589.md) (2 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 61 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

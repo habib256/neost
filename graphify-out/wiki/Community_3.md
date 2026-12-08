@@ -1,6 +1,6 @@
 # Community 3
 
-> 177 nodes
+> 180 nodes
 
 ## Key Concepts
 
@@ -15,9 +15,9 @@
 - **.smf()** (9 connections) — `tools/check_compare_titles.py`
 - **build()** (9 connections) — `tools/midi_simplify.py`
 - **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
-- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
 - **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
 - **compare()** (8 connections) — `tools/midi_compare.py`
 - **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
 - **make_digidrum_test.py** (8 connections) — `tools/make_digidrum_test.py`
@@ -26,31 +26,30 @@
 - **make_overscan_test.py** (8 connections) — `tools/make_overscan_test.py`
 - **make_spec512_view.py** (8 connections) — `tools/make_spec512_view.py`
 - **make_trace_odd_test.py** (8 connections) — `tools/make_trace_odd_test.py`
-- **names_of()** (7 connections) — `tools/appimage_ls.py`
 - **read_log()** (7 connections) — `tools/midi_compare.py`
 - **wr_vlq()** (7 connections) — `tools/midi_compare.py`
-- *... and 152 more nodes in this community*
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- *... and 155 more nodes in this community*
 
 ## Relationships
 
 - [Community 48](Community_48.md) (63 shared connections)
-- [Community 20](Community_20.md) (41 shared connections)
-- [Community 36](Community_36.md) (19 shared connections)
-- [Community 70](Community_70.md) (18 shared connections)
-- [Community 46](Community_46.md) (14 shared connections)
-- [Community 204](Community_204.md) (13 shared connections)
-- [Community 34](Community_34.md) (11 shared connections)
+- [Community 20](Community_20.md) (38 shared connections)
+- [Community 226](Community_226.md) (23 shared connections)
+- [Community 46](Community_46.md) (15 shared connections)
+- [Community 70](Community_70.md) (15 shared connections)
+- [Community 34](Community_34.md) (14 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
 - [Community 8](Community_8.md) (9 shared connections)
-- [Community 226](Community_226.md) (9 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
 - [Community 30](Community_30.md) (6 shared connections)
 - [Community 26](Community_26.md) (6 shared connections)
+- [Community 186](Community_186.md) (6 shared connections)
+- [Community 118](Community_118.md) (4 shared connections)
 
 ## Source Files
 
-- `tools/appimage_ls.py`
 - `tools/check_compare_titles.py`
-- `tools/check_net_helpers.py`
+- `tools/compare_sound.py`
 - `tools/fix_short_reloc.py`
 - `tools/make_blitter_test.py`
 - `tools/make_cycle_bench.py`
@@ -59,9 +58,10 @@
 - `tools/make_dmasnd_test.py`
 - `tools/make_floppy.py`
 - `tools/make_mfp_poll_test.py`
-- `tools/make_overscan_lr.py`
 - `tools/make_overscan_test.py`
+- `tools/make_poll_test.py`
 - `tools/make_scroll_test.py`
+- `tools/make_spec512_test.py`
 - `tools/make_spec512_view.py`
 - `tools/make_trace_odd_test.py`
 - `tools/midi_compare.py`
@@ -69,8 +69,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 525 (94%)
-- INFERRED: 35 (6%)
+- EXTRACTED: 512 (93%)
+- INFERRED: 41 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

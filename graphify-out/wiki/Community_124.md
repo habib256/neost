@@ -1,50 +1,47 @@
 # Community 124
 
-> 50 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **TtRtc** (53 connections) — `src/io/TtRtc.hpp`
-- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
-- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
-- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
-- **.write()** (6 connections) — `src/io/TtRtc.hpp`
-- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
-- **charconv** (6 connections)
-- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
-- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
-- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
-- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
+- **TtRtc** (63 connections) — `src/io/TtRtc.hpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
 - **.loadBatteryImage()** (3 connections) — `src/io/TtRtc.hpp`
-- **.now()** (3 connections) — `src/io/TtRtc.hpp`
 - **TtRtc::batteryImage()** (3 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
-- **Mfp** (2 connections) — `src/io/TtRtc.hpp`
-- **Scheduler** (2 connections) — `src/io/TtRtc.hpp`
-- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
-- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
-- *... and 25 more nodes in this community*
+- **.select()** (2 connections) — `src/io/TtRtc.hpp`
+- **.advanceCalendar()** (1 connections) — `src/io/TtRtc.hpp`
+- **.batteryImage()** (1 connections) — `src/io/TtRtc.hpp`
+- **.batteryImage()** (1 connections) — `src/io/TtRtc.hpp`
+- **.disconnect()** (1 connections) — `src/io/TtRtc.hpp`
+- **.disconnect()** (1 connections) — `src/io/TtRtc.hpp`
+- **.now()** (1 connections) — `src/io/TtRtc.hpp`
+- **.onEvent()** (1 connections) — `src/io/TtRtc.hpp`
+- **.onEvent()** (1 connections) — `src/io/TtRtc.hpp`
+- **.periodicTicks()** (1 connections) — `src/io/TtRtc.hpp`
+- **.powerOn()** (1 connections) — `src/io/TtRtc.hpp`
+- **.powerOn()** (1 connections) — `src/io/TtRtc.hpp`
+- **.read()** (1 connections) — `src/io/TtRtc.hpp`
+- **.read()** (1 connections) — `src/io/TtRtc.hpp`
+- **.updateIrq()** (1 connections) — `src/io/TtRtc.hpp`
+- **string** (1 connections)
+- **string_view** (1 connections)
+- **array** (1 connections)
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (7 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 653](Community_653.md) (6 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 636](Community_636.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 158](Community_158.md) (23 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 184](Community_184.md) (1 shared connections)
+- [Community 613](Community_613.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
-- [Community 625](Community_625.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 107 (86%)
-- INFERRED: 18 (14%)
+- EXTRACTED: 70 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,63 @@
 # Community 548
 
-> 122 nodes
+> 113 nodes
 
 ## Key Concepts
 
-- **Ncr5380** (85 connections) — `src/io/Ncr5380.hpp`
+- **Ncr5380** (96 connections) — `src/io/Ncr5380.hpp`
 - **Ncr5380.cpp** (28 connections) — `src/io/Ncr5380.cpp`
 - **.transferByte()** (21 connections) — `src/io/Ncr5380.hpp`
 - **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **.checkState()** (14 connections) — `src/io/Ncr5380.hpp`
 - **.runDma()** (14 connections) — `src/io/TtScsi.hpp`
 - **.changeCdRom()** (12 connections) — `src/io/Ncr5380.hpp`
-- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
-- **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
-- **.dataLength()** (9 connections) — `src/io/CdRom.hpp`
+- **.eject()** (9 connections) — `src/io/CdRom.hpp`
 - **Phase** (8 connections) — `src/io/Ncr5380.hpp`
 - **.mountCdRom()** (8 connections) — `src/io/Ncr5380.hpp`
 - **.writeReg()** (8 connections) — `src/io/Ncr5380.hpp`
 - **.changePhase()** (7 connections) — `src/io/Ncr5380.hpp`
-- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.mountedPath()** (7 connections) — `src/io/Ncr5380.hpp`
+- **Ncr5380::data()** (7 connections) — `src/io/Ncr5380.cpp`
 - **.mount()** (6 connections) — `src/io/Ncr5380.hpp`
 - **.hasImage()** (6 connections) — `src/io/CdRom.hpp`
 - **.removalPrevented()** (6 connections) — `src/io/CdRom.hpp`
 - **.isCd()** (6 connections) — `src/io/Ncr5380.hpp`
 - **Ncr5380::unmount()** (6 connections) — `src/io/Ncr5380.cpp`
-- **.setOverlayStandalone()** (5 connections) — `src/io/Acsi.hpp`
-- **.execute()** (5 connections) — `src/io/CdRom.hpp`
 - **.dmaOut()** (5 connections) — `src/io/Ncr5380.hpp`
 - **.dmaRequest()** (5 connections) — `src/io/Ncr5380.hpp`
-- *... and 97 more nodes in this community*
+- **Ncr5380::select()** (5 connections) — `src/io/Ncr5380.cpp`
+- **Direction** (4 connections) — `src/io/Ncr5380.hpp`
+- **.dataOutByte()** (4 connections) — `src/io/CdRom.hpp`
+- **.phaseMatch()** (4 connections) — `src/io/Ncr5380.hpp`
+- **.clearData()** (4 connections) — `src/io/Acsi.hpp`
+- **.isWrite()** (4 connections) — `src/io/Acsi.hpp`
+- *... and 88 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (20 shared connections)
-- [Community 103](Community_103.md) (16 shared connections)
-- [Community 137](Community_137.md) (15 shared connections)
-- [Community 64](Community_64.md) (15 shared connections)
-- [Community 292](Community_292.md) (12 shared connections)
-- [Community 12](Community_12.md) (11 shared connections)
-- [Community 184](Community_184.md) (7 shared connections)
+- [Community 103](Community_103.md) (25 shared connections)
+- [Community 53](Community_53.md) (17 shared connections)
+- [Community 292](Community_292.md) (15 shared connections)
+- [Community 184](Community_184.md) (12 shared connections)
+- [Community 64](Community_64.md) (9 shared connections)
+- [Community 114](Community_114.md) (7 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 131](Community_131.md) (4 shared connections)
 - [Community 650](Community_650.md) (3 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
+- [Community 185](Community_185.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
 
 ## Source Files
 
 - `src/io/Acsi.hpp`
 - `src/io/CdRom.hpp`
-- `src/io/Fdc.hpp`
 - `src/io/Ncr5380.cpp`
 - `src/io/Ncr5380.hpp`
 - `src/io/TtScsi.hpp`
-- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 191 (61%)
-- INFERRED: 123 (39%)
+- EXTRACTED: 182 (67%)
+- INFERRED: 91 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

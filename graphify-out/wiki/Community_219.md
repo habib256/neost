@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **GlueView** (25 connections) — `src/core/Shifter.hpp`
+- **GlueView** (26 connections) — `src/core/Shifter.hpp`
 - **VideoCounter::read()** (20 connections) — `src/core/VideoCounter.cpp`
 - **Frame** (5 connections) — `src/core/Shifter.hpp`
 - **.blankLines()** (2 connections) — `src/core/Shifter.hpp`
@@ -32,12 +32,11 @@
 
 ## Relationships
 
-- [Community 460](Community_460.md) (2 shared connections)
+- [Community 197](Community_197.md) (3 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
 - [Community 396](Community_396.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (58%)
-- INFERRED: 20 (42%)
+- EXTRACTED: 29 (59%)
+- INFERRED: 20 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

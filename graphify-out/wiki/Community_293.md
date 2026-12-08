@@ -1,43 +1,38 @@
 # Community 293
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
-- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
-- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
-- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
-- **.blank()** (3 connections) — `src/core/StateArchive.hpp`
-- **.fail()** (3 connections) — `src/core/StateArchive.hpp`
-- **.trial()** (3 connections) — `src/core/StateArchive.hpp`
-- **StateArchive** (3 connections)
-- **logged()** (2 connections) — `tests/state_lost_logic.cpp`
-- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
-- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
-- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
+- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
+- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
+- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
+- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
+- **.file()** (3 connections) — `tests/selftest_logic.cpp`
+- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
+- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
+- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
+- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
+- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
+- **img** (1 connections) — `tests/selftest_logic.cpp`
+- **kData** (1 connections) — `tests/selftest_logic.cpp`
+- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
+- **next** (1 connections) — `tests/selftest_logic.cpp`
+- **slot** (1 connections) — `tests/selftest_logic.cpp`
 
 ## Relationships
 
-- [Community 399](Community_399.md) (11 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 246](Community_246.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
-- `tests/state_lost_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (43%)
-- INFERRED: 29 (57%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

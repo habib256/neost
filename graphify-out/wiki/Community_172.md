@@ -1,61 +1,49 @@
 # Community 172
 
-> 34 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **DebugReport.cpp** (33 connections) — `src/core/DebugReport.cpp`
-- **report()** (19 connections) — `src/core/DebugReport.cpp`
-- **Out** (18 connections) — `src/core/DebugReport.cpp`
-- **Machine** (17 connections)
-- **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
-- **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
-- **sccView()** (10 connections) — `src/core/DebugReport.cpp`
-- **views()** (9 connections) — `src/core/DebugReport.cpp`
-- **cpuView()** (8 connections) — `src/core/DebugReport.cpp`
-- **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
-- **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
-- **string** (8 connections)
-- **NvramImage** (7 connections) — `src/core/DebugReport.hpp`
-- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
-- **available()** (5 connections) — `src/core/DebugReport.cpp`
-- **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
-- **scuView()** (5 connections) — `src/core/DebugReport.cpp`
-- **translationLine()** (5 connections) — `src/core/DebugReport.cpp`
-- **parseHex()** (4 connections) — `src/core/DebugReport.cpp`
-- **toHex()** (4 connections) — `src/core/DebugReport.cpp`
-- **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
-- **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
-- **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
-- **onOff()** (3 connections) — `src/core/DebugReport.cpp`
-- **rootPointer()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 9 more nodes in this community*
+- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 496](Community_496.md) (6 shared connections)
-- [Community 184](Community_184.md) (5 shared connections)
-- [Community 402](Community_402.md) (5 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 357](Community_357.md) (4 shared connections)
-- [Community 52](Community_52.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 334](Community_334.md) (3 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [Community 650](Community_650.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DebugReport.cpp`
-- `src/core/DebugReport.hpp`
-- `src/io/Scc.hpp`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 114 (80%)
-- INFERRED: 29 (20%)
+- EXTRACTED: 30 (77%)
+- INFERRED: 9 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

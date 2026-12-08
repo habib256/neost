@@ -1,64 +1,61 @@
 # Community 170
 
-> 68 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **GemdosHd.cpp** (111 connections) — `src/io/GemdosHd.cpp`
-- **string** (29 connections)
 - **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
-- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
-- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
-- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
-- **stat** (7 connections) — `src/libretro/libretro.h`
 - **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
 - **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
 - **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
-- **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
-- **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
 - **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
 - **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **closedir** (4 connections) — `src/libretro/libretro.h`
-- **opendir** (4 connections) — `src/libretro/libretro.h`
-- **readdir** (4 connections) — `src/libretro/libretro.h`
-- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 43 more nodes in this community*
+- **.clearInternalDTA()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.setAreg()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.setDreg()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.setSR()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllInternalDTAs()** (3 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::getPC()** (3 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::getSR()** (3 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::getUSP()** (3 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::initCurPaths()** (3 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::installSystemCart()** (3 connections) — `src/io/GemdosHd.cpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (37 shared connections)
-- [Community 111](Community_111.md) (29 shared connections)
-- [Community 419](Community_419.md) (14 shared connections)
-- [Community 470](Community_470.md) (6 shared connections)
-- [Community 230](Community_230.md) (6 shared connections)
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 399](Community_399.md) (5 shared connections)
+- [Community 17](Community_17.md) (33 shared connections)
+- [Community 111](Community_111.md) (25 shared connections)
+- [Community 419](Community_419.md) (25 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
 - [Community 27](Community_27.md) (4 shared connections)
-- [Community 211](Community_211.md) (4 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
+- [Community 574](Community_574.md) (4 shared connections)
+- [Community 470](Community_470.md) (3 shared connections)
+- [Community 482](Community_482.md) (3 shared connections)
+- [Community 650](Community_650.md) (3 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/core/Bus.hpp`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 206 (82%)
-- INFERRED: 44 (18%)
+- EXTRACTED: 163 (87%)
+- INFERRED: 25 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,66 +1,63 @@
 # Community 14
 
-> 192 nodes
+> 165 nodes
 
 ## Key Concepts
 
-- **Bus** (304 connections) — `src/core/Bus.hpp`
-- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
+- **Bus** (319 connections) — `src/core/Bus.hpp`
+- **.videl()** (23 connections) — `src/core/Bus.hpp`
+- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
 - **.aciaOddByteIsChipCycle()** (8 connections) — `src/core/Bus.hpp`
 - **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
-- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.read8()** (6 connections) — `src/io/MidiAcia.hpp`
 - **HeatPause** (5 connections) — `src/core/Bus.hpp`
-- **.megaSteCacheable()** (5 connections) — `src/core/Bus.hpp`
 - **.rdDsp()** (5 connections) — `src/core/Bus.hpp`
 - **.rdIkbd()** (5 connections) — `src/core/Bus.hpp`
 - **.rdMidi()** (5 connections) — `src/core/Bus.hpp`
 - **.rdScc()** (5 connections) — `src/core/Bus.hpp`
-- **.rdStePads()** (5 connections) — `src/core/Bus.hpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
 - **.wrDsp()** (5 connections) — `src/core/Bus.hpp`
 - **.wrIkbd()** (5 connections) — `src/core/Bus.hpp`
 - **.wrMidi()** (5 connections) — `src/core/Bus.hpp`
 - **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
 - **.wrScc()** (5 connections) — `src/core/Bus.hpp`
-- *... and 167 more nodes in this community*
+- **.heatSink()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **machineHasDsp()** (5 connections) — `src/core/MachineType.hpp`
+- **HeatHostScope** (4 connections) — `src/core/Bus.hpp`
+- **.megaSteCacheFlush()** (4 connections) — `src/core/Bus.hpp`
+- **.runTtSccDma()** (4 connections) — `src/core/Bus.hpp`
+- **.writeTtSccDma()** (4 connections) — `src/core/Bus.hpp`
+- **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
+- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
+- *... and 140 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (54 shared connections)
-- [Community 23](Community_23.md) (47 shared connections)
-- [Community 230](Community_230.md) (18 shared connections)
-- [Community 182](Community_182.md) (16 shared connections)
-- [Community 496](Community_496.md) (13 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 52](Community_52.md) (8 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 12](Community_12.md) (7 shared connections)
-- [Community 114](Community_114.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
+- [Community 23](Community_23.md) (77 shared connections)
+- [Community 650](Community_650.md) (21 shared connections)
+- [Community 182](Community_182.md) (14 shared connections)
+- [Community 230](Community_230.md) (13 shared connections)
+- [Community 447](Community_447.md) (9 shared connections)
+- [Community 150](Community_150.md) (9 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 113](Community_113.md) (7 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
 - [Community 184](Community_184.md) (6 shared connections)
+- [Community 136](Community_136.md) (6 shared connections)
+- [Community 496](Community_496.md) (5 shared connections)
 
 ## Source Files
 
-- `docs/FALCON_BRINGUP.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
+- `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/io/TtRtc.hpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 396 (75%)
-- INFERRED: 135 (25%)
+- EXTRACTED: 372 (79%)
+- INFERRED: 99 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

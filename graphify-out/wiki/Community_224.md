@@ -1,41 +1,45 @@
 # Community 224
 
-> 12 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
-- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **OptionGetter** (1 connections)
-- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **check_fat12()** (17 connections) — `tools/check_disk_assets.py`
+- **Fat12Cases** (13 connections) — `tools/check_fat12_structure.py`
+- **check_disk_assets.py** (8 connections) — `tools/check_disk_assets.py`
+- **check_fat12_structure.py** (6 connections) — `tools/check_fat12_structure.py`
+- **main()** (4 connections) — `tools/check_disk_assets.py`
+- **.fat()** (3 connections) — `tools/check_fat12_structure.py`
+- **.test_multicluster_directory()** (3 connections) — `tools/check_fat12_structure.py`
+- **.test_orphan()** (3 connections) — `tools/check_fat12_structure.py`
+- **fat_entry()** (2 connections) — `tools/check_disk_assets.py`
+- **read_chain()** (2 connections) — `tools/check_disk_assets.py`
+- **.test_directory_size()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_duplicate_name()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_empty_file()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_inconsistent_media_descriptor()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_shared_cluster()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_volume_label()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_wrong_parent()** (2 connections) — `tools/check_fat12_structure.py`
+- **.test_wrong_self()** (2 connections) — `tools/check_fat12_structure.py`
+- **.setUp()** (1 connections) — `tools/check_fat12_structure.py`
+- **Contrôles structurels d'une disquette FAT12 720 Ko (offsets DOS = Atari).** (1 connections) — `tools/check_disk_assets.py`
+- **Régressions structurelles sur des copies en mémoire de la disquette livrée.** (1 connections) — `tools/check_fat12_structure.py`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 368](Community_368.md) (2 shared connections)
-- [Community 329](Community_329.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 638](Community_638.md) (1 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
+- `tools/check_disk_assets.py`
+- `tools/check_fat12_structure.py`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 45 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

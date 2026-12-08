@@ -4,27 +4,28 @@
 
 ## Key Concepts
 
-- **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **COMMAND** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CONDITION** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **CONTROL** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **OPERATION** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **RESPONSE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **RESTORE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **SAVE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **cd** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **mountedPath** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **noFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **path** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **readOnly** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **unpacked** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 112](Community_112.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
+- [Community 496](Community_496.md) (8 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
