@@ -1,35 +1,39 @@
 # Community 325
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
+- **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
+- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::transmit()** (6 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
+- **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
+- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
+- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
+- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
+- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
+- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
+- **.send()** (2 connections) — `src/net/NetBackend.hpp`
 
 ## Relationships
 
-- [Community 332](Community_332.md) (7 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 89](Community_89.md) (12 shared connections)
+- [Community 272](Community_272.md) (9 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (74%)
+- INFERRED: 10 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -7,13 +7,13 @@
 - **GemdosHd** (210 connections) — `src/io/GemdosHd.hpp`
 - **.reg()** (5 connections) — `src/io/GemdosHd.hpp`
 - **function** (5 connections)
+- **.setWriteProtect()** (4 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::partitionCount()** (3 connections) — `src/io/GemdosHd.cpp`
 - **.setAutoStartFilter()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setClockProvider()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setFloppyProvider()** (3 connections) — `src/io/GemdosHd.hpp`
 - **Bus** (2 connections) — `src/io/GemdosHd.hpp`
 - **Cpu68k** (2 connections) — `src/io/GemdosHd.hpp`
-- **.installSystemCart()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.setDeskResolution()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.areg()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.dreg()** (2 connections) — `src/io/GemdosHd.hpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 104](Community_104.md) (35 shared connections)
+- [Community 104](Community_104.md) (32 shared connections)
 - [Community 111](Community_111.md) (27 shared connections)
-- [Community 400](Community_400.md) (8 shared connections)
+- [Community 91](Community_91.md) (13 shared connections)
 - [Community 160](Community_160.md) (7 shared connections)
-- [Community 327](Community_327.md) (7 shared connections)
-- [Community 230](Community_230.md) (6 shared connections)
-- [Community 87](Community_87.md) (5 shared connections)
+- [Community 327](Community_327.md) (5 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 296](Community_296.md) (4 shared connections)
 - [Community 550](Community_550.md) (3 shared connections)
-- [Community 543](Community_543.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 496](Community_496.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 496](Community_496.md) (3 shared connections)
+- [Community 184](Community_184.md) (2 shared connections)
+- [Community 400](Community_400.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 214 (94%)
-- INFERRED: 13 (6%)
+- EXTRACTED: 214 (93%)
+- INFERRED: 15 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

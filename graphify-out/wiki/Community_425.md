@@ -1,6 +1,6 @@
 # Community 425
 
-> 19 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -13,22 +13,27 @@
 - **directionRoute()** (8 connections) — `src/libretro/InputMap.cpp`
 - **padDevice()** (8 connections) — `src/libretro/InputMap.cpp`
 - **Dev** (8 connections)
+- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
 - **actionLabel()** (5 connections) — `src/libretro/InputMap.cpp`
 - **directionLabel()** (5 connections) — `src/libretro/InputMap.cpp`
 - **l3IsDefaultOsk()** (5 connections) — `src/libretro/InputMap.cpp`
 - **oskBindings()** (5 connections) — `src/libretro/InputMap.cpp`
+- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
+- **array** (4 connections)
 - **readsPad()** (3 connections) — `src/libretro/InputMap.cpp`
+- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
 - **applyTurbo()** (2 connections) — `src/libretro/InputMap.cpp`
 - **dpadBits()** (2 connections) — `src/libretro/InputMap.cpp`
+- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
 - **retro_environment_t** (2 connections)
 - **pair** (1 connections)
 - **Frame** (1 connections)
 
 ## Relationships
 
-- [Community 294](Community_294.md) (22 shared connections)
-- [Community 467](Community_467.md) (4 shared connections)
-- [Community 481](Community_481.md) (4 shared connections)
+- [Community 294](Community_294.md) (27 shared connections)
+- [Community 616](Community_616.md) (4 shared connections)
 - [Community 410](Community_410.md) (2 shared connections)
 - [Community 432](Community_432.md) (2 shared connections)
 - [Community 492](Community_492.md) (1 shared connections)
@@ -40,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 77 (100%)
+- EXTRACTED: 89 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

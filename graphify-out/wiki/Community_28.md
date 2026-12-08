@@ -1,61 +1,72 @@
 # Community 28
 
-> 62 nodes
+> 113 nodes
 
 ## Key Concepts
 
 - **YM2149** (101 connections) — `src/core/YM2149.hpp`
 - **.write8()** (39 connections) — `src/core/YM2149.hpp`
-- **.setPortBDac()** (7 connections) — `src/core/YM2149.hpp`
+- **.synthesizeFrame()** (12 connections) — `src/core/YM2149.hpp`
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
+- **.applyAudioPath()** (8 connections) — `src/core/Machine.hpp`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **function** (8 connections)
+- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **.ym250Hz()** (7 connections) — `src/core/YM2149.hpp`
 - **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **.dacRaw()** (3 connections) — `src/core/YM2149.hpp`
-- **portALineSink_** (3 connections) — `src/core/YM2149.hpp`
-- **Page « Dongles » et adaptateurs de port : `PortDongle` (2026-08-23)** (3 connections) — `CHANGELOG.md`
-- **.setFalconClk2()** (2 connections) — `src/core/YM2149.hpp`
-- **cycleClock_** (2 connections) — `src/core/YM2149.hpp`
-- **portAsink_** (2 connections) — `src/core/YM2149.hpp`
-- **portBsink_** (2 connections) — `src/core/YM2149.hpp`
-- **printerSink_** (2 connections) — `src/core/YM2149.hpp`
-- **regWriteHook_** (2 connections) — `src/core/YM2149.hpp`
-- **.tapApplyRegs()** (1 connections) — `src/core/YM2149.hpp`
-- **.portBDac()** (1 connections) — `src/core/YM2149.hpp`
-- **array** (1 connections)
-- **vector** (1 connections)
-- **audioRegs_** (1 connections) — `src/core/YM2149.hpp`
-- **buf250_** (1 connections) — `src/core/YM2149.hpp`
-- **buf250Rd_** (1 connections) — `src/core/YM2149.hpp`
-- **buf250Wr_** (1 connections) — `src/core/YM2149.hpp`
-- **CLOCK_HZ** (1 connections) — `src/core/YM2149.hpp`
-- **dacGain_** (1 connections) — `src/core/YM2149.hpp`
-- **dacHpX1_** (1 connections) — `src/core/YM2149.hpp`
-- **dacHpY0_** (1 connections) — `src/core/YM2149.hpp`
-- *... and 37 more nodes in this community*
+- **.wrMfp()** (6 connections) — `src/core/Bus.hpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
+- **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
+- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
+- **.tapRaw()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
+- *... and 88 more nodes in this community*
 
 ## Relationships
 
-- [Community 91](Community_91.md) (21 shared connections)
-- [Community 653](Community_653.md) (7 shared connections)
-- [Community 445](Community_445.md) (5 shared connections)
-- [Community 243](Community_243.md) (5 shared connections)
+- [Community 399](Community_399.md) (20 shared connections)
+- [Community 627](Community_627.md) (16 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 460](Community_460.md) (9 shared connections)
+- [Community 13](Community_13.md) (9 shared connections)
+- [Community 653](Community_653.md) (8 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
 - [Community 14](Community_14.md) (4 shared connections)
-- [Community 351](Community_351.md) (4 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 276](Community_276.md) (2 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 167](Community_167.md) (3 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
+- `src/headless/TtLan.cpp`
 - `src/headless/main_headless.cpp`
+- `src/io/Mfp.hpp`
+- `tests/fdc_mount_guard_logic.cpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 112 (72%)
-- INFERRED: 44 (28%)
+- EXTRACTED: 180 (60%)
+- INFERRED: 121 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,26 @@
 # Community 668
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.hpp`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (70%)
-- INFERRED: 3 (30%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

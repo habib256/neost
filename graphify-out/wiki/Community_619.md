@@ -1,23 +1,22 @@
 # Community 619
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
-- **Next** (1 connections) — `src/libretro/Osk.hpp`
-- **Previous** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
+- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
+- **Png** (1 connections) — `src/core/HeatMapView.hpp`
+- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
+- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 649](Community_649.md) (1 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/Osk.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 

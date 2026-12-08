@@ -1,52 +1,59 @@
 # Community 113
 
-> 24 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Mode** (1 connections)
+- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **size_t** (10 connections)
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (19 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
+- [Community 496](Community_496.md) (29 shared connections)
+- [Community 649](Community_649.md) (6 shared connections)
+- [Community 636](Community_636.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 239](Community_239.md) (3 shared connections)
+- [Community 184](Community_184.md) (3 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (73%)
-- INFERRED: 16 (27%)
+- EXTRACTED: 84 (85%)
+- INFERRED: 15 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

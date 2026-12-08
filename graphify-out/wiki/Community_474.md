@@ -1,40 +1,30 @@
 # Community 474
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
-- **string** (2 connections)
-- **size_t** (1 connections)
+- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
+- **focus** (1 connections) — `src/core/HeatMapView.hpp`
+- **moved** (1 connections) — `src/core/HeatMapView.hpp`
+- **row** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **tick** (1 connections) — `src/core/HeatMapView.hpp`
+- **y** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (15 shared connections)
-- [Community 649](Community_649.md) (10 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 273](Community_273.md) (4 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (75%)
-- INFERRED: 13 (25%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

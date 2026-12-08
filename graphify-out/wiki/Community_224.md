@@ -1,30 +1,41 @@
 # Community 224
 
-> 5 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **1. Feuille de route du TT030** (6 connections) — `TODO.md`
-- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
-- **Autres travaux du projet** (1 connections) — `TODO.md`
-- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- **Références du projet** (1 connections) — `TODO.md`
+- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
+- **array** (2 connections)
+- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
+- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
+- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
+- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
+- **icr** (1 connections) — `src/io/Ncr5380.hpp`
+- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
+- **input** (1 connections) — `src/io/Ncr5380.hpp`
+- **irq** (1 connections) — `src/io/Ncr5380.hpp`
+- **mode** (1 connections) — `src/io/Ncr5380.hpp`
+- **offset** (1 connections) — `src/io/Ncr5380.hpp`
+- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
+- **output** (1 connections) — `src/io/Ncr5380.hpp`
+- **phase** (1 connections) — `src/io/Ncr5380.hpp`
+- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
+- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
+- **target** (1 connections) — `src/io/Ncr5380.hpp`
+- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/io/Scu.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (71%)
-- INFERRED: 2 (29%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

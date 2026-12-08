@@ -1,42 +1,35 @@
 # Community 333
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **NeoST 0.7.0 — migration du cœur 68000** (7 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Relevés du port sur le commit de code `ea55549d`** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Actualisation du pin au 28 novembre 2026** (2 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Contrats et témoins** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Doubles fautes déjà présentes dans les deux cœurs** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Débit sur le poste macOS arm64** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Ordre de livraison** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Parcours Pacemaker sur STE** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Recette d'acceptation** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Retours d'exception dans la collection** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Source et périmètre** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Verdict du comparatif avec le parent** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_stop_logic.cpp`
+- `docs/MIGRATION_MOIRA_070.md`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (72%)
-- INFERRED: 9 (28%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

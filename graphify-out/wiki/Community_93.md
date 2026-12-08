@@ -1,6 +1,6 @@
 # Community 93
 
-> 73 nodes
+> 70 nodes
 
 ## Key Concepts
 
@@ -29,27 +29,29 @@
 - **.portId()** (7 connections) — `src/io/PortDevices.hpp`
 - **.serialize()** (7 connections) — `src/io/PortDevices.hpp`
 - **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
-- *... and 48 more nodes in this community*
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (19 shared connections)
-- [Community 136](Community_136.md) (19 shared connections)
-- [Community 52](Community_52.md) (10 shared connections)
+- [Community 87](Community_87.md) (15 shared connections)
+- [Community 136](Community_136.md) (13 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
 - [Community 61](Community_61.md) (10 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 71](Community_71.md) (7 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 40](Community_40.md) (6 shared connections)
+- [Community 52](Community_52.md) (8 shared connections)
+- [Community 81](Community_81.md) (8 shared connections)
+- [Community 58](Community_58.md) (7 shared connections)
 - [Community 68](Community_68.md) (6 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
 - [Community 653](Community_653.md) (6 shared connections)
 - [Community 189](Community_189.md) (5 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
 - `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/ConfigWindow.cpp`
@@ -62,8 +64,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 207 (66%)
-- INFERRED: 108 (34%)
+- EXTRACTED: 201 (65%)
+- INFERRED: 109 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,24 +1,26 @@
 # Community 621
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (2 connections) — `src/web/main_web.cpp`
-- **neost_jspi_start_loop** (1 connections)
+- **PinClock** (5 connections) — `src/io/Scc.hpp`
+- **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
+- **div** (1 connections) — `src/io/Scc.hpp`
+- **hz** (1 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 402](Community_402.md) (4 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,53 +1,58 @@
 # Community 213
 
-> 22 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **Rig** (19 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keyEvent()** (10 connections) — `src/io/Ikbd.hpp`
+- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.serialize()** (12 connections) — `src/io/Ikbd.hpp`
+- **.load()** (6 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.load()** (6 connections) — `tests/ikbd_response_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_response_logic.cpp`
 - **.advance()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.next()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.customReadDispatch()** (3 connections) — `src/io/Ikbd.hpp`
 - **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
 - **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.responseDue()** (3 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.queued()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 - **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keys()** (2 connections) — `tests/ikbd_pause_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.status()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
 - **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **Fenêtre « Keyboard » : le clavier ST en photo, toutes ses touches cliquables (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 7](Community_7.md) (7 shared connections)
-- [Community 627](Community_627.md) (3 shared connections)
-- [Community 243](Community_243.md) (2 shared connections)
-- [Community 334](Community_334.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 627](Community_627.md) (14 shared connections)
+- [Community 7](Community_7.md) (8 shared connections)
+- [Community 653](Community_653.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 334](Community_334.md) (3 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/io/Ikbd.hpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
 - `tests/ikbd_output_capacity_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (70%)
-- INFERRED: 13 (30%)
+- EXTRACTED: 69 (68%)
+- INFERRED: 32 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,23 +1,17 @@
 # Community 95
 
-> 53 nodes
+> 40 nodes
 
 ## Key Concepts
 
 - **FloppyDisk** (37 connections) — `src/io/Fdc.hpp`
-- **Fdc::MediaCopy** (12 connections) — `src/io/Fdc.cpp`
-- **string** (9 connections)
 - **StOverrideTrack** (8 connections) — `src/io/Fdc.hpp`
-- **.mountAcsi()** (6 connections) — `src/io/Fdc.hpp`
 - **ImgFormat** (4 connections) — `src/io/Fdc.hpp`
 - **TransitionPhase** (4 connections) — `src/io/Fdc.hpp`
 - **.computeFloppyDensity()** (4 connections) — `src/io/Fdc.hpp`
 - **ImgType** (3 connections) — `src/io/Fdc.hpp`
-- **.setAcsiOverlayOrigin()** (3 connections) — `src/io/Fdc.hpp`
 - **Fdc::stOverrideHere()** (3 connections) — `src/io/Fdc.cpp`
 - **vector** (3 connections)
-- **.mountedCompanionPath()** (2 connections) — `src/io/Fdc.hpp`
-- **map** (1 connections)
 - **map** (1 connections)
 - **unique_ptr** (1 connections)
 - **density** (1 connections) — `src/io/Fdc.hpp`
@@ -29,20 +23,20 @@
 - **FMT_DIM** (1 connections) — `src/io/Fdc.hpp`
 - **FMT_MSA** (1 connections) — `src/io/Fdc.hpp`
 - **FMT_ST** (1 connections) — `src/io/Fdc.hpp`
-- *... and 28 more nodes in this community*
+- **IMG_ST** (1 connections) — `src/io/Fdc.hpp`
+- **IMG_STX** (1 connections) — `src/io/Fdc.hpp`
+- **msaSides** (1 connections) — `src/io/Fdc.hpp`
+- **msaSpt** (1 connections) — `src/io/Fdc.hpp`
+- **path** (1 connections) — `src/io/Fdc.hpp`
+- **raw** (1 connections) — `src/io/Fdc.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (15 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
-- [Community 636](Community_636.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
+- [Community 12](Community_12.md) (11 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
 - [Community 117](Community_117.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 79 (93%)
-- INFERRED: 6 (7%)
+- EXTRACTED: 57 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

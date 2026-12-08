@@ -1,36 +1,38 @@
 # Community 354
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
-- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
-- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
-- **displaySize()** (3 connections) — `src/web/main_web.cpp`
-- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_fullscreen()** (3 connections) — `src/web/main_web.cpp`
-- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
-- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
-- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- **vector** (3 connections)
+- **unique_ptr** (2 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
-- [Community 197](Community_197.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 293](Community_293.md) (8 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `tests/hog_rig.hpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (77%)
-- INFERRED: 6 (23%)
+- EXTRACTED: 21 (58%)
+- INFERRED: 15 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

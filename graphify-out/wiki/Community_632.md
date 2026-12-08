@@ -1,64 +1,61 @@
 # Community 632
 
-> 43 nodes
+> 29 nodes
 
 ## Key Concepts
 
 - **Cas tranchés — diagnostics de terrain** (29 connections) — `docs/CASE_STUDIES.md`
 - **.runFrame()** (18 connections) — `src/core/Machine.hpp`
-- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
-- **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **Démos Falcon et TT (2026-12-04)** (4 connections) — `docs/CASE_STUDIES.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
 - **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
 - **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
-- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
 - **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (2 connections) — `CHANGELOG.md`
+- **Fuzion CD Menus 77, 78, 84 : la priorité fixe du MFP suffit (2026-11-10)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Vroom sous TOS 2.06 : la VBL désélectionne le lecteur pendant le chargement (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
-- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
-- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
-- **Bisect** (1 connections) — `DEV.md`
-- *... and 18 more nodes in this community*
+- **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
+- **Conseils de compatibilité affichés dans Floppies** (1 connections) — `docs/CASE_STUDIES.md`
+- **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
+- **Croisement des deux images et des deux TOS (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Elite sous TOS 2.06 : intro qualifiée et course rejouée (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Ika : affichage du bus CPU** (1 connections) — `docs/CASE_STUDIES.md`
+- **Infinite Live : comparaison temporelle du scroll** (1 connections) — `docs/CASE_STUDIES.md`
+- **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 170](Community_170.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 371](Community_371.md) (2 shared connections)
 - [Community 38](Community_38.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
 - [Community 298](Community_298.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
+- [Community 296](Community_296.md) (2 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
 - `docs/CASE_STUDIES.md`
 - `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (59%)
-- INFERRED: 39 (41%)
+- EXTRACTED: 31 (48%)
+- INFERRED: 34 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,46 +1,47 @@
 # Community 318
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (6 connections) — `src/audio/Audio.hpp`
-- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.reset()** (2 connections) — `src/core/Pacing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **random** (8 connections)
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **.cmd()** (4 connections) — `tools/drive_explore.py`
+- **.fields()** (3 connections) — `tools/drive_explore.py`
+- **.close()** (2 connections) — `tools/drive_explore.py`
+- **.tail()** (2 connections) — `tools/drive_explore.py`
+- **key_of()** (1 connections) — `tools/drive_explore.py`
+- **score_of()** (1 connections) — `tools/drive_explore.py`
+- **.__init__()** (1 connections) — `tools/drive_explore.py`
+- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
+- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 73](Community_73.md) (3 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 226](Community_226.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 399](Community_399.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/Pacing.hpp`
+- `tools/drive_explore.py`
+- `tools/make_blitter_programs.py`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

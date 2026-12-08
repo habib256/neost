@@ -1,34 +1,31 @@
 # Community 467
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
-- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
-- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
-- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
-- **act** (1 connections) — `src/libretro/InputMap.hpp`
-- **arg** (1 connections) — `src/libretro/InputMap.hpp`
+- **Rig** (10 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.clearPending()** (2 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **live** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **route** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 
 ## Relationships
 
-- [Community 294](Community_294.md) (6 shared connections)
-- [Community 425](Community_425.md) (4 shared connections)
-- [Community 529](Community_529.md) (2 shared connections)
-- [Community 616](Community_616.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 627](Community_627.md) (3 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
-- `src/libretro/InputMap.hpp`
+- `tests/mfp_rx_overrun_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,51 +1,42 @@
 # Community 351
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.applyAudioPath()** (8 connections) — `src/core/Machine.hpp`
-- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setHpfBypass()** (5 connections) — `src/core/YM2149.hpp`
-- **.reset()** (4 connections) — `src/io/Mfp.hpp`
-- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
-- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
-- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
-- **vector** (2 connections)
-- **YM2149** (1 connections)
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **testHostFrontend()** (12 connections) — `tests/host_frontend_logic.cpp`
+- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
+- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **.release()** (3 connections) — `src/gui/StKeys.hpp`
+- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
+- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **holding_** (1 connections) — `src/gui/StKeys.hpp`
+- **kept_** (1 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 300](Community_300.md) (3 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Mfp.hpp`
-- `tests/ym_c10_noise_logic.cpp`
+- `src/gui/NavRepeat.hpp`
+- `src/gui/StKeys.hpp`
+- `tests/host_frontend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (57%)
-- INFERRED: 19 (43%)
+- EXTRACTED: 13 (52%)
+- INFERRED: 12 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

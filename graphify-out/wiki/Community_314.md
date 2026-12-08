@@ -18,8 +18,8 @@
 
 - [Community 550](Community_550.md) (1 shared connections)
 - [Community 248](Community_248.md) (1 shared connections)
-- [Community 287](Community_287.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 - [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files

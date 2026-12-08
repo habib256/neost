@@ -1,66 +1,73 @@
 # Community 81
 
-> 36 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **runKioskMenu()** (20 connections) — `src/gui/AppLoop.cpp`
-- **KioskNav** (16 connections) — `src/gui/AppLoop.cpp`
-- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
-- **kioskScanDisks()** (10 connections) — `src/gui/KioskMenu.cpp`
-- **kioskPageList()** (9 connections) — `src/gui/AppLoop.cpp`
-- **kioskPageRomDirs()** (9 connections) — `src/gui/AppLoop.cpp`
+- **appInit()** (80 connections) — `src/gui/AppInit.cpp`
+- **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
+- **string** (18 connections)
+- **resolveData()** (16 connections) — `src/gui/App.cpp`
+- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- **romLoadable()** (9 connections) — `src/gui/App.cpp`
+- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
+- **consumeApplyRequests()** (9 connections) — `src/gui/AppLoop.cpp`
 - **joyResolveRoles()** (9 connections) — `src/gui/JoyMap.cpp`
-- **kioskPageBrowse()** (8 connections) — `src/gui/AppLoop.cpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **romUnloadableReason()** (8 connections) — `src/gui/App.cpp`
+- **archiveCacheRoot()** (7 connections) — `src/gui/App.cpp`
+- **archiveFloppies()** (7 connections) — `src/gui/App.cpp`
+- **fileExists()** (7 connections) — `src/gui/App.cpp`
 - **kioskPageJoy()** (7 connections) — `src/gui/AppLoop.cpp`
-- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
+- **drawFloppyWindow()** (7 connections) — `src/gui/ConfigWindow.cpp`
 - **JoyMap.cpp** (7 connections) — `src/gui/JoyMap.cpp`
-- **.device()** (6 connections) — `src/io/Isp1160.hpp`
+- **A9 — `main.cpp` passe de 5 100 lignes à 28 (2026-08-30)** (7 connections) — `CHANGELOG.md`
+- **.persistedDomains()** (6 connections) — `src/gui/App.hpp`
+- **.setMtcRate()** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **mountableFloppy()** (6 connections) — `src/gui/App.cpp`
+- **renderDockSpace()** (6 connections) — `src/gui/DockLayout.cpp`
 - **joymapSerialize()** (6 connections) — `src/gui/JoyMap.cpp`
-- **drawKioskDiskMenu()** (6 connections) — `src/gui/KioskMenu.cpp`
-- **joyGuid()** (5 connections) — `src/gui/JoyMap.cpp`
-- **joymapParse()** (5 connections) — `src/gui/JoyMap.cpp`
-- **kioskScanBrowse()** (5 connections) — `src/gui/KioskMenu.cpp`
-- **App** (5 connections)
-- **kioskPageQuit()** (4 connections) — `src/gui/AppLoop.cpp`
-- **kioskPruneRomDirs()** (4 connections) — `src/gui/KioskMenu.cpp`
-- **FPU transcendantes bit-exact, suite Hatari rejouée, nouveaux étalons et sondes (2026-10-20)** (4 connections) — `CHANGELOG.md`
-- **kioskComputeShortcuts()** (3 connections) — `src/gui/KioskMenu.cpp`
-- **kioskMoveKey()** (3 connections) — `src/gui/KioskMenu.hpp`
-- **string** (3 connections)
-- **string** (3 connections)
-- *... and 11 more nodes in this community*
+- **.setLeadMs()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (30 shared connections)
-- [Community 550](Community_550.md) (17 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
+- [Community 136](Community_136.md) (45 shared connections)
+- [Community 550](Community_550.md) (25 shared connections)
+- [Community 153](Community_153.md) (18 shared connections)
+- [Community 184](Community_184.md) (10 shared connections)
+- [Community 94](Community_94.md) (8 shared connections)
+- [Community 93](Community_93.md) (8 shared connections)
+- [Community 1](Community_1.md) (7 shared connections)
+- [Community 373](Community_373.md) (7 shared connections)
+- [Community 62](Community_62.md) (6 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 123](Community_123.md) (5 shared connections)
+- [Community 296](Community_296.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `src/core/Machine.hpp`
+- `TODO.md`
+- `src/audio/Audio.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/core/Rewind.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/DockLayout.cpp`
+- `src/gui/HeatMapHarness.cpp`
 - `src/gui/JoyMap.cpp`
-- `src/gui/KioskMenu.cpp`
-- `src/gui/KioskMenu.hpp`
-- `src/io/Isp1160.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 73 (54%)
-- INFERRED: 62 (46%)
+- EXTRACTED: 136 (45%)
+- INFERRED: 164 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

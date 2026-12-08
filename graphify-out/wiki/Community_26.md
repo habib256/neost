@@ -1,65 +1,72 @@
 # Community 26
 
-> 94 nodes
+> 74 nodes
 
 ## Key Concepts
 
-- **shutil** (92 connections)
-- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
-- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
-- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
-- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
-- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
-- **main()** (14 connections) — `tools/run_fx68k_bench.py`
-- **compare()** (13 connections) — `tools/compare_sound.py`
-- **main()** (12 connections) — `tools/check_compare_titles.py`
-- **build_parser()** (11 connections) — `tools/title_cmd.py`
-- **one()** (11 connections) — `tools/compare_titles.py`
-- **main()** (11 connections) — `tools/run_stblitter_bench.py`
-- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
-- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **main()** (9 connections) — `tools/compare_titles.py`
-- **finish_args()** (8 connections) — `tools/title_cmd.py`
-- **best_match()** (8 connections) — `tools/compare_titles.py`
-- **neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
-- **Path** (8 connections)
-- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
-- **parse_mem()** (7 connections) — `tools/title_cmd.py`
-- **swap_copy()** (6 connections) — `tools/title_cmd.py`
-- **envelope()** (6 connections) — `tools/compare_sound.py`
-- *... and 69 more nodes in this community*
+- **machineHas68030()** (45 connections) — `src/core/MachineType.hpp`
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
+- **.normalizeAddress()** (25 connections) — `src/core/Bus.hpp`
+- **.read8Slow()** (20 connections) — `src/core/Bus.hpp`
+- **.busFault()** (19 connections) — `src/core/Bus.hpp`
+- **.wide32()** (19 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.peek8()** (15 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (13 connections) — `src/core/Bus.hpp`
+- **.peekMapped8()** (12 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
+- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
+- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
+- **.addressMask()** (9 connections) — `src/core/Bus.hpp`
+- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
+- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (59 shared connections)
-- [Community 226](Community_226.md) (36 shared connections)
-- [Community 36](Community_36.md) (13 shared connections)
-- [Community 118](Community_118.md) (13 shared connections)
-- [Community 46](Community_46.md) (8 shared connections)
-- [Community 76](Community_76.md) (5 shared connections)
-- [Community 49](Community_49.md) (4 shared connections)
-- [Community 107](Community_107.md) (4 shared connections)
-- [Community 30](Community_30.md) (4 shared connections)
-- [Community 193](Community_193.md) (3 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
+- [Community 14](Community_14.md) (51 shared connections)
+- [Community 460](Community_460.md) (30 shared connections)
+- [Community 230](Community_230.md) (25 shared connections)
+- [Community 153](Community_153.md) (21 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 296](Community_296.md) (9 shared connections)
+- [Community 114](Community_114.md) (9 shared connections)
+- [Community 141](Community_141.md) (8 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 136](Community_136.md) (5 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
-- `tools/check_compare_titles.py`
-- `tools/compare_sound.py`
-- `tools/compare_titles.py`
-- `tools/run_fx68k_bench.py`
-- `tools/run_stblitter_bench.py`
-- `tools/title_cmd.py`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/MachineType.hpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/MachineSummary.hpp`
+- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 363 (97%)
-- INFERRED: 10 (3%)
+- EXTRACTED: 155 (35%)
+- INFERRED: 291 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

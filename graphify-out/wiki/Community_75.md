@@ -1,6 +1,6 @@
 # Community 75
 
-> 22 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -18,6 +18,7 @@
 - **currentDir()** (4 connections) — `src/util/HostPath.cpp`
 - **makeAbsolute()** (4 connections) — `src/util/HostPath.cpp`
 - **A36 — `neost.cfg` sait où il habite, y compris installé dans `/usr` (2026-08-28)** (3 connections) — `CHANGELOG.md`
+- **Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02)** (3 connections) — `CHANGELOG.md`
 - **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
 - **direct** (2 connections)
 - **size_t** (1 connections)
@@ -31,12 +32,13 @@
 
 - [Community 550](Community_550.md) (4 shared connections)
 - [Community 451](Community_451.md) (3 shared connections)
-- [Community 104](Community_104.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 - [Community 627](Community_627.md) (1 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
 - [Community 373](Community_373.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 62 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 63 (93%)
+- INFERRED: 5 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

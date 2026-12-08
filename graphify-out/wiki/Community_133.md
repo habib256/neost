@@ -24,32 +24,33 @@
 - **.rate()** (8 connections) — `src/core/Crossbar.hpp`
 - **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
 - **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
+- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **Types de machine & mémoire** (8 connections) — `docs/IMPLEMENTED.md`
 - **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
 - **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
 - **.ssiTransmit()** (7 connections) — `src/io/Dsp56001.hpp`
-- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
 - *... and 139 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (10 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 298](Community_298.md) (8 shared connections)
-- [Community 163](Community_163.md) (7 shared connections)
-- [Community 87](Community_87.md) (6 shared connections)
-- [Community 460](Community_460.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
+- [Community 32](Community_32.md) (9 shared connections)
+- [Community 298](Community_298.md) (7 shared connections)
+- [Community 184](Community_184.md) (6 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 296](Community_296.md) (5 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
 - [Community 218](Community_218.md) (4 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
 - [Community 172](Community_172.md) (4 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 630](Community_630.md) (3 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
+- `docs/IMPLEMENTED.md`
 - `src/core/Bus.hpp`
 - `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
@@ -60,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 285 (62%)
-- INFERRED: 172 (38%)
+- EXTRACTED: 284 (61%)
+- INFERRED: 180 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

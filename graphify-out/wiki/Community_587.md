@@ -1,22 +1,22 @@
 # Community 587
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **** (5 connections) — `src/core/YM2149.cpp`
-- **ENV_DOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GODOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GOUP** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_UP** (1 connections) — `src/core/YM2149.cpp`
+- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
+- **Les écarts restants, inscrits en référence** (1 connections) — `docs/GLUE_SWEEP.md`
+- **Résultat (2026-11-04)** (1 connections) — `docs/GLUE_SWEEP.md`
+- **Sur un écran entier à 60 Hz** (1 connections) — `docs/GLUE_SWEEP.md`
 
 ## Relationships
 
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.cpp`
+- `docs/GLUE_SWEEP.md`
 
 ## Audit Trail
 
