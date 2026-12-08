@@ -236,9 +236,9 @@ def best_match(shots: Path, frame: int, args, ref: Image.Image):
             continue
         small = reduce_2x(Image.open(path).convert("RGB"), ref.size)
         pct = pixel_difference(ref, small)
-        if pct < best:
+        if best_vbl is None or pct < best:
             best, best_img, best_vbl = pct, small.copy(), vbl
-    return round(best, 2), best_img, best_vbl
+    return best, best_img, best_vbl
 
 
 def describe_error(exc: Exception, work: Path) -> str:
@@ -288,6 +288,7 @@ def one(disk: Path, args, out: Path) -> dict:
                     # dans le même dossier de sortie restait là, et la planche la montrait
                     # en regard de NeoST comme si elle venait de ce run.
                     (out / f"{key}_{f}_h.png").unlink(missing_ok=True)
+                    res["error"] = f"No Hatari capture in the window for frame {f}"
                 res["frames"][str(f)] = {"diff": pct, "hatari_vbl": vbl,
                                          "colors": len(img.getcolors(1 << 20) or []),
                                          "neost_rgb_sha256": hashlib.sha256(img.tobytes()).hexdigest(),
@@ -327,7 +328,7 @@ def sheet(rows: list[dict], out: Path) -> None:
             path = out / f"{v['key']}_{side}.png"
             if path.exists():
                 page.paste(Image.open(path).resize((w, h), Image.NEAREST), (x + j * w, y + 14))
-        draw.text((x + 2, y + 1), f"{v['diff']}% @{f} {name[:40]}", fill=(255, 255, 0))
+        draw.text((x + 2, y + 1), f"{v['diff']:.2f}% @{f} {name[:40]}", fill=(255, 255, 0))
     page.save(out / "sheet.png")
 
 
@@ -348,7 +349,7 @@ def main() -> int:
         rows = list(ex.map(lambda d: one(d, args, args.out), args.disks))
     (args.out / "summary.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     for r in rows:
-        cols = "  ".join(f"{f}:{v['diff']:>6}%@{v['hatari_vbl']}" for f, v in r["frames"].items())
+        cols = "  ".join(f"{f}:{v['diff']:6.2f}%@{v['hatari_vbl']}" for f, v in r["frames"].items())
         print(f"{r['disk'][:42]:42} {cols} {r.get('error', '')}")
     sheet(rows, args.out)
     # Une ligne en erreur n'a rien comparé : le code de sortie le dit. Avant, une passe
