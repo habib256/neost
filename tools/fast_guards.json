@@ -186,6 +186,10 @@
       "since": "2026-12-08",
       "last_real_catch": null
     },
+    "Imprimante FX-80 de bout en bout sous EmuTOS (BIOS, port parallèle, feuille relue)": {
+      "since": "2026-12-08",
+      "last_real_catch": {"date": "2026-12-08", "what": "BUSY (GPIP0) n’était basse qu’après le premier strobe : sous EmuTOS, Bconout sur PRN attendait sans fin et la capture restait vide", "source": "CHANGELOG.md, 2026-12-08 — Imprimante Epson FX-80"}
+    },
     "NAT intégré : protocoles, fragments, IPv6 et redirections locales": {
       "since": "2026-11-09",
       "last_real_catch": null

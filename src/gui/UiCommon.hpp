@@ -24,6 +24,7 @@
 #define ICON_FA_VOLUME_MUTE   "\xef\x9a\xa9"
 #define ICON_FA_ADJUST        "\xef\x81\x82"
 #define ICON_FA_EJECT         "\xef\x81\x92"
+#define ICON_FA_PRINT         "\xef\x80\xaf"   // U+F02F print — fenêtre de l'imprimante
 #define ICON_FA_WARNING       "\xef\x81\xb1"   // U+F071 exclamation-triangle — CPU halté (A42)
 #define ICON_FA_INFO_CIRCLE   "\xef\x81\x9a"   // U+F05A info-circle — ROM choisie avec la machine
 #define ICON_FA_HDD           "\xef\x82\xa0"

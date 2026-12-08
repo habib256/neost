@@ -1,31 +1,42 @@
 # Community 471
 
-> 6 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
-- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
-- **string** (3 connections)
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
+- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **OptionGetter** (1 connections)
+- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 368](Community_368.md) (2 shared connections)
+- [Community 329](Community_329.md) (2 shared connections)
 - [Community 550](Community_550.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 638](Community_638.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/PlayerOptions.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

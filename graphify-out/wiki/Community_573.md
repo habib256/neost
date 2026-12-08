@@ -4,29 +4,27 @@
 
 ## Key Concepts
 
-- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
-- **w()** (4 connections) — `tools/make_respulse_test.py`
-- **dbra()** (3 connections) — `tools/make_respulse_test.py`
-- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
-- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
-- **l()** (2 connections) — `tools/make_respulse_test.py`
-- **label()** (2 connections) — `tools/make_respulse_test.py`
-- **wsum()** (2 connections) — `tools/make_respulse_test.py`
+- **Key** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **name** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **sc** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **sticky** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **x0** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **x1** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **y0** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **y1** (1 connections) — `src/gui/KeyboardWindow.cpp`
 
 ## Relationships
 
-- [Community 61](Community_61.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_respulse_test.py`
+- `src/gui/KeyboardWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

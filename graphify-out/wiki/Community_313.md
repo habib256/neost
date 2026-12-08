@@ -1,38 +1,41 @@
 # Community 313
 
-> 14 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **run_spec512_truth.py** (16 connections) — `tools/run_spec512_truth.py`
+- **main()** (13 connections) — `tools/run_spec512_truth.py`
+- **Fat** (6 connections) — `tools/run_spec512_truth.py`
+- **.walk()** (5 connections) — `tools/run_spec512_truth.py`
+- **finish_results()** (5 connections) — `tools/run_spec512_truth.py`
+- **screen_area()** (4 connections) — `tools/run_spec512_truth.py`
+- **decode_spc()** (3 connections) — `tools/run_spec512_truth.py`
+- **decode_spu()** (3 connections) — `tools/run_spec512_truth.py`
+- **.read()** (3 connections) — `tools/run_spec512_truth.py`
+- **read_ppm()** (3 connections) — `tools/run_spec512_truth.py`
+- **render()** (3 connections) — `tools/run_spec512_truth.py`
+- **Path** (2 connections)
+- **.__init__()** (1 connections) — `tools/run_spec512_truth.py`
+- **Couleur RVB 3 bits par pixel (une valeur par composante), décalée de `shift`…** (1 connections) — `tools/run_spec512_truth.py`
+- **Comparer uniquement les machines exécutées, sans masquer leurs régressions.** (1 connections) — `tools/run_spec512_truth.py`
+- **FAT12 d'une disquette .ST, en lecture.** (1 connections) — `tools/run_spec512_truth.py`
 
 ## Relationships
 
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 54](Community_54.md) (7 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_framing_logic.cpp`
+- `tools/run_spec512_truth.py`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 41 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

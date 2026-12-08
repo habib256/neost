@@ -1863,6 +1863,23 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   Les fronts BUSY passent par le détecteur GPIP0 : AER, DDR et IER qualifient
   l’IRQ ; écrire le même niveau ne produit aucun nouvel événement.
   Validé : mini-ROM imprimant « NeoST\n » via le protocole Centronics → fichier capturé identique.
+  Depuis le 2026-12-08, BUSY est basse tant qu'une imprimante est branchée (capture ou FX-80),
+  reset compris : posée seulement au premier strobe, elle laissait EmuTOS attendre sans fin
+  (`Bconout` sur PRN teste la ligne avant d'émettre), et rien ne s'imprimait.
+- **Imprimante Epson FX-80** (2026-12-08, `io/EscpPrinter`, `--printer-pages DIR`, fenêtre
+  *Printer* du GUI, `--printer-fx80`, clé `printer_fx80=`) : les octets du port parallèle
+  sont interprétés en ESC/P 9 aiguilles et déposés sur une feuille de 8,5 × 11 pouces
+  (trame 240 × 216 points par pouce) ; chaque feuille éjectée (FF, bas de page, bouton
+  *Eject page*, fermeture) devient `page-NNNN.png`. Servi : texte en 10 et 12 cpi, condensé,
+  large, gras, double frappe, italique, souligné, exposant et indice, `ESC !` ; interlignes
+  `ESC 0/1/2/3/A`, avances `ESC J/j`, positions `ESC $` et `ESC \`, marges `ESC l/Q`, longueur
+  de page `ESC C` ; images `ESC K/L/Y/Z`, `ESC *` (60 à 240 dpi), `ESC ^` (9 aiguilles),
+  `ESC ?`. [B] Epson, « ESC/P Reference Manual », éd. de décembre 1997, colonne
+  « 9-Pin ESC/P ». [F] Caractères en matrice 5 × 7 générique (pas la ROM de l'FX-80),
+  forme du point, impression instantanée. Non servis : `ESC &`, `ESC x`, `ESC R`, taquets
+  (`ESC D/B`), code-barres. Juges : `neost-selftest` (66 contrôles commande par commande) et
+  `tools/run_printer.py` (un programme GEMDOS imprime par le BIOS sous EmuTOS ; octets
+  bruts comparés, feuille relue à la case près).
 - **Miroir matériel du YM2149** : tout `$FF8800-$FF88FF` (et plus seulement `$FF8800-03`) est routé
   vers le PSG (décodage `addr & 3`, wait-states inclus), comme le shadow PSG d'Hatari (`ioMem.c`
   `IoMem_Init`). Cf. `docs/HATARI_DIVERGENCES.md` (BU1).

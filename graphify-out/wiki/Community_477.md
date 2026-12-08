@@ -1,40 +1,37 @@
 # Community 477
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **vector** (6 connections)
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
+- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
+- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
+- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
+- **string** (3 connections)
+- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
+- **map** (1 connections)
+- **time_point** (1 connections)
+- **asked** (1 connections) — `src/net/NatBackend.cpp`
+- **on** (1 connections) — `src/net/NatBackend.cpp`
 
 ## Relationships
 
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
-- [Community 486](Community_486.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 137](Community_137.md) (1 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (76%)
-- INFERRED: 5 (24%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

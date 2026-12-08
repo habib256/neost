@@ -1,6 +1,6 @@
 # Community 8
 
-> 74 nodes
+> 70 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **program()** (8 connections) — `tools/run_falcon_video.py`
 - **raster_program()** (8 connections) — `tools/run_falcon_video.py`
 - **scan_program()** (8 connections) — `tools/run_falcon_video.py`
-- **parse_p6()** (7 connections) — `tools/check_ppm_nonuniform.py`
 - **check_raster()** (7 connections) — `tools/run_falcon_video.py`
 - **expected()** (7 connections) — `tools/run_falcon_video.py`
 - **image_bytes()** (7 connections) — `tools/run_falcon_video.py`
@@ -29,27 +28,30 @@
 - **_read_png()** (5 connections) — `tools/compare_screenshot.py`
 - **UnsupportedPng** (4 connections) — `tools/compare_screenshot.py`
 - **raster_image()** (4 connections) — `tools/run_falcon_video.py`
-- *... and 49 more nodes in this community*
+- **raster_index()** (4 connections) — `tools/run_falcon_video.py`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (24 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
+- [Community 20](Community_20.md) (15 shared connections)
+- [Community 54](Community_54.md) (8 shared connections)
+- [Community 3](Community_3.md) (7 shared connections)
 - [Community 46](Community_46.md) (5 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 628](Community_628.md) (2 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/check_compare_titles.py`
-- `tools/check_ppm_nonuniform.py`
 - `tools/compare_screenshot.py`
 - `tools/run_falcon_video.py`
 
 ## Audit Trail
 
-- EXTRACTED: 185 (99%)
+- EXTRACTED: 178 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

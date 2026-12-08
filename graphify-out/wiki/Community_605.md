@@ -4,28 +4,32 @@
 
 ## Key Concepts
 
-- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
-- **lines()** (5 connections) — `tools/make_doublerez_test.py`
-- **relative()** (4 connections) — `tools/make_doublerez_test.py`
-- **w()** (4 connections) — `tools/make_doublerez_test.py`
-- **delay()** (3 connections) — `tools/make_doublerez_test.py`
-- **label()** (3 connections) — `tools/make_doublerez_test.py`
-- **Path** (1 connections)
+- **testEscpPrinter()** (9 connections) — `tests/escp_printer_logic.cpp`
+- **.setPageSink()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.pageDirty()** (3 connections) — `src/io/EscpPrinter.hpp`
+- **.pagesEjected()** (3 connections) — `src/io/EscpPrinter.hpp`
+- **.headX()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **.headY()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **PageSink** (2 connections)
 
 ## Relationships
 
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 115](Community_115.md) (7 shared connections)
+- [Community 486](Community_486.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 149](Community_149.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_doublerez_test.py`
+- `src/io/EscpPrinter.hpp`
+- `tests/escp_printer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 8 (42%)
+- INFERRED: 11 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,41 @@
 # Community 428
 
-> 8 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
-- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **node** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **x** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **y** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- **time_t** (3 connections)
+- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 111](Community_111.md) (10 shared connections)
+- [Community 17](Community_17.md) (9 shared connections)
+- [Community 419](Community_419.md) (3 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 401](Community_401.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindowState.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (71%)
+- INFERRED: 11 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

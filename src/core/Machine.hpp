@@ -26,6 +26,7 @@
 #include "core/Scheduler.hpp"
 #include "core/EmuFiber.hpp"
 #include "io/Mfp.hpp"
+#include "io/EscpPrinter.hpp"
 #include "io/Ikbd.hpp"
 #include "io/Fdc.hpp"
 #include "io/Rtc.hpp"
@@ -153,6 +154,14 @@ public:
     // d'ouverture conserve la capture courante. La fermeture vérifie les écritures.
     bool setPrinterFile(const std::string& path);
     bool closePrinterFile();
+    // Imprimante FX-80 (io/EscpPrinter) : les mêmes octets, interprétés, donnent une image
+    // PNG par feuille dans `dir` (page-0001.png…). Dossier vide = imprimante débranchée
+    // (la feuille en cours est d'abord éjectée). Rend faux si le dossier ne peut pas être
+    // créé, ou si une feuille n'a pas pu être écrite depuis le dernier appel.
+    // Capture brute et FX-80 peuvent être actives ensemble.
+    bool setPrinterPages(const std::string& dir);
+    EscpPrinter* pagePrinter() { return pagePrinter_.get(); }
+    const std::string& printerPagesDir() const { return printerPagesDir_; }
     // À chaud : LMC1992 préservé. Mega STE : $FF8E21 → 0 (8 MHz, cache invalidé,
     // port de Hatari MegaSTE_CPU_Cache_Reset) + FPU au repos. Couverture calquée
     // sur Hatari reset.c : Video_Reset, FDC_Reset, Blitter_Reset (annule un blit
@@ -166,7 +175,7 @@ public:
             bus.resetTtIo();
             mfpTt.reset();
         }
-        psg.reset(); dmasnd.reset(/*cold=*/false); mfp.reset();
+        psg.reset(); dmasnd.reset(/*cold=*/false); mfp.reset(); syncPrinterLine_();
         applyDspReset();           // Falcon : port A du PSG au repos → DSP tenu en reset
         if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); psgTap_.reset(sched.liveNow()); }   // XSPKON = IOA6 au repos
         shifter.reset();           // Video_Reset : scroll/linewidth/offset différé STE, glue
@@ -208,7 +217,7 @@ public:
             bus.ttRtc().powerOn();
             mfpTt.reset();
         }
-        psg.reset(); dmasnd.reset(/*cold=*/true); mfp.reset();
+        psg.reset(); dmasnd.reset(/*cold=*/true); mfp.reset(); syncPrinterLine_();
         powerOnDsp();              // Falcon : RAM du DSP effacée, puis reset par le PSG
         if (bus.crossbar) { xbar.reset(); xbar.setSpeakerGate(true); psgTap_.reset(sched.liveNow()); }
         shifter.reset();           // cf. reset() : couverture Hatari reset.c
@@ -918,6 +927,20 @@ private:
     static constexpr int HBL_CYCLE      = 508;   // 512 - 4 (Hbl_Int_Pos_Low_50)
 
     std::FILE* printerFile_ = nullptr;   // imprimante Centronics : fichier de capture (nul = désactivée)
+    std::unique_ptr<EscpPrinter> pagePrinter_;   // FX-80 : feuilles en PNG (nul = débranchée)
+    std::string printerPagesDir_;
+    bool printerPageFailed_ = false;     // une feuille n'a pas pu être écrite
+    // Ligne BUSY du port parallèle (GPIP0) selon qu'une imprimante est branchée.
+    // [E] Centronics : une imprimante en ligne qui attend un octet tient BUSY bas ; sans
+    //     imprimante, l'entrée reste haute et le TOS la voit occupée. Tranché par : la
+    //     description de l'interface dans le manuel de l'FX-80, ou un relevé sur un ST.
+    // La ligne n'était posée qu'au premier strobe : un système qui la teste AVANT
+    // d'émettre (EmuTOS, Bcostat et Bconout sur PRN) attendait sans fin une imprimante
+    // pourtant branchée, et rien ne s'imprimait. Reposée après chaque reset du MFP.
+    void syncPrinterLine_() {
+        if (mfp.loopback()) return;      // fixture de diagnostic : BUSY suit le port B
+        mfp.setBusyLine(printerFile_ != nullptr || pagePrinter_ != nullptr);
+    }
 
     // Coroutine de runFrame (cf. parkedInInstruction). DERNIER membre : détruit le
     // premier, quand tout ce que touche le déroulement d'une instruction garée vit encore.

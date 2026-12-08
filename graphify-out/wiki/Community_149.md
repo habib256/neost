@@ -1,59 +1,49 @@
 # Community 149
 
-> 26 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
-- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
-- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
-- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
-- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
-- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
-- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
-- **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
-- **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
-- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
-- **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
-- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
-- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
-- **main()** (3 connections) — `tests/fuzz_devices.cpp`
-- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
-- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
-- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
-- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
-- **path** (2 connections)
-- **string** (1 connections)
-- *... and 1 more nodes in this community*
+- **EscpPrinter.cpp** (19 connections) — `src/io/EscpPrinter.cpp`
+- **.printChar()** (7 connections) — `src/io/EscpPrinter.hpp`
+- **.put()** (7 connections) — `src/io/EscpPrinter.hpp`
+- **.control()** (6 connections) — `src/io/EscpPrinter.hpp`
+- **.lineFeed()** (6 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter::finishArgs()** (6 connections) — `src/io/EscpPrinter.cpp`
+- **.escape()** (5 connections) — `src/io/EscpPrinter.hpp`
+- **.charAdvance()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.dot()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.graphicsColumn()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.newPage()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.beginGraphics()** (3 connections) — `src/io/EscpPrinter.hpp`
+- **.carriageReturn()** (3 connections) — `src/io/EscpPrinter.hpp`
+- **.initialize()** (3 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter::eject()** (3 connections) — `src/io/EscpPrinter.cpp`
+- **.need()** (3 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter::powerOn()** (3 connections) — `src/io/EscpPrinter.cpp`
+- **.finishArgs()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter::carriageReturn()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter::charAdvance()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter::initialize()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter::newPage()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter::EscpPrinter()** (1 connections) — `src/io/EscpPrinter.cpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (23 shared connections)
-- [Community 460](Community_460.md) (7 shared connections)
-- [Community 40](Community_40.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 53](Community_53.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 115](Community_115.md) (21 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
-- `tests/fuzz_devices.cpp`
+- `src/io/EscpPrinter.cpp`
+- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (74%)
-- INFERRED: 21 (26%)
+- EXTRACTED: 46 (73%)
+- INFERRED: 17 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

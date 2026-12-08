@@ -1,24 +1,23 @@
 # Community 697
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **case_touch_pointer()** (4 connections) — `tools/run_libretro.py`
-- **white()** (1 connections) — `tools/run_libretro.py`
-- **Option « Touch moves the GEM pointer » : un double tap sur l'icône du lecteur A…** (1 connections) — `tools/run_libretro.py`
+- **EM_JS()** (2 connections) — `src/web/main_web.cpp`
+- **neost_jspi_start_loop** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

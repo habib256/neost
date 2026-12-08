@@ -179,6 +179,8 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::string heatOpts;          // ses options (core/HeatMapView optionsText), vide = défaut
                 bool showJoy = false;
                 bool showKbd = false;          // fenêtre clavier virtuel (photo pic/, touches cliquables)
+                bool showPrinter = false;      // fenêtre de l'imprimante
+                bool printerFx80 = false;      // imprimante FX-80 branchée (feuilles dans printouts/)
                 bool showCfg = true;           // fenêtre des réglages matériels
                 bool showFloppy = true;        // fenêtre indépendante des disquettes
                 // Version de la DISPOSITION d'interface. Quand elle change, on resème la

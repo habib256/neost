@@ -5,7 +5,6 @@
 ## Key Concepts
 
 - **Videl** (143 connections) — `src/core/Videl.hpp`
-- **.write8()** (14 connections) — `src/core/Videl.hpp`
 - **.bpp()** (4 connections) — `src/core/Videl.hpp`
 - **Videl::finishFrame()** (4 connections) — `src/core/Videl.cpp`
 - **BorderChange** (3 connections) — `src/core/Videl.hpp`
@@ -18,6 +17,7 @@
 - **.paintBorders()** (2 connections) — `src/core/Videl.hpp`
 - **.reset()** (2 connections) — `src/core/Videl.hpp`
 - **.Videl()** (2 connections) — `src/core/Videl.hpp`
+- **Videl::base()** (2 connections) — `src/core/Videl.cpp`
 - **function** (2 connections)
 - **vector** (2 connections)
 - **.base()** (1 connections) — `src/core/Videl.hpp`
@@ -33,18 +33,17 @@
 
 ## Relationships
 
-- [Community 183](Community_183.md) (44 shared connections)
-- [Community 155](Community_155.md) (30 shared connections)
-- [Community 270](Community_270.md) (9 shared connections)
-- [Community 357](Community_357.md) (4 shared connections)
+- [Community 183](Community_183.md) (36 shared connections)
+- [Community 155](Community_155.md) (29 shared connections)
+- [Community 270](Community_270.md) (8 shared connections)
+- [Community 242](Community_242.md) (7 shared connections)
+- [Community 357](Community_357.md) (6 shared connections)
 - [Community 316](Community_316.md) (2 shared connections)
-- [Community 242](Community_242.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
 - [Community 505](Community_505.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 - [Community 624](Community_624.md) (1 shared connections)
 - [Community 118](Community_118.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 144 (84%)
-- INFERRED: 28 (16%)
+- EXTRACTED: 144 (88%)
+- INFERRED: 19 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

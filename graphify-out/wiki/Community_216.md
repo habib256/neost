@@ -1,6 +1,6 @@
 # Community 216
 
-> 53 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **cellPoint()** (3 connections) — `src/gui/HeatMapHarness.cpp`
 - **heatHarnessInstall()** (3 connections) — `src/gui/HeatMapHarness.cpp`
 - **hexOr()** (3 connections) — `src/gui/HeatMapHarness.cpp`
-- *... and 28 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (9 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
 - [Community 121](Community_121.md) (5 shared connections)
-- [Community 510](Community_510.md) (3 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
 - [Community 701](Community_701.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 - [Community 221](Community_221.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
+- [Community 173](Community_173.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 137 (92%)
+- EXTRACTED: 135 (92%)
 - INFERRED: 12 (8%)
 - AMBIGUOUS: 0 (0%)
 

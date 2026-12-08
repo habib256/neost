@@ -1,71 +1,78 @@
 # Community 100
 
-> 67 nodes
+> 95 nodes
 
 ## Key Concepts
 
+- **cstring** (100 connections)
 - **cstdlib** (68 connections)
+- **Log.hpp** (54 connections) — `src/util/Log.hpp`
+- **Shifter.cpp** (50 connections) — `src/core/Shifter.cpp`
+- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
 - **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
 - **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
 - **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
 - **Unknowns.hpp** (23 connections) — `src/util/Unknowns.hpp`
+- **UltraSatan.cpp** (21 connections) — `src/io/UltraSatan.cpp`
+- **StxImage.hpp** (15 connections) — `src/io/StxImage.hpp`
+- **fuzz_devices.cpp** (14 connections) — `tests/fuzz_devices.cpp`
 - **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
 - **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
+- **crossbar_diff.cpp** (10 connections) — `tools/crossbar_diff/crossbar_diff.cpp`
 - **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- **.parse()** (9 connections) — `src/io/StxImage.hpp`
 - **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **dsp_lockstep_neost.cpp** (8 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
 - **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
-- **** (5 connections) — `src/core/YM2149.cpp`
-- **registry()** (5 connections) — `src/util/Unknowns.hpp`
-- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **verilated** (4 connections)
-- **SpreadTable** (3 connections) — `src/core/ShifterInternal.hpp`
-- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
-- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
-- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- *... and 42 more nodes in this community*
+- **WrittenTrack.hpp** (7 connections) — `src/io/WrittenTrack.hpp`
+- **setSink()** (6 connections) — `src/util/Log.cpp`
+- *... and 70 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (47 shared connections)
-- [Community 28](Community_28.md) (20 shared connections)
-- [Community 550](Community_550.md) (19 shared connections)
-- [Community 74](Community_74.md) (13 shared connections)
-- [Community 289](Community_289.md) (13 shared connections)
-- [Community 5](Community_5.md) (9 shared connections)
-- [Community 177](Community_177.md) (5 shared connections)
-- [Community 701](Community_701.md) (5 shared connections)
-- [Community 396](Community_396.md) (5 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 447](Community_447.md) (3 shared connections)
+- [Community 460](Community_460.md) (88 shared connections)
+- [Community 550](Community_550.md) (45 shared connections)
+- [Community 117](Community_117.md) (30 shared connections)
+- [Community 74](Community_74.md) (22 shared connections)
+- [Community 5](Community_5.md) (18 shared connections)
+- [Community 45](Community_45.md) (18 shared connections)
+- [Community 289](Community_289.md) (17 shared connections)
+- [Community 701](Community_701.md) (12 shared connections)
+- [Community 29](Community_29.md) (12 shared connections)
+- [Community 88](Community_88.md) (8 shared connections)
+- [Community 23](Community_23.md) (7 shared connections)
+- [Community 197](Community_197.md) (6 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `src/core/Bus.cpp`
+- `src/core/Shifter.cpp`
 - `src/core/ShifterInternal.hpp`
-- `src/core/Tracer.cpp`
 - `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 - `src/core/VideoGlue.hpp`
-- `src/core/YM2149.cpp`
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Disasm.cpp`
+- `src/io/Isp1160.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
+- `src/io/UltraSatan.cpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
 - `src/util/Unknowns.hpp`
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/snap.hpp`
-- `tools/stblitter_bench.cpp`
-- `tools/stcpu_bench.cpp`
+- `tests/fuzz_devices.cpp`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 302 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 603 (98%)
+- INFERRED: 15 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

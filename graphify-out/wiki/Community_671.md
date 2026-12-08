@@ -1,28 +1,25 @@
 # Community 671
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_sci_reset_logic.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

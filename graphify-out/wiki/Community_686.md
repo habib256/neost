@@ -4,22 +4,31 @@
 
 ## Key Concepts
 
-- **case_host_input()** (4 connections) — `tools/run_libretro.py`
-- **replay()** (1 connections) — `tools/run_libretro.py`
-- **Les entrées locales se coupent sans désactiver la manette ni le clavier relu.** (1 connections) — `tools/run_libretro.py`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
+- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Bus.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/TtRtc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (46%)
+- INFERRED: 7 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,35 +1,36 @@
 # Community 433
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
-- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
-- **main()** (4 connections) — `tools/run_hatari_suite.py`
-- **expected_lines()** (3 connections) — `tools/run_hatari_suite.py`
-- **CompletedProcess** (2 connections)
-- **Path** (2 connections)
-- **serial/ : le programme émet sur son port, l'octet qui sort doit égaler…** (1 connections) — `tools/run_hatari_suite.py`
-- **Le headless a-t-il échoué ? Son code de sortie était ignoré : une capture…** (1 connections) — `tools/run_hatari_suite.py`
+- **undocumented()** (9 connections) — `tools/check_release.py`
+- **check_release.py** (7 connections) — `tools/check_release.py`
+- **HoleCases** (6 connections) — `tools/check_release_cases.py`
+- **main()** (4 connections) — `tools/check_release.py`
+- **check_release_cases.py** (4 connections) — `tools/check_release_cases.py`
+- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
+- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
+- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
+- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
+- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
+- **parts()** (2 connections) — `tools/check_release.py`
+- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
+- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/run_hatari_suite.py`
+- `tools/check_release.py`
+- `tools/check_release_cases.py`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

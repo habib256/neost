@@ -4,22 +4,25 @@
 
 ## Key Concepts
 
-- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
-- **drive()** (2 connections) — `tools/run_libretro.py`
-- **swap_in_a()** (2 connections) — `tools/run_libretro.py`
-- **La disquette sœur va dans B lors de l'insertion en A et se restaure avec l'état.** (1 connections) — `tools/run_libretro.py`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
+- **string** (2 connections)
+- **Kind** (2 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
+- [Community 22](Community_22.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -65,6 +65,7 @@
 #include "gui/CrtUi.hpp"          // presets et réglages des effets CRT
 #include "gui/DebugWindows.hpp"   // hexa, CPU, joystick, débogueur
 #include "gui/DockLayout.hpp"     // ancrage + taille de la fenêtre hôte
+#include "gui/PrinterWindow.hpp"  // imprimante FX-80 et sa feuille
 #include "gui/InputCallbacks.hpp" // callbacks GLFW clavier/souris
 #include "gui/JoyMap.hpp"         // manettes hôte → ports ST, par GUID
 #include "gui/KioskMenu.hpp"      // menu plein écran de la borne
@@ -763,6 +764,7 @@ static void drawMenuBar(App& A, Frame& F) {
         if (ImGui::BeginMenu("Devices")) {
             ImGui::MenuItem(ICON_FA_KEYBOARD " Keyboard", nullptr, &A.showKbd);
             ImGui::MenuItem(ICON_FA_GAMEPAD " Joysticks", nullptr, &A.showJoy);
+            ImGui::MenuItem(ICON_FA_PRINT " Printer", nullptr, &A.showPrinter);
             settings("Input settings...", kCfgInput);
             ImGui::Separator();
             settings("Sound...", kCfgSound);
@@ -1860,6 +1862,7 @@ static void drawSideWindows(App& A, Frame& F) {
     if (A.showHex)  drawHexViewer(A, machine.bus);
     if (A.showCpu)  drawCpuState(A, machine.cpu, reqReset);
     if (A.showJoy)  drawJoystickWindow(A, window, A.lastJoy0, A.lastJoy1);
+    if (A.showPrinter) drawPrinterWindow(A, machine);
     if (A.showKbd)  drawKeyboardWindow(&A.showKbd, machine,
                                        resolveData("pic/Black_Keyboard_AtariST.jpeg", exeDir));
     else            keyboardWindowReleaseAll(machine);   // fenêtre masquée : rien d'enfoncé
@@ -3229,6 +3232,10 @@ void appShutdown(App& A) {
     cfg.showHeat = A.showHeat; cfg.heatOpts = A.heatOpts;
     cfg.showJoy = A.showJoy; cfg.showCfg = A.showCfg; cfg.showFloppy = A.showFloppy;
     cfg.showKbd = A.showKbd;
+    cfg.showPrinter = A.showPrinter; cfg.printerFx80 = A.printerOn;
+    // La feuille en cours est éjectée : une impression non terminée par un saut de page
+    // serait perdue à la fermeture.
+    machine.setPrinterPages(std::string());
     saveConfig(A, exeDir, cfg, &machine);
     // Carte de chaleur : détachée et ses textures libérées tant que GL est vivant.
     heatMapWindowShutdown(A);

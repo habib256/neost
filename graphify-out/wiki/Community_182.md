@@ -1,39 +1,52 @@
 # Community 182
 
-> 15 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **pthread_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **thread** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **DriveSound** (20 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
+- **.init()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
+- **miniaudio** (2 connections)
+- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motorPlaying_** (1 connections) — `src/audio/DriveSound.hpp`
+- **seekPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **startupPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **tick_** (1 connections) — `src/audio/DriveSound.hpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 195](Community_195.md) (1 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 35 (81%)
+- INFERRED: 8 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

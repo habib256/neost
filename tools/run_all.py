@@ -197,6 +197,10 @@ FAST = [
     # check_release.py excusait tout numéro sauté dès que la section existait.
     ("Contrôle de version : un numéro sauté doit être nommé au CHANGELOG",
      [sys.executable, str(TOOLS / "check_release_cases.py")]),
+    # Un programme GEMDOS imprime par Bconout sur PRN : sans BUSY basse dès le branchement,
+    # EmuTOS n'émettait rien (2026-12-08). Octets bruts comparés, feuille relue en PNG.
+    ("Imprimante FX-80 de bout en bout sous EmuTOS (BIOS, port parallèle, feuille relue)",
+     [sys.executable, str(TOOLS / "run_printer.py")]),
     ("Disquette livrée (disks/diskA.st : FAT12 valide, conforme au générateur)",
      [sys.executable, str(TOOLS / "check_disk_assets.py")]),
     # Détecteur de wakestate de Troed : longueur d'une ligne composée, sans Hatari ni disque privé.

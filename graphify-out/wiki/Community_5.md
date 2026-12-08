@@ -1,50 +1,50 @@
 # Community 5
 
-> 125 nodes
+> 134 nodes
 
 ## Key Concepts
 
 - **Shifter** (267 connections) — `src/core/Shifter.hpp`
-- **Shifter::videoCounter()** (7 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::renderGlueFrame()** (12 connections) — `src/core/Shifter.cpp`
+- **.scrollCounterAdvance()** (7 connections) — `src/core/Shifter.hpp`
+- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
 - **function** (6 connections)
 - **Shifter::beginTtFrame()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::beamPos()** (4 connections) — `src/core/VideoCounter.cpp`
-- **beamClock_** (4 connections) — `src/core/Shifter.hpp`
+- **.decodeWindowIndices()** (4 connections) — `src/core/Shifter.hpp`
+- **.steBorderBytes()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
 - **.configureTtFrame()** (3 connections) — `src/core/Shifter.hpp`
+- **.decodeWindowIndicesFromBytes()** (3 connections) — `src/core/Shifter.hpp`
 - **Shifter::glueLineBytes()** (3 connections) — `src/core/VideoGlue.cpp`
 - **.liveTop()** (3 connections) — `src/core/Shifter.hpp`
 - **.setLiveFrameClock()** (3 connections) — `src/core/Shifter.hpp`
-- **.ttVideoCounter()** (2 connections) — `src/core/Shifter.hpp`
+- **.videlLiveLines()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlStartLine()** (3 connections) — `src/core/Shifter.hpp`
+- **.applyShifterBusAlignment()** (2 connections) — `src/core/Shifter.hpp`
+- **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
 - **Shifter::applyShifterBusAlignment()** (2 connections) — `src/core/Shifter.cpp`
 - **Shifter::blankVidelFrame()** (2 connections) — `src/core/Shifter.cpp`
 - **Shifter::commitAnchor()** (2 connections) — `src/core/VideoCounter.cpp`
 - **Shifter::configureTtFrame()** (2 connections) — `src/core/Shifter.cpp`
 - **Shifter::finishTtFrame()** (2 connections) — `src/core/Shifter.cpp`
 - **Shifter::lineBorder336()** (2 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::lineState()** (2 connections) — `src/core/VideoCounter.cpp`
-- **.liveHeight()** (2 connections) — `src/core/Shifter.hpp`
-- **.setBeamClock()** (2 connections) — `src/core/Shifter.hpp`
-- **.setHblShorten()** (2 connections) — `src/core/Shifter.hpp`
-- **.setLineGeom()** (2 connections) — `src/core/Shifter.hpp`
-- **Shifter::setWakeState()** (2 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::traceSyncWrites()** (2 connections) — `src/core/VideoCounter.cpp`
-- **Shifter::ttVideoCounter()** (2 connections) — `src/core/VideoCounter.cpp`
-- *... and 100 more nodes in this community*
+- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
+- *... and 109 more nodes in this community*
 
 ## Relationships
 
-- [Community 88](Community_88.md) (30 shared connections)
-- [Community 74](Community_74.md) (27 shared connections)
-- [Community 276](Community_276.md) (12 shared connections)
+- [Community 74](Community_74.md) (40 shared connections)
+- [Community 88](Community_88.md) (24 shared connections)
+- [Community 100](Community_100.md) (18 shared connections)
+- [Community 627](Community_627.md) (14 shared connections)
 - [Community 127](Community_127.md) (11 shared connections)
 - [Community 123](Community_123.md) (11 shared connections)
-- [Community 100](Community_100.md) (9 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
-- [Community 154](Community_154.md) (7 shared connections)
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 155](Community_155.md) (6 shared connections)
-- [Community 371](Community_371.md) (5 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
+- [Community 197](Community_197.md) (10 shared connections)
+- [Community 155](Community_155.md) (8 shared connections)
+- [Community 447](Community_447.md) (6 shared connections)
+- [Community 154](Community_154.md) (5 shared connections)
+- [Community 396](Community_396.md) (4 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 276 (91%)
-- INFERRED: 26 (9%)
+- EXTRACTED: 295 (91%)
+- INFERRED: 29 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

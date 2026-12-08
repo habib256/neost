@@ -19,7 +19,7 @@
 ## Relationships
 
 - [Community 460](Community_460.md) (3 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
 - [Community 18](Community_18.md) (3 shared connections)
 
 ## Source Files

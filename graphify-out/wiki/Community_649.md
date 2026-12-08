@@ -4,26 +4,24 @@
 
 ## Key Concepts
 
-- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
-- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
-- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
-- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
-- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
+- **Wait** (5 connections) — `src/io/EscpPrinter.hpp`
+- **Args** (1 connections) — `src/io/EscpPrinter.hpp`
+- **Data** (1 connections) — `src/io/EscpPrinter.hpp`
+- **Esc** (1 connections) — `src/io/EscpPrinter.hpp`
+- **None** (1 connections) — `src/io/EscpPrinter.hpp`
 
 ## Relationships
 
-- [Community 125](Community_125.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 115](Community_115.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
+- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

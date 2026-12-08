@@ -1,61 +1,61 @@
 # Community 38
 
-> 57 nodes
+> 94 nodes
 
 ## Key Concepts
 
-- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
-- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
-- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
-- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
-- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
-- *... and 32 more nodes in this community*
+- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
+- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **compare()** (13 connections) — `tools/compare_sound.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
+- **envelope()** (6 connections) — `tools/compare_sound.py`
+- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
+- **Path** (6 connections)
+- **check_sound_capture()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
+- **best_shift()** (5 connections) — `tools/compare_sound.py`
+- **main()** (5 connections) — `tools/compare_sound.py`
+- *... and 69 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (74 shared connections)
-- [Community 23](Community_23.md) (51 shared connections)
-- [Community 114](Community_114.md) (6 shared connections)
-- [Community 95](Community_95.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 137](Community_137.md) (2 shared connections)
+- [Community 54](Community_54.md) (16 shared connections)
+- [Community 36](Community_36.md) (15 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 8](Community_8.md) (2 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
-- [Community 477](Community_477.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `tools/check_compare_titles.py`
+- `tools/compare_sound.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
+- `tools/title_cmd.py`
 
 ## Audit Trail
 
-- EXTRACTED: 221 (70%)
-- INFERRED: 93 (30%)
+- EXTRACTED: 232 (97%)
+- INFERRED: 8 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

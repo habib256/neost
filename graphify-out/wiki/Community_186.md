@@ -1,6 +1,6 @@
 # Community 186
 
-> 121 nodes
+> 109 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **run_megaste_blitter_checks.py** (17 connections) — `tools/run_megaste_blitter_checks.py`
 - **TimingComparison** (16 connections) — `tools/test_timing_oracle.py`
 - **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
 - **parse()** (12 connections) — `tools/trace_diff.py`
 - **analyze_megaste_blitter_gap.py** (12 connections) — `tools/analyze_megaste_blitter_gap.py`
 - **run_hwtst_loop.py** (12 connections) — `tools/run_hwtst_loop.py`
@@ -29,22 +28,23 @@
 - **identity()** (8 connections) — `tools/run_timing_oracle.py`
 - **.check()** (8 connections) — `tools/test_timing_oracle.py`
 - **main()** (7 connections) — `tools/run_megaste_bus_oracle.py`
-- *... and 96 more nodes in this community*
+- **main()** (7 connections) — `tools/run_timing_oracle.py`
+- *... and 84 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (43 shared connections)
-- [Community 54](Community_54.md) (30 shared connections)
-- [Community 204](Community_204.md) (21 shared connections)
-- [Community 46](Community_46.md) (8 shared connections)
-- [Community 36](Community_36.md) (8 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
-- [Community 76](Community_76.md) (4 shared connections)
+- [Community 54](Community_54.md) (36 shared connections)
+- [Community 20](Community_20.md) (23 shared connections)
+- [Community 204](Community_204.md) (22 shared connections)
+- [Community 36](Community_36.md) (20 shared connections)
+- [Community 3](Community_3.md) (10 shared connections)
+- [Community 46](Community_46.md) (9 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
 - [Community 34](Community_34.md) (4 shared connections)
 - [Community 140](Community_140.md) (4 shared connections)
-- [Community 157](Community_157.md) (3 shared connections)
 - [Community 244](Community_244.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,6 @@
 - `tools/run_hwtst_loop.py`
 - `tools/run_megaste_blitter_checks.py`
 - `tools/run_megaste_bus_oracle.py`
-- `tools/run_server_equiv.py`
 - `tools/run_timing_oracle.py`
 - `tools/test_timing_oracle.py`
 - `tools/timing_extended.py`
@@ -61,7 +60,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 377 (99%)
+- EXTRACTED: 351 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

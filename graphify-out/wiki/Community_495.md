@@ -1,30 +1,34 @@
 # Community 495
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
-- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
-- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
-- **restarts()** (1 connections) — `tools/run_libretro.py`
-- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
-- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
-- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
+- **Preview** (8 connections) — `src/gui/PrinterWindow.cpp`
+- **refresh()** (5 connections) — `src/gui/PrinterWindow.cpp`
+- **.revision()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **vector** (1 connections)
+- **GLuint** (1 connections)
+- **px** (1 connections) — `src/gui/PrinterWindow.cpp`
+- **revision** (1 connections) — `src/gui/PrinterWindow.cpp`
+- **tex** (1 connections) — `src/gui/PrinterWindow.cpp`
+- **wait** (1 connections) — `src/gui/PrinterWindow.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 115](Community_115.md) (2 shared connections)
+- [Community 486](Community_486.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/gui/PrinterWindow.cpp`
+- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

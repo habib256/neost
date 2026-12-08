@@ -13,6 +13,7 @@
 #include <algorithm>
 #include "core/Machine.hpp"
 #include "util/Log.hpp"
+#include "util/Png.hpp"
 #include "util/Crc32.hpp"
 #include "util/HostFile.hpp"
 #include "core/StateArchive.hpp"
@@ -411,9 +412,12 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     // + MFP_GPIP_Set_Line_Input LINE0 LOW). Sans fichier imprimante : no-op (le défaut, donc
     // comportement inchangé tant que l'imprimante n'est pas explicitement activée).
     psg.setPrinterSink([this](uint8_t b) {
-        if (!printerFile_) return;
-        std::fputc(b, printerFile_);
-        std::fflush(printerFile_);
+        if (!printerFile_ && !pagePrinter_) return;
+        if (printerFile_) {
+            std::fputc(b, printerFile_);
+            std::fflush(printerFile_);
+        }
+        if (pagePrinter_) pagePrinter_->put(b);
         mfp.setBusyLine(true);
         cpu.updateIpl();
     });
@@ -2430,12 +2434,60 @@ bool Machine::closePrinterFile() {
     const bool written = std::ferror(printerFile_) == 0;
     const bool closed = std::fclose(printerFile_) == 0;
     printerFile_ = nullptr;
+    syncPrinterLine_();
+    cpu.updateIpl();
     return written && closed;
 }
 
 void Machine::setTtRingIndicator(bool ringing) {
     if (bus.machine != MachineType::Tt) return;
     if (mfpTt.setTtGpipLine(3, !ringing)) cpu.updateIpl();
+}
+
+bool Machine::setPrinterPages(const std::string& dir) {
+    bool ok = true;
+    if (pagePrinter_) {
+        pagePrinter_->eject();                    // la feuille en cours part avec l'imprimante
+        ok = !printerPageFailed_;
+        pagePrinter_.reset();
+    }
+    printerPagesDir_.clear();
+    printerPageFailed_ = false;
+    syncPrinterLine_();
+    cpu.updateIpl();
+    if (dir.empty()) return ok;
+    std::error_code ec;
+    std::filesystem::create_directories(dir, ec);
+    if (ec || !std::filesystem::is_directory(dir, ec)) return false;
+    // La numérotation reprend après les feuilles déjà présentes : rien n'est écrasé.
+    unsigned first = 0;
+    for (const auto& entry : std::filesystem::directory_iterator(dir, ec)) {
+        const std::string name = entry.path().filename().string();
+        unsigned n = 0;
+        if (std::sscanf(name.c_str(), "page-%4u.png", &n) == 1 && name.size() == 13) first = std::max(first, n);
+    }
+    printerPagesDir_ = dir;
+    pagePrinter_ = std::make_unique<EscpPrinter>();
+    pagePrinter_->setPageSink([this, first](const EscpPrinter::Page& page, unsigned number) {
+        char name[32];
+        std::snprintf(name, sizeof name, "page-%04u.png", (first + number) % 10000);
+        const std::string path = (std::filesystem::path(printerPagesDir_) / name).string();
+        // Papier blanc, encre noire : 0 = papier, 255 = encre pleine.
+        std::vector<uint32_t> argb(page.ink.size());
+        for (std::size_t i = 0; i < argb.size(); ++i) {
+            const uint32_t v = 255u - page.ink[i];
+            argb[i] = 0xFF000000u | v << 16 | v << 8 | v;
+        }
+        if (!neost::png::write(path.c_str(), argb.data(), page.width, page.height)) {
+            printerPageFailed_ = true;
+            neost::log::err("[printer] cannot write %s\n", path.c_str());
+        } else {
+            neost::log::err("[printer] page %u -> %s\n", number, path.c_str());
+        }
+    });
+    syncPrinterLine_();
+    cpu.updateIpl();
+    return ok;
 }
 
 bool Machine::setPrinterFile(const std::string& path) {
@@ -2447,6 +2499,8 @@ bool Machine::setPrinterFile(const std::string& path) {
         return false;
     }
     printerFile_ = next;
+    syncPrinterLine_();
+    cpu.updateIpl();
     return true;
 }
 

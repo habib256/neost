@@ -1,37 +1,43 @@
 # Community 255
 
-> 11 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **ModemPort** (15 connections) — `src/net/HayesModem.hpp`
-- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.hpp`
-- **unique_ptr** (2 connections)
-- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
-- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
-- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
-- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
+- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
+- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
+- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
+- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
 - **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (3 shared connections)
-- [Community 290](Community_290.md) (2 shared connections)
-- [Community 374](Community_374.md) (2 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 114](Community_114.md) (4 shared connections)
+- [Community 122](Community_122.md) (3 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.hpp`
+- `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

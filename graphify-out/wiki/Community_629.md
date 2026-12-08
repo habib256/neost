@@ -1,26 +1,30 @@
 # Community 629
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
-- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **check_icon_glyphs.py** (7 connections) — `tools/check_icon_glyphs.py`
+- **cmap_codepoints()** (5 connections) — `tools/check_icon_glyphs.py`
+- **icon_macros()** (4 connections) — `tools/check_icon_glyphs.py`
+- **main()** (3 connections) — `tools/check_icon_glyphs.py`
+- **Path** (1 connections)
+- **Codepoints couverts par la table cmap (format 4) d'un .ttf.** (1 connections) — `tools/check_icon_glyphs.py`
+- **ICON_FA_* → codepoint, décodé depuis les octets UTF-8 littéraux.** (1 connections) — `tools/check_icon_glyphs.py`
 
 ## Relationships
 
-- [Community 139](Community_139.md) (1 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.cpp`
+- `tools/check_icon_glyphs.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,54 +1,62 @@
 # Community 59
 
-> 22 nodes
+> 62 nodes
 
 ## Key Concepts
 
 - **EmuFiber** (40 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber.hpp** (7 connections) — `src/core/EmuFiber.hpp`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
 - **.switchToHost()** (3 connections) — `src/core/EmuFiber.hpp`
+- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
 - **EmuFiber::runJobs()** (3 connections) — `src/core/EmuFiber.cpp`
 - **EmuFiber::yield()** (3 connections) — `src/core/EmuFiber.cpp`
-- **.parked()** (2 connections) — `src/core/EmuFiber.hpp`
+- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
 - **.requestAbort()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.runJobs()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.supported()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.synchronous()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.EmuFiber()** (1 connections) — `src/core/EmuFiber.hpp`
-- **.operator=()** (1 connections) — `src/core/EmuFiber.hpp`
-- **function** (1 connections)
-- **size_t** (1 connections)
-- **exception_ptr** (1 connections)
-- **aborted_** (1 connections) — `src/core/EmuFiber.hpp`
-- **abortReq_** (1 connections) — `src/core/EmuFiber.hpp`
-- **error_** (1 connections) — `src/core/EmuFiber.hpp`
-- **inside_** (1 connections) — `src/core/EmuFiber.hpp`
-- **job_** (1 connections) — `src/core/EmuFiber.hpp`
-- **kStackBytes** (1 connections) — `src/core/EmuFiber.hpp`
-- **quit_** (1 connections) — `src/core/EmuFiber.hpp`
-- **Impl** (1 connections)
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 195](Community_195.md) (6 shared connections)
-- [Community 622](Community_622.md) (2 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 679](Community_679.md) (1 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
 - [Community 37](Community_37.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/core/EmuFiber.cpp`
 - `src/core/EmuFiber.hpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (91%)
-- INFERRED: 4 (9%)
+- EXTRACTED: 97 (90%)
+- INFERRED: 11 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

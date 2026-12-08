@@ -4,25 +4,24 @@
 
 ## Key Concepts
 
-- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
-- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
-- **midi_flush()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_read()** (1 connections) — `tools/libretro_frontend.py`
-- **midi_write()** (1 connections) — `tools/libretro_frontend.py`
+- **Page** (5 connections) — `src/io/EscpPrinter.hpp`
+- **vector** (2 connections)
+- **height** (1 connections) — `src/io/EscpPrinter.hpp`
+- **ink** (1 connections) — `src/io/EscpPrinter.hpp`
+- **width** (1 connections) — `src/io/EscpPrinter.hpp`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
+- [Community 115](Community_115.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/libretro_frontend.py`
+- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

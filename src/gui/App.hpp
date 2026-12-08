@@ -325,6 +325,8 @@ struct App {
     uint8_t stLastScancode = 0;
     bool showJoy = false;                  // fenêtre joystick (visualisation live)
     bool showKbd = false;                  // fenêtre clavier virtuel (photo pic/, touches cliquables)
+    bool showPrinter = false;              // fenêtre de l'imprimante (gui/PrinterWindow)
+    bool printerOn = false;                // FX-80 branchée sur le port parallèle (printer_fx80=)
     bool showCfg = true;                   // fenêtre Configuration
     bool showFloppy = true;                // fenêtre indépendante des disquettes
     int  cfgPage = 0;                      // page courante de la fenêtre Configuration

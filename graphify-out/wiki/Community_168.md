@@ -1,51 +1,46 @@
 # Community 168
 
-> 25 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_live_media_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_live_media_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_live_media_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_live_media_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_live_media_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **live** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- **Machine** (2 connections)
+- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
+- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
+- **b** (1 connections) — `tests/heatmap_logic.cpp`
+- **base** (1 connections) — `tests/heatmap_logic.cpp`
+- **bytes** (1 connections) — `tests/heatmap_logic.cpp`
+- **end** (1 connections) — `tests/heatmap_logic.cpp`
+- **fault** (1 connections) — `tests/heatmap_logic.cpp`
+- **handler** (1 connections) — `tests/heatmap_logic.cpp`
+- **loadPc** (1 connections) — `tests/heatmap_logic.cpp`
+- **table** (1 connections) — `tests/heatmap_logic.cpp`
 
 ## Relationships
 
-- [Community 114](Community_114.md) (5 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 701](Community_701.md) (6 shared connections)
+- [Community 221](Community_221.md) (4 shared connections)
 
 ## Source Files
 
-- `tests/fdc_live_media_logic.cpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 37 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

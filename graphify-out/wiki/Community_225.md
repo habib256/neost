@@ -1,44 +1,53 @@
 # Community 225
 
-> 21 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **map** (1 connections)
-- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **TtLan** (14 connections) — `src/headless/TtLan.hpp`
+- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
+- **TtLan.hpp** (8 connections) — `src/headless/TtLan.hpp`
+- **.open()** (6 connections) — `src/headless/TtLan.hpp`
+- **.send()** (5 connections) — `src/headless/TtLan.hpp`
+- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
+- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
+- **Scc** (3 connections) — `src/headless/TtLan.hpp`
+- **YM2149** (3 connections) — `src/headless/TtLan.hpp`
+- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- **TtLan::lanSelected()** (3 connections) — `src/headless/TtLan.cpp`
+- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
+- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
+- **.operator=()** (1 connections) — `src/headless/TtLan.hpp`
+- **TtLan::~TtLan()** (1 connections) — `src/headless/TtLan.cpp`
+- **vector** (1 connections)
+- **sockaddr_in** (1 connections)
+- **socket_** (1 connections) — `src/headless/TtLan.hpp`
 
 ## Relationships
 
-- [Community 289](Community_289.md) (2 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `src/core/YM2149.hpp`
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 40 (80%)
+- INFERRED: 10 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

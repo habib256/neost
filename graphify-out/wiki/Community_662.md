@@ -1,30 +1,28 @@
 # Community 662
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k** (3 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **Tracer** (2 connections)
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `src/core/Tracer.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

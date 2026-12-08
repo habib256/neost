@@ -483,6 +483,8 @@ void parseConfigLine(Config& c, std::string line) {
     else if (line.rfind("heatmap=", 0) == 0) c.heatOpts = line.substr(8);
     else if (line.rfind("showJoy=", 0) == 0) c.showJoy = (line.substr(8) == "1");
     else if (line.rfind("showKbd=", 0) == 0) c.showKbd = (line.substr(8) == "1");
+    else if (line.rfind("showPrinter=", 0) == 0) c.showPrinter = (line.substr(12) == "1");
+    else if (line.rfind("printer_fx80=", 0) == 0) c.printerFx80 = (line.substr(13) == "1");
     else if (line.rfind("showCfg=", 0) == 0) c.showCfg = (line.substr(8) == "1");
     else if (line.rfind("showFloppy=", 0) == 0) c.showFloppy = (line.substr(11) == "1");
     else if (line.rfind("uiVersion=", 0) == 0) c.uiVersion = configInt(line.substr(10));
@@ -644,6 +646,8 @@ void writeConfigKeys(std::ostream& f, const Config& w, bool full) {
           << "\nheatmap=" << w.heatOpts
           << "\nshowJoy=" << (w.showJoy ? 1 : 0)
           << "\nshowKbd=" << (w.showKbd ? 1 : 0)
+          << "\nshowPrinter=" << (w.showPrinter ? 1 : 0)
+          << "\nprinter_fx80=" << (w.printerFx80 ? 1 : 0)
           << "\nshowCfg=" << (w.showCfg ? 1 : 0)
           << "\nshowFloppy=" << (w.showFloppy ? 1 : 0)
           << "\nuiVersion=" << w.uiVersion

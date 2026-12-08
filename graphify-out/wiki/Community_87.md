@@ -1,60 +1,63 @@
 # Community 87
 
-> 69 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **loadContent()** (96 connections) — `src/libretro/neost_libretro.cpp`
-- **string** (50 connections)
-- **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **unpackArchive()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **mountInstalledDisks()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **vector** (12 connections)
-- **lower()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **siblingDisks()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **InstalledDisk** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
-- **contentHasHardDisk()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **isFloppyExt()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 44 more nodes in this community*
+- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
+- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
+- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
+- **string** (7 connections)
+- **sstream** (7 connections)
+- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
+- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
+- **ki()** (5 connections) — `src/io/DongleTable.cpp`
+- **lower()** (5 connections) — `src/io/DongleTable.cpp`
+- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
+- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
+- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
+- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
+- **trim()** (4 connections) — `src/io/DongleTable.cpp`
+- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
+- **Le menu, décalqué de la borne** (3 connections) — `packaging/android/README.md`
+- **vector** (2 connections)
+- **vector** (2 connections)
+- **Device** (2 connections)
+- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
+- **size_t** (1 connections)
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 496](Community_496.md) (103 shared connections)
-- [Community 447](Community_447.md) (27 shared connections)
-- [Community 621](Community_621.md) (21 shared connections)
-- [Community 399](Community_399.md) (14 shared connections)
-- [Community 70](Community_70.md) (8 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 136](Community_136.md) (5 shared connections)
-- [Community 564](Community_564.md) (4 shared connections)
-- [Community 103](Community_103.md) (4 shared connections)
-- [Community 99](Community_99.md) (4 shared connections)
-- [Community 239](Community_239.md) (3 shared connections)
-- [Community 158](Community_158.md) (3 shared connections)
+- [Community 93](Community_93.md) (10 shared connections)
+- [Community 550](Community_550.md) (7 shared connections)
+- [Community 189](Community_189.md) (4 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 355](Community_355.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `packaging/android/README.md`
+- `src/gui/App.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/DongleTable.cpp`
+- `src/io/DongleTable.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 344 (83%)
-- INFERRED: 72 (17%)
+- EXTRACTED: 99 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

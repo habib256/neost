@@ -1,24 +1,23 @@
 # Community 687
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **case_state_replay()** (4 connections) — `tools/run_libretro.py`
-- **scripted()** (1 connections) — `tools/run_libretro.py`
-- **Un état repris rejoue à l'identique (exécution anticipée, retour arrière,…** (1 connections) — `tools/run_libretro.py`
+- **apt-main-mirror.sh** (1 connections) — `.github/apt-main-mirror.sh`
+- **apt-main-mirror.sh script** (1 connections) — `.github/apt-main-mirror.sh`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `.github/apt-main-mirror.sh`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

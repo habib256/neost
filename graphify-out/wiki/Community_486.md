@@ -1,37 +1,39 @@
 # Community 486
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
-- **string** (7 connections)
-- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
-- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
-- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
-- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
-- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **vector** (5 connections)
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
+- **drawPrinterWindow()** (12 connections) — `src/gui/PrinterWindow.cpp`
+- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
+- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
+- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
+- **.printerPagesDir()** (3 connections) — `src/core/Machine.hpp`
+- **App** (3 connections)
+- **.bytesReceived()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **Machine** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 464](Community_464.md) (10 shared connections)
-- [Community 117](Community_117.md) (6 shared connections)
-- [Community 137](Community_137.md) (4 shared connections)
-- [Community 477](Community_477.md) (1 shared connections)
+- [Community 115](Community_115.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 605](Community_605.md) (2 shared connections)
+- [Community 495](Community_495.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/PrinterWindow.cpp`
+- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (78%)
-- INFERRED: 9 (22%)
+- EXTRACTED: 17 (63%)
+- INFERRED: 10 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

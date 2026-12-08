@@ -233,6 +233,12 @@ doc Atari_ACSI_AppNotes_1985.pdf a027f606fe71b0df5c33f2e86f38f20216a891bb1b4e613
 doc STE_Developer_Addendum_1989.pdf e7797ba85823faf068e1594878b9ccb064a6cf946117d27686b8c7f16d1de40e \
     https://archive.org/download/STE_Developer_Addendum_May_25_1989/STE_Developer_Addendum_May_25_1989.pdf
 
+# Epson, « ESC/P Reference Manual », éd. de décembre 1997 (573 p.) : commandes des imprimantes
+# 9 aiguilles (colonne « 9-Pin ESC/P »), densités graphiques, unités d'avance. Modèle de
+# l'imprimante FX-80 (io/EscpPrinter). Fichier du support Epson.
+doc Epson_ESCP_Reference_1997.pdf f076d01b522d5fb4f7c68493b90d4d26eb4558de855f44ca84ee0ec178db4787 \
+    https://files.support.epson.com/pdf/general/escp2ref.pdf
+
 doc ASICs-new.zip 89512ee7d588b60d1ea964e048152a66c04672560c216862ff7e9f797ca06097 \
     https://www.chzsoft.de/asic-web/ASICs-new.zip
 if [[ -n "$MISSING" ]]; then

@@ -1,41 +1,44 @@
 # Community 399
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
-- **string** (2 connections)
-- **size_t** (1 connections)
+- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
+- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
+- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
+- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
+- **Rtc** (7 connections)
+- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
+- **DateTime** (5 connections)
+- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
+- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
+- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
+- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (14 shared connections)
-- [Community 496](Community_496.md) (6 shared connections)
-- [Community 621](Community_621.md) (5 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 376](Community_376.md) (4 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 314](Community_314.md) (9 shared connections)
+- [Community 116](Community_116.md) (7 shared connections)
+- [Community 613](Community_613.md) (7 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `src/core/Bus.hpp`
+- `src/io/FalconNvram.hpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (75%)
-- INFERRED: 13 (25%)
+- EXTRACTED: 31 (61%)
+- INFERRED: 20 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---
