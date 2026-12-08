@@ -202,6 +202,7 @@ struct App {
     // gel, brancher le boot GUI dans run_all.py réécrivait le neost.cfg du développeur
     // à chaque palier (constaté : rom= et rtc= écrasés au premier essai).
     bool harnessRun = false;
+    bool noConfig = false;                 // --no-config : réglages d'usine, neost.cfg ni lu ni écrit
 
     // ─── Harnais d'injection (--run-frames / --scancode-at / --joy-at / --mouse-at) ──
     //   --scancode-at N HEX[,HEX…]  scancodes ST BRUTS à partir de la trame émulée N

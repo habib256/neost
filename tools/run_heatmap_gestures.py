@@ -493,7 +493,7 @@ def main() -> int:
     tmp = tempfile.TemporaryDirectory(prefix="neost-heat-export-")
     export = str(Path(tmp.name) / "export.png")
     cmds = scenario(str(Path(a.shots).resolve()) if a.shots else None, export)
-    args = [a.gui, a.rom, "--run-frames", "8000", "--heat-at", "1", "dockwatch on",
+    args = [a.gui, a.rom, "--no-config", "--run-frames", "8000", "--heat-at", "1", "dockwatch on",
             "--heat-at", "5", "open", "--heat-at", "40", "float 0 30 700 800",
             "--heat-at", "60", "opts inspector=1 minimap=1 fill=1"]
     for c in cmds:

@@ -161,6 +161,8 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
                 "  --crt                 enable CRT effects\n"
                 "  --crt-preset NAME     off|light|arcade|phosphor (implies --crt)\n"
                 "  --run-frames N        quit after N emulated frames (harness use)\n"
+                "  --no-config           built-in defaults: neost.cfg is neither read nor written\n"
+                "                        (harness use)\n"
                 "  --shot PATH           dump the ST framebuffer as PPM before that exit\n"
                 "  --shot-window P N C   dump the RENDERED WINDOW as PPM (P00000.ppm...),\n"
                 "                        C frames from emulated frame N (display debugging)\n"
@@ -203,6 +205,10 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
         //   arguments. En interactif, permet aussi de capturer l'état exact d'un rapport
         //   utilisateur (« l'écran est cassé à tel moment ») sans outil externe.
         else if (a == "--run-frames" && i + 1 < argc) { A.runFrames = std::atol(argv[++i]); A.harnessRun = true; }
+        //   --no-config : un banc ne doit pas dépendre du neost.cfg de la machine. Le boot
+        //   GUI du palier fast montait le dossier GEMDOS de l'utilisateur (C: tiré de son
+        //   neost.cfg), après avoir déjà pris un jour sa disquette A (2026-09-23).
+        else if (a == "--no-config") { A.noConfig = true; A.harnessRun = true; }
         else if (a == "--rewind-at" && i + 1 < argc) A.rewindAt = std::atol(argv[++i]);   // harnais : même requête que Ctrl+Alt+R
         else if (a == "--shot" && i + 1 < argc)       A.shotPath = argv[++i];
         else if (a == "--shot-window" && i + 3 < argc) {   // PREFIX FROM COUNT
@@ -357,7 +363,7 @@ int appInit(App& A, int argc, char** argv) {
         }
     }
     // Préférences mémorisées (dernier ROM + type de moniteur).
-    A.cfg = loadConfig(exeDir);
+    A.cfg = A.noConfig ? Config{} : loadConfig(exeDir);
     Config& cfg = A.cfg;
     A.netDomainsSaved = cfg.netAllowDomains;
     A.cfgPristine = cfg;      // référence figée pour le mode borne (cf. saveConfig)

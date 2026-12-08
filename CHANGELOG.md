@@ -48,6 +48,9 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 - L’APK Android annonçait la version 0.6 depuis quatre releases. Elle suit
   maintenant celle du projet, et `tools/check_release.py` le vérifie.
 - `tools/fetch_etalons.py` borne ce qu’il télécharge, comme `fetch_disk.py`.
+- Option `--no-config` du GUI : réglages d’usine, `neost.cfg` ni lu ni écrit.
+  Les bancs du GUI l’utilisent ; le test de démarrage montait le dossier
+  GEMDOS personnel de la machine.
 
 ## 2026-12-08 — Moira amont `6fe85982`, format d’état v89
 
