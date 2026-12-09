@@ -1,38 +1,34 @@
 # Community 405
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **main()** (3 connections) — `tests/android_menu_preview.cpp`
-- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
-- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
-- **string** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
+- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
+- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
+- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
+- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
+- **addr** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **what** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 92](Community_92.md) (3 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 564](Community_564.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
-- `tests/android_menu_preview.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

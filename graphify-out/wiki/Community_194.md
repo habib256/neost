@@ -1,30 +1,30 @@
 # Community 194
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
+- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **string** (3 connections)
+- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **size_t** (2 connections)
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 332](Community_332.md) (7 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
+- [Community 44](Community_44.md) (7 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 

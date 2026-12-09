@@ -1,6 +1,6 @@
 # Community 236
 
-> 17 nodes
+> 15 nodes
 
 ## Key Concepts
 
@@ -18,8 +18,6 @@
 - **WinSettings_ApplyAll()** (3 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_ReadLine()** (3 connections) — `src/gui/DockLayout.cpp`
 - **WinSettings_ReadOpen()** (3 connections) — `src/gui/DockLayout.cpp`
-- **App** (2 connections) — `src/gui/DockLayout.hpp`
-- **DockLayout.hpp** (2 connections) — `src/gui/DockLayout.hpp`
 - **ImGuiTextBuffer** (1 connections)
 
 ## Relationships
@@ -27,18 +25,17 @@
 - [Community 550](Community_550.md) (6 shared connections)
 - [Community 136](Community_136.md) (4 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/DockLayout.cpp`
-- `src/gui/DockLayout.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (86%)
-- INFERRED: 6 (14%)
+- EXTRACTED: 34 (85%)
+- INFERRED: 6 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

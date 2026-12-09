@@ -1,61 +1,39 @@
 # Community 151
 
-> 54 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
-- **.firingDue()** (23 connections) — `src/core/Scheduler.hpp`
-- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
-- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
-- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
-- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
-- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
-- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
-- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
-- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
-- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onAutoSend()** (6 connections) — `src/io/Ikbd.cpp`
-- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
-- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
-- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
-- *... and 29 more nodes in this community*
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **condition_variable** (1 connections)
+- **mutex** (1 connections)
+- **size_t** (1 connections)
+- **pthread_t** (1 connections)
+- **cv** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
+- **host** (1 connections) — `src/core/EmuFiber.cpp`
+- **m** (1 connections) — `src/core/EmuFiber.cpp`
+- **map** (1 connections) — `src/core/EmuFiber.cpp`
+- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
+- **quit** (1 connections) — `src/core/EmuFiber.cpp`
+- **thread** (1 connections) — `src/core/EmuFiber.cpp`
+- **ucontext_t** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (49 shared connections)
-- [Community 627](Community_627.md) (21 shared connections)
-- [Community 406](Community_406.md) (17 shared connections)
-- [Community 575](Community_575.md) (10 shared connections)
-- [Community 503](Community_503.md) (8 shared connections)
-- [Community 641](Community_641.md) (8 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 653](Community_653.md) (4 shared connections)
-- [Community 283](Community_283.md) (4 shared connections)
-- [Community 213](Community_213.md) (3 shared connections)
-- [Community 334](Community_334.md) (2 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Scheduler.hpp`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 207 (72%)
-- INFERRED: 80 (28%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

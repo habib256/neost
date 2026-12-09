@@ -1,6 +1,6 @@
 # Community 201
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -21,7 +21,6 @@
 - **.ea5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
 - **.fill_program()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
 - **.reg5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
-- **alu_defined()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 - **.Gen()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
 - **.Rng()** (1 connections) — `tools/dsp_lockstep/gen.hpp`
 - **vector** (1 connections)
@@ -32,19 +31,17 @@
 
 - [Community 188](Community_188.md) (15 shared connections)
 - [Community 587](Community_587.md) (1 shared connections)
-- [Community 458](Community_458.md) (1 shared connections)
 - [Community 289](Community_289.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
+- [Community 458](Community_458.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
 - `tools/dsp_lockstep/gen.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (66%)
-- INFERRED: 23 (34%)
+- EXTRACTED: 43 (65%)
+- INFERRED: 23 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

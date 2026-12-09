@@ -1,67 +1,68 @@
 # Community 36
 
-> 76 nodes
+> 79 nodes
 
 ## Key Concepts
 
-- **argparse** (162 connections)
-- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
-- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
-- **main()** (12 connections) — `tools/check_compare_titles.py`
-- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
-- **build_parser()** (11 connections) — `tools/title_cmd.py`
-- **one()** (11 connections) — `tools/compare_titles.py`
-- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
-- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **main()** (9 connections) — `tools/compare_titles.py`
+- **sys** (165 connections)
+- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
+- **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
+- **parse()** (12 connections) — `tools/trace_diff.py`
+- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
+- **main()** (11 connections) — `tools/drive_oracle.py`
+- **Insn** (10 connections) — `tools/trace_diff.py`
+- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
+- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
+- **collections** (10 connections)
+- **main()** (9 connections) — `tools/trace_diff.py`
+- **report_periods()** (9 connections) — `tools/trace_diff.py`
 - **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
-- **finish_args()** (8 connections) — `tools/title_cmd.py`
-- **best_match()** (8 connections) — `tools/compare_titles.py`
-- **neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
-- **main()** (8 connections) — `tools/trace_tos206_boot.py`
-- **Path** (8 connections)
 - **main()** (7 connections) — `tools/drive_memdiff.py`
-- **parse_mem()** (7 connections) — `tools/title_cmd.py`
+- **measure()** (7 connections) — `tools/run_cyclebench.py`
+- **escp_model_table.py** (7 connections) — `tools/escp_model_table.py`
 - **Server** (6 connections) — `tools/drive_memdiff.py`
-- **swap_copy()** (6 connections) — `tools/title_cmd.py`
-- **pixel_difference()** (6 connections) — `tools/compare_titles.py`
-- **classify_selftests.py** (6 connections) — `tools/classify_selftests.py`
-- *... and 51 more nodes in this community*
+- **run()** (6 connections) — `tools/drive_oracle.py`
+- **main()** (6 connections) — `tools/escp_model_table.py`
+- **check()** (5 connections) — `tools/run_cyclebench.py`
+- **detect_format()** (5 connections) — `tools/trace_diff.py`
+- **check_doc_anchors.py** (5 connections) — `tools/check_doc_anchors.py`
+- **drive.py** (5 connections) — `tools/drive.py`
+- **make_blankline_test.py** (5 connections) — `tools/make_blankline_test.py`
+- **make_doublerez_test.py** (5 connections) — `tools/make_doublerez_test.py`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (80 shared connections)
-- [Community 54](Community_54.md) (21 shared connections)
-- [Community 186](Community_186.md) (16 shared connections)
-- [Community 46](Community_46.md) (15 shared connections)
-- [Community 38](Community_38.md) (10 shared connections)
-- [Community 39](Community_39.md) (10 shared connections)
-- [Community 26](Community_26.md) (8 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 34](Community_34.md) (6 shared connections)
+- [Community 20](Community_20.md) (72 shared connections)
+- [Community 3](Community_3.md) (24 shared connections)
+- [Community 39](Community_39.md) (17 shared connections)
+- [Community 314](Community_314.md) (13 shared connections)
+- [Community 46](Community_46.md) (13 shared connections)
+- [Community 186](Community_186.md) (8 shared connections)
+- [Community 184](Community_184.md) (6 shared connections)
+- [Community 30](Community_30.md) (6 shared connections)
 - [Community 204](Community_204.md) (6 shared connections)
-- [Community 30](Community_30.md) (5 shared connections)
-- [Community 76](Community_76.md) (5 shared connections)
+- [Community 34](Community_34.md) (5 shared connections)
+- [Community 381](Community_381.md) (4 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
-- `tools/check_compare_titles.py`
-- `tools/classify_selftests.py`
-- `tools/compare_titles.py`
+- `tools/check_doc_anchors.py`
+- `tools/drive.py`
 - `tools/drive_memdiff.py`
-- `tools/make_selftest_cart.py`
-- `tools/probe_video_load.py`
-- `tools/title_cmd.py`
-- `tools/trace_tos206_boot.py`
+- `tools/drive_oracle.py`
+- `tools/escp_model_table.py`
+- `tools/make_blankline_test.py`
+- `tools/make_doublerez_test.py`
+- `tools/run_cyclebench.py`
+- `tools/test_timing_oracle.py`
+- `tools/trace_diff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 364 (98%)
-- INFERRED: 9 (2%)
+- EXTRACTED: 347 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

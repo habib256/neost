@@ -1,71 +1,37 @@
 # Community 61
 
-> 92 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Bus.cpp** (133 connections) — `src/core/Bus.cpp`
-- **machineHas68030()** (45 connections) — `src/core/MachineType.hpp`
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
-- **.normalizeAddress()** (25 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (20 connections) — `src/core/Bus.hpp`
-- **.busFault()** (19 connections) — `src/core/Bus.hpp`
-- **.wide32()** (19 connections) — `src/core/Bus.hpp`
-- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **.peek8()** (15 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (13 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (12 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
 - **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
-- *... and 67 more nodes in this community*
+- **drawCpuState()** (8 connections) — `src/gui/DebugWindows.cpp`
+- **App** (7 connections)
+- **cpuWindowTitle()** (5 connections) — `src/gui/DebugWindows.cpp`
+- **Machine** (3 connections)
+- **Cpu68k** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (85 shared connections)
-- [Community 230](Community_230.md) (27 shared connections)
-- [Community 460](Community_460.md) (20 shared connections)
-- [Community 296](Community_296.md) (18 shared connections)
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 118](Community_118.md) (13 shared connections)
-- [Community 447](Community_447.md) (12 shared connections)
-- [Community 79](Community_79.md) (10 shared connections)
-- [Community 175](Community_175.md) (10 shared connections)
-- [Community 125](Community_125.md) (9 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 9](Community_9.md) (8 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/MachineType.hpp`
 - `src/gui/DebugWindows.cpp`
-- `src/io/Fdc.cpp`
-- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 290 (47%)
-- INFERRED: 333 (53%)
+- EXTRACTED: 15 (54%)
+- INFERRED: 13 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

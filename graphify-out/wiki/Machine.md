@@ -44,11 +44,11 @@
 - .restartLostSession_() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
-- .loadStateBody_() `EXTRACTED`
 - Machine::onHbl() `EXTRACTED`
 - .saveState() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
+- .loadStateBody_() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .loadState() `EXTRACTED`
 - .runFrame() `EXTRACTED`
@@ -73,11 +73,11 @@
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
 - adoptStateMachine() `INFERRED`
-- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
 - string `EXTRACTED`
+- FalconAudio `EXTRACTED`
 - *…and 53 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---

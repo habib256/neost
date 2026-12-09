@@ -1,59 +1,47 @@
 # Community 170
 
-> 25 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (6 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
+- **.render()** (11 connections) — `src/core/Crossbar.hpp`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
+- **.adcConvert()** (5 connections) — `src/core/Crossbar.hpp`
+- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
+- **micLevel** (3 connections) — `src/core/Crossbar.hpp`
+- **.codecMuted()** (2 connections) — `src/core/Crossbar.hpp`
+- **adcInput** (2 connections) — `src/core/Crossbar.hpp`
+- **psgLevel** (2 connections) — `src/core/Crossbar.hpp`
+- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
+- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
+- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
+- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (22 shared connections)
-- [Community 374](Community_374.md) (8 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 485](Community_485.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 58](Community_58.md) (3 shared connections)
-- [Community 477](Community_477.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 556](Community_556.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
+- [Community 133](Community_133.md) (9 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 93 (73%)
-- INFERRED: 35 (27%)
+- EXTRACTED: 21 (57%)
+- INFERRED: 16 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

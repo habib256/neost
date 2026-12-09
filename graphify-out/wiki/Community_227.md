@@ -1,6 +1,6 @@
 # Community 227
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **string** (4 connections)
 - **.type()** (3 connections) — `tests/hayes_modem_logic.cpp`
 - **.waitFor()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **dialCmd()** (3 connections) — `tests/hayes_modem_logic.cpp`
 - **HayesModem** (1 connections)
 - **Mfp** (1 connections)
 - **mfp** (1 connections) — `tests/hayes_modem_logic.cpp`
@@ -17,10 +16,8 @@
 
 ## Relationships
 
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +25,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 12 (86%)
+- INFERRED: 2 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 286
 
-> 29 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -13,10 +13,8 @@
 - **2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai** (2 connections) — `CHANGELOG.md`
 - **2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout** (2 connections) — `CHANGELOG.md`
 - **Amorçage avec EmuTOS** (2 connections) — `docs/TT_BRINGUP.md`
-- **Relevé d’amorçage** (2 connections) — `docs/TT_BRINGUP.md`
 - **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
 - **Son DMA et cache des E/S** (2 connections) — `docs/TT_BRINGUP.md`
-- **Trames SDLC sur le port LAN** (2 connections) — `docs/TT_BRINGUP.md`
 - **Balayage TT, moniteur et palette** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-low** (1 connections) — `docs/TT_BRINGUP.md`
 - **Bureau GEM en TT-medium** (1 connections) — `docs/TT_BRINGUP.md`
@@ -29,22 +27,24 @@
 - **Lecteur de disquette DD ou HD** (1 connections) — `docs/TT_BRINGUP.md`
 - **Registre de contrôle du DMAC et cibles multiples** (1 connections) — `docs/TT_BRINGUP.md`
 - **Relever les alias sur une carte 2 + 2 Mio** (1 connections) — `docs/TT_BRINGUP.md`
-- *... and 4 more nodes in this community*
+- **Sauvegarde et vérification de la reprise** (1 connections) — `docs/TT_BRINGUP.md`
+- **Sources** (1 connections) — `docs/TT_BRINGUP.md`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
+- [Community 447](Community_447.md) (3 shared connections)
 - [Community 332](Community_332.md) (2 shared connections)
 - [Community 373](Community_373.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
 - [Community 58](Community_58.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 636](Community_636.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
 - [Community 371](Community_371.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (66%)
-- INFERRED: 16 (34%)
+- EXTRACTED: 31 (69%)
+- INFERRED: 14 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

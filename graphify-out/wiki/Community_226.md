@@ -1,41 +1,40 @@
 # Community 226
 
-> 19 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **array** (2 connections)
-- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
-- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
-- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
-- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
-- **icr** (1 connections) — `src/io/Ncr5380.hpp`
-- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
-- **input** (1 connections) — `src/io/Ncr5380.hpp`
-- **irq** (1 connections) — `src/io/Ncr5380.hpp`
-- **mode** (1 connections) — `src/io/Ncr5380.hpp`
-- **offset** (1 connections) — `src/io/Ncr5380.hpp`
-- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
-- **output** (1 connections) — `src/io/Ncr5380.hpp`
-- **phase** (1 connections) — `src/io/Ncr5380.hpp`
-- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
-- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
-- **target** (1 connections) — `src/io/Ncr5380.hpp`
-- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
+- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.resetError()** (3 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.ErrorModeRig()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (2 shared connections)
+- [Community 504](Community_504.md) (4 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 424](Community_424.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `tests/scc_rx_error_mode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (74%)
+- INFERRED: 9 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

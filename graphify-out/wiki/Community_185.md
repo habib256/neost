@@ -30,8 +30,8 @@
 ## Relationships
 
 - [Community 701](Community_701.md) (7 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 296](Community_296.md) (2 shared connections)
+- [Community 228](Community_228.md) (2 shared connections)
+- [Community 303](Community_303.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 118](Community_118.md) (1 shared connections)
 

@@ -1,6 +1,6 @@
 # Changelog — NeoST
 
-> God node · 472 connections · `CHANGELOG.md`
+> God node · 473 connections · `CHANGELOG.md`
 
 **Community:** [Community 130](Community_130.md)
 
@@ -27,7 +27,7 @@
 - Évaluation d'architecture — regard extérieur après une journée dans le code (2026-08-28) `EXTRACTED`
 - Profils de réglages nommés (2026-08-10) `EXTRACTED`
 - Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02) `EXTRACTED`
-- *…and 452 more `contains` connection(s) not listed (lowest-degree first to go)*
+- *…and 453 more `contains` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

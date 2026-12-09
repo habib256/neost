@@ -1,30 +1,30 @@
 # Community 573
 
-> 8 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Key** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **name** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **sc** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **sticky** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **x0** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **x1** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **y0** (1 connections) — `src/gui/KeyboardWindow.cpp`
-- **y1** (1 connections) — `src/gui/KeyboardWindow.cpp`
+- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
+- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
+- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
 
 ## Relationships
 
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KeyboardWindow.cpp`
+- `CHANGELOG.md`
+- `src/core/EmuFiber.hpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (50%)
+- INFERRED: 3 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

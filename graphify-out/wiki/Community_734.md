@@ -9,7 +9,7 @@
 
 ## Relationships
 
-- [Community 627](Community_627.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
 - [Community 118](Community_118.md) (1 shared connections)
