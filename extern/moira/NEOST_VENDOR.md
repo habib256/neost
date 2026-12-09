@@ -54,6 +54,9 @@ Falcon divergeaient dès la trame 50 : la copie locale prenait le chemin octet p
 tout accès franchissant un bloc de 256 octets, même dans une grande page. `run_falcon040.py`
 passe ; `run_linux.py all --check` et `all --net --check` (SSH) passent sur le Falcon030, le
 Falcon à 68040 et le TT030. `tools/run_moira_runner.sh` est épinglé à `8668f3d8`.
+La porte CPU, enregistrée avec le binaire d'avant la mise à jour (`e5e1c463`), est en accord
+sur 436 scénarios (70 étalons, 30 parcours, 294 scénarios de collection, 42 sondes Mega STE) ;
+le palier `full` est vert, médias privés compris.
 
 ### Mise à jour amont du 2026-12-08 : `b0c0c0f7` → `6fe85982`
 
