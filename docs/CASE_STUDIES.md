@@ -23,6 +23,7 @@ Ce qui reste OUVERT est dans [`../TODO.md`](../TODO.md).
 | **Autowaschen Verboten** (Lazer, démo Falcon libre, `UNGTO.PRG` ; 2026-12-04) | ✅ **CORRIGÉ, même cause que Warum** (même chargeur, même émetteur d'échantillons) : 34 mots écrasés au bootstrap avant, 0 après. Il lui faut aussi le lecteur courant du disque GEMDOS sous TOS 4 (branche ttf-demos, `57bbde28`) : sans lui, `Fopen("ungto\knob.mod")` relatif part vers A:, le module n'est pas chargé et le programme saute dans de la mémoire vide (3 bombes vers la trame 2015). Avec les deux : damier, titre, comme Hatari. | Idem Warum. |
 | **Hmmm** (Escape 2001, démo Falcon libre ; 2026-12-04) | ✅ **CORRIGÉ, même cause.** Chaque trame, 120 `move.w (a1)+,(a3)` déroulés vers `$FFA206` contre une lecture DSP de 20 Tc : NeoST y passait 8 horloges en cache (16 Tc), un mot était écrasé, `$1234` était pris pour une donnée et le 68030 attendait HF2 sans fin (écran noir). Après : 14 horloges en cache, 20 en défaut (28/40 Tc ; Hatari 11,6/19,9 horloges au profileur), « Hmmm... » puis l'étoile, comme Hatari. | Idem Warum. |
 | **Papa Was A Bladerunner** (EKO 1994) et **EKO System** (EKO 1995) ; 2026-12-04 | ✅ **CORRIGÉS par le coût du port hôte.** Papa : un écrasement, puis noir après l'intro et le 68030 en `btst #0,(a3)` ; après : le cube 3D de Hatari. EKO System : aucun écrasement relevé, mais à 3600 trames l'écran 8 plans était en bandes ; après, la salle 3D de Hatari. A/B à l'octet (même arbre, avec et sans le coût du port) : identiques à 2400, différents dès 3000 ; la cause exacte dans le protocole n'est pas tracée. | Idem Warum. |
+| **Sonolumineszenz 1.2** (titre défilant après le logo Avena) et **Electric Night** (Dune 2016, 3D et remerciements) : saccades, objets qui scintillent, texte en double (2026-12-09) | ✅ **CORRIGÉ : la VBL du VIDEL tombe au VBB, avant le rechargement du compteur vidéo.** NeoST donnait la VBL 64 cycles après le repli du compteur vertical, où la base est relue : la base écrite par la VBL attendait une trame, le défilement fin et LOF non. Sonolumineszenz sautait de 16 pixels en arrière une trame sur 16 ; Electric Night affichait une image sur trois en cours de dessin. | § [Sonolumineszenz et Electric Night](#sonolumineszenz-et-electric-night--la-vbl-du-videl-au-vbb-2026-12-09) |
 | **Sonolumineszenz 1.2** (Avena 1997, `SL1_2.PRG`, Espace à la trame 2000 ; 2026-12-04) | ✅ **CORRIGÉ par le coût du port hôte.** 14 725 écrasements, écran noir et le 68030 en `btst #7,$ffffa201.w` ; après : 0, le paysage puis le fond marin. Hatari a03cd7c3 montre le même paysage puis les poissons, plus tard dans son déroulé. | Idem Warum. |
 | **MetaDOS sur le SCSI du TT : un mot long périmé lu sur le CD-ROM sous TOS 3.06** (`CDARGEN.BOS` de MetaDOS 2.60, `FALCON.BOS` de P. Hilbring ; 2026-12-04) | ✅ **CORRIGÉ : NeoST remplissait le cache de données en rafale depuis la ST-RAM.** TOS 3.06 pose CACR `$3919` (cache de données, DBE, WA). Le chemin SCSI de `CDARGEN.BOS` (texte `$CD0-$DE0` : DMAC `$FF8701`, résidu `$FF8710` recopié à la main) ne vide jamais le cache ; son vidage `MOVEC CACR` + `$0808` (texte `$151E`) n'est appelé que du chemin ACSI (`$160E`). [C] TOS lui-même vide le cache après ses DMA (`flop.s` rév. 2.41, `clrcache`, « after DMA read, must clear cache »). Le pilote n'est donc pas cohérent, mais le mot périmé (octets 2-5 du témoin = LBA du « . » de la racine) venait d'une ligne chargée en rafale. [B] Schéma C301762-001 f. 1 et 11 : CBACK ne vient que de la carte TT FAST RAM ; [B] manuel TT § II.4 ; [B] MC68030 UM § 6.1.3.1-6.1.3.2 : sans STERM+CBACK, une seule entrée. [D] Hatari `cpu/memory.c:1640,1762 @ a03cd7c3` : ST-RAM sans rafale, TT-RAM avec. Délégué `cback` ajouté à Moira, surchargé pour le TT : témoin lu exact sous TOS 3.06 (avec et sans 4 Mo de TT-RAM) comme sous EmuTOS. [F] Sur le fer, un mot long que le CPU a lu avant le DMA resterait périmé : la lecture correcte ici dépend du contenu du cache, pas d'une cohérence. Ce qui le trancherait : la même recette sur un vrai TT. | MetaDOS 2.60 (disquette freeware) : `METADOS.PRG`, `CDARGEN.BOS`, `ISO9660F.DOS` dans `A:\AUTO`, `CONFIG.SYS` `*BOS, …CDARGEN.BOS, Y:14` / `*DOS, …ISO9660F.DOS, R:Y`, plus un PRG qui lit 16 octets de `R:\WITNESS.TXT`. `neost-headless roms/tos306uk.img --machine tt --mem 4m --disk floppy.st --scsi-cd 6=disc.iso --frames 2000 --dump-at 1999 …` (ISO de `run_cdrom.iso_image`). Avant : `NE\x14\0\0\0CD WITNESS`. Garde `neost-selftest` `testTtCback`. Hatari n'a pas de CD SCSI (CD seulement en ATAPI, `ide.c`) : pas d'oracle. |
 | **CD LGD Automation `A_195`, entrée 3 : 24 bombes en boucle sur le menu, Hatari passe à un écran noir** (2026-11-26) | ✅ **FIDÈLE : interruption parasite du MFP, course d'un cycle, conforme à la fiche.** Le menu coupe son Timer B par `Jdisint(8)` (`$FC377E`) juste avant de lancer l'entrée. Le Timer B s'est déclenché au même instant : le 68000 a déjà pris l'interruption, mais l'écriture qui la masque dans l'IMR passe avant son cycle IACK. Le MFP n'a plus de requête à servir et ne répond pas : le CPU prend le vecteur 24 (interruption parasite), que le programme n'a pas prévu. [B] MC68901 § 2.2.2 : sans requête en attente, le MFP ne fournit ni vecteur ni DTACK (`Mfp::iack`, `NeostMoira::readIrqVector`). [D] Hatari `mfp.c:822 @ f0736b24` sert toujours l'ancienne interruption et laisse ce cas en TODO. Avec chacune des 8 graines de lecteur, NeoST manque la fenêtre et arrive au bureau comme Hatari ; seule la graine par défaut tombe dedans. Un vrai ST courrait le même risque. | `compare_titles.py OUT A_195.ST --key 2500:4 --frames 4000,6500` (graine par défaut : écart) puis `--fdc-seed 1` : 0,0 % contre les graines 2 et 3 d'Hatari. |
@@ -1477,11 +1478,11 @@ et Sonolumineszenz en dépendaient.
 | TT-Highres (tSCc, TT VGA) | ✅ FIDÈLE pour l'alignement [C, données de la démo] : une palette de 16 couleurs par ligne écrite après chaque front de fin de DE (Timer B du MFP-ST), deux écrans et deux jeux de palettes alternés à 30 Hz (« 1280x480 … 32 colors per scanline », son README). Rendu hors ligne des écrans et des tables vidés : la palette k sur la ligne k donne une rugosité ligne à ligne de 7,4, ±1 ligne 19-20 ; les stries restantes sont dans les données (sauts non corrélés entre les deux trames, r = 0,04), adoucies par la moyenne comme par l'œil sur le fer | ❌ images lacérées |
 | 1600 x 600 (Archangel), deux touches | ✅ 1 680 × 605, 5 × 3 images de 320 × 200 | sort au bureau après une touche (non poursuivi) |
 | Are You Experienced? (EKO) | ✅ enchaînement de Hatari (Ranma, logo, texte rouge, vaisseaux) | ✅ |
-| Electric Night (Dune) | ✅ mêmes écrans, plus loin que Hatari à trame égale | ✅ |
+| Electric Night (Dune) | ✅ mêmes écrans, plus loin que Hatari à trame égale ; plus d'image en cours de dessin depuis la VBL au VBB (2026-12-09) | ✅ |
 | Hmmm (Escape) | ✅ étoiles, « break in line » | ✅ |
 | EKO System | ✅ salle 3D, z-buffer, blobs | ✅ |
 | Papa Was A Bladerunner (EKO) | ✅ intro, cube texturé, défilé de cubes | ✅ |
-| Sonolumineszenz 1.2 (Avena), Espace | ✅ paysage, poissons, baleine, période blanche (notée aussi par Hatari), logo Avena | ✅ |
+| Sonolumineszenz 1.2 (Avena), Espace | ✅ paysage, poissons, baleine, période blanche (notée aussi par Hatari), logo Avena ; titre défilant sans saut depuis la VBL au VBB (2026-12-09, section suivante) | ✅ |
 | Warum, Autowaschen Verboten (Lazer) | ✅ logo Lazer, cercles, fil de fer ; damier et titre | ✅ |
 | Agony (DNT Crew), « spread.ntk » tapé | ✅ « presents », logo en flammes, crédits, dégradés (jusqu'à 5 000) | VFC incomplet selon sa table |
 | Yepyha (Toons) | ✅ neige, logo Toons, ballons, salle en fil de fer, escargot (jusqu'à 4 800) | ✅ |
@@ -1633,6 +1634,68 @@ de transition 320 × 100) n'est plus jugée. Tranché sur le fer par : la démo 
 vingtaine de fois à froid sur un Falcon (une sur dix environ doit se figer au même endroit,
 en noir juste après l'écran 800 × 240 du début), ou la durée d'un `andi.b` sur le MFP mesurée
 à l'analyseur logique.
+
+### Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)
+
+Signalé par l'auteur dans le GUI (Falcon030 16 MHz, 4 Mio, RGB, EmuTOS 512 Ko, disque
+GEMDOS hôte) : le titre « SONOLUMINESZENZ » qui suit le logo Avena défile par saccades ;
+dans Electric Night, les objets 3D scintillent et les remerciements montrent le haut d'un
+mot en double, coupé net.
+
+Recette (`etos512us.img`, `--machine falcon --mem 4m --monitor rgb --no-disk --gemdos DIR
+--gemdos-ro`) : Sonolumineszenz `--auto 'C:\SL1_2.PRG' --keys-at 2000 " " --key-hold 10`,
+titre aux trames 6 646-7 440 ; Electric Night `--auto 'C:\ELECTRIC.PRG'`, remerciements à
+11 500-12 100. Captures `--shot-every 1`.
+
+Mesures avant le correctif :
+
+- Sonolumineszenz : décalage horizontal de l'image d'une trame à l'autre (corrélation du
+  profil des colonnes) : +1 pixel par trame, sauf un saut de −15 puis +17 toutes les
+  16 trames (50 sur 799). La VBL (`$17EB74`, appelée par `$1B6E6`) écrit `$FF8201/03/0D`
+  (base + compteur / 16 × 16), puis `$FF820E` (LOF `$178`, ou `$180` sans défilement) et
+  `$FF8264` (compteur modulo 16). NeoST relisait la base au début de la trame, 64 cycles avant
+  la VBL, et latchait défilement et LOF à chaque ligne : au passage de 15 à 0, l'image
+  prenait le défilement 0 avec l'ancienne base. Hatari `36a8acf0` (même recette, `--harddrive`,
+  Espace par `--cmd-fifo`) : 2 pixels par trame dans son image doublée, sans aucun saut
+  (300 trames sur 300).
+- Electric Night : la VBL (`$193BA`) pose la base `$70310` par `move.l` en `$FF8200` et
+  `$FF820D`, puis la boucle principale efface et redessine l'autre tampon. La démo produit une
+  image toutes les trois trames : sur 600 trames, 400 changements d'image et 199 trames
+  isolées (différentes de la précédente et de la suivante), soit une image sur trois prise
+  dans le tampon en cours de dessin. C'est le « D-Bug » ou « EXA » en double, coupé net.
+  Mêmes chiffres sur les scènes 3D (tunnel et polyèdre, trames 4 000-4 300 ; points sur fond
+  bleu, 6 000-6 300) : 200 changements et 99 ou 100 trames isolées sur 300. Hatari
+  `36a8acf0` (`--harddrive`, `--auto`, AVI image par image) : aucune trame isolée sur 300 dans
+  chacune des trois scènes (4 100, 6 100, 11 300 de son déroulé), une image toutes les deux
+  trames.
+
+Cause : NeoST donnait la VBL du Falcon comme celle du ST, au début de la trame, après le
+rechargement du compteur vidéo. [D] Falcon_MiSTer `rtl/falcon/falcon_videl.sv` @ `03d7ec28`
+la donne une fois par champ « at the first line start with VFC >= VBB » (l. 97-98, 778), au
+repli seulement si le champ n'atteint pas VBB (l. 767), et latche la base au repli du compteur
+vertical (l. 119, 906-908). [B] La spécification Falcon de 1992 (§ 4.2) charge la base dans
+le compteur « at the beginning of each frame ». [C] Les deux démos écrivent dans la VBL des
+registres qui doivent valoir ensemble pour l'image suivante. Correctif : `Videl::vblAtLine`,
+`Machine::onHbl` (VBL au début de la première ligne où `ligne × 2 × doublage ≥ VBB`) et
+`Machine::scheduleFrameEvents` (VBL au début de la trame seulement si le champ précédent ne
+l'a pas donnée, ou si VBB = 0) ; état `vblDone_`, format v91. TOS RGB 50 Hz (VBB `$265`) :
+ligne 307 sur 313 ; Sonolumineszenz (VBB `$211`) : ligne 265.
+
+Après : Sonolumineszenz +1 pixel par trame sur 798 des 799 trames ; Electric Night 200
+changements d'image et 0 trame isolée sur 600 (remerciements), 100 et 0 sur 300 (scènes 3D). Écritures de la base d'Electric Night aux
+lignes 306-311 de la trame 600 à la trame 14 000, toujours avant le repli (313).
+
+Reste [F] : à la trame 7 285 de Sonolumineszenz, une image saute de 128 pixels. Ce n'est
+plus la VBL mais sa durée de service : la routine du Timer A (musique, échanges avec le DSP
+par le port hôte, `$1BD10`, passée à IPL 5) retarde chaque VBL de 0 à 47 lignes selon sa
+phase ; cette fois-là, `$FF8201/03` partent aux cycles 160 237-160 251 de la trame (160 256) et
+`$FF820D` au cycle 6 de la suivante : le VIDEL relit `$1D1400` au lieu de `$1D1480`, l'octet
+bas venant d'être remis à 0 par l'écriture de `$FF8203`.
+Sur le fer, la marge est de 48 lignes (VBB à 265, repli à 313). Tranché par : la durée de
+cette routine mesurée sur un Falcon (dépend du DSP et du port hôte), ou une capture du titre.
+Autre écart, hors de ce correctif : Electric Night compose une image toutes les trois trames
+sous NeoST, toutes les deux sous Hatari. Non tranché : vitesse du 68030 ou du DSP de l'un ou
+de l'autre ; tranché par le nombre d'images par seconde mesuré sur un Falcon.
 
 ## Conseils de compatibilité affichés dans Floppies
 

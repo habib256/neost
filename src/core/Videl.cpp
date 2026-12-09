@@ -569,6 +569,32 @@ int Videl::liveLinesPerFrame(int cur) const {
     return std::clamp(n, cur + 1, std::max(cur + 1, int(kMaxLines) - 1));
 }
 
+// VBL : au début de la première ligne du champ où le compteur vertical atteint VBB, donc
+// au début du blanking vertical, avant la fin du champ (VFT) où le compteur vidéo est
+// rechargé depuis la base (beginFrame). Un gestionnaire de VBL qui écrit la base, LOF et le
+// défilement fin les voit donc pris ensemble à l'image suivante.
+// [B] « Falcon specification » 1992 § 4.2 : la base est chargée dans le compteur « at the
+// beginning of each frame ». [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv:97-98, :767 et
+// :778 @ 03d7ec28 : « VBL: once per field, at the first line start with VFC >= VBB; if the
+// field never reaches VBB (VBB > VFT etc.) at the VFC wrap instead » ; base latchée au repli
+// du compteur vertical (:119, « The screen base is latched at the start of the frame (VFC
+// wrap) », et :906-908). [C] Code de deux démos : Sonolumineszenz 1.2 (Avena,
+// gestionnaire $17EB74) écrit $FF8201/03/0D, $FF820E et $FF8264 dans la même VBL ; Electric
+// Night (Dune, $193BA) y pose la base du double tampon puis réutilise aussitôt l'autre. Les
+// deux supposent que ces écritures valent pour l'image suivante (cf. docs/CASE_STUDIES.md,
+// « Sonolumineszenz 1.2 : saut de 16 pixels »). ≠ [D] Hatari src/video.c:5041-5084 et
+// src/falcon/videl.c:969-981 @ 36a8acf0 : VBL au début de la trame, mais toute l'image est
+// rendue juste avant (Video_DrawScreen → VIDEL_renderScreen) avec la base et le défilement du
+// moment, ceux du gestionnaire précédent : jamais de décalage entre eux, ni de déchirure.
+// [F] Comparé au début de la ligne NeoST (source, `per` demi-lignes) et non à la
+// demi-ligne ; date exacte dans la ligne (ici le début de la ligne NeoST) non mesurée.
+bool Videl::vblAtLine(int line) const {
+    const Timing& t = frame_.timing;
+    if (!t.valid) return false;
+    const int per = 2 * std::max(1, t.dbl);
+    return line * per >= int(vreg_[2] & 0x7FF);
+}
+
 bool Videl::lineBordersAsFrame(const LineTiming& lt, bool active) const {
     if (lines_.empty()) return true;
     const LineTiming& f = lines_.front();

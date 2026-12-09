@@ -841,9 +841,18 @@ void Machine::scheduleFrameEvents(bool scheduleVbl) {
     // VBL_VIDEO_CYCLE_OFFSET : STE = 68 ; STF = 64 en WS2/3/4 (tranché WS3), 60 en WS1.
     const int vblOffset = machineIsSte(machineType_) ? 68
                         : (shifter.wakestate() == 1 ? 60 : 64);
+    // Falcon, trame du VIDEL : la VBL tombe au VBB, en général dans la trame précédente
+    // (onHbl, cf. Videl::vblAtLine) ; au repli du compteur vertical, seulement si le champ
+    // précédent ne l'a pas donnée (VBB > VFT, trame de repli, mise sous tension) ou si VBB
+    // vaut 0 (moniteur mono : la VBL est au début de la trame).
+    // [D] Falcon_MiSTer rtl/falcon/falcon_videl.sv:767 et :778 @ 03d7ec28.
     if (scheduleVbl) {
-        sched.schedule(Scheduler::VBL, frameStart_ + vblOffset);
-        cpu.armVblPinAt(frameStart_ + vblOffset);
+        const bool atVbb = shifter.videlGrid() && shifter.videlVblAt(0);
+        if (!vblDone_ || atVbb) {
+            sched.schedule(Scheduler::VBL, frameStart_ + vblOffset);
+            cpu.armVblPinAt(frameStart_ + vblOffset);
+        }
+        vblDone_ = atVbb;
     }
     // RESTART du compteur vidéo en FIN de trame (port Video_RestartVideoCounter,
     // ULM DSOTS) : ligne 310 (50 Hz, 313 lignes) / 260 (60 Hz, 263), cycle 56
@@ -1120,6 +1129,16 @@ void Machine::onHbl() {
         sched.schedule(Scheduler::HBL, next);
         cpu.armHblPinAt(next);                 // broche au cycle exact (cf. armHblPinAt)
         if (videlGrid) retimeVidelLine_();
+        // Falcon : VBL au début de la première ligne du champ où le compteur vertical atteint
+        // VBB, avant le repli où le VIDEL recharge le compteur vidéo depuis la base. Les
+        // écritures du gestionnaire (base, LOF, défilement fin) valent ensemble pour l'image
+        // suivante (Videl::vblAtLine pour les sources ; Sonolumineszenz, Electric Night).
+        if (videlGrid && !vblDone_ && shifter.videlVblAt(hblLine_)) {
+            const int64_t at = lineStartAt_(hblLine_);
+            sched.schedule(Scheduler::VBL, at);
+            cpu.armVblPinAt(at);
+            vblDone_ = true;
+        }
         // Restart du compteur vidéo (ligne 310/260, cycle 56/60) : Hatari le fait depuis
         // le HBL réel de cette ligne (Video_InterruptHandler_HBL, RestartVideoCounter) ;
         // ici il était figé par scheduleFrameEvents sur la grille NOMINALE. Dès que des
@@ -1450,7 +1469,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 90;
+static constexpr uint16_t kStateVersion = 91;
 // Deux bits libres dans les flags de configuration. L'ancien état par défaut
 // (WS3 = 0) garde le même format et la même empreinte.
 constexpr uint8_t kWakeStateMask = 0xC0;
@@ -1459,6 +1478,7 @@ static int wakeStateFromFlags(uint8_t flags) {
     constexpr int states[] = {3, 1, 2, 4};
     return states[flags >> 6];
 }
+// v91 : VBL du Falcon au VBB (Machine::vblDone_, VBL du champ déjà donnée).
 // v90 : écritures fautives gardées du 68040 (Moira 8668f3d8, WriteBacks) dans la section CPU.
 // v89 : ATC du 68040 à ensembles (Moira 6fe85982) : compteurs de remplacement, plus de bit
 // d'historique par entrée.
@@ -1664,6 +1684,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     // restaurer faisait qu'un A/B parti d'un état comparait la même chose des deux côtés.
     // Les octets restent dans le format ; au chargement on les jette.
     ar(lineCarry_); ar(v2ShortLine_);
+    ar(vblDone_);   // v91 : VBL du Falcon donnée au VBB (cf. scheduleFrameEvents)
     { bool fileV2 = v2_; ar(fileV2); }
     { bool fileLineLen = lineLenOn_; ar(fileLineLen); }
     ar(curLineLen_);

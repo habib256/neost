@@ -509,7 +509,16 @@ Image :
   NeoST garde la cadence. VSYNC et HSYNC externes : aucun effet ([F], niveau de la broche
   14 en entrée inconnu).
 - Compteur `$FF8205/07/09` : début de la ligne affichée plus la part lue du DE
-  ([F] paquets de 4 octets), inscriptible ; rechargé depuis la base au début de trame.
+  ([F] paquets de 4 octets), inscriptible ; rechargé depuis la base au début de trame
+  (repli du compteur vertical, [B] spécification 1992 § 4.2).
+- VBL (2026-12-09, `Videl::vblAtLine`) : au début de la première ligne où le compteur
+  vertical atteint VBB, donc dans la trame qui précède, avant ce rechargement ([D]
+  Falcon_MiSTer `03d7ec28`) ; au début de la trame si le champ n'atteint pas VBB (VBB > VFT,
+  trame de repli, mise sous tension) ou si VBB vaut 0. TOS RGB 50 Hz (VBB `$265`) : ligne
+  307 sur 313 ; Sonolumineszenz (VBB `$211`) : ligne 265. Une base, un LOF et un défilement
+  fin écrits ensemble par la VBL valent pour la même image ([C] Sonolumineszenz, Electric
+  Night : `CASE_STUDIES.md`). Avant, la VBL tombait 64 cycles après le rechargement : la
+  base attendait une trame de plus que le défilement fin. [F] Granularité de la ligne NeoST.
   VFC et HHC suivent le faisceau.
 - Défilement fin comme sur STE : `$FF8265` avec lecture anticipée d’un groupe, `$FF8264`
   sans ([B] DevDoc Hardware.4).

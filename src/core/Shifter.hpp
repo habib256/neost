@@ -673,6 +673,7 @@ public:
     bool videlGrid() const { return videlFrame_ && videlCadence_; }
     int videlStartLine(int line) { return bus_.videl().startLine(line); }
     int videlLiveLines(int line) const { return bus_.videl().liveLinesPerFrame(line); }
+    bool videlVblAt(int line) const { return bus_.videl().vblAtLine(line); }
     Videl::LineTiming videlLine(int line) const { return bus_.videl().lineTiming(line); }
 
     // RESTART du compteur vidéo en fin de trame (port Video_RestartVideoCounter,
