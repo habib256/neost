@@ -1206,6 +1206,11 @@ async function main() {
             && logs.includes('machine: falcon | RAM: 14m'),
             'Falcon 040: generic 68040 at 32 MHz, 14 MB + 64 MB fast RAM');
       check(st[2] !== '' && /Falcon 040/.test(st[3]), 'list and badge name the Falcon 040');
+      check(/vmode=001a/.test(st[0]) && logs.includes('Falcon boot mode 001A'),
+            'Falcon 040: boot resolution 640 x 480 in 16 colours written to the NVRAM');
+      const rom = await cdp.ev("document.getElementById('romSel').value");
+      check(rom === '/roms/etos512us.img' && logs.includes('TOS loaded: /roms/etos512us.img'),
+            'Falcon 040: EmuTOS 512 KB loaded and preselected');
       check(st[4] === false && st[5] === '64m', 'fast RAM selector shown, at 64 MB');
       await cdp.ev(`(() => { session.leaving = true; const s = document.getElementById('profileSel');
         s.value = Array.from(s.options).find((o) => o.textContent === 'Atari 520 ST').value;

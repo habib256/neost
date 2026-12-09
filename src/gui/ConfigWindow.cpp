@@ -137,36 +137,16 @@ static void scanRoms(const std::string& romsDir, std::vector<fs::path>& ok, std:
     }
 }
 
-// ROM « d'origine » d'un modèle : un TOS d'Atari qui le démarre, ou l'EmuTOS de sa taille
-// (CLAUDE.md : 192 Ko ST/Mega ST, 256 Ko STE/Mega STE, 512 Ko TT/Falcon). EmuTOS 512 Ko
-// démarre aussi un ST, mais un 520 ST n'en a jamais eu : le modèle prend la sienne.
-static bool nativeRom(const neost::TosInfo& t, const neost::MachinePreset& p) {
-    if (!neost::tosRunsMachine(t, p.machine)) return false;
-    if (!t.emuTos) return !p.emuTosOnly;
-    const std::size_t kb = machineHas68030(p.machine) ? 512 : machineIsSte(p.machine) ? 256 : 192;
-    return t.size == kb * 1024;
-}
-
+// TOS d'un modèle de la barre d'outils : la règle est dans le cœur (pickTosForPreset :
+// TOS d'Atari d'origine, à défaut l'EmuTOS de sa taille, pays de la ROM courante).
 std::string pickRomForPreset(const std::string& romsDir, const std::string& curRom,
                              const neost::MachinePreset& p) {
     neost::TosInfo cur;
     const bool haveCur = neost::readTosInfo(curRom, cur);
-    if (haveCur && nativeRom(cur, p)) return curRom;
     std::vector<fs::path> ok;
     std::vector<neost::TosInfo> infos;
     scanRoms(romsDir, ok, infos);
-    // Candidats d'origine seulement ; à défaut, tout TOS qui démarre le modèle (hors
-    // profil réservé à EmuTOS).
-    std::size_t w = 0;
-    for (std::size_t r = 0; r < infos.size(); ++r)
-        if (nativeRom(infos[r], p)) { infos[w] = infos[r]; ok[w] = ok[r]; ++w; }
-    if (w == 0 && !p.emuTosOnly) {
-        scanRoms(romsDir, ok, infos);
-        w = infos.size();
-    }
-    infos.resize(w);
-    ok.resize(w);
-    const int i = neost::pickTosForMachine(p.machine, haveCur ? &cur : nullptr, infos);
+    const int i = neost::pickTosForPreset(p, haveCur ? &cur : nullptr, infos);
     return i < 0 ? std::string() : ok[static_cast<std::size_t>(i)].string();
 }
 

@@ -137,6 +137,7 @@ struct Frame {
     std::string reqFalconMonitor;                 // Falcon : vga, rgb, tv ou mono
     int reqFalconBootMode = -1;                   // Falcon : mot Vsetmode de démarrage (NVRAM)
     int reqMachinePreset = -1;                    // modèle choisi dans la barre d'outils
+    int presetBootMode = -1;                      // Falcon : mot vidéo du modèle, posé après le rebuild
     // Chrome du bureau : posés par une barre, lus par la suivante.
     bool  color = false;
     float menuH = 0.0f, toolPadY = 0.0f, toolH = 0.0f;
@@ -3094,6 +3095,7 @@ static void applyRequests(App& A, Frame& F) {
                 cfg.rom = rom;
                 saveConfig(A, exeDir, cfg, &machine);
                 F.reqRebuild = true;
+                if (p.machine == MachineType::Falcon && p.falconBootMode) F.presetBootMode = p.falconBootMode;
                 if (F.cfgUi) F.cfgUi->pendInit = false;   // la page Machine se recale
                 A.stateMsg = std::string(p.label) + " - " + fs::path(rom).filename().string();
                 A.stateMsgFrames = 240;
@@ -3105,6 +3107,16 @@ static void applyRequests(App& A, Frame& F) {
     F.reqMachinePreset = -1;
     // Application des requêtes (en fin de boucle, hors rendu ImGui) :
     if (reqRebuild)   A.applyConfig();       // modèle/RAM/cœur/ROM → reconfig à chaud
+    // Résolution du modèle choisi (Falcon) : la reconstruction à froid vient de remettre la
+    // NVRAM d'usine (Bus::resetFalconIo) ; le mot vidéo du modèle y est écrit, puis un reset
+    // à chaud, qui la garde, le fait prendre par TOS.
+    if (F.presetBootMode >= 0 && machine.machineType() == MachineType::Falcon) {
+        machine.bus.falconNvram().setBootVideoMode(uint16_t(F.presetBootMode));
+        machine.reset();
+        saveConfig(A, exeDir, cfg, &machine);
+        std::fprintf(stderr, "[video] model boot mode %04X written to NVRAM\n", unsigned(F.presetBootMode));
+    }
+    F.presetBootMode = -1;
     // Profil chargé : réseau, clé et ports APRÈS le rebuild, qui vient de poser la
     // cartouche et les disques durs du profil (cf. App::applyPeripherals). Persisté
     // ensuite : un refus (cartouche contre réseau…) a pu remettre un réglage à faux.

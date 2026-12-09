@@ -684,6 +684,45 @@ static void testMachinePresets() {
     const auto* tt = neost::findMachinePreset("tt");
     checkBool("TT030 : 68882 de série", tt && tt->fpu && std::string(tt->fpuModel) == "68882", true);
     checkBool("identifiant inconnu", neost::findMachinePreset("amiga") == nullptr, true);
+
+    // TOS d'un modèle : le TOS d'Atari d'origine (version préférée, pays de la ROM
+    // courante), à défaut l'EmuTOS de la taille du modèle. Inventaire calqué sur roms/.
+    using neost::TosInfo;
+    auto T = [](uint16_t ver, bool emu, int country, bool ntsc, std::size_t kb) {
+        TosInfo t; t.ver = ver; t.emuTos = emu; t.country = country; t.ntsc = ntsc;
+        t.size = kb * 1024u; return t;
+    };
+    const std::vector<TosInfo> roms = {
+        T(0x0104, true, 2, false, 192),  T(0x0104, true, 0, true, 192),    // 0-1 etos192 fr/us
+        T(0x0206, true, 2, false, 256),  T(0x0206, true, 0, true, 256),    // 2-3 etos256 fr/us
+        T(0x0206, true, 2, false, 512),  T(0x0206, true, 0, true, 512),    // 4-5 etos512 fr/us
+        T(0x0100, false, 2, false, 192), T(0x0102, false, 2, false, 192),  // 6-7 tos100fr tos102fr
+        T(0x0104, false, 1, false, 192), T(0x0104, false, 2, false, 192),  // 8-9 tos104 de/fr
+        T(0x0104, false, 0, true, 192),  T(0x0106, false, 2, false, 256),  // 10-11 tos104us tos106fr
+        T(0x0162, false, 2, false, 256), T(0x0162, false, 0, true, 256),   // 12-13 tos162 fr/us
+        T(0x0205, false, 2, false, 256), T(0x0206, false, 2, false, 256),  // 14-15 tos205fr tos206fr
+        T(0x0306, false, 1, false, 512), T(0x0306, false, 3, false, 512),  // 16-17 tos306 de/uk
+        T(0x0400, false, 127, false, 512), T(0x0402, false, 127, false, 512), // 18-19 tos400 tos402
+        T(0x0404, false, 127, false, 512),                                   // 20 tos404
+    };
+    const TosInfo etosFr = roms[0], etosUs = roms[1];
+    auto pick = [&](const char* id, const TosInfo* cur, const std::vector<TosInfo>& c) {
+        return neost::pickTosForPreset(*neost::findMachinePreset(id), cur, c);
+    };
+    checkInt("520 ST sous EmuTOS FR : TOS 1.04 FR", pick("520st", &etosFr, roms), 9);
+    checkInt("1040 ST sous EmuTOS US : TOS 1.04 US", pick("1040st", &etosUs, roms), 10);
+    checkInt("Mega ST : TOS 1.04 (pas 1.02 ni 1.00)", pick("megast", &etosFr, roms), 9);
+    checkInt("1040 STE : TOS 1.62 FR (pas 1.06 ni 2.06)", pick("1040ste", &etosFr, roms), 12);
+    checkInt("Mega STE : TOS 2.06 (pas 2.05)", pick("megaste", &etosFr, roms), 15);
+    checkInt("TT030 sous EmuTOS FR : TOS 3.06 (DE avant UK, ordre des fichiers)", pick("tt", &etosFr, roms), 16);
+    checkInt("Falcon 030 : TOS 4.04 (pas 4.00)", pick("falcon", &etosFr, roms), 20);
+    checkInt("Falcon 040 : EmuTOS 512 Ko seulement", pick("falcon040", &etosFr, roms), 4);
+    const std::vector<TosInfo> onlyEmu = { roms[0], roms[1], roms[2], roms[3], roms[4], roms[5] };
+    checkInt("520 ST sans TOS Atari : EmuTOS 192 Ko US (pays de la ROM courante)", pick("520st", &etosUs, onlyEmu), 1);
+    checkInt("Mega STE sans TOS Atari : EmuTOS 256 Ko (pas 512)", pick("megaste", &etosFr, onlyEmu), 2);
+    checkInt("TT030 sans TOS Atari : EmuTOS 512 Ko", pick("tt", &etosFr, onlyEmu), 4);
+    const std::vector<TosInfo> noFit = { roms[0], roms[6] };
+    checkInt("Falcon sans TOS 4 ni EmuTOS 512 Ko : aucun", pick("falcon", &etosFr, noFit), -1);
 }
 
 // TOS assorti à la machine choisie (core/TosChoice, page Machine du GUI, 2026-11-13).
