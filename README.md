@@ -359,7 +359,7 @@ be opened up.
 - The ST, Mega ST, STE and Mega STE run on Dirk W. Hoffmann's Moira 6.0b1 68000
   interpreter; the TT030 and Falcon030 on its 68030.
   [Migration and verification results](docs/MIGRATION_MOIRA_070.md)
-- 0.7.5 writes **v90 save states**. To resume an older state, open it with the build that
+- 0.7.5 writes **v91 save states**. To resume an older state, open it with the build that
   created it.
 - macOS and Linux are the development platforms; the Windows package is verified in CI
   only, the Android package under QEMU only.

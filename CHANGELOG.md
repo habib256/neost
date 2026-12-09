@@ -21,11 +21,19 @@ l'ordre inverse. Version courante : **0.7.5**.
 - **Imprimantes Epson 9 aiguilles** sur le port parallèle (FX-80 et six autres modèles) :
   chaque feuille devient une image PNG.
 - **Fenêtre Keyboard** : vraie disposition du ST, avec ses dix touches de fonction.
+- **Démos Falcon sur la page web** : Sonolumineszenz (Avena), Lockup (Mystic Bytes), Beams
+  (tSCc) et Electric Night (Dune), parmi les démos Falcon les mieux notées de la scène,
+  chacune dans sa configuration (Falcon030 RGB, EmuTOS 512 Ko) ; l'archive n'est
+  téléchargée qu'au lancement. Page web simplifiée : un panneau *Play*, le reste replié.
+- **Falcon : quatre défauts trouvés par ces démos, corrigés.** Les modes à lignes doublées
+  du VIDEL sortaient aplatis de moitié ; la VBL tombait après le rechargement de l'adresse
+  d'écran (saccades, images à moitié dessinées) ; le 68030 n'attendait pas la fin d'un blit
+  HOG (Beams plantait) ; l'autozoom ne cadrait pas l'image du Falcon et du TT.
 - **Cœur** : Moira suit le master amont `8668f3d8`, qui intègre deux correctifs du 68040
   et de la MMU trouvés par Linux (écriture fautive, opérande à cheval sur deux pages).
 - **README réécrit** pour le visiteur.
 
-Le format d'état passe à **v90** : un état de la 0.7.2 se reprend avec le binaire qui l'a
+Le format d'état passe à **v91** : un état de la 0.7.2 se reprend avec le binaire qui l'a
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.5.md)
 
