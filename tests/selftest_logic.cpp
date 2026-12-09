@@ -667,7 +667,7 @@ static void testMachinePresets() {
         idsOk &= neost::findMachinePreset(p.id) == &p;
         const std::size_t ram = parseRamBytes(p.mem);
         memOk &= ram != 0 && machineRamBytes(p.machine, ram) == ram;
-        const auto* m = neost::matchMachinePreset(p.machine, ram, p.fastRamMiB, p.falconCpu, p.falconMhz);
+        const auto* m = neost::matchMachinePreset(p.machine, ram, p.fastRamMiB, p.falconCpu, p.falconMhz, p.fpu);
         if (m != &p) { matchOk = false; std::printf("  %s reconnu comme %s\n", p.id, m ? m->id : "aucun"); }
         if (p.machine == MachineType::Falcon) monOk &= neost::presetFalconMonitorId(p.monitor) != nullptr;
         if (p.falconCpu != FalconCpu::Mc68030) falconOk &= p.machine == MachineType::Falcon && p.emuTosOnly;
@@ -678,7 +678,11 @@ static void testMachinePresets() {
     checkBool("moniteur nommé pour les Falcon", monOk, true);
     checkBool("68040 : Falcon seulement, EmuTOS seulement", falconOk, true);
     checkBool("Falcon030 de 14 Mo sans RAM rapide : réglage à la main",
-              neost::matchMachinePreset(MachineType::Falcon, 14u << 20, 0, FalconCpu::Mc68030, 16) == nullptr, true);
+              neost::matchMachinePreset(MachineType::Falcon, 14u << 20, 0, FalconCpu::Mc68030, 16, false) == nullptr, true);
+    checkBool("Falcon030 de 4 Mo avec FPU : réglage à la main (support vide à la livraison)",
+              neost::matchMachinePreset(MachineType::Falcon, 4u << 20, 0, FalconCpu::Mc68030, 16, true) == nullptr, true);
+    const auto* tt = neost::findMachinePreset("tt");
+    checkBool("TT030 : 68882 de série", tt && tt->fpu && std::string(tt->fpuModel) == "68882", true);
     checkBool("identifiant inconnu", neost::findMachinePreset("amiga") == nullptr, true);
 }
 

@@ -736,6 +736,7 @@ static std::string presetQuery(const neost::MachinePreset& p) {
     if (p.fastRamMiB > 0) q += "&ttram=" + std::to_string(p.fastRamMiB) + "m";
     if (const char* fm = neost::presetFalconMonitorId(p.monitor)) q += std::string("&monitor=") + fm;
     q += p.monitor == neost::PresetMonitor::Mono ? "&mono=1" : "&mono=0";
+    if (neost::presetHasFpuSocket(p)) q += p.fpu ? "&fpu=1" : "&fpu=0";
     if (p.machine == MachineType::Falcon && p.falconCpu != FalconCpu::Mc68030)
         q += std::string("&falconcpu=") + falconCpuName(p.falconCpu) + "&mhz=" + std::to_string(p.falconMhz);
     q += std::string("&profile=") + p.id;
@@ -1258,7 +1259,8 @@ EMSCRIPTEN_KEEPALIVE int neost_preset_current() {
     Machine& m = *g_machine;
     const MachineType t = m.machineType();
     const int fast = (t == MachineType::Tt || m.bus.falcon040()) ? int(m.bus.ttRam.size() >> 20) : 0;
-    const auto* cur = neost::matchMachinePreset(t, m.bus.ram.size(), fast, m.cpu.falconCpu(), m.cpu.falconCpuMhz());
+    const auto* cur = neost::matchMachinePreset(t, m.bus.ram.size(), fast, m.cpu.falconCpu(), m.cpu.falconCpuMhz(),
+                                                m.bus.fpu.present);
     std::size_t n = 0;
     const neost::MachinePreset* all = neost::machinePresets(n);
     return cur ? int(cur - all) : -1;
@@ -1434,6 +1436,16 @@ int main(int argc, char** argv) {
             const int mhz = std::strcmp(mhzBuf, "32") == 0 ? 32 : 16;
             if (machine.setFalconCpu(fc, mhz))
                 std::fprintf(stderr, "[web] Falcon030 processor: generic %s at %d MHz\n", falconCpuName(fc), mhz);
+        }
+    }
+    // Support de FPU du Mega STE et du Falcon030 (?fpu=1) : MC68881/68882 posée dans le
+    // support, comme fpu= du GUI. Le TT a la sienne, le 68040 l'a dans la puce.
+    {
+        const int fpuOn = EM_ASM_INT({ return new URLSearchParams(location.search).get('fpu') === '1' ? 1 : 0; });
+        if (fpuOn && (machTypeAdj == MachineType::MegaSte
+                      || (machTypeAdj == MachineType::Falcon && !machine.bus.falcon040()))) {
+            machine.bus.setFpuPresent(true);
+            std::fprintf(stderr, "[web] FPU socket populated\n");
         }
     }
     if (ttRamBytes && (machTypeAdj == MachineType::Tt || machine.bus.falcon040())

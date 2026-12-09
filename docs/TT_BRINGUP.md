@@ -1,6 +1,6 @@
 # Atari TT030
 
-Le profil TT expérimental amorce TOS 3.06 UK et DE jusqu’au bureau GEM
+Le profil TT amorce TOS 3.06 UK et DE jusqu’au bureau GEM
 sur moniteur VGA ou ECL. Le choix du modèle et de la mémoire est aussi disponible
 dans la configuration graphique, dans les options du cœur libretro, dans la page ROM
 du menu Android et dans la page web (§ [Frontends et paquets](#frontends-et-paquets)).

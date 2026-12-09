@@ -145,7 +145,7 @@ de FPU au cœur, ou céder la place à celui de POM68K : décision au TODO § 9.
 
 ## 7. Le 68040 générique du Falcon (2026-12-05)
 
-Le profil expérimental `--falcon-cpu 68040` ([guide](FALCON_BRINGUP.md#falcon-à-68040-générique-expérimental))
+Le profil Falcon 040 (`--falcon-cpu 68040`, 68040 générique) ([guide](FALCON_BRINGUP.md#falcon-à-68040-générique))
 remet en cause trois hypothèses « TT/Falcon = 68030 ». Ce qui a changé :
 
 | Hypothèse | Où | Traitement |

@@ -33,6 +33,11 @@ struct MachinePreset {
     int           fastRamMiB;  // TT-RAM du TT, RAM rapide du Falcon à 68040 ; 0 = aucune
     FalconCpu     falconCpu;   // Falcon seulement
     int           falconMhz;   // Falcon seulement : 16 ou 32
+    // Coprocesseur flottant tel que livré : support du Mega STE et du Falcon030 peuplé ou
+    // vide (fpu=), modèle de la FPU des 68030 (fpu_model=). Le TT a toujours la sienne,
+    // le 68040 l'a dans la puce : seul le modèle compte pour eux.
+    bool          fpu;
+    const char*   fpuModel;    // « 68882 » ou « 68881 »
     PresetMonitor monitor;
     bool          emuTosOnly;  // aucun TOS Atari ne démarre ce profil tel quel
     const char*   note;        // une ligne pour l'infobulle (anglais)
@@ -45,9 +50,13 @@ const MachinePreset* machinePresets(std::size_t& count);
 const MachinePreset* findMachinePreset(const std::string& id);
 
 // Profil qui décrit la machine courante, ou nullptr (réglage manuel). `fastRamMiB` est
-// la TT-RAM ou la RAM rapide du Falcon, `falconCpu` n'est lu que sur Falcon.
+// la TT-RAM ou la RAM rapide du Falcon, `falconCpu` n'est lu que sur Falcon, `socketFpu`
+// (support peuplé) sur le Mega STE et le Falcon030 seulement.
 const MachinePreset* matchMachinePreset(MachineType m, std::size_t ramBytes, int fastRamMiB,
-                                        FalconCpu falconCpu, int falconMhz);
+                                        FalconCpu falconCpu, int falconMhz, bool socketFpu);
+
+// Le modèle a-t-il un support de FPU à peupler (Mega STE, Falcon030 à 68030) ?
+bool presetHasFpuSocket(const MachinePreset& p);
 
 // Identifiant du moniteur pour falcon_monitor= et ?monitor= (« vga », « rgb », « tv »),
 // nullptr hors Falcon. Mono se règle par mono= (GUI) ou le bouton Screen (web).

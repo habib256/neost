@@ -1204,8 +1204,8 @@ async function main() {
       check(st[1].split('|').length === 9 && !/Custom/.test(st[1]), 'the model list holds the 9 models');
       check(logs.includes('generic 68040 at 32 MHz') && logs.includes('fast RAM: 64 MB')
             && logs.includes('machine: falcon | RAM: 14m'),
-            'Falcon030 + 68040: generic 68040 at 32 MHz, 14 MB + 64 MB fast RAM');
-      check(st[2] !== '' && /Falcon030 \+ 68040/.test(st[3]), 'list and badge name the Falcon030 + 68040');
+            'Falcon 040: generic 68040 at 32 MHz, 14 MB + 64 MB fast RAM');
+      check(st[2] !== '' && /Falcon 040/.test(st[3]), 'list and badge name the Falcon 040');
       check(st[4] === false && st[5] === '64m', 'fast RAM selector shown, at 64 MB');
       await cdp.ev(`(() => { session.leaving = true; const s = document.getElementById('profileSel');
         s.value = Array.from(s.options).find((o) => o.textContent === 'Atari 520 ST').value;

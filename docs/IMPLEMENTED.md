@@ -220,7 +220,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 
 - **Falcon030** (2026-11-28). Profil 68030, ST-RAM de 1, 4 ou 14 Mio, straps et contrôle de bus. Quatre balayages de lectures MMIO confrontés aux relevés matériels. NVRAM conservée dans la configuration de bureau, RTC et VIDEL. GPIP2 = IRQ de l'ACIA MIDI, blitter à 16 MHz selon le bit 2 de `$FF8007` (2026-12-04, [B]). TOS 4.02 et 4.04 atteignent le bureau GEM sans disque et réagissent à la souris. [Configuration et relevés](FALCON_BRINGUP.md)
   - Cycles de bus du 68030 (2026-12-04) : port de 16 bits, cycle asynchrone de 4 horloges en ST-RAM ([B] Service Guide § 2.1.4), ROM et E/S en 4 ([F]) ; BRA en 6 horloges et remise du cache de données dans la table de Moira ([B] MC68030 UM § 11.6.15, § 11.4), sauf aux queues nulles des tableaux fea et fiea (format complet de l'extension ; `#,(d16,An)`, `#.L,(An)`, `#.L,-(An)` derrière un immédiat, 2026-12-05, § 11.6.1-11.6.2) ; chaque opérande compte pour lui-même, MOVEM et CMPM compris (2026-12-05, § 7.2.3) ; la boucle de calibrage d'Entracte (EXA) passe, forgée dans `tools/run_bus030_bench.py`. [Modèle et banc](FALCON_BRINGUP.md#cycles-de-bus-du-68030)
-- **Falcon030 + 68040 générique, expérimental** (2026-12-05) : `--falcon-cpu 68040|68lc040`, `--falcon-cpu-mhz 16|32`, `falcon_cpu=` et `falcon_cpu_mhz=` de `neost.cfg` (GUI sans contrôle). Processeur nu, **pas une carte réelle** (ni Afterburner040 ni CT60) : 68040 de Moira (non cycle-exact), DSACK 32 bits et découpe vers le bus de 16 bits ([B] M68040UM § 7.2, durées [F]), espace de 32 bits avec RAM rapide en `$01000000` (`--tt-ram`) et image `$FFxxxxxx`, access error format `$7` reprise par relance, MMU 040, FPU intégrée (FSIN au vecteur 11), caches absents (cohérence parfaite, [F]), état v88. EmuTOS 512k démarre jusqu'au bureau (`_CPU` 40, `_FPU` `$00080000`, RAM rapide dans `ramtop` et `Mxalloc`, même jarre qu'Hatari `--cpulevel 4`) ; TOS 4.04 s'arrête sur son premier `PMOVE`. Juge : `tools/run_falcon040.py`. [Guide et limites](FALCON_BRINGUP.md#falcon-à-68040-générique-expérimental)
+- **Falcon030 + 68040 générique** (2026-12-05) : `--falcon-cpu 68040|68lc040`, `--falcon-cpu-mhz 16|32`, `falcon_cpu=` et `falcon_cpu_mhz=` de `neost.cfg` (GUI sans contrôle). Processeur nu, **pas une carte réelle** (ni Afterburner040 ni CT60) : 68040 de Moira (non cycle-exact), DSACK 32 bits et découpe vers le bus de 16 bits ([B] M68040UM § 7.2, durées [F]), espace de 32 bits avec RAM rapide en `$01000000` (`--tt-ram`) et image `$FFxxxxxx`, access error format `$7` reprise par relance, MMU 040, FPU intégrée (FSIN au vecteur 11), caches absents (cohérence parfaite, [F]), état v88. EmuTOS 512k démarre jusqu'au bureau (`_CPU` 40, `_FPU` `$00080000`, RAM rapide dans `ramtop` et `Mxalloc`, même jarre qu'Hatari `--cpulevel 4`) ; TOS 4.04 s'arrête sur son premier `PMOVE`. Juge : `tools/run_falcon040.py`. [Guide et limites](FALCON_BRINGUP.md#falcon-à-68040-générique)
 - **Falcon030, VIDEL** (2026-12-04) :
   - Puce par instance (`core/Videl.cpp`) sur toute la plage `$FF8200-$FF82FF` et la palette `$FF9800` : base et compteur vidéo lisible et inscriptible, `$FF820A`, LOF, LWD, palette ST 12 bits (octet répliqué, [B] MC68030 UM table 7-5), `$FF8260` qui recharge LWD et VMD, défilement fin `$FF8264/65`, SPSHIFT, HHT…HEE, VFT…VSS, VCO, VMD, HHC et VFC suivant le faisceau.
   - Image : 1, 2, 4, 8 plans, 16 bits RGB565 et overlay RGB555 + X ([B] Toolkit Video.1), palette ST ou Falcon selon le dernier registre écrit, banque de 16 couleurs (bordure à l'entrée 0, [D] Falcon_MiSTer), lignes doublées, entrelacé, bordures d'après HBE/HBB/HDB, VCO bit 8 et VBE/VBB/VDB (aucune en mono), moniteurs VGA, RGB, TV et mono (bit 5 d'overlay en true color, [B] Toolkit Hardware.12) ; synchro externe relue (`$FF820A` bit 0, SPSHIFT bits 5-6), horloge externe sans genlock = image noire. True color sur VGA : pixel de 2 horloges, 1 si VMD bit 3 ([D] Falcon_MiSTer, « 124 Beers Later »).
@@ -2688,8 +2688,8 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 ## Frontend & outillage
 
 - **Modèles en un clic** (2026-12-09, `core/MachinePresets`) : menu de la barre d'outils du GUI
-  et liste « Model » de la page web — 520 ST, 1040 ST, Mega ST4, 520 STE, 1040 STE, Mega STE 4,
-  TT030, Falcon030, Falcon030 + 68040 ; modèle, RAM, RAM rapide, processeur, moniteur et ROM
+  et liste « Model » de la page web — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE,
+  TT030, Falcon 030, Falcon 040 (68040 à 32 MHz) ; modèle, RAM, RAM rapide, processeur, moniteur et ROM
   d'origine, puis relance. Page web : `?profile=ID`, `?falconcpu=`, `?mhz=`.
 - **Résolution de démarrage du Falcon** (2026-12-09, page Screen) : modes réels du moniteur
   choisi ([C] EmuTOS `desk/deskrez.c` @ 05285e51), PAL et overscan sur RGB/TV, écrits dans la
@@ -2719,7 +2719,7 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
   `[lo, hi]` de taille quelconque, arrêt après une lecture, une écriture ou les deux, un test
   d'intervalle par accès ; mot ou long à cheval sur une borne compris, flux d'instructions exclu.
   Liste du débogueur et `neost-headless --watch LO-HI[:r|w|rw]`. → `DEV.md` § Carte de chaleur.
-- **TT030 et Falcon030 sur tous les frontends** (2026-12-04, profils expérimentaux) : EmuTOS
+- **TT030 et Falcon030 sur tous les frontends** (2026-12-04) : EmuTOS
   512 Ko (`etos512us`, `etos512fr`) embarqué dans les paquets de bureau, le paquet libretro
   (`firmware2` du `.info`), l'APK et le paquet web. Android : entrées TT030 et Falcon030 de la
   page ROM, réglages RAM, moniteur et sortie écoutée (`machine.cfg`). Web : `?machine=tt|falcon`,

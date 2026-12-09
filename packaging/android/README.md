@@ -21,7 +21,7 @@ commité** (`extern/SDL2`, comme Hatari) — `fetch_sdl.sh` le récupère.
 **État actuel** : la machine démarre sur EmuTOS, l'image et le son sont là, la souris
 se pilote au doigt, une manette physique tient le port joystick 1, et un **menu**
 permet de changer de disquette et de **ROM système** — donc de machine : ST, STE, et
-depuis le 2026-12-04 **TT030** et **Falcon030** (expérimentaux) —, de redémarrer et
+depuis le 2026-12-04 **TT030** et **Falcon030** —, de redémarrer et
 d'envoyer des touches. Pas encore de stick virtuel. Un clavier physique
 (Bluetooth, USB) est relayé au ST menu fermé : symbolique d'abord, selon le pays du TOS
 (`gui/StKeysSymbolic`, tables partagées avec le bureau), positionnel sinon. Clavier,

@@ -89,7 +89,7 @@ comportements implémentés depuis ; ils ont été supprimés (verdicts repris e
 | 14 | TOS et configuration | `Machine.cpp` | `tos.c` | — | 0 / 1 |
 | 15 | E/S : imprimante, pads, joysticks | `Machine.cpp`, `StePads.hpp` | `psg.c`, `printer.c` | élevée | 0 / 0 |
 | 16 | Extensions NeoST | `UltraSatan.cpp`, `Isp1160.cpp` | — | hors fidélité | — |
-| 17 | Falcon030 (socle, DSP56001, Crossbar) | `Bus.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` | `ioMemTabFalcon.c`, `falcon/*.c` | expérimental | 2 / 0 |
+| 17 | Falcon030 (socle, DSP56001, Crossbar) | `Bus.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` | `ioMemTabFalcon.c`, `falcon/*.c` | profil Falcon030 | 2 / 0 |
 
 Les décomptes suivent les rubriques « Écarts ouverts » ci-dessous ; un écart voulu n'est pas
 compté. Aucune divergence connue ne casse un boot EmuTOS (ST, STE, Mega STE) ni un boot
@@ -2326,7 +2326,7 @@ Inactives par défaut et sans effet sur les étalons (réseau OFF pendant
 
 ## 17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`
 
-Profil expérimental. Hatari se cite @ `a03cd7c3` (les fichiers Falcon y sont identiques à
+Profil Falcon030. Hatari se cite @ `a03cd7c3` (les fichiers Falcon y sont identiques à
 l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `TODO.md` § 10.
 
 ### Écarts voulus — socle, bus, FDC (ne pas réaligner)
@@ -2403,7 +2403,7 @@ l'épingle locale `36a8acf0`). Récit : `CHANGELOG.md`, 2026-12-04 ; ouvert : `T
 
 ### Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`
 
-Profil expérimental (`--falcon-cpu 68040`), comparé à `--cpulevel 4` ([guide](FALCON_BRINGUP.md#falcon-à-68040-générique-expérimental)).
+Profil Falcon 040 (`--falcon-cpu 68040`, 68040 générique), comparé à `--cpulevel 4` ([guide](FALCON_BRINGUP.md#falcon-à-68040-générique)).
 
 - **[F40-1] TOS 4.04 non patché** · voulu — Hatari réécrit TOS 4.0x en ROM pour le 68040
   (`TP_FIX_040`, `src/tos.c:268-458`, table `509-721`, condition `792-795` : code de
