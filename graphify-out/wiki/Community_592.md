@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
+- **AxisLabel** (9 connections) — `src/core/HeatMapView.hpp`
 - **focus** (1 connections) — `src/core/HeatMapView.hpp`
 - **moved** (1 connections) — `src/core/HeatMapView.hpp`
 - **row** (1 connections) — `src/core/HeatMapView.hpp`
@@ -14,7 +14,8 @@
 
 ## Relationships
 
-- [Community 82](Community_82.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
@@ -22,7 +23,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

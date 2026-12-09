@@ -1,50 +1,47 @@
 # Community 24
 
-> 67 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **write_prg()** (76 connections) — `tools/run_libretro.py`
 - **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
+- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
 - **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
-- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
 - **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
 - **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
 - **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
 - **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
 - **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
 - **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
 - **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
+- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
 - **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
-- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
 - **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
-- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
-- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
-- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
-- **case_fast_floppy_idle()** (4 connections) — `tools/run_libretro.py`
-- **case_midi_in()** (4 connections) — `tools/run_libretro.py`
-- **case_needs_ste()** (4 connections) — `tools/run_libretro.py`
-- *... and 42 more nodes in this community*
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **drvmap()** (4 connections) — `tools/run_libretro.py`
+- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
+- **alloc()** (2 connections) — `tools/run_libretro.py`
+- **fat()** (2 connections) — `tools/run_libretro.py`
+- **swap_pairs()** (2 connections) — `tools/run_libretro.py`
+- **copy_of()** (1 connections) — `tools/run_libretro.py`
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **disk_copy()** (1 connections) — `tools/run_libretro.py`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (57 shared connections)
-- [Community 628](Community_628.md) (14 shared connections)
-- [Community 233](Community_233.md) (7 shared connections)
-- [Community 140](Community_140.md) (6 shared connections)
-- [Community 46](Community_46.md) (6 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
+- [Community 646](Community_646.md) (29 shared connections)
+- [Community 628](Community_628.md) (13 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
+- [Community 69](Community_69.md) (3 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
 - [Community 101](Community_101.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 197 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 110 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

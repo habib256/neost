@@ -1,31 +1,35 @@
 # Community 609
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
-- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
-- **changed** (1 connections) — `src/io/Ncr5380.hpp`
-- **media** (1 connections) — `src/io/Ncr5380.hpp`
-- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
-- **size** (1 connections) — `src/io/Ncr5380.hpp`
-- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
+- **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
+- **parse()** (6 connections) — `src/util/JoyScript.hpp`
+- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
+- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
+- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
+- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
+- **string** (2 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

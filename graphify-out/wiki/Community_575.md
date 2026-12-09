@@ -1,29 +1,39 @@
 # Community 575
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
-- **act** (1 connections) — `src/libretro/InputMap.cpp`
-- **arg** (1 connections) — `src/libretro/InputMap.cpp`
-- **en** (1 connections) — `src/libretro/InputMap.cpp`
-- **fr** (1 connections) — `src/libretro/InputMap.cpp`
-- **value** (1 connections) — `src/libretro/InputMap.cpp`
+- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
+- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onTxEmpty()** (5 connections) — `src/io/Ikbd.cpp`
+- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
+- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 294](Community_294.md) (2 shared connections)
-- [Community 529](Community_529.md) (1 shared connections)
+- [Community 151](Community_151.md) (10 shared connections)
+- [Community 7](Community_7.md) (9 shared connections)
+- [Community 627](Community_627.md) (4 shared connections)
+- [Community 653](Community_653.md) (3 shared connections)
+- [Community 406](Community_406.md) (2 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (60%)
+- INFERRED: 16 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

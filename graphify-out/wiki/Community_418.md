@@ -1,37 +1,49 @@
 # Community 418
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Performance du cœur NeoST — profil, optimisations, recette de build** (8 connections) — `docs/PERFORMANCE.md`
-- **3. Les optimisations, et ce qu'elles paient** (6 connections) — `docs/PERFORMANCE.md`
-- **6. Ce qui reste sur la table** (4 connections) — `docs/PERFORMANCE.md`
-- **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
-- **5. La recette de build : PGO + LTO** (2 connections) — `docs/PERFORMANCE.md`
-- **1. Refaire le profil** (1 connections) — `docs/PERFORMANCE.md`
-- **3.3 `busFaultN` — sortie anticipée pour la RAM ordinaire** (1 connections) — `docs/PERFORMANCE.md`
-- **3.4 Shifter — deux tables au lieu de deux boucles** (1 connections) — `docs/PERFORMANCE.md`
-- **4. Résultat des optimisations de code** (1 connections) — `docs/PERFORMANCE.md`
-- **⚠ Le piège du PGO, qui coûte le gain sans rien dire** (1 connections) — `docs/PERFORMANCE.md`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
+- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **.activeLeft()** (3 connections) — `src/core/Shifter.hpp`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **App** (3 connections)
+- **GlScreen** (3 connections)
+- **App** (2 connections)
+- **string** (1 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 43](Community_43.md) (6 shared connections)
+- [Community 550](Community_550.md) (6 shared connections)
+- [Community 123](Community_123.md) (4 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 276](Community_276.md) (2 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 588](Community_588.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
+- `src/core/Shifter.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtUi.cpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 27 (59%)
+- INFERRED: 19 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

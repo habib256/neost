@@ -1,41 +1,43 @@
 # Community 350
 
-> 15 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.load()** (6 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.save()** (5 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.responseDue()** (3 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.status()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **vector** (2 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **k** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **Sector** (21 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 653](Community_653.md) (8 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
+- [Community 582](Community_582.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_cpu_serial_logic.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (66%)
-- INFERRED: 10 (34%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

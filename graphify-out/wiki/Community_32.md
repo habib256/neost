@@ -1,67 +1,61 @@
 # Community 32
 
-> 51 nodes
+> 63 nodes
 
 ## Key Concepts
 
-- **Dsp56001** (53 connections) — `src/io/Dsp56001.hpp`
-- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
+- **Dsp56001** (74 connections) — `src/io/Dsp56001.hpp`
 - **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
-- **dspView()** (16 connections) — `src/core/DebugReport.cpp`
-- **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
+- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
 - **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
-- **.breakHit()** (8 connections) — `src/io/Dsp56001.hpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.runState()** (7 connections) — `src/io/Dsp56001.hpp`
 - **Run** (6 connections) — `src/io/Dsp56001.hpp`
 - **Space** (6 connections) — `src/io/Dsp56001.hpp`
 - **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
 - **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
-- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.disassemble()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.hreq()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
-- **.dspCycleAt()** (5 connections) — `src/core/Machine.hpp`
-- **.ssiNetworkSlots()** (4 connections) — `src/io/Dsp56001.hpp`
-- **.setSndintLevel()** (4 connections) — `src/io/Mfp.hpp`
 - **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
 - **Machine** (4 connections)
-- **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.breakpoints()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.cycles()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
-- *... and 26 more nodes in this community*
+- **.runState()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
+- **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
+- **.clearBreakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.interruptVector()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.pc()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.reset()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.warnings()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.warnings()** (2 connections) — `src/io/Dsp56001.hpp`
+- **Dsp56001::runState()** (2 connections) — `src/io/Dsp56001.cpp`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (34 shared connections)
-- [Community 133](Community_133.md) (13 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 298](Community_298.md) (7 shared connections)
-- [Community 77](Community_77.md) (7 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
+- [Community 163](Community_163.md) (26 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
 - [Community 550](Community_550.md) (6 shared connections)
 - [Community 289](Community_289.md) (5 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 91](Community_91.md) (5 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
-- [Community 58](Community_58.md) (3 shared connections)
+- [Community 133](Community_133.md) (5 shared connections)
+- [Community 58](Community_58.md) (5 shared connections)
+- [Community 298](Community_298.md) (4 shared connections)
+- [Community 77](Community_77.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 701](Community_701.md) (2 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
 - `src/gui/ChipWindows.cpp`
 - `src/io/Dsp56001.cpp`
 - `src/io/Dsp56001.hpp`
-- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 118 (61%)
-- INFERRED: 77 (39%)
+- EXTRACTED: 121 (81%)
+- INFERRED: 28 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

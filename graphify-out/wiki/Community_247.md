@@ -1,58 +1,62 @@
 # Community 247
 
-> 18 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
-- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
-- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
-- **.serialize()** (13 connections) — `src/io/Scc.hpp`
-- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
-- **testSccBreakStatus()** (10 connections) — `tests/scc_break_status_logic.cpp`
-- **testSccEomReset()** (10 connections) — `tests/scc_eom_reset_logic.cpp`
-- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
-- **.irqActive()** (8 connections) — `src/io/Scc.hpp`
-- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
-- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
-- **main()** (2 connections) — `tests/scc_auto_echo_logic.cpp`
-- **main()** (2 connections) — `tests/scc_break_status_logic.cpp`
-- **main()** (2 connections) — `tests/scc_eom_reset_logic.cpp`
-- **main()** (2 connections) — `tests/scc_ext_status_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_parity_logic.cpp`
-- **Scheduler** (2 connections)
-- **StateArchive** (1 connections)
+- **Fpu.cpp** (36 connections) — `src/io/Fpu.cpp`
+- **.command()** (17 connections) — `src/io/Fpu.hpp`
+- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
+- **.encodeFmt()** (10 connections) — `src/io/Fpu.hpp`
+- **.decodeFmt()** (9 connections) — `src/io/Fpu.hpp`
+- **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
+- **.completeInput()** (8 connections) — `src/io/Fpu.hpp`
+- **.sfFold()** (8 connections) — `src/io/Fpu.hpp`
+- **.write8()** (8 connections) — `src/io/Fpu.hpp`
+- **.checkException()** (7 connections) — `src/io/Fpu.hpp`
+- **.read8()** (7 connections) — `src/io/Fpu.hpp`
+- **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
+- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.startMoveOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
+- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
+- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
+- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
+- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
+- **.condition()** (4 connections) — `src/io/Fpu.hpp`
+- **.fmtLen()** (4 connections) — `src/io/Fpu.hpp`
+- **get32()** (4 connections) — `src/io/Fpu.cpp`
+- **put32()** (4 connections) — `src/io/Fpu.cpp`
+- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
+- **.rdFpu()** (3 connections) — `src/core/Bus.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 402](Community_402.md) (18 shared connections)
-- [Community 18](Community_18.md) (15 shared connections)
-- [Community 504](Community_504.md) (12 shared connections)
-- [Community 653](Community_653.md) (12 shared connections)
-- [Community 460](Community_460.md) (10 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 389](Community_389.md) (2 shared connections)
-- [Community 562](Community_562.md) (2 shared connections)
-- [Community 354](Community_354.md) (2 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
+- [Community 319](Community_319.md) (32 shared connections)
+- [Community 579](Community_579.md) (4 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 551](Community_551.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 533](Community_533.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/scc_auto_echo_logic.cpp`
-- `tests/scc_break_status_logic.cpp`
-- `tests/scc_eom_reset_logic.cpp`
-- `tests/scc_ext_status_logic.cpp`
-- `tests/scc_rx_parity_logic.cpp`
-- `tests/scc_serial_logic.cpp`
-- `tests/selftest_scc.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/core/Bus.hpp`
+- `src/io/Fpu.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (34%)
-- INFERRED: 71 (66%)
+- EXTRACTED: 83 (63%)
+- INFERRED: 49 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

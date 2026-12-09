@@ -1,6 +1,6 @@
 # Community 381
 
-> 33 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -27,15 +27,16 @@
 - **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
 - **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
 - **.test_page_links_keep_http_only()** (2 connections) — `tools/check_fetch_disk.py`
-- **urllib_request** (2 connections)
 - **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
-- *... and 8 more nodes in this community*
+- **.setUpClass()** (1 connections) — `tools/check_fetch_disk.py`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (11 shared connections)
+- [Community 20](Community_20.md) (8 shared connections)
+- [Community 39](Community_39.md) (3 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (100%)
+- EXTRACTED: 67 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

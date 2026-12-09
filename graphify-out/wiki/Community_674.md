@@ -1,26 +1,28 @@
 # Community 674
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
-- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
-- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
+- **MapKey** (8 connections) — `src/core/HeatMapView.hpp`
+- **Clear** (1 connections) — `src/core/HeatMapView.hpp`
+- **GoTo** (1 connections) — `src/core/HeatMapView.hpp`
+- **None** (1 connections) — `src/core/HeatMapView.hpp`
+- **ZoomIn** (1 connections) — `src/core/HeatMapView.hpp`
+- **ZoomOut** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 608](Community_608.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

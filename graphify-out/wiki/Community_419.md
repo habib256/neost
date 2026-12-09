@@ -1,25 +1,24 @@
 # Community 419
 
-> 32 nodes
+> 33 nodes
 
 ## Key Concepts
 
 - **string** (29 connections)
+- **.initDrives()** (12 connections) — `src/io/GemdosHd.hpp`
 - **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
 - **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
 - **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
 - **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
 - **stat** (7 connections) — `src/libretro/libretro.h`
-- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
 - **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
 - **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.clearAllFileHandles()** (5 connections) — `src/io/GemdosHd.hpp`
 - **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
 - **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
 - **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
 - **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
 - **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
 - **closedir** (4 connections) — `src/libretro/libretro.h`
 - **opendir** (4 connections) — `src/libretro/libretro.h`
@@ -27,24 +26,25 @@
 - **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
 - **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
 - **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.clearAllInternalDTAs()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.initCurPaths()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
-- **clip_to_83()** (3 connections) — `src/io/GemdosHd.cpp`
-- *... and 7 more nodes in this community*
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 111](Community_111.md) (25 shared connections)
-- [Community 17](Community_17.md) (10 shared connections)
-- [Community 482](Community_482.md) (5 shared connections)
+- [Community 428](Community_428.md) (27 shared connections)
+- [Community 17](Community_17.md) (11 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
 - [Community 211](Community_211.md) (4 shared connections)
-- [Community 428](Community_428.md) (3 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
+- [Community 111](Community_111.md) (3 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
-- [Community 401](Community_401.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
+- [Community 482](Community_482.md) (2 shared connections)
+- [Community 533](Community_533.md) (2 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
+- [Community 401](Community_401.md) (1 shared connections)
 - [Community 509](Community_509.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 81 (70%)
-- INFERRED: 35 (30%)
+- EXTRACTED: 85 (70%)
+- INFERRED: 36 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

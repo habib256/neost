@@ -1,11 +1,11 @@
 # Community 80
 
-> 54 nodes
+> 63 nodes
 
 ## Key Concepts
 
 - **libretro_fuzz.py** (48 connections) — `tools/libretro_fuzz.py`
-- **Game** (11 connections) — `tools/libretro_frontend.py`
+- **sandbox()** (12 connections) — `tools/run_libretro.py`
 - **clear_inputs()** (11 connections) — `tools/libretro_fuzz.py`
 - **set_inputs()** (11 connections) — `tools/libretro_fuzz.py`
 - **scripted()** (10 connections) — `tools/libretro_fuzz.py`
@@ -14,37 +14,37 @@
 - **stage_disk()** (7 connections) — `tools/libretro_fuzz.py`
 - **stage_reload()** (7 connections) — `tools/libretro_fuzz.py`
 - **AvInfo** (6 connections) — `tools/libretro_frontend.py`
+- **child()** (6 connections) — `tools/libretro_fuzz.py`
 - **stage_osk()** (6 connections) — `tools/libretro_fuzz.py`
 - **stage_tails()** (6 connections) — `tools/libretro_fuzz.py`
 - **state_core()** (6 connections) — `tools/libretro_fuzz.py`
 - **state_report()** (6 connections) — `tools/libretro_fuzz.py`
+- **run_case()** (6 connections) — `tools/run_libretro.py`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
 - **digest()** (5 connections) — `tools/libretro_fuzz.py`
+- **main()** (5 connections) — `tools/libretro_fuzz.py`
 - **same_state()** (5 connections) — `tools/libretro_fuzz.py`
 - **stage_chaos()** (5 connections) — `tools/libretro_fuzz.py`
+- **asan_env()** (5 connections) — `tools/run_libretro.py`
+- **asan_python()** (5 connections) — `tools/run_libretro.py`
 - **first_diff()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_cheats()** (4 connections) — `tools/libretro_fuzz.py`
-- **stage_content()** (4 connections) — `tools/libretro_fuzz.py`
-- **stage_profiles()** (4 connections) — `tools/libretro_fuzz.py`
-- **fresh()** (4 connections) — `tools/libretro_fuzz.py`
-- **stage_states()** (4 connections) — `tools/libretro_fuzz.py`
-- **tail()** (4 connections) — `tools/libretro_fuzz.py`
-- **case_playlist_edit()** (4 connections) — `tools/run_libretro.py`
-- *... and 29 more nodes in this community*
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (11 shared connections)
-- [Community 69](Community_69.md) (7 shared connections)
-- [Community 36](Community_36.md) (3 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 646](Community_646.md) (14 shared connections)
+- [Community 69](Community_69.md) (8 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 628](Community_628.md) (3 shared connections)
 - [Community 303](Community_303.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 628](Community_628.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 704](Community_704.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 139 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 159 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---
