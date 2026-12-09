@@ -197,5 +197,6 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-12-05 | MC68030 : remise du cache de données selon le tableau fiea (`Moira::fieaImm`, posé par ADDI/SUBI/ANDI/ORI/EORI/CMPI, BTST/BCHG/BCLR/BSET `#`, MULS.L/MULU.L, DIVS.L/DIVU.L, CMP2 ; refusée pour les formes fiea à queue 0, [B] UM § 11.6.2) ; images des étages de la trame $B lues par `mmu.peek` (sans entrée d'ATC, bit U ni cycle de bus) |
 | 2026-12-09 | MC68040 : écriture fautive (ATC) gardée dans le cadre au lieu d'avorter l'instruction : l'instruction se termine, le défaut est pris après avec le PC de la suivante, WB3 puis WB2 (`PendingWrites040`, `armPendingWrites040`/`deliverPendingWrites040`) ; au 3ᵉ défaut, relance comme avant. Sans état sauvegardé |
 | 2026-12-09 | MMU (68030 et 68040) : accès non aligné à cheval sur deux blocs de 256 octets traduit bloc par bloc (`crossesBlock`, `translateCrossing` dans `readBus`/`writeBus`) ; 68040 : défaut sur la seconde page avec FA = début de l'accès et SSW MA. Cycles octet par octet [F] |
+| 2026-12-09 | MMU : `writeBus` pose `*ci` sur ces deux chemins (OU des deux pages dans `translateCrossing`, vrai pour une écriture gardée du 68040) ; il restait indéfini et `writeDataCache` le lisait (UBSan, TT030) |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.
