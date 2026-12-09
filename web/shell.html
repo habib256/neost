@@ -586,7 +586,22 @@
         machine: 'st', mem: '1m', rom: '/roms/etos192fr.img', hint: 'Press Space to start the scrolling.' },
       { id: 'whatif', title: 'what.if.game — Sync (4-pixel Shifter scroll)', file: '/disks/whatifgame.st',
         machine: 'st', mem: '4m', rom: '/roms/etos192fr.img',
-        hint: 'Press Space once the Fuji bounces smoothly.' }
+        hint: 'Press Space once the Fuji bounces smoothly.' },
+      // Falcon030 (2026-12-10, disks/etalons/falcon/README.txt) : l'archive d'origine,
+      // servie à côté de la page (wasm/demos/), devient C: au lancement et le bureau
+      // d'EmuTOS 512 Ko démarre le programme ; moniteur RGB. Validées à l'œil par l'auteur.
+      { id: 'sono', title: 'Sonolumineszenz — Avena (Falcon030)', hd: 'demos/sono1_2.zip',
+        boot: 'C:\\SL1_2.PRG', machine: 'falcon', mem: '4m', monitor: 'rgb',
+        rom: '/roms/etos512us.img', hint: 'Press Space on the title screen.' },
+      { id: 'lockup', title: 'Lockup — Mystic Bytes (Falcon030)', hd: 'demos/lockup_v13.zip',
+        boot: 'C:\\DEMO.TOS', machine: 'falcon', mem: '14m', monitor: 'rgb',
+        rom: '/roms/etos512us.img' },
+      { id: 'beams', title: 'Beams — tSCc (Falcon030)', hd: 'demos/beams_v01.zip',
+        boot: 'C:\\BEAMS.PRG', machine: 'falcon', mem: '4m', monitor: 'rgb',
+        rom: '/roms/etos512us.img' },
+      { id: 'electric', title: 'Electric Night — Dune (Falcon030)', hd: 'demos/electric.zip',
+        boot: 'C:\\ELECTRIC.PRG', machine: 'falcon', mem: '4m', monitor: 'rgb',
+        rom: '/roms/etos512us.img' }
     ];
     function findDemo(id) {
       for (var i = 0; i < DEMOS.length; i++) if (DEMOS[i].id === id) return DEMOS[i];
@@ -595,17 +610,20 @@
     function demoUrl(d) {
       var p = new URLSearchParams(location.search);
       p.set('machine', d.machine); p.set('mem', d.mem); p.set('demo', d.id);
+      if (d.monitor) p.set('monitor', d.monitor); else p.delete('monitor');
       return '?' + p.toString();
     }
     // La démo demandée ne vaut que dans SA configuration : une URL retouchée à la main
     // (autre machine ou RAM) est ramenée à la bonne avant que le module ne démarre.
     var demo = findDemo(urlParams.get('demo'));
     var demoArgs = null;
-    if (demo && (machineParam !== demo.machine || memParam !== demo.mem)) {
+    if (demo && (machineParam !== demo.machine || memParam !== demo.mem ||
+                 (demo.monitor && urlParams.get('monitor') !== demo.monitor))) {
       location.replace(demoUrl(demo));
       demo = null;
     } else if (demo) {
-      demoArgs = [demo.rom, demo.file];
+      // Démo sur disque dur (Falcon) : la disquette par défaut en A:, C: monté à « prêt ».
+      demoArgs = [demo.rom, demo.file || '/disks/diskA.st'];
     }
     var isSteFamily = (machineParam === 'ste' || machineParam === 'megaste');
 
@@ -1567,7 +1585,8 @@
         var d = findDemo(sel.value);
         if (!d) { info.textContent = ''; return; }
         info.textContent = 'Atari ' + (MACHINE_LABELS[d.machine] || d.machine) + ' · ' +
-          (MEM_LABELS[d.mem] || d.mem) + ' · EmuTOS 50 Hz' + (d.hint ? ' — ' + d.hint : '');
+          (MEM_LABELS[d.mem] || d.mem) + (d.monitor ? ' · ' + d.monitor.toUpperCase() + ' · EmuTOS'
+                                                   : ' · EmuTOS 50 Hz') + (d.hint ? ' — ' + d.hint : '');
       }
       sel.addEventListener('change', function () { describe(); focusScreen(); });
       describe();
@@ -1946,6 +1965,8 @@
     // &boot=C:\DEVPAC\DEVPAC.PRG — outils en C:, travail en D:, programme lancé.
     function hdFromUrl() {
       var url = urlParams.get('hd'), boot = urlParams.get('boot');
+      // Démo sur disque dur (table DEMOS, champs hd et boot) : même chemin qu'un lien de cours.
+      if (demo && demo.hd && !url) { url = demo.hd; boot = demo.boot; }
       if (urlParams.get('mono') === '1' && !monoOn) document.getElementById('btnMono').click();
       if (boot !== null) document.getElementById('hdAuto').value = boot;
       if (!url) { if (boot !== null) hdSetAutostart(); return Promise.resolve(); }

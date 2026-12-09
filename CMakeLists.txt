@@ -904,6 +904,21 @@ if(EMSCRIPTEN)
             "SHELL:--preload-file ${CMAKE_BINARY_DIR}/webdemos/${demo_dst}@/disks/${demo_dst}")
     endforeach()
 
+    # Démos Falcon030 (2026-12-10, disks/etalons/falcon/README.txt) : archives .zip
+    # ORIGINALES servies à côté de la page (wasm/demos/, publié tel quel par le job Pages)
+    # et NON embarquées dans index.data : 18 Mo qui doubleraient le premier chargement.
+    # La page les télécharge au lancement de la démo et en fait le lecteur C:
+    # (web/shell.html, table DEMOS, champ hd).
+    set(NEOST_WEB_FALCON_DEMOS sono1_2.zip Lockup_v13.zip BEAMS_V01.ZIP ELECTRIC.ZIP)
+    foreach(z IN LISTS NEOST_WEB_FALCON_DEMOS)
+        set(z_src "${CMAKE_SOURCE_DIR}/disks/etalons/falcon/${z}")
+        if(NOT EXISTS "${z_src}")
+            message(FATAL_ERROR "WASM : démo Falcon absente : ${z_src}")
+        endif()
+        string(TOLOWER "${z}" z_dst)
+        configure_file("${z_src}" "${CMAKE_SOURCE_DIR}/wasm/demos/${z_dst}" COPYONLY)
+    endforeach()
+
     # Build local : en plus, les fichiers à la RACINE de roms/ et de disks/ que les
     # menus listent (web/shell.html, populateSelect : FS.readdir NON récursif, mêmes
     # extensions). Jusqu'au 2026-11-25 on embarquait roms/ et disks/ EN ENTIER :
