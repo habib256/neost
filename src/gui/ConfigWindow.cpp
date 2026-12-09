@@ -168,6 +168,10 @@ static void pickMachineForRom(ConfigUi& ui) {
 
 void drawConfigWindow(App& A, ConfigUi& ui) {
     ImGui::SetNextWindowSize(ImVec2(560, 520), ImGuiCond_FirstUseEver);
+    // Une entrée « Page... » des menus doit MONTRER la page : ancrée en onglet derrière
+    // une autre fenêtre (Floppies par défaut), la fenêtre restait cachée et le clic
+    // semblait sans effet. Le focus sélectionne l'onglet dans son groupe.
+    if (A.cfgFocusReq) { ImGui::SetNextWindowFocus(); A.cfgFocusReq = false; }
     if (!ImGui::Begin(ICON_FA_COG " Configuration", &A.showCfg)) { ImGui::End(); return; }
 
     const Config& cfg = *ui.cfg;

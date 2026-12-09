@@ -331,6 +331,7 @@ struct App {
     bool showCfg = true;                   // fenêtre Configuration
     bool showFloppy = true;                // fenêtre indépendante des disquettes
     int  cfgPage = 0;                      // page courante de la fenêtre Configuration
+    bool cfgFocusReq = false;              // amener Configuration au premier plan (onglet ancré caché)
     bool profilesDirty = false;            // un profil vient d'être écrit/supprimé → relire le dossier
     std::vector<std::string> dropped;      // chemins glissés-déposés, consommés dans la boucle
 

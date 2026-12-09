@@ -727,7 +727,7 @@ static void drawMenuBar(App& A, Frame& F) {
     if (ImGui::BeginMainMenuBar()) {
         menuH = ImGui::GetWindowSize().y;
         auto settings = [&](const char* label, int page) {
-            if (ImGui::MenuItem(label)) { A.showCfg = true; A.cfgPage = page; }
+            if (ImGui::MenuItem(label)) { A.showCfg = true; A.cfgPage = page; A.cfgFocusReq = true; }
         };
         if (ImGui::BeginMenu("File")) {
             ImGui::MenuItem(ICON_FA_SAVE " Floppy disks...", nullptr, &A.showFloppy);
@@ -955,7 +955,7 @@ static void drawToolbar(App& A, Frame& F) {
                                           : button(ICON_FA_DESKTOP, "Machine settings");
     if (showModel && ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
         ImGui::SetTooltip("Machine settings");
-    if (machineClicked) { A.showCfg = true; A.cfgPage = kCfgMachine; }
+    if (machineClicked) { A.showCfg = true; A.cfgPage = kCfgMachine; A.cfgFocusReq = true; }
     ImGui::SameLine();
     panel(ICON_FA_COMPACT_DISC, "Floppies", A.showFloppy);
     if (showModel) {
@@ -1061,7 +1061,7 @@ static void drawStatusBar(App& A, Frame& F) {
                                   page < 0 ? "Floppies" : "the configuration");
                 if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
                     if (page < 0) A.showFloppy = true;
-                    else { A.showCfg = true; A.cfgPage = page; }
+                    else { A.showCfg = true; A.cfgPage = page; A.cfgFocusReq = true; }
                 }
             }
         };
