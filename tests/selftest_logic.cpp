@@ -246,6 +246,7 @@ int testTtDmaSoundClock(); // son DMA du TT cadencé par le quartz maître
 int testTtCiin(); // CIIN du 68030 : E/S jamais servies par le cache
 int testTtCback(); // CBACK du 68030 : rafale de remplissage depuis la TT-RAM seule
 int testBus030Cycles(); // cycles de bus du 68030 : port de 16 bits du Falcon, créneau de la ST-RAM du TT
+int testFalconBlitterCpu030(); // blits HOG enchaînés par le 68030 : le CPU attend la fin du blit au premier cycle de bus
 int testTtScsiDmac(); // DMAC SCSI : b et z effacés à la lecture, DMA coupé
 int testTtRingIndicator(); // RI du port Modem 2 sur GPIP3 du MFP2
 int testTtFpuModel(); // coprocesseur du TT : MC68882 ou MC68881 (tests/tt_fpu_model_logic.cpp)
@@ -7043,6 +7044,7 @@ int main() {
     if (const int failures = testTtCiin()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtCback()) g_fail += failures; else ++g_ok;
     if (const int failures = testBus030Cycles()) g_fail += failures; else ++g_ok;
+    if (const int failures = testFalconBlitterCpu030()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiDmac()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtRingIndicator()) g_fail += failures; else ++g_ok;
     if (const int failures = testTtScsiTarget()) g_fail += failures; else ++g_ok;

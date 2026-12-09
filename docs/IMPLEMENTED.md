@@ -2044,6 +2044,11 @@ fidèles à Hatari, pas des bugs.
   stop the blitter » d'Hatari. Limites documentées : découpe à la frontière de mot
   (±3 accès). Étalons
   byte-identiques (bureau EmuTOS STE dessiné au blitter).
+- **Blitter du Falcon et cycles du 68030** (2026-12-09) : chaque cycle physique du 68030
+  (port hôte du DSP et 68040 de la carte compris) passe par l'arbitrage comme un accès du
+  68000 ; le recouvrement CPU/blitter ne couvre que des instructions servies par les caches
+  ([B] MC68030 UM § 7.7 ; § 7.5.3, dit de HALT, étendu au bus cédé [F]) et le partage non-hog compte les accès du 68030 ([F]).
+  Beams : [cas tranché](CASE_STUDIES.md).
 - **Blitter — cycles d'arbitration + bug « 63 accès »** (port `Blitter_BusArbitration`
   + `Blitter_HOG_CPU_mem_access_before`, blitter.c:69-79, 395-421 et 1574-1593) : prendre le bus
   coûte **4 cycles (8 sur Mega STE**, avec flush du cache externe — déjà fait), le
