@@ -548,6 +548,16 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 - **Paquets Linux sans MIDI ALSA ?** · P2 ⭘ — ni l'image bionic (`Dockerfile.bionic`) ni bookworm
   (`build_in_bookworm_arm64.sh`) n'installent `libasound2-dev` : les AppImage partent sans doute sans MIDI
   hôte. La CI compile ALSA depuis le 2026-11-12 (job GUI) ; ajouter le paquet aux images et vérifier.
+- **AppImage : métadonnées AppStream** · P2 ⭘ — livrer `usr/share/metainfo/*.metainfo.xml` dans
+  l'AppImage : le catalogue [appimage.github.io/NeoST](https://appimage.github.io/NeoST/) y prend
+  description, capture d'écran choisie (la sienne vient d'un test automatique) et lien de don éventuel.
+- **AppImage : mise à jour par AppImageUpdate** · P3 ⭘ — inscrire l'information de mise à jour
+  (`gh-releases-zsync|habib256|neost|latest|NeoST-*-x86_64.AppImage.zsync`) et publier le `.zsync`
+  avec chaque release (`appimagetool -u`), conseil du même catalogue.
+- **AppImage autonome, sans la glibc de l'hôte** · P3 ⭘ — aujourd'hui glibc ≥ 2.27 (image bionic).
+  Le catalogue conseille d'embarquer la glibc et son chargeur, ou le runtime statique actuel ; ⚠ ce
+  runtime static-pie est refusé par AppImageLauncher, d'où l'épingle de l'ancien
+  (`packaging/linux/make_appimage.sh`) : trancher avant de changer.
 - **Borne Raspberry Pi « bare metal » : NeoST sur Circle** · P3 ⏸ A12 + cœur — remplacer Hatari par
   `neost_core` dans le cadre de BMAtariST : sa frontière matérielle tient dans `src/host.h` (image RGB565,
   son 16 bits, touches USB, souris, manettes), Hatari s'y branche par `src/port/`. À lever : `EmuFiber`
