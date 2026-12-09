@@ -129,7 +129,10 @@ Registres du COMBEL :
   16 MHz ([B] Developer Hardware Release Notes du 29 avril 1992), soit 2,5 cycles du
   Scheduler (2 puis 3) ; bit à 0 : quatre cycles comme sur STE ([F]). L’arbitrage garde
   ses valeurs de 8 MHz ([F]). Bit 3 (« Blitter Flag » selon un commentaire de Hatari) :
-  aucune source primaire, non modélisé.
+  aucune source primaire, non modélisé. Pendant un blit, le 68030 continue sur ses caches
+  et attend au premier cycle de bus ([B] MC68030 UM § 7.7 ; § 7.5.3 le dit de HALT,
+  étendu au bus cédé [F] ; `Cpu68k.cpp`
+  `bus030Cycle`) ; une tranche non-hog rend la main après 64 cycles du 68030 ([F]).
 - `$FF8006` porte M1:M0 dans les bits 7-6 : mono, RGB, VGA ou TV ([B] Toolkit v1.1
   Hardware.14-15). Les bits 0-3 sont les ponts U46 du schéma rév. L f. 6, que le § 2.1.9
   appelle DIP « U56 » ([B]) ; leur sens vient du § 2.1.9, leur polarité et la valeur `$x6`

@@ -1613,6 +1613,15 @@ devient interne à l'instruction).
 - **Adresse source relue en plein mot** · voulu [D-RTL] · basse · 2026-11-04 — elle avance
   avec la lecture ([D] `stBlitter.sv` `bltCounters @ a00deb5b`). Hatari l'avance en fin de mot.
 - **Accès mot vers le MFP** — § 7.
+- **Falcon : le 68030 recouvre un blit par ses caches** · voulu [B]/[F] · moyenne · 2026-12-09 —
+  chaque cycle physique du 68030 passe par l'arbitrage (`Cpu68k.cpp` `bus030Cycle`,
+  `blitterAccessBegin/End`) : pendant un blit, les instructions servies par les caches
+  avancent sans horloge, le premier cycle de bus attend la fin du blit ([B] MC68030 UM 3e éd.
+  § 7.7 ; [B] § 7.5.3 le dit de HALT, étendu au bus cédé [F]). Hatari `36a8acf0` réserve le recouvrement au 68000 exact
+  (`BLITTER_RUN_CE`, `blitter.c:261`) ; pour le 68030 il lance le blit à la fin de
+  l'instruction et le CPU en paie toute la durée (`blitter.c:1537`), et la tranche non-hog
+  reprend après 64 × 4 cycles (`blitter.c:1013`) quand NeoST compte 64 cycles du 68030 ([F]).
+  Avant ce lot, le crédit n'était jamais rendu sur le 68030 (Beams, `docs/CASE_STUDIES.md`).
 
 ### Refermés
 

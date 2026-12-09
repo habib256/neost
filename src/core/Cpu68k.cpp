@@ -858,7 +858,10 @@ public:
         // Un octet prolonge l'opérande précédent s'il suit l'octet précédent sans que
         // l'horloge ait bougé : entre deux instructions, Moira compte toujours la table.
         const bool more = a == g_cur->dspNextAddr && getClock() == g_cur->dspStamp;
-        const_cast<NeostMoira*>(this)->sync(kDspHostBusCycle * bytes - (more ? 0 : 2));
+        auto* self = const_cast<NeostMoira*>(this);
+        self->blitterAccessBegin();          // cycle sur le bus, vu du blitter : cf. bus030Cycle
+        self->sync(kDspHostBusCycle * bytes - (more ? 0 : 2));
+        self->blitterAccessEnd();
     }
     void dspHostDone(moira::u32 a, int bytes) const {
         g_cur->dspNextAddr = a + moira::u32(bytes);
@@ -1015,8 +1018,44 @@ public:
             return 4;
         }
     }
+    // Blitter du Falcon : chaque cycle physique du processeur est un accès au bus, vu par
+    //   l'arbitrage comme ceux du 68000 (crochets willAccessBus/didAccessBus, que Moira
+    //   n'émet que pour le 68000). Sans eux, sur le 68030, le crédit de recouvrement d'un
+    //   blit (blitterOverlap, port de Blitter_Check_Simultaneous_CPU, [D] Hatari
+    //   blitter.c:1711 @ 36a8acf0, « until we reach a bus access ») n'était jamais remis à
+    //   zéro par un accès : après chaque blit HOG, l'horloge du 68030 restait figée pendant
+    //   toute la durée du blit, accès d'E/S compris. Le blit suivant, daté à +6 cycles de
+    //   cette horloge figée, ne partait qu'après que le CPU eut réécrit ses registres
+    //   (source, destination, X, Y) pour les lignes suivantes : Beams (tSCc 2005), scène
+    //   verte du tunnel, cf. docs/CASE_STUDIES.md.
+    // [B] MC68030 UM, 3e éd. (1990), extern/datasheets/MC68030_UM_3ed_1990.pdf (sha256
+    //   ec2a2e6c…), § 7.7 : le bus n'a qu'un maître à la fois, le processeur cède le bus
+    //   à la fin de son cycle en cours ; § 7.5.3 : HALT ne touche que les cycles externes,
+    //   un programme servi par le cache d'instructions, sans écriture ni lecture manquant
+    //   le cache de données, continue de s'exécuter. [F] Le manuel le dit de HALT ; NeoST
+    //   l'étend au bus cédé au blitter (même partage entre cycles externes et caches).
+    //   D'où le modèle : le crédit couvre les instructions servies par les caches (aucun
+    //   appel ici), il tombe au premier cycle physique, qui attend la fin du blit. Tranché
+    //   par : une boucle en cache chronométrée pendant un blit HOG sur un Falcon.
+    //   [D] Hatari @ 36a8acf0 réserve ce
+    //   recouvrement au 68000 en mode exact (BLITTER_RUN_CE, blitter.c:261) ; pour le 68030
+    //   il lance le blit à la fin de l'instruction et le CPU en paie toute la durée
+    //   (blitter.c:1537). NeoST garde le recouvrement par les caches (ci-dessus). Dans les
+    //   deux modèles, le premier accès au bus du CPU suit la fin du blit, ce qui suffit à
+    //   Beams ; seule la part recouverte diffère, et elle reste [F].
+    // [F] Le partage non-hog compte ces cycles comme ceux du 68000 (64 accès du CPU par
+    //   tranche, noteCpuBusAccess) : le blitter du COMBEL n'a pas de document propre ;
+    //   avant, aucun cycle du 68030 n'était compté et une tranche non-hog ne reprenait
+    //   qu'à une réécriture de BUSY. [D] Hatari blitter.c:1013 @ 36a8acf0, hors 68000 CE :
+    //   reprise après 64 × 4 cycles. Tranché par : un blit non-hog chronométré sur un Falcon.
     void bus030Cycle(moira::u32 a, int bytes, bool write) const {
         if (g_cur->card040) { card040Cycle(a, bytes); return; }
+        auto* self = const_cast<NeostMoira*>(this);
+        self->blitterAccessBegin();
+        bus030Wait(a, bytes, write);
+        self->blitterAccessEnd();
+    }
+    void bus030Wait(moira::u32 a, int bytes, bool write) const {
         CpuState& s = *g_cur;
         const bool fetch = !write && instrStreamRead();
         const uint8_t kind = write ? 2 : fetch ? 3 : 1;
@@ -1063,7 +1102,10 @@ public:
         const int perHalf = g_cur->falcon040Mul == 4 ? 8 : 4;
         const int extra = perHalf * halves - 2;
         NEOST_F("cpu.card040.motherboard_cycle");
-        if (extra > 0) const_cast<NeostMoira*>(this)->sync(extra);
+        auto* self = const_cast<NeostMoira*>(this);
+        self->blitterAccessBegin();          // cycle sur le bus du Falcon, cf. bus030Cycle
+        if (extra > 0) self->sync(extra);
+        self->blitterAccessEnd();
     }
     moira::u32 read32Card040(moira::u32 addr) const {
         if (g_cur->bus->busFaultN(addr, 4, false) && faultOrHalt(addr, false, false, 4)) return 0;
@@ -1466,12 +1508,25 @@ public:
     // Arbitrage blitter sous-instruction, port des hooks before/after et
     // do_cycles d'Hatari. Les autres sources restent dispatchées par blocs.
     // Le verrou TAS mémoire couvre readOp→writeOp ; le préfetch est libre.
-    void willAccessBus(moira::u32 addr, bool write, unsigned size) override {
+    // Moira n'appelle ces crochets que pour le 68000 (MoiraDataflow_cpp.h, `if constexpr
+    // (C == Core::C68000)`). Sur le Falcon, bus030Cycle et dspHostCycles appellent les deux
+    // moitiés communes ci-dessous pour chaque cycle physique du 68030 (cf. bus030Cycle).
+    void blitterAccessBegin() {
         g_cur->blitterOverlap = 0;        // le prochain accès exige réellement le bus
         g_cur->blitterBusAccess = true;
         g_cur->blitterStartedInAccess = false;
         g_cur->blitterAccessCounted = false;
         if (g_cur->bus->blitterWinEnd >= 0) noteBlitterPreStart();
+    }
+    void blitterAccessEnd() {
+        g_cur->blitterBusAccess = false;
+        if (g_cur->bus->blitterCountCpu && !g_cur->blitterStartedInAccess)
+            g_cur->bus->blitter->noteCpuBusAccess(g_cur->sched
+                ? g_cur->sched->liveNow() : busOfClock(getClock()));
+        g_cur->blitterStartedInAccess = false;
+    }
+    void willAccessBus(moira::u32 addr, bool write, unsigned size) override {
+        blitterAccessBegin();
         g_cur->megaSteAccessHit = false;
         if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) {
             // Hatari choisit hit/miss AVANT les cycles de l'accès. Une prise de
@@ -1488,13 +1543,7 @@ public:
             alignRamBus(addr);
         }
     }
-    void didAccessBus() override {
-        g_cur->blitterBusAccess = false;
-        if (g_cur->bus->blitterCountCpu && !g_cur->blitterStartedInAccess)
-            g_cur->bus->blitter->noteCpuBusAccess(g_cur->sched
-                ? g_cur->sched->liveNow() : busOfClock(getClock()));
-        g_cur->blitterStartedInAccess = false;
-    }
+    void didAccessBus() override { blitterAccessEnd(); }
     void setBusLock(bool locked) override { g_cur->blitterRmw = locked; }
     void runBlitter() {
         const moira::i64 before = getClock();

@@ -568,6 +568,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/tt_dmasound_clock_logic.cpp
     tests/tt_ciin_logic.cpp
     tests/bus030_logic.cpp
+    tests/falcon_blitter_cpu030_logic.cpp
     tests/tt_scsi_dmac_logic.cpp
     tests/tt_ring_indicator_logic.cpp
     tests/tt_scsi_target_logic.cpp

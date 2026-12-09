@@ -63,6 +63,31 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-09 — Falcon030 : blitter et 68030, Beams passe le tunnel vert
+
+- **Défaut** : Beams (tSCc 2005) tournait une minute, puis la scène suivante, un tunnel
+  vert rempli ligne à ligne par des blits HOG, sortait en lignes brouillées et la démo
+  mourait (TOS 4.04 et EmuTOS 512 Ko). Hatari `36a8acf0` y enchaîne le tunnel.
+- **Cause** : le crédit de recouvrement CPU/blitter (`blitterOverlap`, port du 68000 CE
+  d’Hatari, [D] `blitter.c:1711 @ 36a8acf0`) ne tombe qu’au premier accès au bus, signalé
+  par les crochets `willAccessBus`/`didAccessBus` de Moira, émis pour le 68000 seul. Sur
+  le 68030, l’horloge restait figée toute la durée d’un blit, écritures d’E/S comprises :
+  le blit suivant, daté à +6 cycles, partait après que le CPU eut réécrit source,
+  destination et compteurs pour les lignes suivantes (blits de 2 à 13 lignes).
+- **Correctif** (`Cpu68k.cpp`) : chaque cycle physique du 68030, du port hôte du DSP et du
+  68040 de la carte appelle les deux moitiés des crochets : le premier accès au bus suit la
+  fin du blit ([B] MC68030 UM 3e éd. § 7.7, un maître à la fois). Les instructions servies
+  par les caches continuent pendant le blit ([B] § 7.5.3 le dit de HALT ; étendu au bus
+  cédé, [F]). Le partage
+  non-hog du Falcon compte désormais les accès du 68030 ([F], le COMBEL n’a pas de
+  document ; avant, une tranche ne reprenait qu’à une réécriture de BUSY).
+- **Preuve** : avant, 89 452 écritures de registres sur un blit en attente en 70 trames ;
+  après, Y = 1 sur les 159 496 blits de 400 trames, puis tunnel, faisceaux, « the pyramids
+  of ibm » et visage jusqu’à la trame 10 200. Empreintes du tunnel et des faisceaux
+  ajoutées au cas `beams` de `run_falcon_demos.py` ; garde `neost-selftest`
+  `testFalconBlitterCpu030` (quatre blits enchaînés par la boucle de Beams).
+  [Cas tranché](docs/CASE_STUDIES.md)
+
 ## 2026-12-09 — VBL du Falcon au VBB, format d’état v91
 
 - Signalé dans le GUI : le titre de Sonolumineszenz 1.2 défilait par saccades et Electric

@@ -324,8 +324,12 @@ TITLES = {
     "obnox":    dict(machine="falcon", rom="tos404.img", dir="falcon/obnox/obnox", prg="OBNOXI.PRG",
                      launch_vbls=10,
                      frames={3600: "06a2faefa2a29677", 4800: "1b7875cc28f41fb6", 6000: "3c948e9f0da0e472"}),
+    # Beams, trames 6000 et 7200 (2026-12-09) : tunnel vert rempli par des blits HOG d'une
+    # ligne, puis la scène des faisceaux ; avant le correctif de l'arbitrage du 68030
+    # (Cpu68k.cpp bus030Cycle), lignes brouillées puis démo morte.
     "beams":    dict(machine="falcon", rom="tos404.img", dir="tt/beams_v01/beams", prg="BEAMS.PRG",
-                     frames={3000: "c91874e5e03b5d67", 4200: "4496c9ffefe9f635"}),
+                     frames={3000: "c91874e5e03b5d67", 4200: "4496c9ffefe9f635",
+                             6000: "4af99c829b9433a8", 7200: "4726ab8d19bfc43f"}),
     "yepyha":   dict(machine="falcon", rom="tos404.img", dir="falcon/yepyha/YEPYHA", prg="YEPYHA.TOS",
                      frames={3000: "2c8d73743a3e76c4", 4800: "ad833a6ca570f2c7"}),
     # Trame 4200 relevée le 2026-12-05 après l'AJAX à 8,000 MHz (Fdc.cpp) : même scène, l'objet
