@@ -442,6 +442,16 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
 
 ### Écarts voulus — ne pas réaligner
 
+- **Écritures palette du blitter sur la 1ʳᵉ ligne d'un blit HOG lancé après un MULU** · voulu [A] ·
+  basse · 2026-12-10 — `BLT_STE2` de Cyprian, rangée 5 : le blit part hors de la grille de 4 cycles,
+  après un MULU de 62 cycles. NeoST montre ses écritures dès cette ligne (y=73, x≥265) ; Hatari
+  `36a8acf0` y laisse le bleu posé par le CPU jusqu'à la fin de la ligne (139 px), puis rend les
+  lignes suivantes du même blit comme NeoST. [A] photo du STE réel de Cyprian
+  (`BLT_STE2_HW.JPG` de `BLIT_TST.zip`, sha256 `d3f631d0…`) : à droite de la ligne, l'écart
+  bleu−rouge vaut 33, comme le motif de la rangée 4 (30), contre 100 sur le tracé bleu à gauche.
+  La cause côté Hatari n'est pas cherchée. Garde : `tools/run_cyprian_blitter.py`
+  (`docs/CASE_STUDIES.md` « Tests BLiTTER de Cyprian »).
+
 - **Closure : ligne stabilisée en haute résolution seule** · voulu [D-RTL]/[F] · basse · 2026-12-05 —
   `hi@0 · 50 Hz@8 · lo@16` (STE) ou `hi@4 · 50 Hz@12 · lo@20` (WS2) sur une ligne à retrait gauche :
   NeoST la reconnaît par la seule fenêtre de cycles (`VideoGlue::updateGlueRes`, `HI_STAB`) ;
@@ -570,6 +580,13 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
 
 ### Refermés
 
+- **Dates des écritures palette du blitter** · moyenne · 2026-12-10 — `recordColorWrite` datait
+  l'écriture du blitter au début de son accès, celle du CPU au milieu ; `applyShifterBusAlignment`
+  en faisait une attente propagée, +4 cycles par alternance (`BLiT_H6a4f` : 18 870 px d'Hatari,
+  barres rouges 60 px à droite de la photo du STE réel). Milieu d'accès pour les deux, et accès du
+  blitter hors grille de 4 cycles daté au créneau suivant sans propagation : cinq tests de
+  Cyprian à 0 px d'Hatari, `BLT_STE2` à 139 px (écart voulu ci-dessus). [A] photos de Cyprian ;
+  [D] `cycles.c:173,182 @ 36a8acf0`.
 - **[WS] Hybride WS1/WS3** · moyenne · 2026-07-08 — tranché WS3 complet (≙
   `VIDEO_TIMING_DEFAULT = WS3`, `video.c:624`) : positions GLUE +1 (`glue::kWsInc`,
   `VideoGlue.hpp:91`), IRQ HBL à cpl (512/508/224), VBL 64. Ancres de rendu, compteur et
