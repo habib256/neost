@@ -1,4 +1,4 @@
-# Falcon030 expérimental
+# Falcon030
 
 Les ROM Atari TOS 4.02 et 4.04 démarrent jusqu’au bureau GEM sans disque
 sur le 68030 de Moira. La configuration disponible comprend 1, 4 ou 14 Mio de ST-RAM, un
@@ -40,7 +40,7 @@ L’image de référence mesure 726 × 400. Le pixel invité `(x,y)` correspond 
 diffèrent : 43 pixels à gauche et aucun à droite chez Hatari, 8 et 8 dans NeoST
 ([VD2] de `HATARI_DIVERGENCES.md`) ; `run_falcon_boot.py` ne hache que la zone active.
 
-### Critères de clôture du profil expérimental
+### Critères de clôture du premier jalon
 
 Le palier complet vérifie la RAM déclarée par TOS dans `phystop`, les pixels
 des quatre menus à la trame 3000, puis la présence de « Desktop Info... »
@@ -1111,7 +1111,7 @@ Essai d’un pilote réel (2026-12-04, médias freeware d’atarimania) : le paq
 `Fopen` et `Fread` de `R:\WITNESS.TXT` rendent le fichier témoin à l’octet. Aucun
 pilote ATAPI libre pour l’IDE du Falcon n’a été trouvé : ExtenDOS est commercial.
 
-## Falcon à 68040, générique, expérimental
+## Falcon à 68040 générique
 
 **Ce n'est pas une carte réelle.** `--falcon-cpu 68040` (ou `68lc040`) remplace le 68030 par un
 68040 nu, avec un espace d'adresses de 32 bits et de la RAM rapide en `$01000000`, à la manière

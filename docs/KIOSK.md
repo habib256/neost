@@ -35,7 +35,7 @@ ROM, la disquette ou le modèle de machine.
 ## TT030 et Falcon030
 
 La borne démarre la machine de `neost.cfg` : `machine=tt` ou `machine=falcon` en font une
-borne TT ou Falcon (profils expérimentaux), avec les clés du bureau (`mem=`,
+borne TT ou Falcon, avec les clés du bureau (`mem=`,
 `falcon_monitor=`, `falcon_output=`, `tt_output=`, `mono=`, `ide=`, `scsi=`). Le TOS libre
 de ces profils est l'EmuTOS 512 Ko, livré dans tous les paquets :
 

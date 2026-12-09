@@ -43,7 +43,8 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 ## 2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon
 
 - **Menu des modèles** (barre d'outils du GUI, sous *File*, et page web) : 520 ST,
-  1040 ST, Mega ST4, 520 STE, 1040 STE, Mega STE 4, TT030, Falcon030, Falcon030 + 68040.
+  1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE, TT030, Falcon 030, Falcon 040 (68040 à 32 MHz).
+  Le bouton porte le nom court ; le menu ouvert ajoute la configuration de chaque modèle.
   Un choix pose le modèle, la ST-RAM, la RAM rapide, le processeur du Falcon et le
   moniteur livré, prend la ROM d'origine du modèle dans `roms/` (EmuTOS de sa taille ou
   TOS Atari qui le démarre ; EmuTOS 512 Ko seul pour le 68040), puis reconstruit et
@@ -55,8 +56,20 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   overscan sur RGB/TV. Le mot Vsetmode va dans la NVRAM, comme *Set Video*, puis reset.
   Vérifié dans le GUI piloté : 640 × 480 en 256 couleurs (VGA), 768 × 480 en 256 couleurs
   PAL overscan (RGB).
-- **TT030 et Falcon030 sans la mention « experimental »** dans le GUI, la page web,
-  l'APK et le headless, à la demande de l'auteur.
+- **Coprocesseurs tels que livrés** : 68882 de série sur le TT030 ([B] Field Service
+  Manual rév. B § 2.2.2), FPU dans le 68040 du Falcon 040, support vide sur le Mega STE
+  ([E]) et le Falcon030 ([B] Service Guide C303062-001 § 1.0-1.1), aucune FPU sur les ST
+  et STE ; DSP56001 de série sur le Falcon. Le menu les affiche ; un Falcon030 dont le
+  support est peuplé n'est plus reconnu comme le modèle d'usine. Page web : `?fpu=1`.
+- **TT030 et Falcon030 ne sont plus expérimentaux** (décision de l'auteur) : mention
+  retirée du GUI, de la page web, de l'APK, du headless et de la doc ; ils peuvent figurer
+  dans le README et les notes de version.
+- **README réécrit** pour le visiteur : essai dans le navigateur, paquets, compilation en
+  trois commandes, une table par famille de machines, ce que livrent les paquets 0.7.2
+  et ce que seules les sources actuelles contiennent.
+- La rangée « Presets » de la fenêtre Configuration cède la place au menu des modèles.
+- TODO : cinq chantiers proposés en tête, et l'item « Kit de mesure pour les possesseurs
+  de TT, Falcon et Mega STE ».
 - Bancs : `check_web_jspi.mjs --only profiles` (liste tirée du cœur, `?profile=falcon040`
   démarré avec 64 Mo de RAM rapide, choix du 520 ST) ; selftest de la table.
 
@@ -498,7 +511,7 @@ couleur sur une JX-80 à travers le BIOS d’EmuTOS.
 
 `--falcon-cpu 68040|68lc040` (et `falcon_cpu=` de `neost.cfg`) pose un 68040 nu à la place du
 68030, comme `--cpulevel 4` d'Hatari. **Ni Afterburner040 ni CT60** : aucun registre, aucune ROM,
-aucun minutage de carte réelle ([guide](docs/FALCON_BRINGUP.md#falcon-à-68040-générique-expérimental)).
+aucun minutage de carte réelle ([guide](docs/FALCON_BRINGUP.md#falcon-à-68040-générique)).
 
 - **Processeur et bus** : 68040 ou 68LC040 de Moira, horloge fixe de 16 MHz (32 sur demande) ;
   DSACK 32 bits partout ([B] M68040UM/AD Rév. 1 § 7.2 p. 7-3), la « carte » découpe vers le bus

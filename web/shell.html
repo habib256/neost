@@ -446,7 +446,7 @@
       <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
       <li><b>Your floppies live in this page only</b>: what the ST writes to them (saved games…) is lost when the page is closed or reloaded. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
       <li><b>Hard disk (GEMDOS)</b>: <b>Folder as C:…</b> and <b>Folder as D:…</b> copy a folder of your computer into the page and show it to the ST as a hard disk — tools on C:, your work on D:, for example. <b>Empty D:</b> gives a blank D:. <b>Start at boot</b> names a program the desktop launches at each boot (<code>C:\DEVPAC\DEVPAC.PRG</code>). Each change reboots the ST. Nothing is uploaded, and <b>the files live in this page only</b>: <b>⤓ Download C:/D: (.zip)</b> saves them, with what the ST wrote, before you close or reload it; <b>Load .zip…</b> brings such an archive back next time. A teacher can also give a link that sets everything up: <code>index.html?machine=st&amp;mem=1m&amp;mono=1&amp;hd=course.zip&amp;boot=C:\DEVPAC\DEVPAC.PRG</code> loads <code>course.zip</code> (served next to the page, with <code>C/</code> and <code>D/</code> folders) and starts the program. Pages that embed NeoST can do the same from JavaScript (README, "GEMDOS drives for pages embedding NeoST").</li>
-      <li><b>Model</b>: the Atari as it was sold — 520 ST, 1040 ST, Mega ST4, 520 STE, 1040 STE, Mega STE 4, TT030, Falcon030, and a Falcon030 with a generic 68040 at 32 MHz and 64 MB of fast RAM. Each model sets the machine, the RAM, the processor and the monitor it came with, and reloads the page (<code>?profile=falcon040</code> in a link does the same). The selectors after it fine-tune the machine.</li>
+      <li><b>Model</b>: the Atari as it was sold — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE, TT030, Falcon 030, and Falcon 040: a Falcon030 with a generic 68040 at 32 MHz and 64 MB of fast RAM. Each model sets the machine, the RAM, the processor and the monitor it came with, and reloads the page (<code>?profile=falcon040</code> in a link does the same). The selectors after it fine-tune the machine.</li>
       <li><b>Machine &amp; RAM</b>: fixed when the machine is built → changing them reloads the page (URL parameters <code>?machine=</code> and <code>?mem=</code>, shareable). The TT030 and the Falcon030 start on EmuTOS 512 KB, and the Falcon030 has a monitor choice (<code>?monitor=vga|rgb|tv</code>; monochrome is the Screen button). You are asked first when a floppy of yours is in use.</li>
       <li><b>Sound</b>: browsers require a user gesture — the first click or key press anywhere on the page unlocks audio (YM2149 + STE DMA + drive noises).</li>
     </ul>
@@ -685,7 +685,7 @@
 
     // « Prêt » est déclenché par le cœur C à sa première trame (cf. main_web.cpp,
     // EM_ASM appelant neostOnReady) : garantit que le runtime tourne vraiment.
-    // Menu des modèles (520 ST … Falcon030 + 68040) : la table vient du cœur
+    // Menu des modèles (520 ST … Falcon 040) : la table vient du cœur
     // (core/MachinePresets.hpp, exports neost_preset_* de main_web.cpp), la même que la
     // barre d'outils du GUI. Un choix recharge la page avec les paramètres explicites du
     // modèle (machine, mem, ttram, monitor, mono, falconcpu, mhz, profile).
@@ -715,7 +715,7 @@
         if (!confirmReload('model')) { sel.value = cur < 0 ? '' : String(cur); focusScreen(); return; }
         var q = new URLSearchParams(Module.ccall('neost_preset_query', 'string', ['number'], [parseInt(sel.value, 10)]));
         var p = new URLSearchParams(location.search);
-        ['demo', 'machine', 'mem', 'ttram', 'monitor', 'mono', 'falconcpu', 'mhz', 'profile']
+        ['demo', 'machine', 'mem', 'ttram', 'monitor', 'mono', 'falconcpu', 'mhz', 'fpu', 'profile']
           .forEach(function (k) { p.delete(k); });
         q.forEach(function (v, k) { p.set(k, v); });
         location.search = p.toString();
@@ -1179,7 +1179,7 @@
     (function () {
       var sel = document.getElementById('ttRamSel');
       var cur = (urlParams.get('ttram') || '0').toLowerCase();
-      // TT-RAM du TT, ou RAM rapide du Falcon à 68040 (modèle « Falcon030 + 68040 »).
+      // TT-RAM du TT, ou RAM rapide du Falcon à 68040 (modèle « Falcon 040 »).
       sel.hidden = !(machineParam === 'tt' ||
                      (machineParam === 'falcon' && /040/.test(urlParams.get('falconcpu') || '')));
       // Même grammaire que neost.cfg (parseTtRamMiB) : une taille hors liste valide garde

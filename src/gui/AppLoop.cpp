@@ -946,37 +946,45 @@ static void drawToolbar(App& A, Frame& F) {
     };
 
     const char* model = machineLabel(machine.machineType());
-    const std::string modelLabel = std::string(ICON_FA_DESKTOP "  ") + model;
     const float pitch = buttonWidth + gap;
     const float transportWidth = 10 * pitch - gap;
-    // Menu des modèles : largeur fixe, celle du plus long libellé (core/MachinePresets.hpp)
-    // plus la flèche ; la barre ne bouge pas d'un modèle à l'autre.
+    // Menu des modèles (core/MachinePresets.hpp) : le bouton porte le nom court, à la
+    // largeur du plus long (la barre ne bouge pas d'un modèle à l'autre) ; le menu ouvert,
+    // plus large, donne le nom et la configuration de chaque modèle sur deux colonnes.
     std::size_t presetCount = 0;
     const neost::MachinePreset* presets = neost::machinePresets(presetCount);
-    float modelWidth = ImGui::CalcTextSize(modelLabel.c_str()).x;
-    for (std::size_t i = 0; i < presetCount; ++i)
-        modelWidth = std::max(modelWidth,
-                              ImGui::CalcTextSize((std::string(ICON_FA_DESKTOP "  ") + presets[i].label).c_str()).x);
-    modelWidth += h + style.FramePadding.x * 2;
+    float nameW = 0.0f, noteW = 0.0f;
+    for (std::size_t i = 0; i < presetCount; ++i) {
+        nameW = std::max(nameW, ImGui::CalcTextSize(presets[i].label).x);
+        noteW = std::max(noteW, ImGui::CalcTextSize(presets[i].note).x);
+    }
+    const float iconW = ImGui::CalcTextSize(ICON_FA_DESKTOP "  ").x;
+    const float modelWidth = iconW + std::max(nameW, ImGui::CalcTextSize(model).x)
+                           + h + style.FramePadding.x * 2;
     const bool showModel = width >= pad * 2 + modelWidth + 4 * pitch + transportWidth + 2 * gap;
 
-    // À gauche, le modèle (menu des machines vendues, core/MachinePresets.hpp) et les
-    // périphériques les plus utilisés. Choisir un modèle reconstruit la machine et la
-    // relance ; la dernière entrée ouvre la page Machine pour un réglage fin.
+    // À gauche, le modèle et les périphériques les plus utilisés. Choisir un modèle
+    // reconstruit la machine et la relance ; la dernière entrée ouvre la page Machine.
     const MachineType mt = machine.machineType();
     const int fastMiB = (mt == MachineType::Tt || machine.bus.falcon040()) ? int(machine.bus.ttRam.size() >> 20) : 0;
     const neost::MachinePreset* curPreset = neost::matchMachinePreset(
-        mt, machine.bus.ram.size(), fastMiB, machine.cpu.falconCpu(), machine.cpu.falconCpuMhz());
+        mt, machine.bus.ram.size(), fastMiB, machine.cpu.falconCpu(), machine.cpu.falconCpuMhz(),
+        machine.bus.fpu.present);
     const std::string presetLabel = std::string(ICON_FA_DESKTOP "  ")
                                   + (curPreset ? curPreset->label : model);
     bool machineClicked = false;
+    const float colGap = style.ItemSpacing.x * 4;
+    ImGui::SetNextWindowSizeConstraints(ImVec2(nameW + colGap + noteW + style.WindowPadding.x * 2, 0.0f),
+                                        ImVec2(FLT_MAX, FLT_MAX));
     ImGui::SetNextItemWidth(showModel ? modelWidth : buttonWidth);
     if (ImGui::BeginCombo("##machinePreset", presetLabel.c_str(),
                           ImGuiComboFlags_HeightLarge | (showModel ? 0 : ImGuiComboFlags_NoPreview))) {
-        ImGui::TextDisabled("Atari model (rebuilds and restarts the machine)");
+        ImGui::TextDisabled("Atari model - picking one restarts the machine");
+        ImGui::Separator();
         for (std::size_t i = 0; i < presetCount; ++i) {
             if (ImGui::Selectable(presets[i].label, &presets[i] == curPreset)) F.reqMachinePreset = int(i);
-            if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip)) ImGui::SetTooltip("%s", presets[i].note);
+            ImGui::SameLine(nameW + colGap);
+            ImGui::TextDisabled("%s", presets[i].note);
         }
         ImGui::Separator();
         if (ImGui::Selectable(ICON_FA_COG "  Machine settings...")) machineClicked = true;
@@ -3079,7 +3087,8 @@ static void applyRequests(App& A, Frame& F) {
                 cfg.ttRamMiB = p.fastRamMiB;
                 cfg.falconCpu = falconCpuName(p.falconCpu);
                 cfg.falconCpuMhz = p.falconMhz;
-                cfg.fpu = false;                       // supports vides à la livraison
+                cfg.fpu = p.fpu;                       // support de FPU tel que livré
+                cfg.fpuModel = p.fpuModel;
                 cfg.mono = p.monitor == neost::PresetMonitor::Mono;
                 if (const char* fm = neost::presetFalconMonitorId(p.monitor)) cfg.falconMonitor = fm;
                 cfg.rom = rom;

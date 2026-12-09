@@ -212,7 +212,7 @@ NEOST_EXTRA_ARGS=               # ex. --kiosk-monitor 1
 
 Après modification : `sudo systemctl restart neost-kiosk@pi`.
 
-**Borne TT030 ou Falcon030** (profils expérimentaux) : `NEOST_ROM=roms/etos512fr.img` (ou
+**Borne TT030 ou Falcon030** : `NEOST_ROM=roms/etos512fr.img` (ou
 `etos512us.img`, ou un TOS 3.06 / 4.04 personnel) et `machine=tt` ou `machine=falcon` dans
 `/opt/neost/neost.cfg`, avec `mem=4m` (TT : 2m, 4m, 10m ; Falcon : 1m, 4m, 14m). Les clés et
 le menu sont ceux de [docs/KIOSK.md](../../docs/KIOSK.md#tt030-et-falcon030). ⚠ Jamais

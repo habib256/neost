@@ -2,14 +2,25 @@
 
 (c) 2026 VERHILLE Arnaud. **Ce qui reste à faire — uniquement l'OUVERT.**
 
-## Priorité actuelle — Atari TT030
+## Prochains chantiers — cinq propositions *(proposé)*
 
-Le jalon Falcon expérimental est clos. **La priorité est de qualifier le TT030
-sur les points qui distinguent encore la carte réelle du profil émulé.**
-Le palier complet garde les bureaux UK et DE de TOS 3.06, le monochrome ECL,
-la TT-RAM, le SCSI et la reprise. Les extensions Falcon restent au § 10.
+Le TT030 et le Falcon030 ne sont plus expérimentaux depuis le 2026-12-09. La feuille de route
+du TT (§ 1) attend toute entière des mesures sur le fer : ces cinq chantiers avancent sans
+elles, ou servent à les obtenir. **À choisir par l'auteur** ; les items cités gardent leur
+place dans leur section.
 
-## 1. Feuille de route du TT030
+| # | Chantier | Pourquoi maintenant | Premier pas | Items |
+| --- | --- | --- | --- | --- |
+| 1 | **Cache à écriture différée du 68040** | [A] juillet 2026 (debian-68k, CT60) : ataboot sans `cpusha` ne démarre plus Linux sur un vrai 040/060, et passe dans NeoST, dont les caches sont toujours cohérents (`Cpu68k.cpp:382`). Le Falcon 040 est désormais un modèle du menu. | Modéliser le cache de données 040 en copy-back, en accord avec Dirk (Moira amont ou patch consigné dans `docs/CPU_SWAP_GATE.md`). Juge prêt : l'ataboot Debian brut doit échouer, le corrigé passer. | Falcon à 68040 générique : restes |
+| 2 | **Démos du Falcon comme juges** | Les démos DSP sont ce qu'on lance en premier sur un Falcon ; Hatari y est faible. Elles tranchent le DSP, le Crossbar et le VIDEL d'un coup. | Faire passer le corpus restant dans `run_falcon_demos`, puis les DSP en charge (`.LOD`, flux, HF0-HF3). | Démos Falcon et TT : titres restants du corpus · DSP56001 et Crossbar |
+| 3 | **Systèmes réels sur le Falcon 040** | FreeMiNT `816d5f70` démarre sur le Falcon 040 jusqu'à TeraDesk (essai GUI et headless du 2026-12-09) ; `040sp.prg` s'y installe. Gain rapide : un juge de plus et le FPSP040 essayé. | Cas `mint-falcon040` dans `tools/run_os_judges.py` (noyau `mint040`, instantané à jour), puis le NetUSBee sous MiNT. | Systèmes réels sur TT et Falcon : restes · NetUSBee : validation MiNT et matériel |
+| 4 | **Kit de mesure pour les possesseurs** | Le code compte 23 affirmations [A] pour 403 [F] ; tout le § 1 et l'IACK du MFP attendent un vrai TT, Falcon ou Mega STE. | Réunir cartouches de mesure et protocoles en une image disque avec un rapport à renvoyer. | Kit de mesure pour les possesseurs de TT, Falcon et Mega STE |
+| 5 | **Horloge vidéo externe du Falcon** | Matériel d'époque (BlowUP030, adaptateur 3-in-1) qui ouvre 800 × 600 à 1024 × 768 ; le menu de résolution du 2026-12-09 en est la suite logique. | Extension « oscillateur externe » sur la broche 15, puis la pénurie de bande passante du VIDEL. | Horloge vidéo externe : adaptateur 3-in-1 et BlowUP030 |
+
+Reste ouvert en P1 hors de ces cinq : **Le module dans un vrai RetroArch : Pi, Android,
+Windows, Linux** (§ 7), qui attend des appareils.
+
+## 1. Feuille de route du TT030 — mesures sur le fer
 
 | Priorité et état | Chantier | Critère de clôture |
 | --- | --- | --- |
@@ -76,7 +87,7 @@ Les comparaisons avec Hatari indiquent la révision et les options
 | Fidélité ST, STE et Mega STE | Puces au § 3, logithèque au § 4, bancs et étalons au § 5 |
 | Extensions et livraison | Réseau et périphériques au § 6, paquets et validation libretro au § 7 |
 | Dette d’architecture | § 8 |
-| Suites du Falcon expérimental et travaux communs avec le TT | § 10 |
+| Suites du Falcon et travaux communs avec le TT | § 10 |
 
 ---
 
@@ -297,6 +308,7 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   par la fiche, CLKOUT/ALARM sans câblage sourcé. Tranché par : le schéma Mega ST/STE, ou une relecture de
   `$FFFC3D/3F` sur le fer.
 - **Matrice DD/HD × cache** · P3 ⭘ — balayage systématique si un titre l'exige.
+- **Carte SFP004 du Mega ST** · P3 ⭘ — le Mega ST n'a pas de support de FPU : Atari vendait la carte SFP004 (MC68881) pour son bus d'extension interne. [E] Forum AtariAge t=192508 ; [B] à lire : manuel *Atari 68881 Co-Processor SFP004* (1988, archive.org « Atari_68881_Co-Processor_SFP004_1988 »). Le modèle de la FPU en périphérique existe déjà pour le support du Mega STE (`src/io/Fpu.hpp`, registres CIR en `$FFFA40-$FFFA5F`, que la glue SFP004 de la MiNTLib vise aussi) : reste à confirmer l'adresse et le décodage de la carte d'après son manuel, à ouvrir `Bus::claimsFpu` au Mega ST, puis à proposer la carte dans la page Machine (le profil « Mega ST » reste sans FPU, comme livré).
 
 ### 3.8 TOS, GEMDOS, cartouche
 
@@ -377,6 +389,7 @@ le cœur. → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
   bride BLANK du ST (diodes CR1-CR3, transcription KiCad du schéma C070231). Les notes de Steven
   Tattersall ne contiennent aucune mesure. Un relevé entre en `hardware` s'il nomme machine et
   protocole.
+- **Kit de mesure pour les possesseurs de TT, Falcon et Mega STE** · P2 ⭘ *(proposé)* — réunir les cartouches de mesure du TT ([guide](docs/TT_BRINGUP.md#relever-les-alias-sur-une-carte-2--2-mio)) et le [protocole de l'IACK](docs/MFP_IACK_MEASUREMENT.md) en une image disque à lancer sur la machine, qui écrit un rapport (machine, révision, relevés) à renvoyer. Chaque relevé reçu monte des items du § 1 et du § 3 au grade A. Communication publique : constats et mode d'emploi, sans promesse.
 - **Documents primaires manquants** · P2 ⏸ source — HD6301 rapatrié le 2026-11-10 (Hitachi, *HD6301/HD6303 Series Handbook*, 1989) ; restent les schémas GLUE/MMU ST et Mega STE,
   schéma du Shifter ST. chzsoft.de consulté le 2026-11-10 : seul le GSTMCU du STE y est.
 - **Pièces jointes des fils decap d'atari-forum** · P2 ⏸ utilisateur — l'auteur doit **s'inscrire
@@ -847,7 +860,7 @@ partagent leurs sources. La chaîne MFP→IPL de NeoST ajoute ses propres délai
 
 ---
 
-## 10. Suites du Falcon expérimental et travaux communs
+## 10. Suites du Falcon et travaux communs
 
 Le [guide Falcon](docs/FALCON_BRINGUP.md) fixe les configurations et les contrôles
 du profil utilisable. Les extensions ci-dessous viennent après la feuille de route TT.
@@ -861,12 +874,12 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - SSI ([guide](docs/FALCON_BRINGUP.md#dsp56001-dans-la-machine)) : relever SC0/SRD/STD sur un Falcon pour trancher [F] la date de prise en compte de RE en handshake DMA → DSP (`dsp.ssi_re_cleared_mid_word`), RE posé en cours de mot (`dsp.ssi_re_set_mid_word`, nécessaire à Chaos A.D.), le mode à la demande sous la synchro de la matrice (`dsp.ssi_on_demand_no_data`) et les accès intercalés pendant l'effacement de ROE/TUE (`dsp.ssi_clear_sequence_interrupted`).
   - horloge interne du SSI : mesurer [F] la phase du premier mot, le comportement de SCKD = 1 sous la matrice branchée (`dsp.ssi_clock_contention`) et la réception asynchrone (`dsp.ssi_internal_rx_async`). Aucun titre du corpus ne pose SCKD et le connecteur DSP reste à éprouver avec un appareil.
   - confirmer sur Falcon réel le premier créneau gauche de Hmmm et Lockup ; rejouer Willie's Adventure, à l'origine de la rustine Hatari de 2009, quand le média sera disponible.
-- **Falcon à 68040 générique : restes** · P3 ◐ — le profil démarre EmuTOS 512k et passe son banc ([guide](docs/FALCON_BRINGUP.md#falcon-à-68040-générique-expérimental), `run_falcon040.py`). Restent :
+- **Falcon à 68040 générique : restes** · P3 ◐ — le profil démarre EmuTOS 512k et passe son banc ([guide](docs/FALCON_BRINGUP.md#falcon-à-68040-générique), `run_falcon040.py`). Restent :
   - caches du 68040 absents (cohérence parfaite, [F]) : un défaut de CPUSH avant DMA ou de CINV après du code modifié ne se voit pas ; tranché par un cache 040 émulé (Moira amont ou patch). Test de régression prêt : l'ataboot Debian NON corrigé (sans `cpusha bc`, `linux/src/ataboot/patch_ataboot.py`) devra alors échouer à démarrer Linux sur `falcon040`, le corrigé passer ;
   - durées de la « carte » ([F], sonde `cpu.card040.motherboard_cycle`) et 68040 non cycle-exact (table du 68020) ;
   - trame d'access error : bits CT/CP/CU jamais posés, continuation MOVEM (bit CM) non modélisée (un 3ᵉ défaut d'écriture relance l'instruction), erreur de bus physique sur une écriture encore relancée, format `$4` de la F-line du 68LC040, vecteur 55 absent. Le PC d'une faute d'écriture (instruction suivante) et l'accès à cheval sur deux pages (bit MA) sont faits depuis le 2026-12-09 (`extern/moira/NEOST_VENDOR.md`) ;
   - FPSP040 : aucun programme AUTO fourni (pas d'assembleur 68k au dépôt) ; essayer le `040sp.prg` de FreeMiNT ;
-  - ajouter les vues du 68040 au débogueur (registres MMU et ATC), les réglages CPU et fréquence à la page Machine du GUI, puis exposer le profil dans libretro, sur le web et sur Android ;
+  - ajouter les vues du 68040 au débogueur (registres MMU et ATC), les réglages CPU et fréquence à la page Machine du GUI, puis exposer le profil dans libretro et sur Android (la barre d'outils et la page web le proposent depuis le 2026-12-09, modèle « Falcon 040 ») ;
   - étendre le banc du cœur avec RandomUAE en mode 68040 et ajouter un programme flottant sous FPSP040 qui vérifie la reprise après une instruction émulée par le logiciel.
 - **Falcon à 68060 : socle Moira puis CT60/CT63** · P3 ⏸ cœur — reprendre les étapes de l'étude r9 dans cet ordre.
   1. Implémenter et valider dans Moira le modèle 68060, ses trames, sa MMU et son FPU, avec les tests Motorola et les tests différentiels disponibles.
