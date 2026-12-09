@@ -207,6 +207,7 @@ public:
         cpu.reset();
         frameStartInit_ = false;   // FIX1 : ré-ancre frameStart_ sur sched.now() à la 1re trame post-reset
         frameInProgress_ = false;  // débogueur : un reset repart sur une trame neuve
+        vblDone_ = false;          // Falcon : la 1re trame post-reset donne sa VBL (repli)
     }
     // Reset à FROID (power-cycle) : efface la ST-RAM et la RAM rapide, ce qui invalide le
     // « memvalid » de TOS — il refait alors un boot COMPLET (re-détection mémoire,
@@ -251,6 +252,7 @@ public:
         cpu.reset();
         frameStartInit_ = false;   // FIX1 : ré-ancre frameStart_ sur sched.now() à la 1re trame post-reset
         frameInProgress_ = false;  // débogueur : un reset repart sur une trame neuve
+        vblDone_ = false;          // Falcon : la 1re trame post-reset donne sa VBL (repli)
     }
 
     // Reconfigure la machine À CHAUD sans recréer l'objet (son adresse reste
@@ -901,6 +903,10 @@ private:
     // (cpl-224) = lineCarry_. Le HW dérive ainsi la phase du gestionnaire fullscreen.
     int64_t lineCarry_ = 0;   // décalage cumulé (cyc) dû aux lignes raccourcies cette trame
     int     v2ShortLine_ = -1; // dernière ligne déjà raccourcie (évite double-comptage)
+    // Falcon : VBL du champ déjà donnée (au VBB, cf. Videl::vblAtLine). Vrai à la fin d'une
+    // trame dont la VBL est tombée au VBB : la trame suivante n'en donne pas au repli du
+    // compteur vertical. Faux sur ST, STE, TT et trame du VIDEL de repli : VBL au début.
+    bool    vblDone_ = false;
     bool    v2_ = false;      // NEOST_V2 actif ?
     // Chantier longueurs de ligne PAR-LIGNE (gated NEOST_LINELEN, port complet
     // HBL_Pos/nCyclesPerLine — cf. setLineGeom dans le ctor + doc maître).

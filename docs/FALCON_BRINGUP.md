@@ -129,7 +129,10 @@ Registres du COMBEL :
   16 MHz ([B] Developer Hardware Release Notes du 29 avril 1992), soit 2,5 cycles du
   Scheduler (2 puis 3) ; bit à 0 : quatre cycles comme sur STE ([F]). L’arbitrage garde
   ses valeurs de 8 MHz ([F]). Bit 3 (« Blitter Flag » selon un commentaire de Hatari) :
-  aucune source primaire, non modélisé.
+  aucune source primaire, non modélisé. Pendant un blit, le 68030 continue sur ses caches
+  et attend au premier cycle de bus ([B] MC68030 UM § 7.7 ; § 7.5.3 le dit de HALT,
+  étendu au bus cédé [F] ; `Cpu68k.cpp`
+  `bus030Cycle`) ; une tranche non-hog rend la main après 64 cycles du 68030 ([F]).
 - `$FF8006` porte M1:M0 dans les bits 7-6 : mono, RGB, VGA ou TV ([B] Toolkit v1.1
   Hardware.14-15). Les bits 0-3 sont les ponts U46 du schéma rév. L f. 6, que le § 2.1.9
   appelle DIP « U56 » ([B]) ; leur sens vient du § 2.1.9, leur polarité et la valeur `$x6`
@@ -509,7 +512,16 @@ Image :
   NeoST garde la cadence. VSYNC et HSYNC externes : aucun effet ([F], niveau de la broche
   14 en entrée inconnu).
 - Compteur `$FF8205/07/09` : début de la ligne affichée plus la part lue du DE
-  ([F] paquets de 4 octets), inscriptible ; rechargé depuis la base au début de trame.
+  ([F] paquets de 4 octets), inscriptible ; rechargé depuis la base au début de trame
+  (repli du compteur vertical, [B] spécification 1992 § 4.2).
+- VBL (2026-12-09, `Videl::vblAtLine`) : au début de la première ligne où le compteur
+  vertical atteint VBB, donc dans la trame qui précède, avant ce rechargement ([D]
+  Falcon_MiSTer `03d7ec28`) ; au début de la trame si le champ n'atteint pas VBB (VBB > VFT,
+  trame de repli, mise sous tension) ou si VBB vaut 0. TOS RGB 50 Hz (VBB `$265`) : ligne
+  307 sur 313 ; Sonolumineszenz (VBB `$211`) : ligne 265. Une base, un LOF et un défilement
+  fin écrits ensemble par la VBL valent pour la même image ([C] Sonolumineszenz, Electric
+  Night : `CASE_STUDIES.md`). Avant, la VBL tombait 64 cycles après le rechargement : la
+  base attendait une trame de plus que le défilement fin. [F] Granularité de la ligne NeoST.
   VFC et HHC suivent le faisceau.
 - Défilement fin comme sur STE : `$FF8265` avec lecture anticipée d’un groupe, `$FF8264`
   sans ([B] DevDoc Hardware.4).

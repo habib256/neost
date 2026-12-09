@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <cstdlib>
 
 #include "core/Shifter.hpp"
 
@@ -27,10 +28,25 @@ constexpr int kSideNum = 1, kSideDen = 4;
 
 void stContentRegion(const Shifter& sh, FramingLatch& latch, int& cTop, int& cH, int& cW) {
     if (sh.hasNativeFrame()) {
+        // VIDEL (Falcon) et TT : le cadre suit la zone active de l'image présentée, comme
+        // sur un ST — jusqu'au 2026-12-09 il montrait le tampon entier, bordures comprises,
+        // et l'autozoom paraissait sans effet sur Falcon (rapport de l'auteur, Beams et
+        // Lockup). Pas d'hystérésis : la zone active vient des registres du VIDEL ou du
+        // mode du TT, pas d'une détection de bordure ouverte. Le rognage horizontal des
+        // frontaux est CENTRÉ : des bordures inégales (RGB ST basse : 44 et 56 points)
+        // élargissent la largeur gardée de leur écart, pour ne jamais couper l'image.
         latch.reset();
-        cTop = 0;
-        cH = sh.height();
-        cW = sh.width();
+        const int W = sh.width(), H = sh.height();
+        const int aw = sh.activeWidth(), ah = sh.activeHeight();
+        const int left = sh.activeLeft(), right = W - left - aw;
+        if (aw <= 0 || ah <= 0 || left < 0 || right < 0 || sh.activeTop() < 0
+            || sh.activeTop() + ah > H) {
+            cTop = 0; cH = H; cW = W;                       // géométrie incohérente : tout
+            return;
+        }
+        cTop = sh.activeTop();
+        cH = ah;
+        cW = std::min(W, aw + 2 * std::abs(left - right));
         return;
     }
     int&  overscanLatch = latch.overscanLatch;
@@ -130,6 +146,18 @@ void stContentRegion(const Shifter& sh, FramingLatch& latch, int& cTop, int& cH,
     cTop = latchTop;
     cH   = std::max(1, latchBot - latchTop);
     cW   = std::max(1, latchWide ? sh.width() : sh.activeWidth());
+}
+
+// Facteurs d'aspect (cf. Framing.hpp). Largeur : un tampon de 480 points au plus est de
+// la classe basse résolution, pixels deux fois plus larges. Hauteur : l'image du VIDEL dit
+// combien de lignes de moniteur couvre chacune de ses lignes (Shifter::videlRowUnits) ;
+// ailleurs, un tampon de 300 lignes au plus est de la classe 200 lignes. Jusqu'au
+// 2026-12-09, la règle des dimensions servait aussi au VIDEL : une image doublée de 100
+// lignes sur RGB sortait deux fois trop plate.
+void displayScale(const Shifter& sh, int& sx, int& sy) {
+    sx = sh.width() <= 480 ? 2 : 1;
+    const int units = sh.videlRowUnits();
+    sy = units > 0 ? units : (sh.height() <= 300 ? 2 : 1);
 }
 
 }  // namespace neost

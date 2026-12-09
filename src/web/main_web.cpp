@@ -223,9 +223,14 @@ void initGl() {
 // de la mono, si bien que 320×200, 640×200 et 640×400 couvrent la MÊME surface
 // à l'écran. On classe donc par dimension : ≤ 480 px de large = classe basse
 // rés (×2), ≤ 300 lignes = classe 200 lignes (×2).
+// Depuis le 2026-12-09 : facteurs de neost::displayScale (core/Framing), qui suit aussi
+// les lignes doublées du VIDEL, calculés sur le tampon entier et non sur la vue cadrée.
 void displaySize(int w, int h, int& dw, int& dh) {
-    dw = w * ((w <= 480) ? 2 : 1);
-    dh = h * ((h <= 300) ? 2 : 1);
+    int sx = 1, sy = 1;
+    if (g_machine) neost::displayScale(g_machine->shifter, sx, sy);
+    else { sx = (w <= 480) ? 2 : 1; sy = (h <= 300) ? 2 : 1; }
+    dw = w * sx;
+    dh = h * sy;
 }
 
 void uploadFrame(const uint32_t* px, int w, int h) {

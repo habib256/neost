@@ -24,6 +24,7 @@ class Machine;
 struct GlScreen {
     GLuint tex = 0;
     int w = 0, h = 0;
+    int sx = 1, sy = 1;   // aspect : un point du tampon couvre sx × sy points (neost::displayScale)
 
     void init() {
         glGenTextures(1, &tex);

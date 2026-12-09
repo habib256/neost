@@ -1613,6 +1613,15 @@ devient interne à l'instruction).
 - **Adresse source relue en plein mot** · voulu [D-RTL] · basse · 2026-11-04 — elle avance
   avec la lecture ([D] `stBlitter.sv` `bltCounters @ a00deb5b`). Hatari l'avance en fin de mot.
 - **Accès mot vers le MFP** — § 7.
+- **Falcon : le 68030 recouvre un blit par ses caches** · voulu [B]/[F] · moyenne · 2026-12-09 —
+  chaque cycle physique du 68030 passe par l'arbitrage (`Cpu68k.cpp` `bus030Cycle`,
+  `blitterAccessBegin/End`) : pendant un blit, les instructions servies par les caches
+  avancent sans horloge, le premier cycle de bus attend la fin du blit ([B] MC68030 UM 3e éd.
+  § 7.7 ; [B] § 7.5.3 le dit de HALT, étendu au bus cédé [F]). Hatari `36a8acf0` réserve le recouvrement au 68000 exact
+  (`BLITTER_RUN_CE`, `blitter.c:261`) ; pour le 68030 il lance le blit à la fin de
+  l'instruction et le CPU en paie toute la durée (`blitter.c:1537`), et la tranche non-hog
+  reprend après 64 × 4 cycles (`blitter.c:1013`) quand NeoST compte 64 cycles du 68030 ([F]).
+  Avant ce lot, le crédit n'était jamais rendu sur le 68030 (Beams, `docs/CASE_STUDIES.md`).
 
 ### Refermés
 
@@ -2701,6 +2710,16 @@ carte, [B]) ; les valeurs des modes, des tables de TOS 4.04 reprises par EmuTOS 
   spécification de 1992) : l'unité vaut un pixel. « 124 Beers Later » (Trio) tourne sur le fer
   en true color avec VMD = 1 et HHT $C6 : seule cette règle donne 31,5 kHz. Hatari prend 4
   horloges et le diviseur 4 (15,7 kHz). Les modes true color VGA de TOS (VMD $4/$5) ne changent pas.
+- **[VD16] VBL au VBB, base rechargée au repli du compteur vertical** · voulu [B]/[D]/[C] —
+  `Videl::vblAtLine`, `Machine::scheduleFrameEvents`/`onHbl` (2026-12-09). La VBL tombe au
+  début de la première ligne où le compteur vertical atteint VBB (Falcon_MiSTer `03d7ec28`,
+  `falcon_videl.sv:97-98`, `:778`), donc avant le repli où le compteur vidéo est rechargé
+  depuis la base ([B] spécification 1992 § 4.2, « at the beginning of each frame ») ; repli
+  au début de la trame si le champ n'atteint pas VBB. Hatari `36a8acf0` donne la VBL au début
+  de la trame et rend l'image juste avant avec les registres du moment (`video.c:5041-5084`) :
+  base et défilement y restent d'accord, sans dater la VBL. [C] Sonolumineszenz et Electric
+  Night écrivent base, LOF et défilement fin dans la VBL pour l'image suivante
+  (`docs/CASE_STUDIES.md`). [F] Comparaison à la ligne NeoST, pas à la demi-ligne.
 
 ## Annexe — où sont passées les anciennes sections
 

@@ -130,6 +130,9 @@ public:
     // Lignes de la trame en cours d'après VFT au moment présent (comparé en direct au
     // compteur vertical), au moins `cur` + 1 : la trame finit au plus tard avec la ligne en cours.
     int liveLinesPerFrame(int cur) const;
+    // Le compteur vertical a atteint VBB au début de la ligne `line` (registre du moment) :
+    // la VBL du champ tombe à la première ligne où c'est vrai (cf. Videl.cpp, « VBL »).
+    bool vblAtLine(int line) const;
     // Frontière de ligne (Machine, à chaque HBL de la grille du VIDEL) : latche la ligne
     // `line`, qui suit la précédente, et rend sa longueur en cycles du bus.
     int startLine(int line);

@@ -21,11 +21,19 @@ l'ordre inverse. Version courante : **0.7.5**.
 - **Imprimantes Epson 9 aiguilles** sur le port parallèle (FX-80 et six autres modèles) :
   chaque feuille devient une image PNG.
 - **Fenêtre Keyboard** : vraie disposition du ST, avec ses dix touches de fonction.
+- **Démos Falcon sur la page web** : Sonolumineszenz (Avena), Lockup (Mystic Bytes), Beams
+  (tSCc) et Electric Night (Dune), parmi les démos Falcon les mieux notées de la scène,
+  chacune dans sa configuration (Falcon030 RGB, EmuTOS 512 Ko) ; l'archive n'est
+  téléchargée qu'au lancement. Page web simplifiée : un panneau *Play*, le reste replié.
+- **Falcon : quatre défauts trouvés par ces démos, corrigés.** Les modes à lignes doublées
+  du VIDEL sortaient aplatis de moitié ; la VBL tombait après le rechargement de l'adresse
+  d'écran (saccades, images à moitié dessinées) ; le 68030 n'attendait pas la fin d'un blit
+  HOG (Beams plantait) ; l'autozoom ne cadrait pas l'image du Falcon et du TT.
 - **Cœur** : Moira suit le master amont `8668f3d8`, qui intègre deux correctifs du 68040
   et de la MMU trouvés par Linux (écriture fautive, opérande à cheval sur deux pages).
 - **README réécrit** pour le visiteur.
 
-Le format d'état passe à **v90** : un état de la 0.7.2 se reprend avec le binaire qui l'a
+Le format d'état passe à **v91** : un état de la 0.7.2 se reprend avec le binaire qui l'a
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.5.md)
 
@@ -62,6 +70,51 @@ puces :
 Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le binaire qui l'a
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
+
+## 2026-12-09 — Falcon030 : blitter et 68030, Beams passe le tunnel vert
+
+- **Défaut** : Beams (tSCc 2005) tournait une minute, puis la scène suivante, un tunnel
+  vert rempli ligne à ligne par des blits HOG, sortait en lignes brouillées et la démo
+  mourait (TOS 4.04 et EmuTOS 512 Ko). Hatari `36a8acf0` y enchaîne le tunnel.
+- **Cause** : le crédit de recouvrement CPU/blitter (`blitterOverlap`, port du 68000 CE
+  d’Hatari, [D] `blitter.c:1711 @ 36a8acf0`) ne tombe qu’au premier accès au bus, signalé
+  par les crochets `willAccessBus`/`didAccessBus` de Moira, émis pour le 68000 seul. Sur
+  le 68030, l’horloge restait figée toute la durée d’un blit, écritures d’E/S comprises :
+  le blit suivant, daté à +6 cycles, partait après que le CPU eut réécrit source,
+  destination et compteurs pour les lignes suivantes (blits de 2 à 13 lignes).
+- **Correctif** (`Cpu68k.cpp`) : chaque cycle physique du 68030, du port hôte du DSP et du
+  68040 de la carte appelle les deux moitiés des crochets : le premier accès au bus suit la
+  fin du blit ([B] MC68030 UM 3e éd. § 7.7, un maître à la fois). Les instructions servies
+  par les caches continuent pendant le blit ([B] § 7.5.3 le dit de HALT ; étendu au bus
+  cédé, [F]). Le partage
+  non-hog du Falcon compte désormais les accès du 68030 ([F], le COMBEL n’a pas de
+  document ; avant, une tranche ne reprenait qu’à une réécriture de BUSY).
+- **Preuve** : avant, 89 452 écritures de registres sur un blit en attente en 70 trames ;
+  après, Y = 1 sur les 159 496 blits de 400 trames, puis tunnel, faisceaux, « the pyramids
+  of ibm » et visage jusqu’à la trame 10 200. Empreintes du tunnel et des faisceaux
+  ajoutées au cas `beams` de `run_falcon_demos.py` ; garde `neost-selftest`
+  `testFalconBlitterCpu030` (quatre blits enchaînés par la boucle de Beams).
+  [Cas tranché](docs/CASE_STUDIES.md)
+
+## 2026-12-09 — VBL du Falcon au VBB, format d’état v91
+
+- Signalé dans le GUI : le titre de Sonolumineszenz 1.2 défilait par saccades et Electric
+  Night montrait ses objets 3D et ses remerciements à moitié dessinés.
+- Cause : la VBL du Falcon tombait au début de la trame, 64 cycles après le rechargement du
+  compteur vidéo depuis la base. Une base écrite par la VBL attendait donc une trame de
+  plus que le défilement fin et LOF, latchés à chaque ligne. Sonolumineszenz reculait de
+  16 pixels une trame sur 16 ; Electric Night montrait une image sur trois prise dans le
+  tampon en cours de dessin (199 trames isolées sur 600).
+- La VBL tombe désormais au début de la première ligne où le compteur vertical atteint
+  VBB, avant le repli où la base est relue ([D] Falcon_MiSTer `03d7ec28`, [B] spécification
+  Falcon de 1992 § 4.2, [C] code des deux démos) ; au début de la trame si le champ n'atteint
+  pas VBB. Ligne 307 sur 313 en RGB 50 Hz sous TOS. Après : 798 trames sur 799 à +1 pixel
+  dans Sonolumineszenz, aucune trame isolée dans Electric Night. Hatari (`36a8acf0`) rend
+  l'image d'un bloc avant sa VBL et ne montre aucun des deux défauts.
+- Reste [F] : une trame sur 850 du titre de Sonolumineszenz, quand la routine de musique
+  du Timer A retarde la VBL au-delà du repli. Le cas complet est dans
+  [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md).
+- Le format d’état passe à **v91** (`Machine::vblDone_`).
 
 ## 2026-12-09 — Moira amont `8668f3d8`, format d’état v90
 

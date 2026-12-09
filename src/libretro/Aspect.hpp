@@ -28,6 +28,7 @@ struct AspectInput {
     bool stFamily = true;           // ST, STE, Mega : faux sur TT et Falcon (règle moniteur)
     double cpuHz = 8021247.0;       // horloge du 68000 (quartz / 4)
     float crtWidth = 1.0f;          // correction de largeur des modes moniteur et TV
+    int  scaleX = 0, scaleY = 0;    // neost::displayScale ; 0 = règle des dimensions du tampon
 };
 
 // Rapport largeur / hauteur de l'image envoyée.

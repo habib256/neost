@@ -224,7 +224,7 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
 - **Falcon030, VIDEL** (2026-12-04) :
   - Puce par instance (`core/Videl.cpp`) sur toute la plage `$FF8200-$FF82FF` et la palette `$FF9800` : base et compteur vidéo lisible et inscriptible, `$FF820A`, LOF, LWD, palette ST 12 bits (octet répliqué, [B] MC68030 UM table 7-5), `$FF8260` qui recharge LWD et VMD, défilement fin `$FF8264/65`, SPSHIFT, HHT…HEE, VFT…VSS, VCO, VMD, HHC et VFC suivant le faisceau.
   - Image : 1, 2, 4, 8 plans, 16 bits RGB565 et overlay RGB555 + X ([B] Toolkit Video.1), palette ST ou Falcon selon le dernier registre écrit, banque de 16 couleurs (bordure à l'entrée 0, [D] Falcon_MiSTer), lignes doublées, entrelacé, bordures d'après HBE/HBB/HDB, VCO bit 8 et VBE/VBB/VDB (aucune en mono), moniteurs VGA, RGB, TV et mono (bit 5 d'overlay en true color, [B] Toolkit Hardware.12) ; synchro externe relue (`$FF820A` bit 0, SPSHIFT bits 5-6), horloge externe sans genlock = image noire. True color sur VGA : pixel de 2 horloges, 1 si VMD bit 3 ([D] Falcon_MiSTer, « 124 Beers Later »).
-  - Cadence : cycles par ligne et lignes par trame tirés de HHT, VFT, VCO et de l'horloge (25,175 MHz ou quartz du bus) ; HBL, Timer B (DE) et VBL suivent les lignes du VIDEL ; chaque ligne est rendue à la fin de son DE.
+  - Cadence : cycles par ligne et lignes par trame tirés de HHT, VFT, VCO et de l'horloge (25,175 MHz ou quartz du bus) ; HBL, Timer B (DE) et VBL suivent les lignes du VIDEL, la VBL au VBB, avant le rechargement du compteur vidéo au repli du compteur vertical (2026-12-09) ; chaque ligne est rendue à la fin de son DE.
   - Balayage : palette rejouée au pixel pendant le DE, mode de ligne (profondeur, palette ST ou Falcon, banque, LWD, défilement fin) latché au début du DE, pas de ligne selon le mode de chaque ligne et LOF pris en fin de ligne ; bordures haute, basse et latérales peintes à la fin de la trame au pixel daté (cas « raster » de `run_falcon_video.py`). HHT, HDB, horloge et largeur de pixel pris au début de chaque ligne (2026-12-04, cas « HHT and VMD written mid-frame ») ; HBE, HBB (fenêtre visible, noire au-dehors) et LWD (durée du DE) latchés à chaque ligne, VDB/VDE (ligne affichée : Timer B, rendu, compteur), VBB/VBE (ligne effacée) et VFT (fin de trame) comparés au début de chaque ligne (2026-12-05, cas « vscan », [D] Falcon_MiSTer) ; VMD bits 0-1 à la trame, VSS et HSS sans effet [F].
   - Retard HDB → DE du VTG Cook Book d'Atari ([B]) : DE = LWD dans les tables de TOS 4.04 ; banque de couleurs sous 8 plans et polarité mono par le bit 0 ([B] spécification A5).
   - Selftest par table sur les modes de TOS 4.04 (`tests/videl_logic.cpp`) ; banc `tools/run_falcon_video.py` (modes posés par Setscreen, image comparée à la vérité terrain) ; [écarts avec Hatari](HATARI_DIVERGENCES.md).
@@ -2044,6 +2044,11 @@ fidèles à Hatari, pas des bugs.
   stop the blitter » d'Hatari. Limites documentées : découpe à la frontière de mot
   (±3 accès). Étalons
   byte-identiques (bureau EmuTOS STE dessiné au blitter).
+- **Blitter du Falcon et cycles du 68030** (2026-12-09) : chaque cycle physique du 68030
+  (port hôte du DSP et 68040 de la carte compris) passe par l'arbitrage comme un accès du
+  68000 ; le recouvrement CPU/blitter ne couvre que des instructions servies par les caches
+  ([B] MC68030 UM § 7.7 ; § 7.5.3, dit de HALT, étendu au bus cédé [F]) et le partage non-hog compte les accès du 68030 ([F]).
+  Beams : [cas tranché](CASE_STUDIES.md).
 - **Blitter — cycles d'arbitration + bug « 63 accès »** (port `Blitter_BusArbitration`
   + `Blitter_HOG_CPU_mem_access_before`, blitter.c:69-79, 395-421 et 1574-1593) : prendre le bus
   coûte **4 cycles (8 sur Mega STE**, avec flush du cache externe — déjà fait), le

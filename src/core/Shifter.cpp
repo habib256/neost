@@ -867,6 +867,30 @@ void Shifter::serializeVidelFrame(StateArchive& ar) {
     nativeActiveH_ = L.ysize;
 }
 
+// Hauteur à l'écran d'une ligne de l'image du VIDEL (cf. Shifter.hpp). Trois facteurs :
+//  · lignes doublées (VMD bit 0) : chaque ligne de données est balayée deux fois ;
+//  · moniteur 15 kHz (RGB, TV) : une ligne y couvre la hauteur de deux lignes d'un VGA à
+//    31 kHz, comme les 200 lignes de la basse résolution ST couvrent l'écran ;
+//  · entrelacé (VMD bit 1) : l'image présentée porte les deux trames, chacune de ses lignes
+//    ne couvre qu'une demi-ligne de balayage.
+// [B] Spécification Falcon 1992 § 4.4.2 (registres verticaux en demi-lignes) ; [D] Hatari
+//     VIDEL_getScreenHeight @ a03cd7c3 et [C] EmuTOS get_videl_height : hauteur divisée par
+//     2 hors entrelacé puis par 2 en lignes doublées — les mêmes sources que Videl::layout.
+//     Le facteur 15 kHz reprend la règle des 200 lignes du ST (cf. displayScale). [F] Le
+//     seuil de 22 kHz entre moniteurs 15 et 31 kHz est choisi ici, entre les deux familles.
+// Sonolumineszenz (Avena) : 384 × 100 doublé sur RGB, soit 200 lignes de balayage ;
+// l'image sortait aplatie de moitié (bandeau) tant que l'affichage ignorait le doublement.
+int Shifter::videlRowUnits() const {
+    if (!videlFrame_ || !hasNativeFrame()) return 0;
+    const Videl& v = bus_.videl();
+    const Videl::Layout& L = v.frameLayout();
+    const Videl::Timing& t = v.frameTiming();
+    if (!L.valid || !t.valid || t.lineHz <= 0) return 0;
+    int units = std::max(1, L.dbl) * (t.lineHz < 22000.0 ? 2 : 1);
+    if (L.interlace) units = std::max(1, units / 2);
+    return units;
+}
+
 // --- Falcon : trame du VIDEL (lot A) -----------------------------------------------
 // La cadence (cycles par ligne, lignes par trame, fenêtre d'affichage, Display Enable du
 // Timer B) vient des registres du VIDEL, verrouillés au début de trame : cf.

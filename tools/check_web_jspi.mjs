@@ -1081,9 +1081,12 @@ async function main() {
       await loadPage(cdp, base, '', {});
       const demos = await cdp.ev('DEMOS');
       // Secondes avant la capture : le premier écran parlant de chaque démo (relevé au headless).
-      const wait = { suretrip: 35 };
+      // Démos Falcon (champ hd, 2026-12-10) : archive téléchargée, C: monté par un démarrage
+      // à froid, bureau d'EmuTOS 512 Ko puis programme (autostart) : bien plus long.
+      const wait = { suretrip: 35, sono: 60, lockup: 90, beams: 60, electric: 60 };
       for (const d of demos) {
-        await loadPage(cdp, base, `?machine=${d.machine}&mem=${d.mem}&demo=${d.id}`, {});
+        const mon = d.monitor ? `&monitor=${d.monitor}` : '';
+        await loadPage(cdp, base, `?machine=${d.machine}&mem=${d.mem}${mon}&demo=${d.id}`, {});
         const page = await cdp.ev(`[document.getElementById('romSel').value, driveA,
           document.getElementById('status').textContent]`);
         const logs = cdp.logs.join('\n');
@@ -1102,9 +1105,12 @@ async function main() {
           Module.ccall('neost_screenshot', null, [], []);
         })`);
         const machTxt = `machine: ${d.machine} | RAM: ${d.mem}`;
-        const ok = page[0] === d.rom && page[1] === d.file && /^Demo: /.test(page[2])
-          && logs.includes(`TOS loaded: ${d.rom}`) && logs.includes(`drive A: ${d.file}`)
-          && logs.includes(machTxt);
+        const file = d.file || '/disks/diskA.st';
+        const logsAfter = cdp.logs.join('\n');
+        const hdOk = !d.hd || (logsAfter.includes('autostart') && /gemdos/i.test(logsAfter));
+        const ok = page[0] === d.rom && page[1] === file && (/^Demo: /.test(page[2]) || !!d.hd)
+          && logs.includes(`TOS loaded: ${d.rom}`) && logs.includes(`drive A: ${file}`)
+          && logs.includes(machTxt) && hdOk;
         console.log(`[web-jspi] demos: ${d.id.padEnd(10)} ${d.machine}/${d.mem} ` +
                     `${d.rom.split('/').pop()}  ${shot.colors} colours, ` +
                     `${(shot.green * 100).toFixed(0)} % desktop green`);

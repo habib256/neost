@@ -31,8 +31,8 @@ float stAspect(const AspectInput& in, AspectMode mode) {
     // TT et Falcon : règle moniteur.
     const bool tv = mode != AspectMode::Monitor && in.stFamily && in.bufferH <= 300;
     if (!tv) {
-        const float sx = in.bufferW <= 480 ? 2.0f : 1.0f;
-        const float sy = in.bufferH <= 300 ? 2.0f : 1.0f;
+        const float sx = in.scaleX > 0 ? float(in.scaleX) : (in.bufferW <= 480 ? 2.0f : 1.0f);
+        const float sy = in.scaleY > 0 ? float(in.scaleY) : (in.bufferH <= 300 ? 2.0f : 1.0f);
         return (float(in.rectW) * sx * in.crtWidth) / (float(in.rectH) * sy);
     }
     // Horloge des pixels du tampon : basse résolution 8 MHz, moyenne 16 MHz (tampon de
