@@ -1742,6 +1742,7 @@ float aspectFor(const Rect& r) {
     in.stFamily = !machineHas68030(g_s.machine->machineType());
     in.cpuHz = neost::pacing::cpuHz();
     in.crtWidth = neost::lr::g_player.crtWidth;
+    neost::displayScale(sh, in.scaleX, in.scaleY);   // lignes doublées du VIDEL comprises
     const auto mode = neost::lr::g_player.aspect;
     const FrameScale scale = frameScale();
     const float aspect = neost::lr::stAspect(in, mode);

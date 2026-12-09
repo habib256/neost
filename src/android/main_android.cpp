@@ -34,6 +34,7 @@
 #include "audio/SampleRing.hpp"
 #include "core/AudioMix.hpp"
 #include "core/Machine.hpp"
+#include "core/Framing.hpp"
 #include "core/Rewind.hpp"
 #include "io/DongleTable.hpp"   // dongles.cfg (format partagé avec le web)
 #include "gui/StKeys.hpp"      // tables symboliques par pays (StKeysSymbolic, sans GLFW)
@@ -153,9 +154,14 @@ void uploadFrame(const uint32_t* px, int w, int h) {
 // et du TT-low s'affiche en 4:3, comme le 640×480 et le 1280×960 du TT.
 // Avant le 2026-12-04 l'aspect était celui du tampon brut : la moyenne résolution
 // (640×200) sortait deux fois trop large, et un 320×480 l'aurait été deux fois trop peu.
+// Depuis le 2026-12-09 : facteurs de neost::displayScale (core/Framing), qui suit aussi
+// les lignes doublées du VIDEL.
 void displaySize(int w, int h, int& dw, int& dh) {
-    dw = w * ((w <= 480) ? 2 : 1);
-    dh = h * ((h <= 300) ? 2 : 1);
+    int sx = 1, sy = 1;
+    if (g_machine) neost::displayScale(g_machine->shifter, sx, sy);
+    else { sx = (w <= 480) ? 2 : 1; sy = (h <= 300) ? 2 : 1; }
+    dw = w * sx;
+    dh = h * sy;
 }
 
 // Dessine l'écran ST CENTRÉ, ratio conservé (letterbox) : un téléphone est bien

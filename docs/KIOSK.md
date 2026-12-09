@@ -48,8 +48,8 @@ Sans `rom=` ni ROM en argument, un `neost.cfg` qui demande l'une de ces machines
 disquettes dans A:, à chaud. Il ne choisit ni la machine ni le disque dur, qui restent
 ceux de `neost.cfg`, comme pour les autres profils. L'image suit le tampon du VIDEL ou du
 TT (320 × 480, 640 × 480, couleurs vraies, 1280 × 960 en monochrome) avec la règle d'aspect
-du bureau (≤ 480 px de large ou ≤ 300 lignes : pixels doublés). Le zoom adaptatif y montre
-le tampon entier, bordures comprises (`core/Framing.cpp` : trame native du VIDEL ou du TT).
+du bureau (≤ 480 px de large ou ≤ 300 lignes : pixels doublés). Le zoom adaptatif y cadre
+la zone active de l'image, sans les bordures (`core/Framing.cpp` : trame native du VIDEL ou du TT).
 
 ## Zoom adaptatif (défaut, bascule Ctrl+Alt+F10)
 

@@ -417,6 +417,10 @@ public:
     int activeWidth() const { return hasNativeFrame() ? nativeActiveW_ : rasterWidth(); }
     int activeLeft() const { return hasNativeFrame() ? nativeActiveX_ : activeX_; }
     int activeTop()  const { return hasNativeFrame() ? nativeActiveY_ : activeY_; }
+    // Hauteur à l'écran d'une ligne de l'image du VIDEL, en lignes d'un moniteur 31 kHz
+    // (l'unité où 640 × 400 remplit l'écran, celle de neost::displayScale). 0 hors image
+    // du VIDEL. Cf. Shifter.cpp pour la règle et ses sources.
+    int videlRowUnits() const;
     // Lignes rendues par le chemin raster programmé par Machine.
     int rasterLines() const { return nativeTiming() ? ttGeometry_.displayLines : curAH_; }
     // État du Falcon (lot K) : trame du VIDEL côté Shifter (géométrie verrouillée, cadence),

@@ -671,6 +671,7 @@ static void beginDraw(App& A, Frame& F) {
     int& kH = F.kH;
     int& kW = F.kW;
     screen.update(machine.shifter.pixels(), machine.shifter.width(), machine.shifter.height());
+    neost::displayScale(machine.shifter, screen.sx, screen.sy);
 
     glfwGetFramebufferSize(window, &fbw, &fbh);
     glViewport(0, 0, fbw, fbh);

@@ -88,9 +88,8 @@ void drawStKiosk(App& A, GlScreen& s, int fbw, int fbh, int cTop, int cH, int cW
     // reposant sur les UV (0..1 = cadre entier), la taille FBO ne change PAS le
     // cadrage — juste la finesse d'anti-alias. Baril/vignette encadrent donc tout
     // le cadre ST (bords courbés rognés hors écran en zoom fort — assumé v1).
-    // Aspect pixel : basse rés (≤480 px de large) et 200 lignes = pixels doublés.
-    const float sx = (s.w <= 480) ? 2.f : 1.f;
-    const float sy = (s.h <= 300) ? 2.f : 1.f;
+    // Aspect pixel : neost::displayScale (core/Framing), posé avec la texture.
+    const float sx = float(s.sx), sy = float(s.sy);
     float scale = (float)fbh / (cH * sy);              // px écran par px ST logique (vertical)
     // ⚠ BORNER PAR LA LARGEUR, exactement comme le chemin bureau. L'échelle ne se
     // calculait que sur la HAUTEUR, et rien ne vérifiait que le contenu tenait en
@@ -146,8 +145,9 @@ void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
     // (320×200 et 640×400 couvrent la même surface écran). On dérive l'échelle des
     // dimensions du buffer (overscan inclus) : largeur ×2 si ≤ 480 px (classe basse
     // rés), hauteur ×2 si ≤ 300 lignes (classe 200 lignes).
-    const float sx = (s.w <= 480) ? 2.0f : 1.0f;
-    const float sy = (s.h <= 300) ? 2.0f : 1.0f;
+    // Règle commune : neost::displayScale (core/Framing), posée avec la texture ; elle
+    // suit aussi les lignes doublées du VIDEL.
+    const float sx = float(s.sx), sy = float(s.sy);
     // Bornage défensif : la région vient du Glue LIVE, une trame de transition peut la
     // donner hors du buffer courant (changement de résolution).
     const int visTop = std::max(0, std::min(cTop, std::max(0, s.h - 1)));

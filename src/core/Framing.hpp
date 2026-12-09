@@ -61,4 +61,9 @@ struct FramingLatch {
 
 void stContentRegion(const Shifter& sh, FramingLatch& latch, int& cTop, int& cH, int& cW);
 
+// Facteurs d'aspect de l'image présentée : un point du tampon couvre sx × sy points d'un
+// écran de 640 × 400 (moniteur monochrome, VGA). Règle commune du GUI, de la borne, du web,
+// de l'APK et du cœur libretro.
+void displayScale(const Shifter& sh, int& sx, int& sy);
+
 }  // namespace neost
