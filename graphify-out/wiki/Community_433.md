@@ -4,33 +4,34 @@
 
 ## Key Concepts
 
-- **undocumented()** (9 connections) — `tools/check_release.py`
-- **check_release.py** (7 connections) — `tools/check_release.py`
-- **HoleCases** (6 connections) — `tools/check_release_cases.py`
-- **main()** (4 connections) — `tools/check_release.py`
-- **check_release_cases.py** (4 connections) — `tools/check_release_cases.py`
-- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
-- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
-- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
-- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
-- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
-- **parts()** (2 connections) — `tools/check_release.py`
-- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
-- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
+- **EscpModel** (15 connections) — `src/io/EscpModels.hpp`
+- **.model()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **.hasEsc()** (1 connections) — `src/io/EscpModels.hpp`
+- **color** (1 connections) — `src/io/EscpModels.hpp`
+- **countries** (1 connections) — `src/io/EscpModels.hpp`
+- **densities** (1 connections) — `src/io/EscpModels.hpp`
+- **draftCps** (1 connections) — `src/io/EscpModels.hpp`
+- **escHigh** (1 connections) — `src/io/EscpModels.hpp`
+- **escLow** (1 connections) — `src/io/EscpModels.hpp`
+- **key** (1 connections) — `src/io/EscpModels.hpp`
+- **name** (1 connections) — `src/io/EscpModels.hpp`
+- **nlq** (1 connections) — `src/io/EscpModels.hpp`
+- **year** (1 connections) — `src/io/EscpModels.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
+- [Community 115](Community_115.md) (2 shared connections)
+- [Community 678](Community_678.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_release.py`
-- `tools/check_release_cases.py`
+- `src/io/EscpModels.hpp`
+- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,12 +1,11 @@
 # Community 495
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
 - **Preview** (8 connections) — `src/gui/PrinterWindow.cpp`
-- **refresh()** (5 connections) — `src/gui/PrinterWindow.cpp`
-- **.revision()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **refresh()** (4 connections) — `src/gui/PrinterWindow.cpp`
 - **vector** (1 connections)
 - **GLuint** (1 connections)
 - **px** (1 connections) — `src/gui/PrinterWindow.cpp`
@@ -17,18 +16,17 @@
 ## Relationships
 
 - [Community 550](Community_550.md) (2 shared connections)
-- [Community 115](Community_115.md) (2 shared connections)
-- [Community 486](Community_486.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 115](Community_115.md) (1 shared connections)
 
 ## Source Files
 
 - `src/gui/PrinterWindow.cpp`
-- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

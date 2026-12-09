@@ -1,63 +1,64 @@
 # Community 87
 
-> 42 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
-- **string** (7 connections)
-- **sstream** (7 connections)
-- **dongleFromId()** (5 connections) — `src/gui/App.cpp`
-- **cartKeyFromId()** (5 connections) — `src/io/DongleTable.cpp`
-- **ki()** (5 connections) — `src/io/DongleTable.cpp`
-- **lower()** (5 connections) — `src/io/DongleTable.cpp`
-- **matchDongleRules()** (5 connections) — `src/io/DongleTable.cpp`
-- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
-- **cartKeyId()** (4 connections) — `src/io/DongleTable.cpp`
-- **cartKeyLabel()** (4 connections) — `src/io/DongleTable.cpp`
-- **trim()** (4 connections) — `src/io/DongleTable.cpp`
-- **KeyEntry** (3 connections) — `src/io/DongleTable.cpp`
-- **Le menu, décalqué de la borne** (3 connections) — `packaging/android/README.md`
-- **vector** (2 connections)
-- **vector** (2 connections)
-- **Device** (2 connections)
-- **defaultDongleTable()** (1 connections) — `src/io/DongleTable.cpp`
-- **size_t** (1 connections)
-- *... and 17 more nodes in this community*
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **run_mfp_iack_probe.py** (11 connections) — `tools/run_mfp_iack_probe.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **check_output()** (7 connections) — `tools/run_mfp_iack_probe.py`
+- **main()** (7 connections) — `tools/run_mfp_iack_probe.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **build_prg()** (5 connections) — `tools/make_net_test.py`
+- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
+- **HardwareProbeProtocol** (4 connections) — `tools/test_timing_oracle.py`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 93](Community_93.md) (10 shared connections)
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 189](Community_189.md) (4 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 355](Community_355.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
+- [Community 20](Community_20.md) (27 shared connections)
+- [Community 3](Community_3.md) (17 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 186](Community_186.md) (4 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `packaging/android/README.md`
-- `src/gui/App.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
+- `tools/run_mfp_iack_probe.py`
+- `tools/test_timing_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 206 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

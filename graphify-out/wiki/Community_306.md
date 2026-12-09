@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
-- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
+- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
 - **string** (8 connections)
 - **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
@@ -23,22 +23,21 @@
 
 ## Relationships
 
-- [Community 376](Community_376.md) (8 shared connections)
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 496](Community_496.md) (6 shared connections)
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 701](Community_701.md) (3 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 376](Community_376.md) (5 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 454](Community_454.md) (4 shared connections)
+- [Community 701](Community_701.md) (4 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
 
 ## Source Files
 
 - `src/util/ArchiveDisks.cpp`
-- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 49 (83%)
+- INFERRED: 10 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

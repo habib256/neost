@@ -4,36 +4,38 @@
 
 ## Key Concepts
 
-- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **stb_image** (4 connections)
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **be32()** (2 connections) — `tests/png_logic.cpp`
-- **vector** (2 connections)
-- **StbImage.cpp** (1 connections) — `src/gui/StbImage.cpp`
+- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
+- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
+- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
+- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
+- **path** (2 connections)
+- **string** (2 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 496](Community_496.md) (15 shared connections)
+- [Community 212](Community_212.md) (6 shared connections)
+- [Community 625](Community_625.md) (4 shared connections)
+- [Community 701](Community_701.md) (4 shared connections)
+- [Community 306](Community_306.md) (4 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StbImage.cpp`
-- `tests/png_logic.cpp`
+- `CHANGELOG.md`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 40 (75%)
+- INFERRED: 13 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,33 +1,39 @@
 # Community 553
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **.finish()** (5 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **vector** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **.parse()** (9 connections) — `src/io/StxImage.hpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **vector** (5 connections)
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
+- **crc16()** (3 connections) — `src/io/StxImage.cpp`
+- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
+- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (2 connections) — `src/io/StxImage.cpp`
+- **initializer_list** (1 connections)
 
 ## Relationships
 
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 96](Community_96.md) (8 shared connections)
+- [Community 400](Community_400.md) (3 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 643](Community_643.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 23 (82%)
+- INFERRED: 5 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

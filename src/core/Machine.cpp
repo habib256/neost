@@ -2444,6 +2444,13 @@ void Machine::setTtRingIndicator(bool ringing) {
     if (mfpTt.setTtGpipLine(3, !ringing)) cpu.updateIpl();
 }
 
+bool Machine::setPrinterModel(const std::string& key) {
+    if (!EscpPrinter::findModel(key.c_str())) return false;
+    printerModel_ = key;
+    if (pagePrinter_) pagePrinter_->setModel(key.c_str());
+    return true;
+}
+
 bool Machine::setPrinterPages(const std::string& dir) {
     bool ok = true;
     if (pagePrinter_) {
@@ -2468,16 +2475,14 @@ bool Machine::setPrinterPages(const std::string& dir) {
     }
     printerPagesDir_ = dir;
     pagePrinter_ = std::make_unique<EscpPrinter>();
+    pagePrinter_->setModel(printerModel_.c_str());
     pagePrinter_->setPageSink([this, first](const EscpPrinter::Page& page, unsigned number) {
         char name[32];
         std::snprintf(name, sizeof name, "page-%04u.png", (first + number) % 10000);
         const std::string path = (std::filesystem::path(printerPagesDir_) / name).string();
-        // Papier blanc, encre noire : 0 = papier, 255 = encre pleine.
+        // Papier blanc ; encre noire, ou couleur du ruban (JX-80, EX-800).
         std::vector<uint32_t> argb(page.ink.size());
-        for (std::size_t i = 0; i < argb.size(); ++i) {
-            const uint32_t v = 255u - page.ink[i];
-            argb[i] = 0xFF000000u | v << 16 | v << 8 | v;
-        }
+        for (std::size_t i = 0; i < argb.size(); ++i) argb[i] = page.argb(i);
         if (!neost::png::write(path.c_str(), argb.data(), page.width, page.height)) {
             printerPageFailed_ = true;
             neost::log::err("[printer] cannot write %s\n", path.c_str());

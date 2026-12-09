@@ -27,8 +27,16 @@
 //      et le noircissement d'un double passage. Tranché par : une page imprimée, scannée.
 //  [F] Le temps : l'impression est instantanée, BUSY ne dure pas. Une FX-80 imprime
 //      environ 160 caractères par seconde.
-//  Non servis : caractères définis par l'utilisateur (ESC &), qualité courrier (ESC x),
-//  jeux internationaux (ESC R, consommé et ignoré), tabulations verticales, code-barres.
+//  [F] La qualité courrier (ESC x) : la même matrice, frappée deux fois avec un décalage
+//      d'une demi-case. Une vraie imprimante y emploie une police plus fine.
+//  Non servis : caractères définis par l'utilisateur (ESC &), jeux internationaux (ESC R,
+//  consommé et ignoré), tabulations verticales, espacement proportionnel, code-barres.
+//
+//  LES MODÈLES. L'FX-80 par défaut ; setModel() en choisit un autre (io/EscpModels.hpp).
+//  Chaque modèle n'accepte que les commandes de sa colonne du tableau d'Epson.
+//  [F] Une commande que le modèle n'a pas : ESC et l'octet de commande sont perdus, les
+//      paramètres qui suivent s'impriment comme du texte. Tranché par : la même séquence
+//      envoyée à une vraie imprimante.
 //
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
@@ -36,6 +44,8 @@
 #include <cstdint>
 #include <functional>
 #include <vector>
+
+#include "io/EscpModels.hpp"
 
 class EscpPrinter {
 public:
@@ -49,7 +59,13 @@ public:
     struct Page {
         int width = kPageW, height = kPageH;
         std::vector<uint8_t> ink;          // width × height, 0 = papier, 255 = encre pleine
+        // Ruban de couleur (JX-80, EX-800) : bandes frappées sur la case, kYellow… ;
+        // vide sur une imprimante à ruban noir.
+        std::vector<uint8_t> bands;
+        // Couleur d'une case, papier blanc : 0xAARRGGBB.
+        uint32_t argb(std::size_t cell) const;
     };
+    enum : uint8_t { kYellow = 1, kMagenta = 2, kCyan = 4, kBlack = 8 };
     // Appelé à chaque feuille éjectée (FF, bas de page, eject()). `number` part de 1.
     using PageSink = std::function<void(const Page& page, unsigned number)>;
 
@@ -59,6 +75,13 @@ public:
     void put(uint8_t byte);                // un octet du port parallèle
     void eject();                          // éjecte la feuille en cours si elle porte de l'encre
     void powerOn();                        // feuille blanche, réglages d'usine, compteurs à zéro
+
+    // Modèle d'imprimante, par sa clé (« fx80 », « lx800 »…). La feuille en cours est
+    // éjectée et les réglages reviennent à ceux d'usine ; les compteurs continuent.
+    // Faux si la clé est inconnue (rien ne change).
+    bool setModel(const char* key);
+    const EscpModel& model() const { return *model_; }
+    static const EscpModel* findModel(const char* key);
 
     const Page& page() const { return page_; }
     bool pageDirty() const { return dirty_; }
@@ -88,7 +111,11 @@ private:
     double charAdvance() const;
     void beginGraphics(int dpi, unsigned columns, bool ninePin);
     void need(unsigned n) { wait_ = Wait::Args; argNeed_ = n; args_.clear(); }
+    void defaultTabs();
+    void setTabs();
+    void horizontalTab();
 
+    const EscpModel* model_ = &kEscpModels[0];
     Page page_;
     PageSink sink_;
     bool dirty_ = false;
@@ -108,6 +135,11 @@ private:
     bool bold_ = false, doubleStrike_ = false, italic_ = false, underline_ = false;
     uint8_t script_ = 0;                   // 0 normal, 1 exposant, 2 indice
     int reassign_[4] = {0, 1, 2, 3};       // ESC ? : densité de ESC K, L, Y, Z
+    bool nlq_ = false;                     // ESC x
+    uint8_t band_ = kBlack;                // ESC r : bandes du ruban frappées
+    int extraSpace_ = 0;                   // ESC SP, en cases
+    int bottomMargin_ = 0;                 // ESC N, en cases de 1/216
+    std::vector<int> tabs_;                // taquets, en cases depuis la marge gauche
 
     // Décodage.
     Wait wait_ = Wait::None;

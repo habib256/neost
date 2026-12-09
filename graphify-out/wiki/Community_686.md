@@ -1,34 +1,30 @@
 # Community 686
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
-- **Bus::syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.cpp`
-- **TtRtc::updateIrq()** (3 connections) — `src/io/TtRtc.cpp`
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (4 connections) — `tools/make_blankline_test.py`
+- **label()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **Path** (1 connections)
 
 ## Relationships
 
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 124](Community_124.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 184](Community_184.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/TtRtc.cpp`
+- `tools/make_blankline_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (46%)
-- INFERRED: 7 (54%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

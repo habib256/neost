@@ -1,49 +1,48 @@
 # Community 314
 
-> 15 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **FalconNvram.cpp** (27 connections) — `src/io/FalconNvram.cpp`
-- **.daylightSaving()** (10 connections) — `src/io/FalconNvram.hpp`
-- **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
-- **charconv** (6 connections)
-- **.loadBatteryImage()** (4 connections) — `src/io/FalconNvram.hpp`
-- **daysFromCivil()** (4 connections) — `src/io/FalconNvram.cpp`
-- **fromLinear()** (4 connections) — `src/io/FalconNvram.cpp`
-- **linearSecond()** (4 connections) — `src/io/FalconNvram.cpp`
-- **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
-- **.decode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.encode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **.setBootVideoMode()** (2 connections) — `src/io/FalconNvram.hpp`
-- **FalconNvram::reset()** (2 connections) — `src/io/FalconNvram.cpp`
-- **string_view** (1 connections)
+- **run_os_judges.py** (28 connections) — `tools/run_os_judges.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- **case_mint()** (9 connections) — `tools/run_os_judges.py`
+- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
+- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
+- **headless()** (5 connections) — `tools/run_os_judges.py`
+- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
+- **launcher()** (5 connections) — `tools/run_os_judges.py`
+- **main()** (5 connections) — `tools/run_os_judges.py`
+- **media()** (5 connections) — `tools/run_os_judges.py`
+- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
+- **make_image()** (4 connections) — `tools/run_os_judges.py`
+- **prg()** (4 connections) — `tools/run_os_judges.py`
+- **rom()** (4 connections) — `tools/run_os_judges.py`
+- **words()** (4 connections) — `tools/run_os_judges.py`
+- **mget()** (3 connections) — `tools/run_os_judges.py`
+- **sha256()** (3 connections) — `tools/run_os_judges.py`
+- **typed()** (2 connections) — `tools/run_os_judges.py`
+- **Mxalloc(16 Kio, ST) ; [Mfree] ; lecture du bloc ; Cconws ; Pterm0.** (1 connections) — `tools/run_os_judges.py`
+- **PRG d'AUTO : Mshrink à 2 Kio, puis Pexec(0, path, args) et Pterm0.** (1 connections) — `tools/run_os_judges.py`
 
 ## Relationships
 
-- [Community 116](Community_116.md) (11 shared connections)
-- [Community 399](Community_399.md) (9 shared connections)
-- [Community 613](Community_613.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 657](Community_657.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 184](Community_184.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
+- [Community 20](Community_20.md) (12 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/FalconNvram.cpp`
-- `src/io/FalconNvram.hpp`
+- `tools/run_os_judges.py`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 74 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

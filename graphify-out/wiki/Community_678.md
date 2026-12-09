@@ -1,26 +1,31 @@
 # Community 678
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **.findModel()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.initialize()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.setModel()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.defaultTabs()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter::initialize()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter::powerOn()** (2 connections) — `src/io/EscpPrinter.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 149](Community_149.md) (5 shared connections)
+- [Community 115](Community_115.md) (4 shared connections)
+- [Community 433](Community_433.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `src/io/EscpPrinter.cpp`
+- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (64%)
+- INFERRED: 5 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

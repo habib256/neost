@@ -1,15 +1,26 @@
 # Community 115
 
-> 37 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **EscpPrinter** (75 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter** (82 connections) — `src/io/EscpPrinter.hpp`
+- **testEscpPrinter()** (3 connections) — `tests/escp_printer_logic.cpp`
+- **.setPageSink()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **PageSink** (2 connections)
 - **.eject()** (1 connections) — `src/io/EscpPrinter.hpp`
 - **.powerOn()** (1 connections) — `src/io/EscpPrinter.hpp`
+- **.bytesReceived()** (1 connections) — `src/io/EscpPrinter.hpp`
+- **.headX()** (1 connections) — `src/io/EscpPrinter.hpp`
+- **.headY()** (1 connections) — `src/io/EscpPrinter.hpp`
+- **.pageDirty()** (1 connections) — `src/io/EscpPrinter.hpp`
+- **.pagesEjected()** (1 connections) — `src/io/EscpPrinter.hpp`
+- **.revision()** (1 connections) — `src/io/EscpPrinter.hpp`
 - **argNeed_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **args_** (1 connections) — `src/io/EscpPrinter.hpp`
+- **band_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **bold_** (1 connections) — `src/io/EscpPrinter.hpp`
+- **bottomMargin_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **bytes_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **command_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **condensed_** (1 connections) — `src/io/EscpPrinter.hpp`
@@ -18,38 +29,31 @@
 - **dataSecond_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **dataStep_** (1 connections) — `src/io/EscpPrinter.hpp`
 - **dataTop_** (1 connections) — `src/io/EscpPrinter.hpp`
-- **dirty_** (1 connections) — `src/io/EscpPrinter.hpp`
-- **doubleStrike_** (1 connections) — `src/io/EscpPrinter.hpp`
-- **ejected_** (1 connections) — `src/io/EscpPrinter.hpp`
-- **elite_** (1 connections) — `src/io/EscpPrinter.hpp`
-- **italic_** (1 connections) — `src/io/EscpPrinter.hpp`
-- **kDpiX** (1 connections) — `src/io/EscpPrinter.hpp`
-- **kDpiY** (1 connections) — `src/io/EscpPrinter.hpp`
-- **kLeftEdge** (1 connections) — `src/io/EscpPrinter.hpp`
-- **kPageH** (1 connections) — `src/io/EscpPrinter.hpp`
-- **kPageW** (1 connections) — `src/io/EscpPrinter.hpp`
-- **kPrintW** (1 connections) — `src/io/EscpPrinter.hpp`
-- *... and 12 more nodes in this community*
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 149](Community_149.md) (21 shared connections)
-- [Community 605](Community_605.md) (7 shared connections)
-- [Community 486](Community_486.md) (3 shared connections)
+- [Community 149](Community_149.md) (15 shared connections)
+- [Community 678](Community_678.md) (4 shared connections)
 - [Community 648](Community_648.md) (2 shared connections)
-- [Community 495](Community_495.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 433](Community_433.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 - [Community 649](Community_649.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 495](Community_495.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/EscpPrinter.hpp`
+- `tests/escp_printer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (96%)
-- INFERRED: 3 (4%)
+- EXTRACTED: 83 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

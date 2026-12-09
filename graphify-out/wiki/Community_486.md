@@ -1,39 +1,34 @@
 # Community 486
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **drawPrinterWindow()** (12 connections) — `src/gui/PrinterWindow.cpp`
-- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
-- **.pagePrinter()** (4 connections) — `src/core/Machine.hpp`
-- **printerPagesDefaultDir()** (4 connections) — `src/gui/PrinterWindow.cpp`
-- **.printerPagesDir()** (3 connections) — `src/core/Machine.hpp`
-- **App** (3 connections)
-- **.bytesReceived()** (2 connections) — `src/io/EscpPrinter.hpp`
-- **Machine** (2 connections)
-- **string** (1 connections)
+- **Action** (12 connections) — `src/io/FalconIde.hpp`
+- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
+- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
+- **Complete** (1 connections) — `src/io/FalconIde.hpp`
+- **None** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
+- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
+- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
 
 ## Relationships
 
-- [Community 115](Community_115.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 605](Community_605.md) (2 shared connections)
-- [Community 495](Community_495.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 217](Community_217.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/PrinterWindow.cpp`
-- `src/io/EscpPrinter.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (63%)
-- INFERRED: 10 (37%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

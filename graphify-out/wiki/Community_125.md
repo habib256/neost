@@ -1,56 +1,78 @@
 # Community 125
 
-> 23 nodes
+> 73 nodes
 
 ## Key Concepts
 
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **.ym250Hz()** (7 connections) — `src/core/YM2149.hpp`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
-- **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
-- **** (5 connections) — `src/core/YM2149.cpp`
-- **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
-- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
-- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
-- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
-- **sampleToFixed()** (2 connections) — `src/core/YM2149.cpp`
-- **tonePeriod()** (2 connections) — `src/core/YM2149.cpp`
-- **array** (2 connections)
-- **ENV_DOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GODOWN** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_GOUP** (1 connections) — `src/core/YM2149.cpp`
-- **ENV_UP** (1 connections) — `src/core/YM2149.cpp`
+- **Bus.hpp** (104 connections) — `src/core/Bus.hpp`
+- **functional** (56 connections)
+- **array** (45 connections)
+- **Bus.hpp** (44 connections) — `src/core/Bus.hpp`
+- **Acsi.hpp** (20 connections) — `src/io/Acsi.hpp`
+- **Ikbd.hpp** (17 connections) — `src/io/Ikbd.hpp`
+- **YM2149.hpp** (14 connections) — `src/core/YM2149.hpp`
+- **FalconIde.hpp** (14 connections) — `src/io/FalconIde.hpp`
+- **Shifter.hpp** (13 connections) — `src/core/Shifter.hpp`
+- **Crossbar.hpp** (13 connections) — `src/core/Crossbar.hpp`
+- **CdRom.hpp** (13 connections) — `src/io/CdRom.hpp`
+- **FalconIde.hpp** (13 connections) — `src/io/FalconIde.hpp`
+- **MidiAcia.hpp** (12 connections) — `src/io/MidiAcia.hpp`
+- **Videl.hpp** (12 connections) — `src/core/Videl.hpp`
+- **Ncr5380.hpp** (10 connections) — `src/io/Ncr5380.hpp`
+- **CdRom.hpp** (10 connections) — `src/io/CdRom.hpp`
+- **CdImage.hpp** (10 connections) — `src/io/CdImage.hpp`
+- **TtRtc.hpp** (9 connections) — `src/io/TtRtc.hpp`
+- **Crossbar.hpp** (9 connections) — `src/core/Crossbar.hpp`
+- **Ncr5380.hpp** (8 connections) — `src/io/Ncr5380.hpp`
+- **TtScsi.hpp** (8 connections) — `src/io/TtScsi.hpp`
+- **TtRtc.hpp** (8 connections) — `src/io/TtRtc.hpp`
+- **Fpu.hpp** (8 connections) — `src/io/Fpu.hpp`
+- **Videl.hpp** (8 connections) — `src/core/Videl.hpp`
+- **TtScsi.hpp** (7 connections) — `src/io/TtScsi.hpp`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 28](Community_28.md) (18 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 460](Community_460.md) (106 shared connections)
+- [Community 550](Community_550.md) (82 shared connections)
+- [Community 701](Community_701.md) (21 shared connections)
+- [Community 14](Community_14.md) (20 shared connections)
+- [Community 61](Community_61.md) (9 shared connections)
+- [Community 124](Community_124.md) (5 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 548](Community_548.md) (4 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 182](Community_182.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/FALCON_BRINGUP.md`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
 - `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/MidiAcia.cpp`
+- `src/io/MidiAcia.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/Scu.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (75%)
-- INFERRED: 18 (25%)
+- EXTRACTED: 473 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

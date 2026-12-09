@@ -1,22 +1,15 @@
 # Community 242
 
-> 37 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **Falcon030 expérimental** (16 connections) — `docs/FALCON_BRINGUP.md`
 - **.startLine()** (9 connections) — `src/core/Videl.hpp`
 - **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
-- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
-- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
-- **Falcon à 68040, générique, expérimental** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **VIDEL** (4 connections) — `docs/FALCON_BRINGUP.md`
 - **.linePixel()** (3 connections) — `src/core/Videl.hpp`
 - **.linePixels()** (2 connections) — `src/core/Videl.hpp`
-- **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
-- **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
-- **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **clk25** (1 connections) — `src/core/Videl.hpp`
 - **cycles** (1 connections) — `src/core/Videl.hpp`
 - **deEnd** (1 connections) — `src/core/Videl.hpp`
@@ -29,22 +22,19 @@
 - **pixels** (1 connections) — `src/core/Videl.hpp`
 - **pixNum** (1 connections) — `src/core/Videl.hpp`
 - **start** (1 connections) — `src/core/Videl.hpp`
-- *... and 12 more nodes in this community*
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 183](Community_183.md) (13 shared connections)
-- [Community 162](Community_162.md) (7 shared connections)
-- [Community 155](Community_155.md) (4 shared connections)
-- [Community 270](Community_270.md) (3 shared connections)
-- [Community 627](Community_627.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
+- [Community 183](Community_183.md) (11 shared connections)
+- [Community 162](Community_162.md) (6 shared connections)
+- [Community 155](Community_155.md) (3 shared connections)
+- [Community 410](Community_410.md) (2 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 60 (79%)
-- INFERRED: 16 (21%)
+- EXTRACTED: 34 (72%)
+- INFERRED: 13 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---
