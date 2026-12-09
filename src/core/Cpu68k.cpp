@@ -1317,6 +1317,19 @@ public:
         serializeFpu(ar);
         ar(fpu.unimp.valid);
         for (auto& w : fpu.unimp.frame) ar(w);
+        // v90 (Moira 8668f3d8) : écritures fautives gardées (WriteBacks). Le 68040 termine
+        // l'instruction dont une écriture a fauté ; le défaut n'est pris qu'à la frontière
+        // suivante (checkForIrq), au début de l'itération d'execute() d'après : une
+        // sauvegarde prise entre les deux le contient. [B] MC68040UM (1993) § 8.4.6.
+        // Mêmes champs que Moira::serialize (adresse, SSW, donnée) ; le reste du
+        // StackFrame est remis à zéro au chargement, pour un état identique à l'octet.
+        ar(writeBacks.count);
+        ar.check(writeBacks.count >= 0 && writeBacks.count <= 2, "68040 pending write-backs");
+        for (auto& wb : writeBacks.wb) {
+            if (ar.loading()) wb = {};
+            ar(wb.addr); ar(wb.ssw); ar(wb.data);
+        }
+        ar.check(!writeBacks.count || (flags & moira::State::CHECK_IRQ), "68040 write-back not signalled");
     }
 
     void serialize030(StateArchive& ar) {

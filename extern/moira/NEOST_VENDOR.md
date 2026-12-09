@@ -12,9 +12,52 @@ Hoffmann](https://github.com/dirkwhoffmann/Moira/tree/c6fbb4eaaaf831ce1f4b11a7b1
 commit `c6fbb4eaaaf831ce1f4b11a7b13442e67fa42d00`. Le dépôt contient le cœur
 et sa licence MIT. Les bancs tiers de l'amont se construisent séparément.
 
+### Mise à jour amont du 2026-12-09 : `6fe85982` → `8668f3d8`
+
+Épingle courante : master amont `8668f3d831be3c7c23f50ccbc20e929adcc9eadd` (fusion de la
+PR #62). Quatre commits : les PR #61 (« 68040: a faulted write does not restart the
+instruction ») et #62 (« MMU: a misaligned operand that crosses a page is translated page by
+page »), versions amont des deux patches locaux du 2026-12-09. Dix fichiers de `Moira/`,
+fusion à trois voies par `git merge-file` (base = amont à `6fe85982`, ours = copie NeoST
+d'avant les deux patches, `2d238cee^`), sans conflit. **Les deux patches locaux sont retirés**,
+ainsi que le correctif `ci` ajouté le matin même (`e5e1c463`) : le code amont pose `ci` par le
+`translate` du premier morceau, qui l'initialise avant toute faute.
+
+Ce que l'amont fait autrement que la copie locale :
+
+- écritures gardées du 68040 (`WriteBacks`, `holdWriteBack`, `takePendingWriteBacks`) : le
+  défaut est pris à la frontière d'instruction suivante par `checkForIrq`, et non à la fin du
+  gestionnaire ; une trace en attente passe dans le bit CT du SSW et reprend au RTE
+  ([B] MC68040UM § 8.4.6.2) ; une faute pendant l'empilement de la trame est une double faute ;
+- accès à cheval (`crossesPage`, `translateAcrossPages`, `readAcrossPages`,
+  `writeAcrossPages`) : la frontière est celle de la **page réelle** (`mmu.pageMask()`), et non
+  tout bloc de 256 octets ; l'accès est découpé en cycles mot et octet alignés
+  ([B] MC68040UM § 7.3) au lieu de cycles octet.
+
+**Adaptation NeoST.** Les quatre appels `watchpointMatches` des chemins à cheval reçoivent le
+type d'accès des watchpoints typés (section « Watchpoints de plage typés ») :
+`watchAccessRead()` en lecture, `WatchAccess::WRITE` en écriture. [F] Ces chemins ne font pas
+avancer l'horloge (pas de `SYNC` après `read8`/`read16`, contrairement aux autres accès du
+fichier) : laissé tel quel pour suivre l'amont, à proposer à Dirk s'il compte.
+
+**État interne nouveau, sérialisé.** `writeBacks` (nombre, puis adresse, SSW et donnée de
+chaque tampon) vit entre la fin d'une instruction et l'itération suivante d'`execute()` :
+une sauvegarde peut le contenir. `serialize040` (`src/core/Cpu68k.cpp`) le reprend, avec les
+champs de `Moira::serialize` ; format d'état **v90**.
+
+Vérifications du 2026-12-09 : A/B `--arch-hash-every 50 --state-hash-every 50` contre le
+binaire d'avant les patches locaux (`2d238cee^`, épingle `6fe85982`) sur ST, STE, Mega STE
+(EmuTOS, démos étalons), ST sous TOS 1.04, TT (EmuTOS 512 Ko, TOS 3.06) et Falcon (EmuTOS
+512 Ko, TOS 4.04) : empreintes d'architecture identiques partout, empreintes d'état identiques
+à l'octet une fois le numéro de format neutralisé. Contre `main` à `e5e1c463`, le TT et le
+Falcon divergeaient dès la trame 50 : la copie locale prenait le chemin octet par octet pour
+tout accès franchissant un bloc de 256 octets, même dans une grande page. `run_falcon040.py`
+passe ; `run_linux.py all --check` et `all --net --check` (SSH) passent sur le Falcon030, le
+Falcon à 68040 et le TT030. `tools/run_moira_runner.sh` est épinglé à `8668f3d8`.
+
 ### Mise à jour amont du 2026-12-08 : `b0c0c0f7` → `6fe85982`
 
-Épingle courante : master amont `6fe859828f40fcc7d307d731ef4028fa2eb94edb`
+Épingle de cette mise à jour : master amont `6fe859828f40fcc7d307d731ef4028fa2eb94edb`
 (« Improved 68040 MMU performance »). Cinq commits, trois fichiers de `Moira/` :
 
 - `MMU/MMU040.cpp` et `MMU/MMU040.h` (`6fe8598`) : les ATC du 68040 deviennent des caches
@@ -1008,65 +1051,10 @@ Garde : `neost-selftest`, « 68030 sous PMMU » (`tests/tt_mmu030_logic.cpp`), c
 une page utilisateur absente, trame relevée par le gestionnaire (SR utilisateur, PC = cible,
 FB + RB, étage B = cible), page validée, code utilisateur exécuté.
 
-## MC68040 : écriture fautive terminée, pas relancée (2026-12-09)
+## ~~MC68040 : écriture fautive terminée, pas relancée~~ et ~~MMU : accès à cheval sur deux pages~~ (2026-12-09)
 
-Avant : un défaut de la MMU sur une écriture avortait l'instruction ; `processException`
-restaurait les registres et la trame $7 empilait le PC de l'instruction fautive, avec
-l'écriture dans WB3. Le gestionnaire de Linux (`access_error040`, `do_040writebacks`,
-arch/m68k/kernel/traps.c @ v7.3) fait la réécriture, puis le RTE relançait l'instruction :
-une lecture-modification-écriture était appliquée deux fois. Sous Linux/m68k, `ld.so` reloge
-sa section dynamique par `add.l d1,4(a0)` sur une page copiée à la première écriture : le
-pointeur `DT_STRTAB` passait de $00000550 à $80000550 au lieu de $C0000550, puis SIGSEGV
-dans tout programme dynamique (dropbear).
-
-[B] M68040 User's Manual (Motorola, 1993, `extern/datasheets/MC68040_Users_Manual_1993.pdf`,
-sha256 `93741393…`) § 8.4.6, p. 8-24 à 8-29 : la trame contient « pending write-backs that the
-access error exception handler must complete » ; seule la faute de prefetch relance
-l'instruction. [D] Hatari `src/cpu/gencpu.c:2531-2540 @ 36a8acf0` (`gen_set_fault_pc`) : avant
-la dernière écriture d'une instruction 68040, `regs.instruction_pc` passe à l'instruction
-suivante et `mmu_restart = false`.
-
-Patch : `Moira::PendingWrites040`. `execute()` et `resumeInstruction()` arment l'état autour
-du gestionnaire (68040, MMU active). `writeBus` garde la faute ATC d'une écriture (la
-première en WB3 avec FA et SSW, la deuxième en WB2) et laisse l'instruction se terminer.
-`deliverPendingWrites040` prend ensuite le défaut : trame $7, PC = instruction suivante.
-Toute autre exception pendant l'instruction efface ce qui est gardé et garde la relance.
-Aucun état sauvegardé : tout se règle dans le même `execute()`.
-
-[F] Un troisième défaut d'écriture dans la même instruction (MOVEM, MOVEP sur une page
-absente) retombe sur la relance : le 68040 réel continue MOVEM par le bit CM, non modélisé.
-[F] Les erreurs de bus physiques (TEA) sur une écriture gardent l'ancien comportement.
-Banc : `tools/run_falcon040.py`, « page fault 2 (write) » exige PC = instruction + 10.
-
-## MMU : accès non aligné à cheval sur deux pages (2026-12-09)
-
-Avant : `readBus` et `writeBus` traduisaient l'adresse logique du premier octet et
-accédaient aux suivants derrière elle, en mémoire physique. Les deux pages d'un opérande à
-cheval ne sont pas voisines en mémoire physique : la seconde partie était lue ou écrite
-dans une autre page. Sous Linux/m68k (68040), `ld.so` teste le bourrage de `e_ident` par
-`tst.l 13(a2)` sur un tampon de pile à cheval sur deux pages, et refusait
-`libtommath.so.1` (« nonzero padding in e_ident »). Le 68030 de Moira avait le même défaut.
-
-[B] M68040 User's Manual (Motorola, 1993) § 8.4.6.2 : bit MA du SSW, accès non aligné qui
-franchit une page, FA = adresse de début de l'accès. Le noyau Linux en dépend :
-`access_error040` arrondit l'adresse à la page suivante quand MA est posé
-(arch/m68k/kernel/traps.c @ v7.3).
-
-Patch : `crossesBlock` (68020+, MMU active, opérande qui franchit un bloc de 256 octets, la
-plus petite page du 68030) et `translateCrossing` (traduit le début et le bloc suivant ;
-sur 68040, un défaut sur le second porte FA = début de l'accès et MA). Les octets sont
-ensuite transférés un par un vers la bonne page physique. Les deux pages sont traduites avant
-toute écriture : un défaut laisse la mémoire intacte.
-
-[F] Les cycles de bus d'un tel accès sont des cycles octet (timing approché). [F] Le 68030
-réel découpe l'accès en cycles alignés et rapporte l'adresse du cycle fautif : ici, FA est
-le début du second bloc.
-
-
-Correctif du 2026-12-09 : `writeBus` sortait de ces deux chemins (accès à cheval, écriture
-gardée du 68040) sans poser `*ci`, l'attribut d'inhibition de cache que `writeDataCache` passe
-ensuite au cache de données du 68030 : lecture d'un `bool` non initialisé (UBSan, job
-« Debug + ASan/UBSan » de la CI, TT030 sous EmuTOS 512 Ko dès les premières trames).
-`translateCrossing` pose maintenant `ci` = OU des deux pages ; l'écriture gardée pose
-`ci = true` (elle n'a pas atteint la mémoire, le cache ne doit pas l'allouer). [F] Le cache
-ne sait pas quelle page commande chacun des deux mots longs touchés : l'inhibition l'emporte.
+Deux patches locaux du 2026-12-09 (`2d238cee`), intégrés par l'amont le même jour sous une
+forme réécrite (PR #61 et #62, épingle `8668f3d8`) : ce ne sont plus des patches NeoST. Voir
+« Mise à jour amont du 2026-12-09 » en tête de fichier pour ce qui a changé entre la copie
+locale et la version fusionnée. Le récit de la panne de `ld.so` qui les a motivés (relogement
+appliqué deux fois, `nonzero padding in e_ident`) reste dans `CHANGELOG.md` au 2026-12-09.

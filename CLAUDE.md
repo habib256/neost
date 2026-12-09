@@ -20,7 +20,7 @@ le TT030 et le Falcon030 ne sont plus expérimentaux** (décision de l'auteur) :
 dans le README et les notes de version comme les ST. Les modèles vendus (520 ST … Falcon 040)
 se choisissent dans la barre d'outils et la page web (`core/MachinePresets`).
 Depuis la **0.7.0** (29 novembre 2026, `67996e20`), NeoST porte le cœur officiel de Dirk W. Hoffmann (Moira 6.0b1, `c6fbb4ea`,
-mis à jour sur le master amont `6fe85982` le 8 décembre 2026).
+mis à jour sur le master amont `8668f3d8` le 9 décembre 2026).
 Les quatre machines ST utilisent son interpréteur 68000. La migration et ses
 critères d’acceptation sont dans `docs/MIGRATION_MOIRA_070.md`. Le profil TT030 utilise le 68030, la PMMU et le 68882.
 Le palier complet exerce le bureau GEM de TOS 3.06 UK/DE, le moniteur

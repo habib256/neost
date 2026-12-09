@@ -205,6 +205,7 @@ Moira::clearState()
     flags &= debuggerFlags;
     restart = { };
     dataCycle = { };
+    writeBacks = { };
     rmwCycle = false;
 
     iCache.clear();
@@ -356,11 +357,8 @@ Moira::execute()
             const Registers snapshot = reg;
 
             try {
-                armPendingWrites040();
                 (this->*((flags & LOOPING) ? loop[queue.ird] : exec[queue.ird]))(queue.ird);
-                deliverPendingWrites040();
             } catch (const std::exception &exc) {
-                pending040 = {};
                 processException(exc, &snapshot);
             }
 
@@ -401,33 +399,6 @@ Moira::execute()
     return clock - start;
 }
 
-void
-Moira::armPendingWrites040()
-{
-    pending040 = {};
-    pending040.armed = cpuModel >= CPUModel::M68EC040 && mmu.isEnabled();
-}
-
-void
-Moira::deliverPendingWrites040()
-{
-    pending040.armed = false;
-    if (!pending040.count) return;
-
-    // The instruction has completed: the frame stacks the next instruction
-    StackFrame frame = pending040.first;
-    frame.pc = reg.pc - 2;
-    pending040.count = 0;
-    pending040.deliver = true;
-
-    try {
-        execBusError<Core::C68020>(frame, 0, nullptr);
-    } catch (const std::exception &exc) {
-        pending040 = {};
-        processException(exc);
-    }
-}
-
 i64
 Moira::execute(i64 cycles)
 {
@@ -458,11 +429,8 @@ Moira::resumeInstruction()
     const bool restartable = flags & (State::SAVE_REGS | State::MMU);
 
     try {
-        if (restartable) armPendingWrites040();
         (this->*exec[queue.ird])(queue.ird);
-        deliverPendingWrites040();
     } catch (const std::exception &exc) {
-        pending040 = {};
         processException(exc, restartable ? &snapshot : nullptr);
     }
 
@@ -660,6 +628,7 @@ Moira::reset()
     fcSource = 0;
     budget = { };
     dataCycle = { };
+    writeBacks = { };
     rmwCycle = false;
 
     iCache.flush();
@@ -762,6 +731,9 @@ Moira::setFC(u8 value)
 bool
 Moira::checkForIrq()
 {
+    // A write that has faulted on the 68040 is reported first (see WriteBacks)
+    if (takePendingWriteBacks()) return true;
+
     // Level 7 is edge triggered. The interrupt can be taken again once the polled level has dropped.
     if (reg.ipl < 7) nmiTaken = false;
 

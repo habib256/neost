@@ -1450,7 +1450,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 89;
+static constexpr uint16_t kStateVersion = 90;
 // Deux bits libres dans les flags de configuration. L'ancien état par défaut
 // (WS3 = 0) garde le même format et la même empreinte.
 constexpr uint8_t kWakeStateMask = 0xC0;
@@ -1459,6 +1459,7 @@ static int wakeStateFromFlags(uint8_t flags) {
     constexpr int states[] = {3, 1, 2, 4};
     return states[flags >> 6];
 }
+// v90 : écritures fautives gardées du 68040 (Moira 8668f3d8, WriteBacks) dans la section CPU.
 // v89 : ATC du 68040 à ensembles (Moira 6fe85982) : compteurs de remplacement, plus de bit
 // d'historique par entrée.
 // v88 : Falcon à 68040 générique : processeur et fréquence dans l'octet de configuration,
