@@ -4,7 +4,7 @@
 honest about what is measured and what is guessed.**
 
 **[Try it in your browser](https://habib256.github.io/neost/)** ·
-**[Download 0.7.2](https://github.com/habib256/neost/releases/latest)** (macOS, Windows, Linux, Raspberry Pi, Android) ·
+**[Download 0.7.3](https://github.com/habib256/neost/releases/latest)** (macOS, Windows, Linux, Raspberry Pi, Android) ·
 [Build it](#build-from-source) · [Documentation](#documentation)
 
 ![NeoST running a Spectrum 512 picture, with the configuration panel and live 68000 registers](docs/img/neost-gui.png)
@@ -120,11 +120,7 @@ cmake --build build-libretro -j --target neost_libretro
   and IDE; NetBSD 11.1 up to its installer and a shell on the TT.
   [Recipes](docs/TEST_SOFTWARE.md)
 
-**In the 0.7.2 downloads:** all of the above; the machine is chosen in
-**Configuration**, and the 68040 by `falcon_cpu=68040` and `falcon_cpu_mhz=32` in
-`neost.cfg` (`--falcon-cpu`, `--falcon-cpu-mhz` in `neost-headless`).
-
-**In the current sources only** (build from source, or the web page):
+**In the 0.7.3 downloads:** all of the above, and:
 
 - **A model menu** in the toolbar and in the web page — 520 ST, 1040 ST, Mega ST, 520 STE,
   1040 STE, Mega STE, TT030, Falcon 030, Falcon 040. One click sets the machine, RAM, fast
@@ -133,15 +129,16 @@ cmake --build build-libretro -j --target neost_libretro
   RAM, EmuTOS only.
 - **Falcon boot resolution** (*Configuration → Screen*): the real modes of the chosen
   monitor, PAL and overscan on RGB/TV, written to NVRAM as *Set Video* does.
-- **Linux/m68k** boots to a BusyBox shell on the Falcon030, the Falcon with 68040 and the
-  TT030, with SSH into the guest — kernel, initramfs and sources are in
-  [`linux/`](linux/README.md):
-
-  ```sh
-  python3 tools/run_linux.py falcon030     # or falcon040, tt
-  ```
 - **Epson 9-pin printers** on the parallel port (FX-80 and six more models): each printed
   sheet becomes a PNG.
+
+**From the source tree:** Linux/m68k boots to a BusyBox shell on the Falcon030, the Falcon
+with 68040 and the TT030, with SSH into the guest — kernel, initramfs and sources are in
+[`linux/`](linux/README.md):
+
+```sh
+python3 tools/run_linux.py falcon030     # or falcon040, tt
+```
 
 ## What makes it different
 
@@ -355,14 +352,14 @@ be opened up.
 
 ## Where it stands
 
-**NeoST 0.7.2** (8 December 2026) —
-[release notes and downloads](https://github.com/habib256/neost/releases/tag/0.7.2) ·
+**NeoST 0.7.3** (9 December 2026) —
+[release notes and downloads](https://github.com/habib256/neost/releases/tag/0.7.3) ·
 [`CHANGELOG.md`](CHANGELOG.md)
 
 - The ST, Mega ST, STE and Mega STE run on Dirk W. Hoffmann's Moira 6.0b1 68000
   interpreter; the TT030 and Falcon030 on its 68030.
   [Migration and verification results](docs/MIGRATION_MOIRA_070.md)
-- 0.7.2 writes **v89 save states**. To resume an older state, open it with the build that
+- 0.7.3 writes **v90 save states**. To resume an older state, open it with the build that
   created it.
 - macOS and Linux are the development platforms; the Windows package is verified in CI
   only, the Android package under QEMU only.

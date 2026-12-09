@@ -1,10 +1,33 @@
 # Changelog — NeoST
 
 (c) 2026 VERHILLE Arnaud. **La chronologie** : releases, puis les chantiers datés dans
-l'ordre inverse. Version courante : **0.7.2**.
+l'ordre inverse. Version courante : **0.7.3**.
 
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
+
+## 0.7.3 — TT030 et Falcon030 de plein droit, modèles en un clic, Linux/m68k (2026-12-09)
+
+**Le TT030 et le Falcon030 ne sont plus expérimentaux.**
+
+- **Modèles en un clic** (barre d’outils et page web) : 520 ST, 1040 ST, Mega ST, 520 STE,
+  1040 STE, Mega STE, TT030, Falcon 030, Falcon 040. Chaque modèle démarre avec sa
+  mémoire, son moniteur, ses coprocesseurs tels que livrés et son TOS d’origine s’il est
+  dans `roms/`, sinon l’EmuTOS de sa taille.
+- **Résolution de démarrage du Falcon** (*Configuration → Screen*) : modes réels du
+  moniteur, PAL et overscan, écrits en NVRAM comme le fait *Set Video*.
+- **Linux/m68k** démarre jusqu’au shell sur le Falcon030, le Falcon à 68040 et le TT030,
+  avec SSH dans la machine (`linux/`, `tools/run_linux.py`, depuis les sources).
+- **Imprimantes Epson 9 aiguilles** sur le port parallèle (FX-80 et six autres modèles) :
+  chaque feuille devient une image PNG.
+- **Fenêtre Keyboard** : vraie disposition du ST, avec ses dix touches de fonction.
+- **Cœur** : Moira suit le master amont `8668f3d8`, qui intègre deux correctifs du 68040
+  et de la MMU trouvés par Linux (écriture fautive, opérande à cheval sur deux pages).
+- **README réécrit** pour le visiteur.
+
+Le format d'état passe à **v90** : un état de la 0.7.2 se reprend avec le binaire qui l'a
+créé. [Détail par puce](docs/IMPLEMENTED.md) ·
+[Notes de version en anglais](docs/release-notes/0.7.3.md)
 
 ## 0.7.2 — Falcon à 68040 expérimental, robustesse face aux entrées hostiles (2026-12-08)
 
