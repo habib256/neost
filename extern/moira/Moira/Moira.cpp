@@ -356,8 +356,11 @@ Moira::execute()
             const Registers snapshot = reg;
 
             try {
+                armPendingWrites040();
                 (this->*((flags & LOOPING) ? loop[queue.ird] : exec[queue.ird]))(queue.ird);
+                deliverPendingWrites040();
             } catch (const std::exception &exc) {
+                pending040 = {};
                 processException(exc, &snapshot);
             }
 
@@ -398,6 +401,33 @@ Moira::execute()
     return clock - start;
 }
 
+void
+Moira::armPendingWrites040()
+{
+    pending040 = {};
+    pending040.armed = cpuModel >= CPUModel::M68EC040 && mmu.isEnabled();
+}
+
+void
+Moira::deliverPendingWrites040()
+{
+    pending040.armed = false;
+    if (!pending040.count) return;
+
+    // The instruction has completed: the frame stacks the next instruction
+    StackFrame frame = pending040.first;
+    frame.pc = reg.pc - 2;
+    pending040.count = 0;
+    pending040.deliver = true;
+
+    try {
+        execBusError<Core::C68020>(frame, 0, nullptr);
+    } catch (const std::exception &exc) {
+        pending040 = {};
+        processException(exc);
+    }
+}
+
 i64
 Moira::execute(i64 cycles)
 {
@@ -428,8 +458,11 @@ Moira::resumeInstruction()
     const bool restartable = flags & (State::SAVE_REGS | State::MMU);
 
     try {
+        if (restartable) armPendingWrites040();
         (this->*exec[queue.ird])(queue.ird);
+        deliverPendingWrites040();
     } catch (const std::exception &exc) {
+        pending040 = {};
         processException(exc, restartable ? &snapshot : nullptr);
     }
 

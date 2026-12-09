@@ -142,9 +142,9 @@ Moira::writeStackFrame0111(u16 sr, u32 pc, u16 nr, u16 ssw, u32 addr, u32 dataOu
     for (int i = 0; i < 4; i++) push<C, Long>(0);   // PD3 ... PD0
     push<C, Long>(0);                               // WB1A
 
-    // Write-back 2 (unused)
-    push<C, Long>(0);                               // WB2D
-    push<C, Long>(0);                               // WB2A
+    // Write-back 2 (NEOST: the second held write of a completed instruction)
+    push<C, Long>(pending040.wb2d);                 // WB2D
+    push<C, Long>(pending040.wb2a);                 // WB2A
 
     // Write-back 3 (the faulting write)
     bool write = !(ssw & SSW040::RW);
@@ -156,7 +156,8 @@ Moira::writeStackFrame0111(u16 sr, u32 pc, u16 nr, u16 ssw, u32 addr, u32 dataOu
 
     // Write-back status words
     push<C, Word>(0);                               // WB1S
-    push<C, Word>(0);                               // WB2S
+    push<C, Word>(pending040.wb2s);                 // WB2S
+    pending040.wb2s = 0; pending040.wb2a = pending040.wb2d = 0;
     push<C, Word>(write ? 0x80 | (ssw & 0x7F) : 0); // WB3S
 
     // Special status word
@@ -486,9 +487,12 @@ Moira::execBusError(StackFrame frame, int delay, const Registers *saved)
 
     } else if (cpuModel >= CPUModel::M68EC040) {
 
-        // The write-back buffer 3 holds the data of a faulting write
+        // The write-back buffer 3 holds the data of a faulting write. NEOST: the frame
+        // of a completed instruction (held writes) stacks the next instruction.
         bool write = !(frame.ssw & SSW040::RW);
-        writeStackFrame0111<C>(status, reg.pc0, 2, frame.ssw, frame.addr, write ? frame.data : 0);
+        u32 pc = pending040.deliver ? frame.pc : reg.pc0;
+        pending040.deliver = false;
+        writeStackFrame0111<C>(status, pc, 2, frame.ssw, frame.addr, write ? frame.data : 0);
 
     } else if (cpuModel >= CPUModel::M68EC030) {
 

@@ -209,6 +209,26 @@ protected:
     // A faulted data cycle that the bus error handler may complete (68030)
     DataCycle dataCycle {};
 
+    /* NEOST (68040): faulted writes of the running instruction. The 68040 does not
+     * restart an instruction whose write has faulted: the instruction completes, the
+     * write is left pending in a write-back buffer of the access error frame, the
+     * handler performs it, and RTE resumes at the next instruction. Restarting it
+     * after the handler has done the write-back applies a read-modify-write twice
+     * (Linux: "add.l d1,4(a0)" in ld.so relocated a pointer twice on a
+     * copy-on-write fault). [B] M68040 User's Manual (1993) § 8.4.6 and p. 8-28:
+     * pending write-backs "must be completed by the exception handler".
+     * [D] Hatari src/cpu/gencpu.c:2531-2540 @ 36a8acf0 (gen_set_fault_pc: the PC of
+     * the next instruction and no restart before the last write of an instruction).
+     */
+    struct PendingWrites040 {
+        bool armed = false;     // set while an instruction handler runs (MMU on, 68040)
+        int count = 0;          // faulted writes held (2 at most: WB3, then WB2)
+        StackFrame first {};    // first faulted write: FA, SSW, WB3
+        u16 wb2s = 0;           // second faulted write (WB2)
+        u32 wb2a = 0, wb2d = 0;
+        bool deliver = false;   // execBusError: frame of a completed instruction
+    } pending040 {};
+
     // Set while CAS, CAS2, or TAS accesses its operand (read-modify-write cycle)
     bool rmwCycle {};
 
@@ -1132,6 +1152,10 @@ private:
 
     // Called when an instruction (or exception) has been processed: pc0 moves to the next instruction
     void advancePC0() { reg.prev_pc0 = reg.pc0; reg.pc0 = reg.pc - 2; }
+
+    // NEOST (68040): holds the faulted writes of an instruction (see PendingWrites040)
+    void armPendingWrites040();
+    void deliverPendingWrites040();
 
     // Enables or disables trace mode (T1 flag)
     void setTraceFlag() { reg.sr.t1 = true; flags |= State::TRACING; }

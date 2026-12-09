@@ -1143,7 +1143,7 @@ processeur, la même fréquence et la même taille de RAM rapide.
 | Bus | DSACK 32 bits partout ; la « carte » découpe vers le bus de 16 bits | [B] M68040UM/AD Rév. 1 (1993, SHA-256 93741393…) § 7.2 p. 7-3 |
 | Durées | RAM rapide au temps de table ; carte mère : 4 horloges par cycle de 16 bits (8 à 32 MHz), un long en deux cycles | [F], sonde `cpu.card040.motherboard_cycle` ; [B] CT60 Hardware Guide Rév. 5.2 (R7b) pour les deux cycles AS d'un long |
 | Plan mémoire | carte mère en `$00xxxxxx` et en image `$FFxxxxxx`, RAM rapide en `$01000000` (`--tt-ram`), erreur de bus ailleurs | [D] Hatari `src/cpu/memory.c:1743-1770,1833-1851` @ 36a8acf0 ; [B] CT60 Hardware Guide Rév. 5.2 (image `$FF000000`, SDRAM en `$01000000`) ; [F] le reste |
-| Access error | trame format `$7`, SSW, FA ; WB3 = écriture fautive ; reprise par relance de l'instruction | [B] M68040UM § 8.4.6 p. 8-24 à 8-28 ; Moira `MoiraExceptions_cpp.h:138-176,486-491` |
+| Access error | trame format `$7`, SSW, FA ; lecture fautive : relance de l'instruction ; écriture fautive : instruction terminée, écriture en attente en WB3 (puis WB2), PC = instruction suivante ; accès à cheval sur deux pages : traduit page par page, bit MA | [B] M68040UM § 8.4.6 p. 8-24 à 8-29 ; [D] Hatari `src/cpu/gencpu.c:2531-2540` @ 36a8acf0 ; `extern/moira/NEOST_VENDOR.md` (2026-12-09) |
 | Caches | non modélisés : cohérence parfaite, CINV/CPUSH sans effet | [F] limite (cf. `Cpu68k.cpp`, `selectMachineModel`) |
 | FPU | intégrée (68040) ; FSIN et les autres fonctions absentes du silicium prennent le vecteur 11, format `$2` ; aucune sur le 68LC040 | [B] M68040UM § 9.6 et Table 9-10 p. 9-21 |
 | États | format v89 (v88 jusqu'au Moira `6fe85982`, qui remplace le bit d'historique des ATC par deux compteurs de remplacement) : processeur et fréquence dans l'octet de configuration du Falcon, taille de la RAM rapide, MMU 040, FPU et trame UNIMP | `run_falcon040.py`, selftest |
@@ -1161,24 +1161,28 @@ processeur, la même fréquence et la même taille de RAM rapide.
   données superviseur), FA = l'adresse.
 - Deux fautes de page en mode utilisateur (descripteurs invalides) : lecture puis écriture,
   le gestionnaire valide le descripteur, complète WB3 si WB3S est valide, `PFLUSHA`, `RTE` ;
-  l'instruction reprend, la donnée est lue et écrite. Une page aliasée prouve la MMU après la
+  la lecture reprend à l'instruction fautive (PC − instruction = 0), l'écriture à la
+  suivante (PC − instruction = 10, depuis le 2026-12-09) ; la donnée est lue et écrite. Une page aliasée prouve la MMU après la
   reprise d'un état pris en mode utilisateur, MMU active.
 - `sqrt((2 + 3) × 4 / 5)` = 2 par FADD/FMUL/FDIV/FSQRT ; FSIN : vecteur 11, format `$2`,
   PC empilé = FSIN + 4.
 
 ### Écarts connus, gardés
 
-- **PC empilé d'une faute d'écriture.** [B] M68040UM p. 8-24 : la colonne « Stacked PC Points
-  To » du format `$7` dit « Next Instruction ». Lecture (déduction) : une écriture fautive est
-  en attente dans les tampons d'écriture différée, l'instruction est finie, le PC désigne la
-  suivante et le gestionnaire complète les écritures (§ 8.4.6.7). Moira empile l'instruction
-  fautive et la relance après `RTE` (banc : PC − instruction = 0). Un gestionnaire conforme
-  (qui complète WB3) voit donc l'écriture faite deux fois, sans effet sur la RAM ; un
-  gestionnaire qui lit le PC empilé voit une adresse différente du silicium. Tranché par : le
-  PC empilé sur un 68040 réel, ou une reprise différée des écritures dans Moira.
+- **PC empilé d'une faute d'écriture : corrigé le 2026-12-09.** Moira empilait l'instruction
+  fautive et la relançait après `RTE`. Avec un gestionnaire conforme, qui complète WB3, une
+  instruction lecture-modification-écriture était donc appliquée deux fois. Linux/m68k l'a
+  montré : `ld.so` relogeait un pointeur deux fois (`add.l d1,4(a0)` sur une page copiée à
+  la première écriture), d'où un SIGSEGV dans tout programme dynamique (`linux/README.md`).
+  L'écriture fautive est désormais tenue en attente et l'instruction se termine.
+  [B] M68040UM p. 8-24 (« Next Instruction ») et § 8.4.6.7 ; [D] Hatari `gencpu.c:2531-2540`.
+- **Accès non aligné à cheval sur deux pages : corrigé le 2026-12-09.** La seconde partie
+  était lue dans la page physique voisine ; elle est maintenant traduite, avec le bit MA du
+  SSW si elle fait défaut (§ 8.4.6.2). Les cycles sont des cycles octet [F].
 - **Bits de continuation CP, CU, CT, CM** (§ 8.4.6.2) : jamais posés. CM est équivalent à la
   relance (registres de l'adresse effective restaurés, « All operand accesses for the MOVEM
-  that occurred before the faulted access are repeated ») ; CT, CP et CU (trace, FP en
+  that occurred before the faulted access are repeated ») : au troisième défaut d'écriture
+  d'une même instruction, Moira relance ; CT, CP et CU (trace, FP en
   attente pendant une faute d'accès) ne sont pas modélisés.
 - **68LC040, F-line** : [B] M68040UM annexe A.5.1 : trame format `$4` (adresse effective et PC
   de l'instruction) ; Moira prend la F-line en format `$0`. Relevé par le banc, sans verdict.

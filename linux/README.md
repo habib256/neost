@@ -10,6 +10,11 @@ python3 tools/run_linux.py falcon030        # ouvre le GUI : Linux démarre en ~
 python3 tools/run_linux.py falcon040
 python3 tools/run_linux.py tt
 python3 tools/run_linux.py all --check      # headless, les trois machines (~90 s)
+
+python3 tools/run_linux.py falcon040 --net  # GUI + réseau : SSH sur 127.0.0.1:2222
+python3 tools/run_linux.py tt --net --serve # headless, tourne jusqu'à Ctrl-C
+python3 tools/run_linux.py ssh 'cat /proc/cpuinfo'   # commande dans l'Atari
+python3 tools/run_linux.py all --net --check         # SSH vérifié sur les trois (~2 min)
 ```
 
 Le GUI tourne sur une configuration isolée : le `neost.cfg` de l'utilisateur n'est ni lu
@@ -21,6 +26,31 @@ GEMDOS émulé). On arrive sur un shell BusyBox, sur le framebuffer 640 × 400 m
 `--check` copie `linux/hd` dans un dossier temporaire, ajoute `debug=par` à la ligne de
 commande (les messages du noyau sortent sur le port parallèle, capturés par
 `--printer`), puis exige « Run /init as init process » et le framebuffer, sans panique.
+
+## Réseau et SSH (`--net`)
+
+Sur l'Atari, Linux se pilote de l'intérieur : `run_linux.py ssh 'COMMANDE'` exécute une
+commande en root et rend sa sortie, ce qui permet d'écrire des bancs qui sollicitent la MMU
+et les puces depuis Linux.
+
+- **Disque.** NeoST ne branche pas à la fois l'EtherNEC et la cartouche du lecteur GEMDOS :
+  les deux occupent le port cartouche (`Machine::enableEtherNec`). `--net` copie donc
+  `linux/hd` sur une image FAT16 temporaire de 32 Mio, montée en IDE sur le Falcon et en
+  SCSI (cible 0) sur le TT. EmuTOS 512 Ko monte la partition sans pilote et lance
+  `C:\AUTO\ATABOOT.PRG` ; TOS 4.04 et 3.06 n'ont pas ce pilote en ROM.
+- **Réseau.** Le noyau voit la NE2000 de l'EtherNEC (`CONFIG_ATARI_ETHERNEC`, interrogée
+  par le timer). `/init` lui donne l'adresse fixe 10.0.2.15 du NAT de NeoST (passerelle
+  10.0.2.2) et envoie un ping à la passerelle. Ce ping est nécessaire : le NAT n'accepte
+  aucune connexion entrante avant d'avoir vu une trame de l'invité
+  (`extern/nat/BuiltinNatBackend.cpp:683`).
+- **SSH.** Dropbear et ses bibliothèques glibc sont dans `hd/SSH`. `/init` monte `/dev/sda1`
+  en lecture seule et lance Dropbear depuis la partition : le noyau lit les exécutables
+  depuis le disque. Les copier dans l'initramfs (5,5 Mio avec BusyBox) épuise les 14 Mio
+  du Falcon030 (`-ENOSPC` au dépaquetage).
+- **Sécurité.** Le compte root n'a pas de mot de passe (`dropbear -B`). Le port 22 n'est
+  publié que sur 127.0.0.1 de l'hôte (`--nat-forwards tcp:127.0.0.1:2222:22`).
+- **Délais.** La clé ed25519 est générée au démarrage. Une connexion prend environ 30 s
+  sur le Falcon030.
 
 ## Les machines
 
@@ -43,15 +73,25 @@ FastRAM : c'est la taille retenue.
 
 | Fichier | Provenance | SHA-256 |
 |---|---|---|
-| `VMLINUX` | Linux 7.3 + 2 correctifs d'Hatari + `src/kernel.config`, compilé par `src/build_kernel.sh` (m68k-elf-gcc 16.2), symboles retirés | `3ebafacec9e94d3edc172e3b62df82e4b60923aa091be6a96e38ad91944a5aff` |
-| `INITRD.CPI` | `src/mkinitrd.py` : `/init` + BusyBox 1.38.0 statique | `6aaee5ae5a147f2a70213403beec1d021c0c70c793f9b62200d01938591b1c37` |
-| `ATABOOT.TTP` | ataboot 3.3 (« 6.0snapshot ») du paquet Debian `atari-bootstrap` 3.3-6.1, octets 22-25 (`prgflags`) mis à 0 | `5b74e9f01bc4aa3938b69a4b9f95cca98f04ec0ffc9cf1c9aef201789ad867a3` |
+| `VMLINUX` | Linux 7.3 + 2 correctifs d'Hatari + `src/kernel.config` (EtherNEC compris), compilé par `src/build_kernel.sh` (m68k-elf-gcc 16.2), symboles retirés | `fed30a993241208b92478b070ecf0272c6bfd5fe0d1c606665a20282fdff7b4a` |
+| `INITRD.CPI` | `src/mkinitrd.py` : `/init` + BusyBox 1.38.0 statique | `7289a7200631cd631e9ab7ad0068c16ee7aaa8497dff045609068bcec506bb9b` |
+| `ATABOOT.TTP` | ataboot 3.3 (« 6.0snapshot ») du paquet Debian `atari-bootstrap` 3.3-6.1, corrigé par `src/ataboot/patch_ataboot.py` : `prgflags` à 0, `cpusha bc` avant de couper les caches | `da6b0b5f44bab521ef355d8bb90d2ac29ec60aceaedeba90fca74430e8f8b8c2` |
+| `SSH/` | Dropbear 2026.94 (`dropbear`, `dropbearkey`) et les bibliothèques qu'il charge (`ld.so.1`, `libc.so.6`, `libcrypt.so.1`, `libtomcrypt.so.1`, `libtommath.so.1`, `libgmp.so.10`, `libz.so.1`), extraits tels quels des paquets ci-dessous | `shasum -a 256 linux/hd/SSH/*` |
 | `BOOTARGS` | arguments d'ataboot et ligne de commande du noyau | — |
 
-Paquets Debian Ports (m68k) d'origine :
-`busybox-static_1.38.0-3_m68k.deb` (SHA-256 `4fb7f78e…ed9bc5`) et
-`atari-bootstrap_3.3-6.1_m68k.deb` (SHA-256 `75b6de14…645f2c21`), sur
-`http://ftp.ports.debian.org/debian-ports/pool-m68k/main/`.
+Paquets Debian Ports (m68k) d'origine, sur `http://ftp.ports.debian.org/debian-ports/pool-m68k/main/` :
+
+| Paquet | SHA-256 |
+|---|---|
+| `busybox-static_1.38.0-3` | `4fb7f78eb996019f2a484ec6b4ec5b5ccf2103961c18d678eb1091ff85ed9bc5` |
+| `atari-bootstrap_3.3-6.1` | `75b6de14157eb1293b8dcf8bb496fb0e0a5e7d941ed216a411e8aa30645f2c21` |
+| `dropbear-bin_2026.94-1` | `e3b81526456f7cd9d1a15a1b1741457e3b10f4519c8d776af1aee64a2e161ec1` |
+| `libc6_2.43-8` | `6488bb3c548398e740af88a2d5f94886bfdb6ee4ff8d7180726ab047c78bceee` |
+| `libcrypt1_4.5.2+20251210-1` | `2520e6724fef1a4e03562f310d29e4c12e147e05d93f1ef10b78dac76fd0c8d1` |
+| `libtomcrypt1_1.18.2+dfsg-8` | `3561865faba518b1b099e2d50221a8e1e464ad6607660c7c0f3c086611c86c85` |
+| `libtommath1_1.3.0-1+b2` | `56b8d350660db985c772d524ed4fbff502306afa7fba74476001f059049249c4` |
+| `libgmp10_6.3.0+dfsg-5+b2` | `286db8a205f44e42c163b9859e8fb15c150135251a33629ada6b8305652a6f6a` |
+| `zlib1g_1.3.dfsg+really1.3.2-4` | `570b7aa624700708489651684f4b677ac47f557d54cac2343554ddf8d8190b6a` |
 
 ## Ce que ce chantier a établi
 
@@ -69,6 +109,27 @@ Paquets Debian Ports (m68k) d'origine :
   `prgflags = 0`, le tampon est en ST-RAM et le 68040 démarre. [F] Inconnu : où l'octet
   de poids fort se perd (allocateur d'ataboot ou retour d'EmuTOS). Tranché par : une trace
   du `Mxalloc` d'ataboot.
+- [C] ataboot ne vidait pas le cache de données avant de le couper
+  (`inline-funcs.h:47-55` du paquet). [B] M68040 UM § 4.1, p. 4-5 : seul CPUSH recopie
+  les lignes modifiées. Sur un vrai 68040 ou 68060 en copy-back, une partie du noyau
+  recopié peut rester dans le cache : [A] constaté sur un Falcon CT60 par Miro Kropáček
+  (liste debian-68k, juillet 2026), correctif amont mikrosk/m68kboot `c6408a2e`.
+  `src/ataboot/patch_ataboot.py` pose le même `cpusha bc` dans le binaire, à taille égale,
+  sans déplacer les opérandes relogés par TOS (TEXT+17d8, TEXT+24ea). Une trace confirme le
+  résultat : le 68040 exécute `cpusha bc` et le 68030 le saute. NeoST ne modélise pas les
+  caches du 040 et ne montre donc pas la panne d'origine ; quand un modèle copy-back
+  existera, l'ataboot Debian non corrigé devra échouer.
+- Linux a révélé deux défauts du 68040 de Moira, corrigés le 2026-12-09
+  (`extern/moira/NEOST_VENDOR.md`) :
+  1. Une écriture fautive relançait l'instruction après que le noyau avait déjà fait la
+     réécriture. `ld.so` relogeait ainsi deux fois un pointeur (`add.l d1,4(a0)` sur une
+     page copiée à la première écriture), d'où un SIGSEGV dans tout programme dynamique.
+     [B] M68040 UM § 8.4.6 ; [D] Hatari `gencpu.c:2531-2540`.
+  2. Un accès non aligné à cheval sur deux pages lisait la seconde partie dans la page
+     physique voisine. `ld.so` lisait ainsi un bourrage `e_ident` faux (`tst.l 13(a2)`
+     entre deux pages de pile). Le 68030 de Moira partageait ce défaut.
+  Méthode : la même exécution de `ld.so`, tracée sur le 030 puis sur le 040 avec
+  `norandmaps`, comparée ligne à ligne jusqu'à la première divergence.
 - `LD_DEAD_CODE_DATA_ELIMINATION` est désactivé dans `src/kernel.config` : il empêche le
   noyau de démarrer depuis la TT-RAM (note du guide d'Hatari `doc/m68k-linux.txt` §3.1).
 
@@ -79,7 +140,17 @@ Paquets Debian Ports (m68k) d'origine :
   `src/patches/` (Eero Tamminen, outils Linux d'Hatari) et `src/kernel.config`.
 - **BusyBox 1.38.0** — GPL-2.0. Source : paquet source Debian `busybox` 1:1.38.0-3
   (`https://deb.debian.org/debian/pool/main/b/busybox/`).
-- **ataboot 3.3** — GPL. Source complète dans `src/ataboot/` (orig, diff Debian et dsc).
+- **ataboot 3.3** — GPL. Source complète dans `src/ataboot/` (orig, diff Debian et dsc) ;
+  correctif binaire `src/ataboot/patch_ataboot.py`.
+- **`hd/SSH`**, binaires Debian non modifiés. Les sources viennent des paquets source Debian
+  de mêmes versions (`https://deb.debian.org/debian/pool/main/` ou
+  `https://snapshot.debian.org/`) :
+  - Dropbear : MIT ;
+  - glibc 2.43 : LGPL-2.1+ ;
+  - libxcrypt : LGPL-2.1+ ;
+  - libtomcrypt et libtommath : domaine public (Unlicense) ;
+  - GMP 6.3 : LGPL-3+ ou GPL-2+ ;
+  - zlib : licence zlib.
 
 ## Reconstruire
 
@@ -88,5 +159,10 @@ Paquets Debian Ports (m68k) d'origine :
 linux/src/build_kernel.sh /chemin/vers/linux-7.3          # écrit linux/hd/VMLINUX
 # initramfs : BusyBox extrait du paquet busybox-static (m68k)
 python3 linux/src/mkinitrd.py /chemin/vers/usr/bin/busybox   # écrit linux/hd/INITRD.CPI
+# ataboot : ataboot.ttp.gz du paquet atari-bootstrap, décompressé
+python3 linux/src/ataboot/patch_ataboot.py /chemin/vers/ataboot.ttp   # écrit linux/hd/ATABOOT.TTP
+# hd/SSH : fichiers copiés des paquets (usr/sbin/dropbear, usr/bin/dropbearkey,
+# usr/lib/m68k-linux-gnu/…, liens symboliques résolus)
 python3 tools/run_linux.py all --check
+python3 tools/run_linux.py all --net --check
 ```

@@ -856,6 +856,45 @@ Moira::read(u32 addr)
     }
 }
 
+/* NEOST (MMU): a misaligned operand that crosses a page lies in two pages that need not
+ * be adjacent in physical memory. Moira translated the first byte only and read the rest
+ * behind it. Linux/m68k on the 68040: ld.so tests the e_ident padding with "tst.l 13(a2)"
+ * across two stack pages and read bytes of another page ("nonzero padding in e_ident").
+ * Each part is now translated on its own. The check uses 256-byte blocks, the smallest
+ * page of the 68030 (a block inside one page translates the same way).
+ * [B] M68040 User's Manual (1993) § 8.4.6.2, SSW bit MA: "misaligned access" that crosses
+ * a page boundary; the fault address is the start of the access. Linux relies on it:
+ * access_error040() rounds the address up to the next page when MA is set
+ * (arch/m68k/kernel/traps.c @ v7.3). [F] The bus cycles of a crossing access are
+ * byte cycles here (timing approximated).
+ */
+template <Core C, Size S> bool
+Moira::crossesBlock(u32 logical) const
+{
+    if constexpr (C != Core::C68020 || S == Byte) {
+        return false;
+    } else {
+        return ((logical ^ (logical + S - 1)) & ~0xFFu) != 0 && mmu.isEnabled();
+    }
+}
+
+template <Core C, bool W, Size S> void
+Moira::translateCrossing(u32 logical, u32 &p1, u32 &p2, u32 &boundary)
+{
+    boundary = (logical + S - 1) & ~0xFFu;
+    p1 = translate<C, W, S>(logical, getFC());
+    try {
+        p2 = translate<C, W, S>(boundary, getFC());
+    } catch (BusError &e) {
+        // The second page has faulted. The 68040 reports the start of the access and MA.
+        if (cpuModel >= CPUModel::M68EC040) {
+            e.stackFrame.addr = logical;
+            e.stackFrame.ssw |= SSW040::MA;
+        }
+        throw;
+    }
+}
+
 template <Core C, Size S, Flags F> u32
 Moira::readBus(u32 logical)
 try
@@ -863,6 +902,19 @@ try
     if constexpr (MOIRA_REPORT_BUS_ACCESS) willAccessBus(logical, S, false);
 
     u32 result;
+
+    if (crossesBlock<C, S>(logical)) {
+
+        u32 p1, p2, boundary;
+        translateCrossing<C, false, S>(logical, p1, p2, boundary);
+        result = 0;
+        for (u32 a = logical; a != logical + S; a++) {
+            u32 phys = (a & ~0xFFu) == boundary ? p2 + (a - boundary) : p1 + (a - logical);
+            result = result << 8 | read8(phys & addrMask<C>());
+            SYNC(2);
+        }
+        return result;
+    }
 
     // Derive the physical address
     u32 addr = translate<C, false, S>(logical, getFC());
@@ -1087,6 +1139,20 @@ try
 {
     if constexpr (MOIRA_REPORT_BUS_ACCESS) willAccessBus(logical, S, true);
 
+    // NEOST (MMU): a misaligned operand that crosses a page (see crossesBlock). Both pages
+    // are translated before any byte is written, so a fault leaves memory untouched.
+    if (crossesBlock<C, S>(logical)) {
+
+        u32 p1, p2, boundary;
+        translateCrossing<C, true, S>(logical, p1, p2, boundary);
+        for (u32 a = logical, i = 0; a != logical + S; a++, i++) {
+            u32 phys = (a & ~0xFFu) == boundary ? p2 + (a - boundary) : p1 + (a - logical);
+            write8(phys & addrMask<C>(), u8(val >> (8 * (S - 1 - i))));
+            SYNC(2);
+        }
+        return;
+    }
+
     // Derive the physical address
     u32 addr = translate<C, true, S>(logical, getFC(), ci);
 
@@ -1148,6 +1214,23 @@ catch (BusError &e)
 {
     // Tell the fault handler whether the access was a read or a write and what data it carried
     if constexpr (C == Core::C68020) { e.stackFrame.write = true; e.stackFrame.data = val; completeBusError<S, true>(e, logical); }
+
+    // NEOST (68040): an MMU fault on a write does not abort the instruction (see
+    // PendingWrites040). The write is held and the instruction goes on. A third
+    // faulted write falls back to a restart, like a MOVEM (CM continuation).
+    if constexpr (C == Core::C68020) {
+        if (pending040.armed && (e.stackFrame.ssw & SSW040::ATC) && pending040.count < 2) {
+            if (pending040.count == 0) {
+                pending040.first = e.stackFrame;
+            } else {
+                pending040.wb2s = u16(0x80 | (e.stackFrame.ssw & 0x7F));
+                pending040.wb2a = e.stackFrame.addr;
+                pending040.wb2d = val;
+            }
+            pending040.count++;
+            return;
+        }
+    }
     throw;
 }
 

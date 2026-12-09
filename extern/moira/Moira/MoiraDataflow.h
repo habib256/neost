@@ -107,6 +107,10 @@ template <Core C, AddrSpace AS, Size S, Flags F = 0> u32 read(u32 addr);
 // Reads from memory without consulting the data cache
 template <Core C, Size S, Flags F = 0> u32 readBus(u32 logical);
 
+// NEOST (MMU): a misaligned access that crosses a 256-byte block is translated per block
+template <Core C, Size S> bool crossesBlock(u32 logical) const;
+template <Core C, bool W, Size S> void translateCrossing(u32 logical, u32 &p1, u32 &p2, u32 &boundary);
+
 // Reads data via the data cache (68030)
 template <Core C, Size S, Flags F = 0> u32 readDataCache(u32 addr);
 

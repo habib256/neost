@@ -51,6 +51,26 @@ GUI sur une configuration isolée ou vérifie les trois machines en headless. Le
 dans 14 Mio, et ataboot doit allouer en ST-RAM sur le 68040 (`prgflags` = 0). Détail :
 `linux/README.md`.
 
+- **SSH dans l'Atari** :
+  - `run_linux.py MACHINE --net` démarre depuis un disque IDE (Falcon) ou SCSI (TT), avec
+    l'EtherNEC et le NAT de NeoST.
+  - Dropbear écoute sur 127.0.0.1:2222.
+  - `run_linux.py ssh 'COMMANDE'` exécute une commande en root dans l'Atari.
+  - `all --net --check` vérifie le SSH sur les trois machines.
+  - Le noyau gagne `CONFIG_ATARI_ETHERNEC`.
+- **ataboot corrigé pour le cache** : `cpusha bc` avant de couper les caches sur 68040 et
+  68060 (correctif amont mikrosk/m68kboot `c6408a2e`), posé à taille égale dans le binaire
+  Debian par `linux/src/ataboot/patch_ataboot.py`.
+- **Deux défauts du 68040 de Moira, trouvés par Linux** :
+  1. une écriture fautive relançait l'instruction après la réécriture faite par le noyau
+     (relogement appliqué deux fois par `ld.so`, SIGSEGV) ;
+  2. un accès non aligné à cheval sur deux pages lisait la seconde partie dans la mauvaise
+     page physique (le 68030 compris).
+
+  Correctifs et preuves dans `extern/moira/NEOST_VENDOR.md`. Le banc
+  `tools/run_falcon040.py` exige désormais PC = instruction pour une lecture fautive et PC =
+  instruction suivante pour une écriture fautive.
+
 ## 2026-12-08 — Fenêtre Keyboard : dix touches de fonction, vraie disposition du ST
 
 - **Défaut** : la fenêtre *Devices → Keyboard* posait ses zones cliquables sur une image

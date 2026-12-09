@@ -223,12 +223,17 @@ def verdicts(v, cpu):
          f"{v['pf_count']} faults, D2 ${v['pf_d2']:08X}, memory ${v['pf_mem']:08X}"),
         ("MMU alias after the wait", v["alias"] == 0xCAFEBABE,
          f"user read of $22000 (mapped to $20000) = ${v['alias']:08X}"),
+        # [B] M68040 User's Manual (1993) § 8.4.6 et p. 8-28 : une lecture fautive est
+        # relancée (PC = l'instruction) ; une écriture fautive reste en attente dans le
+        # cadre, l'instruction est terminée (PC = la suivante, ici 10 octets plus loin).
+        # [D] Hatari src/cpu/gencpu.c:2531-2540 @ 36a8acf0. Linux en dépend : relancer
+        # un « add.l d1,4(a0) » après la réécriture l'applique deux fois.
         ("page fault 1 (read)", v["pf1_fmt"] == 0x7008 and v["pf1_fa"] == 0x20000
-         and v["pf1_ssw"] & 0x0400 and v["pf1_ssw"] & 0x0100,
+         and v["pf1_ssw"] & 0x0400 and v["pf1_ssw"] & 0x0100 and v["pf1_pc"] == v["ins1"],
          f"format ${v['pf1_fmt']:04X}, SSW ${v['pf1_ssw']:04X}, FA ${v['pf1_fa']:08X},"
          f" PC-ins {v['pf1_pc'] - v['ins1']:+d}"),
         ("page fault 2 (write)", v["pf2_fmt"] == 0x7008 and v["pf2_fa"] == 0x21000
-         and v["pf2_ssw"] & 0x0400 and not v["pf2_ssw"] & 0x0100,
+         and v["pf2_ssw"] & 0x0400 and not v["pf2_ssw"] & 0x0100 and v["pf2_pc"] == v["ins2"] + 10,
          f"format ${v['pf2_fmt']:04X}, SSW ${v['pf2_ssw']:04X}, FA ${v['pf2_fa']:08X},"
          f" WB3S ${v['pf2_wb3s']:02X}, PC-ins {v['pf2_pc'] - v['ins2']:+d}"),
     ]

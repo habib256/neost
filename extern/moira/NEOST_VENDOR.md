@@ -1007,3 +1007,58 @@ morte. Étendu le 2026-12-05 à JSR, BSR, RTD et au saut vers un gestionnaire d'
 Garde : `neost-selftest`, « 68030 sous PMMU » (`tests/tt_mmu030_logic.cpp`), cas 3 : RTE vers
 une page utilisateur absente, trame relevée par le gestionnaire (SR utilisateur, PC = cible,
 FB + RB, étage B = cible), page validée, code utilisateur exécuté.
+
+## MC68040 : écriture fautive terminée, pas relancée (2026-12-09)
+
+Avant : un défaut de la MMU sur une écriture avortait l'instruction ; `processException`
+restaurait les registres et la trame $7 empilait le PC de l'instruction fautive, avec
+l'écriture dans WB3. Le gestionnaire de Linux (`access_error040`, `do_040writebacks`,
+arch/m68k/kernel/traps.c @ v7.3) fait la réécriture, puis le RTE relançait l'instruction :
+une lecture-modification-écriture était appliquée deux fois. Sous Linux/m68k, `ld.so` reloge
+sa section dynamique par `add.l d1,4(a0)` sur une page copiée à la première écriture : le
+pointeur `DT_STRTAB` passait de $00000550 à $80000550 au lieu de $C0000550, puis SIGSEGV
+dans tout programme dynamique (dropbear).
+
+[B] M68040 User's Manual (Motorola, 1993, `extern/datasheets/MC68040_Users_Manual_1993.pdf`,
+sha256 `93741393…`) § 8.4.6, p. 8-24 à 8-29 : la trame contient « pending write-backs that the
+access error exception handler must complete » ; seule la faute de prefetch relance
+l'instruction. [D] Hatari `src/cpu/gencpu.c:2531-2540 @ 36a8acf0` (`gen_set_fault_pc`) : avant
+la dernière écriture d'une instruction 68040, `regs.instruction_pc` passe à l'instruction
+suivante et `mmu_restart = false`.
+
+Patch : `Moira::PendingWrites040`. `execute()` et `resumeInstruction()` arment l'état autour
+du gestionnaire (68040, MMU active). `writeBus` garde la faute ATC d'une écriture (la
+première en WB3 avec FA et SSW, la deuxième en WB2) et laisse l'instruction se terminer.
+`deliverPendingWrites040` prend ensuite le défaut : trame $7, PC = instruction suivante.
+Toute autre exception pendant l'instruction efface ce qui est gardé et garde la relance.
+Aucun état sauvegardé : tout se règle dans le même `execute()`.
+
+[F] Un troisième défaut d'écriture dans la même instruction (MOVEM, MOVEP sur une page
+absente) retombe sur la relance : le 68040 réel continue MOVEM par le bit CM, non modélisé.
+[F] Les erreurs de bus physiques (TEA) sur une écriture gardent l'ancien comportement.
+Banc : `tools/run_falcon040.py`, « page fault 2 (write) » exige PC = instruction + 10.
+
+## MMU : accès non aligné à cheval sur deux pages (2026-12-09)
+
+Avant : `readBus` et `writeBus` traduisaient l'adresse logique du premier octet et
+accédaient aux suivants derrière elle, en mémoire physique. Les deux pages d'un opérande à
+cheval ne sont pas voisines en mémoire physique : la seconde partie était lue ou écrite
+dans une autre page. Sous Linux/m68k (68040), `ld.so` teste le bourrage de `e_ident` par
+`tst.l 13(a2)` sur un tampon de pile à cheval sur deux pages, et refusait
+`libtommath.so.1` (« nonzero padding in e_ident »). Le 68030 de Moira avait le même défaut.
+
+[B] M68040 User's Manual (Motorola, 1993) § 8.4.6.2 : bit MA du SSW, accès non aligné qui
+franchit une page, FA = adresse de début de l'accès. Le noyau Linux en dépend :
+`access_error040` arrondit l'adresse à la page suivante quand MA est posé
+(arch/m68k/kernel/traps.c @ v7.3).
+
+Patch : `crossesBlock` (68020+, MMU active, opérande qui franchit un bloc de 256 octets, la
+plus petite page du 68030) et `translateCrossing` (traduit le début et le bloc suivant ;
+sur 68040, un défaut sur le second porte FA = début de l'accès et MA). Les octets sont
+ensuite transférés un par un vers la bonne page physique. Les deux pages sont traduites avant
+toute écriture : un défaut laisse la mémoire intacte.
+
+[F] Les cycles de bus d'un tel accès sont des cycles octet (timing approché). [F] Le 68030
+réel découpe l'accès en cycles alignés et rapporte l'adresse du cycle fautif : ici, FA est
+le début du second bloc.
+
