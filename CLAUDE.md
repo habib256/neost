@@ -14,8 +14,9 @@ n'a **jamais tourné sur un appareil réel** (validé sous QEMU arm64 seulement)
 Architecture en deux mots : **le `Bus` *est* le plan mémoire** (route read8/write8 vers
 les puces) et **`neost_core` ne dépend pas du GUI**.
 
-**Version publiée : 0.7.2** (tag du 8 décembre 2026, `9179064d`) : Falcon030 à 68040
-générique, robustesse face aux entrées forgées, format d'état v89. **Depuis le 2026-12-09,
+**Version publiée : 0.7.5** (tag du 9 décembre 2026, `9990ecdd`) : TT030 et Falcon030
+hors expérimental, modèles en un clic, Linux/m68k, démos Falcon du web, tests BLiTTER de
+Cyprian au pixel (grade A), format d'état v91 (0.7.3 et 0.7.4 sautées). **Depuis le 2026-12-09,
 le TT030 et le Falcon030 ne sont plus expérimentaux** (décision de l'auteur) : ils figurent
 dans le README et les notes de version comme les ST. Les modèles vendus (520 ST … Falcon 040)
 se choisissent dans la barre d'outils et la page web (`core/MachinePresets`).
