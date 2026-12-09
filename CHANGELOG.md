@@ -1,12 +1,12 @@
 # Changelog — NeoST
 
 (c) 2026 VERHILLE Arnaud. **La chronologie** : releases, puis les chantiers datés dans
-l'ordre inverse. Version courante : **0.7.3**.
+l'ordre inverse. Version courante : **0.7.5**.
 
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
 
-## 0.7.3 — TT030 et Falcon030 de plein droit, modèles en un clic, Linux/m68k (2026-12-09)
+## 0.7.5 — TT030 et Falcon030 de plein droit, modèles en un clic, Linux/m68k (2026-12-09)
 
 **Le TT030 et le Falcon030 ne sont plus expérimentaux.**
 
@@ -27,7 +27,7 @@ l'ordre inverse. Version courante : **0.7.3**.
 
 Le format d'état passe à **v90** : un état de la 0.7.2 se reprend avec le binaire qui l'a
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
-[Notes de version en anglais](docs/release-notes/0.7.3.md)
+[Notes de version en anglais](docs/release-notes/0.7.5.md)
 
 ## 0.7.2 — Falcon à 68040 expérimental, robustesse face aux entrées hostiles (2026-12-08)
 
@@ -7237,6 +7237,12 @@ Cette section existe pour qu'un trou dans la numérotation ne soit jamais SILENC
   artefact publié sous ce numéro. **La raison du saut n'est pas consignée** et elle
   n'est pas reconstituable depuis l'historique — on l'écrit tel quel plutôt que
   d'inventer une explication.
+- **0.7.3 et 0.7.4 — jamais publiées (2026-12-09).** La 0.7.3 a été préparée
+  (`3f34e4a3`, « Préparer la version 0.7.3 ») mais jamais taguée : le job macOS des
+  Artefacts attendait un runner. Le même soir, la correction des démos Falcon (aspect des
+  lignes doublées, autozoom, défilement et double tampon du VIDEL, Beams) a élargi la
+  version, et l'auteur a choisi de passer directement à 0.7.5 « vu le niveau
+  d'amélioration ». Aucun tag, aucun paquet publié sous 0.7.3 ni 0.7.4.
 
 ## Le PSG grésillait dans Super Hang-On : un digidrum à 45 kHz décimé de 61 % (2026-09-02)
 

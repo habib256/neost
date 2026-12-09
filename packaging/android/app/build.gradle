@@ -19,8 +19,8 @@ android {
         // Version de NeoST (project(NeoST VERSION …) de CMakeLists.txt) : tools/check_release.py
         // échoue si versionName s'en écarte. Elle était restée à 0.6 jusqu'à la 0.7.1.
         // versionCode = majeur × 10000 + mineur × 100 + correctif.
-        versionCode 703
-        versionName '0.7.3'
+        versionCode 705
+        versionName '0.7.5'
 
         externalNativeBuild {
             cmake {
