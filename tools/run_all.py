@@ -91,6 +91,12 @@ FAST = [
     ("Pixels rapides (overscan_top + trace_odd + scroll_8264 + blitter_timer)",
      [sys.executable, str(TOOLS / "run_etalons.py"), "--only",
       "overscan_top,trace_odd,scroll_8264,blitter_timer"]),
+    # Les six tests BLiTTER de Cyprian (exxosforum t=79), dont quatre jugés sur les photos de son
+    # STE réel : bloquants de release depuis la 0.7.5 (docs/RELEASE.md). EmuTOS 256 FR seul ici
+    # (~7 s) ; la passe TOS 1.62 UK est au palier full. Archives absentes du cache → 77, NON
+    # EXÉCUTÉE (rapatriement : run_cyprian_blitter.py --fetch).
+    ("Tests BLiTTER de Cyprian sur STE (photos d'un STE réel, EmuTOS 256 FR)",
+     [sys.executable, str(TOOLS / "run_cyprian_blitter.py"), "--rom", "etos"]),
     # Intégrité des ANCRES de la doc (chantier A7). Instantané, aucune machine : la
     # convention du projet veut que le SYMBOLE fasse foi (les fichier:ligne dérivent),
     # or rien ne vérifiait qu'ils existent encore. Après le renommage
@@ -389,6 +395,9 @@ FULL = FAST + [
     # sans les RTL épinglés → SKIP recensé (77).
     ("Banc blitter ↔ stBlitter.sv (accès et dates, contre le RTL)",
      [sys.executable, str(TOOLS / "run_stblitter_bench.py")]),
+    # Les mêmes tests de Cyprian sous TOS 1.62 UK (privé) : même image au pixel qu'EmuTOS.
+    ("Tests BLiTTER de Cyprian sur STE sous TOS 1.62 UK (même référence qu'EmuTOS)",
+     [sys.executable, str(TOOLS / "run_cyprian_blitter.py"), "--rom", "tos"]),
     # Closure (Sync) trame par trame (EmuTOS, 8 s au repos) : le saut d'attente STOP gardait mal la
     # phase du 68000 et le grand logo sortait des trames noires ou brouillées isolées, qu'un
     # étalon d'UNE image ne voit pas (2026-11-12, docs/CLOSURE_CHANTIER.md § Cycle 7).

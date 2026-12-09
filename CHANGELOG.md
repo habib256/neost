@@ -21,6 +21,8 @@ l'ordre inverse. Version courante : **0.7.5**.
 - **Imprimantes Epson 9 aiguilles** sur le port parallèle (FX-80 et six autres modèles) :
   chaque feuille devient une image PNG.
 - **Fenêtre Keyboard** : vraie disposition du ST, avec ses dix touches de fonction.
+- **Blitter du STE** : les six tests BLiTTER de Cyprian passent au pixel, dont quatre jugés
+  sur les photos de son STE réel ; ils entrent dans la validation de chaque version.
 - **Cœur** : Moira suit le master amont `8668f3d8`, qui intègre deux correctifs du 68040
   et de la MMU trouvés par Linux (écriture fautive, opérande à cheval sur deux pages).
 - **README réécrit** pour le visiteur.
@@ -62,6 +64,31 @@ puces :
 Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le binaire qui l'a
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
+
+## 2026-12-10 — Tests BLiTTER de Cyprian : six sur six au pixel, bloquants de release
+
+- **Défaut** : sur les tests de Cyprian (exxosforum t=79, 2019-2022), bandes du blitter et
+  barres du CPU sortaient décalées : `BLiT_H6a4f` à 18 870 px d'Hatari, barres rouges 60 px à
+  droite de la photo de son STE réel ; `BLIT_H6A` 74 836 px, pente fausse ; `BLiT_H6a4h`
+  18 704 px ; `BLT_STE2` 24 197 px. Le timing émulé était juste (tranches de 63 écritures,
+  période de 520 cycles, comme Hatari) : le défaut était dans le rendu.
+- **Causes** (`Shifter::recordColorWrite`) : l'écriture palette du blitter était datée au début
+  de son accès, celle du CPU au milieu, et `applyShifterBusAlignment` lisait chaque alternance
+  comme une attente de 2 cycles propagée au reste de la trame ; un blit HOG lancé juste après un
+  MULU de 62 cycles commence hors de la grille de 4 cycles, et la même propagation décalait de
+  4 px toutes les rangées suivantes de `BLT_STE2`.
+- **Correctif** : milieu d'accès pour les deux maîtres ; accès du blitter hors grille daté au
+  milieu du créneau suivant, sans rien propager (l'horloge live du CPU était déjà juste).
+- **Preuve** : [A] photos du STE réel de Cyprian (`BLIT_TST.zip`). `BLiT_H6a4f` : barres à
+  −184,4/+72,1 px du centre des chiffres, NeoST −185,8/+71,0 ; `BLT_STE2` : rangées 6-15 à
+  +7,9 px, NeoST +8 (12 avant le second correctif) ; `BLIT_H6A` : 1,62 période de bandes sous la
+  rangée du haut, NeoST 1,58 (3,1 avant). Cinq tests à 0 px d'Hatari `36a8acf0` ; `BLT_STE2` à
+  139 px, sur une ligne où la photo donne raison à NeoST (`HATARI_DIVERGENCES.md`).
+- **Banc** `tools/run_cyprian_blitter.py` : archives du forum jamais versionnées, cache
+  `disks/cyprian/` rempli par `--fetch` (SHA-256 vérifié), références au pixel dans
+  `tests/reference/cyprian/` (`hardware` ×4, `hatari` ×2), paliers fast (EmuTOS 256 FR) et full
+  (TOS 1.62 UK) ; cache absent → étape NON EXÉCUTÉE. Bloquant de release (`docs/RELEASE.md`).
+  [Cas tranché](docs/CASE_STUDIES.md) · [Catalogue](docs/TEST_SOFTWARE.md)
 
 ## 2026-12-09 — Falcon030 : blitter et 68030, Beams passe le tunnel vert
 

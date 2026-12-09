@@ -27,6 +27,8 @@ Du plus fort au plus faible. Les chiffres sont recomptés par `tools/check_doc_c
 |---|---|---|
 | `run_hatari_suite.py`, `buserror-*` (8) | `hardware` | [A] tiers : relevés de `tests/buserror/results` @ `f0736b24`, protocole `buserr_b.s`/`buserr_w.s`. Chaque fichier nomme sa machine : 1040 STF (Ricoh), Mega ST4 (« likely with IMP chipset »), STE TOS 1.62 4 Mo, Mega STE TOS 2.06 avec carte VME Crazy Dots, Falcon. Révision exacte des puces non consignée. |
 | `run_hwtst_loop.py` (Mega STE, 8 / 16 / 16 MHz + cache) | `hardware` | [A] tiers : relevés HWTST de bullis1 (Mega STE NTSC) et d'AtariZoll (Mega STE PAL, TOS 2.06), atari-forum t=24862, ±2 cycles par VBL. Juge le rapport de vitesse (2,1815 avec cache, 0,9999 sans), pas la boucle elle-même : celle d'HWTST n'est pas publiée, la sonde en reconstruit une de 22 cycles nominaux [F]. |
+| `run_cyprian_blitter.py`, `BLIT_H6A`, `BLiT_H6a4f`, `BLT_STE`, `BLT_STE2` (STE, au pixel) | `hardware` | [A] tiers : photos du STE réel de Cyprian (exxosforum t=79, `BLIT_TST.zip` sha256 `d3f631d0…`). Premiers tests du blitter à cet échelon. La référence est une capture NeoST : son grade vient de l'accord mesuré avec la photo (`--photos`, 1 à 2 px ST près). Sur `BLT_STE2`, la photo départage NeoST et Hatari (139 px, `HATARI_DIVERGENCES.md`). |
+| `run_cyprian_blitter.py`, `BLiT_H6a4h`, `BLiT_R1` | `hatari` | Pas d'image de machine réelle : l'image jointe de `BLiT_H6a4h` est une capture d'Hatari, celle de `BLiT_R1` une capture d'émulateur. |
 | `run_hatari_suite.py`, `cycles`, `blitter`, `cpu`, `gemdos`, `serial` (MFP, MIDI, SCC) (7) | `hatari` | Aucun readme ne donne la provenance de l'attendu. |
 | `run_spec512_truth.py` (13 images, ST et STE) | `rom` | De vraies images Spectrum 512 par le vrai visualiseur, contre la formule du format, sans aucun émulateur : 0 pixel faux. Juge la date des écritures palette, à 4 pixels près. |
 | `run_wsdetect.py` (7 cas, ST WS1 à WS4, Mega ST, STE, Mega STE) | `rom` | Le détecteur de Troed/SYNC compose une ligne de 4 bascules et lit ce qu'elle consomme : 162, 54, 206, 204 et 180 octets, sans aucun émulateur. Juge la grille de la GLUE, les dates d'écriture et le compteur. Pas de relevé de ce disque sur machine réelle au dépôt. |
@@ -157,8 +159,8 @@ MC6850 § Receiver Overrun p. 8-9 : « The RDRF bit remains set until the Overru
 
 Le projet n'a pas d'accès à un vrai ST. Le sommet atteignable passe donc, dans l'ordre, par :
 
-1. **Les relevés de tiers** — déjà les bus errors et WSDETECT (Troed) ; à chercher : notes de
-   Steven Tattersall. Un relevé compte en `hardware` s'il nomme sa machine et son
+1. **Les relevés de tiers** — déjà les bus errors, WSDETECT (Troed), HWTST et les photos des
+   tests BLiTTER de Cyprian ; à chercher : notes de Steven Tattersall. Un relevé compte en `hardware` s'il nomme sa machine et son
    protocole.
 2. **Les documents primaires** — ci-dessus, à lire avant le RTL.
 3. **Les ROM** — TOS et diagnostics exécutés sous NeoST.

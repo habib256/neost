@@ -386,6 +386,47 @@ SLIP, il manque trois choses, recensées le 2026-11-12 :
 Sans ces trois pièces, le seul chemin modem vérifié reste le pont octets ↔ TCP sans pile
 TCP/IP côté ST (`tools/make_net_test.py`, `EXTENSIONS.md` § Modem).
 
+## Tests BLiTTER de Cyprian (2026-12-10)
+
+Six programmes écrits par **Cyprian** pour juger un blitter recréé en FPGA contre le vrai
+(exxosforum.co.uk, fil t=79 « Blitter recreation project », 2019-2022). Chaque couleur dit qui
+tient le bus : blanc, gris et rouge pour le CPU, noir, bleu et vert pour le blitter. Ils
+mesurent la prise et la restitution du bus, le partage 65/64 accès en mode partagé, le départ
+après MOVE, ASL.W ou ADD.W sur `$FF8A3C` (après un MULU ou un DIVS) et la date des écritures
+du blitter dans la palette. STE, basse résolution, 50 Hz. **Bloquants de release depuis la
+0.7.5** (`docs/RELEASE.md`, étape 5).
+
+Les archives sont des pièces jointes du forum, sans licence : jamais versionnées. Le banc les
+lit dans un cache (`--cache`, `$NEOST_CYPRIAN_CACHE`, défaut `disks/cyprian/`, gitignoré) et
+les télécharge sur demande, empreinte vérifiée ; cache vide → étape NON EXÉCUTÉE (77).
+
+```sh
+python3 tools/run_cyprian_blitter.py --fetch     # rapatrie les trois archives, puis compare
+python3 tools/run_cyprian_blitter.py             # EmuTOS 256 FR (palier fast) + TOS 1.62 UK (full)
+python3 tools/run_cyprian_blitter.py --photos    # remesure les photos du STE réel (Pillow)
+```
+
+| Archive (pièce jointe) | SHA-256 | Contenu |
+|---|---|---|
+| `BLIT_TST.zip` (2019-08-04, `file.php?id=7784`) | `d3f631d0998b9e86…` | `BLIT_H6A`, `BLiT_H6a4f`, `BLT_STE`, `BLT_STE2` et les photos de son STE réel (`BLT_STE2_HW.JPG` date de 2008) |
+| `BLiT_R1.zip` (2020-10-18, `id=14761`) | `84ebc7697dad52e4…` | `BLiT_R1` et son source |
+| `BLiT_H6a4h.zip` (2022-10-29, `id=28054`) | `803108fabbc892e8…` | `BLiT_H6a4h`, son source et l'image attendue |
+
+| Test | Échelon | Ce que vaut la référence (`tests/reference/cyprian/`) |
+|---|---|---|
+| `BLIT_H6A` | `hardware` | Photo : 1,62 période de bandes entre la rangée du haut et les barres verticales, NeoST 1,58. Boîte rouge de 4 accès bus, relevée par Cyprian sur un STE réel. Hatari : 0 px |
+| `BLiT_H6a4f` | `hardware` | Photo : barres rouges à −184,4/+72,1 px du centre des chiffres, NeoST −185,8/+71,0. Hatari : 0 px |
+| `BLT_STE` | `hardware` | Photo, relevé à la main : crans à 213,8/278,5 px, NeoST 213/277. Hatari : 0 px |
+| `BLT_STE2` | `hardware` | Photo : rangées 6-15 à +7,9 px des rangées 1-5, NeoST +8 ; motif du blitter sur la 1ʳᵉ ligne de la rangée 5. **Hatari : 139 px**, sur cette ligne, que la photo contredit |
+| `BLiT_H6a4h` | `hatari` | Image attendue jointe = capture d'Hatari (832×552) : NeoST l'égale au pixel. Pas d'image de machine réelle |
+| `BLiT_R1` | `hatari` | Image jointe = capture d'émulateur (384×270) : mêmes boîtes, police du TOS différente. Hatari : 0 px |
+
+Les références sont des captures NeoST sous EmuTOS 256 FR ; TOS 1.62 UK rend la même image
+au pixel. Leur grade vient de l'accord mesuré avec la photo, à la précision de la photo
+(1 à 2 px ST, quand une erreur de timing du blitter se voit par pas de 4 px). EmuTOS 256 US
+démarre à 60 Hz : `BLIT_H6A`, `BLT_STE` et `BLT_STE2` ne posent pas la fréquence et changent
+d'image. Recette, preuves et histoire : `CASE_STUDIES.md` « Tests BLiTTER de Cyprian ».
+
 ## Démos ajoutées le 15 novembre 2026
 
 Les huit productions sont dans **Floppies**, sous `etalons/demos/` (neuf images avec
