@@ -1,45 +1,29 @@
 # Community 485
 
-> 11 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
-- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
-- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **Connector** (1 connections)
+- **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.cpp`
+- **arg** (1 connections) — `src/libretro/InputMap.cpp`
+- **en** (1 connections) — `src/libretro/InputMap.cpp`
+- **fr** (1 connections) — `src/libretro/InputMap.cpp`
+- **value** (1 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (6 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
-- [Community 51](Community_51.md) (4 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 374](Community_374.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 294](Community_294.md) (2 shared connections)
+- [Community 529](Community_529.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (51%)
-- INFERRED: 17 (49%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

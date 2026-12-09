@@ -17,7 +17,7 @@
 
 ## Relationships
 
-- [Community 96](Community_96.md) (8 shared connections)
+- [Community 100](Community_100.md) (8 shared connections)
 - [Community 400](Community_400.md) (3 shared connections)
 - [Community 117](Community_117.md) (2 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)

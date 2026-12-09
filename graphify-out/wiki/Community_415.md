@@ -1,41 +1,32 @@
 # Community 415
 
-> 13 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
-- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
-- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
-- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
-- **string** (4 connections)
-- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
-- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
-- **function** (1 connections)
-- **string** (1 connections)
-- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
-- **env** (1 connections) — `src/util/ConfigPath.hpp`
-- **exists** (1 connections) — `src/util/ConfigPath.hpp`
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
+- **l()** (2 connections) — `tools/make_respulse_test.py`
+- **label()** (2 connections) — `tools/make_respulse_test.py`
+- **wsum()** (2 connections) — `tools/make_respulse_test.py`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 75](Community_75.md) (3 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 184](Community_184.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ConfigPath.cpp`
-- `src/util/ConfigPath.hpp`
+- `tools/make_respulse_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

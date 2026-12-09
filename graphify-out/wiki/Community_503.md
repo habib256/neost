@@ -1,37 +1,34 @@
 # Community 503
 
-> 11 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
-- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
-- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
-- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
-- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
+- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
+- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
+- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
+- **act** (1 connections) — `src/libretro/InputMap.hpp`
+- **arg** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 151](Community_151.md) (8 shared connections)
-- [Community 641](Community_641.md) (1 shared connections)
-- [Community 283](Community_283.md) (1 shared connections)
+- [Community 294](Community_294.md) (6 shared connections)
+- [Community 425](Community_425.md) (4 shared connections)
+- [Community 529](Community_529.md) (2 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 398](Community_398.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/libretro/InputMap.cpp`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (66%)
-- INFERRED: 11 (34%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

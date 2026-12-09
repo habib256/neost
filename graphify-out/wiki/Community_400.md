@@ -24,16 +24,14 @@
 
 ## Relationships
 
-- [Community 96](Community_96.md) (14 shared connections)
+- [Community 100](Community_100.md) (14 shared connections)
 - [Community 117](Community_117.md) (10 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
+- [Community 470](Community_470.md) (3 shared connections)
 - [Community 553](Community_553.md) (3 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 470](Community_470.md) (2 shared connections)
 - [Community 643](Community_643.md) (2 shared connections)
 - [Community 118](Community_118.md) (2 shared connections)
 - [Community 438](Community_438.md) (1 shared connections)
-- [Community 582](Community_582.md) (1 shared connections)
 
 ## Source Files
 

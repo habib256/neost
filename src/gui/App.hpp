@@ -324,7 +324,7 @@ struct App {
     long    stKeyMakes = 0;
     uint8_t stLastScancode = 0;
     bool showJoy = false;                  // fenêtre joystick (visualisation live)
-    bool showKbd = false;                  // fenêtre clavier virtuel (photo pic/, touches cliquables)
+    bool showKbd = false;                  // fenêtre clavier virtuel (dessiné, touches cliquables)
     bool showPrinter = false;              // fenêtre de l'imprimante (gui/PrinterWindow)
     bool printerOn = false;                // FX-80 branchée sur le port parallèle (printer_fx80=)
     std::string printerModel = "fx80";     // modèle de l'imprimante (printer_model=)

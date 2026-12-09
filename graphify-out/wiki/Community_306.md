@@ -25,7 +25,7 @@
 
 - [Community 376](Community_376.md) (5 shared connections)
 - [Community 550](Community_550.md) (5 shared connections)
-- [Community 454](Community_454.md) (4 shared connections)
+- [Community 496](Community_496.md) (4 shared connections)
 - [Community 701](Community_701.md) (4 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
 - [Community 166](Community_166.md) (1 shared connections)

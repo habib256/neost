@@ -219,7 +219,7 @@ keyboard focus or the mouse is captured.
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | Rewind one second, when enabled in Configuration (also restores floppy files). The web page has a *Rewind* switch and a *Back* button; the Android menu has *REWIND* |
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | Resume Atari from the kiosk menu; otherwise toggle full screen and mouse capture |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> | Toggle kiosk (cabinet) mode |
-| *Devices → Keyboard* | On-screen ST keyboard (photo): click any key, sticky Shift/Control/Alternate |
+| *Devices → Keyboard* | On-screen ST keyboard: click any key, sticky Shift/Control/Alternate |
 | *Devices → MIDI* | Real MIDI devices in and out, built-in GM synth, Roland MT-32/CM-32L (Munt, ROMs in `roms/mt32/`), or a virtual port (macOS/Linux; on Windows install loopMIDI) |
 | <kbd>F11</kbd> | Keyboard joystick (arrows + right Alt/Option = fire) |
 | <kbd>F12</kbd> | Kiosk: keyboard & mouse overlay |
@@ -364,7 +364,7 @@ Bundled third-party components, with thanks:
 | [miniaudio](https://miniaud.io/) (submodule) | audio output | MIT-0 / public domain |
 | [GLFW](https://www.glfw.org/) 3.x (built in, statically on macOS/Windows) | window, input, GL context | zlib/libpng |
 | [libmt32emu](https://github.com/munt/munt) 2.8.3 (Munt, vendored, **statically linked**) | Roland MT-32 / CM-32L on MIDI OUT | **LGPL 2.1+** — see note below |
-| [stb_image](https://github.com/nothings/stb) v2.30 | decodes the keyboard photo in the GUI, inflates `.zip`/`.gz` | MIT **or** public domain (Unlicense) |
+| [stb_image](https://github.com/nothings/stb) v2.30 | inflates `.zip`/`.gz` | MIT **or** public domain (Unlicense) |
 | [LZMA SDK](https://www.7-zip.org/sdk.html) 7z decoder, from 7-Zip 24.09 (`extern/lzma`, vendored) | opens `.7z` archives | public domain — Igor Pavlov |
 | [TinySoundFont](https://github.com/schellingb/TinySoundFont) v0.9 (`extern/tsf`, vendored) | built-in General MIDI synth outside macOS | MIT |
 | TimGM6mb (`roms/gm/TimGM6mb.sf2`, by Tim Brechbill) | General MIDI SoundFont for the built-in synth | GPLv2 (data, aggregated) |

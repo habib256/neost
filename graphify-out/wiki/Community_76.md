@@ -1,6 +1,6 @@
 # Community 76
 
-> 93 nodes
+> 99 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,21 @@
 - **measure_load()** (6 connections) — `tools/run_perfbench.py`
 - **run()** (6 connections) — `tools/run_perfbench.py`
 - **.frames()** (5 connections) — `tools/libretro_bench.py`
-- *... and 68 more nodes in this community*
+- *... and 74 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (28 shared connections)
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 26](Community_26.md) (7 shared connections)
-- [Community 69](Community_69.md) (6 shared connections)
+- [Community 20](Community_20.md) (40 shared connections)
+- [Community 646](Community_646.md) (10 shared connections)
 - [Community 46](Community_46.md) (5 shared connections)
-- [Community 36](Community_36.md) (5 shared connections)
-- [Community 186](Community_186.md) (3 shared connections)
-- [Community 628](Community_628.md) (2 shared connections)
+- [Community 314](Community_314.md) (5 shared connections)
+- [Community 36](Community_36.md) (3 shared connections)
 - [Community 192](Community_192.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
 - [Community 484](Community_484.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
 - [Community 371](Community_371.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 237 (96%)
-- INFERRED: 11 (4%)
+- EXTRACTED: 240 (94%)
+- INFERRED: 14 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

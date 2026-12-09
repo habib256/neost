@@ -1,45 +1,36 @@
 # Community 416
 
-> 13 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Scu** (17 connections) — `src/io/Scu.hpp`
-- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
-- **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **gpr1** (1 connections) — `src/io/Scu.hpp`
-- **gpr2** (1 connections) — `src/io/Scu.hpp`
-- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
-- **sysIntState** (1 connections) — `src/io/Scu.hpp`
-- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
-- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **string** (2 connections)
+- **App** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 276](Community_276.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
+- [Community 418](Community_418.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Scu.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (76%)
-- INFERRED: 6 (24%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

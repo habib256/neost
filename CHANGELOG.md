@@ -40,6 +40,31 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-08 — Fenêtre Keyboard : dix touches de fonction, vraie disposition du ST
+
+- **Défaut** : la fenêtre *Devices → Keyboard* posait ses zones cliquables sur une image
+  (`pic/Black_Keyboard_AtariST.jpeg`) qui n’était pas un clavier de ST. Elle ne montrait
+  que **huit** touches de fonction, libellées F1-F6, F9, F10 : F7 (`$41`) et F8 (`$42`)
+  étaient inatteignables, et la septième touche, à la place de F7, envoyait F9. Help et
+  Undo y étaient à gauche des chiffres, Esc dans le bloc curseur ; « \ » (`$2B`) et la
+  touche ISO (`$60`) manquaient ; la légende « Control » envoyait Shift gauche, « Space »
+  à droite de la barre un second espace, « Num Lock / × ÷ » les touches `( ) / *`.
+- **Correction** : le clavier est dessiné depuis une table (`src/gui/StKeyboardLayout`),
+  dans la disposition du 520/1040 ST : dix touches de fonction, Esc avant les chiffres,
+  Help et Undo au-dessus du bloc curseur, Control à gauche de A, Caps Lock à droite de la
+  barre d’espace, pavé à parenthèses. Les 95 touches de la matrice y sont, une fois
+  chacune. Légendes américaines ; le TOS chargé décide du caractère tapé.
+- **Sources** : [C] EmuTOS `bios/ikbd.c` et `bios/keyb_us.h` @ `65582fa6` ; [D] Hatari
+  `src/sdl/keymap.c` @ `36a8acf0` ; [C] ordre de balayage de la ROM du HD6301
+  (`src/io/Ikbd.cpp`). [E] La géométrie reprend celle du clavier virtuel libretro.
+- **Vérifié correct, inchangé** : clavier hôte (`src/gui/StKeys.cpp`, F1-F10 =
+  `$3B`-`$44`), pages clavier de la borne et d’Android (F1-F8 seulement, par choix),
+  `--keys` du headless (`!@#$%` = F1-F5), cœur libretro (liaisons et clavier virtuel).
+- **Test** : `tests/stkeyboard_layout_logic.cpp` (`neost-selftest`) confronte la table à
+  la matrice de l’IKBD, à la table américaine d’EmuTOS et à l’ordre F1 … F10.
+- La photo et `src/gui/StbImage.cpp`, qui ne servait qu’à la décoder, sont retirés ; les
+  paquets ne copient plus `pic/`.
+
 ## 2026-12-08 — Sept modèles d’imprimantes Epson
 
 L’imprimante se choisit maintenant parmi sept modèles 9 aiguilles : FX-80, RX-80, JX-80,

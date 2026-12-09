@@ -1,6 +1,6 @@
 # Community 45
 
-> 69 nodes
+> 67 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **.trace()** (4 connections) — `src/io/Isp1160.hpp`
 - **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
-- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
 - **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
 - **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
 - **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
@@ -26,23 +25,25 @@
 - **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
 - **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
-- **function** (2 connections)
 - **.reset()** (1 connections) — `src/io/Isp1160.hpp`
 - **vector** (1 connections)
-- *... and 44 more nodes in this community*
+- **atl_** (1 connections) — `src/io/Isp1160.hpp`
+- **atlbuflen_** (1 connections) — `src/io/Isp1160.hpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (14 shared connections)
-- [Community 189](Community_189.md) (7 shared connections)
-- [Community 461](Community_461.md) (5 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 100](Community_100.md) (13 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 461](Community_461.md) (6 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 100 (85%)
-- INFERRED: 18 (15%)
+- EXTRACTED: 99 (86%)
+- INFERRED: 16 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

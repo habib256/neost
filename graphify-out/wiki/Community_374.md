@@ -1,43 +1,31 @@
 # Community 374
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
-- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
-- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
-- **function** (3 connections)
-- **Scc** (3 connections)
-- **ring_** (3 connections) — `src/net/HayesModem.cpp`
-- **ch_** (1 connections) — `src/net/HayesModem.cpp`
+- **Key** (9 connections) — `src/gui/StKeyboardLayout.hpp`
+- **h** (1 connections) — `src/gui/StKeyboardLayout.hpp`
+- **label** (1 connections) — `src/gui/StKeyboardLayout.hpp`
+- **name** (1 connections) — `src/gui/StKeyboardLayout.hpp`
+- **row** (1 connections) — `src/gui/StKeyboardLayout.hpp`
+- **sc** (1 connections) — `src/gui/StKeyboardLayout.hpp`
+- **sticky** (1 connections) — `src/gui/StKeyboardLayout.hpp`
+- **w** (1 connections) — `src/gui/StKeyboardLayout.hpp`
+- **x** (1 connections) — `src/gui/StKeyboardLayout.hpp`
 
 ## Relationships
 
-- [Community 170](Community_170.md) (8 shared connections)
-- [Community 290](Community_290.md) (3 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 485](Community_485.md) (2 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 477](Community_477.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
+- `src/gui/StKeyboardLayout.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (81%)
-- INFERRED: 7 (19%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
