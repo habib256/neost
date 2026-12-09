@@ -63,6 +63,26 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-09 — VBL du Falcon au VBB, format d’état v91
+
+- Signalé dans le GUI : le titre de Sonolumineszenz 1.2 défilait par saccades et Electric
+  Night montrait ses objets 3D et ses remerciements à moitié dessinés.
+- Cause : la VBL du Falcon tombait au début de la trame, 64 cycles après le rechargement du
+  compteur vidéo depuis la base. Une base écrite par la VBL attendait donc une trame de
+  plus que le défilement fin et LOF, latchés à chaque ligne. Sonolumineszenz reculait de
+  16 pixels une trame sur 16 ; Electric Night montrait une image sur trois prise dans le
+  tampon en cours de dessin (199 trames isolées sur 600).
+- La VBL tombe désormais au début de la première ligne où le compteur vertical atteint
+  VBB, avant le repli où la base est relue ([D] Falcon_MiSTer `03d7ec28`, [B] spécification
+  Falcon de 1992 § 4.2, [C] code des deux démos) ; au début de la trame si le champ n'atteint
+  pas VBB. Ligne 307 sur 313 en RGB 50 Hz sous TOS. Après : 798 trames sur 799 à +1 pixel
+  dans Sonolumineszenz, aucune trame isolée dans Electric Night. Hatari (`36a8acf0`) rend
+  l'image d'un bloc avant sa VBL et ne montre aucun des deux défauts.
+- Reste [F] : une trame sur 850 du titre de Sonolumineszenz, quand la routine de musique
+  du Timer A retarde la VBL au-delà du repli. Le cas complet est dans
+  [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md).
+- Le format d’état passe à **v91** (`Machine::vblDone_`).
+
 ## 2026-12-09 — Moira amont `8668f3d8`, format d’état v90
 
 - Dirk W. Hoffmann a fusionné les PR #61 et #62 : les deux correctifs du 68040
