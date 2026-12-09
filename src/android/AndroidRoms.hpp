@@ -47,10 +47,10 @@ inline constexpr AndroidRom kAndroidRoms[] = {
     {"etos192fr.img", "EmuTOS 192K FR  -  ST, 50 Hz",  MachineType::St},
     {"etos256us.img", "EmuTOS 256K US  -  STE, 60 Hz", MachineType::Ste},
     {"etos256fr.img", "EmuTOS 256K FR  -  STE, 50 Hz", MachineType::Ste},
-    {"etos512us.img", "EmuTOS 512K US  -  TT030 (experimental)",     MachineType::Tt},
-    {"etos512fr.img", "EmuTOS 512K FR  -  TT030 (experimental)",     MachineType::Tt},
-    {"etos512us.img", "EmuTOS 512K US  -  Falcon030 (experimental)", MachineType::Falcon},
-    {"etos512fr.img", "EmuTOS 512K FR  -  Falcon030 (experimental)", MachineType::Falcon},
+    {"etos512us.img", "EmuTOS 512K US  -  TT030",     MachineType::Tt},
+    {"etos512fr.img", "EmuTOS 512K FR  -  TT030",     MachineType::Tt},
+    {"etos512us.img", "EmuTOS 512K US  -  Falcon030", MachineType::Falcon},
+    {"etos512fr.img", "EmuTOS 512K FR  -  Falcon030", MachineType::Falcon},
 };
 inline constexpr int kAndroidRomCount = int(sizeof kAndroidRoms / sizeof kAndroidRoms[0]);
 inline constexpr int kAndroidRomDefault = 0;   // etos192us : la machine de la démo web

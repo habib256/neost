@@ -135,6 +135,8 @@ struct Frame {
     CdRequest reqScsiCd;                          // TT et Falcon : lecteur SCSI
     std::string reqCdAudio;                       // son des lecteurs de CD
     std::string reqFalconMonitor;                 // Falcon : vga, rgb, tv ou mono
+    int reqFalconBootMode = -1;                   // Falcon : mot Vsetmode de démarrage (NVRAM)
+    int reqMachinePreset = -1;                    // modèle choisi dans la barre d'outils
     // Chrome du bureau : posés par une barre, lus par la suivante.
     bool  color = false;
     float menuH = 0.0f, toolPadY = 0.0f, toolH = 0.0f;
@@ -947,14 +949,41 @@ static void drawToolbar(App& A, Frame& F) {
     const std::string modelLabel = std::string(ICON_FA_DESKTOP "  ") + model;
     const float pitch = buttonWidth + gap;
     const float transportWidth = 10 * pitch - gap;
-    const float modelWidth = ImGui::CalcTextSize(modelLabel.c_str()).x + style.FramePadding.x * 2;
+    // Menu des modèles : largeur fixe, celle du plus long libellé (core/MachinePresets.hpp)
+    // plus la flèche ; la barre ne bouge pas d'un modèle à l'autre.
+    std::size_t presetCount = 0;
+    const neost::MachinePreset* presets = neost::machinePresets(presetCount);
+    float modelWidth = ImGui::CalcTextSize(modelLabel.c_str()).x;
+    for (std::size_t i = 0; i < presetCount; ++i)
+        modelWidth = std::max(modelWidth,
+                              ImGui::CalcTextSize((std::string(ICON_FA_DESKTOP "  ") + presets[i].label).c_str()).x);
+    modelWidth += h + style.FramePadding.x * 2;
     const bool showModel = width >= pad * 2 + modelWidth + 4 * pitch + transportWidth + 2 * gap;
 
-    // À gauche, la machine et les périphériques les plus utilisés.
-    const bool machineClicked = showModel ? ImGui::Button(modelLabel.c_str(), ImVec2(0, h))
-                                          : button(ICON_FA_DESKTOP, "Machine settings");
-    if (showModel && ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
-        ImGui::SetTooltip("Machine settings");
+    // À gauche, le modèle (menu des machines vendues, core/MachinePresets.hpp) et les
+    // périphériques les plus utilisés. Choisir un modèle reconstruit la machine et la
+    // relance ; la dernière entrée ouvre la page Machine pour un réglage fin.
+    const MachineType mt = machine.machineType();
+    const int fastMiB = (mt == MachineType::Tt || machine.bus.falcon040()) ? int(machine.bus.ttRam.size() >> 20) : 0;
+    const neost::MachinePreset* curPreset = neost::matchMachinePreset(
+        mt, machine.bus.ram.size(), fastMiB, machine.cpu.falconCpu(), machine.cpu.falconCpuMhz());
+    const std::string presetLabel = std::string(ICON_FA_DESKTOP "  ")
+                                  + (curPreset ? curPreset->label : model);
+    bool machineClicked = false;
+    ImGui::SetNextItemWidth(showModel ? modelWidth : buttonWidth);
+    if (ImGui::BeginCombo("##machinePreset", presetLabel.c_str(),
+                          ImGuiComboFlags_HeightLarge | (showModel ? 0 : ImGuiComboFlags_NoPreview))) {
+        ImGui::TextDisabled("Atari model (rebuilds and restarts the machine)");
+        for (std::size_t i = 0; i < presetCount; ++i) {
+            if (ImGui::Selectable(presets[i].label, &presets[i] == curPreset)) F.reqMachinePreset = int(i);
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip)) ImGui::SetTooltip("%s", presets[i].note);
+        }
+        ImGui::Separator();
+        if (ImGui::Selectable(ICON_FA_COG "  Machine settings...")) machineClicked = true;
+        ImGui::EndCombo();
+    }
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
+        ImGui::SetTooltip(curPreset ? "%s" : "%s (custom settings)", curPreset ? curPreset->note : model);
     if (machineClicked) { A.showCfg = true; A.cfgPage = kCfgMachine; A.cfgFocusReq = true; }
     ImGui::SameLine();
     panel(ICON_FA_COMPACT_DISC, "Floppies", A.showFloppy);
@@ -1268,6 +1297,7 @@ static void consumeStorageRequests(App& A, Frame& F) {
     if (cfgUi.reqScsiCd.pending()) { F.reqScsiCd = cfgUi.reqScsiCd; cfgUi.reqScsiCd = {}; }
     if (!cfgUi.reqCdAudio.empty()) F.reqCdAudio.swap(cfgUi.reqCdAudio);
     if (!cfgUi.reqFalconMonitor.empty()) F.reqFalconMonitor.swap(cfgUi.reqFalconMonitor);
+    if (cfgUi.reqFalconBootMode >= 0) { F.reqFalconBootMode = cfgUi.reqFalconBootMode; cfgUi.reqFalconBootMode = -1; }
     if (cfgUi.reqEjectCart)   { reqEjectCart   = true; cfgUi.reqEjectCart = false; }
     if (cfgUi.reqEjectGemdos) { reqEjectGemdos = true; cfgUi.reqEjectGemdos = false; }
     if (cfgUi.reqEjectAcsi)   { reqEjectAcsi   = true; cfgUi.reqEjectAcsi = false; }
@@ -3018,6 +3048,52 @@ static void applyRequests(App& A, Frame& F) {
         machine.reset();
         saveConfig(A, exeDir, cfg, &machine);
     }
+    // Résolution de démarrage du Falcon (page Screen) : le mot va dans la NVRAM, comme
+    // « Set Video » sur la vraie machine, puis reset pour que TOS le pose ; la NVRAM est
+    // sauvée dans falcon_nvram= par saveConfig.
+    if (F.reqFalconBootMode >= 0 && machine.machineType() == MachineType::Falcon) {
+        machine.bus.falconNvram().setBootVideoMode(uint16_t(F.reqFalconBootMode));
+        machine.reset();
+        saveConfig(A, exeDir, cfg, &machine);
+        std::fprintf(stderr, "[video] Falcon boot mode %04X written to NVRAM, machine reset\n",
+                     unsigned(F.reqFalconBootMode));
+    }
+    F.reqFalconBootMode = -1;
+    // Modèle choisi dans la barre d'outils : la configuration entière du modèle (RAM,
+    // RAM rapide, processeur du Falcon, moniteur livré, TOS assorti), puis le même
+    // rebuild que le bouton Apply de la page Machine.
+    if (F.reqMachinePreset >= 0) {
+        std::size_t n = 0;
+        const neost::MachinePreset* all = neost::machinePresets(n);
+        if (std::size_t(F.reqMachinePreset) < n) {
+            const neost::MachinePreset& p = all[F.reqMachinePreset];
+            const std::string rom = pickRomForPreset(F.cfgUi ? F.cfgUi->romsDir : std::string("roms"),
+                                                     resolveData(cfg.rom, exeDir), p);
+            if (rom.empty()) {
+                A.stateMsg = std::string("No TOS for the ") + p.label + " in roms/"
+                           + (p.emuTosOnly ? " (needs EmuTOS 512 KB)" : "");
+                A.stateMsgFrames = 300;
+            } else {
+                cfg.machine = machineName(p.machine);
+                cfg.mem = p.mem;
+                cfg.ttRamMiB = p.fastRamMiB;
+                cfg.falconCpu = falconCpuName(p.falconCpu);
+                cfg.falconCpuMhz = p.falconMhz;
+                cfg.fpu = false;                       // supports vides à la livraison
+                cfg.mono = p.monitor == neost::PresetMonitor::Mono;
+                if (const char* fm = neost::presetFalconMonitorId(p.monitor)) cfg.falconMonitor = fm;
+                cfg.rom = rom;
+                saveConfig(A, exeDir, cfg, &machine);
+                F.reqRebuild = true;
+                if (F.cfgUi) F.cfgUi->pendInit = false;   // la page Machine se recale
+                A.stateMsg = std::string(p.label) + " - " + fs::path(rom).filename().string();
+                A.stateMsgFrames = 240;
+                std::fprintf(stderr, "[main] model %s: %s, %s, %s\n", p.id, cfg.machine.c_str(),
+                             cfg.mem.c_str(), fs::path(rom).filename().string().c_str());
+            }
+        }
+    }
+    F.reqMachinePreset = -1;
     // Application des requêtes (en fin de boucle, hors rendu ImGui) :
     if (reqRebuild)   A.applyConfig();       // modèle/RAM/cœur/ROM → reconfig à chaud
     // Profil chargé : réseau, clé et ports APRÈS le rebuild, qui vient de poser la

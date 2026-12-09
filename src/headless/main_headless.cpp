@@ -120,7 +120,7 @@ void usage() {
         "                    sound, dsp or cdaudio (a CD drive playing audio; tt too).\n"
         "                    Fails if it never happens\n"
         "  --cpu CORE        68000 core: moira (the only one, cycle-exact)\n"
-        "  --machine TYPE    profile: st, megast, ste (default), megaste, tt or falcon (experimental)\n"
+        "  --machine TYPE    profile: st, megast, ste (default), megaste, tt or falcon\n"
         "  --mono            monochrome monitor (TT: 1280x960 ECL; Falcon030: --monitor mono)\n"
         "  --monitor TYPE    Falcon030 monitor: vga (default), rgb, tv or mono\n"
         "  --falcon-output O Falcon030 sound heard: headphone (stereo, default), monitor\n"
@@ -138,7 +138,7 @@ void usage() {
         "                    or the Falcon030 coprocessor socket. MODEL 68881 or 68882\n"
         "                    (default) picks the TT or Falcon030 coprocessor\n"
         "  --falcon-cpu CPU  Falcon030 processor: 68030 (default), or a generic 68040 or\n"
-        "                    68lc040 (experimental, not an Afterburner040 or CT60 model:\n"
+        "                    68lc040 (not an Afterburner040 or CT60 model:\n"
         "                    bare CPU, 32-bit address space, fast RAM with --tt-ram)\n"
         "  --falcon-cpu-mhz N  clock of the generic 68040: 16 (default) or 32\n"
         "  --tt-ram SIZE     TT fast RAM: 0 (default), 4m or 16m (Atari boards), or any\n"
@@ -3146,15 +3146,15 @@ int main(int argc, char** argv) {
     std::fprintf(stderr, "[headless] CPU core: %s | machine: %s | RAM: %s\n",
                  Cpu68k::coreName(machine.cpu.core()), machineName(machType), ramLabel(ramBytes));
     if (machType == MachineType::Tt)
-        std::fprintf(stderr, "[headless] TT030: MC68030 + %s, %zu MiB TT-RAM (experimental)\n",
+        std::fprintf(stderr, "[headless] TT030: MC68030 + %s, %zu MiB TT-RAM\n",
                      machine.cpu.fpu68881() ? "MC68881" : "MC68882", ttRamBytes >> 20);
     if (falcon040)
         std::fprintf(stderr, "[headless] Falcon030 + generic %s at %d MHz (not a real card), %s, "
-                     "%zu MiB fast RAM (experimental)\n",
+                     "%zu MiB fast RAM\n",
                      falconCpu == FalconCpu::Mc68LC040 ? "68LC040" : "68040", falconCpuMhz,
                      falconCpu == FalconCpu::Mc68LC040 ? "no FPU" : "on-chip FPU", ttRamBytes >> 20);
     else if (machType == MachineType::Falcon)
-        std::fprintf(stderr, "[headless] Falcon030: MC68030, 16-bit data bus, %s (experimental)\n",
+        std::fprintf(stderr, "[headless] Falcon030: MC68030, 16-bit data bus, %s\n",
                      !fpuPresent ? "no FPU" : machine.cpu.fpu68881() ? "MC68881" : "MC68882");
     if (!machine.loadTos(romPath)) {
         std::fprintf(stderr, "[headless] cannot load %s\n", romPath.c_str());

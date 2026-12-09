@@ -57,6 +57,7 @@
 #include <cmath>
 #include "util/MouseScale.hpp"
 #include "core/MachineType.hpp"
+#include "core/MachinePresets.hpp"
 #include "core/TosChoice.hpp"
 #include "io/FloppyCatalog.hpp"
 #include "util/Archive.hpp"
@@ -649,6 +650,36 @@ static void testAudioRefill() {
     neost::pacing::fadeStereo(c, 4, 2, false);
     checkBool("fondu de sortie : 2 dernières frames, décroissant, début intact",
               c[0] == 1.0f && c[2] == 1.0f && c[4] < 1.0f && c[6] < c[4] && c[6] > 0.0f, true);
+}
+
+// Modèles vendus (core/MachinePresets, barre d'outils du GUI et page web, 2026-12-09) :
+// identifiants uniques et retrouvés, mémoires acceptées telles quelles par leur machine,
+// chaque profil reconnu par matchMachinePreset, moniteur du Falcon nommé.
+static void testMachinePresets() {
+    std::printf("Modèles de la barre d'outils\n");
+    std::size_t n = 0;
+    const neost::MachinePreset* all = neost::machinePresets(n);
+    checkBool("neuf modèles", n == 9, true);
+    bool idsOk = true, memOk = true, matchOk = true, monOk = true, falconOk = true;
+    for (std::size_t i = 0; i < n; ++i) {
+        const auto& p = all[i];
+        for (std::size_t j = i + 1; j < n; ++j) idsOk &= std::string(p.id) != all[j].id;
+        idsOk &= neost::findMachinePreset(p.id) == &p;
+        const std::size_t ram = parseRamBytes(p.mem);
+        memOk &= ram != 0 && machineRamBytes(p.machine, ram) == ram;
+        const auto* m = neost::matchMachinePreset(p.machine, ram, p.fastRamMiB, p.falconCpu, p.falconMhz);
+        if (m != &p) { matchOk = false; std::printf("  %s reconnu comme %s\n", p.id, m ? m->id : "aucun"); }
+        if (p.machine == MachineType::Falcon) monOk &= neost::presetFalconMonitorId(p.monitor) != nullptr;
+        if (p.falconCpu != FalconCpu::Mc68030) falconOk &= p.machine == MachineType::Falcon && p.emuTosOnly;
+    }
+    checkBool("identifiants uniques et retrouvés", idsOk, true);
+    checkBool("ST-RAM acceptée telle quelle par chaque machine", memOk, true);
+    checkBool("chaque modèle reconnu par matchMachinePreset", matchOk, true);
+    checkBool("moniteur nommé pour les Falcon", monOk, true);
+    checkBool("68040 : Falcon seulement, EmuTOS seulement", falconOk, true);
+    checkBool("Falcon030 de 14 Mo sans RAM rapide : réglage à la main",
+              neost::matchMachinePreset(MachineType::Falcon, 14u << 20, 0, FalconCpu::Mc68030, 16) == nullptr, true);
+    checkBool("identifiant inconnu", neost::findMachinePreset("amiga") == nullptr, true);
 }
 
 // TOS assorti à la machine choisie (core/TosChoice, page Machine du GUI, 2026-11-13).
@@ -5110,12 +5141,12 @@ static void testAndroidRoms() {
         stkeys::setCountryFromTos(rom);
         std::snprintf(what, sizeof what, "%s : 'a' -> scancode du pays", r.file);
         checkHex(what, stkeys::symbolicForCountry('a'), fr ? 0x10u : 0x1Eu);
-        // TT et Falcon : le balayage suit le moniteur ; le libellé nomme la machine et
-        // garde la mention « experimental » du bureau.
+        // TT et Falcon : le balayage suit le moniteur ; le libellé nomme la machine, sans
+        // la mention « experimental », retirée de toutes les interfaces le 2026-12-09.
         if (machineHas68030(r.machine)) {
-            std::snprintf(what, sizeof what, "%s : libellé = machine + experimental", r.file);
+            std::snprintf(what, sizeof what, "%s : libellé = machine", r.file);
             checkBool(what, std::strstr(r.label, r.machine == MachineType::Tt ? "TT030" : "Falcon030") != nullptr
-                            && std::strstr(r.label, "(experimental)") != nullptr, true);
+                            && std::strstr(r.label, "experimental") == nullptr, true);
             continue;
         }
         // Le libellé du menu annonce le balayage que la ROM impose (os_conf bit 0).
@@ -6999,6 +7030,7 @@ int main() {
     testTosImageLoad();
     testPrinterCapture();
     testTosChoice();
+    testMachinePresets();
     testFloppyCatalog();
     testArchives();
     testArchiveDisks();

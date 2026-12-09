@@ -31,6 +31,8 @@
 //               RAM au journal du cœur ; écran autre que le bureau EmuTOS), bouton Run demo ;
 //    machines : TT030 et Falcon030 (?machine=tt|falcon, ?mem=, ?monitor=) jusqu'au
 //               bureau d'EmuTOS 512 Ko ; ROM, RAM et machine au journal du cœur ;
+//    profiles : menu des modèles (core/MachinePresets.hpp) — liste tirée du cœur,
+//               ?profile=falcon040 développé et démarré, choix du 520 ST dans la liste ;
 //    drives   : TT-RAM (?ttram=), image de disque dur (SCSI 0 du TT, IDE maître du
 //               Falcon), CD (.cue avec ses fichiers, puis .iso à chaud, éjection) par
 //               les sélecteurs de la page ;
@@ -1181,6 +1183,48 @@ async function main() {
         check(shot.green > 0.2 && shot.colors >= 3, `${c.q}: EmuTOS desktop reached`);
         check(page[2].includes(c.mem === '14m' ? '14 MB' : '4 MB'), `${c.q}: badge names the RAM built`);
       }
+    }
+    if (want('profiles')) {
+      // Modèles (core/MachinePresets.hpp, 2026-12-09) : la liste de la page vient du cœur
+      // (exports neost_preset_*) ; ?profile=ID seul se développe en paramètres explicites
+      // avant la construction ; un choix dans la liste recharge le modèle choisi.
+      await loadPage(cdp, base, '?profile=falcon040', {});
+      const st = await cdp.ev(`[location.search,
+        Array.from(document.getElementById('profileSel').options).map((o) => o.textContent).join('|'),
+        document.getElementById('profileSel').value,
+        document.getElementById('machineBadge').textContent,
+        document.getElementById('ttRamSel').hidden,
+        document.getElementById('ttRamSel').value]`);
+      let logs = cdp.logs.join('\n');
+      console.log(`[web-jspi] profiles: ?profile=falcon040 -> ${st[0]}  [${st[3]}]`);
+      console.log(`[web-jspi] profiles: list ${st[1]}`);
+      check(/machine=falcon/.test(st[0]) && /mem=14m/.test(st[0]) && /ttram=64m/.test(st[0])
+            && /falconcpu=68040/.test(st[0]) && /mhz=32/.test(st[0]),
+            '?profile=falcon040 expands into explicit parameters');
+      check(st[1].split('|').length === 9 && !/Custom/.test(st[1]), 'the model list holds the 9 models');
+      check(logs.includes('generic 68040 at 32 MHz') && logs.includes('fast RAM: 64 MB')
+            && logs.includes('machine: falcon | RAM: 14m'),
+            'Falcon030 + 68040: generic 68040 at 32 MHz, 14 MB + 64 MB fast RAM');
+      check(st[2] !== '' && /Falcon030 \+ 68040/.test(st[3]), 'list and badge name the Falcon030 + 68040');
+      check(st[4] === false && st[5] === '64m', 'fast RAM selector shown, at 64 MB');
+      await cdp.ev(`(() => { session.leaving = true; const s = document.getElementById('profileSel');
+        s.value = Array.from(s.options).find((o) => o.textContent === 'Atari 520 ST').value;
+        s.onchange(); return 1; })()`);
+      let url = '';
+      for (let i = 0; i < 300 && !url; i++) {
+        await sleep(100);
+        try {
+          if (await cdp.ev("/profile=520st/.test(location.search) && typeof ready !== 'undefined' && ready === true"))
+            url = await cdp.ev('location.search');
+        } catch {}
+      }
+      logs = cdp.logs.join('\n');
+      const badge = await cdp.ev("document.getElementById('machineBadge').textContent");
+      console.log(`[web-jspi] profiles: 520 ST picked -> ${url}  [${badge}]`);
+      check(/machine=st(&|$)/.test(url) && /mem=512k/.test(url) && !/falconcpu/.test(url) && !/ttram/.test(url),
+            'picking 520 ST reloads with its parameters only');
+      check(logs.includes('machine: st | RAM: 512k'), '520 ST built: ST, 512 KB');
+      check(/520 ST/.test(badge), 'badge names the 520 ST');
     }
     if (want('drives')) {
       // Disque dur, CD-ROM et TT-RAM du TT et du Falcon (bloc « Hard disk and CD-ROM »,

@@ -35,6 +35,7 @@
 #include "core/AudioMix.hpp"
 #include "core/Framing.hpp"
 #include "core/Machine.hpp"
+#include "core/MachinePresets.hpp"
 #include "core/Rewind.hpp"
 #include "io/DongleTable.hpp"
 #include "io/JoystickInput.hpp"
@@ -723,6 +724,23 @@ EM_JS(void, neost_jspi_start_loop, (), {
 // =============================================================================
 //  API exportée vers le JavaScript de la page (shell HTML).
 // =============================================================================
+// Modèles (core/MachinePresets.hpp) : aides des exports neost_preset_* plus bas.
+static const neost::MachinePreset* presetAt(int i) {
+    std::size_t n = 0;
+    const neost::MachinePreset* all = neost::machinePresets(n);
+    return (i >= 0 && std::size_t(i) < n) ? &all[i] : nullptr;
+}
+// Paramètres d'URL du modèle i : machine, mem, ttram, monitor/mono, falconcpu, mhz, profile.
+static std::string presetQuery(const neost::MachinePreset& p) {
+    std::string q = std::string("machine=") + machineName(p.machine) + "&mem=" + p.mem;
+    if (p.fastRamMiB > 0) q += "&ttram=" + std::to_string(p.fastRamMiB) + "m";
+    if (const char* fm = neost::presetFalconMonitorId(p.monitor)) q += std::string("&monitor=") + fm;
+    q += p.monitor == neost::PresetMonitor::Mono ? "&mono=1" : "&mono=0";
+    if (p.machine == MachineType::Falcon && p.falconCpu != FalconCpu::Mc68030)
+        q += std::string("&falconcpu=") + falconCpuName(p.falconCpu) + "&mhz=" + std::to_string(p.falconMhz);
+    q += std::string("&profile=") + p.id;
+    return q;
+}
 extern "C" {
 
 // Un tour de boucle sous JSPI (appelé par la page via WebAssembly.promising) : seul
@@ -1216,10 +1234,64 @@ EMSCRIPTEN_KEEPALIVE int neost_tos_country() {
     return ((r[0x1C] << 8) | r[0x1D]) >> 1;
 }
 
+// ---- Modèles (core/MachinePresets.hpp), même table que la barre d'outils du GUI ----
+// La page construit son menu « Model » avec ces fonctions ; un choix recharge la page
+// avec les paramètres explicites de neost_preset_query (liens partageables).
+EMSCRIPTEN_KEEPALIVE int neost_preset_count() {
+    std::size_t n = 0;
+    neost::machinePresets(n);
+    return int(n);
+}
+EMSCRIPTEN_KEEPALIVE const char* neost_preset_id(int i)    { const auto* p = presetAt(i); return p ? p->id : ""; }
+EMSCRIPTEN_KEEPALIVE const char* neost_preset_label(int i) { const auto* p = presetAt(i); return p ? p->label : ""; }
+EMSCRIPTEN_KEEPALIVE const char* neost_preset_note(int i)  { const auto* p = presetAt(i); return p ? p->note : ""; }
+
+EMSCRIPTEN_KEEPALIVE const char* neost_preset_query(int i) {
+    static std::string q;
+    const auto* p = presetAt(i);
+    q = p ? presetQuery(*p) : std::string();
+    return q.c_str();
+}
+// Modèle qui décrit la machine construite, -1 si réglage à la main.
+EMSCRIPTEN_KEEPALIVE int neost_preset_current() {
+    if (!g_machine) return -1;
+    Machine& m = *g_machine;
+    const MachineType t = m.machineType();
+    const int fast = (t == MachineType::Tt || m.bus.falcon040()) ? int(m.bus.ttRam.size() >> 20) : 0;
+    const auto* cur = neost::matchMachinePreset(t, m.bus.ram.size(), fast, m.cpu.falconCpu(), m.cpu.falconCpuMhz());
+    std::size_t n = 0;
+    const neost::MachinePreset* all = neost::machinePresets(n);
+    return cur ? int(cur - all) : -1;
+}
+
 } // extern "C"
 
 int main(int argc, char** argv) {
     const std::string diskPath = (argc > 2) ? argv[2] : "/disks/diskA.st";
+
+    // ?profile=ID sans ?machine= (lien écrit à la main) : la page est rechargée avec les
+    // paramètres explicites du modèle, que la page et le cœur lisent ensuite comme
+    // d'habitude. Un seul aller-retour : l'URL rechargée porte ?machine=.
+    {
+        char profBuf[32] = "";
+        int hasMachine = EM_ASM_INT({
+            var p = new URLSearchParams(location.search);
+            stringToUTF8(p.get('profile') || '', $0, 32);
+            return p.has('machine') ? 1 : 0;
+        }, profBuf);
+        if (profBuf[0] && !hasMachine) {
+            if (const auto* p = neost::findMachinePreset(profBuf)) {
+                const std::string q = presetQuery(*p);
+                EM_ASM({
+                    var p = new URLSearchParams(location.search);
+                    new URLSearchParams(UTF8ToString($0)).forEach(function (v, k) { p.set(k, v); });
+                    location.replace('?' + p.toString());
+                }, q.c_str());
+                return 0;
+            }
+            std::fprintf(stderr, "[web] ?profile=%s unknown\n", profBuf);
+        }
+    }
 
     // NeoST n'a plus qu'un seul cœur 68000 : Moira (cycle-exact). Le paramètre d'URL
     // ?cpu= est encore lu pour rétro-compat (ancienne valeur "musashi" tolérée puis
@@ -1348,8 +1420,26 @@ int main(int argc, char** argv) {
     if (machTypeAdj == MachineType::Falcon)
         machine.bus.falconMonitor = monitor == "rgb" ? Bus::FalconMonitor::Rgb
                                   : monitor == "tv"  ? Bus::FalconMonitor::Tv : Bus::FalconMonitor::Vga;
-    if (ttRamBytes && machTypeAdj == MachineType::Tt && machine.setTtRamSize(ttRamBytes))
-        std::fprintf(stderr, "[web] TT-RAM: %zu MB\n", ttRamBytes >> 20);
+    // Falcon à 68040 générique (?falconcpu=68040|68lc040&mhz=16|32, modèle
+    // « Falcon030 + 68040 ») : processeur posé avant la RAM rapide, qu'il rend possible.
+    if (machTypeAdj == MachineType::Falcon) {
+        char fcBuf[16] = "", mhzBuf[8] = "";
+        EM_ASM({
+            var p = new URLSearchParams(location.search);
+            stringToUTF8(p.get('falconcpu') || '', $0, 16);
+            stringToUTF8(p.get('mhz') || '', $1, 8);
+        }, fcBuf, mhzBuf);
+        FalconCpu fc = FalconCpu::Mc68030;
+        if (fcBuf[0] && parseFalconCpu(fcBuf, fc) && fc != FalconCpu::Mc68030) {
+            const int mhz = std::strcmp(mhzBuf, "32") == 0 ? 32 : 16;
+            if (machine.setFalconCpu(fc, mhz))
+                std::fprintf(stderr, "[web] Falcon030 processor: generic %s at %d MHz\n", falconCpuName(fc), mhz);
+        }
+    }
+    if (ttRamBytes && (machTypeAdj == MachineType::Tt || machine.bus.falcon040())
+        && machine.setTtRamSize(ttRamBytes))
+        std::fprintf(stderr, "[web] %s: %zu MB\n", machTypeAdj == MachineType::Tt ? "TT-RAM" : "fast RAM",
+                     ttRamBytes >> 20);
 
     // FDC RAPIDE par défaut en WASM (délais commande/transfert ÷10, ≙ --fastfdc du
     // headless et la case « Fast floppy » du GUI). Le navigateur est le seul frontend
