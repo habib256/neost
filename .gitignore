@@ -109,6 +109,9 @@ wasm/
 /roms/TOS*
 /disks/st/
 /disks/stx/
+# Tests BLiTTER de Cyprian (exxosforum t=79) : pièces jointes sans licence, cache local
+# de tools/run_cyprian_blitter.py --fetch.
+/disks/cyprian/
 # Disquettes des CD LGD (Automation, Pompey Pirates, Medway Boys, FoF) : médias privés.
 /disks/LGD/
 /disks/atari-legend.tsv

@@ -41,7 +41,11 @@ le reste est ci-dessous.
    pas la liste des commits. Les chantiers datés vivent déjà en dessous.
 5. **`python3 tools/run_all.py --tier full`** — vert, sur un poste au repos. Le palier
    `full` porte les étalons pixel : c'est le seul qui interdit de publier une régression
-   de rendu.
+   de rendu. **Les six tests BLiTTER de Cyprian doivent y être verts, pas « NON
+   EXÉCUTÉS »** (bloquant depuis la 0.7.5, décision du mainteneur) : sans leur cache,
+   `python3 tools/run_cyprian_blitter.py --fetch` d'abord ; puis les deux passes, EmuTOS
+   256 FR et TOS 1.62 UK, à 0 pixel de leur référence. Quatre sont jugés sur les photos
+   d'un STE réel ([`TEST_SOFTWARE.md`](TEST_SOFTWARE.md) § *Tests BLiTTER de Cyprian*).
 6. **La CI de `main` est verte — les DEUX workflows.** `Tests` ne suffit pas :
    `Artefacts (release)` construit et smoke-lance les huit paquets à chaque push de
    `main`, et personne ne le regardait (rouge plusieurs runs d'affilée le 2026-11-12,

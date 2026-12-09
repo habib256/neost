@@ -1103,8 +1103,32 @@ void Shifter::applyShifterBusAlignment() {
 // palette[index]) avec son cycle live dans la trame, pour le re-rendu spec512.
 void Shifter::recordColorWrite(int index) {
     if (!liveFrameClock_) return;
-    const int64_t fc = liveFrameClock_();
+    // Même repère pour les deux maîtres du bus : le MILIEU de l'accès de 4 cycles. Le CPU
+    // écrit au milieu de son accès Moira (fc ≡ 2 mod 4 après syncCpuBus) ; le blitter, lui,
+    // écrit AVANT de facturer ses 4 cycles (Blitter::writeWord → billCycles), donc au DÉBUT
+    // de son accès (fc ≡ 0). Sans ce +2, applyShifterBusAlignment lit chaque alternance
+    // blitter/CPU comme une attente de bus de 2 cycles et la propage au reste de la trame :
+    // +4 cycles par tranche, bandes et barres décalées.
+    // [A] Cyprian, tests BLiTTER sur un STE réel (exxosforum t=79, BLIT_TST.zip sha256
+    //     d3f631d0…, photo BLiT_H6a4f.jpg) : centres des barres rouges à −184,4/+72,1 px ST
+    //     du centre de la rangée de chiffres ; NeoST −185,8/+71,0, et −125,6/+131,2 sans ce +2
+    //     (tools/run_cyprian_blitter.py --photos ; docs/CASE_STUDIES.md).
+    // [D] Hatari cycles.c:173,182 @ 36a8acf0 : même convention de fin d'accès pour le
+    //     blitter et le CPU.
+    // Un accès du blitter commencé hors de la grille de 4 cycles du bus (départ HOG juste après
+    // un MULU de 62 cycles : début ≡ 2) se date au milieu du créneau suivant, SANS rien
+    // propager : l'horloge live du CPU est déjà juste (le CPU réaligne lui-même ses accès en
+    // reprenant le bus), seul le blitter, maître à part, n'attend pas le créneau dans NeoST.
+    // Le compter comme une attente du CPU dans applyShifterBusAlignment décalait de 4 px tout
+    // le reste de la trame.
+    // [A] Cyprian, BLT_STE2 sur un STE réel (BLIT_TST.zip sha256 d3f631d0…, photo
+    //     BLT_STE2_HW.JPG sha256 271fa274…) : les rangées 6 à 15, lancées par ASL.W/ADD.W
+    //     après la rangée 5 lancée après un MULU, sont décalées de 7,9 px ST (15,4 px photo à
+    //     1,96 px photo par px ST) sur les rangées 1 à 5 ; NeoST en donnait 12 avec la
+    //     propagation, 8 sans (Hatari 36a8acf0 : 8). → docs/CASE_STUDIES.md.
+    int64_t fc = liveFrameClock_();
     if (fc < 0) return;                              // hors trame courante
+    if (bus_.blitterMasterAccess) fc = ((fc + 3) & ~int64_t(3)) + 2;   // milieu du créneau
     // DEBUG (NEOST_COL_DIAG) : datation des écritures palette — à confronter aux
     // « write col ... line_cyc_w » de l'oracle (--trace video_color). Chantier
     // Closure : l'effet plein écran est un raster de palette beam-racé, toute

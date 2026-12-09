@@ -42,6 +42,10 @@
       "since": "2026-08-27",
       "last_real_catch": null
     },
+    "Tests BLiTTER de Cyprian sur STE (photos d'un STE réel, EmuTOS 256 FR)": {
+      "since": "2026-12-10",
+      "last_real_catch": {"date": "2026-12-10", "what": "écritures palette du blitter datées au début de leur accès : barres rouges de BLiT_H6a4f 60 px à droite de la photo du STE réel, BLT_STE2 décalé de 4 px après un départ hors grille", "source": "docs/CASE_STUDIES.md, Tests BLiTTER de Cyprian"}
+    },
     "Ancres de documentation (les symboles cités existent-ils encore ?)": {
       "since": "2026-08-26",
       "last_real_catch": {"date": "2026-08-26", "what": "renommage Blitter::stallCpu → billCycles : l'inventaire pointait dans le vide", "source": "commentaire de run_all.py"}

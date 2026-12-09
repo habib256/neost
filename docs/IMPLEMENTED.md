@@ -2025,6 +2025,12 @@ fidèles à Hatari, pas des bugs.
   Cohérence observée pendant l'arbitrage à 8/16 MHz et en HOG/partagé ;
   155 contrôles CPU/blitter sous ASan/UBSan. La sonde MegaSTE v2 refuse
   directement une IRQ reçue pendant BUSY (douze configurations NeoST passent).
+- **Écritures du blitter dans la palette** (2026-12-10) : datées au milieu de leur accès de 4
+  cycles, comme celles du CPU, et au créneau suivant quand le blit part hors de la grille du bus
+  (après un MULU), sans retarder le reste de la trame (`Shifter::recordColorWrite`). Les six
+  tests BLiTTER de Cyprian passent au pixel sous EmuTOS 256 FR et TOS 1.62 UK, dont quatre
+  jugés sur les photos de son STE réel ([A], `tools/run_cyprian_blitter.py`,
+  [cas](CASE_STUDIES.md)).
 - **Blit HOG à cheval sur une fin de trame** (2026-11-11) : la trame suivante est amorcée dans
   l'instruction (`Machine::rollFrameInInstruction_`), HBL/Timer B/VBL à l'heure ; `runFrame`
   rend la main à chaque trame, l'instruction garée sur une coroutine (`core/EmuFiber` :
