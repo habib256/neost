@@ -289,7 +289,7 @@ void AndroidMenu::draw(float uiScale) {
             if (cur) ImGui::PopStyleColor();
         }
         ImGui::Spacing();
-        ImGui::TextDisabled("192K = Atari ST, 256K = STE, 512K = TT030 or Falcon030 (experimental).");
+        ImGui::TextDisabled("192K = Atari ST, 256K = STE, 512K = TT030 or Falcon030.");
         ImGui::TextDisabled("US = US keyboard, FR = French keyboard. On ST and STE, US = 60 Hz and FR = 50 Hz.");
         ImGui::TextDisabled("The choice is kept for the next launch.");
         // Réglages des profils 68030 : une rangée « nom ... valeur », tapable.

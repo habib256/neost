@@ -2687,6 +2687,13 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 
 ## Frontend & outillage
 
+- **Modèles en un clic** (2026-12-09, `core/MachinePresets`) : menu de la barre d'outils du GUI
+  et liste « Model » de la page web — 520 ST, 1040 ST, Mega ST4, 520 STE, 1040 STE, Mega STE 4,
+  TT030, Falcon030, Falcon030 + 68040 ; modèle, RAM, RAM rapide, processeur, moniteur et ROM
+  d'origine, puis relance. Page web : `?profile=ID`, `?falconcpu=`, `?mhz=`.
+- **Résolution de démarrage du Falcon** (2026-12-09, page Screen) : modes réels du moniteur
+  choisi ([C] EmuTOS `desk/deskrez.c` @ 05285e51), PAL et overscan sur RGB/TV, écrits dans la
+  NVRAM (octets 28-29), puis reset.
 - **Explorateur de bitmaps** (2026-11-12, débogueur, `core/BitmapView`) : RAM en 1/2/4 plans, palette
   courante ou gris, zoom ×1-×8, suit l'écran (base vidéo, résolution, largeur STE) ; lecture sans effet de bord.
   Sur Falcon (2026-12-04), suit le VIDEL : 1/2/4/8 plans ou 16 bits RGB565, pas LWD + LOF, palette STE ou Falcon.

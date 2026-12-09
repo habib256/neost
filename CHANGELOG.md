@@ -40,6 +40,26 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon
+
+- **Menu des modèles** (barre d'outils du GUI, sous *File*, et page web) : 520 ST,
+  1040 ST, Mega ST4, 520 STE, 1040 STE, Mega STE 4, TT030, Falcon030, Falcon030 + 68040.
+  Un choix pose le modèle, la ST-RAM, la RAM rapide, le processeur du Falcon et le
+  moniteur livré, prend la ROM d'origine du modèle dans `roms/` (EmuTOS de sa taille ou
+  TOS Atari qui le démarre ; EmuTOS 512 Ko seul pour le 68040), puis reconstruit et
+  relance la machine. Table unique dans le cœur (`core/MachinePresets`), lue par le GUI,
+  par la page web (exports `neost_preset_*`, `?profile=ID` développé au démarrage) et par
+  le selftest. La page web gère le Falcon à 68040 (`?falconcpu=`, `?mhz=`, RAM rapide).
+- **Résolution de démarrage du Falcon** (page Screen) : liste des modes réels du moniteur
+  choisi, d'après le dialogue d'EmuTOS ([C] `desk/deskrez.c` @ 05285e51), options PAL et
+  overscan sur RGB/TV. Le mot Vsetmode va dans la NVRAM, comme *Set Video*, puis reset.
+  Vérifié dans le GUI piloté : 640 × 480 en 256 couleurs (VGA), 768 × 480 en 256 couleurs
+  PAL overscan (RGB).
+- **TT030 et Falcon030 sans la mention « experimental »** dans le GUI, la page web,
+  l'APK et le headless, à la demande de l'auteur.
+- Bancs : `check_web_jspi.mjs --only profiles` (liste tirée du cœur, `?profile=falcon040`
+  démarré avec 64 Mo de RAM rapide, choix du 520 ST) ; selftest de la table.
+
 ## 2026-12-09 — Linux/m68k sur Falcon030, Falcon à 68040 et TT030
 
 Linux 7.3 démarre en mode graphique sur les trois profils, jusqu'au shell BusyBox, avec

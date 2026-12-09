@@ -10,6 +10,7 @@
 // =============================================================================
 #pragma once
 
+#include "core/MachinePresets.hpp"
 #include <array>
 #include <cstdint>
 #include <string>
@@ -102,6 +103,7 @@ struct ConfigUi {
     CdRequest reqScsiCd;                         // TT et Falcon : lecteur SCSI
     std::string reqCdAudio;                      // son des lecteurs : line, mic, off ("" = rien)
     std::string reqFalconMonitor;        // Falcon : vga, rgb, tv ou mono ("" = rien)
+    int reqFalconBootMode = -1;          // Falcon : mot Vsetmode de démarrage (NVRAM), -1 = rien
     // Sortie écoutée (page Sound) : falcon_output= et tt_output= ("" = rien).
     std::string reqFalconOutput, reqTtOutput;
     int  reqModem = -1;                   // modem Hayes RS-232 (0/1)
@@ -194,3 +196,7 @@ bool machineForcedByTos(const std::string& requested, MachineType real,
                         std::string& why, std::string& advice);
 void drawFloppyWindow(App& A, ConfigUi& ui);
 void drawConfigWindow(App& A, ConfigUi& ui);
+// TOS de `romsDir` pour un modèle de la barre d'outils (core/MachinePresets.hpp) :
+// `curRom` s'il le démarre, sinon le meilleur candidat (core/TosChoice.hpp) ; "" si aucun.
+std::string pickRomForPreset(const std::string& romsDir, const std::string& curRom,
+                             const neost::MachinePreset& p);

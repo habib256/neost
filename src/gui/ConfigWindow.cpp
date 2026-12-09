@@ -20,6 +20,7 @@
 #include "audio/Mt32Synth.hpp"
 #include "audio/GmSynth.hpp"
 #include "core/Machine.hpp"
+#include "core/MachinePresets.hpp"
 #include "core/TosChoice.hpp"
 #include "gui/App.hpp"
 #include "gui/CrtUi.hpp"
@@ -61,8 +62,8 @@ static bool sameRom(const std::string& a, const std::string& b, const std::strin
 
 const char* machineLabel(MachineType t) {
     switch (t) {
-        case MachineType::Falcon:  return "Falcon030 (experimental)";
-        case MachineType::Tt:      return "TT030 (experimental)";
+        case MachineType::Falcon:  return "Falcon030";
+        case MachineType::Tt:      return "TT030";
         case MachineType::St:      return "ST";
         case MachineType::MegaSt:  return "Mega ST";
         case MachineType::Ste:     return "STE";
@@ -109,16 +110,12 @@ bool machineForcedByTos(const std::string& requested, MachineType real,
 // dans roms/ le meilleur candidat (core/TosChoice.hpp : même famille, même pays, TOS
 // d'origine de la machine). Aucun candidat : on laisse la ROM, et l'avertissement
 // « Running as … » de la page le dira après Apply.
-static void pickRomForMachine(ConfigUi& ui, const std::string& machineId, const std::string& exeDir) {
-    ui.romAutoNote.clear();
-    const MachineType m = parseMachine(machineId);
-    neost::TosInfo cur;
-    const bool haveCur = neost::readTosInfo(resolveData(ui.pendRom, exeDir), cur);
-    if (haveCur && neost::tosRunsMachine(cur, m)) return;
+// Images TOS lisibles de `romsDir`, triées par nom (insensible à la casse).
+static void scanRoms(const std::string& romsDir, std::vector<fs::path>& ok, std::vector<neost::TosInfo>& infos) {
     std::error_code ec;
-    if (!fs::is_directory(ui.romsDir, ec)) return;
+    if (!fs::is_directory(romsDir, ec)) return;
     std::vector<fs::path> paths;
-    fs::directory_iterator it(ui.romsDir, fs::directory_options::skip_permission_denied, ec), end;
+    fs::directory_iterator it(romsDir, fs::directory_options::skip_permission_denied, ec), end;
     while (!ec && it != end) {
         std::error_code ec2;
         if (it->is_regular_file(ec2)) {
@@ -134,12 +131,54 @@ static void pickRomForMachine(ConfigUi& ui, const std::string& machineId, const 
         for (auto& ch : y) ch = (char)std::tolower((unsigned char)ch);
         return x < y;
     });
-    std::vector<neost::TosInfo> infos;
-    std::vector<fs::path> ok;
     for (const auto& p : paths) {
         neost::TosInfo t;
         if (neost::readTosInfo(p.string(), t)) { infos.push_back(t); ok.push_back(p); }
     }
+}
+
+// ROM « d'origine » d'un modèle : un TOS d'Atari qui le démarre, ou l'EmuTOS de sa taille
+// (CLAUDE.md : 192 Ko ST/Mega ST, 256 Ko STE/Mega STE, 512 Ko TT/Falcon). EmuTOS 512 Ko
+// démarre aussi un ST, mais un 520 ST n'en a jamais eu : le modèle prend la sienne.
+static bool nativeRom(const neost::TosInfo& t, const neost::MachinePreset& p) {
+    if (!neost::tosRunsMachine(t, p.machine)) return false;
+    if (!t.emuTos) return !p.emuTosOnly;
+    const std::size_t kb = machineHas68030(p.machine) ? 512 : machineIsSte(p.machine) ? 256 : 192;
+    return t.size == kb * 1024;
+}
+
+std::string pickRomForPreset(const std::string& romsDir, const std::string& curRom,
+                             const neost::MachinePreset& p) {
+    neost::TosInfo cur;
+    const bool haveCur = neost::readTosInfo(curRom, cur);
+    if (haveCur && nativeRom(cur, p)) return curRom;
+    std::vector<fs::path> ok;
+    std::vector<neost::TosInfo> infos;
+    scanRoms(romsDir, ok, infos);
+    // Candidats d'origine seulement ; à défaut, tout TOS qui démarre le modèle (hors
+    // profil réservé à EmuTOS).
+    std::size_t w = 0;
+    for (std::size_t r = 0; r < infos.size(); ++r)
+        if (nativeRom(infos[r], p)) { infos[w] = infos[r]; ok[w] = ok[r]; ++w; }
+    if (w == 0 && !p.emuTosOnly) {
+        scanRoms(romsDir, ok, infos);
+        w = infos.size();
+    }
+    infos.resize(w);
+    ok.resize(w);
+    const int i = neost::pickTosForMachine(p.machine, haveCur ? &cur : nullptr, infos);
+    return i < 0 ? std::string() : ok[static_cast<std::size_t>(i)].string();
+}
+
+static void pickRomForMachine(ConfigUi& ui, const std::string& machineId, const std::string& exeDir) {
+    ui.romAutoNote.clear();
+    const MachineType m = parseMachine(machineId);
+    neost::TosInfo cur;
+    const bool haveCur = neost::readTosInfo(resolveData(ui.pendRom, exeDir), cur);
+    if (haveCur && neost::tosRunsMachine(cur, m)) return;
+    std::vector<fs::path> ok;
+    std::vector<neost::TosInfo> infos;
+    scanRoms(ui.romsDir, ok, infos);
     const int i = neost::pickTosForMachine(m, haveCur ? &cur : nullptr, infos);
     if (i < 0) {
         ui.romAutoNote = "No TOS for this model in " + ui.romsDir + "/ - ROM left unchanged.";
@@ -165,6 +204,127 @@ static void pickMachineForRom(ConfigUi& ui) {
     ui.pendMem = ramLabel(machineRamBytes(m, parseRamBytes(ui.pendMem)));
     ui.romAutoNote = std::string("Model switched to ") + machineLabel(m) + " to match this TOS.";
 }
+
+// ---------------------------------------------------------------------------------------
+//  Résolution de démarrage du Falcon (page Screen)
+// ---------------------------------------------------------------------------------------
+// Le mot Vsetmode des octets 28-29 de la NVRAM est le mode que TOS 4 et EmuTOS posent au
+// démarrage : c'est ce qu'écrit « Set Video » sur un vrai Falcon, et ce que reprennent les
+// programmes du dossier AUTO (FreeMiNT, XaAES sans screendev).
+// [C] EmuTOS desk/deskrez.c:60-81 @ 05285e51 : les 21 modes du dialogue de résolution, en
+//     codage VGA ; VERTICAL a le sens inverse sur RGB/TV (doublage ↔ entrelacé).
+// [C] EmuTOS bios/videl.c:917-950 @ 05285e51 (vfixmode) : passage VGA ↔ RGB/TV, bit
+//     VERTICAL des modes ST, moniteur mono ramené à ST haute.
+// [C] EmuTOS desk/deskrez.c:193-197 : pas de true color en 80 colonnes sur VGA.
+// [C] EmuTOS bios/videl.c:417-427 et tables vga/pal/other_init_table : overscan ×1,2 en
+//     largeur, et 240/480 lignes au lieu de 200/400 (vdb/vde), en PAL comme en NTSC ;
+//     ignoré sur VGA.
+namespace {
+constexpr uint16_t kVidVertical = 0x100, kVidCompat = 0x80, kVidOverscan = 0x40,
+                   kVidPal = 0x20, kVidVga = 0x10, kVid80Col = 0x08;
+constexpr uint16_t kFalconRezBases[] = {
+    0x08, 0x09, 0x0A, 0x0B, 0x0C,             // 80 col. : 640 × 480 (VGA) ou 640 × 400 (RGB)
+    0x108, 0x109, 0x10A, 0x10B, 0x10C,        // 80 col. : 640 × 240 ou 640 × 200
+    0x01, 0x02, 0x03, 0x04,                   // 40 col. : 320 × 480 ou 320 × 400
+    0x101, 0x102, 0x103, 0x104,               // 40 col. : 320 × 240 ou 320 × 200
+    0x88, 0x189, 0x182 };                     // ST haute, ST moyenne, ST basse
+
+// Mode réel d'une entrée du dialogue pour un moniteur couleur (vfixmode d'EmuTOS).
+uint16_t falconRezMode(uint16_t base, bool vga, uint16_t options) {
+    uint16_t m = vga ? uint16_t(base | kVidVga) : uint16_t(base ^ kVidVertical);
+    if (m & kVidCompat) {
+        const bool stHigh = (m & 7) == 0;
+        // VGA : VERTICAL levé pour ST moyenne et basse ; RGB/TV : levé pour ST haute.
+        m = (stHigh != vga) ? uint16_t(m | kVidVertical) : uint16_t(m & ~kVidVertical);
+    }
+    return uint16_t(m | options);
+}
+
+std::string falconRezLabel(uint16_t m) {
+    static const char* const kColours[] = { "2 colours", "4 colours", "16 colours", "256 colours",
+                                             "true colour (65536)" };
+    const unsigned bpp = m & 7u;
+    int w, h;
+    const char* st = nullptr;
+    if (m & kVidCompat) {
+        st = bpp == 0 ? "ST high" : bpp == 1 ? "ST medium" : "ST low";
+        w = bpp == 2 ? 320 : 640;
+        h = bpp == 0 ? 400 : 200;
+    } else {
+        w = (m & kVid80Col) ? 640 : 320;
+        if (m & kVidVga) {
+            h = (m & kVidVertical) ? 240 : 480;
+        } else {
+            h = (m & kVidVertical) ? 400 : 200;
+            if (m & kVidOverscan) { w = w * 12 / 10; h = h * 12 / 10; }
+        }
+    }
+    char buf[96];
+    std::snprintf(buf, sizeof buf, "%d x %d, %s%s%s%s", w, h, kColours[bpp < 5 ? bpp : 4],
+                  st ? " (" : "", st ? st : "", st ? ")" : "");
+    return buf;
+}
+
+void falconBootRezUi(ConfigUi& ui, const std::string& monitor) {
+    ImGui::Separator();
+    ImGui::TextDisabled("Boot resolution");
+    if (monitor == "mono") {
+        ImGui::TextWrapped("640 x 400, 2 colours (ST high): the only mode of an SM124.");
+        return;
+    }
+    const auto& nv = ui.machine->bus.falconNvram();
+    const uint16_t cur = uint16_t(nv.byte(28) << 8 | nv.byte(29));
+    const bool vga = monitor == "vga";
+    // PAL et overscan sont des options du moniteur RGB/TV ; sur VGA, le bit PAL (VGA 50 Hz)
+    // est gardé tel quel et l'overscan n'a pas d'effet.
+    uint16_t options = uint16_t(cur & (vga ? kVidPal : (kVidPal | kVidOverscan)));
+    constexpr uint16_t optMask = kVidPal | kVidOverscan;
+    // Le mot de la NVRAM ramené au moniteur branché, comme le fait vfixmode au démarrage
+    // (le mot d'usine $0082 n'a pas le bit VGA : sur VGA, c'est ST basse).
+    uint16_t norm = uint16_t(cur & 0x1FF);
+    if (vga != ((norm & kVidVga) != 0)) norm ^= uint16_t(kVidVertical | kVidVga);
+    if (norm & kVidCompat) {
+        const bool stHigh = (norm & 7) == 0;
+        norm = (stHigh != vga) ? uint16_t(norm | kVidVertical) : uint16_t(norm & ~kVidVertical);
+    }
+    int selected = -1;
+    for (int i = 0; i < int(std::size(kFalconRezBases)); ++i)
+        if ((falconRezMode(kFalconRezBases[i], vga, 0) & ~optMask) == (norm & ~optMask)) selected = i;
+    const std::string preview = selected >= 0 ? falconRezLabel(falconRezMode(kFalconRezBases[selected], vga, options))
+                                              : "(not a mode of this monitor)";
+    int pick = -1;
+    ImGui::SetNextItemWidth(-FLT_MIN);
+    if (ImGui::BeginCombo("##falconrez", preview.c_str())) {
+        for (int i = 0; i < int(std::size(kFalconRezBases)); ++i) {
+            const uint16_t base = kFalconRezBases[i];
+            if (vga && (base & kVid80Col) && (base & 7) == 4 && !(base & kVidCompat)) continue;
+            const std::string label = falconRezLabel(falconRezMode(base, vga, options));
+            if (ImGui::Selectable(label.c_str(), i == selected)) pick = i;
+            if (i == selected) ImGui::SetItemDefaultFocus();
+        }
+        ImGui::EndCombo();
+    }
+    if (!vga) {
+        bool pal = options & kVidPal, over = options & kVidOverscan;
+        bool optCh = ImGui::Checkbox("PAL (50 Hz)##falconrez", &pal);
+        ImGui::SameLine();
+        optCh |= ImGui::Checkbox("Overscan##falconrez", &over);
+        if (optCh) {
+            options = uint16_t((pal ? kVidPal : 0) | (over ? kVidOverscan : 0));
+            if (pick < 0) pick = selected >= 0 ? selected : 0;
+        }
+    }
+    if (pick >= 0) {
+        const uint16_t m = falconRezMode(kFalconRezBases[pick], vga, options);
+        if (m != cur) ui.reqFalconBootMode = m;
+    }
+    ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+    ImGui::TextWrapped("Written to the NVRAM (Vsetmode word %04X, bytes 28-29), as Set Video does on a "
+                       "real Falcon; changing it restarts the machine. A desktop INF that saved another "
+                       "mode takes over once GEM starts.", cur);
+    ImGui::PopStyleColor();
+}
+}  // namespace
 
 void drawConfigWindow(App& A, ConfigUi& ui) {
     ImGui::SetNextWindowSize(ImVec2(560, 520), ImGuiCond_FirstUseEver);
@@ -272,7 +432,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             ImGui::Separator();
         }
         ImGui::TextDisabled("Machine model");
-        static const char* labels[] = { "ST", "Mega ST", "STE", "Mega STE", "TT030 (experimental)", "Falcon030 (experimental)" };
+        static const char* labels[] = { "ST", "Mega ST", "STE", "Mega STE", "TT030", "Falcon030" };
         static const char* ids[]    = { "st", "megast", "ste", "megaste", "tt", "falcon" };
         for (size_t i = 0; i < IM_ARRAYSIZE(ids); ++i)
             if (ImGui::RadioButton(labels[i], ui.pendMachine == ids[i])) {
@@ -533,6 +693,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                 if (ImGui::RadioButton(flabels[i], cur == fids[i]) && cur != fids[i])
                     ui.reqFalconMonitor = fids[i];
             ImGui::TextDisabled("(changing the monitor restarts the machine)");
+            falconBootRezUi(ui, cur);
             ImGui::Separator();
             if (ImGui::Checkbox("Auto zoom (adaptive framing)", &A.autoZoom)) ui.cfgDirty = true;
             ImGui::Separator();
