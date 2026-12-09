@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **VideoCounter** (29 connections) — `src/core/Shifter.hpp`
+- **VideoCounter** (30 connections) — `src/core/Shifter.hpp`
 - **.resizeFor()** (10 connections) — `src/core/Shifter.hpp`
 - **Shifter::beginFrame()** (10 connections) — `src/core/Shifter.cpp`
 - **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
@@ -33,17 +33,18 @@
 
 ## Relationships
 
-- [Community 5](Community_5.md) (10 shared connections)
-- [Community 74](Community_74.md) (10 shared connections)
-- [Community 88](Community_88.md) (6 shared connections)
-- [Community 100](Community_100.md) (6 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
+- [Community 88](Community_88.md) (7 shared connections)
+- [Community 460](Community_460.md) (7 shared connections)
+- [Community 74](Community_74.md) (3 shared connections)
+- [Community 243](Community_243.md) (3 shared connections)
 - [Community 396](Community_396.md) (2 shared connections)
+- [Community 371](Community_371.md) (2 shared connections)
 - [Community 127](Community_127.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 - [Community 219](Community_219.md) (1 shared connections)
 - [Community 447](Community_447.md) (1 shared connections)
-- [Community 270](Community_270.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 65 (79%)
-- INFERRED: 17 (21%)
+- EXTRACTED: 66 (80%)
+- INFERRED: 17 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,30 @@
 # Community 677
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **PointerAction** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **left** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatMapWindow.hpp** (5 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
+- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
 
 ## Relationships
 
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/gui/HeatMapWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

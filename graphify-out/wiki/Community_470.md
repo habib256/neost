@@ -1,28 +1,38 @@
 # Community 470
 
-> 6 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 400](Community_400.md) (2 shared connections)
+- [Community 582](Community_582.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

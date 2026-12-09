@@ -229,7 +229,9 @@ void usage() {
         "                    (Cconout, Cconws, Fwrite to handle 1, Bconout to CON) into\n"
         "                    FILE, like Hatari's --tos none console; calls from ROM ignored\n"
         "  --printer FILE    Centronics printer: capture the printed bytes into FILE\n"
-        "  --printer-pages DIR  Epson FX-80 printer: one PNG per printed sheet in DIR\n"
+        "  --printer-pages DIR  Epson 9-pin printer: one PNG per printed sheet in DIR\n"
+        "  --printer-model M    its model: fx80 (default), rx80, jx80, lx800, ex800, lx810,\n"
+        "                       ap2000. Each accepts only the ESC/P commands it really had\n"
         "                    (page-0001.png...), the sheet in progress is ejected at exit\n"
 #ifdef NEOST_WITH_NET
         "  --tt-lan LOCAL PEER  connect TT SDLC over UDP loopback ports LOCAL and PEER\n"
@@ -1701,6 +1703,7 @@ int main(int argc, char** argv) {
     int deskMode = -1;                           // --desk-mode HEX : mode du bureau de TOS 4 (Falcon)
     std::string printerPath;                     // --printer FILE : capture Centronics (port parallèle)
     std::string printerPagesDir;                 // --printer-pages DIR : FX-80, une image par feuille
+    std::string printerModel;                    // --printer-model M : modèle (io/EscpModels.hpp)
     std::string gemdosDir;                       // --gemdos DIR : disque dur GEMDOS (dossier hôte)
     bool        gemdosRo = false;                // --gemdos-ro : lecteur GEMDOS protégé en écriture
     std::string configuredScsi;                 // image mémorisée pour le profil TT ou Falcon
@@ -1989,6 +1992,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--gemdos-ro"))  gemdosRo = true;
         else if (!std::strcmp(a, "--printer"))    printerPath = next(a);
         else if (!std::strcmp(a, "--printer-pages")) printerPagesDir = next(a);
+        else if (!std::strcmp(a, "--printer-model")) printerModel = next(a);
         else if (!std::strcmp(a, "--console-log")) consoleLogPath = next(a);
         else if (!std::strcmp(a, "--auto"))       autoStart = next(a);
         else if (!std::strcmp(a, "--desk-mode")) {
@@ -3293,9 +3297,15 @@ int main(int argc, char** argv) {
         }
     }
     // Imprimante FX-80 (--printer-pages DIR) : les octets imprimés deviennent des feuilles.
+    if (!printerModel.empty() && !machine.setPrinterModel(printerModel)) {
+        std::fprintf(stderr, "[headless] --printer-model %s: unknown model (fx80, rx80, jx80, lx800, "
+                             "ex800, lx810, ap2000)\n", printerModel.c_str());
+        return 2;
+    }
     if (!printerPagesDir.empty()) {
         if (machine.setPrinterPages(printerPagesDir))
-            std::fprintf(stderr, "[headless] FX-80 printer → %s\n", printerPagesDir.c_str());
+            std::fprintf(stderr, "[headless] %s printer → %s\n",
+                         EscpPrinter::findModel(machine.printerModel().c_str())->name, printerPagesDir.c_str());
         else {
             std::fprintf(stderr, "[headless] cannot use %s for the printed pages\n", printerPagesDir.c_str());
             outFail = true;

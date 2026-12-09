@@ -1,62 +1,62 @@
 # Community 53
 
-> 79 nodes
+> 141 nodes
 
 ## Key Concepts
 
-- **CdRom** (136 connections) — `src/io/CdRom.hpp`
-- **fuzzCdRom()** (13 connections) — `tests/fuzz_devices.cpp`
+- **CdRom** (147 connections) — `src/io/CdRom.hpp`
+- **CdRom.cpp** (59 connections) — `src/io/CdRom.cpp`
+- **.executeCommand()** (22 connections) — `src/io/CdRom.hpp`
+- **.cmdReadSubChannel()** (17 connections) — `src/io/CdRom.hpp`
+- **.cmdReadCd()** (12 connections) — `src/io/CdRom.hpp`
+- **.cmdReadToc()** (12 connections) — `src/io/CdRom.hpp`
+- **.trackAt()** (11 connections) — `src/io/CdImage.hpp`
+- **.cmdReadHeader()** (10 connections) — `src/io/CdRom.hpp`
+- **.ready()** (10 connections) — `src/io/CdRom.hpp`
+- **.reply()** (10 connections) — `src/io/CdRom.hpp`
+- **.cmdPlay()** (9 connections) — `src/io/CdRom.hpp`
 - **.eject()** (9 connections) — `src/io/CdRom.hpp`
-- **.execute()** (6 connections) — `src/io/CdRom.hpp`
-- **.dataOutByte()** (5 connections) — `src/io/CdRom.hpp`
-- **CdRom::advanceAudio()** (5 connections) — `src/io/CdRom.cpp`
-- **CdRom::powerOn()** (5 connections) — `src/io/CdRom.cpp`
-- **Transport** (4 connections) — `src/io/CdRom.hpp`
-- **.clearTransfer()** (4 connections) — `src/io/CdRom.hpp`
-- **.audioStatusAt()** (3 connections) — `src/io/CdRom.hpp`
-- **.leadOut()** (3 connections) — `src/io/CdImage.hpp`
-- **CdRom::abortCommand()** (3 connections) — `src/io/CdRom.cpp`
-- **.disc()** (3 connections) — `src/io/CdRom.hpp`
-- **.setClock()** (3 connections) — `src/io/CdRom.hpp`
-- **.abortCommand()** (2 connections) — `src/io/CdRom.hpp`
-- **.resetAudioPage()** (2 connections) — `src/io/CdRom.hpp`
-- **.CdRom()** (2 connections) — `src/io/CdRom.hpp`
-- **.blocks()** (2 connections) — `src/io/CdRom.hpp`
-- **CdRom::clearTransfer()** (2 connections) — `src/io/CdRom.cpp`
-- **.now()** (2 connections) — `src/io/CdRom.hpp`
-- **CdRom::resetAudioPage()** (2 connections) — `src/io/CdRom.cpp`
-- **CdRom::stopAudio()** (2 connections) — `src/io/CdRom.cpp`
-- **function** (2 connections)
-- **.endDataOut()** (1 connections) — `src/io/CdRom.hpp`
-- **.imageFingerprint()** (1 connections) — `src/io/CdRom.hpp`
-- *... and 54 more nodes in this community*
+- **be16()** (9 connections) — `src/io/CdRom.cpp`
+- **.advanceAudio()** (8 connections) — `src/io/CdRom.hpp`
+- **.cmdMechanismStatus()** (8 connections) — `src/io/CdRom.hpp`
+- **.cmdRead()** (8 connections) — `src/io/CdRom.hpp`
+- **.stopAudio()** (8 connections) — `src/io/CdRom.hpp`
+- **.tracks()** (8 connections) — `src/io/CdImage.hpp`
+- **.audioFrame()** (7 connections) — `src/io/CdRom.hpp`
+- **.audioLbaAt()** (7 connections) — `src/io/CdRom.hpp`
+- **.cmdModeSense()** (7 connections) — `src/io/CdRom.hpp`
+- **.cmdPlayTrackIndex()** (7 connections) — `src/io/CdRom.hpp`
+- **.putQ()** (7 connections) — `src/io/CdRom.hpp`
+- **.lbaToMsf()** (6 connections) — `src/io/CdImage.hpp`
+- **.failIllegalMode()** (6 connections) — `src/io/CdRom.hpp`
+- *... and 116 more nodes in this community*
 
 ## Relationships
 
-- [Community 113](Community_113.md) (45 shared connections)
-- [Community 548](Community_548.md) (15 shared connections)
-- [Community 131](Community_131.md) (10 shared connections)
-- [Community 64](Community_64.md) (8 shared connections)
-- [Community 461](Community_461.md) (6 shared connections)
-- [Community 175](Community_175.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 45](Community_45.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 131](Community_131.md) (35 shared connections)
+- [Community 548](Community_548.md) (16 shared connections)
+- [Community 461](Community_461.md) (10 shared connections)
+- [Community 64](Community_64.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 125](Community_125.md) (3 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 195](Community_195.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/CdImage.hpp`
 - `src/io/CdRom.cpp`
 - `src/io/CdRom.hpp`
-- `tests/fuzz_devices.cpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 153 (82%)
-- INFERRED: 33 (18%)
+- EXTRACTED: 269 (71%)
+- INFERRED: 111 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **VideoGeometry** (9 connections) — `src/core/Shifter.hpp`
+- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
 - **Frame** (6 connections) — `src/core/Shifter.hpp`
 - **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
 - **displayLines** (1 connections) — `src/core/Shifter.hpp`
@@ -20,6 +20,7 @@
 ## Relationships
 
 - [Community 396](Community_396.md) (2 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
@@ -28,7 +29,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 13 (93%)
+- EXTRACTED: 14 (93%)
 - INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 

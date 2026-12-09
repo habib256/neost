@@ -1,57 +1,63 @@
 # Community 233
 
-> 30 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
-- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
-- **audio_track()** (7 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
-- **drvmap()** (4 connections) — `tools/run_libretro.py`
-- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
-- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
-- **body()** (1 connections) — `tools/run_cdrom.py`
-- **put()** (1 connections) — `tools/run_cdrom.py`
-- **want()** (1 connections) — `tools/run_cdrom.py`
-- **psg_adc()** (1 connections) — `tools/run_libretro.py`
-- **Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une…** (1 connections) — `tools/run_cdrom.py`
-- **Codec du Falcon : ADC sur la prise micro des deux voies ($FF8938 = 0), cadence…** (1 connections) — `tools/run_cdrom.py`
-- **Codec sorti du silence ($FF8921 = 3), ADC laissé sur le PSG ($FF8938 = 3,…** (1 connections) — `tools/run_cdrom.py`
-- **Rend (image, LBA du fichier témoin). Racine au bloc 20, fichier au bloc 21.** (1 connections) — `tools/run_cdrom.py`
-- **Cœur avec EmuTOS 512 Kio (TT ou Falcon) ; None si la ROM n'est pas déposée.** (1 connections) — `tools/run_libretro.py`
-- *... and 5 more nodes in this community*
+- **mixEmulatedFrame()** (20 connections) — `src/core/AudioMix.cpp`
+- **Falcon030 expérimental** (16 connections) — `docs/FALCON_BRINGUP.md`
+- **testFalconHostBusCycles()** (13 connections) — `tests/dsp56001_logic.cpp`
+- **.render()** (11 connections) — `src/core/Crossbar.hpp`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
+- **Cycles de bus du 68030** (4 connections) — `docs/FALCON_BRINGUP.md`
+- **Falcon à 68040, générique, expérimental** (4 connections) — `docs/FALCON_BRINGUP.md`
+- **Port hôte vu du 68030** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **.codecMuted()** (2 connections) — `src/core/Crossbar.hpp`
+- **2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030** (2 connections) — `CHANGELOG.md`
+- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
+- **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `CHANGELOG.md`
+- **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **Matériel et limites du jalon** (2 connections) — `docs/FALCON_BRINGUP.md`
+- **DmaSound** (1 connections)
+- **YM2149** (1 connections)
+- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
+- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
+- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **Ce que montre le banc (2026-12-05)** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Critères de clôture du profil expérimental** (1 connections) — `docs/FALCON_BRINGUP.md`
+- **Disque IDE** (1 connections) — `docs/FALCON_BRINGUP.md`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 204](Community_204.md) (20 shared connections)
-- [Community 646](Community_646.md) (15 shared connections)
-- [Community 24](Community_24.md) (7 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
-- [Community 628](Community_628.md) (2 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 133](Community_133.md) (9 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 163](Community_163.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 158](Community_158.md) (2 shared connections)
+- [Community 182](Community_182.md) (2 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/AudioMix.cpp`
+- `src/core/Crossbar.hpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 46 (56%)
+- INFERRED: 36 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

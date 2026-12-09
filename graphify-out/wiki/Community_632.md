@@ -7,11 +7,11 @@
 - **Cas tranchés — diagnostics de terrain** (29 connections) — `docs/CASE_STUDIES.md`
 - **.runFrame()** (18 connections) — `src/core/Machine.hpp`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
-- **.iack()** (4 connections) — `src/io/Mfp.hpp`
 - **Démos Falcon et TT (2026-12-04)** (4 connections) — `docs/CASE_STUDIES.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
 - **.stepInstruction()** (3 connections) — `src/core/Machine.hpp`
 - **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
+- **.iack()** (2 connections) — `src/io/Mfp.hpp`
 - **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (2 connections) — `CHANGELOG.md`
 - **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 37](Community_37.md) (2 shared connections)
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
+- [Community 371](Community_371.md) (2 shared connections)
 - [Community 627](Community_627.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
 - [Community 118](Community_118.md) (2 shared connections)
 - [Community 61](Community_61.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 254](Community_254.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (48%)
-- INFERRED: 35 (52%)
+- EXTRACTED: 32 (49%)
+- INFERRED: 33 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

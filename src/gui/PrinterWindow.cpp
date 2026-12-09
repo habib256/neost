@@ -47,7 +47,8 @@ void refresh(Preview& v, const EscpPrinter& printer) {
     v.wait = 10;
     v.revision = printer.revision();
     v.px.assign(std::size_t(kPreviewW) * kPreviewH, 0);
-    const auto& ink = printer.page().ink;
+    const auto& page = printer.page();
+    const auto& ink = page.ink;
     for (int y = 0; y < kPreviewH; ++y)
         for (int x = 0; x < kPreviewW; ++x) {
             unsigned sum = 0;
@@ -57,7 +58,19 @@ void refresh(Preview& v, const EscpPrinter& printer) {
             // Papier légèrement crème, encre noire ; l'encre moyenne est renforcée pour
             // que les points isolés restent lisibles une fois réduits.
             const unsigned k = std::min(255u, sum * 2 / (kShrink * kShrink));
-            const uint32_t r = 250 - 250 * k / 255, g = 248 - 248 * k / 255, b = 240 - 240 * k / 255;
+            uint32_t r = 250 - 250 * k / 255, g = 248 - 248 * k / 255, b = 240 - 240 * k / 255;
+            if (!page.bands.empty()) {
+                // Ruban de couleur : la teinte des bandes frappées sur les neuf cases.
+                uint8_t band = 0;
+                for (int dy = 0; dy < kShrink; ++dy)
+                    for (int dx = 0; dx < kShrink; ++dx)
+                        band |= page.bands[std::size_t(y * kShrink + dy) * EscpPrinter::kPageW + std::size_t(x * kShrink + dx)];
+                if (band && !(band & EscpPrinter::kBlack)) {
+                    const uint32_t tr = (band & EscpPrinter::kCyan) ? 0 : 250, tg = (band & EscpPrinter::kMagenta) ? 0 : 248,
+                                   tb = (band & EscpPrinter::kYellow) ? 0 : 240;
+                    r = 250 - (250 - tr) * k / 255; g = 248 - (248 - tg) * k / 255; b = 240 - (240 - tb) * k / 255;
+                }
+            }
             v.px[std::size_t(y) * kPreviewW + x] = 0xFF000000u | b << 16 | g << 8 | r;   // RGBA en mémoire
         }
     if (!v.tex) {
@@ -104,15 +117,31 @@ void drawPrinterWindow(App& A, Machine& machine) {
     if (!ImGui::Begin(ICON_FA_PRINT " Printer", &A.showPrinter)) { ImGui::End(); return; }
 
     bool on = A.printerOn;
-    if (ImGui::Checkbox("Epson FX-80 on the parallel port", &on)) {
+    if (ImGui::Checkbox("Printer on the parallel port", &on)) {
         A.printerOn = on;
         printerApply(A, machine);
+    }
+    // Modèle : chacun n'accepte que les commandes qu'il avait (io/EscpModels.hpp).
+    const EscpModel* current = EscpPrinter::findModel(machine.printerModel().c_str());
+    ImGui::SetNextItemWidth(230);
+    if (ImGui::BeginCombo("Model", current ? current->name : "?")) {
+        for (const EscpModel& m : kEscpModels) {
+            char label[96];
+            std::snprintf(label, sizeof label, "%s (%u)%s%s", m.name, unsigned(m.year), m.nlq ? ", NLQ" : "",
+                          m.color ? ", color" : "");
+            if (ImGui::Selectable(label, &m == current) && &m != current) {
+                machine.setPrinterModel(m.key);          // la feuille en cours est éjectée
+                A.printerModel = m.key;
+            }
+        }
+        ImGui::EndCombo();
     }
     ImGui::SameLine();
     ImGui::TextDisabled("(?)");
     if (ImGui::IsItemHovered())
-        ImGui::SetTooltip("9-pin ESC/P printer. Select an Epson FX-80 (or \"Epson compatible\")\n"
+        ImGui::SetTooltip("9-pin ESC/P printer. Select the matching Epson (or \"Epson compatible\")\n"
                           "driver in the Atari program. Each ejected sheet is saved as a PNG.\n"
+                          "A model ignores the commands it did not have: the EX-800 knows the most.\n"
                           "The characters are a generic 5x7 matrix, not the FX-80 ROM font.");
 
     EscpPrinter* printer = machine.pagePrinter();

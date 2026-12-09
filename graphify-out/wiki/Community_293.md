@@ -1,37 +1,43 @@
 # Community 293
 
-> 16 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Reader** (17 connections) — `src/io/CompDisks.cpp`
-- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
-- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
-- **.str()** (6 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
-- **.take()** (4 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
-- **.utf8()** (3 connections) — `src/io/CompDisks.cpp`
-- **.atEnd()** (3 connections) — `src/io/CompDisks.cpp`
-- **.isSpace()** (2 connections) — `src/io/CompDisks.cpp`
-- **.Reader()** (2 connections) — `src/io/CompDisks.cpp`
-- **.fail()** (2 connections) — `src/io/CompDisks.cpp`
-- **.digits()** (2 connections) — `src/io/CompDisks.cpp`
-- **.hex4()** (2 connections) — `src/io/CompDisks.cpp`
-- **size_t** (1 connections)
-- **i_** (1 connections) — `src/io/CompDisks.cpp`
+- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Relationships
 
-- [Community 184](Community_184.md) (11 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

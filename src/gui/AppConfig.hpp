@@ -181,6 +181,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 bool showKbd = false;          // fenêtre clavier virtuel (dessiné, touches cliquables)
                 bool showPrinter = false;      // fenêtre de l'imprimante
                 bool printerFx80 = false;      // imprimante FX-80 branchée (feuilles dans printouts/)
+                std::string printerModel = "fx80";   // son modèle (io/EscpModels.hpp)
                 bool showCfg = true;           // fenêtre des réglages matériels
                 bool showFloppy = true;        // fenêtre indépendante des disquettes
                 // Version de la DISPOSITION d'interface. Quand elle change, on resème la

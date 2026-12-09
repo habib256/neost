@@ -1,6 +1,6 @@
 # Community 126
 
-> 20 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -13,12 +13,14 @@
 - **outMessage()** (5 connections) — `src/audio/MidiWinmm.hpp`
 - **outputs()** (5 connections) — `src/audio/MidiWinmm.hpp`
 - **UINT** (5 connections) — `extern/lzma/7zTypes.h`
+- **windows** (5 connections)
 - **reFind()** (4 connections) — `src/audio/MidiWinmm.hpp`
 - **DWORD_PTR** (4 connections) — `extern/lzma/7zTypes.h`
 - **vector** (3 connections)
 - **MMRESULT** (3 connections)
 - **errorText()** (2 connections) — `src/audio/MidiWinmm.hpp`
 - **string** (2 connections)
+- **7zWindows.h** (2 connections) — `extern/lzma/7zWindows.h`
 - **HANDLE** (2 connections)
 - **ep** (1 connections) — `src/audio/MidiWinmm.hpp`
 - **id** (1 connections) — `src/audio/MidiWinmm.hpp`
@@ -33,15 +35,19 @@
 - [Community 538](Community_538.md) (2 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
 - [Community 44](Community_44.md) (1 shared connections)
+- [Community 263](Community_263.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
+- [Community 428](Community_428.md) (1 shared connections)
 
 ## Source Files
 
 - `extern/lzma/7zTypes.h`
+- `extern/lzma/7zWindows.h`
 - `src/audio/MidiWinmm.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
+- EXTRACTED: 52 (98%)
 - INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 

@@ -165,12 +165,41 @@ def main() -> int:
             check("nothing printed between two staircases",
                   ink(4 * 8 * 2 + 12, top, 6, 6) == 0 and ink(4 * 64 + 8, top, 600, 72) == 0)
             check("nothing below the graphics", ink(0, top + 72 + 8, 1900, 400) == 0)
+        # Second passage, sur une JX-80 : la même chaîne avec le ruban de couleur. Un point
+        # magenta (ESC r 1) puis un noir (ESC r 0), et ESC ! que la JX-80 n'a pas : ESC et
+        # « ! » sont perdus, le paramètre « A » s'imprime.
+        colour = b"\x1b@\x1br\x01\x1bK\x01\x00\x80\x1br\x00\x1bK\x01\x00\x80\r\n\x1b!A\x0c"
+        (d / "c" / "PRINT.TOS").write_bytes(program(colour))
+        pages2 = d / "pages-jx80"
+        run = subprocess.run([str(HEADLESS), str(ROM), "--machine", "st", "--mem", "1m", "--no-disk",
+                              "--gemdos", str(d / "c"), "--auto", "PRINT.TOS", "--frames", str(args.frames),
+                              "--printer-model", "jx80", "--printer-pages", str(pages2)],
+                             cwd=ROOT, capture_output=True, text=True, timeout=300)
+        check("JX-80: headless exits cleanly", run.returncode == 0, run.stderr[-400:])
+        check("JX-80: the log names the model", "Epson JX-80 printer" in run.stderr, run.stderr[-300:])
+        sheets2 = sorted(pages2.glob("page-*.png")) if pages2.is_dir() else []
+        check("JX-80: one sheet", len(sheets2) == 1, str(len(sheets2)))
+        if sheets2:
+            _, _, rows = read_png(sheets2[0])
+            px = lambda x, y: tuple(rows[y][(LEFT_EDGE + x) * 3:(LEFT_EDGE + x) * 3 + 3])
+            check("JX-80: ESC r 1 prints a magenta dot", px(0, 0) == (255, 0, 255), str(px(0, 0)))
+            check("JX-80: ESC r 0 prints a black dot", px(4, 0) == (0, 0, 0), str(px(4, 0)))
+            line = DPI_Y // 6
+            lone = sum(255 - rows[y][(LEFT_EDGE + x) * 3 + 1] for y in range(line, line + 21) for x in range(24))
+            after = sum(255 - rows[y][(LEFT_EDGE + x) * 3 + 1] for y in range(line, line + 21) for x in range(26, 400))
+            check("JX-80: ESC ! is not a JX-80 command, its parameter prints", lone > 2000 and after == 0,
+                  f"{lone}, {after}")
+            sheets += sheets2 if args.keep else []
+        bad = subprocess.run([str(HEADLESS), str(ROM), "--frames", "1", "--printer-model", "lq500"],
+                             cwd=ROOT, capture_output=True, text=True, timeout=120)
+        check("unknown --printer-model is refused", bad.returncode == 2 and "unknown model" in bad.stderr,
+              f"rc={bad.returncode}")
         if args.keep:
             keep = Path(args.keep)
             keep.mkdir(parents=True, exist_ok=True)
             for f in [raw, *sheets]:
                 if f.is_file():
-                    shutil.copy(f, keep / f.name)
+                    shutil.copy(f, keep / (f.parent.name + "-" + f.name if f.parent.name != d.name else f.name))
             print(f"kept in {keep}")
     print("PRINTER OK" if not fails else f"PRINTER: {fails} FAIL")
     return 1 if fails else 0

@@ -1875,15 +1875,29 @@ date entre parenthèses après le titre — jamais dans un bloc « compléments 
   sont interprétés en ESC/P 9 aiguilles et déposés sur une feuille de 8,5 × 11 pouces
   (trame 240 × 216 points par pouce) ; chaque feuille éjectée (FF, bas de page, bouton
   *Eject page*, fermeture) devient `page-NNNN.png`. Servi : texte en 10 et 12 cpi, condensé,
-  large, gras, double frappe, italique, souligné, exposant et indice, `ESC !` ; interlignes
+  large, gras, double frappe, italique, souligné, exposant et indice, `ESC !` ; taquets
+  `ESC D` et `HT`, marge du bas `ESC N/O` ; interlignes
   `ESC 0/1/2/3/A`, avances `ESC J/j`, positions `ESC $` et `ESC \`, marges `ESC l/Q`, longueur
   de page `ESC C` ; images `ESC K/L/Y/Z`, `ESC *` (60 à 240 dpi), `ESC ^` (9 aiguilles),
   `ESC ?`. [B] Epson, « ESC/P Reference Manual », éd. de décembre 1997, colonne
   « 9-Pin ESC/P ». [F] Caractères en matrice 5 × 7 générique (pas la ROM de l'FX-80),
-  forme du point, impression instantanée. Non servis : `ESC &`, `ESC x`, `ESC R`, taquets
-  (`ESC D/B`), code-barres. Juges : `neost-selftest` (66 contrôles commande par commande) et
-  `tools/run_printer.py` (un programme GEMDOS imprime par le BIOS sous EmuTOS ; octets
-  bruts comparés, feuille relue à la case près).
+  forme du point, impression instantanée. Non servis : `ESC &`, `ESC R`, taquets verticaux
+  (`ESC B`), espacement proportionnel, code-barres. Juges : `neost-selftest` (135 contrôles
+  commande par commande) et `tools/run_printer.py` (un programme GEMDOS imprime par le BIOS
+  sous EmuTOS ; octets bruts comparés, feuille relue à la case près, en noir puis en couleur).
+- **Sept modèles d'imprimantes Epson 9 aiguilles** (2026-12-08, `io/EscpModels.hpp`,
+  `--printer-model M`, liste *Model* de la fenêtre *Printer*, clé `printer_model=`) : FX-80
+  (défaut), RX-80, JX-80, LX-800, EX-800, LX-810 et ActionPrinter 2000 — les modèles dont MAME
+  décrit le firmware. Chacun n'accepte que les commandes de sa colonne du tableau d'Epson
+  ([B] « ESC/P Reference Manual », « Command Table », « 9-Pin Printers », p. T-22 à T-37,
+  dépouillé par `tools/escp_model_table.py`) : l'FX-80 de 1983 n'a ni `ESC !` ni `ESC $`, la
+  RX-80 pas de taquets réglables mais `ESC e/f`, la densité 144 dpi n'existe que sur l'EX-800.
+  Apports : ruban de couleur `ESC r` (JX-80, EX-800 ; sept teintes, mélange soustractif des
+  passages, feuilles PNG en couleur), qualité courrier `ESC x` (LX-800, EX-800, LX-810,
+  ActionPrinter 2000), espacement `ESC SP` (EX-800). [F] Une commande absente perd ESC et son
+  octet, ses paramètres s'impriment ; la qualité courrier est la matrice du brouillon frappée
+  deux fois ; deux cases du tableau, qui se contredit, sont corrigées (`ESC H`, `ESC Z` des
+  LX). Aucun firmware d'imprimante n'est exécuté ni requis.
 - **Miroir matériel du YM2149** : tout `$FF8800-$FF88FF` (et plus seulement `$FF8800-03`) est routé
   vers le PSG (décodage `addr & 3`, wait-states inclus), comme le shadow PSG d'Hatari (`ioMem.c`
   `IoMem_Init`). Cf. `docs/HATARI_DIVERGENCES.md` (BU1).

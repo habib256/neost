@@ -3231,7 +3231,7 @@ void appShutdown(App& A) {
     cfg.showHeat = A.showHeat; cfg.heatOpts = A.heatOpts;
     cfg.showJoy = A.showJoy; cfg.showCfg = A.showCfg; cfg.showFloppy = A.showFloppy;
     cfg.showKbd = A.showKbd;
-    cfg.showPrinter = A.showPrinter; cfg.printerFx80 = A.printerOn;
+    cfg.showPrinter = A.showPrinter; cfg.printerFx80 = A.printerOn; cfg.printerModel = A.printerModel;
     // La feuille en cours est éjectée : une impression non terminée par un saut de page
     // serait perdue à la fermeture.
     machine.setPrinterPages(std::string());

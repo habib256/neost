@@ -1,11 +1,13 @@
 # Community 477
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
 - **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
 - **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
 - **.frame()** (4 connections) — `src/net/NatBackend.cpp`
 - **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
 - **.qname()** (3 connections) — `src/net/NatBackend.cpp`
@@ -19,19 +21,29 @@
 ## Relationships
 
 - [Community 40](Community_40.md) (4 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 170](Community_170.md) (3 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 374](Community_374.md) (1 shared connections)
 
 ## Source Files
 
+- `src/gui/App.cpp`
+- `src/net/HayesModem.hpp`
 - `src/net/NatBackend.cpp`
 - `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (65%)
+- INFERRED: 13 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,56 +1,62 @@
 # Community 184
 
-> 22 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
+- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
+- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
+- **lines()** (5 connections) — `tools/make_doublerez_test.py`
+- **relative()** (4 connections) — `tools/make_doublerez_test.py`
+- **w()** (4 connections) — `tools/make_doublerez_test.py`
+- **w()** (4 connections) — `tools/make_overscan_lr.py`
+- **w()** (4 connections) — `tools/make_poll_entry_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **delay()** (3 connections) — `tools/make_doublerez_test.py`
+- **label()** (3 connections) — `tools/make_doublerez_test.py`
+- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
+- **w()** (3 connections) — `tools/make_freqswitch_test.py`
+- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
+- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
+- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_spec512_test.py`
+- **w()** (3 connections) — `tools/make_spec512_test.py`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 187](Community_187.md) (15 shared connections)
-- [Community 293](Community_293.md) (11 shared connections)
-- [Community 42](Community_42.md) (5 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 3](Community_3.md) (48 shared connections)
+- [Community 200](Community_200.md) (11 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 108](Community_108.md) (4 shared connections)
+- [Community 611](Community_611.md) (4 shared connections)
+- [Community 662](Community_662.md) (3 shared connections)
+- [Community 686](Community_686.md) (2 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 720](Community_720.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `tools/make_doublerez_test.py`
+- `tools/make_freqswitch_test.py`
+- `tools/make_overscan_lr.py`
+- `tools/make_poll_entry_test.py`
+- `tools/make_respulse_test.py`
+- `tools/make_spec512_test.py`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (81%)
-- INFERRED: 21 (19%)
+- EXTRACTED: 83 (53%)
+- INFERRED: 74 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

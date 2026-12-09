@@ -1,10 +1,9 @@
 # Community 102
 
-> 30 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
 - **testPacing()** (16 connections) — `tests/selftest_logic.cpp`
 - **AudioPacer** (14 connections) — `src/core/Pacing.hpp`
 - **FramePacer** (10 connections) — `src/core/Pacing.hpp`
@@ -22,42 +21,41 @@
 - **.advance()** (3 connections) — `src/core/Pacing.hpp`
 - **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
 - **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **.lastRunFrames()** (2 connections) — `src/core/Machine.hpp`
 - **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
 - **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
 - **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
 - **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
 - **.carry()** (1 connections) — `src/core/Pacing.hpp`
 - **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
-- *... and 5 more nodes in this community*
+- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
+- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
 - [Community 460](Community_460.md) (7 shared connections)
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 - [Community 130](Community_130.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
 - [Community 158](Community_158.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
 - [Community 281](Community_281.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
-- `src/core/Machine.hpp`
 - `src/core/Pacing.hpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (52%)
-- INFERRED: 45 (48%)
+- EXTRACTED: 46 (60%)
+- INFERRED: 31 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

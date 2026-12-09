@@ -1,10 +1,14 @@
 # Community 1
 
-> 216 nodes
+> 225 nodes
 
 ## Key Concepts
 
-- **App** (269 connections) — `src/gui/App.hpp`
+- **App** (270 connections) — `src/gui/App.hpp`
+- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **.setFpu68881()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.setFpuPresent()** (5 connections) — `src/core/Bus.hpp`
 - **Audio** (2 connections) — `src/gui/App.hpp`
 - **DriveSound** (2 connections) — `src/gui/App.hpp`
 - **GLFWwindow** (2 connections) — `src/gui/App.hpp`
@@ -25,22 +29,18 @@
 - **.cdRomApply()** (1 connections) — `src/gui/App.hpp`
 - **.falconIdeApply()** (1 connections) — `src/gui/App.hpp`
 - **.hardwareOptionsApply()** (1 connections) — `src/gui/App.hpp`
-- **.loadDongleTable()** (1 connections) — `src/gui/App.hpp`
-- **.midiInApply()** (1 connections) — `src/gui/App.hpp`
-- **.midiOutApply()** (1 connections) — `src/gui/App.hpp`
-- **.midiRingApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 191 more nodes in this community*
+- *... and 200 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (16 shared connections)
-- [Community 42](Community_42.md) (11 shared connections)
-- [Community 136](Community_136.md) (11 shared connections)
-- [Community 93](Community_93.md) (8 shared connections)
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
+- [Community 42](Community_42.md) (20 shared connections)
+- [Community 550](Community_550.md) (15 shared connections)
+- [Community 136](Community_136.md) (12 shared connections)
+- [Community 189](Community_189.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 496](Community_496.md) (2 shared connections)
 - [Community 58](Community_58.md) (1 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
 - [Community 288](Community_288.md) (1 shared connections)
@@ -48,12 +48,15 @@
 
 ## Source Files
 
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/gui/App.cpp`
 - `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 272 (96%)
-- INFERRED: 12 (4%)
+- EXTRACTED: 281 (93%)
+- INFERRED: 22 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

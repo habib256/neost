@@ -1119,7 +1119,7 @@ void App::switchKioskMode(bool on) {
         cfg.showHeat = A.showHeat; cfg.heatOpts = A.heatOpts;
         cfg.showCpu  = A.showCpu;  cfg.showJoy  = A.showJoy;  cfg.dock = A.dockOn;
         cfg.showKbd  = A.showKbd;
-        cfg.showPrinter = A.showPrinter; cfg.printerFx80 = A.printerOn;
+        cfg.showPrinter = A.showPrinter; cfg.printerFx80 = A.printerOn; cfg.printerModel = A.printerModel;
         cfg.showCfg  = A.showCfg;  cfg.showFloppy = A.showFloppy;
         saveConfig(A, exeDir, cfg, &machine);
         // ⚠ La référence PRISTINE doit devenir CE qui vient d'être persisté, pas la
