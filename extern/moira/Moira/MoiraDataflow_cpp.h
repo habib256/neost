@@ -856,49 +856,83 @@ Moira::read(u32 addr)
     }
 }
 
-/* NEOST (MMU): a misaligned operand that crosses a page lies in two pages that need not
- * be adjacent in physical memory. Moira translated the first byte only and read the rest
- * behind it. Linux/m68k on the 68040: ld.so tests the e_ident padding with "tst.l 13(a2)"
- * across two stack pages and read bytes of another page ("nonzero padding in e_ident").
- * Each part is now translated on its own. The check uses 256-byte blocks, the smallest
- * page of the 68030 (a block inside one page translates the same way).
- * [B] M68040 User's Manual (1993) § 8.4.6.2, SSW bit MA: "misaligned access" that crosses
- * a page boundary; the fault address is the start of the access. Linux relies on it:
- * access_error040() rounds the address up to the next page when MA is set
- * (arch/m68k/kernel/traps.c @ v7.3). [F] The bus cycles of a crossing access are
- * byte cycles here (timing approximated).
- */
-template <Core C, Size S> bool
-Moira::crossesBlock(u32 logical) const
+template <Size S> bool
+Moira::crossesPage(u32 logical) const
 {
-    if constexpr (C != Core::C68020 || S == Byte) {
-        return false;
-    } else {
-        return ((logical ^ (logical + S - 1)) & ~0xFFu) != 0 && mmu.isEnabled();
-    }
+    // The smallest page comprises 256 bytes (68030)
+    if ((logical & 0xFF) + S <= 0x100) return false;
+
+    return ((logical ^ (logical + S - 1)) & ~mmu.pageMask()) != 0;
 }
 
-template <Core C, bool W, Size S> void
-Moira::translateCrossing(u32 logical, u32 &p1, u32 &p2, u32 &boundary, bool *ci)
+template <Core C, bool W, Size S> u32
+Moira::translateAcrossPages(u32 logical, u32 &lo, u32 &hi, bool *ci)
 {
-    // NEOST: ci (the cache-inhibit attribute, for the 68030 data cache) is set if either
-    // page is inhibited. Left unset, writeDataCache read an uninitialised bool (UBSan,
-    // TT030 under TOS 3.06 and EmuTOS). [F] Which page decides for a longword of the
-    // cache that the access straddles is not modelled: inhibited wins.
-    boundary = (logical + S - 1) & ~0xFFu;
-    bool ci1 = false, ci2 = false;
-    p1 = translate<C, W, S>(logical, getFC(), &ci1);
+    /* The operand starts in one page and ends in the next one. The two pages
+     * may be mapped anywhere, so each part is translated on its own. Both
+     * translations are carried out before the first bus cycle is started.
+     */
+    u8 fc = getFC();
+
+    // Number of bytes in the first page
+    u32 n = (0 - logical) & 3;
+
+    lo = translate<C, W, S>(logical, fc, ci);
+
     try {
-        p2 = translate<C, W, S>(boundary, getFC(), &ci2);
+
+        bool ci2;
+        hi = translate<C, W, S>(logical + n, fc, &ci2);
+        if (ci) *ci |= ci2;
+
     } catch (BusError &e) {
-        // The second page has faulted. The 68040 reports the start of the access and MA.
+
+        // The 68030 reports the address of the faulted bus cycle. The 68040
+        // reports the address of the first byte and marks the access: "MA is
+        // set if an ATC fault occurs for second-page access that spans two
+        // pages in memory" (MC68040UM 8.4.6.2).
         if (cpuModel >= CPUModel::M68EC040) {
             e.stackFrame.addr = logical;
             e.stackFrame.ssw |= SSW040::MA;
         }
         throw;
     }
-    if (ci) *ci = ci1 || ci2;
+
+    return n;
+}
+
+template <Core C, Size S, Flags F> u32
+Moira::readAcrossPages(u32 logical)
+{
+    u32 lo, hi;
+    u32 n = translateAcrossPages<C, false, S>(logical, lo, hi);
+
+    // Check if a watchpoint has been reached (NEOST: access type, see WatchAccess)
+    if (flags & State::CHECK_WP) {
+        if (debugger.watchpointMatches(lo, Size(n), watchAccessRead())) didReachWatchpoint(lo);
+        if (debugger.watchpointMatches(hi, Size(S - n), watchAccessRead())) didReachWatchpoint(hi);
+    }
+
+    if constexpr (F & POLL) POLL_IPL;
+
+    // The transfer is split into aligned byte and word cycles (MC68040UM 7.3)
+    u32 result = 0;
+
+    for (u32 i = 0; i < S; ) {
+
+        u32 addr = (i < n ? lo + i : hi + i - n) & addrMask<C>();
+        u32 left = (i < n ? n : S) - i;
+
+        if ((addr & 1) || left == 1) {
+            result = result << 8 | read8(addr);
+            i += 1;
+        } else {
+            result = result << 16 | read16(addr);
+            i += 2;
+        }
+    }
+
+    return result;
 }
 
 template <Core C, Size S, Flags F> u32
@@ -909,17 +943,9 @@ try
 
     u32 result;
 
-    if (crossesBlock<C, S>(logical)) {
-
-        u32 p1, p2, boundary;
-        translateCrossing<C, false, S>(logical, p1, p2, boundary);
-        result = 0;
-        for (u32 a = logical; a != logical + S; a++) {
-            u32 phys = (a & ~0xFFu) == boundary ? p2 + (a - boundary) : p1 + (a - logical);
-            result = result << 8 | read8(phys & addrMask<C>());
-            SYNC(2);
-        }
-        return result;
+    // A misaligned operand may reside in two pages
+    if constexpr (C == Core::C68020 && S != Byte) {
+        if ((flags & State::MMU) && crossesPage<S>(logical)) return readAcrossPages<C, S, F>(logical);
     }
 
     // Derive the physical address
@@ -1145,18 +1171,9 @@ try
 {
     if constexpr (MOIRA_REPORT_BUS_ACCESS) willAccessBus(logical, S, true);
 
-    // NEOST (MMU): a misaligned operand that crosses a page (see crossesBlock). Both pages
-    // are translated before any byte is written, so a fault leaves memory untouched.
-    if (crossesBlock<C, S>(logical)) {
-
-        u32 p1, p2, boundary;
-        translateCrossing<C, true, S>(logical, p1, p2, boundary, ci);
-        for (u32 a = logical, i = 0; a != logical + S; a++, i++) {
-            u32 phys = (a & ~0xFFu) == boundary ? p2 + (a - boundary) : p1 + (a - logical);
-            write8(phys & addrMask<C>(), u8(val >> (8 * (S - 1 - i))));
-            SYNC(2);
-        }
-        return;
+    // A misaligned operand may reside in two pages
+    if constexpr (C == Core::C68020 && S != Byte) {
+        if ((flags & State::MMU) && crossesPage<S>(logical)) { writeAcrossPages<C, S, F>(logical, val, ci); return; }
     }
 
     // Derive the physical address
@@ -1221,25 +1238,40 @@ catch (BusError &e)
     // Tell the fault handler whether the access was a read or a write and what data it carried
     if constexpr (C == Core::C68020) { e.stackFrame.write = true; e.stackFrame.data = val; completeBusError<S, true>(e, logical); }
 
-    // NEOST (68040): an MMU fault on a write does not abort the instruction (see
-    // PendingWrites040). The write is held and the instruction goes on. A third
-    // faulted write falls back to a restart, like a MOVEM (CM continuation).
-    if constexpr (C == Core::C68020) {
-        if (pending040.armed && (e.stackFrame.ssw & SSW040::ATC) && pending040.count < 2) {
-            if (pending040.count == 0) {
-                pending040.first = e.stackFrame;
-            } else {
-                pending040.wb2s = u16(0x80 | (e.stackFrame.ssw & 0x7F));
-                pending040.wb2a = e.stackFrame.addr;
-                pending040.wb2d = val;
-            }
-            pending040.count++;
-            // The write has not reached memory: the data cache must not take it
-            if (ci) *ci = true;
-            return;
+    // The 68040 keeps a write that the MMU has rejected, and the instruction goes on
+    if constexpr (C == Core::C68020) { if (holdWriteBack(e)) return; }
+    throw;
+}
+
+
+template <Core C, Size S, Flags F> void
+Moira::writeAcrossPages(u32 logical, u32 val, bool *ci)
+{
+    u32 lo, hi;
+    u32 n = translateAcrossPages<C, true, S>(logical, lo, hi, ci);
+
+    // Check if a watchpoint has been reached (NEOST: access type, see WatchAccess)
+    if (flags & State::CHECK_WP) {
+        if (debugger.watchpointMatches(lo, Size(n), WatchAccess::WRITE)) didReachWatchpoint(lo);
+        if (debugger.watchpointMatches(hi, Size(S - n), WatchAccess::WRITE)) didReachWatchpoint(hi);
+    }
+
+    if constexpr (F & POLL) POLL_IPL;
+
+    // The transfer is split into aligned byte and word cycles (MC68040UM 7.3)
+    for (u32 i = 0; i < S; ) {
+
+        u32 addr = (i < n ? lo + i : hi + i - n) & addrMask<C>();
+        u32 left = (i < n ? n : S) - i;
+
+        if ((addr & 1) || left == 1) {
+            write8(addr, u8(val >> 8 * (S - i - 1)));
+            i += 1;
+        } else {
+            write16(addr, u16(val >> 8 * (S - i - 2)));
+            i += 2;
         }
     }
-    throw;
 }
 
 

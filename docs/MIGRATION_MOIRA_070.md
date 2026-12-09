@@ -93,8 +93,9 @@ La mise à jour du 2026-11-30 vers `67e7a468` est décrite dans
 `extern/moira/NEOST_VENDOR.md` (un conflit, dans le MOVEM long), comme la seconde,
 le même jour, vers `57a7035fe345e4d4397d7650d0569900fd513efc` (interface d'états
 amont, nouveaux délégués, PR #55 et #56 de NeoST fusionnées). L'épingle courante
-est `6fe85982` (2026-12-08 : ATC du 68040 à ensembles, format d'état v89), après `b0c0c0f7`
-et ses PR #59 et #60 sur les cycles RMC et la reprise par RTE.
+est `8668f3d8` (2026-12-09 : PR #61 et #62, écritures fautives du 68040 et opérande à cheval
+sur deux pages, format d'état v90), après `6fe85982` (2026-12-08 : ATC du 68040 à ensembles,
+v89) et `b0c0c0f7` et ses PR #59 et #60 sur les cycles RMC et la reprise par RTE.
 
 - Une faute de bus sur un descripteur est consignée dans l’ATC. À la reprise,
   la faute porte sur l’adresse logique de l’accès. Vérifier les tests MMU

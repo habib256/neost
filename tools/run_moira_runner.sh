@@ -9,7 +9,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 UP="${NEOST_MOIRA_UPSTREAM:-$ROOT/extern/moira-upstream}"
 OUT="$ROOT/build-moira-runner"
 JOBS="${NEOST_MOIRA_JOBS:-4}"
-PIN=6fe859828f40fcc7d307d731ef4028fa2eb94edb
+PIN=8668f3d831be3c7c23f50ccbc20e929adcc9eadd
 URL=https://github.com/dirkwhoffmann/Moira.git
 # Adapters/Musashi (façade Musashi de l'amont) et Tests/Adapters : requis par le
 # CMakeLists racine et par Tests/CMakeLists. Ils s'appelaient Musashi/ et Tests/Facade

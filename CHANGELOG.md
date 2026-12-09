@@ -40,6 +40,21 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-09 — Moira amont `8668f3d8`, format d’état v90
+
+- Dirk W. Hoffmann a fusionné les PR #61 et #62 : les deux correctifs du 68040
+  et de la MMU écrits pour Linux/m68k (écriture fautive qui termine l’instruction,
+  opérande à cheval sur deux pages) sont désormais amont. Les patches locaux
+  correspondants sont retirés, ainsi que le correctif du bit `ci` posé le matin
+  même pour la CI : la version amont initialise `ci` correctement.
+- Par rapport à la copie locale, l’amont ne prend le chemin « à cheval » qu’à une
+  vraie frontière de page (et non à chaque bloc de 256 octets), découpe l’accès en
+  cycles mot et octet, prend le défaut à la frontière d’instruction suivante et
+  garde une trace en attente (bit CT). Le TT et le Falcon retrouvent à l’identique
+  les empreintes d’avant les patches locaux.
+- Le format d’état passe à **v90** : les écritures gardées du 68040 entrent dans
+  l’état. Linux/m68k démarre toujours jusqu’au SSH sur les trois machines.
+
 ## 2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon
 
 - **Menu des modèles** (barre d'outils du GUI, sous *File*, et page web) : 520 ST,
