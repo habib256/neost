@@ -715,7 +715,7 @@
         if (!confirmReload('model')) { sel.value = cur < 0 ? '' : String(cur); focusScreen(); return; }
         var q = new URLSearchParams(Module.ccall('neost_preset_query', 'string', ['number'], [parseInt(sel.value, 10)]));
         var p = new URLSearchParams(location.search);
-        ['demo', 'machine', 'mem', 'ttram', 'monitor', 'mono', 'falconcpu', 'mhz', 'fpu', 'profile']
+        ['demo', 'machine', 'mem', 'ttram', 'monitor', 'mono', 'falconcpu', 'mhz', 'fpu', 'vmode', 'profile']
           .forEach(function (k) { p.delete(k); });
         q.forEach(function (v, k) { p.set(k, v); });
         location.search = p.toString();
@@ -732,8 +732,11 @@
       // embarqué (tout en local, EmuTOS+diskA pour le déploiement libre). La ROM
       // présélectionnée suit la machine : EmuTOS 256 Ko (STE/Mega STE) ou 192 Ko.
       populateSelect('diskSel', '/disks', /\.(st|msa|dim|stx|ipf)$/i, demo ? demo.file : '/disks/diskA.st');
+      // ROM présélectionnée : celle que le cœur a chargée (TOS d'origine d'un modèle choisi,
+      // sinon l'EmuTOS de la machine).
+      var bootRom = Module.ccall('neost_boot_rom', 'string', [], []);
       populateSelect('romSel', '/roms', /\.(img|rom|tos|bin)$/i,
-                     demo ? demo.rom : is68030 ? '/roms/etos512us.img'
+                     demo ? demo.rom : bootRom ? bootRom : is68030 ? '/roms/etos512us.img'
                                      : isSteFamily ? '/roms/etos256us.img' : '/roms/etos192us.img');
       romPrev = document.getElementById('romSel').value;
       if (demo) {

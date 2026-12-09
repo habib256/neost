@@ -61,6 +61,14 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   ([E]) et le Falcon030 ([B] Service Guide C303062-001 § 1.0-1.1), aucune FPU sur les ST
   et STE ; DSP56001 de série sur le Falcon. Le menu les affiche ; un Falcon030 dont le
   support est peuplé n'est plus reconnu comme le modèle d'usine. Page web : `?fpu=1`.
+- **TOS, moniteur et résolution de chaque modèle** : le modèle démarre sur son TOS d'Atari
+  d'origine s'il est dans `roms/` (1.04 pour les ST, 1.62 pour les STE, 2.06 pour le Mega
+  STE, 3.06 pour le TT, 4.04 pour le Falcon ; pays de la ROM courante), sinon sur l'EmuTOS
+  de sa taille (`pickTosForPreset`, selftest sur un inventaire calqué sur `roms/`). Le
+  Falcon reçoit 640 × 480 en 16 couleurs dans sa NVRAM (`$001A`), écrit après la
+  reconstruction puis repris par un reset à chaud ; page web `?vmode=`, `neost_boot_rom`
+  pour le menu ROM. Sous TOS 4.04, le bureau sans `NEWDESK.INF` revient en ST basse ([C],
+  `docs/FALCON_BRINGUP.md`) ; EmuTOS et les programmes du dossier AUTO suivent la NVRAM.
 - **TT030 et Falcon030 ne sont plus expérimentaux** (décision de l'auteur) : mention
   retirée du GUI, de la page web, de l'APK, du headless et de la doc ; ils peuvent figurer
   dans le README et les notes de version.

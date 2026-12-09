@@ -196,7 +196,7 @@ bool machineForcedByTos(const std::string& requested, MachineType real,
                         std::string& why, std::string& advice);
 void drawFloppyWindow(App& A, ConfigUi& ui);
 void drawConfigWindow(App& A, ConfigUi& ui);
-// TOS de `romsDir` pour un modèle de la barre d'outils (core/MachinePresets.hpp) :
-// `curRom` s'il le démarre, sinon le meilleur candidat (core/TosChoice.hpp) ; "" si aucun.
+// TOS de `romsDir` pour un modèle de la barre d'outils (core/MachinePresets.hpp,
+// pickTosForPreset) : TOS d'Atari d'origine, à défaut l'EmuTOS de sa taille ; "" si aucun.
 std::string pickRomForPreset(const std::string& romsDir, const std::string& curRom,
                              const neost::MachinePreset& p);

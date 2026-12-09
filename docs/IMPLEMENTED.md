@@ -2690,7 +2690,9 @@ Ces fonctionnalités **n'existent pas dans Hatari** (extensions assumées, consi
 - **Modèles en un clic** (2026-12-09, `core/MachinePresets`) : menu de la barre d'outils du GUI
   et liste « Model » de la page web — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE,
   TT030, Falcon 030, Falcon 040 (68040 à 32 MHz) ; modèle, RAM, RAM rapide, processeur, moniteur et ROM
-  d'origine, puis relance. Page web : `?profile=ID`, `?falconcpu=`, `?mhz=`.
+  d'origine, puis relance. TOS d'Atari d'origine s'il est présent, sinon l'EmuTOS de la taille du
+  modèle (`pickTosForPreset`) ; coprocesseurs tels que livrés ; Falcon en 640 × 480 16 couleurs
+  dans la NVRAM. Page web : `?profile=ID`, `?falconcpu=`, `?mhz=`, `?fpu=`, `?vmode=`.
 - **Résolution de démarrage du Falcon** (2026-12-09, page Screen) : modes réels du moniteur
   choisi ([C] EmuTOS `desk/deskrez.c` @ 05285e51), PAL et overscan sur RGB/TV, écrits dans la
   NVRAM (octets 28-29), puis reset.

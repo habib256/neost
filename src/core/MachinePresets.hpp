@@ -16,8 +16,10 @@
 
 #include <cstddef>
 #include <string>
+#include <vector>
 
 #include "core/MachineType.hpp"
+#include "core/TosChoice.hpp"
 
 namespace neost {
 
@@ -39,6 +41,10 @@ struct MachinePreset {
     bool          fpu;
     const char*   fpuModel;    // « 68882 » ou « 68881 »
     PresetMonitor monitor;
+    // Falcon : mot Vsetmode de démarrage écrit dans la NVRAM (octets 28-29), 0 = celui du
+    // TOS. Les ST, STE et TT n'ont pas de mot vidéo en NVRAM : leur TOS choisit d'après
+    // le moniteur, puis le bureau suit son INF.
+    uint16_t      falconBootMode;
     bool          emuTosOnly;  // aucun TOS Atari ne démarre ce profil tel quel
     const char*   note;        // une ligne pour l'infobulle (anglais)
 };
@@ -54,6 +60,15 @@ const MachinePreset* findMachinePreset(const std::string& id);
 // (support peuplé) sur le Mega STE et le Falcon030 seulement.
 const MachinePreset* matchMachinePreset(MachineType m, std::size_t ramBytes, int fastRamMiB,
                                         FalconCpu falconCpu, int falconMhz, bool socketFpu);
+
+// TOS à démarrer pour le modèle `p` parmi `cands` (indice, -1 si aucun) :
+//  1. le TOS d'Atari d'origine du modèle, dans l'ordre de préférence de sa famille
+//     (le plus récent d'abord : 1.04 pour les ST, 1.62 pour les STE, 2.06 pour le Mega
+//     STE, 3.06 pour le TT, 4.04 pour le Falcon) ;
+//  2. à défaut, l'EmuTOS de la taille du modèle (192 Ko ST, 256 Ko STE, 512 Ko TT/Falcon).
+// À version égale : le pays de `cur` (la ROM courante, nullptr si inconnue), puis sa
+// fréquence (PAL/NTSC), puis l'ordre de `cands`. Le Falcon 040 ne prend qu'EmuTOS.
+int pickTosForPreset(const MachinePreset& p, const TosInfo* cur, const std::vector<TosInfo>& cands);
 
 // Le modèle a-t-il un support de FPU à peupler (Mega STE, Falcon030 à 68030) ?
 bool presetHasFpuSocket(const MachinePreset& p);

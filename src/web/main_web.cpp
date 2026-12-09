@@ -48,6 +48,7 @@ std::string g_autoStartProgram;           // configuration du prochain démarrag
 // dans le tas WebAssembly, qui ne rend jamais la mémoire au navigateur.
 Rewind g_rewind;
 constexpr std::size_t kWebRewindBudget = 32u << 20;
+std::string g_bootRom;   // ROM de démarrage, pour le menu ROM de la page (neost_boot_rom)
 MachineType g_reqMachine = MachineType::St;  // machine DEMANDÉE (?machine=…) — cf. neost_load_tos
 GLFWwindow* g_window = nullptr;
 bool   g_kbdJoy = false;                 // émulation joystick clavier (flèches + Alt droit)
@@ -737,6 +738,11 @@ static std::string presetQuery(const neost::MachinePreset& p) {
     if (const char* fm = neost::presetFalconMonitorId(p.monitor)) q += std::string("&monitor=") + fm;
     q += p.monitor == neost::PresetMonitor::Mono ? "&mono=1" : "&mono=0";
     if (neost::presetHasFpuSocket(p)) q += p.fpu ? "&fpu=1" : "&fpu=0";
+    if (p.machine == MachineType::Falcon && p.falconBootMode) {
+        char vm[8];
+        std::snprintf(vm, sizeof vm, "%04x", unsigned(p.falconBootMode));
+        q += std::string("&vmode=") + vm;
+    }
     if (p.machine == MachineType::Falcon && p.falconCpu != FalconCpu::Mc68030)
         q += std::string("&falconcpu=") + falconCpuName(p.falconCpu) + "&mhz=" + std::to_string(p.falconMhz);
     q += std::string("&profile=") + p.id;
@@ -1235,6 +1241,9 @@ EMSCRIPTEN_KEEPALIVE int neost_tos_country() {
     return ((r[0x1C] << 8) | r[0x1D]) >> 1;
 }
 
+// ROM chargée au démarrage : la page présélectionne celle-là dans son menu ROM.
+EMSCRIPTEN_KEEPALIVE const char* neost_boot_rom() { return g_bootRom.c_str(); }
+
 // ---- Modèles (core/MachinePresets.hpp), même table que la barre d'outils du GUI ----
 // La page construit son menu « Model » avec ces fonctions ; un choix recharge la page
 // avec les paramètres explicites de neost_preset_query (liens partageables).
@@ -1376,10 +1385,36 @@ int main(int argc, char** argv) {
     // du 68030 et que le Bus accepte sur ces profils (Bus::loadTos).
     const bool wantsSte     = (machType == MachineType::Ste);
     const bool wantsMegaSte = (machType == MachineType::MegaSte);
-    const std::string romPath = (argc > 1) ? argv[1]
+    std::string romPath = (argc > 1) ? argv[1]
         : machineHas68030(machType) ? "/roms/etos512us.img"
         : (wantsSte || wantsMegaSte ? "/roms/etos256us.img"
                                     : "/roms/etos192us.img");
+    // Modèle choisi (?profile=) sans ROM imposée : son TOS d'Atari d'origine s'il est dans
+    // /roms (build local), sinon l'EmuTOS de sa taille (core/MachinePresets.hpp,
+    // pickTosForPreset), au pays de la ROM par défaut (US).
+    if (argc <= 1) {
+        char profBuf[32] = "";
+        EM_ASM({ stringToUTF8(new URLSearchParams(location.search).get('profile') || '', $0, 32); }, profBuf);
+        if (const auto* preset = profBuf[0] ? neost::findMachinePreset(profBuf) : nullptr) {
+            namespace fs = std::filesystem;
+            std::error_code ec;
+            std::vector<std::string> paths;
+            for (fs::directory_iterator it("/roms", ec), end; !ec && it != end; it.increment(ec))
+                if (it->is_regular_file(ec)) paths.push_back(it->path().string());
+            std::sort(paths.begin(), paths.end());
+            std::vector<neost::TosInfo> infos;
+            std::vector<std::string> ok;
+            for (const auto& p : paths) {
+                neost::TosInfo t;
+                if (neost::readTosInfo(p, t)) { infos.push_back(t); ok.push_back(p); }
+            }
+            neost::TosInfo def;
+            const bool haveDef = neost::readTosInfo(romPath, def);
+            const int i = neost::pickTosForPreset(*preset, haveDef ? &def : nullptr, infos);
+            if (i >= 0) romPath = ok[std::size_t(i)];
+        }
+    }
+    g_bootRom = romPath;
 
     if (!glfwInit()) { std::fprintf(stderr, "[web] glfwInit failed\n"); return 1; }
 
@@ -1436,6 +1471,18 @@ int main(int argc, char** argv) {
             const int mhz = std::strcmp(mhzBuf, "32") == 0 ? 32 : 16;
             if (machine.setFalconCpu(fc, mhz))
                 std::fprintf(stderr, "[web] Falcon030 processor: generic %s at %d MHz\n", falconCpuName(fc), mhz);
+        }
+    }
+    // Mode vidéo de démarrage du Falcon (?vmode=HEX, mot Vsetmode du modèle choisi), écrit
+    // dans la NVRAM avant le premier reset, comme « Set Video » ou la page Screen du GUI.
+    if (machTypeAdj == MachineType::Falcon) {
+        char vmBuf[8] = "";
+        EM_ASM({ stringToUTF8(new URLSearchParams(location.search).get('vmode') || '', $0, 8); }, vmBuf);
+        char* end = nullptr;
+        const unsigned long vm = vmBuf[0] ? std::strtoul(vmBuf, &end, 16) : 0;
+        if (vmBuf[0] && end && *end == '\0' && vm > 0 && vm <= 0x1FF) {
+            machine.bus.falconNvram().setBootVideoMode(uint16_t(vm));
+            std::fprintf(stderr, "[web] Falcon boot mode %04lX\n", vm);
         }
     }
     // Support de FPU du Mega STE et du Falcon030 (?fpu=1) : MC68881/68882 posée dans le
