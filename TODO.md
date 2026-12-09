@@ -206,6 +206,11 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 
 ### 3.3 Blitter
 
+- **Blitter vers la palette : dérive de rendu de 4 cycles par tranche** · P1 ⭘ — une écriture palette du
+  blitter est datée au début de son accès, celle du CPU au milieu ; `applyShifterBusAlignment`
+  (`Shifter.cpp:1089`) en fait une attente propagée à toute la trame. Dater à `fc + 2` sous
+  `bus_.blitterMasterAccess` dans `recordColorWrite`, puis `--tier full`. [A] photo STE de Cyprian,
+  [D] `cycles.c:173,182 @ 36a8acf0`. → `docs/CASE_STUDIES.md` « Tests BLiTTER de Cyprian »
 - **Blit HOG long : Windows, Android et Safari non vérifiés** · P3 ⭘ — coroutine compilée seulement en croisé
   pour Windows (fibres) et Android (fil dédié). Web : vérifié sous Chrome 157 et Firefox 160
   (`tools/check_web_jspi.mjs --browser`, WebDriver BiDi) ; cadence de Firefox sans écran non établie (sous
