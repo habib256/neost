@@ -1062,3 +1062,11 @@ toute écriture : un défaut laisse la mémoire intacte.
 réel découpe l'accès en cycles alignés et rapporte l'adresse du cycle fautif : ici, FA est
 le début du second bloc.
 
+
+Correctif du 2026-12-09 : `writeBus` sortait de ces deux chemins (accès à cheval, écriture
+gardée du 68040) sans poser `*ci`, l'attribut d'inhibition de cache que `writeDataCache` passe
+ensuite au cache de données du 68030 : lecture d'un `bool` non initialisé (UBSan, job
+« Debug + ASan/UBSan » de la CI, TT030 sous EmuTOS 512 Ko dès les premières trames).
+`translateCrossing` pose maintenant `ci` = OU des deux pages ; l'écriture gardée pose
+`ci = true` (elle n'a pas atteint la mémoire, le cache ne doit pas l'allouer). [F] Le cache
+ne sait pas quelle page commande chacun des deux mots longs touchés : l'inhibition l'emporte.

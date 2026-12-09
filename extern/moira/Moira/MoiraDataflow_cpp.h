@@ -879,12 +879,17 @@ Moira::crossesBlock(u32 logical) const
 }
 
 template <Core C, bool W, Size S> void
-Moira::translateCrossing(u32 logical, u32 &p1, u32 &p2, u32 &boundary)
+Moira::translateCrossing(u32 logical, u32 &p1, u32 &p2, u32 &boundary, bool *ci)
 {
+    // NEOST: ci (the cache-inhibit attribute, for the 68030 data cache) is set if either
+    // page is inhibited. Left unset, writeDataCache read an uninitialised bool (UBSan,
+    // TT030 under TOS 3.06 and EmuTOS). [F] Which page decides for a longword of the
+    // cache that the access straddles is not modelled: inhibited wins.
     boundary = (logical + S - 1) & ~0xFFu;
-    p1 = translate<C, W, S>(logical, getFC());
+    bool ci1 = false, ci2 = false;
+    p1 = translate<C, W, S>(logical, getFC(), &ci1);
     try {
-        p2 = translate<C, W, S>(boundary, getFC());
+        p2 = translate<C, W, S>(boundary, getFC(), &ci2);
     } catch (BusError &e) {
         // The second page has faulted. The 68040 reports the start of the access and MA.
         if (cpuModel >= CPUModel::M68EC040) {
@@ -893,6 +898,7 @@ Moira::translateCrossing(u32 logical, u32 &p1, u32 &p2, u32 &boundary)
         }
         throw;
     }
+    if (ci) *ci = ci1 || ci2;
 }
 
 template <Core C, Size S, Flags F> u32
@@ -1144,7 +1150,7 @@ try
     if (crossesBlock<C, S>(logical)) {
 
         u32 p1, p2, boundary;
-        translateCrossing<C, true, S>(logical, p1, p2, boundary);
+        translateCrossing<C, true, S>(logical, p1, p2, boundary, ci);
         for (u32 a = logical, i = 0; a != logical + S; a++, i++) {
             u32 phys = (a & ~0xFFu) == boundary ? p2 + (a - boundary) : p1 + (a - logical);
             write8(phys & addrMask<C>(), u8(val >> (8 * (S - 1 - i))));
@@ -1228,6 +1234,8 @@ catch (BusError &e)
                 pending040.wb2d = val;
             }
             pending040.count++;
+            // The write has not reached memory: the data cache must not take it
+            if (ci) *ci = true;
             return;
         }
     }
