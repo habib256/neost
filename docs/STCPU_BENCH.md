@@ -100,8 +100,8 @@ contrôler, pas d'une transcription électrique exacte garantie par le schéma.
 Contre-épreuve isolée : remplacer **seulement** le verrou VBL par le registre
 sur front natif présenté en commentaire dans `register.v:18-26`, reconstruire
 le témoin puis rejouer la même ROM. **Les 19 PC sont inchangés** ; ce retard
-ne suffit donc pas à expliquer les trois écarts de cette sonde. Sources,
-binaire et résultat dans `build/tos206-vbl/rtl-audit/`.
+ne suffit donc pas à expliquer les trois écarts de cette sonde. Les sources,
+le binaire et le résultat n'ont pas été conservés (purge de `build/` du 2026-12-09).
 
 Restent à vérifier : la réécriture VSYNC, les phases d'horloge/reset et
 l'échantillonnage IPL de fx68k. Le blocage Vroom contredit la compatibilité de
@@ -143,7 +143,7 @@ Recette : `python3 tools/audit_vbl_witness.py`. Les variantes sont reconstruites
 dans `build/vbl-witness-audit/`, sans modifier les dépendances ni le cœur.
 `report.json` garde commandes, paramètres, révisions, empreintes et tables ;
 `signals.txt` relève VSYNC synchrone/asynchrone, IPL2 et les deux étages de fx68k.
-Les captures de cette passe sont dans `build/vbl-witness-audit-verified/`.
+Les captures de cette passe n'ont pas été conservées ; la recette les régénère.
 
 | Contre-épreuve | Observation |
 |---|---|

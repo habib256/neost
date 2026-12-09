@@ -1117,7 +1117,7 @@ pilote ATAPI libre pour l’IDE du Falcon n’a été trouvé : ExtenDOS est com
 68040 nu, avec un espace d'adresses de 32 bits et de la RAM rapide en `$01000000`, à la manière
 de `--cpulevel 4` d'Hatari. Ni Afterburner040 (aucun manuel, schéma ni registre publics) ni
 CT60 (68060, hors périmètre) : aucun registre de carte, aucune ROM de carte, aucun minutage
-relevé. Étude préalable : `ttf-notes/r9-accelerateurs-040-060.md` (hors dépôt).
+relevé. Étude préalable : [`archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`](archive/ETUDE_ACCELERATEURS_FALCON_040_060.md).
 
 ```sh
 ./build/neost-headless roms/etos512us.img --machine falcon --falcon-cpu 68040 \

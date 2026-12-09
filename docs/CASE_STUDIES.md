@@ -173,7 +173,8 @@ ne prouve pas le comportement matériel** : restent à mesurer la latence
 d'entrée VBL et la fréquence des trames rayées sur un STE réel. Modifier
 la lecture du compteur ou avancer globalement les écritures pour effacer
 cette trame masquerait une séquence reproduite par les deux témoins.
-Traces, captures et plans : `build/vroom-intro-fix/` (non versionné).
+Les traces, captures et plans locaux de cette passe n'ont pas été conservés
+(purge de `build/` du 2026-12-09).
 
 **Game Over à zéro point : défaut du média Elite, reproduit dans Hatari.**
 L'ancien pilotage `vroom_elite_ste_lap.joy` transposé de 2224 trames
@@ -226,10 +227,9 @@ python3 tools/run_game_replay.py --manifest tests/replays/vroom_elite_tos206_dia
 Pour observer chaque trame autour du défaut, reprendre les arguments du
 diagnostic `intro_raster`, porter `--frames` à 8531 et ajouter
 `--shot-from 8470 --shot-every 1 /tmp/elite-intro-`.
-Commandes exactes, captures, traces et contre-épreuves de cette passe :
-`build/vroom-goal/elite206-finish/` (non versionné).
-L'enquête Game Over, ses captures RAM et le témoin Hatari à zéro point
-sont dans `build/vroom-gameover-fix/` (non versionné).
+Les commandes exactes, captures, traces et contre-épreuves de cette passe, comme
+les captures RAM de l'enquête Game Over et le témoin Hatari à zéro point, n'ont
+pas été conservés (purge de `build/` du 2026-12-09).
 
 ### Croisement des deux images et des deux TOS (2026-11-05)
 
@@ -272,8 +272,8 @@ les deux TOS à 8500, sans halt observé. La même valeur de graine n'impose pas
 même angle de disque entre les émulateurs ; cette passe n'annule pas les
 échecs Hatari de relocation précédemment reproduits avec d'autres graines.
 
-Commandes, scripts de reproduction, captures, journaux, classifications et
-empreintes : `build/vroom-goal/cross-version-20261105/`. Les deux disquettes,
+Les commandes, scripts de reproduction, captures, journaux, classifications et
+empreintes de cette passe n'ont pas été conservés (purge de `build/` du 2026-12-09). Les deux disquettes,
 les deux ROM et le binaire NeoST ont les mêmes empreintes avant et après.
 Aucun patch de compatibilité ajouté. Ces observations portent sur le passage
 au menu ; elles ne prouvent ni l'absence de défaut rare sur Elite ni la
@@ -321,8 +321,8 @@ et l'empreinte RGB de la scène finale inspectée. Les fichiers `.joy` ne
 contiennent que les commandes hôte. Un halt, une capture différente ou
 absente, ou une modification des médias invalide ce contrôle. Ce sont des
 gardes **snapshot**, pas une preuve matérielle ni une résolution des
-collisions de démarrage. Les captures de cette passe sont dans
-`build/vroom-goal/race-driving/`.
+collisions de démarrage. Les captures de cette passe n'ont pas été
+conservées (purge de `build/` du 2026-12-09).
 
 **Correction du banc** : les essais initiaux pouvaient rendre 0 % alors que
 les deux programmes restaient au titre ou au menu. `scene_hashes` exige
@@ -440,16 +440,16 @@ La variante VBL préarmée hors STOP est reconstruite depuis le cœur courant
 et recontrôlée avec **toutes** les entrées du parcours piloté Elite jusqu'à
 7400 : elle reste dans l'intro. L'ancien rejet ne dépend donc pas seulement
 d'un appui SPACE manqué. Cette variante séparée ne résout pas non plus la
-recette d'arrêt audio. Captures : `build/vroom-goal/vbl-recheck/`.
+recette d'arrêt audio. Captures non conservées.
 
 Observations de grade D, cœur inchangé ; scripts, empreintes, relevés et
-comparaison des horloges dans `build/vroom-goal/audio-audit-v2/`.
+comparaison des horloges non conservés.
 
 Les trois causes sont distinctes : relocation tronquée au démarrage,
 désélection du lecteur pendant une lecture, et relance audio après arrêt.
 Les nouvelles recettes ne résolvent pas ces échecs en choisissant simplement
-un moment d'appui favorable. Les captures et traces de cette passe restent
-dans `build/vroom-goal/` (non versionné).
+un moment d'appui favorable. Les captures et traces de cette passe n'ont pas
+été conservées (purge de `build/` du 2026-12-09).
 
 **Arbitrage matériel encore manquant.** Le reproducteur audio a été relancé
 une dernière fois sur le binaire courant : même double faute, médias et
@@ -459,9 +459,10 @@ mesure des images exactes sur STE avec TOS identifié, puis une chronologie
 matérielle pour départager les phases des témoins. La variante VBL qui
 bloque Elite et l'effacement injustifié du pending MFP restent exclus.
 
-Le dossier local `build/vroom-goal/hardware-handoff/` contient une nouvelle
-génération de `RELOCPRB.ST` par `tools/make_reloc_probe.py`, les empreintes
-des deux images et des ROM, et un protocole `README.txt`. La sonde publique
+Une trousse pour le fer avait été préparée : `RELOCPRB.ST` généré par
+`tools/make_reloc_probe.py`, les empreintes des deux images et des ROM, et un
+protocole `README.txt`. Ce dossier local a été supprimé le 2026-12-09 ; la sonde
+se régénère avec le même outil. La sonde publique
 ne contient pas le jeu ; elle mesure uniquement le chargement de la table
 de relocation courte. Elle ne tranche pas les collisions audio ou FDC.
 Le relevé à faire concerne d'abord un STE 1 Mo sous TOS 1.62, avec la ligne
@@ -716,8 +717,8 @@ l'IRQ et l'absence de double comptage au dispatch suivant.
 
 La capture `auto` fraîche confirme encore les **1190 instructions concordantes**
 puis la VBL en `$E00C06` contre `$E0FB7E` chez Hatari. Le correctif Timer B
-ne suffit donc pas à fermer la collision de pile à graine 4. Artefacts de cette
-reprise : `build/tos206-paired-reset-audit/` et `build/tos206-paired-auto-audit/`.
+ne suffit donc pas à fermer la collision de pile à graine 4. Les artefacts de
+cette reprise n'ont pas été conservés (purge de `build/` du 2026-12-09).
 
 **Séparer les phases disque des horloges (même reprise).** La trace FDC montre
 des index initiaux différents malgré les graines 4/4. Dans un binaire NeoST de
@@ -790,8 +791,8 @@ python3 tools/trace_tos206_boot.py --phase preauto --out build/tos206-preauto-ne
 registres disponibles ; les fenêtres commencent à la trame 340 de chaque modèle,
 pas au même PC. Une divergence de flux initiale y est donc attendue, et le code
 retour 0 signifie uniquement que la capture a réussi. Les captures expérimentales,
-leur pilote et leurs empreintes sont dans `build/tos206-residual/` ; la capture
-avec le témoin habituel est dans `build/tos206-preauto-capture/`.
+leur pilote, leurs empreintes et la capture avec le témoin habituel n'ont pas été
+conservés (purge de `build/` du 2026-12-09).
 
 **Armement Timer C et contre-épreuve VBL (reprise « corrige »).**
 Les sondes distinguent maintenant l'armement de la prise d'IRQ : Timer C démarre
@@ -814,17 +815,16 @@ différents au titre, trames 3000 et 4000). Cette variante n'est pas retenue.
 La sonde retourne volontairement 1 tant que le désaccord subsiste ; elle n'est
 pas ajoutée à la suite verte et ne transforme pas cet échec en référence acceptée.
 
-Les preuves supplémentaires sont dans `build/tos206-timerc/`,
-`build/tos206-timerc-rate/`, `build/tos206-vbl/` et `build/vbl-entry-probe/`.
+Les preuves supplémentaires (Timer C, cadence, VBL) n'ont pas été conservées
+(purge de `build/` du 2026-12-09) ; la sonde d'entrée VBL se rejoue par
+`tools/run_vbl_entry_probe.py`.
 Les sources instrumentées sont séparées du cœur livré. **Aucun correctif de la
 collision validé à ce stade** ; le désaccord sur le PC interrompu et la compatibilité
 Vroom doivent être résolus ensemble, puis la recette TOS vérifiée de nouveau.
 
-Scripts et sources instrumentées conservés dans
-`build/tos206-investigation/phase-and-clock/` ; captures dans
-`build/tos206-paired-fdc/`, `build/tos206-paired-origins/`,
-`build/tos206-hatari-video/0/` (instrumentation seule) et
-`build/tos206-hatari-clock/0/` (contre-épreuve d'horloge).
+Les scripts, sources instrumentées et captures de cette passe (FDC, origines,
+instrumentation vidéo d'Hatari, contre-épreuve d'horloge) n'ont pas été
+conservés (purge de `build/` du 2026-12-09).
 Validation du cœur livré après Timer B : **suite `--tier full` verte,
 17 rejeux de compatibilité verts**, dont Vroom Elite et Switchblade ; balayage
 TOS 2.06 de 64 graines, seul halt à la graine 4, aucune erreur d'exécution hôte.
@@ -1215,8 +1215,8 @@ contredit la note.
 Le 15 novembre 2026, la forêt au repos est correcte mais le défilement activé par
 Espace brouille les plans. ST, 1 Mo, TOS 1.04 UK PAL, conteneur AUTO du catalogue ;
 Espace à 2020, capture à 2400. Les flèches et la souris seules ne lancent pas cette
-séquence. L’image originale et les captures de diagnostic sont dans
-`build/demo-fixes/` (non versionnées).
+séquence. L’image originale et les captures de diagnostic locales n'ont pas été
+conservées.
 
 Le compteur live mémorisait une ligne BLANK + RIGHT_OFF avec un départ DE à −1 :
 `glueLineBytes` rendait alors le défaut 160 octets au lieu de 204. Toutes les lignes
@@ -1263,8 +1263,8 @@ motif et scroll sont expliquées par l’auteur : opcode du retrait de bordure d
 
 Le relevé est reproductible avec `python3 tools/probe_video_load.py --st`
 (Verilator et `extern/mistery/gstmcu` requis ; `--rtl` accepte un autre chemin).
-Sans `--st`, le banc utilise le mode STE. Les captures de diagnostic se trouvent
-dans `build/demo-fixes/`.
+Sans `--st`, le banc utilise le mode STE. Les captures de diagnostic n'ont pas
+été conservées.
 Le modèle reste limité aux mots CPU ; les autres maîtres du bus et la phase
 sur un véritable ST restent à vérifier. L’étalon est un snapshot de non-régression,
 explicitement remplacé parce que son ancienne référence conservait les rayures.
@@ -1282,8 +1282,8 @@ et les autres instants restent à confronter au matériel (voir le TODO).
 
 Recette : `tools/compare_titles.py` avec un chemin de sortie absolu,
 `--frames 11996,11997,11998,11999,12000,12001,12002,12003,12004,12005,12006,12007,12008,12009,12010,12011`
-et `--offset -2 --window 0 --step 1`. Résultats dans
-`build/demo-fixes/infinite-temporal/summary.json`.
+et `--offset -2 --window 0 --step 1`. Le fichier de
+résultats local n'a pas été conservé.
 
 
 ## shforstv : flash après Espace en STF (2026-11-15)
@@ -1304,7 +1304,7 @@ Preuves : [B] le manuel de service Atari ST décrit le rechargement par VSYNC
 ([§ Video Subsystem](https://www.atarimania.com/documents/atari_520st_service_manual.pdf)).
 [D] GSTMCU `4a6db7cc`, `mcucontrol.v:61-75` et `gstmcu.v:1071-1081` : `frame`
 est l’inverse de VSYNC échantillonnée, `vid_xl* = wloc* & frame` maintient la
-charge. La sonde `python3 tools/probe_video_load.py --rtl build/demo-fixes/mistery/gstmcu --out build/demo-fixes/reload-proof --reload`
+charge. La sonde `python3 tools/probe_video_load.py --out build/demo-fixes/reload-proof --reload`
 mesure $1F8000 avant, $1F3400 après une écriture pendant VSYNC, puis encore
 $1F3400 après une écriture $1F5600 hors VSYNC : PASS. Ce modèle est celui du
 GSTMCU STE ; la phase exacte sur un vrai STF reste sans mesure.
@@ -1344,8 +1344,8 @@ matérielle au pixel.
 Validation après intégration : `python3 tools/run_all.py --tier full` termine
 avec code 0 ; les 67 étalons machine et le boot GUI passent. Neuf étapes
 optionnelles sont sautées (ressources absentes aux chemins habituels) ; le banc
-CPU + GSTMCU a été exécuté séparément ci-dessus. Journal local :
-`build/demo-fixes/full-stop-authorized.log`. Graphify absent de cet hôte :
+CPU + GSTMCU a été exécuté séparément ci-dessus. Journal local non
+conservé. Graphify absent de cet hôte :
 carte non régénérée.
 
 ## Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)
