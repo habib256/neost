@@ -40,6 +40,17 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-09 — Linux/m68k sur Falcon030, Falcon à 68040 et TT030
+
+Linux 7.3 démarre en mode graphique sur les trois profils, jusqu'au shell BusyBox, avec
+des mémoires de machines réelles : Falcon030 de série (14 Mio), 68040 à 32 MHz avec 64 Mio
+de FastRAM, TT030 à 10 + 16 Mio. Le dossier versionné `linux/` porte ataboot, le noyau
+allégé d'Hatari, une initramfs BusyBox et leurs sources ; `tools/run_linux.py` lance le
+GUI sur une configuration isolée ou vérifie les trois machines en headless. Le GUI gagne
+`--auto PRG`, comme le headless. Deux constats : le noyau Debian générique ne tient pas
+dans 14 Mio, et ataboot doit allouer en ST-RAM sur le 68040 (`prgflags` = 0). Détail :
+`linux/README.md`.
+
 ## 2026-12-08 — Fenêtre Keyboard : dix touches de fonction, vraie disposition du ST
 
 - **Défaut** : la fenêtre *Devices → Keyboard* posait ses zones cliquables sur une image

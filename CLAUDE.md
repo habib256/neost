@@ -92,6 +92,7 @@ clos et ne fait plus foi va dans `docs/archive/` (hors contrôle d'ancres).
 | [`docs/LIBRETRO.md`](docs/LIBRETRO.md) | **Frontière d'un cœur libretro** : ce que l'API demande face à ce que `neost_core` offre, point par point, règles de l'adaptateur (chargement, trame, états autonomes, journaux), coût mesuré des états. Items ouverts : `TODO.md` § 7. |
 | [`packaging/android/README.md`](packaging/android/README.md) | **Paquet Android** : build, pièges (jlink, Gradle/JDK), validation ARM64 sous QEMU. |
 | [`docs/HYPOTHESES_ST.md`](docs/HYPOTHESES_ST.md) | **Ce que le TT et le Falcon remettent en cause** : masques 24 bits, plan mémoire, `MachineType`, 68000 hors du cœur, vidéo — `fichier:ligne` et effort, relevé sans rien changer. |
+| [`linux/README.md`](linux/README.md) | **Linux/m68k** (GPL, versionné) sur Falcon030, Falcon à 68040 et TT030 : `tools/run_linux.py MACHINE` (GUI) ou `all --check`, mémoires réelles, sources, reconstruction du noyau. |
 | [`docs/CPU_SWAP_GATE.md`](docs/CPU_SWAP_GATE.md) | **Échange du cœur 68000** (Moira officiel) : porte d'empreintes indépendante du cœur, procédure, contrat attendu du cœur (surcharges, internes, patches). **Tout patch de `extern/moira` y ajoute sa ligne.** |
 
 ## Build & run

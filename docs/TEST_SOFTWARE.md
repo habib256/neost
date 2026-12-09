@@ -573,6 +573,10 @@ Ce relevé porte sur NeoST.
 
 ## TT et Falcon — systèmes et pilotes réels
 
+**Linux/m68k**, lui, est versionné (GPL) : [`linux/`](../linux/README.md), lancé par
+`python3 tools/run_linux.py falcon030|falcon040|tt` (GUI) ou `all --check` (headless,
+~90 s, hors paliers).
+
 Juges de la PMMU, des fautes du 68030, du SCSI, de l'IDE et de la TT-RAM. Rien n'est
 versionné ; `tools/run_os_judges.py --media DIR` vérifie l'empreinte de chaque fichier
 et rend 77 sans eux (hors paliers).

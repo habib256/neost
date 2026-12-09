@@ -214,6 +214,7 @@ struct App {
     // qu'un harnais veut (le bouton reste enfoncé).
     long        runFrames = -1;            // -1 = illimité (comportement normal)
     std::string shotPath;                  // --shot PATH (PPM avant la sortie)
+    std::string autoStart;                 // --auto PRG : programme lancé au boot (GEMDOS)
     bool        captureFailed = false;     // au moins une sortie PPM demandée a échoué
     long        emuFrame = 0;              // trames ÉMULÉES (croissant, sites nominaux)
     int         keyHold  = 2;

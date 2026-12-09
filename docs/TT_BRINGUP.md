@@ -748,6 +748,9 @@ TEST_SOFTWARE.md, « TT et Falcon — systèmes et pilotes réels »). Résultat
 - **HDDRIVER 13.02 démo** sous TOS 3.06 UK : le pilote se charge depuis la cible SCSI 0,
   balaie SCSI 0-7 et ACSI 0-7 et monte C: (`_drvbits` = 7, `_bootdev` = C:). Greffé par
   `make_hd_image.py --driver-from`, il amorce aussi une image de 24 Mio.
+- **Linux 7.3** (2026-12-09, [`linux/README.md`](../linux/README.md)) : TOS 3.06, 10 Mio de
+  ST-RAM et 16 Mio de TT-RAM ; le noyau détecte shifter TT, deux MFP, SCSI, SCC, VME et SCU,
+  atteint `/init` sur le framebuffer et répond au clavier. `python3 tools/run_linux.py tt --check`.
 - **FreeMiNT 1.19** (`mint030`, protection mémoire active) sous EmuTOS 512k, 4 Mio + 16 Mio
   de TT-RAM : XaAES et TeraDesk. Un script bash relit des binaires (MD5), écrit et relit
   700 000 octets, puis un PRG forgé lit un bloc libéré : le noyau affiche « MEMORY

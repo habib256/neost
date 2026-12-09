@@ -166,6 +166,8 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
                 "                        sheets are saved as PNG in the printouts folder\n"
                 "  --printer-model M     same, with another Epson: fx80, rx80, jx80, lx800, ex800,\n"
                 "                        lx810, ap2000\n"
+                "  --auto PRG            autostart PRG after boot from the GEMDOS drive (e.g.\n"
+                "                        C:\\ATABOOT.TTP), like neost-headless --auto\n"
                 "  --no-config           built-in defaults: neost.cfg is neither read nor written\n"
                 "                        (harness use)\n"
                 "  --shot PATH           dump the ST framebuffer as PPM before that exit\n"
@@ -220,6 +222,10 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
         else if (a == "--printer-model" && i + 1 < argc) { A.printerModel = argv[++i]; A.printerOn = true; A.showPrinter = true; }
         else if (a == "--rewind-at" && i + 1 < argc) A.rewindAt = std::atol(argv[++i]);   // harnais : même requête que Ctrl+Alt+R
         else if (a == "--shot" && i + 1 < argc)       A.shotPath = argv[++i];
+        //   --auto PRG : même autostart que neost-headless (INF virtuel du HD GEMDOS) ;
+        //   sert au lanceur de Linux (tools/run_linux.py), dont les TOS d'origine ne
+        //   lancent pas le dossier AUTO d'un C: émulé.
+        else if (a == "--auto" && i + 1 < argc)       A.autoStart = argv[++i];
         else if (a == "--shot-window" && i + 3 < argc) {   // PREFIX FROM COUNT
             A.shotWinPrefix = argv[++i];
             A.shotWinFrom   = std::atol(argv[++i]);
@@ -628,6 +634,8 @@ int appInit(App& A, int argc, char** argv) {
     // Protection en écriture (gemdos_ro=1, pas d'interface : clé de neost.cfg) : réglage
     // du montage, posé même sans dossier pour suivre un montage ultérieur par le menu.
     machine.gemdos.setWriteProtect(cfg.gemdosRo);
+    if (!A.autoStart.empty() && !machine.gemdos.setAutoStart(A.autoStart))
+        std::fprintf(stderr, "[main] --auto ignored (invalid program path): %s\n", A.autoStart.c_str());
     if (cfg.gemdosRo && !cfg.gemdos.empty())
         std::fprintf(stderr, "[main] GEMDOS HD write-protected (gemdos_ro=1)\n");
     // Deux cibles 0 indépendantes sur le TT.

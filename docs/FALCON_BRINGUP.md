@@ -1213,6 +1213,10 @@ TEST_SOFTWARE.md, « TT et Falcon — systèmes et pilotes réels »). Résultat
   4 Mio sur le SCSI, sous EmuTOS 512k et sous TOS 4.04 + HDDRIVER : MD5 des binaires lus,
   bloc libéré lu → SIGBUS ; XaAES et TeraDesk sous EmuTOS. Le bash du paquet exige un
   coprocesseur (« This program requires a 68881 ») : `--fpu`.
+- **Linux 7.3** (2026-12-09, [`linux/README.md`](../linux/README.md)) : ataboot puis le noyau
+  allégé d'Hatari atteignent `/init` et le framebuffer 640 × 400 sur le Falcon030 de série
+  (14 Mio, 68882, TOS 4.04) et sur le 68040 à 32 MHz (14 + 64 Mio, EmuTOS 512k) ; shell
+  BusyBox au clavier. `python3 tools/run_linux.py all --check`.
 - **NetBSD 11.1/atari**, noyau FALCON par `loadbsd.ttp` sous EmuTOS : autoconfiguration
   (grfcc, fdc0, ser0, zs0, ncrscsi0, wdc0/atabus0, wd0 « NeoST IDE disk »), root device.
   Le ramdisk de sysinst se charge depuis A: à un secteur par tour (200 ms) : le pilote lit

@@ -1,0 +1,1 @@
+-k vmlinux -r initrd.cpi console=tty0 video=atafb:sthigh rdinit=/init
