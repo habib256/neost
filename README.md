@@ -1,25 +1,50 @@
-# NeoST
+<div align="center">
 
-**An Atari ST, STE, Mega STE, TT030 and Falcon030 emulator built to be opened up — and
-honest about what is measured and what is guessed.**
+# NeoST 0.7.5 — Atari ST, STE, TT030 and Falcon030 Emulator
 
-**[Try it in your browser](https://habib256.github.io/neost/)** ·
-**[Download 0.7.5](https://github.com/habib256/neost/releases/latest)** (macOS, Windows, Linux, Raspberry Pi, Android) ·
-[Build it](#build-from-source) · [Documentation](#documentation)
+[![Try NeoST in your browser](https://img.shields.io/badge/Try%20NeoST%20in%20your%20browser-Play%20now-blue?style=for-the-badge)](https://habib256.github.io/neost/)
+[![Download NeoST](https://img.shields.io/badge/Download-NeoST%200.7.5-2ea44f?style=for-the-badge)](https://github.com/habib256/neost/releases/latest)
+
+### Built to be opened up — and honest about what is measured and what is guessed.
+
+The 520/1040 ST, Mega ST, 520/1040 STE, Mega STE, TT030 and Falcon030, plus a Falcon with
+a generic 68040. EmuTOS boots out of the box, on your desktop or in your browser.
 
 ![NeoST running a Spectrum 512 picture, with the configuration panel and live 68000 registers](docs/img/neost-gui.png)
 
 *A real Atari ST screen: 512 colours from a machine that officially shows 16, by rewriting
-the palette mid-scanline. NeoST renders it pixel-for-pixel identical to the
-[Hatari](https://www.hatari-emu.org/) reference.*
+the palette mid-scanline.*
 
-| | |
-|---|---|
-| **Machines** | 520/1040 ST, Mega ST, 520/1040 STE, Mega STE, TT030, Falcon030 — plus a Falcon with a generic 68040 |
-| **Runs on** | macOS (Apple Silicon + Intel), Windows 10/11 x64, Linux x86-64 and ARM64, Raspberry Pi 3 → 5, Android arm64, any modern browser, and as a libretro core |
-| **Out of the box** | EmuTOS, a formatted floppy and three demoscene productions. No Atari ROM needed, none shipped |
-| **Open by design** | every chip is a separate model on a `Bus` that *is* the memory map; debugger, memory heatmap, deterministic headless runs |
-| **Evidence first** | every hardware claim in the code carries a grade, from **A** (measured on a real machine) to **F** (assumed), and its source |
+macOS · Windows · Linux · Raspberry Pi · Android · WebAssembly · libretro · GPL-3.0
+
+</div>
+
+**[Why NeoST](#why-neost) · [Try it](#try-it) · [What's inside](#whats-inside) ·
+[Bundled disks](#bundled-disks) · [Controls](#using-it) · [Build it](#build-it) ·
+[Documentation](#documentation)**
+
+> **0.7.5** (9 December 2026): [What's new](docs/release-notes/0.7.5.md) ·
+> [Downloads and checksums](https://github.com/habib256/neost/releases/latest) ·
+> [`CHANGELOG.md`](CHANGELOG.md)
+
+## Why NeoST
+
+- **Real hardware is the reference, and the code says what it knows.** Every hardware
+  claim in the source carries a grade, from **A** (measured on a real machine) to **F**
+  (assumed), and a reference you can reopen. Datasheets, Atari schematics and ROM
+  disassembly come before any emulator; Hatari and MAME are read and run as witnesses,
+  not as truth. [How that works](#real-hardware-is-the-reference).
+- **Open by design.** Every chip is a separate model on a `Bus` that *is* the memory map.
+  Breakpoints, watchpoints, cycle-accurate stepping, live chip state and a memory heatmap
+  show what the machine does. [Looking inside](#looking-inside).
+- **Timing taken seriously.** The 68000 is [Moira](https://github.com/dirkwhoffmann/Moira),
+  cycle-exact, with the IPL sampled per cycle and bus contention; borders, Spectrum 512
+  and sync-scrolling depend on it.
+- **Deterministic, with save states that really restore.** A headless run replays a boot
+  identically; a save state holds the whole machine to the byte, and the restored run is
+  bit-for-bit identical. Optional one-second rewind.
+- **No Atari ROM needed, none shipped.** Every package boots EmuTOS; the desktop packages
+  add a formatted floppy and three demoscene productions to watch at the first launch.
 
 ## Try it
 
@@ -27,12 +52,13 @@ the palette mid-scanline. NeoST renders it pixel-for-pixel identical to the
 
 **[habib256.github.io/neost](https://habib256.github.io/neost/)** runs the same core,
 compiled to WebAssembly. Pick a model, mount a floppy, run one of the bundled demos in the
-machine it was made for, or drag your own `.st` or TOS image onto the screen. Save the
-whole machine to a file and drop it back later. On a phone or tablet the screen becomes a
-touchpad, with a touch joystick and an Atari ST keyboard. The page follows the current
-sources. More: [the web page in detail](#the-web-page-in-detail).
+machine it was made for — Falcon030 demos included — or drag your own `.st` or TOS image
+onto the screen. Save the whole machine to a file and drop it back later. On a phone or
+tablet the screen becomes a touchpad, with a touch joystick and an Atari ST keyboard. The
+page follows the current sources, so it may differ from the tagged release.
+More: [the web page in detail](#the-web-page-in-detail).
 
-### Download
+### On your computer
 
 Packages of the [latest release](https://github.com/habib256/neost/releases/latest)
 (**8 packages**, with SHA-256 sums):
@@ -48,9 +74,15 @@ Packages of the [latest release](https://github.com/habib256/neost/releases/late
 | `NeoST-<ver>-android-arm64-debug.apk` | **Android 5.0+ arm64** — debug-signed, installs as is. Boots, plays sound and has a touch menu, but has **never been run on a real device** (QEMU only) |
 | `NeoST-<ver>-web-wasm.zip` | WebAssembly, to serve from any web server |
 
-Every package carries EmuTOS, a formatted floppy and three freely distributable demos —
-*The Cuddly Demos*, *No Cooper* and *Closure* — so there is something to watch at the
-first launch.
+- **macOS:** open the `.dmg` and drag **NeoST** into *Applications*.
+- **Windows:** unzip anywhere and run NeoST.
+- **Linux:** make the AppImage executable, then run it. If FUSE is unavailable, add
+  `--appimage-extract-and-run`.
+
+  ```sh
+  chmod +x NeoST-0.7.5-x86_64.AppImage
+  ./NeoST-0.7.5-x86_64.AppImage
+  ```
 
 <details>
 <summary><b>First launch on macOS and Windows</b> — the packages are not notarised</summary>
@@ -67,30 +99,33 @@ On **Windows**, SmartScreen warns on first launch (*More info* → *Run anyway*)
 
 </details>
 
-### Build from source
+### First steps
 
-You need **GLFW3** (`brew install glfw`, `pacman -S glfw`, `apt install libglfw3-dev`),
-CMake and OpenGL. The CPU core is vendored — nothing else to fetch.
+1. **Launch NeoST.** It starts EmuTOS, or the last ROM you used.
+2. **Pick a model** in the toolbar: 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE,
+   TT030, Falcon 030 or Falcon 040. One click sets the machine, RAM, fast RAM, CPU, the
+   monitor it shipped with and a matching ROM, then restarts.
+3. **Insert a floppy.** Drop a `.st`, `.msa`, `.dim`, `.stx` or `.ipf` on the window, or
+   open the **Floppies** window for the [bundled disks](#bundled-disks) and your own
+   library.
 
-```sh
-git submodule update --init --recursive
-cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
-./build/neost                                    # your last ROM, or EmuTOS
-```
+### ROMs
 
-`./build/neost roms/etos192fr.img disks/diskA.st` names the ROM and the floppy.
-`./setup.sh` installs the dependencies and builds in one go. `roms/` and `disks/` are
-found from the current directory and from the executable.
+NeoST boots **[EmuTOS](https://emutos.sourceforge.io/)** (GPL) out of the box, and the
+packages and the web page carry nothing else: **no Atari TOS and no commercial game ships
+with NeoST**. Bring your own TOS dump if you own one — TOS 1.02 to 2.06 on the ST family,
+3.06 on the TT030, 4.02 and 4.04 on the Falcon030 — and NeoST picks the machine profile
+that fits the ROM. A model chosen in the toolbar uses its original TOS if it is in
+`roms/`, otherwise the EmuTOS of the right size.
 
-The **libretro core** is built from the same tree and is not part of the release packages
-([`docs/LIBRETRO.md`](docs/LIBRETRO.md)):
+The EmuTOS build depends on the machine: 192K for the ST and Mega ST, 256K for the STE
+and Mega STE, 512K for the TT030 and the Falcon. All are bundled.
 
-```sh
-cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON
-cmake --build build-libretro -j --target neost_libretro
-```
+On a colour ST, the TOS header gives the default scan rate: US images normally start at
+**60 Hz NTSC**, European ones at **50 Hz PAL**. The status bar shows the current rate —
+check it if a European demo looks torn.
 
-## The machines
+## What's inside
 
 | Family | CPU | ROMs that boot | What is modelled |
 |---|---|---|---|
@@ -104,48 +139,42 @@ cmake --build build-libretro -j --target neost_libretro
   The three Atari Field Service diagnostic cartridges pass their internal tests — the
   Mega STE one 12 out of 12 — and that run is replayed on every full test pass. Demanding
   titles run: Enchanted Land, Super Hang-On, Lethal Xcess, The Cuddly Demos, No Cooper,
-  Closure. Floppies: `.st`, `.msa`, `.dim`, and `.stx` (Pasti) and `.ipf` (SPS/CAPS) for
-  copy-protected originals.
+  Closure.
 - **TT030.** Unmodified UK and German TOS 3.06 boot to GEM. ST-RAM of 2, 4 or 10 MB,
   TT-RAM from Atari's 4 and 16 MB boards up to third-party sizes.
   [TT030 guide](docs/TT_BRINGUP.md)
 - **Falcon030.** Unmodified TOS 4.02 and 4.04 boot to the desktop with 1, 4 or 14 MB.
   TOS loads its DSP kernel at startup; programs driving the DSP, the sound matrix, IDE,
-  SCSI and CD-ROM are part of the test suite. [Falcon030 guide](docs/FALCON_BRINGUP.md)
+  SCSI and CD-ROM are part of the test suite. The boot resolution (*Configuration →
+  Screen*) offers the real modes of the chosen monitor, PAL and overscan on RGB/TV,
+  written to NVRAM as *Set Video* does. [Falcon030 guide](docs/FALCON_BRINGUP.md)
 - **Falcon + 68040** is a *generic* processor swap. It models neither the Afterburner040
   nor the CT60: no card registers, no card ROM, no card timing, and this 68040 is not
-  cycle-exact. [What it is and is not](docs/FALCON_BRINGUP.md#falcon-à-68040-générique)
+  cycle-exact. The "Falcon 040" model is this 68040 at 32 MHz with 64 MB of fast RAM,
+  EmuTOS only; in a web link, `?profile=falcon040`.
+  [What it is and is not](docs/FALCON_BRINGUP.md#falcon-à-68040-générique)
 - **Real operating systems are the judges** on the TT and the Falcon: FreeMiNT 1.19 with
   memory protection, XaAES and TeraDesk on both; the HDDRIVER 13.02 demo scanning SCSI
-  and IDE; NetBSD 11.1 up to its installer and a shell on the TT.
-  [Recipes](docs/TEST_SOFTWARE.md)
+  and IDE; NetBSD 11.1 up to its installer and a shell on the TT. From the source tree,
+  Linux/m68k boots to a BusyBox shell on the Falcon030, the Falcon with 68040 and the
+  TT030, with SSH into the guest — kernel, initramfs and sources are in
+  [`linux/`](linux/README.md) (`python3 tools/run_linux.py falcon030`, or `falcon040`,
+  `tt`). [Recipes](docs/TEST_SOFTWARE.md)
 
-**In the 0.7.5 downloads:** all of the above, and:
+| Area | What you get |
+|---|---|
+| **Sound** | YM2149 with noise and envelopes, STE DMA sound, Microwire filters, the Falcon's DSP and sound matrix — and the clatter of the floppy drive |
+| **Floppies** | `.st`, `.msa`, `.dim`, and `.stx` (Pasti) and `.ipf` (SPS/CAPS) for copy-protected originals, with NeoST's own IPF decoder; `.zip`, `.7z` and `.st.gz` archives; a disk library searchable by game, compilation or team |
+| **Hard disks** | a host folder as **C:** through GEMDOS; ACSI, SCSI and IDE disk images; `.iso`/`.cue` CD-ROMs on the TT and the Falcon |
+| **MIDI** | USB keyboards and synths on the ST's MIDI ports on macOS, Linux and Windows: several inputs merged, per-channel routing, a built-in General MIDI synth, and a Roland MT-32 / CM-32L if you bring its ROMs. Cubase Lite has been checked note for note, and the Steinberg dongle is emulated |
+| **Hardware people really plugged in** | UltraSatan SD on ACSI; NetUSBee / EtherNEC with a NE2000 and a built-in NAT — the CAB browser loads [theoldnet.com](https://theoldnet.com) — plus USB keyboards, mice and disk images through the original USB4TOS drivers; a Hayes modem; a MIDI ring between machines; copy-protection dongles. All off by default. [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md) · [`docs/NETUSBEE.md`](docs/NETUSBEE.md) |
+| **Printing** | Epson 9-pin printers on the parallel port (FX-80 and six more models): each printed sheet becomes a PNG |
+| **Arcade cabinet** | `--kiosk`: exclusive full screen, frozen configuration, a gamepad-driven menu to swap games and remap pads. Point it at a Raspberry Pi and you have a machine for the living room. [`docs/KIOSK.md`](docs/KIOSK.md) |
+| **libretro** | a libretro core built from the same tree ([`docs/LIBRETRO.md`](docs/LIBRETRO.md)) |
 
-- **A model menu** in the toolbar and in the web page — 520 ST, 1040 ST, Mega ST, 520 STE,
-  1040 STE, Mega STE, TT030, Falcon 030, Falcon 040. One click sets the machine, RAM, fast
-  RAM, CPU, the monitor it shipped with and a matching ROM, then restarts. In a link:
-  `?profile=falcon040`. "Falcon 040" is the generic 68040 at 32 MHz with 64 MB of fast
-  RAM, EmuTOS only.
-- **Falcon boot resolution** (*Configuration → Screen*): the real modes of the chosen
-  monitor, PAL and overscan on RGB/TV, written to NVRAM as *Set Video* does.
-- **Epson 9-pin printers** on the parallel port (FX-80 and six more models): each printed
-  sheet becomes a PNG.
+The detail, chip by chip: [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md).
 
-**From the source tree:** Linux/m68k boots to a BusyBox shell on the Falcon030, the Falcon
-with 68040 and the TT030, with SSH into the guest — kernel, initramfs and sources are in
-[`linux/`](linux/README.md):
-
-```sh
-python3 tools/run_linux.py falcon030     # or falcon040, tt
-```
-
-## What makes it different
-
-**Real hardware is the reference, and the code says what it knows.** Datasheets,
-Atari schematics and ROM disassembly come before any emulator; Hatari and MAME are read
-and run as witnesses, not as truth. Each hardware claim is tagged with its grade and a
-reference you can reopen. [How that works](#real-hardware-is-the-reference).
+## Looking inside
 
 **You can see everything.** Breakpoints, memory watchpoints, cycle-accurate
 single-stepping, symbols (`.sym` or straight out of a TOS executable), annotated
@@ -155,38 +184,33 @@ reads, writes and runs and what the blitter and DMA touch.
 **Deterministic and scriptable.** `neost-headless` replays a boot identically, with
 traces and screenshots. Its `--server` mode lets an external program — a test harness, an
 MCP server — drive the machine over stdin/stdout, with memory probes
-([`docs/SERVER.md`](docs/SERVER.md)). A tiered regression suite ends in a pixel-exact
-comparison against the Hatari oracle:
+([`docs/SERVER.md`](docs/SERVER.md)). A tiered regression suite judges every reference at
+its rung on the [reference ladder](docs/REFERENCE_LADDER.md): real-hardware captures first,
+then primary documents, ROM disassembly, RTL models, Hatari, and plain snapshots last:
 
 ```sh
 ./build/neost-headless roms/etos256us.img --frames 120 --screenshot s.ppm
 python3 tools/run_all.py --tier fast       # seconds; --tier full for every reference
 ```
 
-**Save states that really restore.** The whole machine — CPU, RAM, every chip — to the
-byte, and the restored run is bit-for-bit identical. Optional one-second rewind.
+## Bundled disks
 
-**Timing taken seriously.** The 68000 is [Moira](https://github.com/dirkwhoffmann/Moira),
-cycle-exact, with the IPL sampled per cycle and bus contention; borders, Spectrum 512 and
-sync-scrolling depend on it.
+The desktop packages (macOS, Windows, Linux, Raspberry Pi) carry these in `disks/`, next
+to EmuTOS; the Android package carries EmuTOS and the empty floppy only:
 
-**Sound all the way down.** YM2149 with noise and envelopes, STE DMA sound, Microwire
-filters, the Falcon's DSP and sound matrix — and the clatter of the floppy drive.
+| Disk | By | Try it for |
+|---|---|---|
+| *The Cuddly Demos* | The Carebears | a demo collection behind a robot menu |
+| *No Cooper* | 1984 | medium-resolution overscan |
+| *Closure* | Sync | palette rewritten mid-line, up to 153 colours on screen |
+| `diskA.st` | — | a formatted, empty floppy |
+| `cubase_lite.st` | Steinberg | Cubase Lite, freeware since 1999, on the MIDI ports |
+| `sting_ethernec.st` | STinG + EtherNEC driver | the TCP/IP stack for the built-in network |
 
-**A real studio on the MIDI ports.** USB keyboards and synths reach the ST's MIDI ports
-on macOS, Linux and Windows: several inputs merged, per-channel routing, a built-in
-General MIDI synth, and a Roland MT-32 / CM-32L if you bring its ROMs. Cubase Lite has
-been checked note for note, and the Steinberg dongle is emulated.
-
-**Hardware people really plugged in.** UltraSatan SD on ACSI; NetUSBee / EtherNEC with a
-NE2000 and a built-in NAT — the CAB browser loads [theoldnet.com](https://theoldnet.com)
-— plus USB keyboards, mice and disk images through the original USB4TOS drivers; a Hayes
-modem; a MIDI ring between machines; copy-protection dongles. All off by default.
-[`docs/EXTENSIONS.md`](docs/EXTENSIONS.md) · [`docs/NETUSBEE.md`](docs/NETUSBEE.md)
-
-**Arcade cabinet mode.** `--kiosk`: exclusive full screen, frozen configuration, a
-gamepad-driven menu to swap games and remap pads. Point it at a Raspberry Pi and you have
-a machine for the living room. [`docs/KIOSK.md`](docs/KIOSK.md)
+The web page adds more ST demos and four Falcon030 demos from the scene — Sonolumineszenz
+(Avena), Lockup (Mystic Bytes), Beams (tSCc) and Electric Night (Dune) — each started in
+its own configuration; a demo's archive is downloaded only when you launch it.
+[Licences and sources](packaging/licenses/THIRD-PARTY.txt)
 
 ## Using it
 
@@ -233,9 +257,9 @@ mounted, press **Alt** on the EmuTOS startup screen after **Machine → Hard Res
 **Network.** `--ethernec --nat`, or the Network page, gives the ST a NE2000 behind
 NeoST's own user-mode NAT (`extern/nat`; no libslirp to install). The guest is
 10.0.2.15/24, gateway 10.0.2.2, DNS 10.0.2.3, and needs an ST TCP/IP stack such as
-STinG. `--nat-forwards 'tcp:0.0.0.0:6502:23'` publishes guest port 23 on host port 6502;
-`--net-allow-domains example.org,10.1.2.3` restricts what the NAT and the modem may
-reach. [Network extensions](docs/EXTENSIONS.md)
+STinG — the packages carry a STinG boot floppy. `--nat-forwards 'tcp:0.0.0.0:6502:23'`
+publishes guest port 23 on host port 6502; `--net-allow-domains example.org,10.1.2.3`
+restricts what the NAT and the modem may reach. [Network extensions](docs/EXTENSIONS.md)
 
 **CRT look.** `--crt`, or *Display → CRT effects*: barrel geometry, scanlines, shadow
 mask, phosphor persistence; presets `light`, `arcade`, `phosphor`, every slider live.
@@ -243,7 +267,7 @@ mask, phosphor persistence; presets `light`, `arcade`, `phosphor`, every slider 
 **Terminal output** stays short: version, a one-line machine summary, one line per mount,
 real warnings. `neost --verbose` (or `NEOST_VERBOSE=1`) gives the full log.
 
-## The web page in detail
+### The web page in detail
 
 **Hard disks (C:, D:).** The **Hard disk (GEMDOS)** box turns folders of your computer
 into ST drives: **Folder as C:…** and **Folder as D:…** copy a folder into the page,
@@ -302,21 +326,6 @@ The setting takes effect on the next cold boot and requires EmuTOS or TOS 1.04+.
 
 </details>
 
-## ROMs
-
-NeoST boots **[EmuTOS](https://emutos.sourceforge.io/)** (GPL) out of the box, and the
-packages and the web page carry nothing else: **no Atari TOS and no commercial game ships
-with NeoST**. Bring your own TOS dump if you own one — TOS 1.02 to 2.06 on the ST family,
-3.06 on the TT030, 4.02 and 4.04 on the Falcon030 — and NeoST picks the machine profile
-that fits the ROM.
-
-The EmuTOS build depends on the machine: 192K for the ST and Mega ST, 256K for the STE
-and Mega STE, 512K for the TT030 and the Falcon. All are bundled.
-
-On a colour ST, the TOS header gives the default scan rate: US images normally start at
-**60 Hz NTSC**, European ones at **50 Hz PAL**. The status bar shows the current rate —
-check it if a European demo looks torn.
-
 ## Real hardware is the reference
 
 The goal is what a real Atari does — not what another emulator does.
@@ -345,16 +354,36 @@ The goal is what a real Atari does — not what another emulator does.
   NeoST's own snapshots: [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md).
 
 Most of NeoST's evidence is grade B to D: documents, ROMs and other emulators. Few
-claims are grade A, and the code says which.
+claims are grade A, and the code says which — Cyprian's six BLiTTER timing tests, for
+instance, match pixel for pixel, four of them checked against photos of his real STE.
 
 If you just want a long-proven emulator to *use*, Hatari is excellent. NeoST exists to
 be opened up.
 
-## Where it stands
+## Build it
 
-**NeoST 0.7.5** (9 December 2026) —
-[release notes and downloads](https://github.com/habib256/neost/releases/tag/0.7.5) ·
-[`CHANGELOG.md`](CHANGELOG.md)
+You need **GLFW3** (`brew install glfw`, `pacman -S glfw`, `apt install libglfw3-dev`),
+CMake and OpenGL. The CPU core is vendored — nothing else to fetch.
+
+```sh
+git submodule update --init --recursive
+cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+./build/neost                                    # your last ROM, or EmuTOS
+```
+
+`./build/neost roms/etos192fr.img disks/diskA.st` names the ROM and the floppy.
+`./setup.sh` installs the dependencies and builds in one go. `roms/` and `disks/` are
+found from the current directory and from the executable.
+
+The **libretro core** is built from the same tree and is not part of the release packages
+([`docs/LIBRETRO.md`](docs/LIBRETRO.md)):
+
+```sh
+cmake -B build-libretro -DCMAKE_BUILD_TYPE=Release -DNEOST_PIC=ON -DNEOST_BUILD_LIBRETRO=ON
+cmake --build build-libretro -j --target neost_libretro
+```
+
+## Where it stands
 
 - The ST, Mega ST, STE and Mega STE run on Dirk W. Hoffmann's Moira 6.0b1 68000
   interpreter; the TT030 and Falcon030 on its 68030.
@@ -371,31 +400,45 @@ French.
 
 ## Documentation
 
-| File | What's in it |
-|------|--------------|
-| [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) | What is implemented, chip by chip — "does NeoST do X?" |
-| [`CHANGELOG.md`](CHANGELOG.md) | Release history and dated work |
-| [`TODO.md`](TODO.md) | What is open, per subsystem |
-| [`DEV.md`](DEV.md) | Architecture, clock model, headless debugging, hardware gotchas, how to add a chip |
-| [`docs/TT_BRINGUP.md`](docs/TT_BRINGUP.md) · [`docs/FALCON_BRINGUP.md`](docs/FALCON_BRINGUP.md) | TT030 and Falcon030: recipes, sources, hardware limits |
-| [`linux/README.md`](linux/README.md) | Linux/m68k on the Falcon030, the Falcon with 68040 and the TT030 |
-| [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md) · [`docs/NETUSBEE.md`](docs/NETUSBEE.md) | Storage, network, USB, MIDI and dongle hardware you can plug in |
-| [`docs/KIOSK.md`](docs/KIOSK.md) | Arcade cabinet mode, gamepad menu, Raspberry Pi |
-| [`docs/LIBRETRO.md`](docs/LIBRETRO.md) | The libretro core |
-| [`docs/SERVER.md`](docs/SERVER.md) | `--server`: driving `neost-headless` from another program — protocol, determinism contract, memory probes |
-| [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md) | What each test verdict is checked against |
-| [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) | Games and demos investigated — fixed or judged faithful — with the recipe |
-| [`docs/TEST_SOFTWARE.md`](docs/TEST_SOFTWARE.md) | Reference software per subsystem |
-| [`CLAUDE.md`](CLAUDE.md) | Working method and sources of truth; the map to every other document |
-| [`docs/`](docs/) | Deep dives: cycle accuracy, Hatari and MAME divergences, silicon benches |
+- **Using NeoST:** [what is implemented, chip by chip](docs/IMPLEMENTED.md) ·
+  [TT030 guide](docs/TT_BRINGUP.md) · [Falcon030 guide](docs/FALCON_BRINGUP.md) ·
+  [Linux/m68k](linux/README.md) · [extensions](docs/EXTENSIONS.md) ·
+  [NetUSBee](docs/NETUSBEE.md) · [kiosk mode](docs/KIOSK.md) ·
+  [libretro core](docs/LIBRETRO.md) · [`--server` protocol](docs/SERVER.md)
+- **How it works:** [`CLAUDE.md`](CLAUDE.md) (working method and sources of truth; the map
+  to every other document) · [developer reference](DEV.md) (architecture, clock model,
+  headless debugging, hardware gotchas, how to add a chip) ·
+  [cycle accuracy](docs/CYCLE_ACCURACY.md) · [all deep dives](docs/)
+- **The evidence:** [reference ladder](docs/REFERENCE_LADDER.md) ·
+  [Hatari divergences](docs/HATARI_DIVERGENCES.md) ·
+  [MAME divergences](docs/MAME_DIVERGENCES.md) ·
+  [case studies](docs/CASE_STUDIES.md) (games and demos investigated, with the recipe) ·
+  [reference software](docs/TEST_SOFTWARE.md)
+- **Taking part:** [report an issue](https://github.com/habib256/neost/issues) ·
+  [what is open](TODO.md) · [changelog](CHANGELOG.md)
 
-## Licence
+## Credits and licence
 
 **GNU GPL v3** (see [`LICENSE`](LICENSE)) — (c) 2026 VERHILLE Arnaud. Hardware behaviour
 is largely ported from [Hatari](https://www.hatari-emu.org/) (GPLv2+), to which NeoST
 owes a great deal; GPLv3 is compatible with that port.
 
-Bundled third-party components, with thanks:
+**No proprietary ROM is distributed.** The packages carry EmuTOS only, and the
+repository's history has been rewritten so that it never served an Atari TOS, a
+commercial game or a diagnostic cartridge either. Bring your own dumps of anything you
+own; NeoST needs none of them to run.
+
+The bundled demos — *The Cuddly Demos*, *No Cooper* and *Closure* — are demoscene
+productions, distributed by the scene's own long-standing practice.
+
+The STE BLiTTER tests in [`disks/etalons/cyprian/`](disks/etalons/cyprian/README.txt),
+with the photos of their screen on a real STE, are by **Cyprian**
+([exxosforum](https://www.exxosforum.co.uk/), "Blitter recreation project", 2019-2022),
+redistributed unmodified, with attribution, under the free licence he confirmed. They are
+part of the release test suite; they are not shipped in the packages.
+
+<details>
+<summary><b>Bundled third-party components</b>, with thanks</summary>
 
 | Component | Role | Licence |
 |-----------|------|---------|
@@ -417,19 +460,13 @@ Bundled third-party components, with thanks:
 | Falcon VIDEL parts adapted from [Hatari](https://www.hatari-emu.org/) `videl.c` (`src/core/Videl.cpp`) | Falcon030 video | GPLv2+ — © the Hatari developers |
 | DejaVu / Font Awesome | UI fonts | respective free licences |
 
-The bundled demos — *The Cuddly Demos*, *No Cooper* and *Closure* — are demoscene
-productions, distributed by the scene's own long-standing practice.
-
-**No proprietary ROM is distributed.** The packages carry EmuTOS only, and the
-repository's history has been rewritten so that it never served an Atari TOS, a
-commercial game or a diagnostic cartridge either. Bring your own dumps of anything you
-own; NeoST needs none of them to run.
-
 **libmt32emu and the LGPL.** It is linked *statically*, which LGPL 2.1 allows as long as
 the recipient can rebuild against a modified library. NeoST ships its complete source —
 this copy of Munt included, unmodified apart from its CMake file — under GPL 3, which
 satisfies that; § 3 of the LGPL also permits the switch to the GPL, settling
 compatibility. The Roland ROMs are **not** included: you provide them (`roms/mt32/`).
+
+</details>
 
 Every package carries the full text of these licences in its `licenses/` directory —
 `GPL-3.0.txt`, `GPL-2.0.txt` and [`THIRD-PARTY.txt`](packaging/licenses/THIRD-PARTY.txt),

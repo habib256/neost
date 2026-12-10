@@ -113,7 +113,7 @@ if [ "$DO_PGO" = "1" ]; then
 
     echo "[build_native_pi] PGO : parcours d'entraînement (quelques minutes)"
     "$ROOT/packaging/raspberry/pgo_train.sh" "$BUILD_DIR/neost-headless" "$ROOT"
-    for must in Cpu68k Bus Shifter Moira; do
+    for must in Cpu68k Bus Shifter Moira Dsp56001; do
         find "$PROFDIR" -name "*${must}*.gcda" | grep -q . \
             || { echo "ERREUR : aucun profil pour $must — l'entraînement n'a rien exécuté"; exit 1; }
     done

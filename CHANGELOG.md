@@ -73,6 +73,32 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-10 — Tests BLiTTER de Cyprian versionnés, photos comprises
+
+- **Licence** : Cyprian a confirmé que ses tests BLiTTER STE et les photos de son STE réel
+  sont sous licence libre, redistribution sans modification et avec attribution. Les trois
+  archives d'origine (`BLIT_TST.zip`, `BLiT_R1.zip`, `BLiT_H6a4h.zip`, octets inchangés)
+  entrent dans `disks/etalons/cyprian/`, avec leur `README.txt` (auteur, source, empreintes,
+  licence) ; attribution au README. Aucun paquet ne les embarque.
+- **Banc** : `run_cyprian_blitter.py` les lit dans ce dossier, sans téléchargement ; une
+  archive absente ou altérée y est un échec, plus un « non exécuté ». La CI, qui les sautait
+  faute d'archives, les exécute désormais. L'item du TODO qui attendait l'accord est clos.
+
+## 2026-12-10 — Interpréteur du DSP étudié, PGO entraîné sur le Falcon
+
+- **Constat** : le DSP coûte environ 57 cycles par instruction, sans calage ; le temps est
+  dans le nombre d'instructions de l'interpréteur. Trois pistes sur ses boucles d'attente
+  (`jclr #n,x:HSR,*`, 18,6 % des instructions) éliminées, gain nul ou négatif ; le cache
+  de la prochaine date de la matrice gardé (−0,8 % de cycles).
+- **Compilation guidée par profil** : le parcours d'entraînement des paquets Pi
+  (`pgo_train.sh`) n'avait aucune charge TT ni Falcon ; il compte désormais les bureaux TT
+  et Falcon et trois démos Falcon versionnées (18 charges publiques), et le profil du DSP
+  est exigé. Mesuré avec clang sur Apple Silicon, PGO + LTO : −26 % de cycles sur
+  Sonolumineszenz, −25 % sur Beams (hors entraînement), −22 à −28 % sur ST, STE, TT et
+  Falcon ; avec l'ancien parcours, −7 % et −2 %. Empreintes d'état identiques partout ;
+  tests BLiTTER de Cyprian exacts au pixel sur ce binaire.
+  [Détail](docs/PERFORMANCE.md#8-sonolumineszenz-dans-le-gui-dun-macbook-air-2026-12-10)
+
 ## 2026-12-10 — Rattrapage du DSP allégé, état inchangé
 
 - **Constat** : sur Sonolumineszenz, 32 millions de rattrapages du DSP pour 1 500 trames,

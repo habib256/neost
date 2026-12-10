@@ -23,6 +23,7 @@
 #    · une démo à effets de bordure / écritures freq-res (chemin Glue complet)
 #    · la haute résolution monochrome (chemin de rendu séparé)
 #    · le blitter et le son DMA du STE
+#    · le TT030 et le Falcon030 : 68030, VIDEL, DSP56001 et matrice sonore
 #
 #  Chaque famille a une charge PUBLIQUE (EmuTOS + disquettes suivies par git),
 #  donc présente en CI ; les TOS Atari et les jeux privés ne font qu'enrichir le
@@ -111,6 +112,32 @@ pub "auto-test Glue"               roms/etos256fr.img --glue-selftest    --frame
 pub "auto-test Spectrum512"        roms/etos256fr.img --spec512-selftest --frames 60
 pub "auto-test bus error"          roms/etos256fr.img --bus-selftest     --frames 60
 pub "auto-test MFP"                roms/etos256fr.img --mfp-selftest     --frames 60
+
+# --- 5b. TT030 et Falcon030 : 68030, PMMU, VIDEL, DSP56001, matrice sonore ---
+# Absents jusqu'au 2026-12-10 : le profil déclarait froids le 68030 et l'interpréteur
+# du DSP, que le Pi propose pourtant. Sur un Mac M1 (clang), PGO + LTO entraînés sur ces
+# charges : −27 % de cycles sur Sonolumineszenz, −25 % sur Beams, qui n'en fait pas
+# partie (docs/PERFORMANCE.md § 8). Démos : archives versionnées et libres de diffusion
+# (disks/etalons/falcon/README.txt), décompressées dans un dossier temporaire.
+pub "bureau TT030 (EmuTOS 512K)"   roms/etos512us.img --machine tt --frames 500
+pub "bureau Falcon030 (EmuTOS 512K)" roms/etos512us.img --machine falcon --mem 4m --frames 500
+FD="$(mktemp -d)"
+trap 'rm -f "$LOG"; rm -rf "$FD"' EXIT
+FAL=disks/etalons/falcon
+if command -v unzip >/dev/null 2>&1; then
+    for z in sono1_2 Lockup_v13 ELECTRIC; do
+        mkdir -p "$FD/$z" && unzip -q -o "$FAL/$z"*.[zZ][iI][pP] -d "$FD/$z"
+    done
+else
+    echo "  [pgo] unzip absent : les démos Falcon vont échouer"
+fi
+FALCON=(roms/etos512us.img --machine falcon --monitor rgb --no-disk --gemdos-ro)
+pub "Falcon : DSP + VIDEL (Sonolumineszenz)" "${FALCON[@]}" --mem 4m --gemdos "$FD/sono1_2/SONO1_2" \
+    --auto 'C:\SL1_2.PRG' --keys-at 2000 " " --key-hold 10 --frames 3500
+pub "Falcon : DSP + matrice (Lockup)" "${FALCON[@]}" --mem 14m --gemdos "$FD/Lockup_v13/Demo" \
+    --auto 'C:\DEMO.TOS' --frames 3000
+pub "Falcon : 3D 68030 (Electric Night)" "${FALCON[@]}" --mem 4m --gemdos "$FD/ELECTRIC/ELECTRIC.NGT" \
+    --auto 'C:\ELECTRIC.PRG' --frames 2500
 
 # --- 6. Optionnelles : TOS Atari et jeux privés -----------------------------
 T162=roms/tos162uk.img

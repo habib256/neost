@@ -42,7 +42,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -y --no-install-recommends \
     cmake g++ make binutils file ca-certificates libglfw3-dev libgl1-mesa-dev \
-    curl desktop-file-utils
+    curl desktop-file-utils unzip
 
 echo "[build_in_bookworm_pi] cible : -mcpu=$MCPU"
 echo 'int main(){}' | g++ -x c++ -mcpu="$MCPU" -o /dev/null - \
@@ -87,7 +87,7 @@ if [ "$DO_PGO" = "1" ]; then
     echo "[build_in_bookworm_pi] profils collectés : $NGCDA"
     # Les quatre fichiers qui portent la boucle chaude. S'ils manquent, le parcours
     # d'entraînement n'a rien exécuté d'utile et le PGO serait un placebo.
-    for must in Cpu68k Bus Shifter Moira; do
+    for must in Cpu68k Bus Shifter Moira Dsp56001; do
         find "$PROFDIR" -name "*${must}*.gcda" | grep -q . \
             || { echo "ERREUR : aucun profil pour $must — parcours d'entraînement muet"; exit 1; }
     done

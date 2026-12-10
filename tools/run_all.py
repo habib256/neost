@@ -93,8 +93,9 @@ FAST = [
       "overscan_top,trace_odd,scroll_8264,blitter_timer"]),
     # Les six tests BLiTTER de Cyprian (exxosforum t=79), dont quatre jugés sur les photos de son
     # STE réel : bloquants de release depuis la 0.7.5 (docs/RELEASE.md). EmuTOS 256 FR seul ici
-    # (~7 s) ; la passe TOS 1.62 UK est au palier full. Archives absentes du cache → 77, NON
-    # EXÉCUTÉE (rapatriement : run_cyprian_blitter.py --fetch).
+    # (~7 s) ; la passe TOS 1.62 UK est au palier full. Archives versionnées dans
+    # disks/etalons/cyprian/ (licence libre confirmée par Cyprian, 2026-12-10) : une archive
+    # absente ou altérée y est un échec, plus un « non exécuté ».
     ("Tests BLiTTER de Cyprian sur STE (photos d'un STE réel, EmuTOS 256 FR)",
      [sys.executable, str(TOOLS / "run_cyprian_blitter.py"), "--rom", "etos"]),
     # Intégrité des ANCRES de la doc (chantier A7). Instantané, aucune machine : la

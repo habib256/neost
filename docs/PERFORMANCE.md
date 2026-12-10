@@ -398,3 +398,58 @@ Empreintes d'état identiques sur les huit charges. Temps processeur du banc Son
 `runUntil` (une dizaine de cycles par instruction, l'état relu après chaque appel opaque) ;
 les dates des trois domaines de la matrice recalculées à chaque `Crossbar::runTo`, puis
 dans `notifyNext`.
+
+### Interpréteur du DSP et compilation guidée par profil (2026-12-10)
+
+**Mesure.** Les cycles du processus (`/usr/bin/time -l`, « cycles elapsed ») et non plus les
+instructions retirées : le rapport instructions / cycles du banc est d'environ 5, et un
+changement peut baisser l'un et monter l'autre. Bruit à charge 2 : 0,06 % sur trois passes.
+Référence du banc Sonolumineszenz (1 500 trames depuis la trame 11 000) : 32,01 G cycles.
+
+**Où part le temps** (profil `sample`, temps inclusif par trame) : `Dsp56001::runUntil`
+44 %, dont 38,6 % appelés par les lectures du 68030 sur le port hôte ; le 68030 lui-même
+environ 30 %. Dans le DSP, la boucle de `runUntil` et `dsp56k_execute_instruction` font
+près de la moitié, les gestionnaires (`dsp_calc_ea`, `dsp_pm_*`, `read_memory`,
+`dsp_write_reg`, CCR) l'autre. Environ 57 cycles par instruction DSP, sans calage
+notable : le coût est le nombre d'instructions de l'interpréteur.
+
+**Histogramme des instructions DSP** (compteurs provisoires, retirés) : `jclr #n,x:$FFE9,*`
+(attente sur HSR, boucle sur elle-même) 18,6 % ; `move` en mouvement parallèle 12,7 % et
+7,6 % ; une boucle `cmp`/`tcc` 6,9 % chacune. Le 68030 lit RXL 10 millions de fois et
+écrit 2 millions de fois sur 1 500 trames : un échange mot à mot, des attentes de
+quelques tours seulement.
+
+**Pistes éliminées** (état identique à chaque fois, gain nul ou négatif) :
+
+| Essai | Résultat |
+|---|---|
+| Détection des boucles d'attente conservée d'un appel à l'autre (compteur d'entrées extérieures du DSP) | +5,4 % d'instructions : 21 millions d'instantanés pour 3 millions de boucles confirmées, chacune servie une fois |
+| Saut ciblé de `jclr/jset #n,x:pp,*` sans instantané | 15,9 millions d'itérations évitées, −0,9 % de cycles seulement : une itération coûte peu, la comptabilité ajoutée à chaque instruction presque autant |
+| Prise d'instantané hors ligne (prologue de `runUntil` allégé) | −0,4 % d'instructions mais +0,3 à +0,6 % de cycles (agencement du code) |
+
+**Gardé** : cache de `Crossbar::nextEvent()` (le minimum des dates des trois domaines,
+invalidé par `reconfigure`, un créneau servi, une remise à zéro ou un chargement d'état) ;
+`runTo` ne cherche plus le domaine que si un créneau est échu. −0,8 % de cycles.
+
+**Compilation guidée par profil + LTO, clang de macOS** (Apple clang 17, `-fprofile-generate`,
+`llvm-profdata merge`, `-fprofile-use`, `CMAKE_INTERPROCEDURAL_OPTIMIZATION=ON`) :
+
+| Charge (cycles) | Release | LTO seul | PGO + LTO, ancien parcours | PGO + LTO, parcours complété |
+|---|---|---|---|---|
+| Sonolumineszenz, banc | 32,01 G | −6,1 % | −6,6 % | **−26,4 %** |
+| Beams, 4 500 trames (hors entraînement) | 65,85 G | — | −1,7 % | **−25,4 %** |
+| TT, TOS 3.06, 900 trames | 10,71 G | — | −5,8 % | −22,1 % |
+| Falcon, TOS 4.04, 900 trames | 7,58 G | — | −9,5 % | −27,9 % |
+| STE, TOS 1.62, 900 trames | 3,66 G | — | — | −24,7 % |
+| ST, TOS 1.04, 900 trames | 3,46 G | — | — | −22,9 % |
+
+Empreintes d'état identiques à l'octet sur toutes les charges. L'« ancien parcours » est
+`pgo_train.sh` avant ce jour, sans aucune charge TT ni Falcon : le profil des paquets Pi
+déclarait froids le 68030 et l'interpréteur du DSP, et n'apportait au Falcon guère plus
+que le LTO. Le parcours compte désormais le bureau TT, le bureau Falcon et trois démos
+Falcon versionnées (Sonolumineszenz jusqu'à la trame 3 500, Lockup, Electric Night),
+18 charges publiques en 50 s sur ce Mac ; `Dsp56001` rejoint les profils exigés.
+Mesures sur Apple Silicon avec clang : le gain sur Pi (GCC, Cortex-A72) n'est pas mesuré.
+
+**Reste** : seuls les paquets Pi sont construits avec PGO + LTO ; macOS, AppImage, Windows,
+web et Android sortent en `-O3` simple (`TODO.md`, « PGO + LTO pour les autres paquets »).
