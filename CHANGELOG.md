@@ -73,6 +73,15 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-10 — Sonolumineszenz au GUI : ralentissements mesurés
+
+- **Signalement** : rares ralentissements de la démo dans le GUI, sur le MacBook Air M1 de
+  l'auteur, un jour de forte charge hôte (charge 8 à 11).
+- **Mesure** (sous un build parallèle, charge ~5) : ×1,84 du temps réel au pire passage au
+  headless, médiane 8,1 ms par trame ; aucun trou du son en 15 000 trames au GUI. La démo
+  seule tient le temps réel ; le rattrapage du DSP56001 fait près de la moitié de
+  l'émulation. Aucun code modifié. [Recette et profil](docs/PERFORMANCE.md#8-sonolumineszenz-dans-le-gui-dun-macbook-air-2026-12-10)
+
 ## 2026-12-10 — Tests BLiTTER de Cyprian : six sur six au pixel, bloquants de release
 
 - **Défaut** : sur les tests de Cyprian (exxosforum t=79, 2019-2022), bandes du blitter et

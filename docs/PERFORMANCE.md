@@ -307,3 +307,46 @@ point d'Ir sur le TT et +0,3 sur le ST : le suivi des modifications coûte presq
 **Reste** : l'interpréteur du DSP (un tiers d'EPlay), la PMMU et les caches de Moira (code
 tiers, `TODO.md` § 9), `neostUpdateIpl` et `NeostMoira::dsack/read32` (adaptateur
 `Cpu68k.cpp`, chantier du comptage de cycles du 68030).
+
+## 8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)
+
+**Signalement.** L'auteur a vu de rares ralentissements de Sonolumineszenz 1.2 (Avena) dans
+le GUI, le 2026-12-09, sur le MacBook Air M1 8 Gio de développement (Falcon030 RGB,
+EmuTOS 512 Kio, 4 Mio). Ce jour-là, plusieurs agents, builds et Hatari tournaient en même
+temps (charge 8 à 11).
+
+**Recette.** Démo : `disks/etalons/falcon/sono1_2.zip` (empreinte dans
+`tools/run_falcon_demos.py`), décompressée dans un dossier temporaire.
+
+```sh
+# Émulation seule : une ligne de sonde par trame, vidée à chaque ligne (Observe.hpp),
+# horodatée à l'arrivée par un lecteur de stdout (perf_counter_ns).
+./build/neost-headless roms/etos512us.img --machine falcon --mem 4m --monitor rgb \
+    --no-disk --gemdos DIR/SONO1_2 --gemdos-ro --auto 'C:\SL1_2.PRG' \
+    --keys-at 2000 " " --key-hold 10 --frames 18000 --probe-every 1
+# GUI : neost.cfg isolé par XDG_CONFIG_HOME (machine=falcon, mem=4m, falcon_monitor=rgb,
+# gemdos=DIR/SONO1_2, rewind=0), chaque trou du son signalé en --verbose.
+XDG_CONFIG_HOME=CFG /usr/bin/time -l ./build/neost --verbose --auto 'C:\SL1_2.PRG' \
+    --scancode-at 2000 39 --run-frames 15000
+```
+
+**Mesures**, toutes faites pendant un build de POM2 en `make -j3` (charge 4,2 à 5,6) ; la
+passe de référence sur un Mac au repos n'a pas été faite :
+
+| Passe | Résultat |
+|---|---|
+| Headless, 18 000 trames, une trame sur 50 datée | ×2,57 du temps réel ; pire tranche de 50 trames ×1,84 (7 800-7 850) ; trames 11 000-15 000 vers ×1,9 |
+| Headless, 18 000 trames, chaque trame datée | médiane 8,1 ms, p99 12,5 ms, p99,9 19,9 ms pour 20 ms de budget ; une rafale de 173 ms (12 996-13 021) absente de la première passe : l'hôte, pas la démo |
+| GUI, 15 000 trames | aucun trou du son, 294,7 s murales, 48 % d'un cœur |
+
+**Profil** (`sample` du GUI, 6 s vers la trame 12 300) : émulation 66 % du fil principal,
+sommeil 24 %, présentation, événements et dessin environ 10 %. Dans l'émulation, près de
+la moitié revient au DSP56001, rattrapé par deux voies : le 68030 qui lit le port hôte
+(`btst #7,$ffffa201` → `Bus::rdDsp` → `Machine::syncDsp`) et la lecture DMA de la matrice
+(`Crossbar::slotDmaPlay` → `Dsp56001::runUntil`).
+
+**Lecture.** La démo seule tient le temps réel avec une marge d'environ ×2 au pire passage,
+build parallèle compris : les ralentissements demandent une charge hôte plus forte (non
+reproduite). La piste d'optimisation est le coût du rattrapage du DSP. Reste : la passe de
+référence au repos et une passe sous la charge du jour du signalement (`TODO.md`, « TT030 et
+Falcon030 hors du bureau : essais réels »).
