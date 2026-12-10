@@ -1,0 +1,228 @@
+===== 312538 itaboy 2017-03-01T20:05:21+00:00
+Thanks a lot!!
+===== 312823 Cyprian 2017-03-03T23:55:59+00:00
+thanks Steven,
+Steven Seagal wrote:- Blitter:
+
+In blit mode, the blitter can interrupt an operation between read and write.
+
+The CPU can surrender bus control during an instruction.
+
+Steem emulates this, but it's not 100% accurate.
+
+this part is most interested for me. I have some CPU/Blitter interaction tests for HOG and BLIT mode. I'm curious results
+===== 313025 Steven Seagal 2017-03-05T17:22:29+00:00
+The "CPU can surrender bus control during an instruction" part seems to depend on instruction/addressing mode, which Steem doesn't test. But I'm not sure, it needs better test programs.
+===== 313060 Cyprian 2017-03-05T23:12:59+00:00
+I did a first test it is almost ok.  That test run blitting and MULU instruction in parallel (marked red), and it looks ok. Steem shows two more black stripes than real hardware. PRG and screenshot from real hardware you can find there:
+
+
+This is the first emulator which is able to emulate CPU/BLiTTER interaction. Congrats!
+===== 313153 Steven Seagal 2017-03-06T20:04:38+00:00
+Thx, I didn't know this test, it could help.
+
+EDIT
+
+Found the reason for the black lines, it's because the blitter starts when timing is computed, but before the action (here changing palette 0) is completed. It's a logical error.
+
+On a test build I could correct it, but to make it general is more involved, yet necessary...
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 313181 Cyprian 2017-03-06T23:16:38+00:00
+another tests for BLIT mode. The BLiTTER copies black color to the Shifter color register 0, also the CPU changes the Shifter color register 0 every 8 cycles (white/gray).
+
+As you can see below, on the STE every BLiTTER pass starts every 130 bus cycles (black lines starts exactly at the left edge of white/grey stripes), in Steem it is 135 bus cycles (starts at the left edge and in the middle of white/gray stripes)
+BLiT_H6a.JPG
+
+I have a few other tests, one of them shows that the CPU can easily delay the BLiTTER in BLIT mode - that doesn't work in Steem
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 313279 Steven Seagal 2017-03-07T21:19:29+00:00
+Cyprian wrote:I have a few other tests, one of them shows that the CPU can easily delay the BLiTTER in HOG mode - that doesn't work in Steem
+
+Yes, please post them too, I write some tests, but they tend to be rather basic and buggy
+===== 313292 Cyprian 2017-03-07T23:25:29+00:00
+How it works: in a BLIT mode the BLiTTER counts every memory access used by the CPU. And after 64th it takes the control over the bus if I remember correctly for 65 bus cycles (1 cycle for bus mastering, 63  for data operations and 1  for bus mastering), later it releases the bus and again counts every memory access used by the CPU, after 64th it takes the control... and so on
+
+
+Following code uses exactly 64 bus cycles, and it delays the BLiTTER pass by about 8.5 raster lines (about 4456 CPU cycles):
+Code: Select all	move.w d6,(a3)				; red to $FFFF8240		8 CPU cycles / 2 bus cycles
+	move.w d3,(a3)				; white to $FFFF8240		8 CPU cycles / 2 bus cycles
+	REPT 30
+			move.l	D6,D7				4 CPU cycles / 1 bus cycle
+			divs.w	D5,D7				144 CPU cycles / 1 bus cycle
+	ENDR
+
+
+BLIT (black lines) mode delayed by DIVS.w:
+BLiT_H6a4c.png
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 313365 Steven Seagal 2017-03-08T19:42:30+00:00
+Thx, I'll look at it. 
+
+But I guess you mean BLIT mode (hog bit=0)?
+===== 313370 Cyprian 2017-03-08T21:24:15+00:00
+yep, BLIT mode
+===== 313393 Steven Seagal 2017-03-09T10:51:56+00:00
+Cyprian wrote:
+BLiT_H6a4c.png
+
+Normally the first issue (black stripes) is fixed in the current dev build.
+
+( Re: Steem SSE beta )
+
+About this picture (that doesn't appear...), it this a screenshot of Hatari, Steem? Is it supposed to be correct or wrong?
+===== 313395 Cyprian 2017-03-09T11:19:55+00:00
+this is from a real hardware - 1040 STE (as previous screenshots posted here)
+===== 313416 Steven Seagal 2017-03-09T18:26:26+00:00
+Alright, I asked because it's a clean png without bending.
+===== 313806 Steven Seagal 2017-03-14T20:50:36+00:00
+Using your explanation (counting bus accesses, not cycles, how strange!) and bus arbitration inside instructions...
+BLiT_H6a_Steem.png
+Blitter starts before prefetch in instruction MOVE.
+BLiT_H6a4c_Steem.png
+Blitter restarts during DIV, parallel execution.
+
+
+For the emulator, that means checking the blitter more often. It's a lot of work for a feature that is used only in test programs.  All programs restart the blitter at once. But I noticed TOS 1.62 doesn't block the blitter during interrupts, so the blitter will restart on its own. Had a lot of crashes because of that.
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 313808 Cyprian 2017-03-14T21:00:42+00:00
+agrhh!!! thats awesome!!!
+
+this is The First ST emulator with the CPU/BLiTTER interaction emulation!
+
+congrats and thanks!!!
+
+
+now waiting for DevBuilds
+===== 313811 Steven Seagal 2017-03-14T21:10:30+00:00
+Your test programs help a lot, that's what I needed to improve this aspect of emulation. If you have others, please upload them.
+===== 315344 Foebane 2017-04-02T15:09:48+00:00
+Only just today discovered that Steem SSE has been updated! Better audio, yaaay!
+
+
+Steven, what do you know about the 2715x1527 50hz imposed on my Fullscreen resolution settings? Is that a Steem alteration or is it just my Nvidia card trying to make things look better? It just seems like overkill on a machine whose maximum resolution was nowhere near 1080p, that's all.
+
+
+(By imposed, I mean I ran 3.9.1 with an older configuration file for 3.9.0 with Fullscreen resolution set to 1920x1080 50hz, and it "upgraded" it, I suppose)
+===== 315734 Steven Seagal 2017-04-07T09:25:05+00:00
+Depending on the build, Steem gives the choice between a few small resolutions (DirectDraw) or all available ones (Direct3D).
+
+It's not overkill, it uses your full screen just like Windows does.
+===== 315736 Steven Seagal 2017-04-07T09:31:39+00:00
+http://ataristeven.exxoshost.co.uk/Stee ... g_soon.htm
+
+
+"Back for Justice and Emulation"
+
+Sampling Rates
+
+
+
+You're not dreaming, Steem now manages more sampling rates, up to 384Khz!   
+
+
+If your soundcard isn't able to deliver such high rates, Steem will settle for the maximum available.   
+
+
+This improvement was ridiculously easy to do. I'm surprised it wasn't requested before.   
+
+
+It makes a difference in some cases where the emulated PSG vibrates faster than 22Khz. It does happen, as the max frequency is 125Khz! It can cause horrible aliasing. 
+
+
+Case in point: the introduction sample of Star Trek + sick bay sound.
+
+
+
+'How does it sound Dr McCoy?'   
+
+'Sounds like 96Khz.' 
+
+
+
+
+At 44.1Khz, the aliasing noise is just horrible.
+
+At higher rates, it gets more bearable (don't claim it's accurate).
+
+
+EDIT: insert lame joke
+===== 315737 Steven Seagal 2017-04-07T09:38:08+00:00
+Alternative YM2149 emulation
+
+
+
+
+Not many bragging rights on this one, this was lifted from MAME, but hacking emulations together has always been a lot of fun. Steem SSE already borrowed code for the IKBD emulation (6301), for disk drive emulation (WD1772), for some video tricks (GLUE), etc.
+
+
+If option 'C2' (Chipset 2) is checked, an alternative, lower level YM2149 emulation based on MAME is used. Lower level in the sense that it explicitly uses chip cycles and internal counters.
+
+
+C2 also modifies MFP emulation, but it has effect on only a few cases. 
+
+
+I did it that way because frankly, Steem's PSG emulation is hard to understand and modify. Therefore, improvements are more like hacks (eg quantize). But it is very good: some cases will sound worse with the new emulation, especially if you don't hike the sampling rate. 
+
+
+EDIT: reflects changes in options
+===== 315753 FedePede04 2017-04-07T15:39:30+00:00
+you can add oversampling if the sound card can't reach high enough frequency, 44100 x 8 oversampling should be as good.
+===== 315754 FedePede04 2017-04-07T15:44:24+00:00
+one more thing the delay between changing the pulse (from up to down / down to up). 
+
+the delay is not a count down delay, the delay is counting up. (very important)
+===== 315769 Steven Seagal 2017-04-07T18:21:12+00:00
+FedePede04 wrote:you can add oversampling if the sound card can't reach high enough frequency, 44100 x 8 oversampling should be as good.
+
+The advantage of higher SR is that it was very easy to add in Steem. 
+FedePede04 wrote:one more thing the delay between changing the pulse (from up to down / down to up). 
+
+the delay is not a count down delay, the delay is counting up. (very important)
+
+Yes, the MAME code does precisely that:
+Code: Select all      m_count[abc]++;
+      if(m_count[abc]>=TONE_PERIOD(abc)) 
+      {
+        m_output[abc] ^= 1;
+        m_count[abc]=0;
+      }
+
+
+Notice >=, which also explains why 0==1.
+===== 315775 FedePede04 2017-04-07T19:58:54+00:00
+it was also easy for me to do 8x oversampling, you make the program run same speed as if you had a higher sampling speed, instead of inc the buffer, you add the data together on the same place for the number of times you oversample and div in the end. but i am sure that you know all this.
+
+
+i look forward to try it, i had some errors with the old way, got some clicking on the sound when i was using a timer.
+
+
+btw i am glad to see you are working on the YM emulations. could i get you to send me the latest beta, so i can test if it fix my problem, i think it should do that.
+===== 315816 Steven Seagal 2017-04-08T06:14:20+00:00
+I tried averaging the ST samples, but it sounded terrible. 
+
+Granted, it was just a little test.
+
+
+The latest beta is not hard to find.
+
+Please follow this link:  http://sourceforge.net/projects/steemss ... DevBuilds/
+
+Remember: for the alternative YM emu, options 'C2' and 'Sampled YM2149' are required.
+
+You may change it live for comparison.

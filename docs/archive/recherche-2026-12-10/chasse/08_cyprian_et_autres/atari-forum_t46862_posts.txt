@@ -1,0 +1,104 @@
+===== 506829 Darren Birks 2026-12-06T18:34:35+00:00
+Been poking at the BLiTTER for a project I am working on and found something odd. 
+
+
+The BLiTTER's busy line goes into the MFP on GPIP3 (bit 3 of $FFFFFA01). 
+
+
+On both my STEs it's low when idle and goes high while a blit runs, like the docs say. 
+
+A friend's STE does the exact opposite: high when idle, low while busy.
+
+
+From what I've been told, it's the later STEs where Atari merged the BLiTTER and MCU into one chip, and they got the line inverted. So if you use the GPIP3 interrupt, it fires at the start of the blit and not the end. Hardly anything uses it, which is probably why it's gone unnoticed all these years.
+
+
+I'd like to get an idea of how many machines have it, so I've knocked up a little test, BLITBUG.PRG. Just run it from the desktop. It checks the line before, during and after a blit, then tells you if it's normal or bugged, and you press a key to exit.
+
+
+If you've got an STE or Mega STE could you give it a go and post what it says?
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 506841 neanderthal 2026-12-06T20:11:18+00:00
+Funky, haven't heard of that one before. Then again never coded for the blitter so. Have to check some day since have both versions of STE. Ohh, my GSTMCU built in blitter version is hooked to a mono screen. Maybe test dont care?
+===== 506846 Darren Birks 2026-12-06T21:05:25+00:00
+Test should work ok in mono - not tested but it should be independent.
+===== 506875 tteclado 2026-12-07T08:26:58+00:00
+According to your diagnostic program, I have an STe with a bugged BLiTTER. Should I consider replacing my STe?
+===== 506876 alexh 2026-12-07T08:32:40+00:00
+Darren Birks wrote: Sun Dec 06, 2026 6:34 pm
+From what I've been told, it's the later STEs where Atari merged the BLiTTER and MCU into one chip, and they got the line inverted. So if you use the GPIP3 interrupt, it fires at the start of the blit and not the end. Hardly anything uses it, which is probably why it's gone unnoticed all these years.
+
+Interesting find. It must be extremely underused to never have been documented before?
+
+
+I can try on my MegaSTe on Thursday.
+===== 506878 DaveHarrison 2026-12-07T08:42:54+00:00
+It was my STE that Darren discovered this issue with the blitter. The chip in mine is the C302183-001 just for anyone wanting to know.
+===== 506883 Cyprian 2026-12-07T08:55:31+00:00
+Interesting finding.
+
+Btw, MFP has a special register that allows you to specify when an interrupt should be triggered - upon transition from one-to-zero or zero-to-one:
+Code: Select all$FFFA03|byte |Active Edge Register
+===== 506891 Darren Birks 2026-12-07T11:10:21+00:00
+Yes but to use that the program/developer would first need to know this was an issue in the first place.
+
+
+I doubt many programs use this or it would be known.
+===== 506892 Cyprian 2026-12-07T11:20:48+00:00
+ok, but it would also be useful to know what value is in FFFA03 and which the TOS was checked.
+===== 506893 Darren Birks 2026-12-07T11:32:52+00:00
+I’d be interested is people who get normal too to see the ratio. Also on falcon I’d love to know if that blitter is affected. Quite possibly if it’s based on the latest Ste one.
+
+
+This looks to be a hardware issue so TOS versions would be irrelevant.
+===== 506896 Cyprian 2026-12-07T11:53:23+00:00
+Darren Birks wrote: Mon Dec 07, 2026 11:32 am
+Also on falcon I’d love to know if that blitter is affected.
+Falcon is not affected because the BLiTTER interrupt is not connected and GPIP3 is taken by the DSP56k interrupt.
+
+Darren Birks wrote: Mon Dec 07, 2026 11:32 amThis looks to be a hardware issue so TOS versions would be irrelevant.
+
+the TOS sets the MFP Active Edge Register FFFA03 , so I wonder whether this is due to a hardware difference or just a differet TOS FFFA03 setup.
+===== 506916 alexh 2026-12-07T15:25:29+00:00
+Could it be the affected STe had TOS1.04 instead of TOS1.62 or later?
+
+
+I know some users did that for better STe compatibility with games.
+===== 506923 czietz 2026-12-07T16:47:15+00:00
+I tested on my MegaSTE which has the combined GSTMCU/Blitter IC C302183-001. And indeed the test program shows the blitter interrupt line to be inverted.
+===== 506931 1st1 2026-12-07T17:43:26+00:00
+Interesting, I think I discussed that in about 1995 when a friend and I worked on a little tool using the Blitter and we observed the different behaviour on differend (Mega) ST / STE (no Falcon on hand on that time) and the final conclusion was to not use this signal as a sign of blitter job complete. The effect was that our tool did wait endless for the blitter to complete on some machines, so this was not useable. But I also don't remember anymore how we did instead. We tried to find more opinions in the scene but it was too weird. What we did not at that time was systematic testing and note down which tested machine used to have which blitter version, that was not of interest, what counted was that we could not use this method as a reliable algorythm.
+===== 507017 neanderthal 2026-12-08T21:13:15+00:00
+Yup. my STE with known built in Blitter in GSTMCU gets the inverse, I actually used the empty blitter socket connectors for my IDE prototype on that one. Pity they did not keep the mobo version for long. Brilliant place to get almost full CPU bus access to build stuff on.
+
+
+Whereas my walltari STE with external blitter get the non inverted one when run your test program.
+
+
+---
+
+Wonder if any errata was ever written about this at Atari?
+
+And would be interesting to know if any programs actually assume the non inverted version for blitter done/ready checking. Tho might explain some odd behaving demos of old maybe?
+===== 507018 neanderthal 2026-12-08T21:21:34+00:00
+tteclado wrote: Mon Dec 07, 2026 8:26 am
+According to your diagnostic program, I have an STe with a bugged BLiTTER. Should I consider replacing my STe?
+
+
+It is actually not a 'blitter bug' as such, it only means that you have a later STE with the blitter built into another chip. There might be some few programs that actually use it for checking if blitter is ready, but none come to mind as I have ever noticed. See 1st1 comment about implementation.
+===== 507020 neanderthal 2026-12-08T21:53:54+00:00
+And while on subject of blitters, if you have an external one and the 5V power begins to drop a bit too much. The blitter bus sync seems to begin to miss with (if using for graphics) visible artifacts. By the looks of it on my walltari the first thing to bug out with lowered or bad power. Took a while to figure that one out. ~4.2V on my setup, it has tunable 5V and the trimmer had gone off.
+
+
+So to check a STE with external blitter, run for example FASTBOBS.PRG that does a load of blitter copied balls and watch so you do not get any artifacts on screen. Even the DMA sound can get occasional glitch sample actually with low power I noticed. A neat way to check your machine without opening it up.
+===== 507028 mikro 2026-12-08T23:29:48+00:00
+Cyprian wrote: Mon Dec 07, 2026 11:53 am
+Darren Birks wrote: Mon Dec 07, 2026 11:32 am
+Also on falcon I’d love to know if that blitter is affected.
+Falcon is not affected because the BLiTTER interrupt is not connected and GPIP3 is taken by the DSP56k interrupt.
+
+Indeed: STE vs. Falcon Blitter incompatibility. In 2018 I was wondering how it is possible that nobody had noticed it, too. Perhaps even in Atari they had concluded that nobody would miss that interrupt.

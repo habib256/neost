@@ -1,0 +1,211 @@
+===== 96110 C-Rem 2007-07-25T20:57:17+00:00
+PLEAZE DONT LET US LIKE THIS !! STEEM NEEDS FEW THINGS TO BE PERFECT !!
+
+
+PLEAZZZZZZZZ STEEM GOD AUTHORS .. MODIFY THE LASTS FEW BUGS IN THE BLITTER .. SHIFTER .. ETC 
+
+
+
+
+At least i've tried  
+
+
+Everybody :  let a message here to let'em know we need steem to be improved at least a last time .. (tobe u can write the things u need   )
+
+
+thx a lot
+===== 96111 tobe 2007-07-25T21:08:09+00:00
++1
+
+
+Actually there's a really annoying bug in the blitter emulation: the smudge mode isn't emulated at all 
+
+
+I found another bug related to the handling of the internal 32 bits register used for shifting.
+
+
+Some shifter timings need to be fixed:
+http://atari.freemind-tobe.com/BEER.PRG
+
+In this intro, the background rasters are shifted on Steem (require TOS 1.06, doesn't work with TOS 1.62 due to shifter revision specific hack).
+
+
+That's all for me 
+
+
+I can understand why Steem isn't updated. I have some spare time and I think I can fix these bugs by myself and I will accept any conditions from the original authors if they let me fix theses bugs. I've spent 8 years coding video games so complex and dirty code isn't a problem for me 
+
+
+Please !!!
+LINKS: ['http://atari.freemind-tobe.com/BEER.PRG'] PERMNOTE: 0
+===== 96112 Nyh 2007-07-25T21:13:30+00:00
++1
+
+
+The timing of move ...,-(an) is not correct. It is first prefetch and then the write and not the other way around.
+
+
+Hans Wessels
+===== 96113 RetroGamerUK 2007-07-25T21:52:39+00:00
+I wonder if the Steem authors still login here, they have not posted anything for just over a year..
+
+Well, I hope they do return and find the time to further improve Steem, so come back all is forgiven and so on
+===== 96117 caffeinekid 2007-07-25T22:45:21+00:00
+Would be nice if it went open source even if the original authors are too busy or have lost interest. I'm sure the other talented coders here could squash those bugs in no time at all.
+===== 96118 telengard 2007-07-25T22:57:53+00:00
+caffeinekid wrote:Would be nice if it went open source even if the original authors are too busy or have lost interest. I'm sure the other talented coders here could squash those bugs in no time at all.
+
+Yeah I'm surprised they haven't done this.  This is one of the few emulators I can think of that is closed source.   They must have a good reason for this.
+
+
+~telengard
+===== 96122 Marcer 2007-07-26T06:52:33+00:00
+I also have some stuff which actually Crash in Steem, like some of my old GFA demos.. 
+
+
+Then a small update of the YM/DMA(STE sound) handeling could be nice too!
+
+
+// Marcer
+===== 96123 ggn 2007-07-26T10:15:41+00:00
+telengard wrote:caffeinekid wrote:Would be nice if it went open source even if the original authors are too busy or have lost interest. I'm sure the other talented coders here could squash those bugs in no time at all.
+
+Yeah I'm surprised they haven't done this.  This is one of the few emulators I can think of that is closed source.   They must have a good reason for this.
+
+
+~telengard
+
+How about "to prevent of several corporate whores (or arseholes in general) from taking the source, building a custom version and selling it"? Of course UAE is open sourced, but who cares about Amiga?
+===== 96129 herrv 2007-07-26T11:27:15+00:00
+full of humour le ggn
+===== 96137 NiceGuyUK 2007-07-26T14:14:59+00:00
+ggn wrote:How about "to prevent of several corporate whores (or arseholes in general) from taking the source, building a custom version and selling it"? Of course UAE is open sourced, but who cares about Amiga? 
+
+Open source it under the right license (GPL springs to mind), and any changes to make a "custom version" would legally have to be made open source as well.  If they're worth keeping, we'd just fold them back into the main source tree and everyone gets them for free anyway.  If they don't, they're in breach of the license and they're stopped from distributing their proprietary software
+===== 96138 tobe 2007-07-26T15:04:34+00:00
+Ok ok ok ok ok, but the topic is about Steem and the last few bugs to fix to have a *perfect* STE emulator, so I think we can get ride of the usual boring discussions about opensource and bla bla bla
+===== 96139 Cyprian 2007-07-26T15:05:13+00:00
+tobe wrote:Actually there's a really annoying bug in the blitter emulation: the smudge mode isn't emulated at all 
+I requested this bug two years ago  
+Blitter's halftone
+Nyh wrote:The timing of move ...,-(an) is not correct. It is first prefetch and then the write and not the other way around.
+
+I found the other prefetch issue. On real STE, in some cases blitter and CPU can work in parallel,  Steem can't emulate this feature.
+===== 96141 tobe 2007-07-26T15:11:15+00:00
+I found the other prefetch issue. On real STE, in some cases blitter and CPU can work in parallel, Steem can't emulate this feature. It should work until the 68k tries to access the bus, well actually i'm coding like this but I don't know if it works
+===== 96146 ggn 2007-07-26T19:08:01+00:00
+NiceGuyUK wrote:ggn wrote:How about "to prevent of several corporate whores (or arseholes in general) from taking the source, building a custom version and selling it"? Of course UAE is open sourced, but who cares about Amiga? 
+
+Open source it under the right license (GPL springs to mind), and any changes to make a "custom version" would legally have to be made open source as well.  If they're worth keeping, we'd just fold them back into the main source tree and everyone gets them for free anyway.  If they don't, they're in breach of the license and they're stopped from distributing their proprietary software
+
+Take a look here (hall of shame). If they can get away with using the high-profile LAME encoder in a commercial project without even mentioning it, so others can potentially use the more unknown STEEM, if it gets open sourced. Anyway....
+===== 96149 caffeinekid 2007-07-26T20:56:49+00:00
+Anyone who bought a commercial ST emulator built from an opensource freeware one would deserve all they got.
+===== 96152 Cyrano Jones 2007-07-26T23:10:46+00:00
++1
+
+
+Hard disk access with timer C disabled or changed should not work.
+
+
+Probably correct with pasti hard disks, not checked yet.
+===== 96157 Cyprian 2007-07-27T06:29:53+00:00
+tobe wrote:I found the other prefetch issue. On real STE, in some cases blitter and CPU can work in parallel, Steem can't emulate this feature. It should work until the 68k tries to access the bus, well actually i'm coding like this but I don't know if it works 
+
+what exactly are you trying? I'm asking because I did some tests and I able to run one cpu instruction (e.g DIV/MUL ) and do blitting in parallel
+===== 96164 tobe 2007-07-27T11:05:19+00:00
+Cyprian_K wrote:tobe wrote:I found the other prefetch issue. On real STE, in some cases blitter and CPU can work in parallel, Steem can't emulate this feature. It should work until the 68k tries to access the bus, well actually i'm coding like this but I don't know if it works 
+
+what exactly are you trying? I'm asking because I did some tests and I able to run one cpu instruction (e.g DIV/MUL ) and do blitting in parallel 
+Instructions in the prefetch will be executed before the blitter is started. The question is to know if the blitter will start while the instruction is executed, if that instruction doesn't access the bus.
+
+Can you describe your test? It looks *very* interresting to me
+===== 96197 Cyprian 2007-07-28T02:10:04+00:00
+tobe wrote:Instructions in the prefetch will be executed before the blitter is started. The question is to know if the blitter will start while the instruction is executed, if that instruction doesn't access the bus.
+
+Can you describe your test? It looks *very* interresting to me 
+
+ok 
+
+If you look on attached screenshot, you can see many blue/black coloured lines.
+
+First rounded blue colored linie represents following code:
+Code: Select allmove.b	d1,(a0)			; start blitter
+mulu.w	d6,d0			;
+In this case MULU has been done after blitting
+
+
+Second represents:
+Code: Select allasl	(a0)		; prefetch mulu ; start blitter
+mulu.w	d6,d0	; do mulu during blitting
+
+Third represents:
+Code: Select alladd.w 	d3,(a0)	; prefetch mulu ; start blitter
+mulu.w	d6,d0	; do mulu during blitting
+
+In second and third example, MULU has been prefetched and done during blitting.
+
+
+I've attached my program, feel free to debug it 
+
+
+One important thing, this program works properly the only on real STE!
+
+Neither Steem nor Saint nor Hatari can emulate those CPU/Blitter combiantion.
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 96198 ijor 2007-07-28T02:34:29+00:00
+Cyprian_K wrote:tobe wrote:Instructions in the prefetch will be executed before the blitter is started.
+...
+
+In second and third example, MULU has been prefetched and done during blitting.
+
+That's not exact. MULU has been already prefetched in all the 3 cases. What is stopping the CPU is the prefetch of the next (to MULU) instruction, which is prefetched before starting MULU execution.
+===== 96213 tobe 2007-07-28T14:48:55+00:00
+Thanks A LOT 
+
+I just saved 32 scanlines of cpu time by re-scheduling instructions in my code 
+ijor wrote:That's not exact. MULU has been already prefetched in all the 3 cases. What is stopping the CPU is the prefetch of the next (to MULU) instruction, which is prefetched before starting MULU execution.
+What can prevent the the mul instruction to be executed while the blitter is running ? The next instruction is too long ? or it use an addressing mode that access the bus ?
+===== 96215 Cyprian 2007-07-28T16:18:48+00:00
+ijor wrote:That's not exact. MULU has been already prefetched in all the 3 cases. What is stopping the CPU is the prefetch of the next (to MULU) instruction, which is prefetched before starting MULU execution.
+ok, I got it.
+
+Well, can you see possibility to run more than one instruction during blitter activity?
+
+tobe thats great. 
+
+We'll waiting for your new production, then.
+===== 96217 ijor 2007-07-28T17:38:14+00:00
+tobe wrote:What can prevent the the mul instruction to be executed while the blitter is running ? The next instruction is too long ? or it use an addressing mode that access the bus ?
+
+The next instruction is not relevant, neither MULU is. What makes the difference is the order of bus cycles in the previous instruction (the one that starts the Blitter).
+
+
+Once Blitter takes control of the bus, the CPU keeps running until it needs to perform a bus cycle. The key is to start Blitter with an instruction that performs the write as the last bus cycle. Otherwise that instruction (and not MULU) is being stopped.
+
+
+See my article linked below for a more detailed elaboration and a table of which instructions you can use:
+
+http://pasti.fxatari.com/68kdocs/68kPrefetch.html
+===== 96218 ijor 2007-07-28T17:48:49+00:00
+Cyprian_K wrote:Well, can you see possibility to run more than one instruction during blitter activity?
+
+No, because any instruction performs at least one bus cycle. So you have a single instruction that can partially overlap with Blitter. That instruction won't even end executing until Blitter gives back the bus.
+
+
+Technically you can say that two CPU instructions execute partially concurrently with Blitter. Part of the instruction that starts Blitter, and (depending on the case) the start of the next one.
+===== 96272 Cyprian 2007-07-29T21:16:45+00:00
+ijor thanks for your explanation.
+
+
+I found two other bugs:
+
+- In NonHOG mode Steems blitter blocks cpu for 64 main clock cycles (8MHz),
+
+but in real STE blitter takes 64bus cycles (2MHz).
+
+- Second concern SKEW/FXSR flags. But I need to recheck this case.

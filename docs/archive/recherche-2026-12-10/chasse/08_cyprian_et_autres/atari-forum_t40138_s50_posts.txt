@@ -1,0 +1,35 @@
+===== 466880 DarkLord 2024-07-22T06:21:23+00:00
+Results: 003F with my Mega STe and I can run the Grotesque demo just fine.
+===== 466882 alanh 2024-07-22T06:59:03+00:00
+czietz wrote: Mon Jul 22, 2024 5:47 am
+alanh wrote: Sun Jul 21, 2024 8:41 pm
+Would be good to know if the TwiSTer with a MM9092V runs this demo too.
+
+
+I swapped the Blitter. I can confirm in my STE with TwiSTEr, the Grotesque demo runs with a "MM9092V" (National Semiconductor) Blitter, without crashing.
+
+
+Thanks for testing Christian. I need to go figure out why this particular blitter has some differences then.
+===== 466885 stormy 2024-07-22T07:29:59+00:00
+alanh wrote: Mon Jul 22, 2024 6:59 am
+czietz wrote: Mon Jul 22, 2024 5:47 am
+alanh wrote: Sun Jul 21, 2024 8:41 pm
+Would be good to know if the TwiSTer with a MM9092V runs this demo too.
+
+
+I swapped the Blitter. I can confirm in my STE with TwiSTEr, the Grotesque demo runs with a "MM9092V" (National Semiconductor) Blitter, without crashing.
+
+
+Thanks for testing Christian. I need to go figure out why this particular blitter has some differences then.
+
+
+Can you be sure it's purely down to blitter chip? It's been shown that with some STe's there can be an issue where the 16mhz (I think) clock in/out of the shifter can become out of sync, causing all types of problems, including blitter malfunctions in demos (I've witnessed this myself) see this link
+===== 466887 alanh 2024-07-22T07:39:39+00:00
+Given I don't change any clocks related to the shifter. I don't think so.
+
+
+The only change in the machine is the blitter IC.
+===== 466929 alanh 2024-07-22T21:24:10+00:00
+Just to update, it has nothing to do with this blitter test after all, and the MonSTerbo is working with this blitter IC now. I won't elaborate more here, but just wanted to let folks know it's nothing to do with the blitter test.
+===== 466943 frank.lukas 2024-07-23T14:39:26+00:00
+... nice

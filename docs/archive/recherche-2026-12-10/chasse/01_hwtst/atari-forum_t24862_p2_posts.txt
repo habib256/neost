@@ -1,0 +1,65 @@
+===== 240450 bullis1 2013-11-05T19:26:08+00:00
+AtariZoll wrote:May be that SW he uses sets not correctly the cache ?
+I use TOS's own control panel.
+
+
+I noticed your thread for your new speed test prg. I won't have time for tests today but I will help soon. The high-colour pics in your adaptations rarely display properly for me (fault of the routines, not yours).
+===== 240462 AtariZoll 2013-11-05T21:29:53+00:00
+bullis1 wrote:
+I noticed your thread for your new speed test prg. I won't have time for tests today but I will help soon. The high-colour pics in your adaptations rarely display properly for me (fault of the routines, not yours).
+
+Actually, it is my fault - I coded displaying routines for HST files. + did some little different PCS timing, what may look not 100% OK in emulators, but is fine on real HW - good for overscan.  What I did not is SW for converting regular picture formats into STE high-color format.
+
+Problems may appear with NTSC machines + monitors not capable to show 50Hz refresh rate . All it is because used vertical overscan, but it is very good for cover scans, which are mostly narrow format. Another problem is that CPU runs on NTSC machines little faster, so need correction of one delay timing.
+
+Please try new adapt.: game Beam - there is some speed check before displaying.
+===== 287234 troed 2016-01-15T17:14:35+00:00
+Thread revival. I've just released a new demo (Closure/SYNC) and for the development of that demo I made sure to acquire not only regular 8.02MHz PAL STFM and STE but also a 8.01MHz Mega ST4 (took me a while .. ).
+
+
+However, I didn't manage to get any 8.05MHz machines in time for the demo release, and I _suspect_ that the demo fails partly or completely on them. So, for my own curiosity I'd like to be able to test this.
+
+
+Am I right in assuming that the simplest way is to mount the crystal from an NTSC machine in my otherwise PAL STE (I'm only using RGB output) with a switch - rather than purchasing a completely new machine? 
+
+
+(I'm guessing I would need to mount the switch internally and with extremely short wires though)
+
+
+Thoughts?
+
+
+/Troed
+===== 287235 exxos 2016-01-15T17:19:41+00:00
+If the only difference is the crystal , then I would either socket the crystal to simply swap them, or build a little board with a jumper link on it to change between 2 crystals.
+===== 287237 troed 2016-01-15T18:20:59+00:00
+Sounds like a plan.
+
+
+BEST has them all: http://www.best-electronics-ca.com/custom-i.htm
+===== 287238 exxos 2016-01-15T18:29:33+00:00
+troed wrote:Sounds like a plan.
+
+
+BEST has them all: http://www.best-electronics-ca.com/custom-i.htm
+
+Yikes $10!
+===== 287242 exxos 2016-01-15T18:58:24+00:00
+Just thought, what machine is taking the 8mhz crystals as they are normally around 4mhz for PAL/NTSC on STFM?  Oh, I see STE is 8.1mhz.
+
+
+Not sure it would help, but there are adjustable oscs like this one http://www.circuitbenders.co.uk/forsale/LTC/LTC.html  Though you would need a scope to check frequency, but you could set it to whatever you wanted with a little fiddle on the motherboard no doubt.
+===== 287247 troed 2016-01-15T19:19:05+00:00
+exxos wrote:Just thought, what machine is taking the 8mhz crystals as they are normally around 4mhz for PAL/NTSC on STFM?  Oh, I see STE is 8.1mhz.
+
+
+Not sure it would help, but there are adjustable oscs like this one http://www.circuitbenders.co.uk/forsale/LTC/LTC.html  Though you would need a scope to check frequency, but you could set it to whatever you wanted with a little fiddle on the motherboard no doubt.
+
+Well for my purposes I only want the exact same frequencies as used by Atari. 8.01, 8.02 and 8.05 (/4 from the master crystal). There are some extremely rare machines with 8.007 (Paulo has one) which when discussed I think the only explanation that made sense was that someone at Atari ordered the wrong ones at some point in time ... (32.0242 instead of 32.0424)
+===== 287249 exxos 2016-01-15T19:27:41+00:00
+troed wrote:
+Well for my purposes I only want the exact same frequencies as used by Atari. 8.01, 8.02 and 8.05 (/4 from the master crystal). There are some extremely rare machines with 8.007 (Paulo has one) which when discussed I think the only explanation that made sense was that someone at Atari ordered the wrong ones at some point in time ... (32.0242 instead of 32.0424)
+
+Ah right! Didn't know that.  My STE & STFM has 32.084988  in them. Never really looked to see any variations on them though.
+===== 304435 Eero Tamminen 2016-10-29T11:34:11+00:00
+Anybody with up to date results from MiST?

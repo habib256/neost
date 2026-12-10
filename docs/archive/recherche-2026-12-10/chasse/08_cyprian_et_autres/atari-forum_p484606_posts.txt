@@ -1,0 +1,427 @@
+===== 484563 ijor 2025-08-20T23:39:18+00:00
+I hope you are still there willing to perform a few more traces.  Next one is Blitter operation:
+
+CPUCLK
+
+AS
+
+DS
+
+RW
+
+DTACK
+
+BR/XBR
+
+XBG030 (CPU or GAL)
+
+BGI at COMBEL, or XSDMABG/BGO at SDMA
+
+BGACK/XBGK
+
+BMODE
+
+
+
+Trigger on BR falling edge. But you must make sure that it is a Blitter operation and not a DMA transaction started by SDMA. I guess without Floppy, SCSI, and SOUND DMA, SDMA should not be active.
+===== 484606 Cyprian 2025-08-21T23:04:24+00:00
+I'm very curious about the BLiTTER test in Falcon. 
+
+If I remember correctly, in the ST, the BLiTTER in NonHOG mode (where the bus is shared between the CPU and the BLiTTER) counts the bus cycles used by the CPU and takes over the bus after 64 accesses. This means that long instructions like DIV/MUL can significantly delay the blitter.
+
+I'm wonder how the BLiTTER in this mode behaves in Falcon, where the CPU can work in cache without touching the bus for extended period.
+
+
+I've prepared three tests (with source code) in which the BLiTTER moves 1MB of RAM in a loop in HOG mode and NonHOG (shared bus) mode, with and without cache, without interrupts (SR=$2700). Exit after pressing SPACE key.
+
+Please let me know if they're somehow useful:
+
+
+- BLT_HO_C.TOS - HOG mode with cache
+
+- BLT_NH.TOS - NonHOG mode without cache
+
+- BLT_NH_C.TOS - NonHOG mode with cache
+FalconBLiTTER.zip
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 484654 redpixel 2025-08-22T20:31:00+00:00
+ijor wrote: Wed Aug 20, 2025 11:39 pm
+I hope you are still there willing to perform a few more traces.  Next one is Blitter operation.
+
+
+Here are three captures, using Cyprian's different test cases triggered on start-up of the program:
+
+https://1drv.ms/u/c/f3feaa7ddb6a9241/ET ... A?e=u7ZoPd
+https://1drv.ms/u/c/f3feaa7ddb6a9241/ET ... g?e=eUAuER
+https://1drv.ms/u/c/f3feaa7ddb6a9241/EV ... A?e=MTNULW
+
+
+And here are three captures taken when the program is already running:
+
+https://1drv.ms/u/c/f3feaa7ddb6a9241/Ed ... w?e=1fsyBX
+https://1drv.ms/u/c/f3feaa7ddb6a9241/EV ... Q?e=6cMBvG
+https://1drv.ms/u/c/f3feaa7ddb6a9241/ER ... g?e=N59rBU
+
+
+Sorry it took a little while! My summer vacation is over so a little less spare time now. Fingers crossed all probes are correct 
+Cyprian wrote: Thu Aug 21, 2025 11:04 pm
+I've prepared three tests (with source code) in which the BLiTTER moves 1MB of RAM in a loop in HOG mode and NonHOG (shared bus) mode, with and without cache, without interrupts (SR=$2700). Exit after pressing SPACE key.
+
+
+Thanks a lot for this! Super useful. The "continuous" capture of the hogging blitter looks really different compared to the other two, not sure if that means that it's hogging the bus for ~500 ms straight while blitting? Start-up also looks slightly different, especially in the case of the version with no hogging and no cache. Maybe the first blit captured is not your code, but like the screen redraw before your program starts or something ... And then it takes much longer to start blitting with no cache? Still, it seems to take >1s for all 3 programs to get into the continuous blitting mode.
+===== 484661 Cyprian 2025-08-22T22:53:54+00:00
+redpixel wrote: Fri Aug 22, 2025 8:31 pm
+Thanks a lot for this! Super useful. The "continuous" capture of the hogging blitter looks really different compared to the other two, not sure if that means that it's hogging the bus for ~500 ms straight while blitting? Start-up also looks slightly different, especially in the case of the version with no hogging and no cache. Maybe the first blit captured is not your code, but like the screen redraw before your program starts or something ... And then it takes much longer to start blitting with no cache? Still, it seems to take >1s for all 3 programs to get into the continuous blitting mode.
+
+Many thanks for those traces.
+
+I'm very sorry but not brave enough to analyze and answer your question 
+
+But as far as I remember HOG mode means that the BLiTTER owns the bus until the end of the blitting.
+
+In NonHOG mode, the BLiTTER  should share the bus with the CPU, in the ST this is 64 bus cycles for the CPU and 65 bus cycles for the BLiTTER. 
+
+
+I have a question, do I understand correctly each the BLiTTER access to the bus takes 5 CPU cycles? If so, I wonder why 5 instead of 4.
+Logic_BLiTTER_HOG_Cache.png
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 484666 ijor 2025-08-23T04:09:05+00:00
+redpixel wrote: Fri Aug 22, 2025 8:31 pm
+Here are three captures, using Cyprian's different test cases triggered on start-up of the program:
+
+...
+
+Sorry it took a little while! My summer vacation is over so a little less spare time now. Fingers crossed all probes are correct 
+
+Thank you so much once again. No need to apologize at all! 
+
+https://1drv.ms/u/c/f3feaa7ddb6a9241/Ed ... w?e=1fsyBX
+
+Thanks a lot for this! Super useful. The "continuous" capture of the hogging blitter looks really different compared to the other two
+
+
+This is in HOG mode. The first one that is supposed to be in HOG mode, it is not.
+Cyprian wrote: Fri Aug 22, 2025 10:53 pm
+I have a question, do I understand correctly each the BLiTTER access to the bus takes 5 CPU cycles? If so, I wonder why 5 instead of 4.
+
+
+Yes. In first place BLITTER is using the legacy 68K bus cycles that take 4 clock cycles. Seems it wasn't upgraded to use the shorter, 68K030 bus cycles.
+
+
+And then Combel (well, the non Blitter Combel component) adds one wait state, as it seems to also do for any CPU access to RAM. So Blitter bus cycles take 5 clock cycles indeed. And this of course means that Falcon Blitter is slower than ST Blitter in terms of clock cycles, at least when accessing RAM. This is in addition that here Blitter would need to wait when Videl is accessing video RAM. Remember that the Falcon doesn't interleave video ram access as the ST/STE does.
+===== 484668 higashijun 2025-08-23T05:44:10+00:00
+redpixel wrote: Fri Aug 08, 2025 11:32 am
+
+
+Hmm, that's a good question. Maybe slightly off-topic for this thread, but it's also not very clear to me how the DIP switches/solder bridges should actually be set. On my Falcon they are set as they were from the factory:
+
+falcon jumpers.PNG
+
+
+You have more information on this here:
+
+https://www.exxosforum.co.uk/atari/last ... /index.htm
+===== 485959 ijor 2025-09-22T17:17:18+00:00
+Hi @redpixel,
+
+
+I hope you are there ready for another trace? This time is with the signals related to the actual video output:
+
+
+
+- 32 MHz
+
+- 25MHz
+
+- DOTCLK
+
+- VSYNC
+
+- HSYNC
+
+- VREQ
+
+- DE
+
+- HINT
+
+- One RGB signal, or MONO
+
+
+
+I don't know if you can, depending on your monitor, but Ideally try to capture 3 resolutions. One RGB color, one VGA color, and one monochrome that outputs the signal through the MONO pin.
+
+
+Also make sure that whatever RGB signal you choose to capture, it starts at the left border. The idea is to capture when the display actually starts. Ideally you might want to setup a screen with a solid color, or just use some RGB color signal that you know is starts at the border.
+
+
+If it's not too big, a whole frame that captures two VSYNC pulses would be ideal.
+===== 486145 redpixel 2025-09-26T18:30:23+00:00
+higashijun wrote: Sat Aug 23, 2025 5:44 am
+You have more information on this here:
+
+https://www.exxosforum.co.uk/atari/last ... /index.htm
+
+
+Thanks for the link. I found it before when googling, but when comparing to the service guide it was not 100% clear. But I guess Exxos is right 
+ijor wrote: Mon Sep 22, 2025 5:17 pm
+Hi @redpixel,
+
+
+I hope you are there ready for another trace? This time is with the signals related to the actual video output.
+
+
+Hi ijor! I'm still here. Maybe not completely ready, because it took some time, but here are three traces:
+
+https://1drv.ms/u/c/f3feaa7ddb6a9241/Ed ... g?e=uhgIC8
+https://1drv.ms/u/c/f3feaa7ddb6a9241/EV ... A?e=zHCPMB
+https://1drv.ms/u/c/f3feaa7ddb6a9241/EW ... A?e=vPNaph
+
+
+Hope they are OK. I probed G5 and the screen was mostly white (memory test) so I assume it should be starting at the border. For VGA & MONO it seems to be active for the first DE cycle. For RGB it's active even before the first DE. Maybe there's some explanation for this.
+
+
+There seems to be a few glitches in the captures, and the VIDEL was also not completely happy. First I didn't get any video output at all and after adjusting the probes a bit I got glitches on the screen. Don't think anything was shorted, but perhaps some signal was getting capacitively loaded to the point that it almost failed.
+===== 486148 ijor 2025-09-27T02:40:26+00:00
+redpixel wrote: Fri Sep 26, 2025 6:30 pm
+Hi ijor! I'm still here. Maybe not completely ready, because it took some time, but here are three traces:
+
+
+No problem. There is no rush. Thanks a lot once again for the traces.
+Hope they are OK. I probed G5 and the screen was mostly white (memory test) so I assume it should be starting at the border. For VGA & MONO it seems to be active for the first DE cycle. For RGB it's active even before the first DE. Maybe there's some explanation for this.
+
+
+The G5 signal you captured at RGB includes the borders. Not only that it starts before DE, it is also active during vertical blank when no video screen data is being read.
+
+
+Either you are probing the wrong RGB signal, or either that screen at RGB has no distinguishable border. If the background color is the same as the main color, as might be the case here, you have no way to detect when the "active" screen (that corresponds to data loaded from ram) actually starts.
+
+
+You have to use a screen with visible background borders. Or to be precise, you need that the main color at each scan won't be wider than 640 pixels.
+
+
+May be just run some paint type program and fill the whole screen with some color different than the background?
+===== 486167 redpixel 2025-09-27T18:17:32+00:00
+ijor wrote: Sat Sep 27, 2025 2:40 am
+The G5 signal you captured at RGB includes the borders. Not only that it starts before DE, it is also active during vertical blank when no video screen data is being read.
+
+
+Either you are probing the wrong RGB signal, or either that screen at RGB has no distinguishable border. If the background color is the same as the main color, as might be the case here, you have no way to detect when the "active" screen (that corresponds to data loaded from ram) actually starts.
+
+
+You have to use a screen with visible background borders. Or to be precise, you need that the main color at each scan won't be wider than 640 pixels.
+
+
+May be just run some paint type program and fill the whole screen with some color different than the background?
+
+
+System is really unstable with these probes, hard to run anything. Hopefully it's due to the probes and not due to my Falcon dying  Makes me a little bit worried that some driver will get damaged when it's this unstable.
+
+
+Anyway I managed to get into the diag cart and here is a capture from a screen with white borders and black screen, not sure if it will be helpful?
+
+https://1drv.ms/u/c/f3feaa7ddb6a9241/EZ ... g?e=lhMqE0
+
+
+Something like this:
+white border.jpg
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 486173 ijor 2025-09-27T20:58:45+00:00
+redpixel wrote: Sat Sep 27, 2025 6:17 pm
+System is really unstable with these probes, hard to run anything. 
+
+Oh, sorry about that!
+Anyway I managed to get into the diag cart and here is a capture from a screen with white borders and black screen, not sure if it will be helpful?
+
+It is good enough. There is one full black line, and that allows to determine the border timing. Thanks once again!
+
+
+But why you upgrade the software all the time !?  I rarely upgrade the software without a compelling reason, either a serious bug or some new functionality that is really interesting. You made me upgrade the software already twice because it doesn't allow you to read traces created with a newer version! ... No big deal, it was worth!
+===== 486198 redpixel 2025-09-28T14:05:57+00:00
+ijor wrote: Sat Sep 27, 2025 8:58 pm
+It is good enough. There is one full black line, and that allows to determine the border timing. Thanks once again!
+
+
+OK, great to hear that  I disconnected the probes now and machine seems to be stable again. A bit unexpected, but apparently some of these signals really didn't like the extra load. Not sure which exactly. I noticed in the layout that routing of DOTCK uses a different trace width, might be that it's sensitive.
+ijor wrote:
+But why you upgrade the software all the time !?  I rarely upgrade the software without a compelling reason, either a serious bug or some new functionality that is really interesting. You made me upgrade the software already twice because it doesn't allow you to read traces created with a newer version! ... No big deal, it was worth! 
+
+That's the pain of living in the modern world I guess, constant changes and updates...  Actually I have auto update turned on. I can try to avoid it if it gives you trouble. A bit bad design from Saleae's side I think, to make all upgrades inherently break backwards compatibility even if there are no changes affecting the file format. But perhaps easier for them.
+===== 486369 ijor 2025-10-02T15:17:59+00:00
+Hi @redpixel,
+
+
+I am trying to match these latest traces with the hardware configuration. Can you tell me exactly which resolution was used in both the RGB and the VGA case? I understand that there is a single possible resolution for Mono.
+
+
+And what about the screen you traced with the diag cart? I guess you don't know for sure the resolution details in this case. Can you please tell me which diag cart version you used and how you reached that screen you dumped?
+
+
+Thanks,
+redpixel wrote: Sun Sep 28, 2025 2:05 pm
+A bit bad design from Saleae's side I think, to make all upgrades inherently break backwards compatibility even if there are no changes affecting the file format.
+
+
+I agree. Another problem I found is that your traces have glitches in some of the signals but the newer software doesn't allow you to remove glitches after the fact. There is a glitch filter that you can enable before tracing, but that doesn't help for older traces. That's a pitty because older software version had that capability. Also older software had more powerful export functionality, which could also be useful for this purpose.
+===== 486371 ijor 2025-10-02T15:57:53+00:00
+One more thing. Please specify which TOS version you were using, just in case it makes a difference on how it setups the Videl configuration.
+===== 486378 redpixel 2025-10-02T19:57:14+00:00
+ijor wrote: Thu Oct 02, 2025 3:17 pm
+I am trying to match these latest traces with the hardware configuration. Can you tell me exactly which resolution was used in both the RGB and the VGA case? I understand that there is a single possible resolution for Mono.
+
+
+And what about the screen you traced with the diag cart? I guess you don't know for sure the resolution details in this case. Can you please tell me which diag cart version you used and how you reached that screen you dumped?
+
+
+The traces were made during the memory test during boot-up, with NVRAM set to PAL, 80 columns, VGA and interlace/double line off. As far as I understand that should mean 640x200 for the RGB trace and 640x480 for the VGA trace. For MONO I guess you're right that there's only one alternative and it should be 640x400.
+
+
+For the diag cart indeed I don't know the resolution. I'm not able to access the Falcon right now and I didn't find the diag cart image online (doesn't seem to be on dev-docs?!) to try to run it in Hatari, but I'm pretty sure I found the test in the VIDEO section, and then COLOR MONITOR I think... Unfortunately maybe not a big help. It was diag cart v1.27b and the TOS version is 4.04.
+ijor wrote:
+I agree. Another problem I found is that your traces have glitches in some of the signals but the newer software doesn't allow you to remove glitches after the fact. There is a glitch filter that you can enable before tracing, but that doesn't help for older traces. That's a pitty because older software version had that capability. Also older software had more powerful export functionality, which could also be useful for this purpose. 
+
+Yep there were quite many glitches in this capture  We could enable the glitch filter next time. I usually don't enable it as it's hard to know if it hides something "real" and it can also be a good indication that the tracing is not perfect, but maybe setting the glitch filter to remove things >50 MHz or so would have improved these captures.
+===== 486398 ijor 2025-10-03T03:45:49+00:00
+redpixel wrote: Thu Oct 02, 2025 7:57 pm
+The traces were made during the memory test during boot-up, with NVRAM set to PAL, 80 columns, VGA and interlace/double line off.
+
+Is NVRAM read at all before the RAM test?
+For the diag cart indeed I don't know the resolution. I'm not able to access the Falcon right now and I didn't find the diag cart image online (doesn't seem to be on dev-docs?!) 
+
+It is on this zip file on dev-docs: ROM_test_cart_dumps.zip
+
+Yep there were quite many glitches in this capture  We could enable the glitch filter next time. I usually don't enable it as it's hard to know if it hides something "real" and it can also be a good indication that the tracing is not perfect, but maybe setting the glitch filter to remove things >50 MHz or so would have improved these captures.
+
+
+I usually initially perform a trace without enabling the glitch filter. Checking the trace I can get an idea of what kind of filter would be useful, if at all. Only then, if needed, I configure and enable the glitch filters and redo the trace.
+===== 486444 redpixel 2025-10-03T20:10:06+00:00
+ijor wrote: Fri Oct 03, 2025 3:45 am
+Is NVRAM read at all before the RAM test?
+
+
+Yes, NVRAM is read before the memory test and it will set up the resolution according to what's in there. VGA/RGB setting will be overridden by what's actually connected though.
+ijor wrote:
+It is on this zip file on dev-docs: ROM_test_cart_dumps.zip
+
+
+Ah, thanks. However I can't get v1.27b to work with Hatari 2.6.1. Double bus error on start-up :O
+
+
+Anyway I was able to access the Falcon now and test again, and to get to that screen you go to [D]iagnostics / [V]ideo / [C]olor test, and then you press space twice. I'm still not sure about the resolution unfortunately. I checked the diag cart source and I would say most likely 640x200? But not 100% sure. I think it's the routine in SCROLL.S.
+
+
+Also I think it was incorrect when I said it must be 640x200 for the "first" RGB capture (the one from the memory test). It seems that TOS is a bit smart, so it actually inverts the double line/interlace setting depending on if it's RGB or VGA. So if double line/interlace is off and it's set to VGA, it will actually be interlaced if an RGB monitor is connected. So 640x400 interlaced should be the correct resolution. That also makes sense since the Fuji looks really square. Hard to see that it's interlaced though which is a bit surprising.
+===== 486731 ijor 2025-10-07T14:04:00+00:00
+Sorry for the delay. Was a bit too busy ...
+redpixel wrote: Fri Oct 03, 2025 8:10 pm
+Ah, thanks. However I can't get v1.27b to work with Hatari 2.6.1. Double bus error on start-up :O
+
+
+Yep, me neither 
+
+ @npomarede : Hatari can't run Falcon diag carts?
+
+Anyway I was able to access the Falcon now and test again, and to get to that screen you go to [D]iagnostics / [V]ideo / [C]olor test, and then you press space twice. I'm still not sure about the resolution unfortunately. I checked the diag cart source and I would say most likely 640x200? But not 100% sure. I think it's the routine in SCROLL.S.
+
+
+Thanks. I will check the source. But according to the very few memory loading pulses per scan line, not sure this is a standard resolution, or at least it's not 8BPP (256 colors). So unfortunately, it is not very useful.
+
+
+It would be good if at some point you can perform a trace on a standard full resolutions RGB screen. If the problem is the DOTCLK pin, no big deal if it's not connected. We don't need both the 32MHz and DOTCLK, one will probably be enough. We don't need the 25 MHz clock and the MONO signals for a RGB screen either.
+
+
+But if your Falcon is still is too unstable, or if you can't for any reason perform the trace, I'll understand. You helped a lot already. Thanks you so much!
+===== 486919 npomarede 2025-10-10T19:46:15+00:00
+ijor wrote: Tue Oct 07, 2025 2:04 pm
+Sorry for the delay. Was a bit too busy ...
+redpixel wrote: Fri Oct 03, 2025 8:10 pm
+Ah, thanks. However I can't get v1.27b to work with Hatari 2.6.1. Double bus error on start-up :O
+
+
+Yep, me neither 
+
+ @npomarede : Hatari can't run Falcon diag carts?
+
+
+Hi
+
+I can't find this zip on https://docs.dev-docs.org/ ; can you tell me in which section it is ?
+===== 486921 ijor 2025-10-10T20:11:11+00:00
+npomarede wrote: Fri Oct 10, 2025 7:46 pm
+I can't find this zip on https://docs.dev-docs.org/ ; can you tell me in which section it is ?
+
+
+Seems dev-docs search is a bit broken. Better to attach here, just in case. It's a small archive anyway:
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 486989 redpixel 2025-10-12T15:25:57+00:00
+ijor wrote: Tue Oct 07, 2025 2:04 pm
+It would be good if at some point you can perform a trace on a standard full resolutions RGB screen. If the problem is the DOTCLK pin, no big deal if it's not connected. We don't need both the 32MHz and DOTCLK, one will probably be enough. We don't need the 25 MHz clock and the MONO signals for a RGB screen either.
+
+
+It seems much more stable when not probing the 25 MHz. Here is a new capture:
+
+https://1drv.ms/u/c/f3feaa7ddb6a9241/EZ ... Q?e=ff90Tr
+
+
+This is a 99% white screen with black borders, in 40 column mode, no interlace and 256 colors. I also enabled glitch filter for everything except the 32 MHz clock. Probes are still connected so let me know if you want any changes or any other captures.
+===== 486994 ijor 2025-10-12T16:55:53+00:00
+redpixel wrote: Sun Oct 12, 2025 3:25 pm
+This is a 99% white screen with black borders, in 40 column mode, no interlace and 256 colors. I also enabled glitch filter for everything except the 32 MHz clock.
+
+Thanks a lot. Yes, now the borders are correct.
+Probes are still connected so let me know if you want any changes or any other captures.
+
+Can you do a similar trace at 80 columns? And. hoping I'm not abusing, one at True Color?
+===== 487001 redpixel 2025-10-12T18:09:36+00:00
+ijor wrote: Sun Oct 12, 2025 4:55 pm
+Can you do a similar trace at 80 columns? And. hoping I'm not abusing, one at True Color?
+
+
+https://1drv.ms/u/c/f3feaa7ddb6a9241/Ed ... g?e=woZVpt
+https://1drv.ms/u/c/f3feaa7ddb6a9241/EX ... A?e=YKMauE
+
+
+Here are two more captures, both in true color, one in 320x200 (40 columns) and one in 640x200 (80 columns).
+
+
+I could do more variations if you want, like 640x200 (80 columns) in 256 colors, however (and this may sound a bit silly) I haven't been able to find a good painter for that. I've been going through Evil's list over at dhs.nu  I used Delmpaint for 320x200x256, but it doesn't seem to do higher resolutions. And now I used Indypaint for true color, but I don't think it can be set to 256 colors. I guess the obvious choice would be Apex, but for some reason my SC1224 immediately loses sync when I try to start it. Not sure if that's to be expected or not. Starting it in Hatari RGB mode it seems to initialize to 320x200 which should be fine, so I'm not sure why it loses sync. I guess I could also code a short program in GFA basic or something to just set the video mode and fill the screen, but I'm not sure how to set the border color to black (I'm a noob...   ).
+===== 487005 ijor 2025-10-12T18:40:23+00:00
+redpixel wrote: Sun Oct 12, 2025 6:09 pm
+Here are two more captures, both in true color, on in 320x200 (40 columns) and one in 640x200 (80 columns).
+
+
+Fantastic. Thank you so much once again.
+I could do more variations if you want, like 640x200 (80 columns) in 256 colors, however (and this may sound a bit silly) I haven't been able to find a good painter for that.
+
+Yeah, I was particularly interested in that RGB resolution. Can't you just use the desktop? It doesn't matter too much if the whole screen is a single solid color. As long as a good portion of the screen, say, half, or even a quarter, bottom is solid that should be good enough. Set the desktop resolution, delete or move the icons to the top. Then select borders and background desktop colors that have a different G5. Or, don't know, instead of G5 capture some other RGB signal that is different between the borders and the desktop background.
+
+I could also code a short program in GFA basic or something to just set the video mode and fill the screen, but I'm not sure how to set the border color to black (I'm a noob..
+
+May be the other way around. Fill the screen with black, or to any color that uses a different G5 than the background?
+===== 487008 redpixel 2025-10-12T20:05:13+00:00
+ijor wrote: Sun Oct 12, 2025 6:40 pm
+Yeah, I was particularly interested in that RGB resolution. Can't you just use the desktop? It doesn't matter too much if the whole screen is a single solid color. As long as a good portion of the screen, say, half, or even a quarter, bottom is solid that should be good enough. Set the desktop resolution, delete or move the icons to the top. Then select borders and background desktop colors that have a different G5. Or, don't know, instead of G5 capture some other RGB signal that is different between the borders and the desktop background.
+
+
+This is a fully black desktop background, 640x400x256, all icons deleted (except trashcan), so mostly black and white borders:
+
+https://1drv.ms/u/c/f3feaa7ddb6a9241/EY ... w?e=nhhMtr
+
+
+I thought maybe you needed the border to be black in order to get a good read of the timing, but if the above works it's great. Otherwise I can try to figure out a way to get 640x400x256 with black border

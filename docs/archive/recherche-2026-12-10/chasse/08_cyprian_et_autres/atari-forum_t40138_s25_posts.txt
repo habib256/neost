@@ -1,0 +1,256 @@
+===== 413023 MisterUndo 2021-02-22T00:58:29+00:00
+Result: 0040
+
+
+1040 STE / 4Mb / TOS1.62UK
+
+Combo-Chip:
+
+ATARI (c) 1991
+
+C032183-001
+
+J9124
+
+MM9200COC-VF6
+
+XC01432A
+===== 413036 davemacblack 2021-02-22T10:07:22+00:00
+Result: 0040
+
+
+MegaST 4 / 4Mb / TOS1.02 De
+
+Blitter:
+
+9022NTD
+
+C101643
+
+(c) ATARI 1989
+
+-31 I60611-01
+===== 413132 ijor 2021-02-23T16:06:53+00:00
+uko wrote: Fri Feb 19, 2021 8:44 pm
+Steem SSE: $0000 (seems strange may have made a mistake ? but I have checked blitter is well active... )
+
+
+Yes, seems a Steem bug.
+scsilord wrote: Fri Feb 19, 2021 10:13 pm
+520STM(short) + Blitterboard Tos 2.06
+
+520STE Tos 1.62
+
+
+They were all in both machines $0040
+
+
+STMicroelectornics: C101643-001 * Atari 1988 * -28 8937 KOREA * MKXB75AQ-00 * Z923889
+
+
+That is a bit unexpected. So far all ST chips, and only ST variants, give a $3F result.
+
+I assume the -001 is a typo, it should be -011?
+
+
+Anybody with the old GE/RCA Blitter chip?
+
+
+Thanks everybody for the tests.
+===== 413170 scsilord 2021-02-24T07:17:13+00:00
+ijor wrote: Tue Feb 23, 2021 4:06 pm
+uko wrote: Fri Feb 19, 2021 8:44 pm
+Steem SSE: $0000 (seems strange may have made a mistake ? but I have checked blitter is well active... )
+
+
+Yes, seems a Steem bug.
+scsilord wrote: Fri Feb 19, 2021 10:13 pm
+520STM(short) + Blitterboard Tos 2.06
+
+520STE Tos 1.62
+
+
+They were all in both machines $0040
+
+
+STMicroelectornics: C101643-001 * Atari 1988 * -28 8937 KOREA * MKXB75AQ-00 * Z923889
+
+
+That is a bit unexpected. So far all ST chips, and only ST variants, give a $3F result.
+
+I assume the -001 is a typo, it should be -011?
+
+
+Anybody with the old GE/RCA Blitter chip?
+
+
+Thanks everybody for the tests.
+
+
+Yes the -001 is indeed a typo it's -011
+===== 413275 Frank B 2021-02-26T06:46:26+00:00
+I tried it on a mega 4, 520 STFm with blitter fitted and my original 1.6 520 STe with discrete blitter.  All 0x40,
+===== 413372 Frank B 2021-02-28T15:19:55+00:00
+Does the 0x3f blitter always yield a word early or does it depend on the instruction sequence triggering the blitter?
+===== 413503 ijor 2021-03-02T15:48:47+00:00
+Frank B wrote: Sun Feb 28, 2021 3:19 pm
+Does the 0x3f blitter always yield a word early or does it depend on the instruction sequence triggering the blitter?
+
+
+With "normal" code all Blitter versions behave the same. Otherwise several demos would break.
+
+
+It doesn't yield earlier. It's about the Blitter buglet I mentioned before. Some code would expose the bug in some Blitter versions only.
+===== 413549 Total Eclipse 2021-03-03T11:32:30+00:00
+In the interests of completeness, I've tried this on the MiST running the Mistery core, and get 0040 on both ST and STe settings.
+===== 413557 ijor 2021-03-03T13:16:16+00:00
+ijor wrote: Tue Feb 23, 2021 4:06 pm
+uko wrote: Fri Feb 19, 2021 8:44 pm
+Steem SSE: $0000 (seems strange may have made a mistake ? but I have checked blitter is well active... )
+
+Yes, seems a Steem bug.
+
+
+I contacted Steve (Steem SSE developer). He said it seems to be a very old bug. A fix will probably coming shortly.
+Total Eclipse wrote: Wed Mar 03, 2021 11:32 am
+In the interests of completeness, I've tried this on the MiST running the Mistery core, and get 0040 on both ST and STe settings.
+
+
+I know. MiSTery uses my own Blitter (and CPU) code
+===== 413945 ragnar76 2021-03-08T21:21:41+00:00
+I was curious
+
+
+MiSTer FPGA report 0040
+
+Suska III-C crashes with 2 bombs
+===== 413958 ijor 2021-03-09T01:41:39+00:00
+ragnar76 wrote: Mon Mar 08, 2021 9:21 pm
+Suska III-C crashes with 2 bombs
+
+
+I didn't implement error trapping. If Blitter is not present it will crash like that with two bombs (bus error).
+
+
+Can the Suska be configured for specific ST models/variants? You need to use STE mode, or at least to configure the system with Blitter.
+===== 413970 ragnar76 2021-03-09T08:26:48+00:00
+By default, Suska is set to a STe with a Blitter. Perhaps, it's not implemented properly
+===== 414285 Mark_G 2021-03-13T21:50:49+00:00
+My STE returned number 0040.
+===== 428172 Cyprian 2022-01-14T10:08:32+00:00
+I wonder what value is returned on the Falcon
+===== 428896 DarkLord 2022-01-26T20:25:51+00:00
+Okay, I finally got around to trying this. Sorry about being late to the party.  
+
+
+On my Mega ST4, TOS v2.06, with the Cloudy TOS board, Lightning ST board,
+
+and an AdSpeed accelerator, the blitter test returned:
+
+
+Results: 003F
+
+
+HTH's.
+===== 440534 Cyprian 2022-11-16T00:17:19+00:00
+Mega ST 1 - 003F
+
+1040 STe (with external BLiTTER) - 0040 
+
+Later I'll check the chip number.
+===== 440537 ijor 2022-11-16T03:27:32+00:00
+Thanks Cyprian.
+
+
+Btw, I think we figured out exactly what is happening. See this thread at exxos forum:
+
+https://www.exxosforum.co.uk/forum/view ... 953#p91953
+===== 466822 alanh 2024-07-21T11:21:28+00:00
+Can someone run the Grotesque demo, (link below), with their blitters. Especially the ones that return 0x003F. Does that demo run on your machine ?
+
+https://www.atarimania.com/demo-atari-s ... 22404.html
+
+
+I think this is one demo that requires 64 blitter cycles rather than 63, and the demo crashes with some screen corruption then 3 bombs.
+===== 466844 czietz 2024-07-21T17:40:50+00:00
+alanh wrote: Sun Jul 21, 2024 11:21 am
+Can someone run the Grotesque demo, (link below), with their blitters. Especially the ones that return 0x003F. Does that demo run on your machine ?
+
+
+On my STE, where the Blitter tests 0x003F, the Grotesque demo runs flawlessly.
+
+
+(Testing note: My STE has a TwiSTEr add-on card, but that won't affect the result, as I ran it in 68000/8 MHz mode, where full STE compatibility is achieved.)
+===== 466860 ijor 2024-07-21T19:44:14+00:00
+alanh wrote: Sun Jul 21, 2024 11:21 am
+Can someone run the Grotesque demo, (link below), with their blitters. Especially the ones that return 0x003F. Does that demo run on your machine ?
+https://www.atarimania.com/demo-atari-s ... 22404.html
+
+I think this is one demo that requires 64 blitter cycles rather than 63, and the demo crashes with some screen corruption then 3 bombs.
+
+
+Hi Alan,
+
+
+Please note that as I elaborated about this in the Exxos forum (as linked above), the behavior depends also on the CPU analog timing, which means that conceivable an accelerator might be relevant. And because we are talking about analog timing (not cycles) at the CPU side, this might be relevant even if acceleration is disabled. E.g., a clock mux will add some clock skew which would affect timing. 
+
+
+Not saying this is what happens here, just that conceivable it might be relevant. I though I should mention this because I know you work with accelerators.
+===== 466864 alanh 2024-07-21T20:33:01+00:00
+czietz wrote: Sun Jul 21, 2024 5:40 pm
+alanh wrote: Sun Jul 21, 2024 11:21 am
+Can someone run the Grotesque demo, (link below), with their blitters. Especially the ones that return 0x003F. Does that demo run on your machine ?
+
+
+On my STE, where the Blitter tests 0x003F, the Grotesque demo runs flawlessly.
+
+
+(Testing note: My STE has a TwiSTEr add-on card, but that won't affect the result, as I ran it in 68000/8 MHz mode, where full STE compatibility is achieved.)
+
+
+Thanks Christian, what blitter do you have ? Is it an MM9092V ? or C101643 ?
+
+
+The thing is the demo also runs fine with the MonSTerbo with a C101643 blitter, and the integrated blitter. But when using an MM9092V blitter the demo crashes after 20 seconds or so. Running stock machine the MM9092V is fine with the demo.
+
+
+The blitter test here shows 0x0040 without the MonSTerbo, but 0x003F with the MonSTerbo. The C101643 shows 0x0040 with or without.
+===== 466866 czietz 2024-07-21T20:40:27+00:00
+My STE has a C101643 Blitter, which however shows 0x003F with and without TwiSTEr (and runs the demo just fine, as mentioned previously).
+===== 466867 alanh 2024-07-21T20:41:36+00:00
+czietz wrote: Sun Jul 21, 2024 8:40 pm
+My STE has a C101643 Blitter, which however shows 0x003F with and without TwiSTEr (and runs the demo just fine, as mentioned previously).
+
+
+Sure, but the MonSTerbo runs this demo fine too with that blitter. 
+
+
+Would be good to know if the TwiSTer with a MM9092V runs this demo too.
+
+
+Just maybe this blitter test isn't relevant to the problem.
+===== 466869 alanh 2024-07-21T21:29:06+00:00
+ijor wrote: Sun Jul 21, 2024 7:44 pm
+alanh wrote: Sun Jul 21, 2024 11:21 am
+Can someone run the Grotesque demo, (link below), with their blitters. Especially the ones that return 0x003F. Does that demo run on your machine ?
+https://www.atarimania.com/demo-atari-s ... 22404.html
+
+I think this is one demo that requires 64 blitter cycles rather than 63, and the demo crashes with some screen corruption then 3 bombs.
+
+
+Hi Alan,
+
+
+Please note that as I elaborated about this in the Exxos forum (as linked above), the behavior depends also on the CPU analog timing, which means that conceivable an accelerator might be relevant. And because we are talking about analog timing (not cycles) at the CPU side, this might be relevant even if acceleration is disabled. E.g., a clock mux will add some clock skew which would affect timing. 
+
+
+Not saying this is what happens here, just that conceivable it might be relevant. I though I should mention this because I know you work with accelerators.
+
+
+Hi Igor, Understood, thanks for the feedback.
+===== 466879 czietz 2024-07-22T05:47:22+00:00
+alanh wrote: Sun Jul 21, 2024 8:41 pm
+Would be good to know if the TwiSTer with a MM9092V runs this demo too.
+
+
+I swapped the Blitter. I can confirm in my STE with TwiSTEr, the Grotesque demo runs with a "MM9092V" (National Semiconductor) Blitter, without crashing.

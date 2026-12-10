@@ -1,0 +1,205 @@
+===== 224020 Chandler 2013-01-18T14:57:53+00:00
+on the earlier STE it had the blitter chip on it's own (later type incorporated into smd chip)
+
+
+will the early type STE blitter chip work in say an STFM with a socket fitted or a mega st?
+
+
+early STE bliiter chip markings: S91D6AH / MM9092V
+===== 224023 Omikronman 2013-01-18T15:19:42+00:00
+The Mega ST had AFAIK the blitter chip.
+===== 224024 Chandler 2013-01-18T15:34:04+00:00
+yes and so did the early STE so what i want to know is could i use the blitter from the STE in either a Mega ST or STFM (with added socket)
+===== 224025 Omikronman 2013-01-18T15:39:25+00:00
+I do not know about fitting the blitter into the 1040 STF/M, but if the Mega ST already has a blitter, why do you like to fit in a second one? O.o
+===== 224031 Guest 2013-01-18T18:21:45+00:00
+they are different bit plane levels registers 
+
+they are NOT compatable 
+
+ive even tried it myself 
+
+
+there is some text about it in st intern txts
+===== 224041 Cyprian 2013-01-18T20:47:31+00:00
+simbo2 wrote:they are different bit plane levels registers 
+
+they are NOT compatable 
+
+ive even tried it myself 
+
+
+there is some text about it in st intern txts
+
+hey Simbo,
+
+
+please post a link to that st intern document to which you refer, because as far as I know, STfm blitter is the same (from pin side) as in early STE.
+
+and I'm 100% sure that from registers (programmer side) side all ST/STE/Falcon blitters are the same.
+===== 224042 Guest 2013-01-18T21:12:13+00:00
+C300589  this is the STE or MEGASTE blitter ic
+
+
+C101643 /  I60611 / MM9092V  this is a st mega st blitter
+
+
+i am sure it wont work 
+
+ive tried it before i am sure there was issues 
+
+
+there was a topic about it some pages back in this forum
+
+
+i think youll find in the st mega st the shifter used has 4 bit planes 
+
+and the ste mega ste uses 5 bit planes 
+
+
+for block image transfer {blit} to shift 5 bit planes{ste} and not 4 bit planes{st}
+
+takes extra instructions  on the die of the blitter
+
+i know it will boot and yes it will work !!!!
+
+but no not properly !
+
+if i remember when i fitted a ste type to the st  the machines blitter was not seen by sysinfo 
+
+and if i fitted a st blitter to an ste  i dont think the menu choice for the blitter was there
+
+
+however  if you use tos 2 in a st and an ste blitter this should work but again im not sure it will fully work
+===== 224044 Chandler 2013-01-18T21:22:16+00:00
+the chip i have is marked MM9092V
+
+
+so does this mean it's ok for the STFM?
+
+
+confused now as i've just found a picture of the chip marked MM9092V in an STE!
+===== 224045 Cyprian 2013-01-18T21:32:36+00:00
+simbo2 wrote:i think youll find in the st mega st the shifter used has 4 bit planes 
+
+and the ste mega ste uses 5 bit planes 
+
+
+for block image transfer {blit} to shift 5 bit planes{ste} and not 4 bit planes{st}
+
+takes extra instructions  on the die of the blitter
+
+
+
+sorry simbo but thats not true. as I mentioned all blitters are the same from register side. 
+
+There is no any additional register in STE  blitter (if you disagree please show me documentation for those additional blitter ste function). There is no any magic 5th bitplane register
+
+You can check it in that documentation, which is valid for all blitter STfm/STE/Falcon' :
+http://www.atari-forum.com/wiki/index.p ... ter_manual
+===== 224054 Guest 2013-01-18T22:45:00+00:00
+what ever you say....
+
+
+there has been discussions on this in the past 
+
+i did not find it worked fitting an ste blitter to a st 
+
+and yes i did change the links etc 
+
+
+as i said ive read it somewhere this is the reason
+===== 224058 Chandler 2013-01-18T23:45:33+00:00
+i just took this from the Best Electrocs site, maybe this helps a bit?
+
+http://www.best-electronics-ca.com/custom-i.htm
+
+
+
+C300589 - STE or MEGA STE blitter ic which is an SMD surface mounted chip 144 pin
+
+
+C101643 /  I60611 / MM9092V (ST / Mega / STE Blitter)
+===== 224063 Omikronman 2013-01-19T02:35:10+00:00
+The blitter chip was afaik not a graphics chip. The blitter was a chip that was able to quickly move memory blocks. Move them from the screen to the screen, from the screen to the memory, from the memory to the screen and from the memory to the memory...
+===== 224069 Guest 2013-01-19T08:54:19+00:00
+if its the same its the same 
+
+i just had trouble its no big deal 
+
+suck it and see is the answer  
+
+this topic has been well covered in the past 
+
+ive fitted a few  of them to St's but had trouble fitting an ste type plcc  into and stfm 
+
+it did not work for me but the type offered from an old mega st did ...
+
+perhaps i made a bad solder...
+===== 224092 Zogging Hell 2013-01-19T12:31:27+00:00
+I have a STFM with a spare blitter socket (just has a dead ST/Mega ST blitter in at the moment) and a small supply of the separate STE blitters. I will try at some point over the next couple of days to see if it works my end. It would be nice to resolve this as the STE one seems to be cheaper and more available from sources in Europe.
+===== 224093 Zogging Hell 2013-01-19T12:32:56+00:00
+Speaking of which can anyone recommend a game or bit of software that really puts the blitter through its paces so I can really test it if it seems to work?
+===== 224098 nativ 2013-01-19T14:00:30+00:00
+there was a gem blitter demo on the STe language disk? or maybe in GFA basic, moves a box around loads (slow without )
+===== 224100 Omikronman 2013-01-19T14:39:22+00:00
+I can probably make a quick-and-dirty blitter test .prg perhaps.  Edit: I made a small space-taxi .prg. It uses the blitter or nvdi if present. Has to be run in ST-high-res. use the W,S,A,D keys to fly the taxi.
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 224101 Chandler 2013-01-19T14:42:32+00:00
+Omikronman wrote:I can probably make a quick-and-dirty blitter test .prg perhaps. 
+
+please do it and then we can end this debate
+===== 224102 Omikronman 2013-01-19T14:47:14+00:00
+That taxi test looks quite quick. Maybe I should also make something bigger ^^.
+===== 224105 Zogging Hell 2013-01-19T15:31:09+00:00
+Omikronman wrote:I can probably make a quick-and-dirty blitter test .prg perhaps.  Edit: I made a small space-taxi .prg. It uses the blitter or nvdi if present. Has to be run in ST-high-res. use the W,S,A,D keys to fly the taxi.
+
+
+
+Cool thanks will test on Monday. Birthday tomorrow so chances of being able to focus enough to fiddle with blitters is probably not likely!
+===== 224334 Zogging Hell 2013-01-22T17:54:16+00:00
+Okay I've tried this out the results are.... well... mixed. I should mention that I was trying the STe MM9092V version here.. The ST has a known working socket which worked fine with a normal/ old skool STFM blitter until it was transplanted into another ST.
+
+
+The ST boots up fine in both mono and colour, and the blitter chip can be switched on and off on the desktop and is making an obvious difference to the speed of redraws. So that's good. I also tested it with a couple of games and they ran fine (Switchblade 2 and Striker). I ran (a rather old version of) GEM bench and it ran fine and reported that graphics were around 256% of a normal STs in GEM so it is obviously working to an extent. This included a blitter test.
+
+
+The problem I had is the taxi prg won't run.. makes some funny disk drive noises and then gives a TOS error (35 I think) and the only other game I could think of which works on a 520 STFM and checks for the blitter was Man United Europe. This complained that the disk was not write protected and refused to run. The last of these could be down to the disk drive in the ST, which is a Chinon one with a missing fascia (this btw seems to be the rarest thing ever, I cannot find a replacement fascia for love nor money). Other games run fine however..
+
+
+Anyway the upshot of this is either the blitter is working fine and I've been unlucky with Taxi and Man United or the hardware issue relates to floppy access for some reason. If someone can point me to a 512k game that utilises the blitter (which I have of course!) then I'll try that. Otherwise it seems to work, but there should be a slight caveat.. It does however seem to work for GEM stuff, though more low level stuff might throw up some problems..
+===== 224338 nativ 2013-01-22T18:50:02+00:00
+Operation Garfield uses the Blitter!
+
+http://www.emuparadise.me/Atari_ST_ROMs ... PD)/117543
+
+
+
+Right click in game to scroll the window really fast! left click fire!
+===== 224341 Omikronman 2013-01-22T19:22:47+00:00
+Oh, I had forgotten to include some files with the taxi.prg. :-/ Let´s try the puzzle game instead: http://atari.no-ip.biz/atari/puzzle.zip
+
+You can run it in ST-Low, ST-High, TT-low and Falcon VGA (640 x 480 @ 256 colors).
+
+The game is named slightly confusing: This is not a puzzle where you push around the tiles. Just choose two tiles to change their position.
+LINKS: ['http://atari.no-ip.biz/atari/puzzle.zip'] PERMNOTE: 0
+===== 224344 Cyprian 2013-01-22T20:21:18+00:00
+Zogging Hell wrote:If someone can point me to a 512k game that utilises the blitter (which I have of course!) then I'll try that
+Hi Zogging Hell, attached you can find my simple blitter test. It copies data from blitters' halftone register directly to shifter's color palette registers and It shows colored bars as on attached image. can you check it?
+
+			
+			
+						You do not have the required permissions to view the files attached to this post.
+LINKS: [] PERMNOTE: 1
+===== 224348 Eero Tamminen 2013-01-22T20:58:08+00:00
+Zogging Hell wrote:Speaking of which can anyone recommend a game or bit of software that really puts the blitter through its paces so I can really test it if it seems to work?
+
+Hatari software compatibility list lists several games and demos which require or can use blitter:
+http://hg.tuxfamily.org/mercurialroot/h ... ility_list
+
+
+STE demos (for which above doc has links to pouet.net where one can download them) probably use it more, but might require real STE, not just ST + blitter.
