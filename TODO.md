@@ -599,6 +599,22 @@ licence). Ses propres affirmations sans source sont [E].
 
 ### Instruments
 
+- **Corpus Falcon et TT : téléchargement automatisé** · P2 ⭘ — `run_falcon_demos.py` exige un
+  corpus local, reconstruit à la main le 2026-12-10 (39 archives, URL de `docs/TEST_SOFTWARE.md`,
+  empreintes vérifiées ; l'API de Demozoo exige désormais une authentification, ses pages sont
+  derrière Cloudflare). Ajouter `--fetch DIR` : table archive → URL (miroirs de `TEST_SOFTWARE.md`),
+  SHA-256 vérifié, extraction par `cmake -E tar` (lisible, contrairement à `unzip` sur les
+  archives Atari), disposition attendue par `TITLES`. Quatre titres (`bragg`, `beams-falcon`,
+  `falkenflug`, `super-scaler`) n'ont pas encore d'entrée dans `ARCHIVES`.
+- **Corpus : noms de programmes en minuscules** · P3 ⭘ — `falcon/falkenflug/demo.tos`,
+  `tt/bragg/bragg256.tos` et `falcon/delta/demo.tos` sont stockés en minuscules ; `TITLES` les
+  nomme en majuscules. Passe sur macOS (insensible à la casse), échouerait sur Linux : faire
+  chercher le `prg` sans tenir compte de la casse.
+- **CoreMark : configurations du wiki à lire dans les messages sources** · P3 ⭘ — les cas
+  Falcon de `tools/run_coremark.py` reconstruisent moniteur et résolution ([F]) ; la ligne « TT,
+  68030 running at 16 MHz » (7,80) n'est pas jouée. Lire forum.atari-home.de topic 15024
+  (msg237339, msg253658) et topic 18603 (msg277265) pour la configuration exacte de chaque ligne.
+
 - **Suite de tests d'Hatari : restes** · P2 ⏸ source — `run_hatari_suite.py` rejoue cycles, blitter,
   bus errors, `cpu`, `gemdos` et `serial`. Reste `screen` (référence PNG au format Hatari) ; `xbios`/`mem_end` hors périmètre. `screen` attend que l'écart de 4 px de `flixfull.prg` soit tranché (§ 5, Instruments, P3 [F]).
 - **Banc temporel Hatari** · P2 ⏸ IACK — 20 sondes, dont écriture DMA disquette, lecture STX et
@@ -891,6 +907,17 @@ règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libret
   `tools/build_libretro_pgo.sh` depuis le 2026-12-03 (14 à 24 % par trame émulée, états
   identiques au module -O3 ; le job n'a pas encore tourné en CI). Linux (GCC :
   `-fprofile-generate`/`-use`, ou passer le job à clang) et Windows (MinGW) restent en -O3.
+  Depuis le 2026-12-10, `packaging/pgo_build.sh` fait ce travail pour les paquets de bureau
+  (GCC et clang, contrôle des profils) : le réutiliser pour le module.
+- **Module libretro : entraînement PGO sans TT ni Falcon** · P2 ⭘ — `tools/build_libretro_pgo.sh`
+  n'entraîne que `--machines st,ste` (`libretro_bench.py`) : le 68030, le VIDEL et le DSP y sont
+  compilés comme du code froid, comme l'étaient les paquets Pi avant le 2026-12-10 (PGO de
+  bureau : −7 % sur Sonolumineszenz avec l'ancien parcours, −26 % avec les charges Falcon,
+  `docs/PERFORMANCE.md` § 8). Ajouter TT et Falcon (EmuTOS 512) et une démo DSP à l'entraînement.
+- **PGO ou LTO pour la page web et l'APK** · P3 ⭘ — seuls les paquets de bureau et le Pi sont
+  compilés avec profil. Web (Emscripten) et Android (NDK clang) restent en `-O3` : leur
+  entraînement demanderait un navigateur ou un appareil. Le LTO seul se passe d'entraînement et
+  vaut −6 % sur ce Mac (clang) : l'essayer d'abord, en mesurant la taille du `.wasm` et de l'APK.
 - **Jagpad, palettes et adaptateur parallèle : témoins** · P2 ⭘ — les périphériques du lot
   d'entrées (2026-12-02) compilent et se règlent, mais aucun programme ne les exerce. La
   matrice du Jagpad (boutons, directions) et le câblage de l'adaptateur sont sourcés depuis
@@ -973,6 +1000,19 @@ Le pin, le contrat et les contrôles sont dans le [plan](docs/MIGRATION_MOIRA_07
 Pour chaque import, comparer les adaptations à `extern/moira/NEOST_VENDOR.md` et
 rejouer la porte (§ 2), le palier `full`, le banc Moira, les parcours et le déterminisme.
 Remesurer le budget temps réel (`run_perfbench.py --budget`) et les points chauds.
+
+- **Interpréteur du DSP56001 : coût par instruction** · P3 ⭘ — environ 57 cycles du Mac par
+  instruction DSP (rapport instructions/cycles ~5, sans calage) : le coût est le nombre
+  d'instructions de l'interpréteur (Hatari `dsp_cpu.c`), dont la moitié dans le cadre
+  (`dsp56k_execute_instruction`, boucle de `runUntil`). Pistes : décodage préalable par adresse
+  P (invalidé à l'écriture de P et des alias X/Y externes, et au remappage de la ROM de
+  bootstrap), pointeurs de fonction simples au lieu de pointeurs de membre, double aiguillage des
+  mouvements parallèles. Éliminées, mesures à l'appui : `docs/PERFORMANCE.md` § 8 (détection des
+  boucles d'attente conservée, saut des `jclr`, prologue hors ligne).
+- **Ordonnanceur et SCC : points chauds du Falcon** · P3 ⭘ — `Scheduler::runTo` fait ~24 % du
+  temps inclusif sur Sonolumineszenz (profil `sample` du 2026-12-10), `Scc::onBrgEvent` et
+  `updateRR0` ~3 %. Les rendre paresseux changeait les échéances sérialisées (écarté au § 7 de
+  `PERFORMANCE.md` pour le TT) ; chercher un gain qui garde l'état identique, mesuré en cycles.
 
 ### Questions du 68000
 
@@ -1107,7 +1147,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :
   - Web : mesurer l'empreinte mémoire à la sauvegarde et à la reprise au plafond actuel de 256 Mio dans `check_web_jspi.mjs`, puis vérifier le refus d'une allocation au-delà du budget. Toute hausse du plafond dépend de ces résultats.
   - la cadence sur un téléphone, un Pi et sous Windows : le 68030 coûte 4 à 9 fois un ST au headless (`run_perfbench.py --budget` : TT EmuTOS ×1,1 du temps réel, Falcon ×1,5 à ×1,8 sur un Mac chargé ; profil et points chauds restants dans [PERFORMANCE.md § 7](docs/PERFORMANCE.md#7-le-68030-du-tt-et-du-falcon-2026-12-04)) ; la page web tient à peu près le temps réel dans Chrome sur ce Mac. Jamais lancés sur un appareil Android réel, un Pi ou Windows ;
-  - rares ralentissements de Sonolumineszenz 1.2 dans le GUI, vus par l'auteur le 2026-12-09 sur le MacBook Air M1 8 Gio de développement, sous une forte charge hôte (charge 8 à 11). Mesurés le 2026-12-10 sous un build parallèle (charge ~5) : ×1,84 du temps réel au pire passage au headless, aucun trou du son en 15 000 trames au GUI ; le rattrapage du DSP56001 fait près de la moitié de l'émulation, allégé de 7,5 % le même jour ; un build PGO + LTO entraîné sur les démos Falcon en retire 26 % de plus ([PERFORMANCE.md § 8](docs/PERFORMANCE.md#8-sonolumineszenz-dans-le-gui-dun-macbook-air-2026-12-10)). Restent la passe sur un Mac au repos et une passe sous une charge de 8 à 11 ;
+  - rares ralentissements de Sonolumineszenz 1.2 dans le GUI, vus par l'auteur le 2026-12-09 sur le MacBook Air M1 8 Gio de développement, sous une forte charge hôte (charge 8 à 11). Mesurés le 2026-12-10 sous un build parallèle (charge ~5) : ×1,84 du temps réel au pire passage au headless, aucun trou du son en 15 000 trames au GUI ; le rattrapage du DSP56001 fait près de la moitié de l'émulation, allégé de 7,5 % le même jour ; un build PGO + LTO entraîné sur les démos Falcon en retire 26 % de plus, en service dans les paquets de bureau depuis le même jour ([PERFORMANCE.md § 8](docs/PERFORMANCE.md#8-sonolumineszenz-dans-le-gui-dun-macbook-air-2026-12-10)). Restent la passe sur un Mac au repos et une passe sous une charge de 8 à 11 ;
   - le disque dur (SCSI 0 du TT, IDE maître du Falcon), le CD-ROM (SCSI ID 6) et la TT-RAM ont leur page DRIVES et leur réglage ROM sur Android, leurs contrôles sur la page web (2026-12-04 ; TT-RAM jusqu'à 1 024 Mio sur Android comme le GUI depuis le 2026-12-05, 256 Mio sur la page web tant qu'un état sauvegardé n'y a pas été mesuré au-delà, grammaire `parseTtRamMiB`) : l'APK n'a pas été reconstruit ni lancé avec ce code (vérifié par `-fsyntax-only` du NDK et le selftest ; le 2026-12-05, pas de JDK 17 sur ce Mac et son téléchargement refusé) ; la page web passe le scénario `drives` de `check_web_jspi.mjs` (MEMFS libéré des disques remplacés, refusés ou éjectés depuis le 2026-12-05), sans pilote réel ni image de disque dur formatée ;
 - **SCSI du Falcon** · P2 ◐ — le 5380 répond par le DMA ST ([guide](docs/FALCON_BRINGUP.md#disque-scsi), `run_falcon_scsi.py`). Restent :
   - les valeurs [F] : débit de 2 Mo/s (plafond du Service Guide), rafales du SDMA, adresse de fin +16 reprise de Hatari, bits d'état de `$FF860E/F` (DISKCHNG, MDET1/2 ; le bit 3, état du DMA, est sourcé par le TOS d'Atari mais sa durée à 1 n'est pas modélisée) ;

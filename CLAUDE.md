@@ -59,6 +59,7 @@ clos et ne fait plus foi va dans `docs/archive/` (hors contrôle d'ancres).
 | [`docs/HATARI_AUTOMATION.md`](docs/HATARI_AUTOMATION.md) | Exécuter Hatari en **oracle headless** (boot → PNG, traces, `--cmd-fifo`). |
 | [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) | **Cas tranchés** : titres corrigés OU jugés fidèles, avec la recette. À lire avant de rouvrir un « bug ». |
 | [`docs/TEST_SOFTWARE.md`](docs/TEST_SOFTWARE.md) | Catalogue des **logiciels étalons** par sous-système. |
+| [`docs/HARDWARE_SOURCES.md`](docs/HARDWARE_SOURCES.md) | **Sources relevées sur le fer** au-delà des tests de Cyprian (HWTST, NemBench, CoreMark, OSSC, bus errors…) : provenance, grade, licence, relevés recueillis. Règle : sans licence déclarée = sans modification, avec attribution. |
 | [`docs/CYCLE_ACCURACY.md`](docs/CYCLE_ACCURACY.md) | **Précision cycle** : modèle Hatari, acquis, inventaire priorisé du restant. |
 
 **Bancs contre le silicium**
