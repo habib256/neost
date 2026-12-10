@@ -48,12 +48,12 @@ GLFW_STATIC_LIBS="$(pkg-config --static --libs glfw3)"
 test -n "$GLFW_STATIC_LIBS" || { echo "ERREUR : pkg-config ne connaît pas glfw3" >&2; exit 1; }
 echo "GLFW statique : $GLFW_STATIC_LIBS"
 
-cmake -B "$BUILD_DIR" -G Ninja \
-      -DCMAKE_BUILD_TYPE=Release \
+# PGO + LTO (packaging/pgo_build.sh) : neost-headless.exe instrumenté, entraîné sur le
+# runner, puis tout recompilé dans le même dossier. Drapeaux de lien par PGO_LDFLAGS.
+PGO_LDFLAGS="-static -static-libgcc -static-libstdc++" \
+    packaging/pgo_build.sh "$BUILD_DIR" -G Ninja \
       -DNEOST_VERSION_STR="$VERSION" \
-      -DNEOST_WIN_GLFW_LIBS="$GLFW_STATIC_LIBS" \
-      -DCMAKE_EXE_LINKER_FLAGS="-static -static-libgcc -static-libstdc++"
-cmake --build "$BUILD_DIR" -j"$(nproc)"
+      -DNEOST_WIN_GLFW_LIBS="$GLFW_STATIC_LIBS"
 
 test -f "$BUILD_DIR/neost.exe" \
   || { echo "ERREUR : neost.exe absent — GLFW/OpenGL n'ont pas été trouvés, le GUI n'a pas été construit" >&2; exit 1; }

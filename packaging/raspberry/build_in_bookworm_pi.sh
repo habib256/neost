@@ -42,7 +42,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -y --no-install-recommends \
     cmake g++ make binutils file ca-certificates libglfw3-dev libgl1-mesa-dev \
-    curl desktop-file-utils unzip
+    curl desktop-file-utils
 
 echo "[build_in_bookworm_pi] cible : -mcpu=$MCPU"
 echo 'int main(){}' | g++ -x c++ -mcpu="$MCPU" -o /dev/null - \

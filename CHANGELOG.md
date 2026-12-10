@@ -73,6 +73,19 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-10 — PGO + LTO pour les paquets macOS, AppImage et Windows
+
+- **Build** : `packaging/pgo_build.sh`, commun à `package_macos.sh`, `build_in_bionic.sh`,
+  `build_mingw.sh` et au job AppImage aarch64 : binaire instrumenté, parcours
+  `pgo_train.sh`, contrôle des profils (build refusé sans profil du 68000, du bus, du
+  Shifter, de Moira et du DSP), recompilation avec profil et LTO dans le même dossier.
+  `NEOST_PGO=0` garde le build simple. Délais des quatre jobs portés à 90 minutes.
+- **Entraînement** : décompression des démos Falcon par `cmake -E tar` (l'image bionic n'a
+  ni unzip ni Python) ; deux charges de mixage du son. 20 charges publiques.
+- **Mesure locale** (clang, M1) : −27 % de cycles sur le Falcon sous TOS 4.04, empreintes
+  identiques. Web et Android restent en `-O3`.
+  [Détail](docs/PERFORMANCE.md#8-sonolumineszenz-dans-le-gui-dun-macbook-air-2026-12-10)
+
 ## 2026-12-10 — Tests BLiTTER de Cyprian versionnés, photos comprises
 
 - **Licence** : Cyprian a confirmé que ses tests BLiTTER STE et les photos de son STE réel

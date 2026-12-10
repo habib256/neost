@@ -111,7 +111,7 @@ jobs:
   linux-bionic:
     needs: version
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90    # PGO : deux compilations + entraînement
     permissions:
       contents: read
       packages: read          # tirer l'image builder depuis GHCR
@@ -261,7 +261,7 @@ jobs:
   linux-arm64:
     needs: version
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 45
+    timeout-minutes: 90    # PGO : deux compilations + entraînement
     steps:
       - uses: actions/checkout@v5
         with:
@@ -290,10 +290,10 @@ jobs:
           # project(VERSION) de CMake (0.1.0) et la garde « --version | grep
           # $NEOST_VERSION » plus bas échoue à TOUS les coups — or `publish` a
           # besoin de ce job, donc aucune release ne pouvait sortir.
-          cmake -B build -DCMAKE_BUILD_TYPE=Release \
-                -DNEOST_VERSION_STR="${NEOST_VERSION}" \
-                -DCMAKE_EXE_LINKER_FLAGS="-static-libstdc++ -static-libgcc"
-          cmake --build build -j"$(nproc)"
+          # PGO + LTO (packaging/pgo_build.sh) : deux passes dans build/, entraînement
+          # entre les deux ; la suite full ci-dessous juge ensuite CE binaire au pixel.
+          PGO_LDFLAGS="-static-libstdc++ -static-libgcc" \
+              packaging/pgo_build.sh build -DNEOST_VERSION_STR="${NEOST_VERSION}"
           test -x build/neost   # le GUI DOIT être là (GLFW trouvé), pas juste le headless
 
       # Le SEUL filet de validation du projet (cf. CLAUDE.md : pas de tests unitaires,
@@ -594,7 +594,7 @@ jobs:
   macos:
     needs: version
     runs-on: macos-15          # Apple Silicon natif
-    timeout-minutes: 45
+    timeout-minutes: 90    # PGO : deux compilations + entraînement
     steps:
       - uses: actions/checkout@v5
         with:
@@ -795,7 +795,7 @@ jobs:
   windows:
     needs: version
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 90    # PGO : deux compilations + entraînement
     defaults:
       run:
         shell: msys2 {0}

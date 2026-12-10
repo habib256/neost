@@ -26,10 +26,10 @@ git config --global --add safe.directory '*'
 # -static-libstdc++/-static-libgcc : le SEUL plancher libc que l'AppImage
 # impose doit être la glibc (2.27) — les symboles GLIBCXX/libgcc de gcc-11
 # relèveraient sinon le plancher au-dessus de ce que Mint 19 embarque.
-cmake -B build-bionic -DCMAKE_BUILD_TYPE=Release \
-    -DNEOST_VERSION_STR="${NEOST_VERSION:-dev}" \
-    -DCMAKE_EXE_LINKER_FLAGS="-static-libstdc++ -static-libgcc"
-cmake --build build-bionic -j"$(nproc)"
+# PGO + LTO (packaging/pgo_build.sh) : instrumenté, entraîné, recompilé dans build-bionic.
+# Les drapeaux de lien passent par PGO_LDFLAGS, que le script complète.
+PGO_LDFLAGS="-static-libstdc++ -static-libgcc" \
+    packaging/pgo_build.sh build-bionic -DNEOST_VERSION_STR="${NEOST_VERSION:-dev}"
 test -x build-bionic/neost || { echo "ERREUR : frontend GUI non construit (GLFW ?)"; exit 1; }
 
 # Les outils AppImage viennent de l'image (NEOST_APPIMAGE_TOOLS_DIR).
