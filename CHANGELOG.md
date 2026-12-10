@@ -73,6 +73,21 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-10 — NemBench, CoreMark et relevés OSSC versionnés ; trois relevés du blitter
+
+- **Versionnés tels quels, avec attribution** (règle du projet pour les sources sans licence) :
+  NemBench 2.1 de Douglas Little (`disks/etalons/nembench/`, retrouvé dans la Fujiology Archive :
+  sa référence intégrée est un Falcon de série), CoreMark pour Atari de Christian Zietz
+  (`disks/etalons/coremark/`, Apache-2.0) et la page des bordures d'overscan relevées à l'OSSC,
+  hébergée par Anders Eriksson (`disks/etalons/ossc_overscan/` ; ses PNG sont des schémas de la
+  trame, pas des captures). GemBench 6 (« personal nonprofit usage only ») reste en local.
+- **Relevés recueillis** dans les fils d'atari-forum : son DMA du STE entre 50 065 et 50 068 Hz sur
+  sept machines (HWTST) ; ligne GPIP3 du blitter inversée sur GSTMCU + blitter intégré
+  (`BLITBUG.PRG`, décembre 2026) ; accès bus du blitter du Falcon en 5 horloges (traces
+  d'analyseur logique) ; registre de version $0040 ou $003F selon le fondeur. Au `TODO.md` § 3.3
+  et § 5, avec la liste des pièces jointes à rapatrier connecté.
+  [Tableaux](docs/HARDWARE_SOURCES.md#relevés-recueillis-dans-les-fils-2026-12-10)
+
 ## 2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées
 
 - **Rejeu** : `run_hatari_suite.py` joue `buserr_b.prg`/`buserr_w.prg` sous EmuTOS 512 sur le TT et

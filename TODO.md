@@ -212,6 +212,29 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   60 tours rAF/s avant le blit, contrôles sautés). Safari non pilotable sans « Allow remote automation ».
 - **DMA externe prioritaire sur le blitter en HOG** · P3 ⭘ · [F] — netlist 4082, DMARQ,
   confiance basse.
+- **Ligne GPIP3 du blitter inversée sur GSTMCU + blitter intégré** · P2 ⭘ — [A] tiers,
+  atari-forum t=46862 p=506829 (Darren Birks, `BLITBUG.PRG`, décembre 2026) : sur les STE et
+  Mega STE à GSTMCU et blitter intégrés C302183-001, le niveau de GPIP3 (fin de blit) est inversé
+  avant, pendant et après un blit (DaveHarrison ; Christian Zietz p=506923 sur Mega STE ;
+  neanderthal p=507017) ; normal avec un blitter externe. Sans objet sur Falcon (GPIP3 au DSP,
+  Cyprian p=506896). Programme à rapatrier (§ 5), puis modéliser selon la révision de carte.
+- **Accès bus du blitter sur Falcon : 5 horloges** · P2 ⭘ — [A] tiers : traces d'analyseur
+  logique d'un Falcon réel (redpixel, t=45254 p=484654, liens OneDrive publics) sur
+  `FalconBLiTTER.zip` de Cyprian (p=484606, avec le source) ; ijor, p=484666 : « Blitter bus
+  cycles take 5 clock cycles ». NeoST prend les valeurs du STE ([F], item « Câblage d'entrées
+  Falcon restant » du § 10). Rapatrier programme et traces, puis dater.
+- **Registre de version du blitter : $0040 ou $003F selon le fondeur** · P3 ⭘ — [A] tiers,
+  ijor, t=40138 p=412763 (test qui compte les mots d'une passe non-HOG, une vingtaine de machines) :
+  $003F sur les blitters SGS-Thomson C101643-011 (1040 STfm datecode 9018, 1040 STE datecode 8942,
+  Mega STE, Mega ST 1), $0040 sur National MM9092V, IST et la plupart des STE. Hatari rend $003F,
+  MiST et MiSTer $0040. Choix du fondeur à exposer ou à documenter.
+- **Débit HOG/BLIT relevé par Cyprian** · P3 ⭘ — [A] tiers, t=26988 p=259999 (2014) : pour 52 Mo,
+  Falcon 030 16 MHz HOG 17,9 s et BLIT 69,7 s ; 1040 STE HOG 26,5 s et BLIT 58,5 s. Rejouer avec
+  son programme (à rapatrier) et comparer.
+- **Variante `BLiT_H6a4c` de Cyprian** · P3 ⏸ utilisateur — t=30908 p=313292 (2017) : blit retardé
+  par 30 DIVS, « delays the BLiTTER pass by about 8.5 raster lines (about 4456 CPU cycles) » sur
+  un 1040 STE réel (p=313395). NeoST a `4f` et `4h`, pas `4c`. À rapatrier, puis à ajouter au banc
+  de Cyprian (son accord du 2026-12-10 couvre ses tests).
 - **Résidu blitter/IRQ Mega STE 16 MHz** · P2 ⏸ IACK — comparaison temporelle exacte ; deux
   défauts Hatari isolés, 12-24 cycles résiduels après corrections expérimentales. Attend la
   latence IACK (§ 9). → `docs/HATARI_MEGASTE_AUDIT.md`
@@ -425,18 +448,24 @@ auteur, source, empreinte, `README.txt` à côté, comme `disks/etalons/cyprian/
 logiciel commercial ; une restriction écrite de l'auteur (archive CENTEK). Une pièce jointe
 réservée aux membres d'un forum reste à rapatrier par l'auteur du projet (aucun compte créé).
 
-- **Fréquence du son DMA du STE (HWTST)** · P2 ⭘ — [A] tiers, atari-forum t=24853 : 50 067 Hz sur
-  1040 STE, 50 067 à 50 068 Hz sur Mega STE (Cyprian), 49 172 Hz sur Falcon (DarkLord). Ajouter
-  ce verdict, à ±1 Hz, à `tools/run_hwtst_loop.py`, qui ne juge aujourd'hui que l'horloge du CPU.
+- **Fréquence du son DMA du STE (HWTST)** · P2 ⭘ — [A] tiers, atari-forum t=24862 et t=24853 :
+  sur sept STE et Mega STE de six membres, de 50 065 à 50 068 Hz (Jungsi 50 065, devo 50 066,
+  wietze 50 065, Cyprian 50 065 à 50 068, bullis1 en NTSC 50 066-50 067, AtariZoll 50 065 et
+  50 067), précision annoncée ±4 Hz ([E] par l'auteur, p=229528). Les 49 172 Hz de DarkLord
+  viennent d'un Falcon modifié à 95 MHz : hors jeu. Ajouter ce verdict, dans la fourchette, à
+  `tools/run_hwtst_loop.py`, qui ne juge aujourd'hui que l'horloge du CPU. Tableau complet des
+  relevés : `docs/HARDWARE_SOURCES.md`.
 - **Loi de volume du YM2149 de gwEm** · P2 ⭘ — [A] tiers, *Alive* n° 9 (2004) : 16 niveaux d'une
   voie, mesurés à l'oscilloscope Tektronix sur un Mega ST 2. Comparer à `YM2149::dacTable()` (table
   de Paulo Simoes, citée [D]) et consigner l'écart ; valeurs citées avec attribution.
-- **Banc OSSC des bordures d'overscan** · P2 ⭘ — [A] tiers, https://ae.dhs.nu/hatari_overscan :
+- **Banc OSSC des bordures d'overscan** · P2 ⭘ — page et images versionnées dans
+  `disks/etalons/ossc_overscan/` (page personnelle d'Anders Eriksson ; les PNG sont des schémas de
+  la trame qui encodent les mesures, pas des captures). [A] tiers, https://ae.dhs.nu/hatari_overscan :
   STfm WS1 à WS4 et STe à 50,03 Hz capturés par un OSSC 0.79 ; bordure gauche 51/48/51/49 px selon
   le wakestate (Hatari 48), droite 41-42 px (Hatari 44), 9 lignes de fond au-dessus de l'image
   (Hatari 0). Réassembler la boucle publiée (`m68k-elf-as` est installé sur le Mac de dev), juger
   d'abord le relatif (écarts entre wakestates, gauche/droite, 4 px face à ST-LOW), puis rouvrir les
-  items `flixfull` et `shforstv`. Auteur de la page non identifié (site du groupe DHS).
+  items `flixfull` et `shforstv`.
 - **Bit 0 de `$FF820A` sur STE : écran noir** · P2 ⭘ — [A] tiers, Steven Seagal (Steem SSE),
   atari-forum p=291746 : « on my STE + CRT monitor […] instant black display, reset necessary ».
   NeoST mémorise le bit sans effet visible apparent : vérifier, puis modéliser.
@@ -444,20 +473,33 @@ réservée aux membres d'un forum reste à rapatrier par l'auteur du projet (auc
   `hardware` possibles du TT et du Falcon. [A] NemBench 2.1, Falcon de série (Xerus, atari-forum
   p=212023) : ST-RAM 5,475 Mo/s en lecture et 6,660 en écriture en 2 couleurs, ×0,75 en True Color
   — la contention vidéo que `FALCON_BRINGUP.md` tient en [F] ; TT (t=17970, Cyprian p=463354) :
-  ST-RAM 7,867 Mo/s. Binaire NemBench introuvable. [A] CoreMark de Christian Zietz
-  (https://github.com/czietz/coremark/wiki/Results, `coremark-68k.zip` en release, licence non
-  déclarée) : ST 1,92 ; Mega STE 16 MHz 2,12 sans cache, 3,62 avec ; Falcon 3,17 à 6,49 selon le
+  ST-RAM 7,867 Mo/s ; le « Falcon 5,345 » du tableau de Cyprian vient d'un Falcon à carte
+  Magnum. NemBench 2.1 (Douglas Little, sa référence intégrée est un Falcon de série) est versionné
+  dans `disks/etalons/nembench/`. [A] CoreMark de Christian Zietz, versionné dans
+  `disks/etalons/coremark/` (Apache-2.0, https://github.com/czietz/coremark/wiki/Results) : ST 1,92 ; Mega STE 16 MHz 2,12 sans cache, 3,62 avec ; Falcon 3,17 à 6,49 selon le
   mode ; TT 7,80 et 8,70. Relire la configuration de chaque ligne avant d'en faire une référence.
   [A] Archive CENTEK (`bench.zip`, R. Czuba) : à citer seulement, publication interdite sans
   accord écrit ; la colonne « F030 » de `CT2SPEED.TXT` est un Falcon à carte CT2A.
-- **Hardscroll 4 px de Paulo Simoes** · P3 ⏸ utilisateur — `4bit.prg`, `beemove0.prg`,
-  `beeshft0/1/2.prg`, atari-forum p=236046 (août 2013), pièces jointes réservées aux membres ;
+- **Hardscroll 4 px de Paulo Simoes** · P3 ⏸ utilisateur — fil t=24855, lot final TOSHIFT,
+  BEEMOVE0, BEESHFT1/2/3 en p=236184 (affichent le wakestate détecté), pièces jointes réservées
+  aux membres (liste ci-dessous) ;
   relevés écrits, wakestate par wakestate, sur les STF de ljbk et de Nicolas Pomarède. Jugement
   qualitatif possible (plans décalés, bandes). NeoST n'a ce sujet qu'en `rtl` (`rtl_lomedlo`).
 - **Oracles de grade D/E, priorité basse** · P3 ⭘ — `div68kCycleAccurate.c` d'ijor (GPL-2.0+,
   cycles exacts de DIVU 76-136 et DIVS 120-156, méthode non dite : [E]) comme oracle dans
   `neost-selftest` ; cible Atari de cputest de WinUAE (`cputest/atari.S`, `makefile.st`, GPL-2.0,
   attendus du cœur UAE : [D]) pour les trames d'exception dans le vrai plan mémoire.
+- **Pièces jointes atari-forum à rapatrier (connecté)** · P2 ⏸ utilisateur — introuvables sur les
+  miroirs publics (Wayback compris) le 2026-12-10. Par priorité :
+  1. HWTST : t=24862 p=229310 (v004), p=229264 (v003), p=229221 (v2A), p=229120 ; t=24853
+     p=229092, p=229069, p=229063, p=229009 (photo du quartz 32,02840 MHz) ;
+  2. hardscroll de ljbk : t=24855 p=236184 d'abord, puis p=236047, 236038, 235998, 235590,
+     235571 (WAKE_UP), 233392 et 233406 (4bit.prg d'origine et V05), 236067, 235779, 235815 ;
+  3. tests blitter de Cyprian : t=30908 p=313060, 313181, 313292 (`BLiT_H6a4c`) ; t=11630 p=96197
+     (2007, capture d'un STE réel) ; t=24488 p=224344 ; t=26988 p=259999 (débit HOG/BLIT) ;
+  4. Falcon : t=45254 p=484606 (`FalconBLiTTER.zip`, source) et les traces OneDrive de p=484654 ;
+  5. t=40138 p=412763 (version du blitter, ijor) ; t=46862 p=506829 (`BLITBUG.PRG`).
+  Sans licence déclarée : versionnables tels quels avec attribution (règle ci-dessus).
 - **Auteurs à solliciter** · P2 ⏸ utilisateur — constats et demandes, sans engagement public :
   Paulo Simoes (protocole et machine de la table YM 16³ ; ses programmes, sans licence, se
   versionnent avec attribution) ; Cyprian (ses relevés NemBench du TT, ses « good test programs » remerciés par Steem SSE,
@@ -468,8 +510,8 @@ réservée aux membres d'un forum reste à rapatrier par l'auteur du projet (auc
   (netlist et photos du VIDEL et du Combel, https://mikrosk.github.io/decap) ; qq1975b et Xerus
   (configuration exacte de leurs Falcon). Chaque relevé `hardware` nomme la machine exacte : les
   relevés connus viennent souvent de machines modifiées (Magnum, CT2A, Falcon à 95 MHz, VME).
-- **Recherches restées sans réponse** · P3 ⏸ source — binaires et licences de NemBench 2.1,
-  GemBench 6 et HWTST ; auteur de la page OSSC ; identité de `FRACTAL.PRG` v2 (CENTEK) ; page
+- **Recherches restées sans réponse** · P3 ⏸ source — binaires et licences de HWTST (GemBench 6 : obtenu, « free for personal nonprofit usage only » — joué en local depuis
+  `disks/st/gembench/`, non versionné) ; identité de `FRACTAL.PRG` v2 (CENTEK) ; page
   wiki `ST_STE_Scanlines` de Troed et ses traces d'analyseur logique ; documentation des tests
   matériels de Steem SSE et notes de `SSEShifter.cpp` (piste la plus prometteuse) ; fils de mesures
   d'exxosforum hors celui de Cyprian ; atari-forum p=238938 (début de ligne STE 4 cycles plus tôt) ;

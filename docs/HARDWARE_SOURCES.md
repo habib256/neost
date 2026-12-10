@@ -137,8 +137,12 @@ Les autres tests de la page :
 - **Limites de l'instrument** : l'OSSC « cut the image short at the bottom to only 273 lines ».
   Les fonds sont mesurés « with ruler », à quelques pixels près.
 
-La page publie la boucle d'overscan et sert huit PNG (HTTP 200 vérifié). Elle ne donne ni auteur,
-ni licence, ni révision de carte. L'attribution à Anders Eriksson n'est qu'une inférence.
+La page publie la boucle d'overscan et sert huit PNG, versionnés avec elle dans
+`disks/etalons/ossc_overscan/` (2026-12-10). **Ces PNG ne sont pas des captures** : ce sont des
+schémas dessinés de la trame 512 × 313, en couleurs conventionnelles, qui encodent les mesures au
+pixel ; les mesures elles-mêmes viennent de l'OSSC. La page n'est pas signée et ne donne ni
+licence ni révision de carte ; elle est hébergée sur la page personnelle d'Anders Eriksson
+(« This is the homepage of Anders Eriksson », https://ae.dhs.nu/).
 
 **Pourquoi c'est important pour NeoST.** `TODO.md` garde ouvert l'item `screen/flixfull.prg` en
 [F] : « NeoST est 4 px à gauche d'Hatari… Tranche : une capture sur machine. » La réserve [F] de
@@ -245,9 +249,12 @@ Cyprian a réuni ces chiffres dans un tableau en 2024. On y trouve « Falcon 030
 Falcon, fait par qq1975b, a été pris avec une carte Magnum, en ST haute : seule sa colonne ST-RAM
 vaut pour une machine de série ([atari-forum p=233999](https://www.atari-forum.com/viewtopic.php?p=233999)).
 
-**Le blocage** : le binaire de NemBench et sa licence restent introuvables. L'auteur est seulement
-nommé « TITAN » par CENTEK. Sans binaire, il faudrait reconstruire ses boucles, et le jugement
-tomberait au rang de calcul.
+**Binaire retrouvé le 2026-12-10.** L'auteur est Douglas Little (« Doug @ BSS », Black Scorpion
+Software) ; « TITAN » désigne Titan Designs, qui diffusait Nemesis et Afterburner040. NemBench 2.1
+est dans le « MC68040 ToolKit » (freeware, « copyright (c) 1996-7 Douglas Little », sans licence
+écrite), versionné dans `disks/etalons/nembench/` (`TK505.ZIP` de la Fujiology Archive, binaire
+de référence CRC `fe66569a`). Son doc dit qu'il compare « with a stock Falcon030 » en ST haute
+monochrome : la référence d'un Falcon de série est dans le binaire.
 
 ### CoreMark de Christian Zietz, le plus facile à lancer
 
@@ -330,7 +337,7 @@ grade [E] sans licence
 | Loi YM de gwEm | Mega ST | [A] | Aucune ; valeurs citables | Faible : extraire une voie de `dacTable()` | Aucune pour les valeurs |
 | Captures OSSC des bordures | STfm WS1-4, STe | [A] | Aucune | Moyen : réassembler la boucle, recadrer, compter les pixels | Aucune (sans licence : avec attribution) ; auteur à identifier |
 | CoreMark | ST à TT et Falcon | [A] (lignes réelles) | NOASSERTION | Faible : binaire en AUTO, lire le score | Aucune (sans licence : avec attribution) |
-| NemBench 2.1 | Falcon, TT | [A] | Inconnue ; binaire introuvable | Moyen : trouver le binaire, lire l'écran texte | Auteur inconnu (« TITAN ») |
+| NemBench 2.1 | Falcon, TT | [A] | Freeware sans licence (D. Little) : avec attribution | Moyen : binaire versionné, lire l'écran texte | Aucune |
 | CENTEK `bench.zip` | Falcon | [A] « ORIGINAL F030 », [E] analyse | Publication interdite sans accord écrit | Comparaison de chiffres | R. Czuba, pour versionner |
 | Hardscroll de ljbk | STF WS1-4 | [A] texte | Aucune ; binaires réservés aux membres | Moyen : compte atari-forum ou réécriture | Aucune ; pièces jointes à rapatrier par l'auteur du projet |
 | `$FF820A` bit 0 sur STE | STE | [A] une phrase | Fait citable | Très faible | Aucune |
@@ -367,3 +374,54 @@ un [A] masque un [E].
 Les étapes réalisables sans permission, les auteurs à solliciter (constats seulement, sans
 engagement public) et les recherches restées sans réponse sont au [`TODO.md`](../TODO.md) § 5,
 « Sources de grade A à exploiter ».
+
+## Relevés recueillis dans les fils (2026-12-10)
+
+Recueillis en invité dans le texte des fils d'atari-forum ; les pièces jointes (programmes,
+images) restent à rapatrier connecté (`TODO.md` § 5, « Pièces jointes atari-forum à rapatrier »).
+
+### HWTST de Paulo Simoes (ljbk)
+
+**Résultats sur machines réelles** — [A] tiers, texte des messages, enregistré dans
+les fils t=24862 et t=24853 (texte lu en invité le 2026-12-10).
+Format : VBL CYCLES / MFP_VBL / MFPCALC / TIME_LP / SOUND DMA.
+
+| Message | Machine | Valeurs |
+|---|---|---|
+| p=229120 ljbk | 1040 STF, TOS 1.0 UK, quartz 32,02840 MHz | Mono 112220 / 8006438 / 8006434 / — ; NTSC 133604 / 8006742 / 8006434 ; PAL 160244 / 8006935 / 8006324 / 8006434 ; pas de son DMA |
+| p=229120 (npomarede) | 520 STF, TOS 1.0 FR | 160244 / 8010583 ou 8010713 / 800997 [sic] ou 8010101 / 8010145 ou 8010170 |
+| p=229160 wietze | Mega ST 1, TOS 1.02 | 160244 / 8010322 / 8009710 / 8009801 |
+| p=229160 wietze | 1040 STF, TOS 1.00 | 160244 / 8010453 / 8009841 / 8009973 |
+| p=229306 DarkLord | Mega ST4, 8 MHz, NTSC | 133604 / 8010295 / 8010295 / 8009850 |
+| p=229306 DarkLord | Falcon TOS 4.04 **modifié à 95 MHz** | TIME_LP 9874751 ; SOUND DMA 49172 (pas une machine de série) |
+| p=229358 Jungsi | 1040 STE 4 Mo | 160258 / 8020732 / 8020732 / 8020811 / **50065** |
+| p=229457 devo | 520 STE, TOS 1.06, mono PAL | 112228 / 8020835 / 8021079 / 8021032 / **50066** |
+| p=229459 wietze | 520 STE, TOS 1.06 | 160244 / 8020632 / 8020020 / 8020246 / **50065** |
+| p=230898 Cyprian | STE, passes 1 et 2 | 160256 / 8020978 / 8020978 / 8021032 et 8021057 / **50068**, **50067** |
+| p=230898 Cyprian | Mega STE, passes 1 et 2 | 160256 / 8020978 / 8020978 / 8021155 et 8021180 / **50065**, **50067** |
+| t=24853 p=230828 Cyprian | Mega STE (2 passes), 1040 STE (version antérieure) | 160244 / 8021025 / 8020413 / 8020541 et 8020566 / **50067**, **50068** ; STE : 160244 / 8020894 / 8020282 / 8020467 / **50067** |
+| p=237860 bullis1 | Mega STE **NTSC**, 6 passes (8 et 16 MHz, cache on/off) | 8 MHz sans cache : 133606 / 8053933 / 8053933 / 8054038 / **50066-50067** |
+| p=240430 AtariZoll | Mega STE PAL, TOS 2.06 | 8 MHz : 160268 / 8020763 / 8021252 / 8020344 / **50065** ; 16 MHz : 50067 |
+
+Précision déclarée par l'auteur (p=229528, [E] auto-déclaré) : VBL ±2 cycles, MFP_VBL ±250 Hz,
+TIME_LP ±40 Hz, son DMA ±4 Hz. Cyprian lui-même relève aussi 50065 sur
+son Mega STE (p=230898), et sur sept STE/Mega STE de six membres le son DMA s'étale de
+50065 à 50068 Hz, dans la marge de ±4 Hz annoncée.
+
+### Autres tests du blitter, relevés sur le fer
+
+Les « good test programs » que Steem SSE 3.9.2 remercie (« Thx Cyprian for good test programs »)
+sont la famille BLiT_H6a de mars 2017, celle de `disks/etalons/cyprian/`. Le paquet Steem SSE 4.2.1
+ne contient aucun programme de test.
+
+| Message | Date | Contenu | Résultats réels publiés |
+|---|---|---|---|
+| t=11630 **p=96197** | 2007-07-28 | Premier test CPU/BLiTTER : MULU préchargé pendant un blit lancé par `move.b`, `asl` ou `add.w`. « works properly the only on real STE! » | Capture d'un STE réel jointe (derrière connexion) |
+| t=24488 p=224344 | 2013-01-22 | « simple blitter test » : halftone vers palette, barres colorées | Image jointe |
+| t=26988 p=259999 | 2014-10-14 | Test de débit HOG/BLIT ([A] texte) | **Falcon 030 16 MHz** : HOG 17,9 s, BLIT 69,7 s ; **1040 STE** : HOG 26,5 s, BLIT 58,5 s pour 52 Mo. Le fil complet est sur Google Groups pl.comp.sys.atari (`kuSUc8aS9xk`) |
+| t=30908 p=313060 | 2017-03-05 | PRG et capture d'un STE réel (MULU ∥ blit) | « Steem shows two more black stripes than real hardware » |
+| t=30908 p=313181 | 2017-03-06 | `BLiT_H6a.JPG` | « on the STE every BLiTTER pass starts every 130 bus cycles » |
+| t=30908 p=313292 | 2017-03-07 | `BLiT_H6a4c.png` (BLIT retardé par 30 × DIVS) | « delays the BLiTTER pass by about 8.5 raster lines (about 4456 CPU cycles) » ; p=313395 : « real hardware - 1040 STE ». **La variante `4c` manque à NeoST**, qui a `4f` et `4h` |
+| t=45254 **p=484606** | 2025-08-21 | `FalconBLiTTER.zip` : `BLT_HO_C.TOS`, `BLT_NH.TOS`, `BLT_NH_C.TOS`, **avec le source** | **Traces d'analyseur logique d'un Falcon réel** (redpixel, p=484654), sur des liens OneDrive publics (liste ci-dessous). ijor, p=484666 : « Blitter bus cycles take 5 clock cycles » sur Falcon. Capture `Logic_BLiTTER_HOG_Cache.png` en p=484661 |
+| t=40138 **p=412763** (ijor) | 2021-02-17 | « Blitter version test » : compte les mots d'une passe non-HOG | **0040 ou 003F selon le fondeur**, une vingtaine de machines réelles. 003F : blitters SGS-Thomson C101643-011 (czietz : 1040STfm datecode 9018 ; 1040STE datecode 8942), Mega STe, Mega ST 1. 0040 : National MM9092V, IST, la plupart des STE. Hatari rend 003F ; MiST et MiSTer 0040. Textes dans `atari-forum_t40138*_posts.txt` |
+| t=46862 **p=506829** (Darren Birks) | 2026-12-06 | `BLITBUG.PRG` : niveau de GPIP3 (fin de blit) avant, pendant et après un blit | **Ligne inversée sur les STE et Mega STE à GSTMCU+blitter intégré C302183-001** (DaveHarrison, czietz p=506923 sur Mega STE, neanderthal p=507017). Normale sur blitter externe. Cyprian (p=506896) : sans objet sur Falcon, où GPIP3 sert au DSP. Fil de décembre 2026, [A] tiers, **nouveau pour NeoST** |
