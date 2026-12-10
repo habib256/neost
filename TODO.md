@@ -579,6 +579,23 @@ licence). Ses propres affirmations sans source sont [E].
   gardes lues dans l'OS invité (`_frclock` +N±1 par trame, `_gl_apid` non nul) ; deux règles :
   chercher si quelqu'un a déjà mesuré avant de poser un F, et « une source citée n'est pas une
   source lue ». Un accord entre MiSTery et `ST4081S.PDF` n'est pas deux témoins.
+- **Idées d'architecture de the-st** · P3 ⭘ *(proposé)* — ses 19 décisions d'architecture
+  (`docs/adr/` du dépôt the-st, chacune avec les alternatives écartées) méritent une relecture
+  face à l'ordonnanceur de NeoST : un seul oscillateur et un seul domaine de temps en ticks
+  entiers (ADR 0001), une ligne de temps par puce (0003), des « fils » entre puces en journaux de
+  valeurs qu'on ne fait qu'allonger (0004), l'ordre d'arrivée pour deux événements au même
+  instant (0007), « le cœur est le silicium » (0015). Principe affiché : une règle enseignable
+  vaut mieux qu'une table de cas particuliers. À lire pour ce qui rendrait NeoST plus simple ou
+  plus sûr (déterminisme, états), sans changer d'architecture sans gain mesuré.
+- **Registre des documents cités mais non lus** · P3 ⭘ *(proposé)* — repris de `ledger.json` de
+  the-st (122 identifiants stables) : un identifiant par document épinglé dans
+  `setup_silicon_refs.sh`, et la liste des documents cités dans le code ou les docs mais jamais
+  épinglés ni lus. Contrôle possible au palier fast, comme les ancres.
+- **Copie de NeoST embarquée par the-st** · P3 ⏸ utilisateur — the-st versionne un instantané
+  de NeoST (`neost/`, `da4eb23d` du 2026-10-28) comme implémentation de référence, aux côtés
+  d'Hatari et de Steem SSE. Cet instantané contient encore `disks/BRUCE LEE - ATARI ST.zip`,
+  image de jeu commercial retirée de NeoST depuis (`d076ca04`). À l'auteur de décider s'il le
+  signale (constat seulement, sans engagement).
 
 ### Instruments
 
