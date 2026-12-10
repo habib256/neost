@@ -396,12 +396,13 @@ après MOVE, ASL.W ou ADD.W sur `$FF8A3C` (après un MULU ou un DIVS) et la date
 du blitter dans la palette. STE, basse résolution, 50 Hz. **Bloquants de release depuis la
 0.7.5** (`docs/RELEASE.md`, étape 5).
 
-Les archives sont des pièces jointes du forum, sans licence : jamais versionnées. Le banc les
-lit dans un cache (`--cache`, `$NEOST_CYPRIAN_CACHE`, défaut `disks/cyprian/`, gitignoré) et
-les télécharge sur demande, empreinte vérifiée ; cache vide → étape NON EXÉCUTÉE (77).
+Les trois archives, photos du STE réel comprises, sont versionnées dans
+`disks/etalons/cyprian/` depuis le 2026-12-10 : Cyprian a confirmé leur licence libre,
+redistribution sans modification et avec attribution (`disks/etalons/cyprian/README.txt`).
+Empreintes vérifiées à chaque lecture ; une archive absente ou altérée de ce dossier fait
+échouer l'étape. Elles ne partent dans aucun paquet.
 
 ```sh
-python3 tools/run_cyprian_blitter.py --fetch     # rapatrie les trois archives, puis compare
 python3 tools/run_cyprian_blitter.py             # EmuTOS 256 FR (palier fast) + TOS 1.62 UK (full)
 python3 tools/run_cyprian_blitter.py --photos    # remesure les photos du STE réel (Pillow)
 ```

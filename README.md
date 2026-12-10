@@ -431,6 +431,12 @@ own; NeoST needs none of them to run.
 The bundled demos — *The Cuddly Demos*, *No Cooper* and *Closure* — are demoscene
 productions, distributed by the scene's own long-standing practice.
 
+The STE BLiTTER tests in [`disks/etalons/cyprian/`](disks/etalons/cyprian/README.txt),
+with the photos of their screen on a real STE, are by **Cyprian**
+([exxosforum](https://www.exxosforum.co.uk/), "Blitter recreation project", 2019-2022),
+redistributed unmodified, with attribution, under the free licence he confirmed. They are
+part of the release test suite; they are not shipped in the packages.
+
 <details>
 <summary><b>Bundled third-party components</b>, with thanks</summary>
 

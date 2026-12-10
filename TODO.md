@@ -392,11 +392,6 @@ le cœur. → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
 - **Kit de mesure pour les possesseurs de TT, Falcon et Mega STE** · P2 ⭘ *(proposé)* — réunir les cartouches de mesure du TT ([guide](docs/TT_BRINGUP.md#relever-les-alias-sur-une-carte-2--2-mio)) et le [protocole de l'IACK](docs/MFP_IACK_MEASUREMENT.md) en une image disque à lancer sur la machine, qui écrit un rapport (machine, révision, relevés) à renvoyer. Chaque relevé reçu monte des items du § 1 et du § 3 au grade A. Communication publique : constats et mode d'emploi, sans promesse.
 - **Documents primaires manquants** · P2 ⏸ source — HD6301 rapatrié le 2026-11-10 (Hitachi, *HD6301/HD6303 Series Handbook*, 1989) ; restent les schémas GLUE/MMU ST et Mega STE,
   schéma du Shifter ST. chzsoft.de consulté le 2026-11-10 : seul le GSTMCU du STE y est.
-- **Versionner les tests BLiTTER de Cyprian, avec son accord** · P2 ⏸ utilisateur — ses tests STE
-  et ses photos d'un STE réel (exxosforum t=79, grade A) sont téléchargés par le banc et vérifiés par
-  SHA-256, jamais versionnés : ce sont des pièces jointes de forum sans licence. Lui demander
-  l'autorisation de les inclure au dépôt (étalons sans téléchargement, en CI comme en local).
-  Communication publique : une demande, sans promesse. → `docs/CASE_STUDIES.md` « Tests BLiTTER de Cyprian »
 - **Pièces jointes des fils decap d'atari-forum** · P2 ⏸ utilisateur — l'auteur doit **s'inscrire
   sur atari-forum.com** : les pièces jointes n'y sont visibles qu'une fois connecté, et le site
   refuse les accès automatiques (Cloudflare). Le texte des deux fils est lu (2026-11-26), notes

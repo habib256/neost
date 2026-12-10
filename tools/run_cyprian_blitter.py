@@ -6,17 +6,18 @@ Ils montrent, couleur par couleur, quand le blitter prend le bus, combien d'acc�
 tranche (65/64), comment il démarre après une écriture du CPU (MOVE, ASL.W ou ADD.W sur $FF8A3C,
 après un MULU ou un DIVS) et où tombent ses écritures dans les registres couleur du Shifter.
 
-Les archives sont des pièces jointes du forum, SANS licence : elles ne se versionnent jamais. Le
-banc les lit dans un cache local (--cache, $NEOST_CYPRIAN_CACHE, défaut disks/cyprian/, gitignoré)
-et sait les télécharger (--fetch), empreinte SHA-256 vérifiée. Archive absente : le test est
-NON EXÉCUTÉ (sortie 77, jamais un faux vert ni un rouge).
+Les archives, photos du STE réel comprises, sont versionnées dans disks/etalons/cyprian/ depuis le
+2026-12-10 : Cyprian a confirmé leur licence libre, redistribution sans modification et avec
+attribution (disks/etalons/cyprian/README.txt). Octets d'origine, empreinte SHA-256 vérifiée à
+chaque lecture. Une archive absente ou altérée dans ce dossier est un ÉCHEC (dépôt amputé). Un
+autre dossier (--cache, $NEOST_CYPRIAN_CACHE) peut être rempli par --fetch (pièces jointes du
+forum) ; une archive qui y manque rend le test NON EXÉCUTÉ (sortie 77).
 
 Échelons (docs/REFERENCE_LADDER.md) et preuve de chaque référence : TESTS ci-dessous, et
 docs/CASE_STUDIES.md « Tests BLiTTER de Cyprian ». Les images de tests/reference/cyprian/ sont des
 captures NeoST ; leur grade vient de l'accord mesuré avec la photo du STE réel de Cyprian
 (`hardware`) ou avec Hatari (`hatari`) quand aucune image de machine réelle n'existe.
 
-  python3 tools/run_cyprian_blitter.py --fetch          # rapatrie les archives, puis compare
   python3 tools/run_cyprian_blitter.py                  # EmuTOS 256 FR et TOS 1.62 UK
   python3 tools/run_cyprian_blitter.py --rom etos       # EmuTOS seul (palier fast)
   python3 tools/run_cyprian_blitter.py --photos         # remesure les photos (Pillow requis)
@@ -50,7 +51,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HEADLESS = ROOT / "build" / ("neost-headless.exe" if sys.platform == "win32" else "neost-headless")
 REF_DIR = ROOT / "tests" / "reference" / "cyprian"
 OUT_DIR = ROOT / "tests" / "out" / "cyprian"
-DEFAULT_CACHE = ROOT / "disks" / "cyprian"
+DEFAULT_CACHE = ROOT / "disks" / "etalons" / "cyprian"   # versionné
 EXIT_SKIPPED = 77
 
 FORUM = "https://www.exxosforum.co.uk/forum/download/file.php?id="
@@ -307,7 +308,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cache", type=Path,
                     default=Path(os.environ.get("NEOST_CYPRIAN_CACHE", DEFAULT_CACHE)),
-                    help="cache directory of the archives (default: $NEOST_CYPRIAN_CACHE or disks/cyprian)")
+                    help="directory of the archives (default: $NEOST_CYPRIAN_CACHE or the versioned "
+                         "disks/etalons/cyprian)")
     ap.add_argument("--fetch", action="store_true", help="download the missing archives (SHA-256 checked)")
     ap.add_argument("--rom", choices=("all", "etos", "tos"), default="all")
     ap.add_argument("--only", help="comma-separated test ids")
@@ -346,10 +348,12 @@ def main() -> int:
         roms.remove("tos")
         missing.append(f"{ROMS['tos'][0]} (private ROM): TOS 1.62 pass not run")
     jobs, progs = [], {}
+    archive_missing = False
     for t in tests:
         prog, why = load_member(a.cache, t)
         if prog is None:
             missing.append(f"{t['id']}: {why}")
+            archive_missing = True
             continue
         progs[t["id"]] = prog
         jobs += [(t, r) for r in roms]
@@ -389,9 +393,13 @@ def main() -> int:
     if missing:
         for m in missing:
             print(f"  NOT RUN — {m}")
+        if archive_missing and a.cache.resolve() == DEFAULT_CACHE.resolve():
+            print("✗ archive(s) versionnée(s) absente(s) ou altérée(s) dans disks/etalons/cyprian : "
+                  "dépôt amputé (git checkout -- disks/etalons/cyprian)")
+            return 1
         if ran:
             print("couverture AMPUTÉE : une partie seulement des tests ou des ROM a tourné")
-        print("Archives : python3 tools/run_cyprian_blitter.py --fetch "
+        print("Archives hors du dépôt : python3 tools/run_cyprian_blitter.py --cache DIR --fetch "
               "(exxosforum.co.uk, fil t=79, empreintes vérifiées)")
         return EXIT_SKIPPED
     print(f"OK : {len(tests)} tests × {len(roms)} ROM, 0 px")

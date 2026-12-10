@@ -73,6 +73,17 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-10 — Tests BLiTTER de Cyprian versionnés, photos comprises
+
+- **Licence** : Cyprian a confirmé que ses tests BLiTTER STE et les photos de son STE réel
+  sont sous licence libre, redistribution sans modification et avec attribution. Les trois
+  archives d'origine (`BLIT_TST.zip`, `BLiT_R1.zip`, `BLiT_H6a4h.zip`, octets inchangés)
+  entrent dans `disks/etalons/cyprian/`, avec leur `README.txt` (auteur, source, empreintes,
+  licence) ; attribution au README. Aucun paquet ne les embarque.
+- **Banc** : `run_cyprian_blitter.py` les lit dans ce dossier, sans téléchargement ; une
+  archive absente ou altérée y est un échec, plus un « non exécuté ». La CI, qui les sautait
+  faute d'archives, les exécute désormais. L'item du TODO qui attendait l'accord est clos.
+
 ## 2026-12-10 — Interpréteur du DSP étudié, PGO entraîné sur le Falcon
 
 - **Constat** : le DSP coûte environ 57 cycles par instruction, sans calage ; le temps est
