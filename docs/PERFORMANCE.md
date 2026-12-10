@@ -191,7 +191,8 @@ Cortex-A72 (32 Ko de L1i, prédicteur modeste face à un cœur x86 de bureau).
 | `-O3` + PGO | 0,40 s (**−20 %**) | 0,84 s (**−21 %**) |
 | `-O3` + PGO + LTO | **0,325 s (−34 %)** | **0,715 s (−33 %)** |
 
-Sur le Pi, tout passe par les scripts :
+Sur le Pi, tout passe par les scripts (les paquets de bureau, par `packaging/pgo_build.sh`,
+§ 8) :
 
 ```sh
 packaging/raspberry/build_native_pi.sh --pgo            # sur le Pi (2 passes + LTO)
@@ -451,5 +452,12 @@ Falcon versionnées (Sonolumineszenz jusqu'à la trame 3 500, Lockup, Electric N
 18 charges publiques en 50 s sur ce Mac ; `Dsp56001` rejoint les profils exigés.
 Mesures sur Apple Silicon avec clang : le gain sur Pi (GCC, Cortex-A72) n'est pas mesuré.
 
-**Reste** : seuls les paquets Pi sont construits avec PGO + LTO ; macOS, AppImage, Windows,
-web et Android sortent en `-O3` simple (`TODO.md`, « PGO + LTO pour les autres paquets »).
+**Paquets de bureau** (2026-12-10) : macOS, AppImage x86_64 et aarch64 et Windows passent
+par `packaging/pgo_build.sh` (deux passes dans le même dossier, `pgo_train.sh` entre les
+deux, échec si `Cpu68k`, `Bus`, `Shifter`, `Moira` ou `Dsp56001` n'ont pas de profil ;
+`NEOST_PGO=0` pour un build simple). GCC range ses `.gcda` à côté des objets, clang dans
+`<dossier>-profile/` ; la tranche x86_64 du binaire universel macOS s'entraîne sous Rosetta
+quand il est là. Essai local (clang, M1) : Falcon TOS 4.04, 900 trames, 7,58 G → 5,51 G
+cycles (−27 %), empreintes identiques. Le parcours gagne deux charges de mixage du son
+(`--sound-dump`), chemin que le GUI parcourt à chaque trame. Restent en `-O3` simple : la
+page web et l'APK, dont l'entraînement demanderait un navigateur ou un appareil.

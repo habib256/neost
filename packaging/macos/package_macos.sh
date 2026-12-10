@@ -68,11 +68,12 @@ assert_universal build-deps/glfw/lib/libglfw3.a
 
 # --- Build NeoST universel contre le GLFW statique ---------------------------
 # Le NAT intégré est construit dans les deux architectures, sans libslirp Homebrew.
-cmake -B build-macos -DCMAKE_BUILD_TYPE=Release \
+# PGO + LTO (packaging/pgo_build.sh) : deux passes dans build-macos, la tranche x86_64
+# entraînée sous Rosetta quand il est là. NEOST_PGO=0 : build simple, plus rapide.
+packaging/pgo_build.sh build-macos \
       -DCMAKE_OSX_ARCHITECTURES="$ARCHS" -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOS_MIN" \
       -DNEOST_VERSION_STR="$VERSION" \
       -DCMAKE_PREFIX_PATH="$ROOT/build-deps/glfw"
-cmake --build build-macos -j"$(sysctl -n hw.ncpu)"
 test -x build-macos/neost || { echo "ERREUR : le frontend GUI n'a pas été construit (GLFW introuvable ?)"; exit 1; }
 assert_universal build-macos/neost
 assert_universal build-macos/neost-headless

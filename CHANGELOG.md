@@ -86,6 +86,18 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 - **Recherche** : inventaire des sources de grade A au-delà des tests de Cyprian, versé dans
   [`docs/HARDWARE_SOURCES.md`](docs/HARDWARE_SOURCES.md) ; pistes, auteurs à solliciter et recherches
   restées sans réponse au `TODO.md` § 5.
+## 2026-12-10 — PGO + LTO pour les paquets macOS, AppImage et Windows
+
+- **Build** : `packaging/pgo_build.sh`, commun à `package_macos.sh`, `build_in_bionic.sh`,
+  `build_mingw.sh` et au job AppImage aarch64 : binaire instrumenté, parcours
+  `pgo_train.sh`, contrôle des profils (build refusé sans profil du 68000, du bus, du
+  Shifter, de Moira et du DSP), recompilation avec profil et LTO dans le même dossier.
+  `NEOST_PGO=0` garde le build simple. Délais des quatre jobs portés à 90 minutes.
+- **Entraînement** : décompression des démos Falcon par `cmake -E tar` (l'image bionic n'a
+  ni unzip ni Python) ; deux charges de mixage du son. 20 charges publiques.
+- **Mesure locale** (clang, M1) : −27 % de cycles sur le Falcon sous TOS 4.04, empreintes
+  identiques. Web et Android restent en `-O3`.
+  [Détail](docs/PERFORMANCE.md#8-sonolumineszenz-dans-le-gui-dun-macbook-air-2026-12-10)
 
 ## 2026-12-10 — Tests BLiTTER de Cyprian versionnés, photos comprises
 
