@@ -74,6 +74,10 @@ Les comparaisons avec Hatari indiquent la révision et les options
 - Les identifiants `A`*n* (dette d'architecture) sont stables ; un trou de numérotation
   est du travail fait. Les autres docs citent un item **par son titre**, pas par son
   numéro de section.
+- **Grade d'une entrée** : une entrée qui touche au matériel dit le grade actuel du point et celui
+  que vise la source attendue, `[F → A]`, et ce qui la tranche (« Tranché par », comme dans le
+  code) ; une entrée du harnais dit l'échelon que gagne son verdict (`→ hardware`). Les sources
+  se rangent au § 5 : en main (5.1), à obtenir (5.3).
 - *(proposé)* marque un item ajouté lors d'une réorganisation et pas encore validé par
   l'auteur : à garder, reformuler ou supprimer.
 
@@ -114,6 +118,9 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 
 ### 3.1 GLUE, MMU, Shifter — vidéo et bus
 
+- **Bit 0 de `$FF820A` sur STE : écran noir** · P2 ⭘ · [F → A] — [A] tiers, Steven Seagal (Steem SSE),
+  atari-forum p=291746 : « on my STE + CRT monitor […] instant black display, reset necessary ».
+  NeoST mémorise le bit sans effet visible apparent : vérifier, puis modéliser.
 - **Haute résolution sur moniteur couleur : l'image réelle** · P3 ⏸ source · [F] — depuis le 2026-11-18,
   NeoST présente noire une trame démarrée en résolution 2 sur moniteur couleur (synchros 71 Hz hors
   plage), Hatari la rend en basse résolution. Tranche : le schéma des sorties RGB du Shifter, ou une
@@ -206,6 +213,9 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 
 ### 3.3 Blitter
 
+- **Largeur de tranche du blitter : relevé de Cyprian** · P2 ⭘ · [F → A] — [A] rapporté, atari-forum
+  t=38994 : 65 accès sur STE, 66 sur Mega STE, dont 63 de données. Lire le fil ; `Blitter.cpp`
+  garde « [F] La largeur reste sans relevé ».
 - **Blit HOG long : Windows, Android et Safari non vérifiés** · P3 ⭘ — coroutine compilée seulement en croisé
   pour Windows (fibres) et Android (fil dédié). Web : vérifié sous Chrome 157 et Firefox 160
   (`tools/check_web_jspi.mjs --browser`, WebDriver BiDi) ; cadence de Firefox sans écran non établie (sous
@@ -241,6 +251,17 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 
 ### 3.4 Son — YM2149, DMA STE, Microwire
 
+- **Étiquette des coupures du LMC1992** · P3 ⭘ · [D → B] — `DmaSound.cpp` dit « coupures MESURÉES » pour des
+  valeurs reprises d'Hatari ([D]). Ré-étiqueter d'après la fiche et le schéma STE, feuille 5
+  (C528-C536 = 8,2 nF [B] ; the-st annonce 6,8 nF d'après un magazine, à tort). Code de mixage 00 :
+  la fiche dit « OPEN », l'addendum STE −12 dB (NeoST suit l'addendum) ; tranché par le routage de
+  la feuille 5.
+- **Retard de TAI par le 74LS164 U900 sur STE** · P2 ⭘ · [D → B] — [B] schéma STE C300780-001 rév. A,
+  feuille 2 (`extern/mistery/doc`) : XSINT passe par U211A puis U900 cadencé par CLK2, sortie QH
+  (broche 13) vers TAI (broche 19) ; un front arrive ~4 µs (~32 cycles) plus tard, l'autre est
+  immédiat (remise à zéro). NeoST ne le modélise que sur TT (`DmaSound.cpp`, `DmaSound.hpp`) et
+  `docs/HATARI_MAPPING.md` le dit non émulé ; Hatari le réserve aux « later revisions », ce que la
+  rév. A contredit. Lire la polarité sur la feuille 2, puis l'activer sur STE et Mega STE.
 - **Filtre de sortie du son DMA** · P3 ⏸ voulu · [B] — l'addendum STE d'Atari (25 mai 1989,
   § « Overview » du son DMA) décrit un passe-bas à quatre pôles, à capacités commutées, coupant à
   40 % de la fréquence d'échantillonnage, puis un deux-pôles fixe à 16 kHz, avant le LMC1992 ; le
@@ -302,6 +323,8 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
 
 ### 3.6 Clavier — IKBD HD6301, ACIA 6850, MIDI
 
+- **Citation de Christian Zietz sur les touches tenues au reset (IKBD)** · P3 ⭘ · [A] — [A] rapporté
+  dans le source d'EmuTOS ; cohérent avec `src/io/Ikbd.cpp`, à citer.
 - **Liaison série physique** · P3 ⭘ — formats du 6850 émis bit à bit au /64, erreur de trame et BREAK vus par
   la ROM depuis le 2026-11-12. Restent : diviseurs /16 et /1 côté CPU→IKBD (échantillonnage du SCI, 8 × 7812,5
   bauds, HD6301 p. 1247) ; PE/FE de l'ACIA clavier pour les formats non 8N1 ; phase SCI sortante. [F] erreur
@@ -389,76 +412,43 @@ Récit, traces et recettes de chacun : [`docs/CASE_STUDIES.md`](docs/CASE_STUDIE
   l'octet sur 185 cas sur 188 ; passe d'angle du 2026-11-04 (5 graines), seul Vroom change de
   sort. À refaire après tout changement de timing. Super Off Road attend son disque de données
   et Chessmaster plante sous TOS 1.62, chez les deux émulateurs.
+- **Infinite Live of the Blitter — rangées de O, nuage de points et scroll final** · P2 ⭘ — signalement visuel utilisateur le 2026-11-15 dans NeoST : les lignes/colonnes de « O » tournent, un autre élément semble devenir un nuage de points anormal ; le tout dernier scroll est lisible mais clignote, comportement soupçonné incorrect. Configuration lue dans `neost.cfg` : STE, 2 Mo, TOS 1.62 UK, couleur, quartz PAL, FDC réel, disque `Infinite Live of the Blitter - No Extra (STE 2MB).st`. Les six captures isolées exactes contre Hatari ne contrôlent ni les transitions ni le clignotement, et ne tranchent pas le matériel. À reproduire avec cette configuration ; enregistrer des trames consécutives de l'effet et du scroll, comparer la cadence et les zones texte/points avec Hatari et une capture matérielle. Reprise le 2026-11-15 à la demande de l’utilisateur : images 8000 et 12000 exactes contre Hatari (−2 VBL), écart 0,52 % à 9000. Les motifs et le scroll suspects existent aussi dans l’oracle ; cela ne prouve pas leur fidélité matérielle. Capture DHS ID 393 explicitement issue de Hatari 1.5, donc pas une mesure matérielle. Séquence consécutive vérifiée : trames NeoST 11996–12011, offset fixe Hatari −2, zéro pixel divergent sur les seize trames, variations du texte comprises. Une capture de vrai STE reste nécessaire avant de modifier l’émulation.
+  Reprise complémentaire : `INFLIVE.ZIP` contient une version de débogage « Special version for Evil/Dhs ». En AUTO, la scène des O utilise le VDI logiciel ; depuis le bureau TOS (DESKTOP.INF `#Z`), le blitter est utilisé, le bruit au bord droit disparaît et le déroulement accélère. Mais ce lancement provoque une double faute vers la fin dans NeoST ET Hatari, alors que l’AUTO revient au bureau avant 16000 trames. Sous TOS 2.06 UK, le lancement GEM atteint les scènes tardives et revient au bureau avant 14500 trames, sans arrêt CPU jusqu’à 18000 ; cela ne tranche pas le rendu de la scène des O. Conteneur GEM expérimental conservé dans `build/demo-fixes/infinite-desktop.st`, pas installé dans Floppies. Ne pas déclarer l’effet corrigé ni remplacer l’AUTO sans confirmer cette version sur matériel.
+- **Punish Your Machine — ordre des plans après deux Espace** · P2 ⭘ — retour utilisateur le 2026-11-15 : deuxième/troisième écran suspect, ensuite affichage déclaré stable, ordre des plans à vérifier. Recette : TOS 1.04 UK, ST, 2 Mo, PAL, FDC réel, Espace aux trames 4000 puis 7500, capture à 9000. Le résultat 2 Mo est identique à 1 Mo ; à 1 Mo il est identique à Hatari à la même VBL 9000. Ne pas prendre cet accord pour une preuve matérielle. L’utilisateur accepte le diagnostic d’accord avec Hatari ; conserver la réserve matérielle sans inverser arbitrairement les plans.
+- **Démos du 15 novembre : rendu et couverture à compléter** · P2 ⭘ — Ika I Compofylla : busdisplay CPU corrigé, motifs et texte retrouvés ; confirmer la phase absolue des LOAD sur un ST réel et les effets où un autre maître pilote le bus. Overscan Demos et Suretrip 49% : écarts résolus le 2026-11-18 (retrait gauche standard décalé de 4 px), oracles Hatari posés. LoSTE : divergences Hatari non tranchées (Hatari montre un autre contenu), ne pas aligner sans preuve matérielle. Punish Your Machine : atteindre Best Part Of The Creation (ST Connexion couvert par `punish_your_machine_stcnx` depuis le 2026-12-05) ; Overscan : ajouter les écrans Spectrum 512. Les snapshots conservent le comportement observé, pas un verdict de fidélité. → `docs/TEST_SOFTWARE.md`, campagne du 15 novembre.
 
 ---
 
-## 5. 🪜 Harnais et preuve
+## 5. 🪜 Harnais et preuve — monter chaque verdict sur l'échelle
 
-40 étalons `hatari`, 10 `snapshot`, 7 `rtl` ; les 14 verdicts `buserror-*` (ST, Mega ST, STE,
-Mega STE, TT, Falcon dans ses deux modes de bus), HWTST et les six tests de Cyprian sont au
-contact du matériel, par des relevés de tiers. Le banc fx68k ajoute 48 variantes `rtl` pour
-le cœur. → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
+Un vert ne vaut que son échelon (`hardware` > `primary` > `rom` > `rtl` > `hatari` > `snapshot`,
+[`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)). Au contact du fer, par des relevés de
+tiers, au 2026-12-10 : 14 verdicts de bus errors (ST, Mega ST, STE, Mega STE, TT, Falcon dans ses
+deux modes de bus), HWTST (Mega STE, horloges), quatre tests BLiTTER de Cyprian jugés sur ses photos,
+quatre configurations CoreMark (ST, Mega STE). Ailleurs : 40 étalons `hatari`, 10 `snapshot`,
+7 `rtl`, et 48 variantes `rtl` du banc fx68k. Sources, provenances et licences :
+[`docs/HARDWARE_SOURCES.md`](docs/HARDWARE_SOURCES.md). **Règle du projet** : un programme ou un
+relevé publié librement sans licence se versionne tel quel, avec auteur, source et empreinte
+(`disks/etalons/<auteur>/README.txt`) ; exceptions : logiciel commercial, restriction écrite de
+l'auteur. Une pièce jointe réservée aux membres d'un forum se rapatrie par l'auteur du projet.
 
-### Monter l'échelle
+Ordre de ce § : ce qu'on peut brancher tout de suite (5.1), les verdicts à faire monter (5.2), ce
+qu'il faut obtenir (5.3), l'outillage (5.4), la tenue des grades (5.5). Les questions sur le
+silicium que ces sources tranchent vivent sous leur puce, au § 3.
 
-- **Étendre les étalons `rtl`** · P2 ⏸ source — `rtl_low_pal`, `rtl_low_ntsc` et `rtl_med_pal` posés, ce dernier à 0 pixel. Reste ce qui bouge en cours de ligne (palette, fréquence), là où NeoST et le
-  modèle peuvent vraiment diverger. Confronter aussi `ST4081S.PDF`. En attente : le modèle date les écritures 3 à 4 cycles trop tôt face à de vraies images (`docs/REFERENCE_LADDER.md`) ; un étalon en cours de ligne contre lui ne trancherait rien sans relevé.
-- **Relevés de tiers** · P2 ◐ — passe du 2026-11-11 (sources relues par web.archive.org) : bus error à
-  64 cycles sur ST/Mega ST (document Atari, appliqué), YM2149 (N. Pomarède, STF : `per`=0 ≡ 1 pour
-  le bruit et l'enveloppe, bruit deux fois plus lent que le ton, R13 relance forme et phase —
-  concordant), wakestate à froid (Troed, WS3), machines des relevés bus error d'Hatari, HWTST
-  (atari-forum t=24862) : horloges CPU de huit machines et son DMA à 50 066 Hz concordants, et
-  rapport de vitesse du Mega STE à 16 MHz (2,1816 avec cache, 0,9999 sans) reproduit à 0,0003
-  près — `tools/run_hwtst_loop.py`, palier fast, verdict `hardware`. À exploiter : la
-  bride BLANK du ST (diodes CR1-CR3, transcription KiCad du schéma C070231). Les notes de Steven
-  Tattersall ne contiennent aucune mesure. Un relevé entre en `hardware` s'il nomme machine et
-  protocole.
-- **Kit de mesure pour les possesseurs de TT, Falcon et Mega STE** · P2 ⭘ *(proposé)* — réunir les cartouches de mesure du TT ([guide](docs/TT_BRINGUP.md#relever-les-alias-sur-une-carte-2--2-mio)) et le [protocole de l'IACK](docs/MFP_IACK_MEASUREMENT.md) en une image disque à lancer sur la machine, qui écrit un rapport (machine, révision, relevés) à renvoyer. Chaque relevé reçu monte des items du § 1 et du § 3 au grade A. Communication publique : constats et mode d'emploi, sans promesse.
-- **Documents primaires manquants** · P2 ⏸ source — HD6301 rapatrié le 2026-11-10 (Hitachi, *HD6301/HD6303 Series Handbook*, 1989) ; restent les schémas GLUE/MMU ST et Mega STE,
-  schéma du Shifter ST. chzsoft.de consulté le 2026-11-10 : seul le GSTMCU du STE y est.
-- **Pièces jointes des fils decap d'atari-forum** · P2 ⏸ utilisateur — l'auteur doit **s'inscrire
-  sur atari-forum.com** : les pièces jointes n'y sont visibles qu'une fois connecté, et le site
-  refuse les accès automatiques (Cloudflare). Le texte des deux fils est lu (2026-11-26), notes
-  dans `~/Downloads/atarist-silicon/atari_forum_decap_notes.md` (hors dépôt). À rapatrier :
-  t=29658 (ijor, *ST Chipset decap*) `ShifterReloadControl`, `ShifterClockGen`,
-  `ShiftArrayLogic`/`ShiftArrayDetail`, `ReloadCtrl-Low-Start/End`, `ReStabilize`, chronogrammes
-  `Low/Mono/Med-ok/bug` (`ShifterSchemWip.zip` est déjà dans `extern/mistery/doc/`) ;
-  t=30241 (*MMU schematics WIP*) `C025912-Top`, `MmuClock-075`, `Mmu-Cmpcs`, `Clock-Skew-*`,
-  `Shifter-Cs-Delay`, `Ricoh-5GH-Datasheet.pdf`. Ces fils ne traitent ni du bus ouvert ni du
-  retard d'IRQ du MFP ; ijor y promet un fil à part sur la gigue du Timer B, à chercher.
-- **A43 — dette de preuve** · P2 ⏸ — tout commentaire cite ses références (règle : `CLAUDE.md`) ;
-  les 312 citations d'Hatari portent grade et révision. MFP, YM2149, WD1772, ACIA et SCC sont
-  confrontés à leurs fiches : ce qu'elles tranchaient seules est corrigé (2026-11-10), les `⚠ [B]`
-  restants attendent un relevé sur le fer, ou sont gardés parce qu'un jeu contredit la fiche.
-  Restent les GLUE/MMU sans schéma, et le SCC en synchrone, SDLC et DMA.
-- **`union_demo` à monter en `hatari`** · P3 ⭘ — référence `snapshot`. `compare_titles` en 1 Mo sans `--fastfdc` concorde, 0,04 % au plus à 3000, 3900 et 6000. L'oracle de l'étalon, en 512 Ko, ne trouve aucune trame exacte dans ±90, avec ou sans `--fastfdc`. Tenter 1 Mo ; une égalité exacte manque peut-être à cause de 46 pixels résiduels, situés sur le scroller du bas : sur certaines lignes, quelques pixels prennent la couleur d'un cran voisin, 43 à la trame 3900. Cause non cherchée. Tenté en 1 Mo le 2026-11-11 : aucune trame identique dans ±90, ni avec ni sans `--fastfdc` ; la plus proche diffère de 5 213 px (avec) et 9 077 px (sans), toutes au bord de la fenêtre. Une fenêtre de ±300 (avec `--fastfdc`) ne trouve rien non plus : l'écart n'est pas un décalage de numérotation.
-- **Monter les 10 snapshots** · P3 ⭘ — `blankline_stop_ste` et `blankline_node_late_ste` sont montés en `rtl`
-  (2026-11-12). `freq_switch` et `blankline_*_st` n'ont pas de modèle ST ; `closure` et `overscan_top`
-  s'expliquent déjà face à Hatari (A41, définitif pour les 27 px de la ligne 0).
+### 5.1 Juges du fer à brancher — sources A ou B en main, sans permission
 
-### Sources de grade A à exploiter
-
-Recherche du 2026-12-10 (cinq axes : vidéo et GLUE, CPU et bus, son et E/S, TT et Falcon,
-collections) : aucune source n'égale les tests de Cyprian (programme publié + photos du fer +
-accord), mais plusieurs relevés de grade A sont utilisables. Provenances, citations, licences et
-adresses : [`docs/HARDWARE_SOURCES.md`](docs/HARDWARE_SOURCES.md). **Règle du projet
-(2026-12-10)** : sans licence déclarée, un programme de test ou un relevé publié librement se
-traite comme « sans modification, avec attribution » et se versionne tel quel (octets d'origine,
-auteur, source, empreinte, `README.txt` à côté, comme `disks/etalons/cyprian/`). Exceptions : un
-logiciel commercial ; une restriction écrite de l'auteur (archive CENTEK). Une pièce jointe
-réservée aux membres d'un forum reste à rapatrier par l'auteur du projet (aucun compte créé).
-
-- **Fréquence du son DMA du STE (HWTST)** · P2 ⭘ — [A] tiers, atari-forum t=24862 et t=24853 :
+- **Fréquence du son DMA du STE (HWTST)** · P2 ⭘ · → `hardware` — [A] tiers, atari-forum t=24862 et t=24853 :
   sur sept STE et Mega STE de six membres, de 50 065 à 50 068 Hz (Jungsi 50 065, devo 50 066,
   wietze 50 065, Cyprian 50 065 à 50 068, bullis1 en NTSC 50 066-50 067, AtariZoll 50 065 et
   50 067), précision annoncée ±4 Hz ([E] par l'auteur, p=229528). Les 49 172 Hz de DarkLord
   viennent d'un Falcon modifié à 95 MHz : hors jeu. Ajouter ce verdict, dans la fourchette, à
   `tools/run_hwtst_loop.py`, qui ne juge aujourd'hui que l'horloge du CPU. Tableau complet des
   relevés : `docs/HARDWARE_SOURCES.md`.
-- **Loi de volume du YM2149 de gwEm** · P2 ⭘ — [A] tiers, *Alive* n° 9 (2004) : 16 niveaux d'une
+- **Loi de volume du YM2149 de gwEm** · P2 ⭘ · [D → A] — [A] tiers, *Alive* n° 9 (2004) : 16 niveaux d'une
   voie, mesurés à l'oscilloscope Tektronix sur un Mega ST 2. Comparer à `YM2149::dacTable()` (table
   de Paulo Simoes, citée [D]) et consigner l'écart ; valeurs citées avec attribution.
-- **Banc OSSC des bordures d'overscan** · P2 ⭘ — page et images versionnées dans
+- **Banc OSSC des bordures d'overscan** · P2 ⭘ · [F → A] — page et images versionnées dans
   `disks/etalons/ossc_overscan/` (page personnelle d'Anders Eriksson ; les PNG sont des schémas de
   la trame qui encodent les mesures, pas des captures). [A] tiers, https://ae.dhs.nu/hatari_overscan :
   STfm WS1 à WS4 et STe à 50,03 Hz capturés par un OSSC 0.79 ; bordure gauche 51/48/51/49 px selon
@@ -466,10 +456,7 @@ réservée aux membres d'un forum reste à rapatrier par l'auteur du projet (auc
   (Hatari 0). Réassembler la boucle publiée (`m68k-elf-as` est installé sur le Mac de dev), juger
   d'abord le relatif (écarts entre wakestates, gauche/droite, 4 px face à ST-LOW), puis rouvrir les
   items `flixfull` et `shforstv`.
-- **Bit 0 de `$FF820A` sur STE : écran noir** · P2 ⭘ — [A] tiers, Steven Seagal (Steem SSE),
-  atari-forum p=291746 : « on my STE + CRT monitor […] instant black display, reset necessary ».
-  NeoST mémorise le bit sans effet visible apparent : vérifier, puis modéliser.
-- **Débits mémoire du TT et du Falcon (NemBench, CoreMark, CENTEK)** · P2 ⭘ — premiers juges
+- **Débits mémoire du TT et du Falcon (NemBench, CoreMark, CENTEK)** · P2 ⭘ · → `hardware` — premiers juges
   `hardware` possibles du TT et du Falcon. [A] NemBench 2.1, Falcon de série (Xerus, atari-forum
   p=212023) : ST-RAM 5,475 Mo/s en lecture et 6,660 en écriture en 2 couleurs, ×0,75 en True Color
   — la contention vidéo que `FALCON_BRINGUP.md` tient en [F] ; TT (t=17970, Cyprian p=463354) :
@@ -480,16 +467,55 @@ réservée aux membres d'un forum reste à rapatrier par l'auteur du projet (auc
   mode ; TT 7,80 et 8,70. Relire la configuration de chaque ligne avant d'en faire une référence.
   [A] Archive CENTEK (`bench.zip`, R. Czuba) : à citer seulement, publication interdite sans
   accord écrit ; la colonne « F030 » de `CT2SPEED.TXT` est un Falcon à carte CT2A.
-- **Hardscroll 4 px de Paulo Simoes** · P3 ⏸ utilisateur — fil t=24855, lot final TOSHIFT,
-  BEEMOVE0, BEESHFT1/2/3 en p=236184 (affichent le wakestate détecté), pièces jointes réservées
-  aux membres (liste ci-dessous) ;
-  relevés écrits, wakestate par wakestate, sur les STF de ljbk et de Nicolas Pomarède. Jugement
-  qualitatif possible (plans décalés, bandes). NeoST n'a ce sujet qu'en `rtl` (`rtl_lomedlo`).
-- **Oracles de grade D/E, priorité basse** · P3 ⭘ — `div68kCycleAccurate.c` d'ijor (GPL-2.0+,
+- **Banc NemBench automatisé** · P3 ⭘ · → `hardware` — `tools/run_nembench.py` : jouer `NEMBENCH.PRG` (EmuTOS 512, ST haute VGA) sur le Falcon et le TT, lire le tableau à l'écran (police système 8 × 16 reconnue dans la capture, ou valeurs lues en mémoire), comparer ligne à ligne aux relevés de Xerus et du TT. Échelon `hardware`, écarts connus affichés sans échec comme CoreMark.
+- **Extraire tout `ASICs-new.zip`** · P2 ⭘ · [D → B] — `tools/setup_silicon_refs.sh` ne garde que `*.pdf`,
+  `*.PDF` et `*.txt` : restent dehors `TXL/DWG/SMOD.TXT` (mémo d'avril 1988 : impulsion SINT de
+  480 ns, fins de trame — NeoST fait retomber et remonter XSINT au même instant,
+  `DmaSound.cpp`), `4081GATE.DOC`, les chaînes des `.DWG` et `SIM/4082C.OPF` (brochage du blitter
+  en texte). `4021.pdf` (blitter TA-4021, 1986) est extrait mais cité nulle part. Lire aussi
+  `ST4081S.PDF` p. 22 (table du multiplexeur d'adresses, que `CYCLE_ACCURACY.md` cite d'après le
+  RTL [D]) et p. 47-49 (« ST TIMING », chronogramme des créneaux).
+- **Relevés de tiers** · P2 ◐ · → `hardware` — passe du 2026-11-11 (sources relues par web.archive.org) : bus error à
+  64 cycles sur ST/Mega ST (document Atari, appliqué), YM2149 (N. Pomarède, STF : `per`=0 ≡ 1 pour
+  le bruit et l'enveloppe, bruit deux fois plus lent que le ton, R13 relance forme et phase —
+  concordant), wakestate à froid (Troed, WS3), machines des relevés bus error d'Hatari, HWTST
+  (atari-forum t=24862) : horloges CPU de huit machines et son DMA à 50 066 Hz concordants, et
+  rapport de vitesse du Mega STE à 16 MHz (2,1816 avec cache, 0,9999 sans) reproduit à 0,0003
+  près — `tools/run_hwtst_loop.py`, palier fast, verdict `hardware`. À exploiter : la
+  bride BLANK du ST (diodes CR1-CR3, transcription KiCad du schéma C070231). Les notes de Steven
+  Tattersall ne contiennent aucune mesure. Un relevé entre en `hardware` s'il nomme machine et
+  protocole.
+- **Oracles de grade D/E, priorité basse** · P3 ⭘ · [— → D/E] — `div68kCycleAccurate.c` d'ijor (GPL-2.0+,
   cycles exacts de DIVU 76-136 et DIVS 120-156, méthode non dite : [E]) comme oracle dans
   `neost-selftest` ; cible Atari de cputest de WinUAE (`cputest/atari.S`, `makefile.st`, GPL-2.0,
   attendus du cœur UAE : [D]) pour les trames d'exception dans le vrai plan mémoire.
-- **Pièces jointes atari-forum à rapatrier (connecté)** · P2 ⏸ utilisateur — introuvables sur les
+
+### 5.2 Verdicts à monter d'échelon — étalons `snapshot`, `hatari`, `rtl`
+
+- **`screen/flixfull.prg`** · P3 ⭘ · [F] — NeoST est 4 px à gauche d'Hatari sur toute la ligne, ST comme STE. Écritures et décisions du GLUE identiques (LEFT_OFF + RIGHT_OFF, DE 5 à 463, 230 octets) :
+  l'écart est dans la recopie de la ligne. Aucun témoin réel ne dit qui a raison, et le Shifter du modèle n'est pas fiable à ce grain. Tranche : une capture sur machine.
+- **shforstv — géométrie matérielle à confirmer** · P2 ⭘ · [F → A] — défilement STF, flash après Espace et désynchronisation STE corrigés (voir CASE_STUDIES). Le retrait gauche STE ratait une écriture après un réveil STOP retardé de 12 cycles par le chemin HBL préarmé. Étalon STE ajouté. Le décalage horizontal statique STF de 4 pixels face à Hatari est résolu le 2026-11-18 : c'était le retrait gauche standard (cf. CASE_STUDIES, « Plein écran : 4 px à gauche »), corrigé par l'algèbre du repère d'A40 et non par alignement, exhibé par Transbeauce 2 et confirmé sur Overscan Demos, Suretrip 49 % et shforstv (0,0 %). Reste [F] : le repère suppose le même retard pipeline après DE sur les lignes normales et left-off ; une capture réelle d'un écran mêlant les deux sous un même motif vertical le trancherait.
+- **Étendre les étalons `rtl`** · P2 ⏸ source · → `rtl` — `rtl_low_pal`, `rtl_low_ntsc` et `rtl_med_pal` posés, ce dernier à 0 pixel. Reste ce qui bouge en cours de ligne (palette, fréquence), là où NeoST et le
+  modèle peuvent vraiment diverger. Confronter aussi `ST4081S.PDF`. En attente : le modèle date les écritures 3 à 4 cycles trop tôt face à de vraies images (`docs/REFERENCE_LADDER.md`) ; un étalon en cours de ligne contre lui ne trancherait rien sans relevé.
+- **`union_demo` à monter en `hatari`** · P3 ⭘ · `snapshot` → `hatari` — référence `snapshot`. `compare_titles` en 1 Mo sans `--fastfdc` concorde, 0,04 % au plus à 3000, 3900 et 6000. L'oracle de l'étalon, en 512 Ko, ne trouve aucune trame exacte dans ±90, avec ou sans `--fastfdc`. Tenter 1 Mo ; une égalité exacte manque peut-être à cause de 46 pixels résiduels, situés sur le scroller du bas : sur certaines lignes, quelques pixels prennent la couleur d'un cran voisin, 43 à la trame 3900. Cause non cherchée. Tenté en 1 Mo le 2026-11-11 : aucune trame identique dans ±90, ni avec ni sans `--fastfdc` ; la plus proche diffère de 5 213 px (avec) et 9 077 px (sans), toutes au bord de la fenêtre. Une fenêtre de ±300 (avec `--fastfdc`) ne trouve rien non plus : l'écart n'est pas un décalage de numérotation.
+- **Monter les 10 snapshots** · P3 ⭘ · `snapshot` → `rtl`/`hatari` — `blankline_stop_ste` et `blankline_node_late_ste` sont montés en `rtl`
+  (2026-11-12). `freq_switch` et `blankline_*_st` n'ont pas de modèle ST ; `closure` et `overscan_top`
+  s'expliquent déjà face à Hatari (A41, définitif pour les 27 px de la ligne 0).
+- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **47 étalons pixel sur 71** tournent
+  sans TOS Atari. Les trois `spectrum512_diapo*` restent des SKIP recensés (migration EmuTOS
+  réfutée, ne pas retenter) ; leur motif est rendu par `spec512_view`. `union_demo` → ci-dessus.
+- **Suite de tests d'Hatari : restes** · P2 ⏸ source — `run_hatari_suite.py` rejoue cycles, blitter,
+  bus errors, `cpu`, `gemdos` et `serial`. Reste `screen` (référence PNG au format Hatari) ; `xbios`/`mem_end` hors périmètre. `screen` attend que l'écart de 4 px de `flixfull.prg` soit tranché (§ 5, Instruments, P3 [F]).
+- **Écarts MAME [F] à trancher** · P3 ⭘ — MA-1 (remappage RAS/CAS du ST : 4 cas sur 6 diffèrent de MAME, NeoST
+  suit Hatari) et MA-20 (FIFO DMA en écriture, 32ᵉ contre 33ᵉ bloc) ; le blitter, la vidéo et le Mega STE de
+  MAME ne sont pas dans le clone. → [`docs/MAME_DIVERGENCES.md`](docs/MAME_DIVERGENCES.md)
+- **Étalon spec512 en overscan** · P3 ⏸ média — aucune démo libre à bordures ouvertes et palette Spectrum 512
+  trouvée (2026-11-12) ; à défaut, un étalon généré à bordures ouvertes, sur le modèle de `make_spec512_test.py`.
+
+### 5.3 Sources à obtenir — matériel, pièces jointes, documents, auteurs
+
+- **Kit de mesure pour les possesseurs de TT, Falcon et Mega STE** · P2 ⭘ *(proposé)* · [F → A] — réunir les cartouches de mesure du TT ([guide](docs/TT_BRINGUP.md#relever-les-alias-sur-une-carte-2--2-mio)) et le [protocole de l'IACK](docs/MFP_IACK_MEASUREMENT.md) en une image disque à lancer sur la machine, qui écrit un rapport (machine, révision, relevés) à renvoyer. Chaque relevé reçu monte des items du § 1 et du § 3 au grade A. Communication publique : constats et mode d'emploi, sans promesse.
+- **Pièces jointes atari-forum à rapatrier (connecté)** · P2 ⏸ utilisateur · → `hardware` — introuvables sur les
   miroirs publics (Wayback compris) le 2026-12-10. Par priorité :
   1. HWTST : t=24862 p=229310 (v004), p=229264 (v003), p=229221 (v2A), p=229120 ; t=24853
      p=229092, p=229069, p=229063, p=229009 (photo du quartz 32,02840 MHz) ;
@@ -511,7 +537,32 @@ réservée aux membres d'un forum reste à rapatrier par l'auteur du projet (auc
       decap d'atari-forum » ci-dessus (t=29658, t=30241).
   Sans licence déclarée : versionnables tels quels avec attribution (règle ci-dessus). Une fois
   rapatriés : `disks/etalons/<auteur>/` avec `README.txt` (source, empreinte), comme Cyprian.
-- **Auteurs à solliciter** · P2 ⏸ utilisateur — constats et demandes, sans engagement public :
+- **Hardscroll 4 px de Paulo Simoes** · P3 ⏸ utilisateur · `rtl` → `hardware` — fil t=24855, lot final TOSHIFT,
+  BEEMOVE0, BEESHFT1/2/3 en p=236184 (affichent le wakestate détecté), pièces jointes réservées
+  aux membres (liste ci-dessous) ;
+  relevés écrits, wakestate par wakestate, sur les STF de ljbk et de Nicolas Pomarède. Jugement
+  qualitatif possible (plans décalés, bandes). NeoST n'a ce sujet qu'en `rtl` (`rtl_lomedlo`).
+- **Pièces jointes des fils decap d'atari-forum** · P2 ⏸ utilisateur · [F → B] — l'auteur doit **s'inscrire
+  sur atari-forum.com** : les pièces jointes n'y sont visibles qu'une fois connecté, et le site
+  refuse les accès automatiques (Cloudflare). Le texte des deux fils est lu (2026-11-26), notes
+  dans `~/Downloads/atarist-silicon/atari_forum_decap_notes.md` (hors dépôt). À rapatrier :
+  t=29658 (ijor, *ST Chipset decap*) `ShifterReloadControl`, `ShifterClockGen`,
+  `ShiftArrayLogic`/`ShiftArrayDetail`, `ReloadCtrl-Low-Start/End`, `ReStabilize`, chronogrammes
+  `Low/Mono/Med-ok/bug` (`ShifterSchemWip.zip` est déjà dans `extern/mistery/doc/`) ;
+  t=30241 (*MMU schematics WIP*) `C025912-Top`, `MmuClock-075`, `Mmu-Cmpcs`, `Clock-Skew-*`,
+  `Shifter-Cs-Delay`, `Ricoh-5GH-Datasheet.pdf`. Ces fils ne traitent ni du bus ouvert ni du
+  retard d'IRQ du MFP ; ijor y promet un fil à part sur la gigue du Timer B, à chercher.
+- **Documents primaires manquants** · P2 ⏸ source · [F → B] — HD6301 rapatrié le 2026-11-10 (Hitachi, *HD6301/HD6303 Series Handbook*, 1989) ; restent les schémas GLUE/MMU ST et Mega STE,
+  schéma du Shifter ST. chzsoft.de consulté le 2026-11-10 : seul le GSTMCU du STE y est.
+- **Documents primaires à rapatrier** · P2 ⭘ · [F → B] — manuel Atari du BLiTTER du 25 janvier 1990
+  (`web.archive.org/web/2020id_/http://dev-docs.atariforge.org/files/BLiTTER_1-25-1990.pdf` ; il
+  dirait que le blitter « will yield to other DMA devices », à vérifier sur le PDF : monterait en
+  [B] l'item « DMA externe prioritaire sur le blitter en HOG ») ; ACSI/DMA Integration Guide
+  d'Atari (1991, double strobe non modélisé) ; fiche du LMC1992 (TL/H/10789, recueil National
+  1995) ; manuels de service du SM124 (répartition verticale en mono : the-st y lit 66 lignes
+  au-dessus et 34 en dessous, NeoST suit Hatari et `gstmcu.v:934-1007 @ 4a6db7cc`). Épingler
+  chacun dans `setup_silicon_refs.sh`.
+- **Auteurs à solliciter** · P2 ⏸ utilisateur · → [A] — constats et demandes, sans engagement public :
   Paulo Simoes (protocole et machine de la table YM 16³ ; ses programmes, sans licence, se
   versionnent avec attribution) ; Cyprian (ses relevés NemBench du TT, ses « good test programs » remerciés par Steem SSE,
   le kit de mesure TT/Falcon/Mega STE ci-dessus) ; Christian Zietz (configuration de ses machines, `blitemu` relevé ou non sur un STE) ; auteur de la page OSSC
@@ -533,71 +584,7 @@ réservée aux membres d'un forum reste à rapatrier par l'auteur du projet (auc
   du Falcon, port hôte du DSP, vecteurs de test du DSP56001, palette à l'oscilloscope, contention
   DMA/vidéo du ST, LMC1992, RP5C15, disquette libre relue sur un vrai WD1772.
 
-### Pistes relevées dans the-st (2026-12-10)
-
-[the-st](https://github.com/laurentprudhon/the-st) (Apache-2.0, 1040 STE en C#/.NET, en
-conception) n'a aucune mesure sur le fer et prend NeoST pour référence ; ses lectures de documents
-primaires signalent des pistes. Rien n'en est copié : chaque document se récupère à sa source, avec
-URL et empreinte (son dossier `atari-st-hardware/docs/downloads/` redistribue des manuels sans
-licence). Ses propres affirmations sans source sont [E].
-
-- **Retard de TAI par le 74LS164 U900 sur STE** · P2 ⭘ — [B] schéma STE C300780-001 rév. A,
-  feuille 2 (`extern/mistery/doc`) : XSINT passe par U211A puis U900 cadencé par CLK2, sortie QH
-  (broche 13) vers TAI (broche 19) ; un front arrive ~4 µs (~32 cycles) plus tard, l'autre est
-  immédiat (remise à zéro). NeoST ne le modélise que sur TT (`DmaSound.cpp`, `DmaSound.hpp`) et
-  `docs/HATARI_MAPPING.md` le dit non émulé ; Hatari le réserve aux « later revisions », ce que la
-  rév. A contredit. Lire la polarité sur la feuille 2, puis l'activer sur STE et Mega STE.
-- **Extraire tout `ASICs-new.zip`** · P2 ⭘ — `tools/setup_silicon_refs.sh` ne garde que `*.pdf`,
-  `*.PDF` et `*.txt` : restent dehors `TXL/DWG/SMOD.TXT` (mémo d'avril 1988 : impulsion SINT de
-  480 ns, fins de trame — NeoST fait retomber et remonter XSINT au même instant,
-  `DmaSound.cpp`), `4081GATE.DOC`, les chaînes des `.DWG` et `SIM/4082C.OPF` (brochage du blitter
-  en texte). `4021.pdf` (blitter TA-4021, 1986) est extrait mais cité nulle part. Lire aussi
-  `ST4081S.PDF` p. 22 (table du multiplexeur d'adresses, que `CYCLE_ACCURACY.md` cite d'après le
-  RTL [D]) et p. 47-49 (« ST TIMING », chronogramme des créneaux).
-- **Documents primaires à rapatrier** · P2 ⭘ — manuel Atari du BLiTTER du 25 janvier 1990
-  (`web.archive.org/web/2020id_/http://dev-docs.atariforge.org/files/BLiTTER_1-25-1990.pdf` ; il
-  dirait que le blitter « will yield to other DMA devices », à vérifier sur le PDF : monterait en
-  [B] l'item « DMA externe prioritaire sur le blitter en HOG ») ; ACSI/DMA Integration Guide
-  d'Atari (1991, double strobe non modélisé) ; fiche du LMC1992 (TL/H/10789, recueil National
-  1995) ; manuels de service du SM124 (répartition verticale en mono : the-st y lit 66 lignes
-  au-dessus et 34 en dessous, NeoST suit Hatari et `gstmcu.v:934-1007 @ 4a6db7cc`). Épingler
-  chacun dans `setup_silicon_refs.sh`.
-- **Largeur de tranche du blitter : relevé de Cyprian** · P2 ⭘ — [A] rapporté, atari-forum
-  t=38994 : 65 accès sur STE, 66 sur Mega STE, dont 63 de données. Lire le fil ; `Blitter.cpp`
-  garde « [F] La largeur reste sans relevé ».
-- **Étiquette des coupures du LMC1992** · P3 ⭘ — `DmaSound.cpp` dit « coupures MESURÉES » pour des
-  valeurs reprises d'Hatari ([D]). Ré-étiqueter d'après la fiche et le schéma STE, feuille 5
-  (C528-C536 = 8,2 nF [B] ; the-st annonce 6,8 nF d'après un magazine, à tort). Code de mixage 00 :
-  la fiche dit « OPEN », l'addendum STE −12 dB (NeoST suit l'addendum) ; tranché par le routage de
-  la feuille 5.
-- **Table BCD de flamewing** · P3 ⭘ — [A] hors ST : ABCD, SBCD et NBCD avec les drapeaux N et V
-  que le manuel déclare indéfinis, validée sur deux Mega Drive. Comparer à Moira.
-- **Citation de Christian Zietz sur les touches tenues au reset (IKBD)** · P3 ⭘ — [A] rapporté
-  dans le source d'EmuTOS ; cohérent avec `src/io/Ikbd.cpp`, à citer.
-- **Méthode** · P3 ⭘ *(proposé)* — un registre des questions ouvertes indexant les « Tranché
-  par » aujourd'hui dispersés ; une section « ce que ce vert ne prouve pas » par palier ; des
-  gardes lues dans l'OS invité (`_frclock` +N±1 par trame, `_gl_apid` non nul) ; deux règles :
-  chercher si quelqu'un a déjà mesuré avant de poser un F, et « une source citée n'est pas une
-  source lue ». Un accord entre MiSTery et `ST4081S.PDF` n'est pas deux témoins.
-- **Idées d'architecture de the-st** · P3 ⭘ *(proposé)* — ses 19 décisions d'architecture
-  (`docs/adr/` du dépôt the-st, chacune avec les alternatives écartées) méritent une relecture
-  face à l'ordonnanceur de NeoST : un seul oscillateur et un seul domaine de temps en ticks
-  entiers (ADR 0001), une ligne de temps par puce (0003), des « fils » entre puces en journaux de
-  valeurs qu'on ne fait qu'allonger (0004), l'ordre d'arrivée pour deux événements au même
-  instant (0007), « le cœur est le silicium » (0015). Principe affiché : une règle enseignable
-  vaut mieux qu'une table de cas particuliers. À lire pour ce qui rendrait NeoST plus simple ou
-  plus sûr (déterminisme, états), sans changer d'architecture sans gain mesuré.
-- **Registre des documents cités mais non lus** · P3 ⭘ *(proposé)* — repris de `ledger.json` de
-  the-st (122 identifiants stables) : un identifiant par document épinglé dans
-  `setup_silicon_refs.sh`, et la liste des documents cités dans le code ou les docs mais jamais
-  épinglés ni lus. Contrôle possible au palier fast, comme les ancres.
-- **Copie de NeoST embarquée par the-st** · P3 ⏸ utilisateur — the-st versionne un instantané
-  de NeoST (`neost/`, `da4eb23d` du 2026-10-28) comme implémentation de référence, aux côtés
-  d'Hatari et de Steem SSE. Cet instantané contient encore `disks/BRUCE LEE - ATARI ST.zip`,
-  image de jeu commercial retirée de NeoST depuis (`d076ca04`). À l'auteur de décider s'il le
-  signale (constat seulement, sans engagement).
-
-### Instruments
+### 5.4 Instruments du harnais
 
 - **Corpus Falcon et TT : téléchargement automatisé** · P2 ⭘ — `run_falcon_demos.py` exige un
   corpus local, reconstruit à la main le 2026-12-10 (39 archives, URL de `docs/TEST_SOFTWARE.md`,
@@ -610,35 +597,40 @@ licence). Ses propres affirmations sans source sont [E].
   `tt/bragg/bragg256.tos` et `falcon/delta/demo.tos` sont stockés en minuscules ; `TITLES` les
   nomme en majuscules. Passe sur macOS (insensible à la casse), échouerait sur Linux : faire
   chercher le `prg` sans tenir compte de la casse.
-- **CoreMark : configurations du wiki à lire dans les messages sources** · P3 ⭘ — les cas
+- **CoreMark : configurations du wiki à lire dans les messages sources** · P3 ⭘ · [F → A] — les cas
   Falcon de `tools/run_coremark.py` reconstruisent moniteur et résolution ([F]) ; la ligne « TT,
   68030 running at 16 MHz » (7,80) n'est pas jouée. Lire forum.atari-home.de topic 15024
   (msg237339, msg253658) et topic 18603 (msg277265) pour la configuration exacte de chaque ligne.
-
-- **Suite de tests d'Hatari : restes** · P2 ⏸ source — `run_hatari_suite.py` rejoue cycles, blitter,
-  bus errors, `cpu`, `gemdos` et `serial`. Reste `screen` (référence PNG au format Hatari) ; `xbios`/`mem_end` hors périmètre. `screen` attend que l'écart de 4 px de `flixfull.prg` soit tranché (§ 5, Instruments, P3 [F]).
 - **Banc temporel Hatari** · P2 ⏸ IACK — 20 sondes, dont écriture DMA disquette, lecture STX et
   DIVU/DIVS ; le résidu blitter/IRQ Mega STE attend la capture IACK. → `docs/HATARI_MEGASTE_AUDIT.md`
-- **`screen/flixfull.prg`** · P3 ⭘ · [F] — NeoST est 4 px à gauche d'Hatari sur toute la ligne, ST comme STE. Écritures et décisions du GLUE identiques (LEFT_OFF + RIGHT_OFF, DE 5 à 463, 230 octets) :
-  l'écart est dans la recopie de la ligne. Aucun témoin réel ne dit qui a raison, et le Shifter du modèle n'est pas fiable à ce grain. Tranche : une capture sur machine.
-- **Infinite Live of the Blitter — rangées de O, nuage de points et scroll final** · P2 ⭘ — signalement visuel utilisateur le 2026-11-15 dans NeoST : les lignes/colonnes de « O » tournent, un autre élément semble devenir un nuage de points anormal ; le tout dernier scroll est lisible mais clignote, comportement soupçonné incorrect. Configuration lue dans `neost.cfg` : STE, 2 Mo, TOS 1.62 UK, couleur, quartz PAL, FDC réel, disque `Infinite Live of the Blitter - No Extra (STE 2MB).st`. Les six captures isolées exactes contre Hatari ne contrôlent ni les transitions ni le clignotement, et ne tranchent pas le matériel. À reproduire avec cette configuration ; enregistrer des trames consécutives de l'effet et du scroll, comparer la cadence et les zones texte/points avec Hatari et une capture matérielle. Reprise le 2026-11-15 à la demande de l’utilisateur : images 8000 et 12000 exactes contre Hatari (−2 VBL), écart 0,52 % à 9000. Les motifs et le scroll suspects existent aussi dans l’oracle ; cela ne prouve pas leur fidélité matérielle. Capture DHS ID 393 explicitement issue de Hatari 1.5, donc pas une mesure matérielle. Séquence consécutive vérifiée : trames NeoST 11996–12011, offset fixe Hatari −2, zéro pixel divergent sur les seize trames, variations du texte comprises. Une capture de vrai STE reste nécessaire avant de modifier l’émulation.
-  Reprise complémentaire : `INFLIVE.ZIP` contient une version de débogage « Special version for Evil/Dhs ». En AUTO, la scène des O utilise le VDI logiciel ; depuis le bureau TOS (DESKTOP.INF `#Z`), le blitter est utilisé, le bruit au bord droit disparaît et le déroulement accélère. Mais ce lancement provoque une double faute vers la fin dans NeoST ET Hatari, alors que l’AUTO revient au bureau avant 16000 trames. Sous TOS 2.06 UK, le lancement GEM atteint les scènes tardives et revient au bureau avant 14500 trames, sans arrêt CPU jusqu’à 18000 ; cela ne tranche pas le rendu de la scène des O. Conteneur GEM expérimental conservé dans `build/demo-fixes/infinite-desktop.st`, pas installé dans Floppies. Ne pas déclarer l’effet corrigé ni remplacer l’AUTO sans confirmer cette version sur matériel.
-- **shforstv — géométrie matérielle à confirmer** · P2 ⭘ — défilement STF, flash après Espace et désynchronisation STE corrigés (voir CASE_STUDIES). Le retrait gauche STE ratait une écriture après un réveil STOP retardé de 12 cycles par le chemin HBL préarmé. Étalon STE ajouté. Le décalage horizontal statique STF de 4 pixels face à Hatari est résolu le 2026-11-18 : c'était le retrait gauche standard (cf. CASE_STUDIES, « Plein écran : 4 px à gauche »), corrigé par l'algèbre du repère d'A40 et non par alignement, exhibé par Transbeauce 2 et confirmé sur Overscan Demos, Suretrip 49 % et shforstv (0,0 %). Reste [F] : le repère suppose le même retard pipeline après DE sur les lignes normales et left-off ; une capture réelle d'un écran mêlant les deux sous un même motif vertical le trancherait.
-- **Punish Your Machine — ordre des plans après deux Espace** · P2 ⭘ — retour utilisateur le 2026-11-15 : deuxième/troisième écran suspect, ensuite affichage déclaré stable, ordre des plans à vérifier. Recette : TOS 1.04 UK, ST, 2 Mo, PAL, FDC réel, Espace aux trames 4000 puis 7500, capture à 9000. Le résultat 2 Mo est identique à 1 Mo ; à 1 Mo il est identique à Hatari à la même VBL 9000. Ne pas prendre cet accord pour une preuve matérielle. L’utilisateur accepte le diagnostic d’accord avec Hatari ; conserver la réserve matérielle sans inverser arbitrairement les plans.
-- **Démos du 15 novembre : rendu et couverture à compléter** · P2 ⭘ — Ika I Compofylla : busdisplay CPU corrigé, motifs et texte retrouvés ; confirmer la phase absolue des LOAD sur un ST réel et les effets où un autre maître pilote le bus. Overscan Demos et Suretrip 49% : écarts résolus le 2026-11-18 (retrait gauche standard décalé de 4 px), oracles Hatari posés. LoSTE : divergences Hatari non tranchées (Hatari montre un autre contenu), ne pas aligner sans preuve matérielle. Punish Your Machine : atteindre Best Part Of The Creation (ST Connexion couvert par `punish_your_machine_stcnx` depuis le 2026-12-05) ; Overscan : ajouter les écrans Spectrum 512. Les snapshots conservent le comportement observé, pas un verdict de fidélité. → `docs/TEST_SOFTWARE.md`, campagne du 15 novembre.
-- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **47 étalons pixel sur 71** tournent
-  sans TOS Atari. Les trois `spectrum512_diapo*` restent des SKIP recensés (migration EmuTOS
-  réfutée, ne pas retenter) ; leur motif est rendu par `spec512_view`. `union_demo` → ci-dessus.
-- **Écarts MAME [F] à trancher** · P3 ⭘ — MA-1 (remappage RAS/CAS du ST : 4 cas sur 6 diffèrent de MAME, NeoST
-  suit Hatari) et MA-20 (FIFO DMA en écriture, 32ᵉ contre 33ᵉ bloc) ; le blitter, la vidéo et le Mega STE de
-  MAME ne sont pas dans le clone. → [`docs/MAME_DIVERGENCES.md`](docs/MAME_DIVERGENCES.md)
-- **Étalon spec512 en overscan** · P3 ⏸ média — aucune démo libre à bordures ouvertes et palette Spectrum 512
-  trouvée (2026-11-12) ; à défaut, un étalon généré à bordures ouvertes, sur le modèle de `make_spec512_test.py`.
+- **Registre des documents cités mais non lus** · P3 ⭘ *(proposé)* — repris de `ledger.json` de
+  the-st (122 identifiants stables) : un identifiant par document épinglé dans
+  `setup_silicon_refs.sh`, et la liste des documents cités dans le code ou les docs mais jamais
+  épinglés ni lus. Contrôle possible au palier fast, comme les ancres.
+- **Recensement des grades du code au palier fast** · P2 ⭘ *(proposé)* — aucun outil ne compte
+  les crochets de grade : relevé à la main le 2026-12-10 (`src/` et `extern/moira/Moira`) :
+  [A] 26, [B] 1 325, [C] 171, [D] 1 064, [E] 40, [F] 410. Écrire `tools/grade_census.py` : compte par
+  fichier et par puce, liste des [F] sans « Tranché par » et des citations [D] sans révision (règles
+  de `CLAUDE.md`), tendance d'une version à l'autre ; échouer au palier fast si une citation [D]
+  perd sa révision. Le tableau des cinq chantiers (en tête) et le kit de mesure s'en serviraient.
 
 > **Les références se bâtissent** : `extern/hatari`, `extern/fx68k`, `extern/mistery`,
 > `extern/mame` (les seuls fichiers cités) et `extern/datasheets` sont gitignorés, absents d'une machine fraîche. `tools/setup_hatari.sh` et
 > `tools/setup_silicon_refs.sh` les rapatrient à leur épingle.
 > → [`docs/HATARI_AUTOMATION.md`](docs/HATARI_AUTOMATION.md)
+
+### 5.5 Tenue des grades — dette de preuve et méthode
+
+- **A43 — dette de preuve** · P2 ⏸ — tout commentaire cite ses références (règle : `CLAUDE.md`) ;
+  les 312 citations d'Hatari portent grade et révision. MFP, YM2149, WD1772, ACIA et SCC sont
+  confrontés à leurs fiches : ce qu'elles tranchaient seules est corrigé (2026-11-10), les `⚠ [B]`
+  restants attendent un relevé sur le fer, ou sont gardés parce qu'un jeu contredit la fiche.
+  Restent les GLUE/MMU sans schéma, et le SCC en synchrone, SDLC et DMA.
+- **Méthode** · P3 ⭘ *(proposé)* — un registre des questions ouvertes indexant les « Tranché
+  par » aujourd'hui dispersés ; une section « ce que ce vert ne prouve pas » par palier ; des
+  gardes lues dans l'OS invité (`_frclock` +N±1 par trame, `_gl_apid` non nul) ; deux règles :
+  chercher si quelqu'un a déjà mesuré avant de poser un F, et « une source citée n'est pas une
+  source lue ». Un accord entre MiSTery et `ST4081S.PDF` n'est pas deux témoins.
 
 ---
 
@@ -972,7 +964,19 @@ Le suivi de `src/core/Cpu68k.cpp` figure au § 9.
 - **A39 — modules jamais audités** · P3 ◐ — `src/net` relu le 2026-11-11 ; le bac à sable GEMDOS est jugé
   couche par couche depuis le 2026-11-12 (`--gemdos-selftest`, 30 cas : normalisation, parseur, garde
   terminale, liens pendants et intérieurs). Reste à désigner le prochain module jamais audité.
-
+- **Idées d'architecture de the-st** · P3 ⭘ *(proposé)* — ses 19 décisions d'architecture
+  (`docs/adr/` du dépôt the-st, chacune avec les alternatives écartées) méritent une relecture
+  face à l'ordonnanceur de NeoST : un seul oscillateur et un seul domaine de temps en ticks
+  entiers (ADR 0001), une ligne de temps par puce (0003), des « fils » entre puces en journaux de
+  valeurs qu'on ne fait qu'allonger (0004), l'ordre d'arrivée pour deux événements au même
+  instant (0007), « le cœur est le silicium » (0015). Principe affiché : une règle enseignable
+  vaut mieux qu'une table de cas particuliers. À lire pour ce qui rendrait NeoST plus simple ou
+  plus sûr (déterminisme, états), sans changer d'architecture sans gain mesuré.
+- **Copie de NeoST embarquée par the-st** · P3 ⏸ utilisateur — the-st versionne un instantané
+  de NeoST (`neost/`, `da4eb23d` du 2026-10-28) comme implémentation de référence, aux côtés
+  d'Hatari et de Steem SSE. Cet instantané contient encore `disks/BRUCE LEE - ATARI ST.zip`,
+  image de jeu commercial retirée de NeoST depuis (`d076ca04`). À l'auteur de décider s'il le
+  signale (constat seulement, sans engagement).
 
 ### Garde-fous (à NE PAS faire)
 - **Croire que la liste se vide** : auditer coûte une journée, réparer des semaines. Arbitrer
@@ -1023,6 +1027,8 @@ documents primaires gouvernent la décision. Le microcode transcrit et fx68k
 partagent leurs sources. La chaîne MFP→IPL de NeoST ajoute ses propres délais.
 → [Banc fx68k](docs/FX68K_BENCH.md)
 
+- **Table BCD de flamewing** · P3 ⭘ · [— → A] — [A] hors ST : ABCD, SBCD et NBCD avec les drapeaux N et V
+  que le manuel déclare indéfinis, validée sur deux Mega Drive. Comparer à Moira.
 - **Bus error sur TAS : date d'entrée de trame** · P2 ⏸ matériel · [D] — le banc
   concorde sur la trame empilée. Du cycle fautif à la première écriture, fx68k
   compte 15 cycles et NeoST 14. À relever sur un 68000 réel.
@@ -1142,7 +1148,6 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **Autres familles d'instructions du 68030 au tableau du manuel** · P2 ⭘ — même défaut probable que MOVE : la colonne 68020 de Moira compte une horloge de plus par accès mémoire. Relever, comme pour MOVE (script de comparaison colonne 68020 contre fea § 11.6.1 + tableau de l'opération), les familles fréquentes : arithmétique et logique `<ea>,Dn` et `Dn,<ea>` (ADD, SUB, AND, OR, EOR, CMP : § 11.6.7-11.6.9), TST, CLR, NEG, NOT, Scc, immédiats (§ 11.6.9, fiea), décalages en mémoire, LEA/PEA (§ 11.6.4), MOVEM. Juges : CoreMark Falcon 16 MHz ST haute (6,178 contre 6,49), NemBench « Integer multiply » (0,593 contre 0,616), Entracte (doit rester dans sa fenêtre). Garde au selftest par famille, comme `testFalconMoveCache`.
 - **Contention vidéo de la ST-RAM du Falcon** · P2 ⭘ — absente : NeoST rend le même score en True Color qu'en ST haute. [A] NemBench, Falcon de série de Xerus : ×0,77 en True Color sur toutes les lignes qui passent par le bus (lecture ST-RAM 5,475 → 4,113 Mo/s, écriture 6,660 → 4,983, écritures en cache 6,211 → 4,672) ; [A] CoreMark : 6,49 en ST haute, 5,38 en True Color, 3,17 à 8 MHz en 16 couleurs (NeoST 3,333, +5,2 %). [E] CENTEK `RAM_DEBI.TXT` : rafale du VIDEL de 17 longs en 3-1-1, 4 horloges par banc. Modéliser les créneaux pris par le VIDEL sur la ST-RAM (DTACK retenu), puis juger le rapport 0,77 avant les valeurs absolues.
 - **ST-RAM du TT trop rapide** · P2 ⭘ — [A] CoreMark « TT, ran from ST-RAM » 8,70, NeoST 9,932 (+14,2 %) ; [A] NemBench, TT de dexterslab, lp, Moulinaie et Cyprian : ST-RAM 7,867 Mo/s en lecture et en écriture. Jouer NemBench sur le TT de NeoST, comparer ligne à ligne, puis revoir les créneaux de 250 ns de la ST-RAM du TT et ses tranches hors affichage.
-- **Banc NemBench automatisé** · P3 ⭘ — `tools/run_nembench.py` : jouer `NEMBENCH.PRG` (EmuTOS 512, ST haute VGA) sur le Falcon et le TT, lire le tableau à l'écran (police système 8 × 16 reconnue dans la capture, ou valeurs lues en mémoire), comparer ligne à ligne aux relevés de Xerus et du TT. Échelon `hardware`, écarts connus affichés sans échec comme CoreMark.
 - **Recouvrement tête/queue du 68030** · P3 ⭘ — [B] UM § 11.3 : la queue d'une instruction recouvre la tête de la suivante ; Moira compte en séquence. Effet attendu faible (le Falcon de série fait ~3,9 horloges par `move.w (a0),Dn` en cache, NeoST 4,0) ; à reprendre après les familles d'instructions.
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :
   - Web : mesurer l'empreinte mémoire à la sauvegarde et à la reprise au plafond actuel de 256 Mio dans `check_web_jspi.mjs`, puis vérifier le refus d'une allocation au-delà du budget. Toute hausse du plafond dépend de ces résultats.
