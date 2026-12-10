@@ -1805,6 +1805,8 @@ std::vector<Bus::MmioRange> Bus::mmioRanges() {
 bool Bus::mmioTableDisjoint(const char** a, const char** b) {
     std::size_t n = 0;
     const MmioSlot* t = mmioTable(n);
+    // L'index de mmioSlotFor range un rang de ligne sur un octet, 0xFF voulant dire « aucune ».
+    if (n >= 0xFF) { if (a) *a = "mmio-index"; if (b) *b = "table too large"; return false; }
     for (std::size_t i = 0; i < n; ++i) {
         if (t[i].lo > t[i].hi || !t[i].machines) { if (a) *a = t[i].name; if (b) *b = t[i].name; return false; }
         for (std::size_t j = i + 1; j < n; ++j)
@@ -1821,6 +1823,19 @@ const Bus::MmioSlot* Bus::mmioSlotFor(uint32_t addr) const {
     std::size_t n = 0;
     const MmioSlot* t = mmioTable(n);
     const uint8_t m = mbit(machine);
+    if (addr >= kMmioIndexBase && addr <= 0xFFFFFFu) {
+        if (mmioIndexMachines_ != m) {
+            mmioIndex_.assign(0x1000000u - kMmioIndexBase, 0xFF);
+            for (std::size_t i = n; i-- > 0; )             // la première ligne l'emporte
+                if (t[i].machines & m)
+                    for (uint32_t a = std::max(t[i].lo, kMmioIndexBase); a <= t[i].hi; ++a)
+                        mmioIndex_[a - kMmioIndexBase] = uint8_t(i);
+            mmioIndexMachines_ = m;
+        }
+        const uint8_t i = mmioIndex_[addr - kMmioIndexBase];
+        if (i == 0xFF) return nullptr;
+        return (this->*(t[i].claims))(addr) ? &t[i] : nullptr;
+    }
     for (std::size_t i = 0; i < n; ++i)
         if (addr >= t[i].lo && addr <= t[i].hi && (t[i].machines & m) && (this->*(t[i].claims))(addr)) return &t[i];
     return nullptr;

@@ -350,3 +350,51 @@ build parallèle compris : les ralentissements demandent une charge hôte plus f
 reproduite). La piste d'optimisation est le coût du rattrapage du DSP. Reste : la passe de
 référence au repos et une passe sous la charge du jour du signalement (`TODO.md`, « TT030 et
 Falcon030 hors du bureau : essais réels »).
+
+### Rattrapage du DSP : ce qui coûtait, ce qui a été allégé (2026-12-10)
+
+**Banc.** État sauvé à la trame 11 000 de Sonolumineszenz (recette ci-dessus,
+`--save-state`), puis `--load-state … --frames 1500 --state-hash-every 100` : 1 500 trames
+de la partie la plus lourde, A/B en instructions retirées (bruit 0,03 %), empreintes et
+capture finale comparées à l'octet.
+
+**Compte** (compteurs provisoires dans `Dsp56001::runUntil`, retirés) : 32,1 millions
+d'appels pour 248 millions d'instructions DSP, soit **7,7 instructions par appel** ; un
+million d'instantanés de boucle d'attente, 52 000 sauts. Le DSP calcule vraiment ; le
+68030 l'interroge en boucle par le port hôte, et chaque lecture le rattrape de quelques
+instructions. Le coût fixe d'un appel compte donc autant que l'interpréteur.
+
+**Changements**, aucun octet d'état ni pixel modifié :
+
+- `Bus::mmioSlotFor` : index de rang par adresse sur `$FF8000-$FFFFFF` (32 Kio, rebâti au
+  changement de modèle) au lieu du parcours des 21 lignes de la table ; le port hôte du DSP
+  en était la dernière. Équivalent parce que les plages sont disjointes par profil
+  (`mmioTableDisjoint`, qui vérifie aussi que le rang tient sur un octet).
+- `Machine::dspCycleAt` : quotient et reste par incrément depuis la date précédente, et
+  ⌊r × 32 MHz / hz⌋ par l'inverse de la fréquence avec une correction ; division gardée sans
+  `__int128`. Équivalence vérifiée hors banc sur 84 millions de cas (tous les restes, pas,
+  sauts, retours, grandes valeurs, trois quartz).
+- `Dsp56001::runUntil` : les deux instantanés de boucle d'attente (~1,8 Kio) passent de la
+  pile au cœur (plus de cadre de pile ni de garde à chaque appel) ; exécution normale sans
+  passer par `stepOne`.
+- `dsp56k_execute_instruction` : hors REP, l'avance du PC et le test de fin de boucle DO
+  sont en ligne (`dsp_postexecute_do_end` seul hors ligne) ; `dsp_postexecute_interrupts`
+  n'est appelé que dans le pipeline d'interruption ou avec une interruption levée,
+  autorisée et démasquée.
+
+| Charge (instructions retirées) | Avant | Après | Écart |
+|---|---|---|---|
+| Sonolumineszenz, 1 500 trames depuis la trame 11 000 | 171,2 G | 158,4 G | −7,5 % |
+| Lockup (TOS 4.04, 4 200 trames) | 383,8 G | 362,6 G | −5,5 % |
+| Beams (TOS 4.04, 4 500 trames) | 346,9 G | 333,3 G | −3,9 % |
+| Electric Night (TOS 4.04, 4 800 trames) | 242,8 G | 242,5 G | −0,1 % |
+| Bureaux Falcon, TT, STE, ST (1 200 trames) | — | — | 0 à −0,3 % |
+
+Empreintes d'état identiques sur les huit charges. Temps processeur du banc Sonolumineszenz :
+15,5 s avant, 12,7 s après (Mac chargé, indicatif).
+
+**Reste** : l'interpréteur lui-même (`dsp56k_execute_instruction`, `dsp_calc_ea`, `dsp_pm_*`,
+`read_memory`, `dsp_write_reg`, environ les trois quarts du temps du DSP) ; la boucle de
+`runUntil` (une dizaine de cycles par instruction, l'état relu après chaque appel opaque) ;
+les dates des trois domaines de la matrice recalculées à chaque `Crossbar::runTo`, puis
+dans `notifyNext`.

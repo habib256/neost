@@ -73,6 +73,18 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-10 — Rattrapage du DSP allégé, état inchangé
+
+- **Constat** : sur Sonolumineszenz, 32 millions de rattrapages du DSP pour 1 500 trames,
+  7,7 instructions DSP chacun : le 68030 interroge le port hôte en boucle. Le coût fixe d'un
+  appel pesait autant que l'interpréteur.
+- **Changements** : index d'adresse pour la table MMIO (le port hôte du DSP en était la
+  dernière ligne) ; date DSP sans division ; instantanés de boucle d'attente hors de la pile ;
+  avance du PC, boucles DO et test d'interruption en ligne dans le cas courant.
+- **Mesure** : −7,5 % d'instructions sur Sonolumineszenz, −5,5 % sur Lockup, −3,9 % sur
+  Beams ; empreintes d'état identiques sur huit charges, ST et TT compris.
+  [Détail](docs/PERFORMANCE.md#8-sonolumineszenz-dans-le-gui-dun-macbook-air-2026-12-10)
+
 ## 2026-12-10 — Sonolumineszenz au GUI : ralentissements mesurés
 
 - **Signalement** : rares ralentissements de la démo dans le GUI, sur le MacBook Air M1 de

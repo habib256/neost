@@ -789,6 +789,14 @@ private:
     };
     static const MmioSlot* mmioTable(std::size_t& count);
     const MmioSlot* mmioSlotFor(uint32_t addr) const;
+    // Index de mmioSlotFor sur $FF8000-$FFFFFF : rang de la ligne de la table dont la
+    // plage couvre l'adresse pour le modèle courant (0xFF : aucune), rebâti quand le
+    // modèle change. Cache hors état : même résultat que le parcours de la table, dont
+    // les plages sont disjointes par profil (mmioTableDisjoint). Le port hôte du DSP,
+    // dernière ligne, était cherché à chaque lecture du 68030 qui l'interroge.
+    static constexpr uint32_t kMmioIndexBase = 0xFF8000u;
+    mutable std::vector<uint8_t> mmioIndex_;
+    mutable uint8_t mmioIndexMachines_ = 0;
 
     // Portes (cf. MmioSlot::claims).
     bool claimsShifter (uint32_t) const { return shifter != nullptr; }

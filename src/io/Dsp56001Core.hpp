@@ -245,6 +245,9 @@ struct Dsp56001::Core {
         uint8_t run, bootMapped, bootMapTarget, bootMapDelay, hreqLine;
     };
     void spinKey(SpinKey& k) const;
+    // Instantanés de runUntil (hors état). Membres plutôt que variables locales : sur la
+    // pile, leurs ~1,8 Ko coûtaient à chacun des appels, souvent de quelques instructions.
+    SpinKey spinKeyRef{}, spinKeyNow{};
 
     // ---- Dsp56001.cpp : reset, mémoire, pile, interruptions, port hôte, SSI ----
     void powerOnClear();
@@ -253,6 +256,7 @@ struct Dsp56001::Core {
     unsigned stepOne();
     void dsp56k_execute_instruction();
     void dsp_postexecute_update_pc();
+    void dsp_postexecute_do_end();
     void dsp_postexecute_interrupts();
     bool interruptPending() const;
     void dsp_set_interrupt(uint32_t intr, uint32_t set);
