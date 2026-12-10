@@ -15,7 +15,11 @@ de Cyprian. Ceux-ci réunissent trois choses : un programme publié, des photos 
 STE réel, et l'accord de l'auteur. Ailleurs, il manque toujours au moins un des trois. Soit le
 relevé est de grade A mais sans licence, ou son binaire est réservé aux membres d'atari-forum. Soit
 le programme est libre mais ses attendus viennent d'un émulateur (grade D). Six relevés de grade A
-restent pourtant exploitables. Leurs valeurs publiées se citent comme des faits, sans permission :
+restent pourtant exploitables. Leurs valeurs publiées se citent comme des faits, sans permission.
+Depuis le 2026-12-10, règle du projet : un programme ou un relevé publié librement **sans
+licence** se traite comme « sans modification, avec attribution » et se versionne tel quel, avec
+son auteur et sa source ; seuls un logiciel commercial ou une restriction écrite de l'auteur
+(archive CENTEK) l'empêchent :
 
 - les **captures OSSC des bordures d'overscan** d'un STfm dans ses quatre wakestates et d'un STe ;
 - les **relevés du hardscroll à 4 px** de Paulo Simoes et de Nicolas Pomarède ;
@@ -181,7 +185,7 @@ confirmer.
 **La loi de volume YM de gwEm.** Gareth Morris l'a mesurée « on my Atari Mega2 ST and a Tektronic
 digital oscilloscope », sur une voie seule, normalisée à $F = 1. Ses 16 valeurs vont de .000 à
 1.00 ($8 = .069, $C = .287, $E = .648). C'est le seul relevé YM publié avec sa machine et son
-instrument, grade [A], sans licence : citer les valeurs, ne rien redistribuer
+instrument, grade [A], sans licence : versionnable avec attribution (règle du projet)
 ([Alive 9](https://alive.atari.org/alive9/ymvolum.php)). C'est un relevé nouveau pour NeoST. Il
 jugerait la forme de la loi par voie, en comparant une colonne de `dacTable()`. Il ne juge pas le
 mélange des voies, que couvre la table Simoes déjà intégrée.
@@ -324,11 +328,11 @@ grade [E] sans licence
 | Bus errors TT et Falcon d'Hatari, rejeu de bout en bout | TT, Falcon | [A] ; [E] sur `$FF8060-63` du `fal_n` | GPL-2.0+ | **Fait le 2026-12-10** : 6 cas dans `run_hatari_suite.py`, un écart trouvé et corrigé | Aucune |
 | Ligne SOUND DMA d'HWTST | STE, Mega STE | [A] | Valeurs citables | Faible : sonde Timer A contre fins de trame DMA, ±1 Hz | Aucune pour les valeurs |
 | Loi YM de gwEm | Mega ST | [A] | Aucune ; valeurs citables | Faible : extraire une voie de `dacTable()` | Aucune pour les valeurs |
-| Captures OSSC des bordures | STfm WS1-4, STe | [A] | Aucune | Moyen : réassembler la boucle, recadrer, compter les pixels | Auteur de la page, pour les PNG et le binaire |
-| CoreMark | ST à TT et Falcon | [A] (lignes réelles) | NOASSERTION | Faible : binaire en AUTO, lire le score | C. Zietz, pour versionner |
+| Captures OSSC des bordures | STfm WS1-4, STe | [A] | Aucune | Moyen : réassembler la boucle, recadrer, compter les pixels | Aucune (sans licence : avec attribution) ; auteur à identifier |
+| CoreMark | ST à TT et Falcon | [A] (lignes réelles) | NOASSERTION | Faible : binaire en AUTO, lire le score | Aucune (sans licence : avec attribution) |
 | NemBench 2.1 | Falcon, TT | [A] | Inconnue ; binaire introuvable | Moyen : trouver le binaire, lire l'écran texte | Auteur inconnu (« TITAN ») |
 | CENTEK `bench.zip` | Falcon | [A] « ORIGINAL F030 », [E] analyse | Publication interdite sans accord écrit | Comparaison de chiffres | R. Czuba, pour versionner |
-| Hardscroll de ljbk | STF WS1-4 | [A] texte | Aucune ; binaires réservés aux membres | Moyen : compte atari-forum ou réécriture | P. Simoes |
+| Hardscroll de ljbk | STF WS1-4 | [A] texte | Aucune ; binaires réservés aux membres | Moyen : compte atari-forum ou réécriture | Aucune ; pièces jointes à rapatrier par l'auteur du projet |
 | `$FF820A` bit 0 sur STE | STE | [A] une phrase | Fait citable | Très faible | Aucune |
 | cputest, cible Atari | ST à Falcon | [D] | GPL-2.0 | Moyen : générer les données, lire l'écran | Aucune |
 | `div68kCycleAccurate.c` | 68000 | [E] | GPL-2.0+ | Faible : oracle dans le selftest | Aucune |

@@ -418,16 +418,19 @@ le cœur. → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
 Recherche du 2026-12-10 (cinq axes : vidéo et GLUE, CPU et bus, son et E/S, TT et Falcon,
 collections) : aucune source n'égale les tests de Cyprian (programme publié + photos du fer +
 accord), mais plusieurs relevés de grade A sont utilisables. Provenances, citations, licences et
-adresses : [`docs/HARDWARE_SOURCES.md`](docs/HARDWARE_SOURCES.md). Un binaire sans licence ou
-réservé aux membres d'un forum se joue en local (cache hors dépôt, empreinte SHA-256), comme les
-tests de Cyprian avant son accord ; seul son versionnement attend l'auteur.
+adresses : [`docs/HARDWARE_SOURCES.md`](docs/HARDWARE_SOURCES.md). **Règle du projet
+(2026-12-10)** : sans licence déclarée, un programme de test ou un relevé publié librement se
+traite comme « sans modification, avec attribution » et se versionne tel quel (octets d'origine,
+auteur, source, empreinte, `README.txt` à côté, comme `disks/etalons/cyprian/`). Exceptions : un
+logiciel commercial ; une restriction écrite de l'auteur (archive CENTEK). Une pièce jointe
+réservée aux membres d'un forum reste à rapatrier par l'auteur du projet (aucun compte créé).
 
 - **Fréquence du son DMA du STE (HWTST)** · P2 ⭘ — [A] tiers, atari-forum t=24853 : 50 067 Hz sur
   1040 STE, 50 067 à 50 068 Hz sur Mega STE (Cyprian), 49 172 Hz sur Falcon (DarkLord). Ajouter
   ce verdict, à ±1 Hz, à `tools/run_hwtst_loop.py`, qui ne juge aujourd'hui que l'horloge du CPU.
 - **Loi de volume du YM2149 de gwEm** · P2 ⭘ — [A] tiers, *Alive* n° 9 (2004) : 16 niveaux d'une
   voie, mesurés à l'oscilloscope Tektronix sur un Mega ST 2. Comparer à `YM2149::dacTable()` (table
-  de Paulo Simoes, citée [D]) et consigner l'écart ; valeurs citées, pas redistribuées.
+  de Paulo Simoes, citée [D]) et consigner l'écart ; valeurs citées avec attribution.
 - **Banc OSSC des bordures d'overscan** · P2 ⭘ — [A] tiers, https://ae.dhs.nu/hatari_overscan :
   STfm WS1 à WS4 et STe à 50,03 Hz capturés par un OSSC 0.79 ; bordure gauche 51/48/51/49 px selon
   le wakestate (Hatari 48), droite 41-42 px (Hatari 44), 9 lignes de fond au-dessus de l'image
@@ -456,12 +459,12 @@ tests de Cyprian avant son accord ; seul son versionnement attend l'auteur.
   `neost-selftest` ; cible Atari de cputest de WinUAE (`cputest/atari.S`, `makefile.st`, GPL-2.0,
   attendus du cœur UAE : [D]) pour les trames d'exception dans le vrai plan mémoire.
 - **Auteurs à solliciter** · P2 ⏸ utilisateur — constats et demandes, sans engagement public :
-  Paulo Simoes (licence de ses programmes de scroll et d'HWTST ; protocole et machine de la table
-  YM 16³) ; Cyprian (ses relevés NemBench du TT, ses « good test programs » remerciés par Steem SSE,
-  le kit de mesure TT/Falcon/Mega STE ci-dessus) ; Christian Zietz (licence de CoreMark 68k,
-  configuration de ses machines, `blitemu` relevé ou non sur un STE) ; auteur de la page OSSC
-  (versionner les huit PNG et le binaire, révision des cartes) ; Rodolphe Czuba (archive CENTEK) ;
-  ijor (pièces jointes et licence des schémas Shifter t=29658 et MMU t=30241) ; Miro Kropáček
+  Paulo Simoes (protocole et machine de la table YM 16³ ; ses programmes, sans licence, se
+  versionnent avec attribution) ; Cyprian (ses relevés NemBench du TT, ses « good test programs » remerciés par Steem SSE,
+  le kit de mesure TT/Falcon/Mega STE ci-dessus) ; Christian Zietz (configuration de ses machines, `blitemu` relevé ou non sur un STE) ; auteur de la page OSSC
+  (révision des cartes ; PNG et boucle versionnables avec attribution) ; Rodolphe Czuba (accord
+  écrit exigé pour l'archive CENTEK) ; ijor (pièces jointes des schémas Shifter t=29658 et MMU
+  t=30241) ; Miro Kropáček
   (netlist et photos du VIDEL et du Combel, https://mikrosk.github.io/decap) ; qq1975b et Xerus
   (configuration exacte de leurs Falcon). Chaque relevé `hardware` nomme la machine exacte : les
   relevés connus viennent souvent de machines modifiées (Magnum, CT2A, Falcon à 95 MHz, VME).
