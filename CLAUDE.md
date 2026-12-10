@@ -224,6 +224,10 @@ python3 tools/run_all.py --tier full   # + TOUS les étalons pixel (parallèles,
 python3 tools/run_printer.py           # imprimante FX-80 de bout en bout (palier fast)
 ```
 
+En cas d’échec, le bilan donne une commande de rejeu par étape. Depuis la racine du dépôt,
+`python3 tools/run_all.py --tier fast --step nat-sting` relance par exemple le test STinG + NAT.
+Le rejeu de `gui-boot-image` refait d’abord la capture du boot.
+
 ⚠ **Avant de conclure quoi que ce soit sur le rendu, `--tier full`.** Le `fast` ne
 compare que 4 étalons pixel courts (garde-fou, pas une couverture) : des commits ont
 déjà sur-promis sur la base d'un fast vert.

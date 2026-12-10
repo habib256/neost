@@ -73,6 +73,17 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-10 — Bilan du harnais : rejeu par étape, décompte par cas
+
+- **Rejeu** : chaque étape de `run_all.py` porte un identifiant ; en cas d'échec, le bilan
+  donne la commande `python3 tools/run_all.py --tier … --step ID`. Le rejeu de
+  `gui-boot-image` refait d'abord la capture du boot.
+- **Décompte** : les sous-suites à cas multiples (étalons, auto-tests série, Spectrum 512,
+  Cyprian) écrivent une ligne `NEOST_RESULT` (cas exécutés et sautés, `tools/suite_result.py`).
+  Le bilan en tire « PARTIELLE » ou « SAUTÉE » au lieu de chercher des phrases dans le journal.
+  Un étalon dont la référence manque compte comme sauté seulement s'il est `optional`.
+  Garde : `tools/check_suite_result.py` (palier fast).
+
 ## 2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé
 
 - **Défaut** : Moira comptait MOVE et MOVEA du 68030 avec la colonne du 68020, une horloge de

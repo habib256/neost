@@ -6,6 +6,10 @@
       "since": "2026-11-29",
       "last_real_catch": {"date": "2026-11-29", "what": "les deux exécutions du programme de chemins relatifs sous EmuTOS s’arrêtaient au cas 0014 sur le RTS du programme enfant ; leurs journaux incomplets donnaient le même résultat", "source": "tools/gemdos_ab/cases_host.py, SMALL"}
     },
+    "Bilan des sous-suites (cas exécutés, sautés et en échec)": {
+      "since": "2026-12-10",
+      "last_real_catch": null
+    },
     "Verdicts Spectrum 512 (ROM absentes, couverture partielle, références préservées)": {
       "since": "2026-11-10",
       "last_real_catch": {"date": "2026-11-10", "what": "une ROM STE absente devenait un écart de référence au lieu de SKIP ; issue #44", "source": "https://github.com/habib256/neost/issues/44"}

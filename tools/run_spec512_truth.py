@@ -25,6 +25,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from suite_result import report_cases
+
 ROOT = Path(__file__).resolve().parent.parent
 DISK = ROOT / "disks" / "etalons" / "spectrum_512_auto_diapo.st"
 HEADLESS = ROOT / "build" / "neost-headless"
@@ -37,6 +39,7 @@ EXIT_SKIPPED = 77
 
 def finish_results(verdict: dict, skipped: list[str], write_refs: bool = False) -> int:
     """Comparer uniquement les machines exécutées, sans masquer leurs régressions."""
+    report_cases(len(verdict), len(skipped))
     if not verdict:
         print("SKIP — images Spectrum 512 : aucune machine exécutée")
         return EXIT_SKIPPED
@@ -186,6 +189,7 @@ def main() -> int:
     ap.add_argument("--write-refs", action="store_true")
     a = ap.parse_args()
     if not DISK.exists():
+        report_cases(0, len(RUNS))
         print("SKIP — images Spectrum 512 : disquette absente")
         return EXIT_SKIPPED
     skipped = [machine for machine, rom_path in RUNS if not (ROOT / rom_path).exists()]

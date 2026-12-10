@@ -44,6 +44,8 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from suite_result import report_cases
+
 from check_ppm_nonuniform import parse_p6
 from compare_screenshot import compare
 
@@ -343,6 +345,7 @@ def main() -> int:
                 print(f"  ✗ {err}", file=sys.stderr)
 
     roms = ["etos", "tos"] if a.rom == "all" else [a.rom]
+    planned = len(tests) * len(roms)
     missing = []
     if "tos" in roms and not (ROOT / ROMS["tos"][0]).exists():
         roms.remove("tos")
@@ -387,6 +390,7 @@ def main() -> int:
                                     for k in ("hardware", "hatari")))
     if a.photos:
         photo_report(a.cache)
+    report_cases(ran, planned - ran)
     if failed:
         print(f"✗ {len(set(failed))} test(s) failed: {', '.join(sorted(set(failed)))}")
         return 1

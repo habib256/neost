@@ -30,6 +30,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from suite_result import report_cases
+
 ROOT = Path(__file__).resolve().parent.parent
 # Suffixe .exe sous Windows : sans lui, le binaire est cherché sous un nom qui
 # n'existe pas et la suite se déclare « non bâtie » — la seule plateforme livrée
@@ -517,7 +519,6 @@ def run_one(entry: dict, args) -> bool:
         # La capture a EU LIEU mais il n'y a rien à quoi la comparer : ce n'est pas
         # la même chose qu'une donnée d'entrée absente, et le compter comme une
         # réussite transformait l'étalon en no-op parfaitement vert. On le RECENSE.
-        SKIPPED.append(eid)
         # `optional` n'excuse que l'absence de DONNÉE D'ENTRÉE (disque non rapatriable).
         # Si le disque est là et que seule la référence manque, l'étalon prétend
         # surveiller quelque chose qu'il ne surveille pas : c'est un ÉCHEC. Sans cette
@@ -528,7 +529,10 @@ def run_one(entry: dict, args) -> bool:
             print(f"  ⚠ {eid}: disque présent mais référence absente — "
                   f"« optional » ne couvre PAS ce cas")
             return False
-        return entry.get("optional", False)
+        if entry.get("optional"):
+            SKIPPED.append(eid)
+            return True
+        return False
     print(f"  référence : {ref.name} (ref_kind={kind})")
 
     if compare_shots(neost_ppm, ref, entry) != 0:
@@ -817,6 +821,8 @@ def main() -> int:
               + ", ".join(SKIPPED_DISK)
               + "\n  (ces étalons ne valident RIEN dans cette installation)")
     print("\n" + ladder_summary(runnable))
+    skipped = len(SKIPPED) + len(SKIPPED_ROM) + len(SKIPPED_DISK)
+    report_cases(ran - skipped, skipped)
     if not ok:
         print("\nÉCHECS — voir ci-dessus")
         return 1

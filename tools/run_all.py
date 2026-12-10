@@ -26,6 +26,8 @@ import time
 from datetime import date
 from pathlib import Path
 
+from suite_result import PREFIX, parse_counts
+
 ROOT = Path(__file__).resolve().parent.parent
 # Suffixe .exe sous Windows : sans lui, le binaire est cherché sous un nom qui
 # n'existe pas et la suite se déclare « non bâtie » — la seule plateforme livrée
@@ -53,34 +55,34 @@ def selftest_ids() -> str:
     return ",".join(ids)
 
 
-# Étapes par palier : (label, [argv]). Exécutées dans l'ordre ; tout code ≠ 0 = échec.
+# Étapes par palier : (identifiant de rejeu, libellé, [argv]). Exécutées dans l'ordre ; tout code ≠ 0 = échec.
 FAST = [
     # Logique PURE, sans machine ni ROM (chemins hôte, parseurs, formats) : le seul
     # palier qui exerce la sémantique de chemins WINDOWS depuis un Mac ou une CI
     # Linux. Sans lui, l'issue #37 restait invisible partout où on développe.
-    ("P0 auto-test logique pure (hostpath — sémantiques POSIX ET Windows)",
+    ("selftest", "P0 auto-test logique pure (hostpath — sémantiques POSIX ET Windows)",
      [str(SELFTEST)]),
-    ("P0 auto-tests logique (tous les *_selftest du manifeste etalons.json)",
+    ("selftest-etalons", "P0 auto-tests logique (tous les *_selftest du manifeste etalons.json)",
      [sys.executable, str(TOOLS / "run_etalons.py"), "--only", selftest_ids()]),
     # A30 : fuzzing des parseurs d'images disquette. decodeMsa/decodeDim/StxImage
     # ::parse sont les seules fonctions qui digèrent un fichier venu de l'extérieur.
     # 20 000 itérations déterministes (graine fixe) — le verdict est reproductible,
     # et le job `sanitizers` de la CI rend le harnais MORDANT (ASan/UBSan).
-    ("Fuzzing des parseurs d'images disquette (.msa / .dim / .stx / .ipf, .wd1772, FDC)",
+    ("fuzz-disk", "Fuzzing des parseurs d'images disquette (.msa / .dim / .stx / .ipf, .wd1772, FDC)",
      [str(ROOT / "build" / ("neost-fuzz-disk" + _EXE))]),
     # A44 : fuzzing du chargement des états (état nu ST/STE/Mega STE, état avec média
     # borné par un résolveur : aucun fichier hors du dossier des disquettes n'est touché).
     # ROM factice, aucune dépendance ; 150 itérations par étage (~2 s).
-    ("Fuzzing du chargement des états (état nu, état avec média, fichiers hors dossier)",
+    ("fuzz-state", "Fuzzing du chargement des états (état nu, état avec média, fichiers hors dossier)",
      [str(ROOT / "build" / ("neost-fuzz-state" + _EXE)), "--iters", "150"]),
     # Chasse du 2026-12-08 : feuilles .cue tirées d'une grammaire puis commandes SCSI et
     # ATAPI, et PTD semi-structurés de l'ISP1160. Graine fixe ; MORDANT sous ASan/UBSan.
-    ("Fuzzing du lecteur de CD (.cue, SCSI/ATAPI) et de l'USB du NetUSBee",
+    ("fuzz-devices", "Fuzzing du lecteur de CD (.cue, SCSI/ATAPI) et de l'USB du NetUSBee",
      [str(ROOT / "build" / ("neost-fuzz-devices" + _EXE)), "--iters", "300"]),
     # A20 : WRITE TRACK STX (reinterpretSaveTrack + round-trip .wd1772) sur une image
     # FORGÉE en mémoire — le seul test du parseur Pasti, resté EXCLUDE_FROM_ALL et
     # jamais lancé jusqu'à l'audit du 2026-08-27.
-    ("P0 STX WRITE TRACK (image forgée, ré-interprétation + round-trip .wd1772)",
+    ("stx-test", "P0 STX WRITE TRACK (image forgée, ré-interprétation + round-trip .wd1772)",
      [str(ROOT / "build" / ("neost-stx-test" + _EXE))]),
     # A27 : la boucle rapide était AVEUGLE au rendu — « avant de conclure, --tier
     # full » n'était qu'une discipline humaine, et des commits ont déjà sur-promis
@@ -88,7 +90,7 @@ FAST = [
     # quatre sous-systèmes distincts (bordures Glue, exceptions CPU, scroll STE,
     # blitter/ordonnanceur), TOUS sur ROM EmuTOS libre : le palier fast reste
     # prêt-à-purge (§ BLOQUANT RELEASE).
-    ("Pixels rapides (overscan_top + trace_odd + scroll_8264 + blitter_timer)",
+    ("pixels-fast", "Pixels rapides (overscan_top + trace_odd + scroll_8264 + blitter_timer)",
      [sys.executable, str(TOOLS / "run_etalons.py"), "--only",
       "overscan_top,trace_odd,scroll_8264,blitter_timer"]),
     # Les six tests BLiTTER de Cyprian (exxosforum t=79), dont quatre jugés sur les photos de son
@@ -96,145 +98,147 @@ FAST = [
     # (~7 s) ; la passe TOS 1.62 UK est au palier full. Archives versionnées dans
     # disks/etalons/cyprian/ (licence libre confirmée par Cyprian, 2026-12-10) : une archive
     # absente ou altérée y est un échec, plus un « non exécuté ».
-    ("Tests BLiTTER de Cyprian sur STE (photos d'un STE réel, EmuTOS 256 FR)",
+    ("cyprian-blitter-etos", "Tests BLiTTER de Cyprian sur STE (photos d'un STE réel, EmuTOS 256 FR)",
      [sys.executable, str(TOOLS / "run_cyprian_blitter.py"), "--rom", "etos"]),
     # Intégrité des ANCRES de la doc (chantier A7). Instantané, aucune machine : la
     # convention du projet veut que le SYMBOLE fasse foi (les fichier:ligne dérivent),
     # or rien ne vérifiait qu'ils existent encore. Après le renommage
     # Blitter::stallCpu → billCycles, l'inventaire pointait dans le vide.
-    ("Ancres de documentation (les symboles cités existent-ils encore ?)",
+    ("check-doc-anchors", "Ancres de documentation (les symboles cités existent-ils encore ?)",
      [sys.executable, str(TOOLS / "check_doc_anchors.py")]),
     # Pictogrammes de l'interface : une icône se perd en SILENCE, de deux façons —
     # codepoint absent de la police d'icônes, ou revendiqué AUSSI par la police de
     # texte (DejaVu Sans occupe U+F000-F003, ImGui garde la 1re source qui sait
     # fournir le glyphe). Vécu le 2026-08-30 sur la note de la page MIDI. Logique
     # pure, sans machine ni ROM : sa place est ici.
-    ("Pictogrammes de l'interface (présents dans la police, non masqués)",
+    ("check-icon-glyphs", "Pictogrammes de l'interface (présents dans la police, non masqués)",
      [sys.executable, str(TOOLS / "check_icon_glyphs.py")]),
     # A26 : les ancres gardent les SYMBOLES, ceci garde les CHIFFRES — la dérive
     # constatée par l'audit (huit affirmations périmées corrigées à la main) était
     # précisément là où personne ne recompte.
-    ("Affirmations chiffrées de la doc (les nombres cités disent-ils encore vrai ?)",
+    ("check-doc-claims", "Affirmations chiffrées de la doc (les nombres cités disent-ils encore vrai ?)",
      [sys.executable, str(TOOLS / "check_doc_claims.py")]),
     # Purge § BLOQUANT, pas 5 (2026-08-28) : les ancres gardent les symboles, les
     # chiffres gardent les nombres, ceci garde les LICENCES. Huit jobs de CI
     # vérifiaient que les fichiers de licence accompagnent les paquets ; aucun ne
     # lisait leur contenu, et GLFW — statique dans tous les paquets de bureau —
     # n'y était nommé nulle part.
-    ("Composants tiers livrés (chacun est-il nommé, avec sa licence ?)",
+    ("check-licenses", "Composants tiers livrés (chacun est-il nommé, avec sa licence ?)",
      [sys.executable, str(TOOLS / "check_licenses.py")]),
     # A34 : les ~83 verrous NEOST_* du cœur sont-ils tous CLASSÉS — comportement
     # d'émulation ou simple trace ? Un verrou de comportement non recensé, c'est
     # quelque chose qui peut changer l'émulation sans qu'aucun fichier ne le dise.
-    ("Verrous NEOST_* du cœur (comportement d'émulation vs trace)",
+    ("check-env-locks", "Verrous NEOST_* du cœur (comportement d'émulation vs trace)",
      [sys.executable, str(TOOLS / "check_env_locks.py")]),
     # A37 : les trois numéros de version (CMakeLists, « Version courante », dernière
     # en-tête de release) disent-ils la même chose ? Et un numéro sauté est-il
     # expliqué ? Trois tags le même jour et une 0.5.3 disparue sans trace venaient
     # d'une seule cause : rien ne le vérifiait. Cf. docs/RELEASE.md.
-    ("Cohérence de version (CMakeLists ↔ CHANGELOG ↔ releases)",
+    ("check-release", "Cohérence de version (CMakeLists ↔ CHANGELOG ↔ releases)",
      [sys.executable, str(TOOLS / "check_release.py")]),
     # Auto-tests du HARNAIS lui-même (chantier A4). L'instrument produit TOUTE la
     # preuve du projet, et il avait des pannes silencieuses : trois « bloquants » sur
     # huit venaient de lui lors du balayage du 2026-08-25 (options de pilotage non
     # répétables). Un instrument non testé fabrique des bugs qui n'existent pas.
-    ("Harnais headless (options de pilotage : répétabilité, durée d'appui, scancodes)",
+    ("check-headless-options", "Harnais headless (options de pilotage : répétabilité, durée d'appui, scancodes)",
      [sys.executable, str(TOOLS / "check_headless_options.py")]),
     # Un blit HOG de plusieurs trames : l'instruction est GARÉE à chaque fin de trame
     # (core/EmuFiber), à l'octet près comme d'un seul tenant ; état refusé, reset propre.
-    ("Blit HOG de plusieurs trames (instruction garée, accord à l'octet, reset)",
+    ("check-hog-park", "Blit HOG de plusieurs trames (instruction garée, accord à l'octet, reset)",
      [sys.executable, str(TOOLS / "check_hog_park.py")]),
-    ("Verdicts des rejeux (halt, captures manquantes, diagnostics séparés)",
+    ("check-game-replays", "Verdicts des rejeux (halt, captures manquantes, diagnostics séparés)",
      [sys.executable, str(TOOLS / "check_game_replays.py")]),
-    ("Verdicts GEMDOS A/B (sortie headless, journaux série et mesures Ptermres)",
+    ("check-gemdos-ab", "Verdicts GEMDOS A/B (sortie headless, journaux série et mesures Ptermres)",
      [sys.executable, str(TOOLS / "check_gemdos_ab.py")]),
-    ("Verdicts Spectrum 512 (ROM absentes, couverture partielle, références préservées)",
+    ("check-suite-result", "Bilan des sous-suites (cas exécutés, sautés et en échec)",
+     [sys.executable, str(TOOLS / "check_suite_result.py")]),
+    ("check-spec512-verdicts", "Verdicts Spectrum 512 (ROM absentes, couverture partielle, références préservées)",
      [sys.executable, str(TOOLS / "check_spec512_verdicts.py")]),
-    ("Verdicts du banc de débit (mesures simulées)",
+    ("check-perfbench", "Verdicts du banc de débit (mesures simulées)",
      [sys.executable, str(TOOLS / "check_perfbench.py")]),
-    ("Comparateur de titres (pixels RGB, boutons et déplacements datés)",
+    ("check-compare-titles", "Comparateur de titres (pixels RGB, boutons et déplacements datés)",
      [sys.executable, str(TOOLS / "check_compare_titles.py")]),
-    ("P1 verdicts série (cartouche diagnostic)",
+    ("selftests", "P1 verdicts série (cartouche diagnostic)",
      [sys.executable, str(TOOLS / "run_selftests.py")]),
-    ("Verdicts du banc de cycles (captures et périodes)",
+    ("check-cyclebench", "Verdicts du banc de cycles (captures et périodes)",
      [sys.executable, str(TOOLS / "check_cyclebench.py")]),
-    ("Cycle-bench (auto-régression du modèle de cycle 68000)",
+    ("cyclebench", "Cycle-bench (auto-régression du modèle de cycle 68000)",
      [sys.executable, str(TOOLS / "run_cyclebench.py")]),
     # Round-trip save-state en CONFIG PAR DÉFAUT : la régression v10 (mem_ NE2000
     # vide → tout .state rejeté au chargement, F7 mort) a vécu des semaines sans
     # qu'aucun palier ne la voie — ce verdict la rend impossible à reproduire.
-    ("Save-state round-trip (config par défaut)",
+    ("save-state", "Save-state round-trip (config par défaut)",
      [str(HEADLESS), "roms/etos192us.img", "--frames", "30", "--save-state-test"]),
     # Le mode serveur (--server) doit rendre EXACTEMENT ce que rend la boucle
     # --frames : un pilote externe archive des cellules et rejoue des scripts au
     # tuyau ; une divergence entre les deux chemins fausserait toute son archive,
     # et silencieusement — les deux « marchent ». Verdict MUTATION-TESTÉ.
-    ("Serveur == boucle --frames (observation, entrées, écran, état exporté)",
+    ("server-equiv", "Serveur == boucle --frames (observation, entrées, écran, état exporté)",
      [sys.executable, str(TOOLS / "run_server_equiv.py")]),
     # Disquette changée à chaud par le serveur (insert/eject) et lecteur B débranché
     # (--drive-b off) : on vérifie ce que voit le TOS, à toutes les phases VBL — une
     # fenêtre de changement de média trop courte passait entre ses lectures de WPRT.
-    ("Serveur : disquette à chaud vue par le TOS, lecteur B débranché (_nflops = 1)",
+    ("check-server-media", "Serveur : disquette à chaud vue par le TOS, lecteur B débranché (_nflops = 1)",
      [sys.executable, str(TOOLS / "check_server_media.py")]),
     # Disquette livrée dans TOUS les paquets : elle avait été écrasée par un test
     # d'écriture secteur et n'était plus lisible sous TOS (issue #38), sans qu'aucun
     # palier ne relise jamais cette image.
-    ("Import de l’export PostgreSQL Demozoo",
+    ("check-demozoo", "Import de l’export PostgreSQL Demozoo",
      [sys.executable, str(TOOLS / "check_demozoo.py")]),
-    ("Import de l’export MariaDB Atari Legend",
+    ("check-atari-legend", "Import de l’export MariaDB Atari Legend",
      [sys.executable, str(TOOLS / "check_atari_legend.py")]),
-    ("Import des catalogues de disquettes TOSEC et No-Intro",
+    ("check-floppy-dats", "Import des catalogues de disquettes TOSEC et No-Intro",
      [sys.executable, str(TOOLS / "check_floppy_dats.py")]),
-    ("Génération d’images ACSI (dossiers, donneur et publication)",
+    ("check-hd-image", "Génération d’images ACSI (dossiers, donneur et publication)",
      [sys.executable, str(TOOLS / "check_hd_image.py")]),
-    ("Contrôle structurel FAT12 (cas limites)",
+    ("check-fat12-structure", "Contrôle structurel FAT12 (cas limites)",
      [sys.executable, str(TOOLS / "check_fat12_structure.py")]),
     # Serveur HTTP local : fetch_disk.py écrasait une image du dossier visé (dont les
     # étalons) et gardait une page d'erreur comme disquette.
-    ("Téléchargement de disquettes face à un serveur hostile (tailles, noms, écrasements)",
+    ("check-fetch-disk", "Téléchargement de disquettes face à un serveur hostile (tailles, noms, écrasements)",
      [sys.executable, str(TOOLS / "check_fetch_disk.py")]),
     # net_localdns.py répondait aux RÉPONSES DNS (boucle sur un paquet usurpé) et, comme
     # net_gateway80.py, servait tout le réseau ; appimage_ls.py décompressait sans borne.
-    ("Aides réseau et lecteur d’AppImage face à des entrées forgées (pairs, en-têtes, blocs)",
+    ("check-net-helpers", "Aides réseau et lecteur d’AppImage face à des entrées forgées (pairs, en-têtes, blocs)",
      [sys.executable, str(TOOLS / "check_net_helpers.py")]),
     # spec512_flicker_check.sh annonçait « 0 flicker » sans mesure (ImageMagick 7, ROM
     # absente) ; private_assets.sh extrayait n'importe quel chemin dans le dépôt.
-    ("Scripts shell : flicker Spectrum 512, traces beam-sync et restauration des médias privés",
+    ("check-shell-tools", "Scripts shell : flicker Spectrum 512, traces beam-sync et restauration des médias privés",
      [sys.executable, str(TOOLS / "check_shell_tools.py")]),
     # check_release.py excusait tout numéro sauté dès que la section existait.
-    ("Contrôle de version : un numéro sauté doit être nommé au CHANGELOG",
+    ("check-release-cases", "Contrôle de version : un numéro sauté doit être nommé au CHANGELOG",
      [sys.executable, str(TOOLS / "check_release_cases.py")]),
     # Un programme GEMDOS imprime par Bconout sur PRN : sans BUSY basse dès le branchement,
     # EmuTOS n'émettait rien (2026-12-08). Octets bruts comparés, feuille relue en PNG.
-    ("Imprimante FX-80 de bout en bout sous EmuTOS (BIOS, port parallèle, feuille relue)",
+    ("printer", "Imprimante FX-80 de bout en bout sous EmuTOS (BIOS, port parallèle, feuille relue)",
      [sys.executable, str(TOOLS / "run_printer.py")]),
-    ("Disquette livrée (disks/diskA.st : FAT12 valide, conforme au générateur)",
+    ("check-disk-assets", "Disquette livrée (disks/diskA.st : FAT12 valide, conforme au générateur)",
      [sys.executable, str(TOOLS / "check_disk_assets.py")]),
     # Détecteur de wakestate de Troed : longueur d'une ligne composée, sans Hatari ni disque privé.
-    ("WSDETECT (Troed/SYNC : longueur de ligne par wakestate et par machine)",
+    ("wsdetect", "WSDETECT (Troed/SYNC : longueur de ligne par wakestate et par machine)",
      [sys.executable, str(TOOLS / "run_wsdetect.py")]),
     # Reset à chaud (bouton Reset, Apply d'une config dans le GUI) : la trame repart sur la
     # grille de 4 cycles du bus RAM. Hors grille, Spectrum 512 sortait brouillé (2026-11-13).
-    ("Reset à chaud : début de trame sur la grille de 4 cycles du bus",
+    ("check-frame-grid", "Reset à chaud : début de trame sur la grille de 4 cycles du bus",
      [sys.executable, str(TOOLS / "check_frame_grid.py")]),
     # Retour arrière : média écrit, changé et éjecté annulé ; état à l'octet ; reprise identique.
-    ("Retour arrière (disquette restaurée, état à l'octet, reprise identique)",
+    ("rewind", "Retour arrière (disquette restaurée, état à l'octet, reprise identique)",
      # --disk explicite : sans disquette, la partie « média éjecté puis rendu » est sautée.
      [str(HEADLESS), "roms/etos192fr.img", "--machine", "st", "--disk", "disks/diskA.st",
       "--disk-ro", "--frames", "400", "--rewind-test"]),
     # Relevés HWTST de tiers sur de vrais Mega STE : boucle registre à 8, 16 et 16 MHz + cache.
-    ("HWTST (Mega STE réel : rapport de vitesse 16 MHz sans cache et avec cache)",
+    ("hwtst-loop", "HWTST (Mega STE réel : rapport de vitesse 16 MHz sans cache et avec cache)",
      [sys.executable, str(TOOLS / "run_hwtst_loop.py")]),
     # Le vrai pilote ENEC.STX sur la NE2000, sans réseau.
-    ("STinG + ENEC.STX (le vrai pilote trouve la NE2000, hors réseau)",
+    ("sting-boot", "STinG + ENEC.STX (le vrai pilote trouve la NE2000, hors réseau)",
      [sys.executable, str(TOOLS / "run_sting_boot.py")]),
     # Empreinte de l'état complet : deux passes et une reprise de save-state, mêmes empreintes.
-    ("Déterminisme de l'état complet (empreintes, reprise de save-state)",
+    ("determinism", "Déterminisme de l'état complet (empreintes, reprise de save-state)",
      [sys.executable, str(TOOLS / "run_determinism.py")]),
     # Séquenceur MIDI de bout en bout : Cubase Lite (TOS 1.04, MROS) importe un SMF et
     # le joue ; ce qui sort de l'ACIA est comparé note à note au fichier (tempo, gigue,
     # vélocités, pédale). Couvre ACIA 6850 + Timer A + GEMDOS HD + midi_simplify.py.
-    ("Séquenceur MIDI (Cubase Lite joue un SMF → notes/tempo comparés)",
+    ("midi-sequencer", "Séquenceur MIDI (Cubase Lite joue un SMF → notes/tempo comparés)",
      [sys.executable, str(TOOLS / "run_midi_sequencer.py")]),
 ]
 
@@ -243,21 +247,21 @@ FAST = [
 _cache = ROOT / "build" / "CMakeCache.txt"
 _net_off = _cache.exists() and "NEOST_WITH_NET:BOOL=OFF" in _cache.read_text()
 NAT_STEPS = [
-    ("NAT intégré : protocoles, fragments, IPv6 et redirections locales",
+    ("nat-test", "NAT intégré : protocoles, fragments, IPv6 et redirections locales",
      [str(ROOT / "build" / ("neost-nat-test" + _EXE))]),
-    ("NAT : résolveur asynchrone, cache et durée de vie",
+    ("resolver-test", "NAT : résolveur asynchrone, cache et durée de vie",
      [str(ROOT / "build" / ("neost-resolver-test" + _EXE))]),
-    ("NAT : adaptateur NeoST, options et échecs de publication",
+    ("nat-adapter-test", "NAT : adaptateur NeoST, options et échecs de publication",
      [str(ROOT / "build" / ("neost-nat-adapter-test" + _EXE))]),
     # Anneau MIDI (extension NeoST, docs/EXTENSIONS.md) : orphelin jusqu'au 2026-11-11,
     # cité comme « contrôle local » sans qu'aucun palier ne le lance. Sockets hôte requis.
-    ("Anneau MIDI : datagrammes v1 séquencés, doublons et sources étrangères rejetés",
+    ("midi-ring-test", "Anneau MIDI : datagrammes v1 séquencés, doublons et sources étrangères rejetés",
      [str(ROOT / "build" / ("neost-midi-ring-test" + _EXE))]),
-    ("Modem Hayes : ATDT asynchrone, DTR (&D2/&D0), abandon, reset du PSG",
+    ("modem-test", "Modem Hayes : ATDT asynchrone, DTR (&D2/&D0), abandon, reset du PSG",
      [str(ROOT / "build" / ("neost-modem-test" + _EXE))]),
-    ("NAT à travers la NE2000 : ARP, DHCP et UDP loopback",
+    ("nat-ne2000", "NAT à travers la NE2000 : ARP, DHCP et UDP loopback",
      [str(HEADLESS), "roms/etos192us.img", "--nat-selftest"]),
-    ("STinG + NAT : DNS localhost et HTTP sur serveur local",
+    ("nat-sting", "STinG + NAT : DNS localhost et HTTP sur serveur local",
      [sys.executable, str(TOOLS / "run_nat_sting.py")]),
 ]
 if not _net_off:
@@ -270,7 +274,7 @@ if not _net_off:
 # d'affichage (CI sans xvfb) ou pas de cible GUI — jamais un faux vert silencieux.
 _GUI_SHOT = ROOT / "tests" / "out" / "gui_boot.ppm"
 GUI_STEPS = [
-    ("Boot GUI (400 trames EmuTOS, capture du framebuffer)",
+    ("gui-boot", "Boot GUI (400 trames EmuTOS, capture du framebuffer)",
      # La disquette est passée EXPLICITEMENT : sans elle, le GUI monte le lecteur A du
      # neost.cfg de l'utilisateur — un banc tiers y avait laissé une image qui rendait
      # une capture uniforme, et le palier accusait le boot (2026-09-23).
@@ -278,15 +282,15 @@ GUI_STEPS = [
      # personnel se montait en C: pendant ce test, 2026-12-08).
      [str(GUI), "roms/etos192us.img", "disks/diskA.st", "--no-config", "--run-frames", "400",
       "--shot", str(_GUI_SHOT)]),
-    ("Boot GUI — la capture montre quelque chose",
+    ("gui-boot-image", "Boot GUI — la capture montre quelque chose",
      [sys.executable, str(TOOLS / "check_ppm_nonuniform.py"), str(_GUI_SHOT)]),
-    ("GUI — échec d’écriture des captures demandées",
+    ("check-gui-captures", "GUI — échec d’écriture des captures demandées",
      [sys.executable, str(TOOLS / "check_gui_captures.py"), str(GUI)]),
 ]
 # Sorties qu'une étape DOIT recréer : effacées avant l'étape, exigées après. Sans cela,
 # un GUI qui sortait 0 sans rien capturer laissait l'étape suivante valider la capture
 # d'un run précédent.
-FRESH_OUTPUTS = {GUI_STEPS[0][0]: _GUI_SHOT}
+FRESH_OUTPUTS = {"gui-boot": _GUI_SHOT}
 
 
 def gui_available() -> str | None:
@@ -302,60 +306,60 @@ def gui_available() -> str | None:
         return "pas d'affichage (DISPLAY/WAYLAND_DISPLAY absents — xvfb-run pour forcer)"
     return None
 FULL = FAST + [
-    *[(f"TT030 TOS 3.06 ({case}, mémoire et bureau GEM)",
+    *[(f"tt-boot-{case}", f"TT030 TOS 3.06 ({case}, mémoire et bureau GEM)",
        [sys.executable, str(TOOLS / "run_tt_boot.py"), case])
       for case in ("uk", "de", "medium", "low", "high", "hd")],
-    ("TT030 cartouches de mesure (RAM, vidéo, DMA, IACK)",
+    ("tt-probes", "TT030 cartouches de mesure (RAM, vidéo, DMA, IACK)",
      [sys.executable, str(TOOLS / "run_tt_probes.py")]),
-    ("TT030 port LAN, échange LLAP entre deux invités",
+    ("tt-lan", "TT030 port LAN, échange LLAP entre deux invités",
      [sys.executable, str(TOOLS / "run_tt_lan.py")]),
-    ("TT030 SCSI NCR5380, DMA, interruptions et secteurs",
+    ("tt-scsi", "TT030 SCSI NCR5380, DMA, interruptions et secteurs",
      [sys.executable, str(TOOLS / "run_tt_scsi.py")]),
-    ("TT030 ports série Serial 1 et Serial 2 (MFP2, SCC A selon PA7)",
+    ("tt-serial", "TT030 ports série Serial 1 et Serial 2 (MFP2, SCC A selon PA7)",
      [sys.executable, str(TOOLS / "run_tt_serial.py")]),
-    ("Falcon030 TOS 4.02, 1 Mio (menus du bureau GEM sans disque)",
+    ("falcon-boot-402", "Falcon030 TOS 4.02, 1 Mio (menus du bureau GEM sans disque)",
      [sys.executable, str(TOOLS / "run_falcon_boot.py"), "402"]),
-    ("Falcon030 TOS 4.04, 4 Mio (menus du bureau GEM sans disque)",
+    ("falcon-boot-404", "Falcon030 TOS 4.04, 4 Mio (menus du bureau GEM sans disque)",
      [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404"]),
-    ("Falcon030 TOS 4.04, 14 Mio (mémoire haute et menu Desk)",
+    ("falcon-boot-404-mem-14m", "Falcon030 TOS 4.04, 14 Mio (mémoire haute et menu Desk)",
      [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404", "--mem", "14m"]),
-    ("Falcon030 TOS 4.04, disquette HD 1,44 Mo (densité $FF860E)",
+    ("falcon-boot-404-hd", "Falcon030 TOS 4.04, disquette HD 1,44 Mo (densité $FF860E)",
      [sys.executable, str(TOOLS / "run_falcon_boot.py"), "404", "--hd"]),
-    ("Falcon030 DSP56001 : XBIOS de TOS 4.04 (ExecBoot, chargeur .LOD, ExecProg, SetVectors, IOStream, BlkHandShake)",
+    ("falcon-dsp", "Falcon030 DSP56001 : XBIOS de TOS 4.04 (ExecBoot, chargeur .LOD, ExecProg, SetVectors, IOStream, BlkHandShake)",
      [sys.executable, str(TOOLS / "run_falcon_dsp.py")]),
-    ("Falcon030 Crossbar : rampes du DMA son et du SSI du DSP (devconnect) vers le DAC",
+    ("falcon-sound", "Falcon030 Crossbar : rampes du DMA son et du SSI du DSP (devconnect) vers le DAC",
      [sys.executable, str(TOOLS / "run_falcon_sound.py")]),
-    ("Falcon030 port IDE : sonde 68030, secteur racine TOS 4.04, C: sous EmuTOS 512k",
+    ("falcon-ide", "Falcon030 port IDE : sonde 68030, secteur racine TOS 4.04, C: sous EmuTOS 512k",
      [sys.executable, str(TOOLS / "run_falcon_ide.py")]),
-    ("Falcon030 SCSI 5380 par le DMA ST : sonde 68030, secteur racine TOS 4.04, C: sous EmuTOS 512k",
+    ("falcon-scsi", "Falcon030 SCSI 5380 par le DMA ST : sonde 68030, secteur racine TOS 4.04, C: sous EmuTOS 512k",
      [sys.executable, str(TOOLS / "run_falcon_scsi.py")]),
-    ("CD-ROM : ATAPI de l'IDE du Falcon, cible SCSI du TT et du Falcon (ISO 9660 parcourue par le 68030)",
+    ("cdrom", "CD-ROM : ATAPI de l'IDE du Falcon, cible SCSI du TT et du Falcon (ISO 9660 parcourue par le 68030)",
      [sys.executable, str(TOOLS / "run_cdrom.py")]),
-    ("Falcon030 états : empreintes après reprise = exécution continue (DSP, son DMA, IDE, SCSI, VIDEL)",
+    ("falcon-state", "Falcon030 états : empreintes après reprise = exécution continue (DSP, son DMA, IDE, SCSI, VIDEL)",
      [sys.executable, str(TOOLS / "run_falcon_state.py"), "--quick"]),
-    ("Falcon030 VIDEL : modes posés par Setscreen (VGA, RGB, TV) et balayage, sous EmuTOS 512k et TOS 4.04",
+    ("falcon-video", "Falcon030 VIDEL : modes posés par Setscreen (VGA, RGB, TV) et balayage, sous EmuTOS 512k et TOS 4.04",
      [sys.executable, str(TOOLS / "run_falcon_video.py"), "--quick"]),
-    ("Falcon030 + 68040 générique (expérimental) : EmuTOS 512k, cookies, access error, fautes de page, FPU, RAM rapide, reprise d'état",
+    ("falcon040", "Falcon030 + 68040 générique (expérimental) : EmuTOS 512k, cookies, access error, fautes de page, FPU, RAM rapide, reprise d'état",
      [sys.executable, str(TOOLS / "run_falcon040.py")]),
-    ("NetUSBee USB4TOS (clavier, souris, fichiers disque via les pilotes réels)",
+    ("netusbee-boot", "NetUSBee USB4TOS (clavier, souris, fichiers disque via les pilotes réels)",
      [sys.executable, str(TOOLS / "run_netusbee_boot.py")]),
     # Traces temporelles contre Hatari : références publiques, pas d'oracle local
     # requis. La CI oracle vérifie séparément leur reproductibilité à l'épingle.
-    ("Comparateur temporel (IRQ absentes, perdues ou dérivantes)",
+    ("test-timing-oracle", "Comparateur temporel (IRQ absentes, perdues ou dérivantes)",
      [sys.executable, str(TOOLS / "test_timing_oracle.py")]),
-    ("Timings MFP, DMA et blitter (Hatari ; cadence FDC selon fiche WD1772)",
+    ("timing-oracle", "Timings MFP, DMA et blitter (Hatari ; cadence FDC selon fiche WD1772)",
      [sys.executable, str(TOOLS / "run_timing_oracle.py")]),
-    ("MegaSTE 16 MHz : bus et cache (Hatari, égalité exacte)",
+    ("megaste-bus-oracle", "MegaSTE 16 MHz : bus et cache (Hatari, égalité exacte)",
      [sys.executable, str(TOOLS / "run_megaste_bus_oracle.py")]),
-    ("MegaSTE blitter/IRQ : données, répétabilité et conservation des cycles bus",
+    ("megaste-blitter-checks", "MegaSTE blitter/IRQ : données, répétabilité et conservation des cycles bus",
      [sys.executable, str(TOOLS / "run_megaste_blitter_checks.py")]),
     # Programmes de la suite de tests d'Hatari (cycles, blitter, bus errors par
     # machine) avec leurs résultats attendus versionnés. Arbre Hatari absent → SKIP.
-    ("Suite de tests d'Hatari (cycles, blitter, bus errors ST/MegaST/STE/MegaSTE)",
+    ("hatari-suite", "Suite de tests d'Hatari (cycles, blitter, bus errors ST/MegaST/STE/MegaSTE)",
      [sys.executable, str(TOOLS / "run_hatari_suite.py")]),
     # Oracles FPU : CIR NeoST contre le vrai SoftFloat d'Hatari compilé (orphelins
     # jusqu'au 2026-10-20 : aucun palier ne les lançait).
-    ("Oracles FPU bit-exact (SoftFloat et FPSP d'Hatari compilés)",
+    ("fpu-oracles", "Oracles FPU bit-exact (SoftFloat et FPSP d'Hatari compilés)",
      [sys.executable, str(TOOLS / "run_fpu_oracles.py")]),
     # Barrière de DÉBIT (chantier A6). Dans le palier FULL et non FAST : il mesure du
     # temps mur, donc il coûte quelques secondes et il est le seul verdict du dépôt
@@ -363,56 +367,56 @@ FULL = FAST + [
     # dans le MÊME run (le boot nu sert d'étalon de vitesse), ce qui le rend
     # indépendant de la vitesse du runner — un seuil absolu en trames/s serait
     # instable sur une CI partagée, donc désarmé au bout de trois faux rouges.
-    ("Banc de débit (coût relatif des chemins blitter et MFP)",
+    ("perfbench", "Banc de débit (coût relatif des chemins blitter et MFP)",
      [sys.executable, str(TOOLS / "run_perfbench.py")]),
     # A25 : l'OBJECTIF du projet (MegaSTE, suite Q du diagnostic Field Service 12/12)
     # était validé à la main — désormais rejoué ici (~14 s). Dépend du TOS 2.06 et de
     # la cartouche Atari : absents → SKIP recensé (politique rom_is_free), donc dans
     # FULL et jamais dans fast (qui doit rester prêt-à-purge, § BLOQUANT RELEASE).
-    ("Diagnostic MegaSTE Field Service (suite Q rejouée, verdicts série)",
+    ("megaste-diag", "Diagnostic MegaSTE Field Service (suite Q rejouée, verdicts série)",
      [sys.executable, str(TOOLS / "run_megaste_diag.py")]),
     # Banc différentiel Moira↔fx68k (échelon rtl) : le cœur 68000 nu contre le RTL
     # cycle-exact, accès bus par accès bus, prise d'IPL et STOP compris. Verdicts posés
     # dans tests/reference/fx68k_bench.json : un verdict qui CHANGE fait échouer, dans les
     # deux sens. Verilator ou extern/fx68k absents → SKIP recensé (77).
-    ("Banc Moira↔fx68k (cycles bus du 68000 nu contre le RTL)",
+    ("fx68k-bench", "Banc Moira↔fx68k (cycles bus du 68000 nu contre le RTL)",
      [sys.executable, str(TOOLS / "run_fx68k_bench.py")]),
     # GSTMCU (STE) simulé : écrans connus, dates des signaux, latence de DTACK par zone.
-    ("Banc GSTMCU (écrans calculés, latence de DTACK par zone)",
+    ("gstmcu-bench", "Banc GSTMCU (écrans calculés, latence de DTACK par zone)",
      [sys.executable, str(TOOLS / "run_gstmcu_bench.py")]),
     # 68000 + GSTMCU (STE) : compteur vidéo relevé par le CPU, en boucle, en HBL et en VBL.
-    ("Banc CPU + GSTMCU (ce que le CPU voit du faisceau, contre les RTL)",
+    ("stcpu-bench", "Banc CPU + GSTMCU (ce que le CPU voit du faisceau, contre les RTL)",
      [sys.executable, str(TOOLS / "run_stcpu_bench.py")]),
     # Images Spectrum 512 réelles contre la formule du format : aucun autre émulateur ni RTL en jeu.
-    ("Images Spectrum 512 contre leur décodage (logiciel réel, 0 pixel faux)",
+    ("spec512-truth", "Images Spectrum 512 contre leur décodage (logiciel réel, 0 pixel faux)",
      [sys.executable, str(TOOLS / "run_spec512_truth.py")]),
     # Une écriture du CPU, la trame qui sort : NeoST contre les RTL, pixel par pixel.
-    ("Banc au pixel (fx68k + GSTMCU, une impulsion 60 Hz à chaque date)",
+    ("stcpu-raster", "Banc au pixel (fx68k + GSTMCU, une impulsion 60 Hz à chaque date)",
      [sys.executable, str(TOOLS / "run_stcpu_raster.py")]),
     # Machine GLUE du STE contre le modèle : une impulsion à chaque phase de la ligne.
-    ("Balayage GLUE STE contre le modèle GSTMCU (DE et octets par écriture)",
+    ("glue-sweep", "Balayage GLUE STE contre le modèle GSTMCU (DE et octets par écriture)",
      [sys.executable, str(TOOLS / "run_glue_sweep.py")]),
     # Blitter de NeoST contre fx68k + stBlitter.sv : accès, données et dates. Sans Verilator ou
     # sans les RTL épinglés → SKIP recensé (77).
-    ("Banc blitter ↔ stBlitter.sv (accès et dates, contre le RTL)",
+    ("stblitter-bench", "Banc blitter ↔ stBlitter.sv (accès et dates, contre le RTL)",
      [sys.executable, str(TOOLS / "run_stblitter_bench.py")]),
     # Les mêmes tests de Cyprian sous TOS 1.62 UK (privé) : même image au pixel qu'EmuTOS.
-    ("Tests BLiTTER de Cyprian sur STE sous TOS 1.62 UK (même référence qu'EmuTOS)",
+    ("cyprian-blitter-tos", "Tests BLiTTER de Cyprian sur STE sous TOS 1.62 UK (même référence qu'EmuTOS)",
      [sys.executable, str(TOOLS / "run_cyprian_blitter.py"), "--rom", "tos"]),
     # CoreMark (portage de Christian Zietz, versionné) contre les scores de machines de série du
     # wiki de C. Zietz ([A], ~50 s) : ST et Mega STE dans ses trois modes, Falcon à 8 MHz. Les
     # écarts connus du 68030 à 16/32 MHz (TODO § 10, « Cycles de bus du 68030 ») s'affichent
     # sans faire échouer l'étape ; --strict les compte.
-    ("CoreMark contre les scores de machines de série (ST, Mega STE, Falcon, TT)",
+    ("coremark", "CoreMark contre les scores de machines de série (ST, Mega STE, Falcon, TT)",
      [sys.executable, str(TOOLS / "run_coremark.py")]),
     # Closure (Sync) trame par trame (EmuTOS, 8 s au repos) : le saut d'attente STOP gardait mal la
     # phase du 68000 et le grand logo sortait des trames noires ou brouillées isolées, qu'un
     # étalon d'UNE image ne voit pas (2026-11-12, docs/CLOSURE_CHANTIER.md § Cycle 7).
-    ("Closure : grand logo sans trame isolée (300 trames, calage HBL constant)",
+    ("closure-intro-guard", "Closure : grand logo sans trame isolée (300 trames, calage HBL constant)",
      [sys.executable, str(TOOLS / "run_closure_intro_guard.py")]),
-    ("P2 provenance des références",
+    ("verify-refs", "P2 provenance des références",
      [sys.executable, str(TOOLS / "run_etalons.py"), "--verify-refs"]),
-    ("P2 étalons pixel (oracle + snapshots)",
+    ("pixels", "P2 étalons pixel (oracle + snapshots)",
      [sys.executable, str(TOOLS / "run_etalons.py")]),
 ]
 
@@ -476,7 +480,7 @@ FREE_ROM_RE = re.compile(r'"roms/(?!etos)[^"]+\.img"|"roms"\s*/\s*"(?!etos)[^"]+
 
 def fast_tier_proprietary(steps) -> list[str]:
     hits = []
-    for label, cmd in steps:
+    for _, label, cmd in steps:
         for arg in cmd:
             if arg.startswith("roms/") and not Path(arg).name.startswith("etos"):
                 hits.append(f"{label} : ROM propriétaire en argument ({arg})")
@@ -511,7 +515,7 @@ GUARDS = TOOLS / "fast_guards.json"
 def check_guard_registry(labels) -> int:
     reg = json.loads(GUARDS.read_text())["guards"]
     # Les étapes NAT restent inscrites lorsque le build coupe le réseau hôte.
-    expected = set(labels) | {label for label, _ in NAT_STEPS}
+    expected = set(labels) | {label for _, label, _ in NAT_STEPS}
     missing = sorted(label for label in expected if label not in reg)
     stale = [label for label in reg if label not in expected]
     for label in missing:
@@ -544,70 +548,82 @@ def report_guards(durations) -> None:
             print(f"    {label} — {what} il y a {age} jours")
 
 
-# Le 77 ne dit pas si l'étape a tourné en partie (2026-11-12). En CI, « P2 étalons pixel »
-# exécutait 44 étalons et en sautait 12 faute de ROM, et le bilan la rangeait parmi les
-# étapes « NON EXÉCUTÉE(S) », comme si rien n'avait tourné. Les sous-suites qui ont
-# exécuté une partie de leurs cas l'écrivent avant de sortir en 77 ; on lit leur sortie
-# au passage pour ranger l'étape en « PARTIELLE ». Libellé et compte seulement : le
-# code de sortie et les seuils ne changent pas.
-PARTIAL_RE = re.compile(r"couverture AMPUTÉE|verdicts présents identiques")
-
-
-def run_step(cmd) -> tuple[int, bool]:
-    """Lance une étape en recopiant sa sortie ; rend (code, couverture partielle annoncée)."""
-    partial = False
+def run_step(cmd) -> tuple[int, tuple[int, int] | None]:
+    """Recopie le journal et recueille le décompte facultatif de la sous-suite."""
+    counts = None
+    invalid = False
     env = dict(os.environ, PYTHONUNBUFFERED="1")   # sortie au fil de l'eau malgré le tube
     with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, env=env,
                           text=True, errors="replace", bufsize=1) as proc:
         for line in proc.stdout:
             sys.stdout.write(line)
             sys.stdout.flush()
-            partial = partial or bool(PARTIAL_RE.search(line))
-    return proc.returncode, partial
+            if line.startswith(PREFIX):
+                try:
+                    if counts is not None:
+                        raise ValueError("duplicate result")
+                    counts = parse_counts(line)
+                except ValueError as exc:
+                    print(f"Invalid NEOST_RESULT: {exc}", file=sys.stderr)
+                    invalid = True
+    if invalid:
+        return 1, None
+    return proc.returncode, counts
 
 
-def run_tier(steps, skipped=(), fast=False) -> int:
-    ok = True
+def run_tier(steps, skipped=(), *, tier="fast", selected=None) -> int:
+    failures = []
     skipped = list(skipped)
     partial = []
     durations = {}
-    for label, cmd in steps:
+    case_summary = []
+    for step_id, label, cmd in steps:
         print(f"\n########## {label} ##########", flush=True)
         start = time.monotonic()
-        fresh = FRESH_OUTPUTS.get(label)
+        fresh = FRESH_OUTPUTS.get(step_id)
         if fresh is not None:
             fresh.unlink(missing_ok=True)
-        rc, ran_part = run_step(cmd)
+        rc, counts = run_step(cmd)
         if fresh is not None and rc == 0 and not fresh.is_file():
             print(f"  {fresh.relative_to(ROOT)} non recréé par l'étape")
             rc = 1
         durations[label] = time.monotonic() - start
-        if rc == EXIT_SKIPPED and ran_part:
+        if counts is not None:
+            executed, omitted = counts
+            status = "OK" if rc == 0 else "ÉCHEC"
+            if rc == EXIT_SKIPPED:
+                status = "PARTIELLE" if executed else "SAUTÉE"
+            case_summary.append(f"  {label} — {executed} exécutés, {omitted} sautés ({status})")
+        if rc == EXIT_SKIPPED and counts is not None and counts[0]:
             partial.append(label)
             print(f"  → PARTIELLE, recensée ({label})")
         elif rc == EXIT_SKIPPED:
             skipped.append(label)
             print(f"  → SAUTÉE, recensée ({label})")
         elif rc != 0:
-            ok = False
+            failures.append((step_id, label))
             print(f"  → ÉCHEC ({label})")
     print("\n" + ("=" * 60))
-    if fast:
+    if case_summary:
+        print("Bilan par cas")
+        print("\n".join(case_summary))
+    if tier == "fast" and selected is None:
         report_guards(durations)
     if partial:
-        print(f"⚠ {len(partial)} étape(s) PARTIELLE(S) — exécutées, mais une partie de leurs cas "
-              "sautée faute de données non redistribuables (détail dans leur sortie) :")
+        print(f"⚠ {len(partial)} étape(s) PARTIELLE(S) (motifs dans le journal de chaque étape) :")
         for label in partial:
             print(f"    · {label}")
     if skipped:
-        print(f"⚠ {len(skipped)} étape(s) NON EXÉCUTÉE(S) — données non redistribuables "
-              "absentes (restauration : tools/private_assets.sh unpack) :")
+        print(f"⚠ {len(skipped)} étape(s) NON EXÉCUTÉE(S) (motifs dans le journal de chaque étape) :")
         for label in skipped:
             print(f"    · {label}")
-    if not ok:
-        print("ÉCHEC — voir ci-dessus")
+    if failures:
+        print(f"ÉCHEC — {len(failures)} étape(s) à rejouer depuis la racine du dépôt")
+        for step_id, label in failures:
+            print(f"  {label}\n    python3 tools/run_all.py --tier {tier} --step {step_id}")
         return 1
-    print("TOUS LES PALIERS OK" + (" — COUVERTURE AMPUTÉE (voir les étapes partielles ou sautées)"
+    verdict = "TOUS LES PALIERS OK" if selected is None else f"Rejeu terminé ({selected})"
+    print(verdict + (" — COUVERTURE AMPUTÉE (voir les étapes partielles ou sautées)"
                                    if skipped or partial else ""))
     return 0
 
@@ -615,14 +631,35 @@ def run_tier(steps, skipped=(), fast=False) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Orchestrateur des tests NeoST par paliers")
     ap.add_argument("--tier", choices=("fast", "full"), default="fast")
-    ap.add_argument("--install-hook", action="store_true", help="installe le hook git pre-push")
-    ap.add_argument("--uninstall-hook", action="store_true")
+    actions = ap.add_mutually_exclusive_group()
+    actions.add_argument("--step", metavar="ID", help="rejoue une étape du palier avec ses prérequis")
+    actions.add_argument("--install-hook", action="store_true", help="installe le hook git pre-push")
+    actions.add_argument("--uninstall-hook", action="store_true")
     args = ap.parse_args()
 
     if args.install_hook or args.uninstall_hook:
         return install_hook(args.uninstall_hook)
 
     steps = list(FAST if args.tier == "fast" else FULL)
+    gui_steps = GUI_STEPS
+    if args.step is not None:
+        candidates = steps + gui_steps
+        if not any(step_id == args.step for step_id, _, _ in candidates):
+            ap.error(f"étape inconnue pour le palier {args.tier} : {args.step}. "
+                     "Étapes disponibles : " + ", ".join(step_id for step_id, _, _ in candidates))
+        wanted = {args.step}
+        if args.step == "gui-boot-image":
+            wanted.add("gui-boot")  # La capture doit provenir de ce rejeu.
+        steps = [step for step in steps if step[0] in wanted]
+        gui_steps = [step for step in gui_steps if step[0] in wanted]
+    skipped = []
+    if gui_steps:
+        reason = gui_available()
+        if reason is None:
+            steps += gui_steps
+        else:
+            print(f"⚠ Boot GUI SAUTÉ (recensé) : {reason}")
+            skipped.append(f"{args.step or 'Boot GUI'} ({reason})")
     # Binaires requis DÉDUITS des étapes, jamais listés à la main : la liste codée en
     # dur avait déjà divergé. A20 (2026-08-27) a ajouté `neost-stx-test` au palier ET
     # à la liste, mais les quatre jobs de CI qui lancent run_all ne bâtissaient que
@@ -630,7 +667,7 @@ def main() -> int:
     # le moindre test. Corrigé côté CI le 2026-08-28, et rendu IMPOSSIBLE ici : la
     # liste se recalcule depuis les commandes qu'on est sur le point de lancer.
     needed = []
-    for _label, cmd in steps:
+    for _, _label, cmd in steps:
         for arg in cmd:
             q = Path(arg)
             if q.parent == (ROOT / "build") and q not in needed:
@@ -648,17 +685,10 @@ def main() -> int:
             print(f"    {h}", file=sys.stderr)
         return 2
     if args.tier == "fast":
-        rc = check_guard_registry([label for label, _ in FAST + GUI_STEPS])
+        rc = check_guard_registry([label for _, label, _ in FAST + GUI_STEPS])
         if rc:
             return rc
-    skipped = []
-    skip = gui_available()
-    if skip is None:
-        steps += GUI_STEPS
-    else:
-        print(f"⚠ Boot GUI SAUTÉ (recensé) : {skip}")
-        skipped.append(f"Boot GUI ({skip})")
-    return run_tier(steps, skipped, fast=args.tier == "fast")
+    return run_tier(steps, skipped, tier=args.tier, selected=args.step)
 
 
 if __name__ == "__main__":

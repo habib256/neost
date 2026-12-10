@@ -23,6 +23,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from suite_result import report_cases
+
 ROOT = Path(__file__).resolve().parent.parent
 # Suffixe .exe sous Windows : sans lui, le binaire est cherché sous un nom qui
 # n'existe pas et la suite se déclare « non bâtie » — la seule plateforme livrée
@@ -269,6 +271,7 @@ def main() -> int:
     if ran == 0:
         print("\nAUCUN auto-test exécuté — filtre trop restrictif ?")
         return 2
+    report_cases(ran - len(SKIPPED_ROM), len(SKIPPED_ROM))
     if not ok:
         print("\nÉCHECS — voir ci-dessus")
         return 1
