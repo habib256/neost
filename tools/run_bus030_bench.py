@@ -57,6 +57,8 @@ CASES = [
     ("ram_ml",   w(0x2290),              "on",   "move.l (a0),(a1) en ST-RAM"),
     ("ram_rw4",  w(*[0x3410] * 4),       "nodc", "4 x move.w (a0),d2, sans cache D"),
     ("ram_rl4",  w(*[0x2410] * 4),       "nodc", "4 x move.l (a0),d2, sans cache D"),
+    ("dc_rw4",   w(*[0x3410] * 4),       "on",   "4 x move.w (a0),d2, cache D touché"),
+    ("dc_rl4",   w(*[0x2410] * 4),       "on",   "4 x move.l (a0),d2, cache D touché"),
     ("ram_wl4",  w(*[0x2282] * 4),       "on",   "4 x move.l d2,(a1)"),
     ("ram_ww4",  w(*[0x3282] * 4),       "on",   "4 x move.w d2,(a1)"),
     ("rom_rw4",  w(*[0x3412] * 4),       "nodc", "4 x move.w (a2),d2 en ROM"),
