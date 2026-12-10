@@ -1,29 +1,29 @@
 # Community 592
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.floppyCommandActive()** (4 connections) — `src/io/Fdc.hpp`
-- **2026-11-25 — Libretro : archives, options en français, netplay au clavier** (3 connections) — `CHANGELOG.md`
+- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
+- **Idle** (1 connections) — `src/io/Fdc.hpp`
+- **Motor** (1 connections) — `src/io/Fdc.hpp`
+- **Read** (1 connections) — `src/io/Fdc.hpp`
+- **Write** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (33%)
-- INFERRED: 4 (67%)
+- EXTRACTED: 7 (78%)
+- INFERRED: 2 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,53 +1,52 @@
 # Community 205
 
-> 25 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.step()** (6 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **trace_diff.py** (18 connections) — `tools/trace_diff.py`
+- **parse()** (12 connections) — `tools/trace_diff.py`
+- **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
+- **Insn** (10 connections) — `tools/trace_diff.py`
+- **parse_hatari()** (10 connections) — `tools/trace_diff.py`
+- **main()** (9 connections) — `tools/trace_diff.py`
+- **report_periods()** (9 connections) — `tools/trace_diff.py`
+- **detect_format()** (5 connections) — `tools/trace_diff.py`
+- **color()** (4 connections) — `tools/trace_diff.py`
+- **cycle_periods()** (4 connections) — `tools/trace_diff.py`
+- **show_window()** (4 connections) — `tools/trace_diff.py`
+- **.test_absent_pc_fails_periods()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_cycle_trace_can_start_after_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_hatari_old_disassembly()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_missing_timestamp_breaks_consecutive_passages()** (3 connections) — `tools/test_timing_oracle.py`
+- **.test_neost_operand_does_not_consume_register_dump()** (3 connections) — `tools/test_timing_oracle.py`
+- **hatari_instruction()** (3 connections) — `tools/trace_diff.py`
+- **histo()** (3 connections) — `tools/trace_diff.py`
+- **trim_to_pc()** (3 connections) — `tools/trace_diff.py`
+- **.test_detect_format_after_long_preamble()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_dump_preview_is_not_an_executed_instruction()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_hatari_mmu_keeps_logical_pc_registers_and_clock()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_intervening_exception_cannot_reuse_stale_registers()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_period_verdict_starts_at_alignment_pc()** (2 connections) — `tools/test_timing_oracle.py`
+- **.test_registers_only_and_unclocked_disassembly()** (2 connections) — `tools/test_timing_oracle.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 186](Community_186.md) (6 shared connections)
+- [Community 381](Community_381.md) (4 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `tools/test_timing_oracle.py`
+- `tools/trace_diff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (88%)
-- INFERRED: 5 (12%)
+- EXTRACTED: 80 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

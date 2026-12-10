@@ -1,30 +1,35 @@
 # Community 509
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
-- **.ParentDirTime()** (2 connections) — `src/io/GemdosHd.cpp`
-- **.~ParentDirTime()** (1 connections) — `src/io/GemdosHd.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosHd.cpp`
-- **file_time_type** (1 connections)
-- **path** (1 connections)
-- **dir_** (1 connections) — `src/io/GemdosHd.cpp`
-- **ok_** (1 connections) — `src/io/GemdosHd.cpp`
-- **time_** (1 connections) — `src/io/GemdosHd.cpp`
+- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
+- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **string** (3 connections)
+- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **size_t** (2 connections)
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 428](Community_428.md) (2 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 642](Community_642.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

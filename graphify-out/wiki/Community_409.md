@@ -1,40 +1,67 @@
 # Community 409
 
-> 13 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **MemoryMap** (20 connections) — `src/core/HeatMapView.hpp`
-- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
-- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
-- **addressDigits** (1 connections) — `src/core/HeatMapView.hpp`
-- **falconFastRam** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **base2** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **data** (1 connections) — `src/core/HeatMapView.hpp`
-- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **half** (1 connections) — `src/core/HeatMapView.hpp`
-- **window** (1 connections) — `src/core/HeatMapView.hpp`
+- **Precomp.h** (18 connections) — `extern/lzma/Precomp.h`
+- **CpuArch.h** (11 connections) — `extern/lzma/CpuArch.h`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
+- **Bra.c** (8 connections) — `extern/lzma/Bra.c`
+- **Z7_BRANCH_FUNC_MAIN()** (7 connections) — `extern/lzma/Bra.c`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
+- **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
+- **Bra.h** (4 connections) — `extern/lzma/Bra.h`
+- **stdlib** (4 connections)
+- **Z7_CRC_NUM_TABLES_USE()** (3 connections) — `extern/lzma/7zCrcOpt.c`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
+- **7zCrcOpt.c** (3 connections) — `extern/lzma/7zCrcOpt.c`
+- **Ppmd.h** (3 connections) — `extern/lzma/Ppmd.h`
+- **BranchConv_ARM64()** (2 connections) — `extern/lzma/Bra.c`
+- **BranchConv_SPARC()** (2 connections) — `extern/lzma/Bra.c`
+- **typedef()** (2 connections) — `extern/lzma/Ppmd.h`
+- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- **RotateDefs.h** (2 connections) — `extern/lzma/RotateDefs.h`
+- **BranchConv_ARM** (1 connections)
+- **BranchConv_ARMT** (1 connections)
+- **BranchConv_IA64** (1 connections)
+- **BranchConv_PPC** (1 connections)
+- **CRC_FUNC_PRE_BE** (1 connections)
+- **CRC_FUNC_PRE_LE** (1 connections)
+- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (6 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 121](Community_121.md) (3 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
+- [Community 282](Community_282.md) (5 shared connections)
+- [Community 349](Community_349.md) (5 shared connections)
+- [Community 538](Community_538.md) (4 shared connections)
+- [Community 531](Community_531.md) (3 shared connections)
+- [Community 305](Community_305.md) (3 shared connections)
+- [Community 285](Community_285.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `extern/lzma/7zCrcOpt.c`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
+- `extern/lzma/Bra.c`
+- `extern/lzma/Bra.h`
+- `extern/lzma/Bra86.c`
+- `extern/lzma/BraIA64.c`
+- `extern/lzma/Compiler.h`
+- `extern/lzma/CpuArch.h`
+- `extern/lzma/Ppmd.h`
+- `extern/lzma/Precomp.h`
+- `extern/lzma/RotateDefs.h`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 65 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

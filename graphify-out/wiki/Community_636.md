@@ -5,14 +5,13 @@
 ## Key Concepts
 
 - **compileShader()** (4 connections) — `src/web/main_web.cpp`
-- **initGl()** (3 connections) — `src/web/main_web.cpp`
+- **initGl()** (2 connections) — `src/web/main_web.cpp`
 - **GLenum** (1 connections)
 - **GLuint** (1 connections)
 
 ## Relationships
 
 - [Community 68](Community_68.md) (2 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
@@ -20,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

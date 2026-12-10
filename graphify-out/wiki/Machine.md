@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 330 connections · `src/core/Machine.hpp`
+> God node · 338 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -32,7 +32,7 @@
 - cpu `EXTRACTED`
 - gemdos `EXTRACTED`
 - scc `EXTRACTED`
-- *…and 57 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 63 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .serializeState() `EXTRACTED`
@@ -42,19 +42,19 @@
 - .machineType() `EXTRACTED`
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
+- Machine::onHbl() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
-- Machine::onHbl() `EXTRACTED`
 - .saveState() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .loadState() `EXTRACTED`
+- .scheduleFrameEvents() `EXTRACTED`
 - .runFrame() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
-- .saveStateWithMedia() `EXTRACTED`
 - *…and 157 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
@@ -73,12 +73,12 @@
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
 - adoptStateMachine() `INFERRED`
+- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
 - string `EXTRACTED`
-- FalconAudio `EXTRACTED`
-- *…and 53 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 55 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

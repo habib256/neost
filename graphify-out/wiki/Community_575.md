@@ -1,25 +1,34 @@
 # Community 575
 
-> 3 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **ma_device** (1 connections)
-- **ma_uint32** (1 connections)
+- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
+- `tests/scc_ack_priority_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,28 +1,32 @@
 # Community 571
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
-- **delay()** (3 connections) — `tools/make_rtl_screen.py`
-- **w()** (3 connections) — `tools/make_rtl_screen.py`
-- **trick()** (2 connections) — `tools/make_rtl_screen.py`
+- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 184](Community_184.md) (1 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_rtl_screen.py`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (88%)
-- INFERRED: 1 (12%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

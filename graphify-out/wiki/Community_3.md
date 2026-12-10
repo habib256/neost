@@ -1,56 +1,55 @@
 # Community 3
 
-> 196 nodes
+> 139 nodes
 
 ## Key Concepts
 
-- **struct** (210 connections)
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
-- **main()** (15 connections) — `tools/run_falcon_sound.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
+- **struct** (214 connections)
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **run_stcpu_raster.py** (15 connections) — `tools/run_stcpu_raster.py`
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
 - **make_cycle_bench.py** (10 connections) — `tools/make_cycle_bench.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
+- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
 - **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
 - **fix_short_reloc.py** (9 connections) — `tools/fix_short_reloc.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **zlib** (9 connections)
 - **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
-- *... and 171 more nodes in this community*
+- **make_digidrum_test.py** (8 connections) — `tools/make_digidrum_test.py`
+- **make_dmasnd_poll_test.py** (8 connections) — `tools/make_dmasnd_poll_test.py`
+- **make_mfp_poll_test.py** (8 connections) — `tools/make_mfp_poll_test.py`
+- **make_overscan_test.py** (8 connections) — `tools/make_overscan_test.py`
+- **make_spec512_view.py** (8 connections) — `tools/make_spec512_view.py`
+- **make_trace_odd_test.py** (8 connections) — `tools/make_trace_odd_test.py`
+- **names_of()** (7 connections) — `tools/appimage_ls.py`
+- **build()** (7 connections) — `tools/make_stcpu_raster.py`
+- **one()** (7 connections) — `tools/run_stcpu_raster.py`
+- **make_dmasnd_test.py** (7 connections) — `tools/make_dmasnd_test.py`
+- **make_floppy.py** (7 connections) — `tools/make_floppy.py`
+- **make_scroll_test.py** (7 connections) — `tools/make_scroll_test.py`
+- **metadata()** (6 connections) — `tools/appimage_ls.py`
+- **squashfs()** (6 connections) — `tools/check_net_helpers.py`
+- **scan()** (6 connections) — `tools/fix_short_reloc.py`
+- *... and 114 more nodes in this community*
 
 ## Relationships
 
-- [Community 184](Community_184.md) (45 shared connections)
-- [Community 20](Community_20.md) (41 shared connections)
-- [Community 36](Community_36.md) (24 shared connections)
-- [Community 46](Community_46.md) (19 shared connections)
-- [Community 314](Community_314.md) (16 shared connections)
-- [Community 48](Community_48.md) (10 shared connections)
-- [Community 200](Community_200.md) (10 shared connections)
-- [Community 34](Community_34.md) (10 shared connections)
-- [Community 26](Community_26.md) (9 shared connections)
-- [Community 30](Community_30.md) (9 shared connections)
+- [Community 57](Community_57.md) (48 shared connections)
+- [Community 20](Community_20.md) (45 shared connections)
+- [Community 41](Community_41.md) (20 shared connections)
+- [Community 46](Community_46.md) (13 shared connections)
+- [Community 381](Community_381.md) (11 shared connections)
+- [Community 8](Community_8.md) (11 shared connections)
 - [Community 65](Community_65.md) (9 shared connections)
-- [Community 204](Community_204.md) (9 shared connections)
+- [Community 186](Community_186.md) (8 shared connections)
+- [Community 34](Community_34.md) (7 shared connections)
+- [Community 54](Community_54.md) (7 shared connections)
+- [Community 38](Community_38.md) (6 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
 
 ## Source Files
 
 - `tools/appimage_ls.py`
 - `tools/check_net_helpers.py`
-- `tools/check_server_media.py`
 - `tools/fix_short_reloc.py`
 - `tools/make_blitter_test.py`
 - `tools/make_cycle_bench.py`
@@ -58,21 +57,21 @@
 - `tools/make_dmasnd_poll_test.py`
 - `tools/make_dmasnd_test.py`
 - `tools/make_floppy.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
 - `tools/make_mfp_poll_test.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
 - `tools/make_overscan_test.py`
-- `tools/make_reloc_probe.py`
+- `tools/make_rtl_screen.py`
 - `tools/make_scroll_test.py`
-- `tools/make_sting_test.py`
+- `tools/make_selftest_cart.py`
+- `tools/make_spec512_view.py`
+- `tools/make_stcpu_raster.py`
 - `tools/make_trace_odd_test.py`
+- `tools/run_gstmcu_bench.py`
+- `tools/run_stcpu_raster.py`
 
 ## Audit Trail
 
-- EXTRACTED: 611 (94%)
-- INFERRED: 36 (6%)
+- EXTRACTED: 444 (94%)
+- INFERRED: 28 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

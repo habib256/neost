@@ -1,43 +1,46 @@
 # Community 306
 
-> 16 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
-- **string** (8 connections)
-- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
-- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
-- **vector** (4 connections)
-- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
-- **path** (3 connections)
-- **uintmax_t** (1 connections)
+- **Rig** (23 connections) — `tests/ipf_image_logic.cpp`
+- **.reg()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **.dma()** (7 connections) — `tests/ipf_image_logic.cpp`
+- **.mode()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.data()** (6 connections) — `tests/ipf_image_logic.cpp`
+- **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
+- **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
+- **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
+- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
+- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
+- **live** (1 connections) — `tests/ipf_image_logic.cpp`
+- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
+- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
+- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 376](Community_376.md) (5 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 496](Community_496.md) (4 shared connections)
-- [Community 701](Community_701.md) (4 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 166](Community_166.md) (1 shared connections)
+- [Community 114](Community_114.md) (4 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ArchiveDisks.cpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (83%)
-- INFERRED: 10 (17%)
+- EXTRACTED: 37 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

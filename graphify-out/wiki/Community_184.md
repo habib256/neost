@@ -1,63 +1,45 @@
 # Community 184
 
-> 46 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
-- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
-- **make_spec512_view.py** (8 connections) — `tools/make_spec512_view.py`
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
-- **w()** (3 connections) — `tools/make_freqswitch_test.py`
-- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
-- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_spec512_test.py`
-- **w()** (3 connections) — `tools/make_spec512_test.py`
-- **dbra()** (3 connections) — `tools/make_spec512_view.py`
-- **w()** (3 connections) — `tools/make_spec512_view.py`
-- **bcc_s()** (2 connections) — `tools/make_freqswitch_test.py`
-- **bra_s()** (2 connections) — `tools/make_freqswitch_test.py`
-- *... and 21 more nodes in this community*
+- **Sources de test grade A pour le TT030 et le Falcon030 (recherche du 2026-12-10)** (6 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Q1. Tests Falcon d'Hatari, travaux DSP de Laurent Sallafranque, vecteurs de test du DSP56001 de Motorola** (5 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Q2. Falcon_MiSTer et autres FPGA ; mesures communautaires (ScreenBlaster, BlowUP, CT60/CENTEK) ; captures VIDEL sur fer** (5 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Q3. Bancs d'essai avec tableaux de résultats sur fer (GEMBench, NemBench, SysInfo, CPU/FPU)** (5 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Q4. Spécifique TT030 : modes vidéo, TT-RAM, SCSI, SCC/MFP n° 2 avec résultats sur un vrai TT** (5 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **tt_falcon.md** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Inventaire de synthèse** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (45 shared connections)
-- [Community 200](Community_200.md) (11 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 108](Community_108.md) (4 shared connections)
-- [Community 611](Community_611.md) (4 shared connections)
-- [Community 415](Community_415.md) (4 shared connections)
-- [Community 662](Community_662.md) (3 shared connections)
-- [Community 437](Community_437.md) (2 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 720](Community_720.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
-- `tools/make_freqswitch_test.py`
-- `tools/make_overscan_lr.py`
-- `tools/make_poll_entry_test.py`
-- `tools/make_spec512_test.py`
-- `tools/make_spec512_view.py`
-- `tools/run_falcon_dsp.py`
+- `docs/archive/recherche-2026-12-10/notes/tt_falcon.md`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (51%)
-- INFERRED: 74 (49%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

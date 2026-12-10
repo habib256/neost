@@ -4,36 +4,34 @@
 
 ## Key Concepts
 
-- **.parse()** (9 connections) — `src/io/StxImage.hpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **vector** (5 connections)
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **crc16()** (3 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
-- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (2 connections) — `src/io/StxImage.cpp`
-- **initializer_list** (1 connections)
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
+- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
+- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
+- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
+- **ABS** (1 connections) — `src/io/Ikbd.hpp`
+- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
+- **OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **REL** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 100](Community_100.md) (8 shared connections)
-- [Community 400](Community_400.md) (3 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 159](Community_159.md) (5 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 643](Community_643.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
+- `CHANGELOG.md`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (82%)
-- INFERRED: 5 (18%)
+- EXTRACTED: 17 (77%)
+- INFERRED: 5 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

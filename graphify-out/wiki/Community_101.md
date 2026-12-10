@@ -1,61 +1,59 @@
 # Community 101
 
-> 38 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **.slotDmaPlay()** (15 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
-- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
-- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
-- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
-- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
-- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
-- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
-- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
-- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
-- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
-- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **Source** (6 connections)
-- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
-- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
-- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::dspSlots()** (5 connections) — `src/core/Crossbar.cpp`
-- **.dspXmitConnected()** (4 connections) — `src/core/Crossbar.hpp`
-- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
-- *... and 13 more nodes in this community*
+- **write_prg()** (76 connections) — `tools/run_libretro.py`
+- **write_floppy()** (39 connections) — `tools/run_libretro.py`
+- **case_drive_overlay()** (12 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **setup()** (4 connections) — `tools/run_libretro.py`
+- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
+- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
+- **case_midi_in()** (4 connections) — `tools/run_libretro.py`
+- **case_needs_ste()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
+- **case_probe_restored()** (4 connections) — `tools/run_libretro.py`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (35 shared connections)
-- [Community 87](Community_87.md) (29 shared connections)
-- [Community 163](Community_163.md) (7 shared connections)
-- [Community 170](Community_170.md) (3 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 630](Community_630.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 645](Community_645.md) (1 shared connections)
+- [Community 646](Community_646.md) (62 shared connections)
+- [Community 61](Community_61.md) (13 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 46](Community_46.md) (8 shared connections)
+- [Community 87](Community_87.md) (7 shared connections)
+- [Community 140](Community_140.md) (6 shared connections)
+- [Community 204](Community_204.md) (4 shared connections)
+- [Community 480](Community_480.md) (4 shared connections)
+- [Community 65](Community_65.md) (3 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (52%)
-- INFERRED: 77 (48%)
+- EXTRACTED: 218 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

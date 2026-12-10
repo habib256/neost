@@ -1,6 +1,6 @@
 # Community 103
 
-> 145 nodes
+> 148 nodes
 
 ## Key Concepts
 
@@ -21,30 +21,30 @@
 - **testAcsiTransfer()** (10 connections) — `tests/acsi_transfer_logic.cpp`
 - **Chasse aux bugs multi-agents : 9 défauts trouvés et corrigés, dont un hors bornes qui ne visait que Windows (2026-09-01)** (10 connections) — `CHANGELOG.md`
 - **.replaceImage()** (9 connections) — `src/io/Acsi.hpp`
-- **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
-- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
+- **.status()** (9 connections) — `src/io/Acsi.hpp`
 - **.attachUltraSatan()** (7 connections) — `src/io/Acsi.hpp`
 - **.count()** (7 connections) — `src/io/Acsi.hpp`
-- **.readOverlays()** (7 connections) — `src/io/Acsi.hpp`
 - **.rebase()** (7 connections) — `src/io/Acsi.hpp`
 - **Acsi::cmdInquiry()** (7 connections) — `src/io/Acsi.cpp`
 - **Acsi::cmdReadSector()** (7 connections) — `src/io/Acsi.cpp`
-- *... and 120 more nodes in this community*
+- **.readBuffer()** (7 connections) — `src/io/Acsi.hpp`
+- **.closeTarget()** (6 connections) — `src/io/Acsi.hpp`
+- *... and 123 more nodes in this community*
 
 ## Relationships
 
 - [Community 548](Community_548.md) (25 shared connections)
-- [Community 460](Community_460.md) (15 shared connections)
-- [Community 71](Community_71.md) (11 shared connections)
-- [Community 12](Community_12.md) (11 shared connections)
+- [Community 416](Community_416.md) (12 shared connections)
+- [Community 245](Community_245.md) (11 shared connections)
+- [Community 292](Community_292.md) (11 shared connections)
 - [Community 64](Community_64.md) (10 shared connections)
-- [Community 42](Community_42.md) (10 shared connections)
-- [Community 392](Community_392.md) (8 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
+- [Community 447](Community_447.md) (10 shared connections)
+- [Community 12](Community_12.md) (8 shared connections)
 - [Community 29](Community_29.md) (6 shared connections)
+- [Community 85](Community_85.md) (6 shared connections)
 - [Community 10](Community_10.md) (5 shared connections)
-- [Community 228](Community_228.md) (5 shared connections)
-- [Community 118](Community_118.md) (4 shared connections)
+- [Community 392](Community_392.md) (4 shared connections)
+- [Community 723](Community_723.md) (4 shared connections)
 
 ## Source Files
 
@@ -63,8 +63,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 313 (70%)
-- INFERRED: 137 (30%)
+- EXTRACTED: 317 (71%)
+- INFERRED: 132 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

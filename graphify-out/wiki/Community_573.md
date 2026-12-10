@@ -1,30 +1,28 @@
 # Community 573
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.requestParkedAbort()** (3 connections) — `src/core/Machine.hpp`
-- **Blit HOG long sur le web et Android (2026-11-12)** (3 connections) — `CHANGELOG.md`
-- **.yield()** (2 connections) — `src/core/EmuFiber.hpp`
+- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **time_point** (2 connections)
+- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
 
 ## Relationships
 
-- [Community 59](Community_59.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (50%)
-- INFERRED: 3 (50%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

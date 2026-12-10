@@ -1,29 +1,24 @@
 # Community 684
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **retro_rumble_interface** (3 connections) — `src/libretro/libretro.h`
+- **retro_set_rumble_state_t** (1 connections)
+- **set_rumble_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_dam_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

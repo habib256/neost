@@ -1,53 +1,48 @@
 # Community 137
 
-> 24 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Mode** (1 connections)
+- **Suites de test et mesures 68000 / 68030 et bus, relevées sur machine réelle** (7 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **68030 (TT/Falcon) : tests de MMU, de cache et de cycles de bus avec résultats sur fer** (5 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **cputester de Toni Wilen (WinUAE) : attendus réels ou émulés ? Jeux publiés, licence, usage hors Amiga ?** (5 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Inventaire des candidats (synthèse)** (5 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Jorge Cwik (ijor) : mesures au niveau du microcode, recherches sur le bus, le préfetch et les exceptions, programmes de test sur ST** (5 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **SingleStepTests / ProcessorTests (Tom Harte) pour le 68000 : comment les attendus ont-ils été produits ? Licence ?** (5 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Tests d'address et de bus error, trames, préfetch, latence d'IRQ, TAS, MOVEP, divisions sur ST/STE/TT/Falcon réels** (5 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **cpu_bus.md** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (19 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `docs/archive/recherche-2026-12-10/notes/cpu_bus.md`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (73%)
-- INFERRED: 16 (27%)
+- EXTRACTED: 31 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

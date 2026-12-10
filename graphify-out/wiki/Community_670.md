@@ -1,31 +1,31 @@
 # Community 670
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
-- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
-- **string** (3 connections)
-- **Png** (1 connections) — `src/core/HeatMapView.hpp`
-- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
-- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
+- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
+- **lines()** (5 connections) — `tools/make_doublerez_test.py`
+- **relative()** (4 connections) — `tools/make_doublerez_test.py`
+- **w()** (4 connections) — `tools/make_doublerez_test.py`
+- **delay()** (3 connections) — `tools/make_doublerez_test.py`
+- **label()** (3 connections) — `tools/make_doublerez_test.py`
+- **Path** (1 connections)
 
 ## Relationships
 
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 57](Community_57.md) (2 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `tools/make_doublerez_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

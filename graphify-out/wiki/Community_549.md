@@ -1,25 +1,37 @@
 # Community 549
 
-> 4 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **retro_vr_eye_state** (4 connections) — `src/libretro/libretro.h`
-- **fov_tan** (1 connections) — `src/libretro/libretro.h`
-- **orientation** (1 connections) — `src/libretro/libretro.h`
-- **position** (1 connections) — `src/libretro/libretro.h`
+- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
+- **main()** (6 connections) — `tools/run_server_equiv.py`
+- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
+- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
+- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
+- **run_server()** (4 connections) — `tools/run_server_equiv.py`
+- **check()** (2 connections) — `tools/run_server_equiv.py`
+- **md5()** (2 connections) — `tools/run_server_equiv.py`
+- **Exception** (1 connections)
+- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
+- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
+- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tools/run_server_equiv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,26 +1,31 @@
 # Community 541
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (4 connections) — `src/core/EmuFiber.cpp`
-- **Module** (1 connections)
-- **neost_jspi_park** (1 connections)
-- **neost_jspi_release** (1 connections)
+- **After** (9 connections) — `src/io/Fpu.hpp`
+- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
+- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
+- **GenOp** (1 connections) — `src/io/Fpu.hpp`
+- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
+- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
+- **None** (1 connections) — `src/io/Fpu.hpp`
+- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 191](Community_191.md) (1 shared connections)
+- [Community 143](Community_143.md) (4 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

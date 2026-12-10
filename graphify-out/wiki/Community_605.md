@@ -1,29 +1,25 @@
 # Community 605
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **main()** (5 connections) — `tools/run_printer.py`
-- **read_png()** (4 connections) — `tools/run_printer.py`
-- **program()** (3 connections) — `tools/run_printer.py`
-- **check()** (1 connections) — `tools/run_printer.py`
-- **ink()** (1 connections) — `tools/run_printer.py`
-- **Path** (1 connections)
-- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
-- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
+- **Base** (5 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **E** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **TEN** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **TWO** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
+- [Community 202](Community_202.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_printer.py`
+- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

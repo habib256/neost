@@ -1,6 +1,6 @@
 # Dsp56001::Core
 
-> God node · 863 connections · `src/io/Dsp56001Core.hpp`
+> God node · 867 connections · `src/io/Dsp56001Core.hpp`
 
 **Community:** [Community 31](Community_31.md)
 
@@ -31,8 +31,8 @@
 - bpHit `EXTRACTED`
 - bpSkip `EXTRACTED`
 - bpHitPc `EXTRACTED`
-- kSciNever `EXTRACTED`
-- *…and 3 more `defines` connection(s) not listed (lowest-degree first to go)*
+- spinKeyNow `EXTRACTED`
+- *…and 5 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .dsp_ccr_update_e_u_n_z() `EXTRACTED`
@@ -55,7 +55,7 @@
 - .dsp_stack_pop() `EXTRACTED`
 - .dsp_asl56() `EXTRACTED`
 - Dsp56001::Core::ssiIntRun() `EXTRACTED`
-- *…and 814 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 816 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - DspSsiLink `EXTRACTED`

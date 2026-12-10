@@ -1,25 +1,33 @@
 # Community 669
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **** (4 connections) — `src/io/IpfImage.hpp`
-- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
+- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 72](Community_72.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `tests/stx_sector_rewrite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

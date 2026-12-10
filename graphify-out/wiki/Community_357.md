@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **BitmapView.cpp** (16 connections) — `src/core/BitmapView.cpp`
-- **BitmapLayout** (10 connections) — `src/core/BitmapView.hpp`
+- **BitmapLayout** (11 connections) — `src/core/BitmapView.hpp`
 - **videlBitmapPalette()** (10 connections) — `src/core/BitmapView.cpp`
 - **bitmapPlanes()** (8 connections) — `src/core/BitmapView.cpp`
 - **videlBitmapLayout()** (8 connections) — `src/core/BitmapView.cpp`
@@ -33,16 +33,15 @@
 ## Relationships
 
 - [Community 162](Community_162.md) (6 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
 - [Community 155](Community_155.md) (3 shared connections)
 - [Community 14](Community_14.md) (3 shared connections)
 - [Community 183](Community_183.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 - [Community 88](Community_88.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
+- [Community 104](Community_104.md) (1 shared connections)
 - [Community 233](Community_233.md) (1 shared connections)
 
 ## Source Files
@@ -55,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (73%)
-- INFERRED: 19 (27%)
+- EXTRACTED: 53 (74%)
+- INFERRED: 19 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

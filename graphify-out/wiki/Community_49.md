@@ -1,16 +1,18 @@
 # Community 49
 
-> 34 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **run_etalons.py** (32 connections) — `tools/run_etalons.py`
+- **run_etalons.py** (35 connections) — `tools/run_etalons.py`
+- **main()** (15 connections) — `tools/run_etalons.py`
 - **run_one()** (14 connections) — `tools/run_etalons.py`
-- **main()** (13 connections) — `tools/run_etalons.py`
 - **run_timed()** (10 connections) — `tools/run_etalons.py`
 - **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
+- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
 - **Path** (7 connections)
 - **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
+- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
 - **compare_shots()** (5 connections) — `tools/run_etalons.py`
 - **headless_cmd()** (5 connections) — `tools/run_etalons.py`
 - **missing_disk()** (5 connections) — `tools/run_etalons.py`
@@ -27,15 +29,14 @@
 - **_png_dims()** (3 connections) — `tools/run_etalons.py`
 - **rom_is_free()** (3 connections) — `tools/run_etalons.py`
 - **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
-- **run_selftest()** (3 connections) — `tools/run_etalons.py`
-- **ladder_summary()** (2 connections) — `tools/run_etalons.py`
-- *... and 9 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (12 shared connections)
+- [Community 381](Community_381.md) (8 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
 - [Community 253](Community_253.md) (1 shared connections)
 - [Community 193](Community_193.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
@@ -43,12 +44,13 @@
 ## Source Files
 
 - `CHANGELOG.md`
+- `tools/check_suite_result.py`
 - `tools/run_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 105 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

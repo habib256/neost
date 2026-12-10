@@ -1,43 +1,47 @@
 # Community 451
 
-> 13 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
+- **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
+- **.stop()** (6 connections) — `tests/dmasound_mono_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
+- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
+- **.setTaiDelay()** (3 connections) — `src/core/DmaSound.hpp`
+- **main()** (2 connections) — `tests/dmasound_mono_logic.cpp`
+- **vector** (2 connections)
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (20 shared connections)
-- [Community 701](Community_701.md) (10 shared connections)
-- [Community 360](Community_360.md) (4 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 364](Community_364.md) (1 shared connections)
+- [Community 303](Community_303.md) (5 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 165](Community_165.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `src/core/DmaSound.hpp`
+- `tests/dmasound_mono_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (86%)
-- INFERRED: 10 (14%)
+- EXTRACTED: 21 (48%)
+- INFERRED: 23 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

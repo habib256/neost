@@ -1,52 +1,62 @@
 # Community 143
 
-> 25 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Rig** (27 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.data()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **live** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **psg** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **sched** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Fpu.cpp** (36 connections) — `src/io/Fpu.cpp`
+- **.command()** (17 connections) — `src/io/Fpu.hpp`
+- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
+- **.encodeFmt()** (10 connections) — `src/io/Fpu.hpp`
+- **.decodeFmt()** (9 connections) — `src/io/Fpu.hpp`
+- **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
+- **.completeInput()** (8 connections) — `src/io/Fpu.hpp`
+- **.sfFold()** (8 connections) — `src/io/Fpu.hpp`
+- **.write8()** (8 connections) — `src/io/Fpu.hpp`
+- **.checkException()** (7 connections) — `src/io/Fpu.hpp`
+- **.read8()** (7 connections) — `src/io/Fpu.hpp`
+- **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
+- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.reset()** (6 connections) — `src/io/Fpu.hpp`
+- **.startMoveOut()** (6 connections) — `src/io/Fpu.hpp`
+- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
+- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
+- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
+- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
+- **.condition()** (4 connections) — `src/io/Fpu.hpp`
+- **.fmtLen()** (4 connections) — `src/io/Fpu.hpp`
+- **get32()** (4 connections) — `src/io/Fpu.cpp`
+- **put32()** (4 connections) — `src/io/Fpu.cpp`
+- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
+- **.rdFpu()** (3 connections) — `src/core/Bus.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 653](Community_653.md) (6 shared connections)
-- [Community 114](Community_114.md) (5 shared connections)
-- [Community 684](Community_684.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 319](Community_319.md) (22 shared connections)
+- [Community 604](Community_604.md) (10 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 541](Community_541.md) (4 shared connections)
+- [Community 545](Community_545.md) (3 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 381](Community_381.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_dam_logic.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/core/Bus.hpp`
+- `src/io/Fpu.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 82 (61%)
+- INFERRED: 52 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

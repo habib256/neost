@@ -1,78 +1,65 @@
 # Community 42
 
-> 96 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **App.cpp** (71 connections) — `src/gui/App.cpp`
-- **consumeMediaRequests()** (53 connections) — `src/gui/AppLoop.cpp`
-- **.machineType()** (49 connections) — `src/core/Machine.hpp`
-- **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
-- **TtScsi** (39 connections) — `src/io/TtScsi.hpp`
-- **string** (18 connections)
+- **.machineType()** (50 connections) — `src/core/Machine.hpp`
+- **DebugReport.cpp** (33 connections) — `src/core/DebugReport.cpp`
+- **report()** (19 connections) — `src/core/DebugReport.cpp`
+- **Out** (18 connections) — `src/core/DebugReport.cpp`
+- **Machine** (17 connections)
 - **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **resolveData()** (15 connections) — `src/gui/App.cpp`
-- **string** (14 connections)
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
-- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
-- **.falconNvram()** (12 connections) — `src/core/Bus.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
 - **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
-- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
-- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **.cdRomId()** (10 connections) — `src/io/Ncr5380.hpp`
-- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- *... and 71 more nodes in this community*
+- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
+- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
+- **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
+- **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
+- **sccView()** (10 connections) — `src/core/DebugReport.cpp`
+- **views()** (9 connections) — `src/core/DebugReport.cpp`
+- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
+- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
+- **cpuView()** (8 connections) — `src/core/DebugReport.cpp`
+- **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
+- **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
+- **string** (8 connections)
+- **NvramImage** (8 connections) — `src/core/DebugReport.hpp`
+- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
+- **available()** (5 connections) — `src/core/DebugReport.cpp`
+- **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 447](Community_447.md) (46 shared connections)
-- [Community 136](Community_136.md) (43 shared connections)
-- [Community 10](Community_10.md) (38 shared connections)
-- [Community 550](Community_550.md) (28 shared connections)
-- [Community 40](Community_40.md) (21 shared connections)
-- [Community 64](Community_64.md) (18 shared connections)
-- [Community 91](Community_91.md) (16 shared connections)
-- [Community 94](Community_94.md) (14 shared connections)
-- [Community 723](Community_723.md) (13 shared connections)
-- [Community 1](Community_1.md) (11 shared connections)
-- [Community 103](Community_103.md) (10 shared connections)
-- [Community 548](Community_548.md) (8 shared connections)
+- [Community 447](Community_447.md) (19 shared connections)
+- [Community 136](Community_136.md) (10 shared connections)
+- [Community 104](Community_104.md) (10 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 723](Community_723.md) (8 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 402](Community_402.md) (4 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
 - `src/core/Bus.hpp`
 - `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
+- `src/core/DebugReport.hpp`
 - `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/MediaPages.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Acsi.hpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
-- `src/libretro/neost_libretro.cpp`
-- `src/net/HayesModem.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 287 (46%)
-- INFERRED: 340 (54%)
+- EXTRACTED: 132 (51%)
+- INFERRED: 127 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

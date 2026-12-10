@@ -1,43 +1,48 @@
 # Community 168
 
-> 15 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **(a) Preuves matérielles que NeoST n'a pas encore, par valeur décroissante** (14 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **« The ST » (laurentprudhon/the-st) : ce que NeoST peut en apprendre** (8 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **(b) Affirmations qui contredisent NeoST, et quelle preuve l'emporte** (6 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **the-st.md** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a10. Table BCD de flamewing — [A], hors ST** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a11. Ordre au reset de l'IKBD avec touches tenues — [A] rapporté, via EmuTOS** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a12. Documents de classe pour le lecteur de disquette — [B] pour la classe, pas pour le lecteur Atari** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a13. Divers, de faible priorité** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a1. STE : TAI du MFP retardé par un 74LS164 (U900) — [B], vérifié** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a2. Le manuel Atari du BLiTTER — [B], absent de NeoST** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a3. Les fichiers non extraits d'`ASICs-new.zip` — [B]** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a4. `ST4081S.PDF`, pages 22 et 47 à 49 — [B], dans le PDF déjà épinglé** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a5. Rafraîchissement DRAM — [B], lu par the-st, sans effet visible** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a6. ACSI/DMA Integration Guide (Atari, 28 juin 1991) — [B], absent** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a7. Fiche du LMC1992 (National, TL/H/10789) — [B], absente** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a8. Manuels de service du moniteur SM124 — [B], absents** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **a9. Mesure de Cyprian sur un STE réel, rapportée sur forum — [A] rapporté** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **b1. Horloge CPU du STE : NeoST a raison** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **b2. Répartition verticale en monochrome : NeoST garde son modèle** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **b3. Condensateurs du correcteur LMC1992 : the-st a tort, mais l'étiquette de NeoST est fausse** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **b4. Code de mixage 00 du LMC1992 : NeoST suit le bon document** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **b5. Affirmations réfutées par NeoST, ou périmées** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **(c) Méthode et processus à emprunter** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **Ce qu'il faudrait faire en priorité** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- **(d) Ce que NeoST a déjà, ou fait mieux** (1 connections) — `docs/archive/recherche-2026-12-10/notes/the-st.md`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 504](Community_504.md) (4 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `tests/scc_rx_stop_logic.cpp`
+- `docs/archive/recherche-2026-12-10/notes/the-st.md`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (72%)
-- INFERRED: 9 (28%)
+- EXTRACTED: 26 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

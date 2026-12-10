@@ -1,53 +1,60 @@
 # Community 182
 
-> 22 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **DriveSound** (20 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
-- **.init()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
-- **miniaudio** (2 connections)
-- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motorPlaying_** (1 connections) — `src/audio/DriveSound.hpp`
-- **seekPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **startupPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **tick_** (1 connections) — `src/audio/DriveSound.hpp`
+- **Rtc** (65 connections) — `src/io/Rtc.hpp`
+- **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
+- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
+- **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
+- **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
+- **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
+- **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
+- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
+- **Rtc::getDateTime()** (5 connections) — `src/io/Rtc.cpp`
+- **.hour24()** (4 connections) — `src/io/Rtc.hpp`
+- **.rebaseClock()** (4 connections) — `src/io/Rtc.hpp`
+- **.setFalconCalendar()** (4 connections) — `src/io/Rtc.hpp`
+- **Rtc::tickOneSecond()** (4 connections) — `src/io/Rtc.cpp`
+- **DateTime** (4 connections)
+- **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
+- **.catchUp()** (3 connections) — `src/io/Rtc.hpp`
+- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
+- **function** (2 connections)
+- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.hour24()** (1 connections) — `src/io/Rtc.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 18](Community_18.md) (22 shared connections)
+- [Community 116](Community_116.md) (9 shared connections)
+- [Community 124](Community_124.md) (5 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 574](Community_574.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 641](Community_641.md) (1 shared connections)
 - [Community 100](Community_100.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
+- `src/io/Rtc.cpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (81%)
-- INFERRED: 8 (19%)
+- EXTRACTED: 84 (70%)
+- INFERRED: 36 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

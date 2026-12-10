@@ -1,40 +1,45 @@
 # Community 301
 
-> 13 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
-- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
-- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 114](Community_114.md) (5 shared connections)
+- [Community 303](Community_303.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_mie_ius_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

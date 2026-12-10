@@ -1,62 +1,60 @@
 # Community 87
 
-> 39 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.runTo()** (11 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
-- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
-- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
-- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
-- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- **.liveDate()** (3 connections) — `src/core/Crossbar.hpp`
-- *... and 14 more nodes in this community*
+- **Core** (42 connections) — `tools/libretro_frontend.py`
+- **case_cartridge_with_media()** (13 connections) — `tools/run_libretro.py`
+- **case_installed_hard_disks()** (13 connections) — `tools/run_libretro.py`
+- **sandbox()** (12 connections) — `tools/run_libretro.py`
+- **.load()** (11 connections) — `tools/libretro_frontend.py`
+- **.run()** (11 connections) — `tools/libretro_frontend.py`
+- **run_one()** (10 connections) — `tools/libretro_corpus.py`
+- **case_falcon_state()** (10 connections) — `tools/run_libretro.py`
+- **case_installed_gemdos()** (10 connections) — `tools/run_libretro.py`
+- **case_embedded_firmware()** (9 connections) — `tools/run_libretro.py`
+- **case_shared_firmware()** (8 connections) — `tools/run_libretro.py`
+- **.close()** (7 connections) — `tools/libretro_frontend.py`
+- **case_video_formats()** (7 connections) — `tools/run_libretro.py`
+- **.load_state()** (6 connections) — `tools/libretro_frontend.py`
+- **.save_state()** (6 connections) — `tools/libretro_frontend.py`
+- **child()** (6 connections) — `tools/libretro_fuzz.py`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
+- **.ram()** (4 connections) — `tools/libretro_frontend.py`
+- **.key()** (3 connections) — `tools/libretro_frontend.py`
+- **.set_option()** (3 connections) — `tools/libretro_frontend.py`
+- **.tap()** (3 connections) — `tools/libretro_frontend.py`
+- **.touch()** (3 connections) — `tools/libretro_frontend.py`
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **classify()** (2 connections) — `tools/libretro_corpus.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (35 shared connections)
-- [Community 101](Community_101.md) (29 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
-- [Community 447](Community_447.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 298](Community_298.md) (3 shared connections)
-- [Community 218](Community_218.md) (3 shared connections)
-- [Community 448](Community_448.md) (3 shared connections)
-- [Community 617](Community_617.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
+- [Community 646](Community_646.md) (13 shared connections)
+- [Community 101](Community_101.md) (7 shared connections)
+- [Community 381](Community_381.md) (6 shared connections)
+- [Community 76](Community_76.md) (6 shared connections)
+- [Community 80](Community_80.md) (6 shared connections)
+- [Community 125](Community_125.md) (5 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `tests/crossbar_logic.cpp`
+- `tools/libretro_corpus.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_fuzz.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (62%)
-- INFERRED: 64 (38%)
+- EXTRACTED: 97 (67%)
+- INFERRED: 47 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

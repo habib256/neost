@@ -1,26 +1,39 @@
 # Community 583
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **retro_vfs_volume** (4 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
-- **kind** (1 connections) — `src/libretro/libretro.h`
-- **mount** (1 connections) — `src/libretro/libretro.h`
+- **.serializeVidelFrame()** (16 connections) — `src/core/Shifter.hpp`
+- **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
+- **Shifter::videlFrameShown()** (8 connections) — `src/core/Shifter.cpp`
+- **.pictureHeight()** (5 connections) — `src/core/Videl.hpp`
+- **.hasPicture()** (4 connections) — `src/core/Videl.hpp`
+- **.blankVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
+- **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
+- **StateArchive** (2 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 155](Community_155.md) (9 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 162](Community_162.md) (3 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (32%)
+- INFERRED: 28 (68%)
 - AMBIGUOUS: 0 (0%)
 
 ---

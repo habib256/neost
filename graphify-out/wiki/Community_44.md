@@ -1,62 +1,61 @@
 # Community 44
 
-> 100 nodes
+> 74 nodes
 
 ## Key Concepts
 
-- **MidiOutHost** (103 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost.cpp** (50 connections) — `src/audio/MidiOutHost.cpp`
-- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
-- **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
-- **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
-- **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **.parse()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.releasePort_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.sendSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost** (125 connections) — `src/audio/MidiOutHost.hpp`
 - **MidiOutHost::MidiOutHost()** (5 connections) — `src/audio/MidiOutHost.cpp`
 - **.anyOpen()** (5 connections) — `src/audio/MidiOutHost.hpp`
 - **MidiOutHost::available()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::closeDestinations()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **vector** (5 connections)
-- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (5 connections) — `CHANGELOG.md`
-- **.closeDestinations()** (4 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- *... and 75 more nodes in this community*
+- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (4 connections) — `CHANGELOG.md`
+- **.closeDestinations()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **Le synthé GM intégré cesse d'être un privilège macOS (2026-08-30)** (3 connections) — `CHANGELOG.md`
+- **.closeDestinations()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.closeSynth()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.closeVirtualPort()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.destinationsAvailable()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.portAvailable()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.portKindName()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.synthAvailable()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.workerLoop()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.leadMs()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.portOpen()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.synthOpen()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.available()** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **.available()** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **.backendName()** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **.backendName()** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **.closeSynth()** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **.closeVirtualPort()** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **.destinationsAvailable()** (1 connections) — `src/audio/MidiOutHost.hpp`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 62](Community_62.md) (12 shared connections)
-- [Community 136](Community_136.md) (10 shared connections)
-- [Community 105](Community_105.md) (9 shared connections)
-- [Community 194](Community_194.md) (7 shared connections)
-- [Community 220](Community_220.md) (7 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 300](Community_300.md) (4 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 642](Community_642.md) (2 shared connections)
+- [Community 642](Community_642.md) (32 shared connections)
+- [Community 105](Community_105.md) (5 shared connections)
+- [Community 62](Community_62.md) (5 shared connections)
+- [Community 509](Community_509.md) (4 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/audio/MidiOutHost.cpp`
 - `src/audio/MidiOutHost.hpp`
-- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 195 (83%)
-- INFERRED: 39 (17%)
+- EXTRACTED: 129 (88%)
+- INFERRED: 18 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

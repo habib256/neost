@@ -1,29 +1,38 @@
 # Community 459
 
-> 7 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **string** (1 connections)
-- **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **HLine** (21 connections) — `src/core/Videl.hpp`
+- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cpp** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **half** (1 connections) — `src/core/Videl.hpp`
+- **hbb** (1 connections) — `src/core/Videl.hpp`
+- **hbe** (1 connections) — `src/core/Videl.hpp`
+- **len** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **uc** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 162](Community_162.md) (4 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiDeviceProfiles.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 19 (83%)
+- INFERRED: 4 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

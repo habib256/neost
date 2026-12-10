@@ -1,27 +1,29 @@
 # Community 645
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/Crossbar.hpp`
-- **Adc** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
-- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
+- **main()** (5 connections) — `tools/run_printer.py`
+- **read_png()** (4 connections) — `tools/run_printer.py`
+- **program()** (3 connections) — `tools/run_printer.py`
+- **check()** (1 connections) — `tools/run_printer.py`
+- **ink()** (1 connections) — `tools/run_printer.py`
+- **Path** (1 connections)
+- **Programme GEMDOS : Bconout(PRN, octet) pour chaque octet de `payload`, puis…** (1 connections) — `tools/run_printer.py`
+- **(largeur, hauteur, rangées RVB) d'un PNG 8 bits RVB non entrelacé (util/Png).** (1 connections) — `tools/run_printer.py`
 
 ## Relationships
 
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `tools/run_printer.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,46 +1,54 @@
 # Community 215
 
-> 21 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **BareMoira** (28 connections) — `tools/moira_bare_bench.cpp`
+- **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
+- **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
+- **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
+- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
+- **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
+- **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
+- **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
+- **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
+- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
+- **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
+- **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
+- **vector** (1 connections)
+- **AUTO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **SPURIOUS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **UNINITIALIZED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **USER** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **done** (1 connections) — `tools/moira_bare_bench.cpp`
+- **level** (1 connections) — `tools/moira_bare_bench.cpp`
+- **t** (1 connections) — `tools/moira_bare_bench.cpp`
+- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 114](Community_114.md) (4 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 2](Community_2.md) (14 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `extern/moira/Moira/MoiraTypes.h`
+- `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (84%)
-- INFERRED: 6 (16%)
+- EXTRACTED: 75 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

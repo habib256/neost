@@ -1,31 +1,26 @@
 # Community 662
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
-- **w()** (5 connections) — `tools/make_vblank_test.py`
-- **delay()** (4 connections) — `tools/make_vblank_test.py`
-- **relative()** (4 connections) — `tools/make_vblank_test.py`
-- **bra()** (3 connections) — `tools/make_vblank_test.py`
-- **label()** (3 connections) — `tools/make_vblank_test.py`
-- **Disquette libre : retrait bas PAL et VBlank, ancrés par VBL/STOP. on :…** (1 connections) — `tools/make_vblank_test.py`
+- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 184](Community_184.md) (3 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_vblank_test.py`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (82%)
-- INFERRED: 3 (18%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

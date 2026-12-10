@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_live_media_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **count** (1 connections) — `tests/fdc_live_media_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **count** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_selection_logic.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_live_media_logic.cpp`
+- `tests/fdc_selection_logic.cpp`
 
 ## Audit Trail
 

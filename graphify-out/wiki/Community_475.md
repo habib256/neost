@@ -1,28 +1,34 @@
 # Community 475
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
+- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
+- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
+- **bytes** (1 connections) — `src/core/Shifter.hpp`
+- **end** (1 connections) — `src/core/Shifter.hpp`
+- **lineStart** (1 connections) — `src/core/Shifter.hpp`
+- **mask** (1 connections) — `src/core/Shifter.hpp`
+- **start** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (3 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

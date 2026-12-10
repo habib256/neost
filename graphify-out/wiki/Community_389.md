@@ -1,42 +1,61 @@
 # Community 389
 
-> 14 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **BrgControlRig** (12 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **testSccEchoBrgControl()** (8 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **vector** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_brg_control_logic.cpp`
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
+- **runSeed()** (31 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **Dsp56001::Core::ssiIntRun()** (8 connections) — `src/io/Dsp56001.cpp`
+- **dsp_lockstep_neost.cpp** (8 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
+- **Mem** (7 connections) — `tools/dsp_lockstep/snap.hpp`
+- **Diff** (7 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **Options** (7 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **neostRead()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
+- **neostReadMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
+- **neostWrite()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
+- **neostWriteMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
+- **Dsp56001** (5 connections)
+- **compare()** (4 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **compareMem()** (4 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **neostBootRomPending()** (4 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
+- **.dsp_core_ssi_Receive_SC0()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_Receive_SC1()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_Receive_SC2()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_Receive_SCK()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **alu_defined()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hatariRead()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hatariReadMem()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hatariWrite()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **Snap** (3 connections)
+- **.dsp_core_read_host()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiRxWordStart()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 100](Community_100.md) (13 shared connections)
+- [Community 31](Community_31.md) (7 shared connections)
+- [Community 163](Community_163.md) (6 shared connections)
+- [Community 77](Community_77.md) (4 shared connections)
+- [Community 275](Community_275.md) (4 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 201](Community_201.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_brg_control_logic.cpp`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
+- `tools/dsp_lockstep/snap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 71 (73%)
+- INFERRED: 26 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_register_logic.cpp`
-- **count** (1 connections) — `tests/fdc_register_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_register_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_written_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **count** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_written_track_logic.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_register_logic.cpp`
+- `tests/stx_written_track_logic.cpp`
 
 ## Audit Trail
 

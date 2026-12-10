@@ -1,6 +1,6 @@
 # Community 64
 
-> 95 nodes
+> 96 nodes
 
 ## Key Concepts
 
@@ -14,37 +14,37 @@
 - **.loadBlock()** (10 connections) — `src/io/FalconIde.hpp`
 - **.powerOnUnit()** (10 connections) — `src/io/FalconIde.hpp`
 - **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
-- **.dataLength()** (10 connections) — `src/io/CdRom.hpp`
 - **.mountCdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.writeCycle()** (9 connections) — `src/io/FalconIde.hpp`
 - **.present()** (9 connections) — `src/io/FalconIde.hpp`
 - **FalconIde::readData()** (9 connections) — `src/io/FalconIde.cpp`
 - **.buildIdentify()** (8 connections) — `src/io/FalconIde.hpp`
 - **.setByteOrder()** (8 connections) — `src/io/FalconIde.hpp`
 - **.setResetLine()** (8 connections) — `src/io/FalconIde.hpp`
 - **.startCommand()** (8 connections) — `src/io/FalconIde.hpp`
-- **.writeCycle()** (8 connections) — `src/io/FalconIde.hpp`
+- **.writeData()** (8 connections) — `src/io/FalconIde.hpp`
 - **.readSectors()** (7 connections) — `src/io/Acsi.hpp`
 - **.abort()** (7 connections) — `src/io/FalconIde.hpp`
 - **.currentGeometry()** (7 connections) — `src/io/FalconIde.hpp`
 - **.readCycle()** (7 connections) — `src/io/FalconIde.hpp`
 - **.reschedule()** (7 connections) — `src/io/FalconIde.hpp`
-- **.writeData()** (7 connections) — `src/io/FalconIde.hpp`
-- *... and 70 more nodes in this community*
+- **.selectedIndex()** (7 connections) — `src/io/FalconIde.hpp`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [Community 42](Community_42.md) (18 shared connections)
+- [Community 447](Community_447.md) (12 shared connections)
 - [Community 103](Community_103.md) (10 shared connections)
-- [Community 53](Community_53.md) (10 shared connections)
+- [Community 548](Community_548.md) (10 shared connections)
 - [Community 147](Community_147.md) (9 shared connections)
+- [Community 53](Community_53.md) (9 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
 - [Community 292](Community_292.md) (8 shared connections)
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 91](Community_91.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 653](Community_653.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 723](Community_723.md) (3 shared connections)
+- [Community 104](Community_104.md) (5 shared connections)
+- [Community 217](Community_217.md) (4 shared connections)
+- [Community 701](Community_701.md) (4 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 303](Community_303.md) (4 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 224 (63%)
-- INFERRED: 130 (37%)
+- EXTRACTED: 224 (64%)
+- INFERRED: 127 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

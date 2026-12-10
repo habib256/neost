@@ -1,6 +1,6 @@
 # Community 86
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **.seek()** (3 connections) — `tests/stx_absent_track_logic.cpp`
 - **.seekVerify()** (3 connections) — `tests/stx_absent_track_logic.cpp`
 - **.irq()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_absent_track_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
@@ -32,8 +31,9 @@
 ## Relationships
 
 - [Community 114](Community_114.md) (4 shared connections)
-- [Community 464](Community_464.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
+- [Community 454](Community_454.md) (3 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
@@ -42,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 49 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

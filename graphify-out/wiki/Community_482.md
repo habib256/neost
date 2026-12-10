@@ -1,28 +1,35 @@
 # Community 482
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Phase** (7 connections) — `src/io/FalconIde.hpp`
-- **Busy** (1 connections) — `src/io/FalconIde.hpp`
-- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
-- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
-- **Idle** (1 connections) — `src/io/FalconIde.hpp`
-- **Packet** (1 connections) — `src/io/FalconIde.hpp`
+- **Profile** (18 connections) — `src/libretro/InputMap.cpp`
+- **binds** (1 connections) — `src/libretro/InputMap.cpp`
+- **crcs** (1 connections) — `src/libretro/InputMap.cpp`
+- **device** (1 connections) — `src/libretro/InputMap.cpp`
+- **hasDevice** (1 connections) — `src/libretro/InputMap.cpp`
+- **labels** (1 connections) — `src/libretro/InputMap.cpp`
+- **names** (1 connections) — `src/libretro/InputMap.cpp`
+- **ports** (1 connections) — `src/libretro/InputMap.cpp`
+- **routes** (1 connections) — `src/libretro/InputMap.cpp`
+- **title** (1 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 294](Community_294.md) (4 shared connections)
+- [Community 425](Community_425.md) (2 shared connections)
+- [Community 616](Community_616.md) (1 shared connections)
+- [Community 485](Community_485.md) (1 shared connections)
+- [Community 432](Community_432.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

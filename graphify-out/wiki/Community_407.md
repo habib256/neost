@@ -1,53 +1,34 @@
 # Community 407
 
-> 17 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **bit** (9 connections)
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **FpuEnv.h** (8 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **MFloat80.h** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **FpuFormats.h** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **string** (1 connections)
-- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Inventaire de la chasse aux étalons Atari, 2026-12-10** (11 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
+- **INVENTORY.md** (1 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
+- **1. HWTST de ljbk (Paulo Simoes) — binaires derrière connexion** (1 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
+- **2. Hardscroll 4 px de ljbk — binaires derrière connexion** (1 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
+- **3. NemBench 2.1 — obtenu** (1 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
+- **4. CoreMark 68k de Christian Zietz — obtenu** (1 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
+- **5. Page OSSC des bordures d'overscan — obtenu** (1 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
+- **6. Loi de volume YM de gwEm (Alive 9) — obtenu** (1 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
+- **7. GemBench 6 — obtenu** (1 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
+- **8. Autres tests de Cyprian et tests matériels de Steem SSE** (1 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
+- **Liste de courses pour l'auteur (connecté sur atari-forum)** (1 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
+- **Synthèse** (1 connections) — `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (6 shared connections)
-- [Community 98](Community_98.md) (5 shared connections)
-- [Community 139](Community_139.md) (5 shared connections)
-- [Community 202](Community_202.md) (4 shared connections)
-- [Community 370](Community_370.md) (3 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
+- `docs/archive/recherche-2026-12-10/chasse/INVENTORY.md`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

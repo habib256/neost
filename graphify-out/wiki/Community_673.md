@@ -4,23 +4,26 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **FalconIdePort** (6 connections) — `src/core/Bus.hpp`
+- **.ideRead8()** (2 connections) — `src/core/Bus.hpp`
+- **.ideWrite8()** (2 connections) — `src/core/Bus.hpp`
+- **.~FalconIdePort()** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_large_bounds_logic.cpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,38 +1,39 @@
 # Community 543
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
-- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
-- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
-- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
-- **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
-- **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
-- **NetUSBee — NE2000 + hôte USB ISP1160 sur le port cartouche (`--netusbee`, GUI Network)** (1 connections) — `docs/EXTENSIONS.md`
-- **Oracle : trace de référence et rejeu (`--key-log`, `--key-replay`)** (1 connections) — `docs/EXTENSIONS.md`
-- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
+- **stx_data_crc_write_logic.cpp** (15 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **writeStx()** (5 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **testStxDataCrcWrite()** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **crc16()** (3 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **main()** (2 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **initializer_list** (1 connections)
+- **path** (1 connections)
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/EXTENSIONS.md`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (75%)
-- INFERRED: 4 (25%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,47 +1,56 @@
 # Community 129
 
-> 22 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
+- **LevelTable** (15 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (11 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (10 connections) — `src/core/HeatMapView.hpp`
+- **Column** (9 connections) — `src/core/HeatMapView.hpp`
+- **vector** (9 connections)
+- **Axis** (8 connections) — `src/core/HeatMapView.hpp`
+- **.contains()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
+- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
+- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
+- **s0** (1 connections) — `src/core/HeatMapView.hpp`
+- **s1** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **segs** (1 connections) — `src/core/HeatMapView.hpp`
+- **x** (1 connections) — `src/core/HeatMapView.hpp`
+- **changed** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **heat** (1 connections) — `src/core/HeatMapView.hpp`
+- **layout** (1 connections) — `src/core/HeatMapView.hpp`
+- **levels** (1 connections) — `src/core/HeatMapView.hpp`
+- **map** (1 connections) — `src/core/HeatMapView.hpp`
+- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 114](Community_114.md) (5 shared connections)
-- [Community 653](Community_653.md) (4 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 141](Community_141.md) (12 shared connections)
+- [Community 52](Community_52.md) (6 shared connections)
+- [Community 82](Community_82.md) (6 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 200](Community_200.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 75 (95%)
+- INFERRED: 4 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

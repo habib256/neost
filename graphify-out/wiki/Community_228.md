@@ -1,49 +1,60 @@
 # Community 228
 
-> 11 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
-- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.setOverlayStandalone()** (5 connections) — `src/io/Acsi.hpp`
-- **.setOverlayOrigin()** (4 connections) — `src/io/Ncr5380.hpp`
-- **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
-- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
-- **.setOverlayStandalone()** (3 connections) — `src/io/Ncr5380.hpp`
-- **2026-11-26 — Libretro : le disque dur dans l'état** (3 connections) — `CHANGELOG.md`
-- **.setWriteOverlay()** (2 connections) — `src/io/FalconIde.hpp`
-- **.setAcsiOverlayStandalone()** (2 connections) — `src/io/Fdc.hpp`
-- **string** (2 connections)
+- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
+- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
+- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
+- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
+- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
+- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
+- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
+- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
+- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
+- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
+- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
+- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
+- **Source** (6 connections)
+- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
+- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
+- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::dspSlots()** (5 connections) — `src/core/Crossbar.cpp`
+- **.dspXmitConnected()** (4 connections) — `src/core/Crossbar.hpp`
+- **.dacPush()** (3 connections) — `src/core/Crossbar.hpp`
+- **gcd64()** (3 connections) — `src/core/Crossbar.cpp`
+- **Clock** (3 connections)
+- **.dspSlots()** (2 connections) — `src/core/Crossbar.hpp`
+- **.monitorTrack()** (2 connections) — `src/core/Crossbar.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (5 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 723](Community_723.md) (2 shared connections)
-- [Community 185](Community_185.md) (2 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 128](Community_128.md) (27 shared connections)
+- [Community 133](Community_133.md) (26 shared connections)
+- [Community 275](Community_275.md) (5 shared connections)
+- [Community 445](Community_445.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
+- [Community 630](Community_630.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
+- [Community 628](Community_628.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
-- `tests/tt_scsi_overlay_logic.cpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (41%)
-- INFERRED: 20 (59%)
+- EXTRACTED: 65 (52%)
+- INFERRED: 59 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Bus
 
-> God node · 304 connections · `src/core/Bus.hpp`
+> God node · 307 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
@@ -35,7 +35,7 @@
 - blitterWinStart `EXTRACTED`
 - blitterWinEnd `EXTRACTED`
 - blitterMasterAccess `EXTRACTED`
-- *…and 45 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 48 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .write16() `EXTRACTED`
@@ -55,9 +55,9 @@
 - .ttRtc() `EXTRACTED`
 - .dmaRead8() `EXTRACTED`
 - .peek8() `EXTRACTED`
+- .falconNvram() `EXTRACTED`
 - Bus::peripheralReset() `EXTRACTED`
 - .serialize() `EXTRACTED`
-- .loadTosImage() `EXTRACTED`
 - *…and 166 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
@@ -65,11 +65,11 @@
 - MachineType `EXTRACTED`
 - .serializeState() `INFERRED`
 - testTosImageLoad() `INFERRED`
+- TtRtc `EXTRACTED`
 - .reset() `INFERRED`
 - Fpu `EXTRACTED`
 - StePads `EXTRACTED`
 - .hardReset() `INFERRED`
-- TtRtc `EXTRACTED`
 - .reconfigure() `INFERRED`
 - FalconNvram `EXTRACTED`
 - TtScsi `EXTRACTED`

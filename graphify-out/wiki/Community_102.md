@@ -1,61 +1,68 @@
 # Community 102
 
-> 27 nodes
+> 53 nodes
 
 ## Key Concepts
 
-- **testPacing()** (16 connections) — `tests/selftest_logic.cpp`
-- **AudioPacer** (14 connections) — `src/core/Pacing.hpp`
-- **FramePacer** (10 connections) — `src/core/Pacing.hpp`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **.resync()** (6 connections) — `src/core/Pacing.hpp`
-- **.runDue()** (6 connections) — `src/core/Pacing.hpp`
-- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **.due()** (5 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (4 connections) — `src/core/Pacing.hpp`
-- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.advance()** (3 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- **.volumeSmoothed()** (2 connections) — `src/core/Pacing.hpp`
-- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
-- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
-- **.carry()** (1 connections) — `src/core/Pacing.hpp`
-- **kMaxAdjust** (1 connections) — `src/core/Pacing.hpp`
-- **kServoDivisor** (1 connections) — `src/core/Pacing.hpp`
-- **volSmooth_** (1 connections) — `src/core/Pacing.hpp`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- *... and 2 more nodes in this community*
+- **La carte, point par point** (22 connections) — `docs/LIBRETRO.md`
+- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
+- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
+- **FramingLatch** (14 connections) — `src/core/Framing.hpp`
+- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
+- **Règles de l'adaptateur** (10 connections) — `docs/LIBRETRO.md`
+- **.armAudioClocks()** (9 connections) — `src/core/Machine.hpp`
+- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
+- **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
+- **setSink()** (6 connections) — `src/util/Log.cpp`
+- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
+- **Change** (4 connections) — `src/core/Pacing.hpp`
+- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Principe** (4 connections) — `docs/LIBRETRO.md`
+- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
+- **.freezeHostClocks()** (3 connections) — `src/core/Machine.hpp`
+- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
+- **.same()** (3 connections) — `src/core/Pacing.hpp`
+- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **.reset()** (2 connections) — `src/core/Framing.hpp`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (7 shared connections)
-- [Community 118](Community_118.md) (4 shared connections)
-- [Community 181](Community_181.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 281](Community_281.md) (2 shared connections)
-- [Community 158](Community_158.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 723](Community_723.md) (12 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 85](Community_85.md) (8 shared connections)
+- [Community 123](Community_123.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 405](Community_405.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 173](Community_173.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `docs/LIBRETRO.md`
+- `src/core/Framing.hpp`
+- `src/core/Machine.hpp`
 - `src/core/Pacing.hpp`
-- `tests/selftest_logic.cpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/Log.cpp`
+- `src/util/Log.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (60%)
-- INFERRED: 30 (40%)
+- EXTRACTED: 81 (52%)
+- INFERRED: 74 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

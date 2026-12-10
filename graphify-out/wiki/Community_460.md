@@ -1,78 +1,78 @@
 # Community 460
 
-> 183 nodes
+> 123 nodes
 
 ## Key Concepts
 
-- **cstdio** (284 connections)
-- **vector** (241 connections)
-- **algorithm** (143 connections)
-- **Mfp.hpp** (107 connections) — `src/io/Mfp.hpp`
-- **Bus.hpp** (105 connections) — `src/core/Bus.hpp`
-- **Pacing.hpp** (64 connections) — `src/core/Pacing.hpp`
-- **Scheduler.hpp** (59 connections) — `src/core/Scheduler.hpp`
-- **StateArchive.hpp** (55 connections) — `src/core/StateArchive.hpp`
-- **Scc.hpp** (50 connections) — `src/io/Scc.hpp`
-- **Fdc.hpp** (49 connections) — `src/io/Fdc.hpp`
-- **YM2149.hpp** (47 connections) — `src/core/YM2149.hpp`
-- **Cpu68k.hpp** (36 connections) — `src/core/Cpu68k.hpp`
-- **functional** (35 connections)
-- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
-- **Ikbd.hpp** (31 connections) — `src/io/Ikbd.hpp`
-- **utility** (28 connections)
-- **DmaSound.hpp** (22 connections) — `src/core/DmaSound.hpp`
-- **MidiAcia.hpp** (21 connections) — `src/io/MidiAcia.hpp`
-- **Rtc.hpp** (19 connections) — `src/io/Rtc.hpp`
-- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
-- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **Acsi.hpp** (17 connections) — `src/io/Acsi.hpp`
-- **fdc_timing_logic.cpp** (17 connections) — `tests/fdc_timing_logic.cpp`
-- **Blitter.hpp** (17 connections) — `src/core/Blitter.hpp`
-- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
-- *... and 158 more nodes in this community*
+- **cstdint** (170 connections)
+- **StateArchive.hpp** (63 connections) — `src/core/StateArchive.hpp`
+- **Fdc.hpp** (50 connections) — `src/io/Fdc.hpp`
+- **functional** (45 connections)
+- **YM2149.hpp** (41 connections) — `src/core/YM2149.hpp`
+- **array** (39 connections)
+- **cstddef** (37 connections)
+- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
+- **Ikbd.hpp** (19 connections) — `src/io/Ikbd.hpp`
+- **YM2149.hpp** (19 connections) — `src/core/YM2149.hpp`
+- **Osk.hpp** (18 connections) — `src/libretro/Osk.hpp`
+- **InputMap.hpp** (17 connections) — `src/libretro/InputMap.hpp`
+- **Rewind.hpp** (16 connections) — `src/core/Rewind.hpp`
+- **Mfp.hpp** (16 connections) — `src/io/Mfp.hpp`
+- **HayesModem.hpp** (16 connections) — `src/net/HayesModem.hpp`
+- **Rtc.hpp** (15 connections) — `src/io/Rtc.hpp`
+- **acsi_write_destination_logic.cpp** (15 connections) — `tests/acsi_write_destination_logic.cpp`
+- **MidiAcia.hpp** (15 connections) — `src/io/MidiAcia.hpp`
+- **StxImage.hpp** (15 connections) — `src/io/StxImage.hpp`
+- **fdc_acsi_logic.cpp** (14 connections) — `tests/fdc_acsi_logic.cpp`
+- **acsi_transfer_logic.cpp** (14 connections) — `tests/acsi_transfer_logic.cpp`
+- **Crossbar.hpp** (14 connections) — `src/core/Crossbar.hpp`
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **fdc_media_change_logic.cpp** (13 connections) — `tests/fdc_media_change_logic.cpp`
+- **Rtc.hpp** (12 connections) — `src/io/Rtc.hpp`
+- *... and 98 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (206 shared connections)
-- [Community 701](Community_701.md) (128 shared connections)
-- [Community 18](Community_18.md) (81 shared connections)
-- [Community 100](Community_100.md) (71 shared connections)
-- [Community 653](Community_653.md) (52 shared connections)
-- [Community 14](Community_14.md) (35 shared connections)
-- [Community 118](Community_118.md) (31 shared connections)
-- [Community 51](Community_51.md) (24 shared connections)
-- [Community 37](Community_37.md) (20 shared connections)
-- [Community 13](Community_13.md) (18 shared connections)
-- [Community 464](Community_464.md) (18 shared connections)
-- [Community 504](Community_504.md) (17 shared connections)
+- [Community 245](Community_245.md) (124 shared connections)
+- [Community 550](Community_550.md) (105 shared connections)
+- [Community 100](Community_100.md) (67 shared connections)
+- [Community 701](Community_701.md) (56 shared connections)
+- [Community 18](Community_18.md) (31 shared connections)
+- [Community 51](Community_51.md) (23 shared connections)
+- [Community 14](Community_14.md) (14 shared connections)
+- [Community 58](Community_58.md) (11 shared connections)
+- [Community 12](Community_12.md) (11 shared connections)
+- [Community 442](Community_442.md) (9 shared connections)
+- [Community 723](Community_723.md) (7 shared connections)
+- [Community 608](Community_608.md) (6 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraDebugger.h`
-- `src/core/AudioMix.cpp`
-- `src/core/Blitter.cpp`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/BitmapView.hpp`
 - `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Pacing.hpp`
+- `src/core/CartDevice.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/DebugReport.hpp`
+- `src/core/EmuFiber.hpp`
+- `src/core/MmuGlue.hpp`
 - `src/core/PsgAdcTap.hpp`
-- `src/core/Scheduler.hpp`
+- `src/core/Rewind.hpp`
 - `src/core/StateArchive.hpp`
+- `src/core/Tracer.hpp`
+- `src/core/Videl.hpp`
+- `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/FloppyCatalog.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.hpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/EscpModels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1883 (99%)
-- INFERRED: 10 (1%)
+- EXTRACTED: 944 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

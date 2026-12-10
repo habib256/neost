@@ -1,63 +1,47 @@
 # Community 424
 
-> 41 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **.read8()** (43 connections) — `src/io/Scc.hpp`
-- **ErrorIrqRig** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **testSccRxErrorIrq()** (12 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
-- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **testSccSync()** (6 connections) — `tests/scc_sync_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.vector()** (4 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **scc_sync_logic.cpp** (4 connections) — `tests/scc_sync_logic.cpp`
-- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
-- **.overflow()** (3 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.ErrorIrqRig()** (2 connections) — `tests/scc_rx_error_irq_logic.cpp`
-- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
-- *... and 16 more nodes in this community*
+- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
+- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::startAutoSend()** (5 connections) — `src/io/Ikbd.cpp`
+- **.outputBlocked()** (4 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sciFramingError()** (4 connections) — `src/io/Ikbd.cpp`
+- **.startAutoSend()** (3 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::lineFree()** (3 connections) — `src/io/Ikbd.cpp`
+- **.onResetResponse()** (2 connections) — `src/io/Ikbd.hpp`
+- **.onRxDeliver()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 504](Community_504.md) (18 shared connections)
-- [Community 460](Community_460.md) (9 shared connections)
-- [Community 402](Community_402.md) (8 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 226](Community_226.md) (3 shared connections)
-- [Community 118](Community_118.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 299](Community_299.md) (2 shared connections)
-- [Community 389](Community_389.md) (2 shared connections)
-- [Community 562](Community_562.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 301](Community_301.md) (2 shared connections)
+- [Community 159](Community_159.md) (19 shared connections)
+- [Community 7](Community_7.md) (15 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 383](Community_383.md) (4 shared connections)
+- [Community 653](Community_653.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 560](Community_560.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `tests/scc_ack_priority_logic.cpp`
-- `tests/scc_echo_brg_config_logic.cpp`
-- `tests/scc_rx_error_irq_logic.cpp`
-- `tests/scc_sync_logic.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (55%)
-- INFERRED: 57 (45%)
+- EXTRACTED: 50 (66%)
+- INFERRED: 26 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

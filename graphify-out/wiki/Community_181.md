@@ -1,53 +1,56 @@
 # Community 181
 
-> 14 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **Machine::onHbl()** (21 connections) — `src/core/Machine.cpp`
-- **Modèle d'horloge (`Machine::runFrame`)** (18 connections) — `DEV.md`
-- **.scheduleFrameEvents()** (15 connections) — `src/core/Machine.hpp`
-- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
-- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
-- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
-- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
-- **.onVbl()** (6 connections) — `src/io/Fdc.hpp`
-- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
-- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
-- **.advance()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.rtcSecondCycles_()** (3 connections) — `src/core/Machine.hpp`
-- **.next()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.lastRunFrames()** (2 connections) — `src/core/Machine.hpp`
+- **.dacTable()** (10 connections) — `src/core/YM2149.hpp`
+- **Six relevés du fer attendent encore NeoST** (10 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Sources de test relevées sur le fer** (10 connections) — `docs/HARDWARE_SOURCES.md`
+- **1. YM2149 : tables de volume mesurées, enregistrements, licences** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/HARDWARE_SOURCES.md`
+- **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/HARDWARE_SOURCES.md`
+- **Relevés recueillis dans les fils (2026-12-10)** (3 connections) — `docs/HARDWARE_SOURCES.md`
+- **Cited Findings** (2 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Prochaines étapes pour NeoST, par priorité** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Tableau de décision des candidats nouveaux** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **Tableau de décision des candidats nouveaux** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **rapport.md** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Ce qui manque presque partout : le binaire, la licence ou le fer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Conclusion** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le CPU nu plafonne au grade D** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (14 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
-- [Community 447](Community_447.md) (6 shared connections)
-- [Community 243](Community_243.md) (6 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 653](Community_653.md) (5 shared connections)
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 627](Community_627.md) (2 shared connections)
+- [Community 151](Community_151.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Rtc.hpp`
-- `tests/fdc_media_change_logic.cpp`
+- `docs/HARDWARE_SOURCES.md`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `docs/archive/recherche-2026-12-10/rapport.md`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (30%)
-- INFERRED: 74 (70%)
+- EXTRACTED: 40 (82%)
+- INFERRED: 9 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

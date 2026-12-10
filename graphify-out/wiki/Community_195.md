@@ -1,61 +1,54 @@
 # Community 195
 
-> 33 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **.write8()** (11 connections) — `src/io/Rtc.hpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
-- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
-- **function** (2 connections)
-- *... and 8 more nodes in this community*
+- **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
+- **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
+- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
+- **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
+- **download()** (9 connections) — `tools/fetch_disk.py`
+- **main()** (6 connections) — `tools/fetch_disk.py`
+- **adopt_download()** (6 connections) — `tools/fetch_etalons.py`
+- **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
+- **candidate_links()** (5 connections) — `tools/fetch_disk.py`
+- **find_download_links()** (5 connections) — `tools/fetch_disk.py`
+- **download_zip_member()** (5 connections) — `tools/fetch_etalons.py`
+- **fetch_entry()** (5 connections) — `tools/fetch_etalons.py`
+- **images_in()** (5 connections) — `tools/fetch_etalons.py`
+- **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
+- **.test_only_a_new_file_is_adopted()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_oversized_member_is_not_extracted()** (3 connections) — `tools/check_fetch_disk.py`
+- **image_name()** (3 connections) — `tools/fetch_disk.py`
+- **is_http()** (3 connections) — `tools/fetch_disk.py`
+- **write_new()** (3 connections) — `tools/fetch_disk.py`
+- **main()** (3 connections) — `tools/fetch_etalons.py`
+- **Path** (3 connections)
+- **urllib_request** (3 connections)
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 613](Community_613.md) (19 shared connections)
-- [Community 460](Community_460.md) (11 shared connections)
-- [Community 18](Community_18.md) (9 shared connections)
-- [Community 118](Community_118.md) (6 shared connections)
-- [Community 181](Community_181.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 445](Community_445.md) (3 shared connections)
+- [Community 20](Community_20.md) (18 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 381](Community_381.md) (2 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/Rtc.hpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
+- `tools/check_fetch_disk.py`
+- `tools/fetch_disk.py`
+- `tools/fetch_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (56%)
-- INFERRED: 47 (44%)
+- EXTRACTED: 97 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,57 @@
 # Community 164
 
-> 19 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (11 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
-- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
-- **CellSpan** (4 connections) — `src/core/HeatMapView.hpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **end** (1 connections) — `src/core/HeatMapView.hpp`
-- **first** (1 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
+- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
+- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
+- **.export()** (13 connections) — `tools/check_atari_legend.py`
+- **main()** (9 connections) — `tools/import_atari_legend.py`
+- **gzip** (8 connections)
+- **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
+- **main()** (7 connections) — `tools/import_demozoo.py`
+- **csv** (7 connections)
+- **read_export()** (6 connections) — `tools/import_atari_legend.py`
+- **recognise()** (5 connections) — `tools/import_atari_legend.py`
+- **read_export()** (5 connections) — `tools/import_demozoo.py`
+- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
+- **game_label()** (4 connections) — `tools/import_atari_legend.py`
+- **label()** (4 connections) — `tools/import_atari_legend.py`
+- **decode()** (4 connections) — `tools/import_demozoo.py`
+- **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_sql_whitespace_escapes()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_unterminated_final_insert()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_uppercase_dump_format()** (3 connections) — `tools/check_atari_legend.py`
+- **read_values()** (3 connections) — `tools/import_atari_legend.py`
+- **sql_tokens()** (3 connections) — `tools/import_atari_legend.py`
+- **.test_indented_tuple()** (2 connections) — `tools/check_atari_legend.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (4 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 82](Community_82.md) (3 shared connections)
+- [Community 20](Community_20.md) (14 shared connections)
+- [Community 381](Community_381.md) (6 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 140](Community_140.md) (2 shared connections)
+- [Community 314](Community_314.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `tools/check_atari_legend.py`
+- `tools/check_demozoo.py`
+- `tools/import_atari_legend.py`
+- `tools/import_demozoo.py`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 101 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

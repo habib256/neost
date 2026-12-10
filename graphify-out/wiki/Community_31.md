@@ -1,10 +1,10 @@
 # Community 31
 
-> 424 nodes
+> 426 nodes
 
 ## Key Concepts
 
-- **Dsp56001::Core** (863 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core** (867 connections) — `src/io/Dsp56001Core.hpp`
 - **Dsp56001::Core::opcode8h_0()** (12 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_pm_2()** (5 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_pm_4()** (4 connections) — `src/io/Dsp56001Ops.cpp`
@@ -29,18 +29,18 @@
 - **.sciRun()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **.ssiIntRun()** (2 connections) — `src/io/Dsp56001Core.hpp`
 - **Dsp56001::Core::dsp_add56()** (2 connections) — `src/io/Dsp56001Ops.cpp`
-- *... and 399 more nodes in this community*
+- *... and 401 more nodes in this community*
 
 ## Relationships
 
 - [Community 33](Community_33.md) (214 shared connections)
 - [Community 119](Community_119.md) (90 shared connections)
-- [Community 77](Community_77.md) (77 shared connections)
-- [Community 19](Community_19.md) (58 shared connections)
+- [Community 77](Community_77.md) (79 shared connections)
+- [Community 9](Community_9.md) (58 shared connections)
 - [Community 386](Community_386.md) (28 shared connections)
-- [Community 138](Community_138.md) (17 shared connections)
-- [Community 289](Community_289.md) (7 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 364](Community_364.md) (17 shared connections)
+- [Community 389](Community_389.md) (7 shared connections)
+- [Community 701](Community_701.md) (1 shared connections)
 - [Community 393](Community_393.md) (1 shared connections)
 - [Community 310](Community_310.md) (1 shared connections)
 - [Community 421](Community_421.md) (1 shared connections)
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 936 (100%)
+- EXTRACTED: 940 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

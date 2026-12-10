@@ -1,37 +1,42 @@
 # Community 452
 
-> 6 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
-- **USART MFP — réception (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
-- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.onSerialTxEvent()** (2 connections) — `src/io/Mfp.hpp`
-- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
-- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
+- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
+- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
+- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
+- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
+- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **OptionGetter** (1 connections)
+- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 368](Community_368.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 329](Community_329.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 638](Community_638.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/GemdosHd.hpp`
-- `src/io/Mfp.hpp`
+- `src/libretro/PlayerOptions.cpp`
+- `src/libretro/PlayerOptions.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (50%)
-- INFERRED: 7 (50%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

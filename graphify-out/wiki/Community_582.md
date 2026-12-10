@@ -1,15 +1,19 @@
 # Community 582
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_core_options_intl** (3 connections) — `src/libretro/libretro.h`
-- **local** (1 connections) — `src/libretro/libretro.h`
-- **us** (1 connections) — `src/libretro/libretro.h`
+- **retro_game_geometry** (7 connections) — `src/libretro/libretro.h`
+- **aspect_ratio** (1 connections) — `src/libretro/libretro.h`
+- **base_height** (1 connections) — `src/libretro/libretro.h`
+- **base_width** (1 connections) — `src/libretro/libretro.h`
+- **max_height** (1 connections) — `src/libretro/libretro.h`
+- **max_width** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
+- [Community 123](Community_123.md) (1 shared connections)
 - [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
@@ -18,7 +22,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

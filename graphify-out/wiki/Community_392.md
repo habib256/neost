@@ -1,15 +1,14 @@
 # Community 392
 
-> 32 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **Dev** (25 connections) — `src/io/Acsi.hpp`
-- **DiskBase** (5 connections) — `src/io/Acsi.hpp`
+- **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **Performance** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **.rememberBases()** (4 connections) — `src/io/Acsi.hpp`
-- **vector** (4 connections)
-- **BasePtr** (4 connections)
+- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **Overlay** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **string** (2 connections)
 - **map** (1 connections)
@@ -29,14 +28,15 @@
 - **readOnly** (1 connections) — `src/io/Acsi.hpp`
 - **scsiVersion** (1 connections) — `src/io/Acsi.hpp`
 - **setLastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
-- *... and 7 more nodes in this community*
+- **standalone** (1 connections) — `src/io/Acsi.hpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (8 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 103](Community_103.md) (4 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 723](Community_723.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 447](Community_447.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 42 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 55 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ImDrawList** (3 connections)
-- **ImDrawCmd** (2 connections)
+- **retro_vr_eye_state** (4 connections) — `src/libretro/libretro.h`
+- **fov_tan** (1 connections) — `src/libretro/libretro.h`
+- **orientation** (1 connections) — `src/libretro/libretro.h`
+- **position** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapCanvas.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

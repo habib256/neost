@@ -1,50 +1,53 @@
 # Community 74
 
-> 14 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **.wakestate()** (15 connections) — `src/core/Shifter.hpp`
-- **liveFrameClock_** (9 connections) — `src/core/Shifter.hpp`
-- **.recordColorWrite()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::fetchWindowFrom()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::recordSyncWrite()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.realLinePos()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::outsideHorizontalDe()** (5 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::writeShifterRes()** (5 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::datedResWriteCycle()** (4 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::syncCpuBus()** (4 connections) — `src/core/Shifter.cpp`
-- **.datedResWriteCycle()** (3 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueLineBytes()** (3 connections) — `src/core/VideoGlue.cpp`
-- **.setStopInc()** (2 connections) — `src/core/Shifter.hpp`
-- **P3 — Précision « démos extrêmes »** (2 connections) — `docs/CYCLE_ACCURACY.md`
+- **Scu** (17 connections) — `src/io/Scu.hpp`
+- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
+- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
+- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
+- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
+- **.read8()** (3 connections) — `src/io/Scu.hpp`
+- **.write8()** (2 connections) — `src/io/Scu.hpp`
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **gpr1** (1 connections) — `src/io/Scu.hpp`
+- **gpr2** (1 connections) — `src/io/Scu.hpp`
+- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
+- **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (12 shared connections)
-- [Community 100](Community_100.md) (8 shared connections)
-- [Community 243](Community_243.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 371](Community_371.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 88](Community_88.md) (2 shared connections)
-- [Community 181](Community_181.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (59%)
-- INFERRED: 24 (41%)
+- EXTRACTED: 24 (62%)
+- INFERRED: 15 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

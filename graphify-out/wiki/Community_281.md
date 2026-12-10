@@ -1,68 +1,47 @@
 # Community 281
 
-> 45 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **La carte, point par point** (22 connections) — `docs/LIBRETRO.md`
-- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **FramingLatch** (14 connections) — `src/core/Framing.hpp`
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
-- **Règles de l'adaptateur** (10 connections) — `docs/LIBRETRO.md`
-- **.armAudioClocks()** (9 connections) — `src/core/Machine.hpp`
-- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
-- **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
-- **Av** (6 connections) — `src/core/Pacing.hpp`
-- **.loadCart()** (6 connections) — `src/core/Bus.hpp`
-- **setSink()** (6 connections) — `src/util/Log.cpp`
-- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
-- **Change** (4 connections) — `src/core/Pacing.hpp`
-- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
-- **.freezeHostClocks()** (3 connections) — `src/core/Machine.hpp`
-- **.fps()** (3 connections) — `src/core/Pacing.hpp`
-- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
-- **.same()** (3 connections) — `src/core/Pacing.hpp`
-- **err()** (3 connections) — `src/util/Log.cpp`
-- **verr()** (3 connections) — `src/util/Log.cpp`
-- **.readAnalog()** (2 connections) — `src/io/StePads.hpp`
-- **.reset()** (2 connections) — `src/core/Framing.hpp`
-- **.announced()** (2 connections) — `src/core/Pacing.hpp`
-- **Sink** (2 connections) — `src/util/Log.hpp`
-- **Positionnement : un cœur ST qui n'est pas Hatari** (2 connections) — `docs/LIBRETRO.md`
-- *... and 20 more nodes in this community*
+- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 447](Community_447.md) (5 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 625](Community_625.md) (4 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 123](Community_123.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 158](Community_158.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
+- [Community 114](Community_114.md) (4 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `docs/LIBRETRO.md`
-- `src/core/Bus.hpp`
-- `src/core/Framing.hpp`
-- `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
-- `src/io/StePads.hpp`
-- `src/util/Log.cpp`
-- `src/util/Log.hpp`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (50%)
-- INFERRED: 61 (50%)
+- EXTRACTED: 31 (84%)
+- INFERRED: 6 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

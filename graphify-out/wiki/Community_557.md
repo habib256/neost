@@ -1,26 +1,35 @@
 # Community 557
 
-> 4 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **KioskKey** (4 connections) — `src/gui/KioskMenu.hpp`
-- **kind** (1 connections) — `src/gui/KioskMenu.hpp`
-- **label** (1 connections) — `src/gui/KioskMenu.hpp`
-- **scancode** (1 connections) — `src/gui/KioskMenu.hpp`
+- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
+- **.rr()** (4 connections) — `tests/scc_serial_logic.cpp`
+- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
+- **.arm()** (3 connections) — `tests/scc_serial_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **output** (1 connections) — `tests/scc_serial_logic.cpp`
+- **scc** (1 connections) — `tests/scc_serial_logic.cpp`
+- **sched** (1 connections) — `tests/scc_serial_logic.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 402](Community_402.md) (3 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/KioskMenu.hpp`
+- `tests/scc_serial_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

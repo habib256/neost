@@ -1,26 +1,26 @@
 # Community 702
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
+- **.Fresh()** (2 connections) — `tests/dsp56001_logic.cpp`
+- **d** (1 connections) — `tests/dsp56001_logic.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_keycode_logic.cpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

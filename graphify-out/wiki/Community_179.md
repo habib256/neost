@@ -1,70 +1,55 @@
 # Community 179
 
-> 42 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **.reset()** (57 connections) — `src/core/Machine.hpp`
-- **.hardReset()** (56 connections) — `src/core/Machine.hpp`
-- **bus030_logic.cpp** (13 connections) — `tests/bus030_logic.cpp`
-- **stepTimes()** (11 connections) — `tests/bus030_logic.cpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
-- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
-- **testBus030Cycles()** (10 connections) — `tests/bus030_logic.cpp`
-- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
-- **romWith()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconFieaCache()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconFullFormatCache()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalconOperands()** (9 connections) — `tests/bus030_logic.cpp`
-- **testFalcon()** (8 connections) — `tests/bus030_logic.cpp`
-- **testFalconCacheCase()** (8 connections) — `tests/bus030_logic.cpp`
-- **testTt()** (8 connections) — `tests/bus030_logic.cpp`
-- **expect()** (7 connections) — `tests/bus030_logic.cpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.wrMsteCtl()** (5 connections) — `src/core/Bus.hpp`
-- **.megaSteReset()** (5 connections) — `src/core/Bus.hpp`
-- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.megaSteCacheFlush()** (4 connections) — `src/core/Bus.hpp`
-- *... and 17 more nodes in this community*
+- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
+- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
+- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
+- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
+- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
+- **string** (3 connections)
+- **vector** (3 connections)
+- **vector** (3 connections)
+- **string** (2 connections)
+- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
+- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
+- **src** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 230](Community_230.md) (18 shared connections)
-- [Community 10](Community_10.md) (17 shared connections)
-- [Community 14](Community_14.md) (15 shared connections)
-- [Community 27](Community_27.md) (10 shared connections)
-- [Community 653](Community_653.md) (8 shared connections)
-- [Community 447](Community_447.md) (7 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 402](Community_402.md) (5 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 163](Community_163.md) (5 shared connections)
-- [Community 167](Community_167.md) (3 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
+- [Community 220](Community_220.md) (7 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Blitter.cpp`
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.hpp`
-- `src/io/Scc.hpp`
-- `src/io/Scu.hpp`
-- `tests/bus030_logic.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (36%)
-- INFERRED: 158 (64%)
+- EXTRACTED: 62 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 155
 
-> 48 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -9,56 +9,54 @@
 - **testScan()** (21 connections) — `tests/videl_logic.cpp`
 - **testBorders()** (19 connections) — `tests/videl_logic.cpp`
 - **program()** (18 connections) — `tests/videl_logic.cpp`
-- **.serializeVidelFrame()** (16 connections) — `src/core/Shifter.hpp`
+- **.beginFrame()** (15 connections) — `src/core/Videl.hpp`
 - **testGeometry()** (15 connections) — `tests/videl_logic.cpp`
-- **.beginFrame()** (14 connections) — `src/core/Videl.hpp`
 - **.renderLine()** (14 connections) — `src/core/Videl.hpp`
+- **.frameLayout()** (14 connections) — `src/core/Videl.hpp`
 - **testCounter()** (14 connections) — `tests/videl_logic.cpp`
 - **testRender()** (14 connections) — `tests/videl_logic.cpp`
 - **testSerialize()** (14 connections) — `tests/videl_logic.cpp`
-- **.frameLayout()** (13 connections) — `src/core/Videl.hpp`
 - **.picture()** (12 connections) — `src/core/Videl.hpp`
-- **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
 - **.pictureWidth()** (11 connections) — `src/core/Videl.hpp`
 - **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
 - **testVidel()** (11 connections) — `tests/videl_logic.cpp`
 - **.read8()** (10 connections) — `src/core/Videl.hpp`
 - **.serialize()** (10 connections) — `src/core/Videl.hpp`
+- **.frameTiming()** (10 connections) — `src/core/Videl.hpp`
 - **check()** (10 connections) — `tests/videl_logic.cpp`
 - **checkMode()** (10 connections) — `tests/videl_logic.cpp`
 - **w16()** (10 connections) — `tests/videl_logic.cpp`
-- **.frameTiming()** (9 connections) — `src/core/Videl.hpp`
-- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 23 more nodes in this community*
+- **w8()** (9 connections) — `tests/videl_logic.cpp`
+- **.setMonitor()** (8 connections) — `src/core/Videl.hpp`
+- **Shifter::beginVidelFrame()** (7 connections) — `src/core/Shifter.cpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (32 shared connections)
-- [Community 183](Community_183.md) (15 shared connections)
-- [Community 292](Community_292.md) (9 shared connections)
+- [Community 162](Community_162.md) (29 shared connections)
+- [Community 183](Community_183.md) (18 shared connections)
+- [Community 583](Community_583.md) (9 shared connections)
 - [Community 18](Community_18.md) (7 shared connections)
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 242](Community_242.md) (3 shared connections)
+- [Community 100](Community_100.md) (4 shared connections)
 - [Community 357](Community_357.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
 - [Community 597](Community_597.md) (3 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
+- [Community 316](Community_316.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
 - `src/core/Videl.hpp`
-- `src/libretro/neost_libretro.cpp`
 - `tests/videl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 145 (52%)
-- INFERRED: 136 (48%)
+- EXTRACTED: 133 (54%)
+- INFERRED: 115 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

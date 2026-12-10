@@ -1,11 +1,11 @@
 # Community 298
 
-> 37 nodes
+> 36 nodes
 
 ## Key Concepts
 
 - **crossbar_logic.cpp** (41 connections) — `tests/crossbar_logic.cpp`
-- **.runUntil()** (24 connections) — `src/io/Dsp56001.hpp`
+- **.runUntil()** (27 connections) — `src/io/Dsp56001.hpp`
 - **.poke()** (21 connections) — `src/io/Dsp56001.hpp`
 - **testCrossbar()** (21 connections) — `tests/crossbar_logic.cpp`
 - **check()** (20 connections) — `tests/crossbar_logic.cpp`
@@ -14,6 +14,7 @@
 - **testDspHandshakeFirstWord()** (12 connections) — `tests/crossbar_logic.cpp`
 - **testSsiTightSlot()** (12 connections) — `tests/crossbar_logic.cpp`
 - **testDspHandshakeHeld()** (11 connections) — `tests/crossbar_logic.cpp`
+- **testAdcPsgRecord()** (10 connections) — `tests/crossbar_logic.cpp`
 - **testDspHandshakeLazy()** (10 connections) — `tests/crossbar_logic.cpp`
 - **testSsiEightSlots()** (10 connections) — `tests/crossbar_logic.cpp`
 - **jmp()** (9 connections) — `tests/crossbar_logic.cpp`
@@ -27,24 +28,23 @@
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
 - **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
-- **Fresh** (4 connections) — `tests/dsp56001_logic.cpp`
 - **checkNear()** (4 connections) — `tests/crossbar_logic.cpp`
-- *... and 12 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (37 shared connections)
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
+- [Community 163](Community_163.md) (19 shared connections)
+- [Community 275](Community_275.md) (14 shared connections)
+- [Community 32](Community_32.md) (9 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
 - [Community 100](Community_100.md) (5 shared connections)
 - [Community 77](Community_77.md) (4 shared connections)
 - [Community 18](Community_18.md) (4 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 158](Community_158.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 289](Community_289.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 128](Community_128.md) (3 shared connections)
+- [Community 701](Community_701.md) (3 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,13 +52,12 @@
 - `docs/FALCON_BRINGUP.md`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
-- `tests/dsp56001_logic.cpp`
 - `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 129 (61%)
-- INFERRED: 84 (39%)
+- EXTRACTED: 127 (57%)
+- INFERRED: 94 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

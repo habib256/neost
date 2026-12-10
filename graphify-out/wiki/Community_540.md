@@ -1,26 +1,30 @@
 # Community 540
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_vfs_authorized_location** (4 connections) — `src/libretro/libretro.h`
-- **flags** (1 connections) — `src/libretro/libretro.h`
-- **label** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
+- **`linux/` — Linux/m68k sur Falcon030, Falcon à 68040 et TT030** (7 connections) — `linux/README.md`
+- **Réseau et SSH (`--net`)** (2 connections) — `linux/README.md`
+- **Ce que ce chantier a établi** (1 connections) — `linux/README.md`
+- **Contenu de `hd/`** (1 connections) — `linux/README.md`
+- **Les machines** (1 connections) — `linux/README.md`
+- **Licences et sources** (1 connections) — `linux/README.md`
+- **Reconstruire** (1 connections) — `linux/README.md`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `linux/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (88%)
+- INFERRED: 1 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,42 +1,36 @@
 # Community 471
 
-> 12 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
-- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **OptionGetter** (1 connections)
-- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
+- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
+- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
+- **StateArchive** (1 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 368](Community_368.md) (2 shared connections)
-- [Community 329](Community_329.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 625](Community_625.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 638](Community_638.md) (1 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
+- `src/core/StateArchive.hpp`
+- `src/io/Fpu.hpp`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 5 (38%)
+- INFERRED: 8 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

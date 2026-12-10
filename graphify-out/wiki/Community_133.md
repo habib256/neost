@@ -1,15 +1,16 @@
 # Community 133
 
-> 79 nodes
+> 82 nodes
 
 ## Key Concepts
 
-- **Crossbar** (178 connections) — `src/core/Crossbar.hpp`
+- **Crossbar** (180 connections) — `src/core/Crossbar.hpp`
 - **crossbarView()** (13 connections) — `src/core/DebugReport.cpp`
+- **.nextEvent()** (4 connections) — `src/core/Crossbar.hpp`
 - **Crossbar::notifyNext()** (4 connections) — `src/core/Crossbar.cpp`
 - **Crossbar::Crossbar()** (3 connections) — `src/core/Crossbar.cpp`
 - **.recording()** (3 connections) — `src/core/Crossbar.hpp`
-- **.nextEvent()** (2 connections) — `src/core/Crossbar.hpp`
+- **Interpréteur du DSP et compilation guidée par profil (2026-12-10)** (3 connections) — `docs/PERFORMANCE.md`
 - **.pendingDac()** (2 connections) — `src/core/Crossbar.hpp`
 - **.reset()** (2 connections) — `src/core/Crossbar.hpp`
 - **.clocking()** (2 connections) — `src/core/Crossbar.hpp`
@@ -28,34 +29,34 @@
 - **.operator=()** (1 connections) — `src/core/Crossbar.hpp`
 - **.soundint()** (1 connections) — `src/core/Crossbar.hpp`
 - **.steCompat()** (1 connections) — `src/core/Crossbar.hpp`
-- **.~Crossbar()** (1 connections) — `src/core/Crossbar.hpp`
-- *... and 54 more nodes in this community*
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (35 shared connections)
-- [Community 101](Community_101.md) (35 shared connections)
-- [Community 170](Community_170.md) (9 shared connections)
+- [Community 128](Community_128.md) (38 shared connections)
+- [Community 228](Community_228.md) (26 shared connections)
+- [Community 445](Community_445.md) (9 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 448](Community_448.md) (5 shared connections)
 - [Community 292](Community_292.md) (5 shared connections)
-- [Community 91](Community_91.md) (4 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
 - [Community 617](Community_617.md) (3 shared connections)
-- [Community 179](Community_179.md) (3 shared connections)
+- [Community 167](Community_167.md) (3 shared connections)
 - [Community 630](Community_630.md) (2 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
-- [Community 447](Community_447.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 
 ## Source Files
 
+- `docs/PERFORMANCE.md`
 - `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DebugReport.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 181 (90%)
-- INFERRED: 21 (10%)
+- EXTRACTED: 184 (88%)
+- INFERRED: 24 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

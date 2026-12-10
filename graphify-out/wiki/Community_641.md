@@ -1,0 +1,34 @@
+# Community 641
+
+> 8 nodes
+
+## Key Concepts
+
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
+
+## Relationships
+
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+
+## Source Files
+
+- `tests/rtc_long_elapsed_logic.cpp`
+
+## Audit Trail
+
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
+- AMBIGUOUS: 0 (0%)
+
+---
+
+*Part of the graphify knowledge wiki. See [index](index.md) to navigate.*

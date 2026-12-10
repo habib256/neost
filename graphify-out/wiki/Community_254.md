@@ -1,10 +1,10 @@
 # Community 254
 
-> 32 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **Logiciels étalons — cas limites d'émulation** (18 connections) — `docs/TEST_SOFTWARE.md`
+- **Logiciels étalons — cas limites d'émulation** (19 connections) — `docs/TEST_SOFTWARE.md`
 - **Suite headless NeoST (`tools/run_etalons.py`)** (7 connections) — `docs/TEST_SOFTWARE.md`
 - **⚠ Configuration : PAL/NTSC et couverture de la suite** (4 connections) — `docs/TEST_SOFTWARE.md`
 - **1. Shifter / synchro CPU-vidéo** (3 connections) — `docs/TEST_SOFTWARE.md`
@@ -29,12 +29,12 @@
 - **Par l'EtherNEC et le NAT (chemin livré)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Par le modem Hayes en SLIP (banc à poser)** (1 connections) — `docs/TEST_SOFTWARE.md`
 - **Pont config GUI↔headless (P3)** (1 connections) — `docs/TEST_SOFTWARE.md`
-- *... and 7 more nodes in this community*
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
 - [Community 632](Community_632.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
@@ -43,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (94%)
+- EXTRACTED: 33 (94%)
 - INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 

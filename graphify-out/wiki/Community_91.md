@@ -1,62 +1,70 @@
 # Community 91
 
-> 38 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **DebugReport.cpp** (33 connections) — `src/core/DebugReport.cpp`
-- **report()** (19 connections) — `src/core/DebugReport.cpp`
-- **Out** (18 connections) — `src/core/DebugReport.cpp`
-- **Machine** (17 connections)
-- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
-- **ideView()** (10 connections) — `src/core/DebugReport.cpp`
-- **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
-- **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
-- **sccView()** (10 connections) — `src/core/DebugReport.cpp`
-- **views()** (9 connections) — `src/core/DebugReport.cpp`
-- **cpuView()** (8 connections) — `src/core/DebugReport.cpp`
-- **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
-- **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
-- **string** (8 connections)
-- **NvramImage** (7 connections) — `src/core/DebugReport.hpp`
-- **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
-- **available()** (5 connections) — `src/core/DebugReport.cpp`
-- **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
-- **scuView()** (5 connections) — `src/core/DebugReport.cpp`
-- **translationLine()** (5 connections) — `src/core/DebugReport.cpp`
-- **parseHex()** (4 connections) — `src/core/DebugReport.cpp`
-- **toHex()** (4 connections) — `src/core/DebugReport.cpp`
-- **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
-- **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
-- **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 13 more nodes in this community*
+- **machineHas68030()** (46 connections) — `src/core/MachineType.hpp`
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **.addressMask()** (10 connections) — `src/core/Bus.hpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
+- **.ramCycleMask()** (9 connections) — `src/core/Bus.hpp`
+- **DmaSound::fifoRefill()** (9 connections) — `src/core/DmaSound.cpp`
+- **Fdc::onFalconScsiEvent()** (9 connections) — `src/io/Fdc.cpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Types de machine & mémoire** (9 connections) — `docs/IMPLEMENTED.md`
+- **.heatNoteRamCycle()** (8 connections) — `src/core/Bus.hpp`
+- **.ramCycleRead16()** (8 connections) — `src/core/Bus.hpp`
+- **ramBanks()** (8 connections) — `src/core/Bus.cpp`
+- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
+- **.ramSpaceRead8()** (7 connections) — `src/core/Bus.hpp`
+- **.ramCycleRead8()** (7 connections) — `src/core/Bus.hpp`
+- **mmuBank0Size()** (7 connections) — `src/core/Bus.cpp`
+- **.videoRead16At()** (6 connections) — `src/core/Bus.hpp`
+- **Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02)** (6 connections) — `CHANGELOG.md`
+- **.ramCycleRead16Slow()** (5 connections) — `src/core/Bus.hpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 42](Community_42.md) (16 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 447](Community_447.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 155](Community_155.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 14](Community_14.md) (43 shared connections)
+- [Community 230](Community_230.md) (35 shared connections)
+- [Community 447](Community_447.md) (12 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 12](Community_12.md) (7 shared connections)
+- [Community 19](Community_19.md) (5 shared connections)
+- [Community 123](Community_123.md) (5 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 550](Community_550.md) (4 shared connections)
+- [Community 167](Community_167.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/DebugReport.cpp`
-- `src/core/DebugReport.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Scc.hpp`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/MachineType.hpp`
+- `src/gui/DebugWindows.cpp`
+- `src/io/Fdc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 116 (73%)
-- INFERRED: 42 (27%)
+- EXTRACTED: 94 (34%)
+- INFERRED: 181 (66%)
 - AMBIGUOUS: 0 (0%)
 
 ---

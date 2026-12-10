@@ -1,64 +1,50 @@
 # Community 9
 
-> 79 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **NeostMoira** (82 connections) — `src/core/Cpu68k.cpp`
-- **.getClock()** (26 connections) — `extern/moira/Moira/Moira.h`
-- **.sync()** (19 connections) — `src/core/Cpu68k.cpp`
-- **.read16()** (17 connections) — `src/core/Cpu68k.cpp`
-- **busOfClock()** (15 connections) — `src/core/Cpu68k.cpp`
-- **.bus030Cycle()** (14 connections) — `src/core/Cpu68k.cpp`
-- **.faultOrHalt()** (13 connections) — `src/core/Cpu68k.cpp`
-- **.latchDb()** (12 connections) — `src/core/Cpu68k.cpp`
-- **.read8()** (12 connections) — `src/core/Cpu68k.cpp`
-- **.write16()** (12 connections) — `src/core/Cpu68k.cpp`
-- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
-- **.write8()** (11 connections) — `src/core/Cpu68k.cpp`
-- **.write32Card040()** (10 connections) — `src/core/Cpu68k.cpp`
-- **.setClock()** (9 connections) — `src/core/Crossbar.hpp`
-- **.cpu32()** (9 connections) — `src/core/Cpu68k.cpp`
-- **.falconDspHost()** (9 connections) — `src/core/Cpu68k.cpp`
-- **.read32Card040()** (9 connections) — `src/core/Cpu68k.cpp`
-- **.alignRamBus()** (8 connections) — `src/core/Cpu68k.cpp`
-- **.busDiag()** (8 connections) — `src/core/Cpu68k.cpp`
-- **.dspHostCycles()** (8 connections) — `src/core/Cpu68k.cpp`
-- **.dspHostDone()** (8 connections) — `src/core/Cpu68k.cpp`
-- **.raiseBusError()** (8 connections) — `src/core/Cpu68k.cpp`
-- **.readIrqVector()** (8 connections) — `src/core/Cpu68k.cpp`
-- **.readMste16Mhz()** (8 connections) — `src/core/Cpu68k.cpp`
-- **.udsDone()** (8 connections) — `src/core/Cpu68k.cpp`
-- *... and 54 more nodes in this community*
+- **.dsp_sub56()** (48 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_abs56()** (13 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asl56()** (10 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asr56()** (8 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::dsp_cmpm_a_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_b_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_div()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_norm()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subl_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subl_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subr_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subr_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_abs_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_abs_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asl_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asl_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asr_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (45 shared connections)
-- [Community 27](Community_27.md) (11 shared connections)
-- [Community 284](Community_284.md) (9 shared connections)
-- [Community 47](Community_47.md) (8 shared connections)
-- [Community 16](Community_16.md) (7 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 112](Community_112.md) (6 shared connections)
-- [Community 4](Community_4.md) (5 shared connections)
-- [Community 150](Community_150.md) (4 shared connections)
-- [Community 447](Community_447.md) (4 shared connections)
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 66](Community_66.md) (2 shared connections)
+- [Community 33](Community_33.md) (110 shared connections)
+- [Community 31](Community_31.md) (58 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
-- `extern/moira/Moira/Moira.cpp`
-- `extern/moira/Moira/Moira.h`
-- `src/core/Cpu68k.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/GemdosHd.hpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 269 (77%)
-- INFERRED: 81 (23%)
+- EXTRACTED: 239 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -8,7 +8,6 @@
 - **string** (14 connections)
 - **parseProfiles()** (11 connections) — `src/libretro/InputMap.cpp`
 - **testLibretroInputEdgeCases()** (10 connections) — `tests/libretro_frontier_logic.cpp`
-- **findAction()** (9 connections) — `src/libretro/InputMap.cpp`
 - **readOptions()** (7 connections) — `src/libretro/InputMap.cpp`
 - **selectProfile()** (7 connections) — `src/libretro/InputMap.cpp`
 - **appendOptions()** (6 connections) — `src/libretro/InputMap.cpp`
@@ -20,31 +19,32 @@
 - **loadProfiles()** (4 connections) — `src/libretro/InputMap.cpp`
 - **normalizeName()** (4 connections) — `src/libretro/InputMap.cpp`
 - **resolvedPortsSwapped()** (4 connections) — `src/libretro/InputMap.cpp`
-- **actionValue()** (3 connections) — `src/libretro/InputMap.cpp`
 - **addMouseStick()** (3 connections) — `src/libretro/InputMap.cpp`
 - **keep()** (3 connections) — `src/libretro/InputMap.cpp`
 - **resetRuntime()** (3 connections) — `src/libretro/InputMap.cpp`
+- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
 - **stemOf()** (3 connections) — `src/libretro/InputMap.cpp`
 - **trim()** (3 connections) — `src/libretro/InputMap.cpp`
 - **validOn()** (3 connections) — `src/libretro/InputMap.cpp`
 - **get32()** (2 connections) — `src/libretro/InputMap.cpp`
 - **loadState()** (2 connections) — `src/libretro/InputMap.cpp`
+- **mouseStickSpeed()** (2 connections) — `src/libretro/InputMap.cpp`
 - *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 425](Community_425.md) (22 shared connections)
-- [Community 503](Community_503.md) (6 shared connections)
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 487](Community_487.md) (5 shared connections)
-- [Community 398](Community_398.md) (4 shared connections)
+- [Community 425](Community_425.md) (24 shared connections)
+- [Community 485](Community_485.md) (12 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
+- [Community 482](Community_482.md) (4 shared connections)
 - [Community 432](Community_432.md) (3 shared connections)
-- [Community 701](Community_701.md) (3 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 485](Community_485.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 701](Community_701.md) (2 shared connections)
 - [Community 329](Community_329.md) (1 shared connections)
 - [Community 58](Community_58.md) (1 shared connections)
-- [Community 205](Community_205.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 132 (94%)
+- EXTRACTED: 129 (94%)
 - INFERRED: 8 (6%)
 - AMBIGUOUS: 0 (0%)
 

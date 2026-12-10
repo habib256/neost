@@ -1,45 +1,78 @@
 # Community 303
 
-> 9 nodes
+> 102 nodes
 
 ## Key Concepts
 
+- **.setCallback()** (101 connections) — `src/core/Scheduler.hpp`
+- **.write8()** (74 connections) — `src/io/Mfp.hpp`
+- **.setLiveClock()** (67 connections) — `src/core/Scheduler.hpp`
+- **.reset()** (41 connections) — `src/io/Fdc.hpp`
+- **.reset()** (36 connections) — `src/core/YM2149.hpp`
+- **.setScheduler()** (28 connections) — `src/io/Fdc.hpp`
+- **.write8()** (26 connections) — `src/io/Ikbd.hpp`
+- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
+- **.setScheduler()** (24 connections) — `src/io/Mfp.hpp`
+- **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
+- **.setScheduler()** (18 connections) — `src/io/Ikbd.hpp`
+- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
+- **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
+- **.receiveByte()** (16 connections) — `src/io/Mfp.hpp`
+- **.setSoundSink()** (16 connections) — `src/io/Fdc.hpp`
+- **testMfpRxEnable()** (16 connections) — `tests/mfp_rx_enable_logic.cpp`
+- **testMfpRxFormat()** (16 connections) — `tests/mfp_rx_format_logic.cpp`
+- **testMfpClock()** (15 connections) — `tests/mfp_clock_logic.cpp`
 - **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
-- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
-- **.reset()** (4 connections) — `src/io/TtScsi.hpp`
-- **Bus** (4 connections)
-- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
+- **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_live_media_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_media_change_logic.cpp`
+- **.Rig()** (12 connections) — `tests/fdc_selection_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 42](Community_42.md) (6 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 185](Community_185.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 653](Community_653.md) (73 shared connections)
+- [Community 6](Community_6.md) (73 shared connections)
+- [Community 12](Community_12.md) (37 shared connections)
+- [Community 18](Community_18.md) (35 shared connections)
+- [Community 7](Community_7.md) (21 shared connections)
+- [Community 245](Community_245.md) (15 shared connections)
+- [Community 292](Community_292.md) (11 shared connections)
+- [Community 114](Community_114.md) (10 shared connections)
+- [Community 28](Community_28.md) (10 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 334](Community_334.md) (8 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/TtScsi.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.hpp`
+- `src/net/HayesModem.cpp`
+- `tests/acsi_transfer_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/dmasound_mono_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
+- `tests/fdc_live_media_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (47%)
-- INFERRED: 25 (53%)
+- EXTRACTED: 152 (19%)
+- INFERRED: 652 (81%)
 - AMBIGUOUS: 0 (0%)
 
 ---

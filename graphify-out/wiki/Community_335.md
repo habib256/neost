@@ -1,24 +1,27 @@
 # Community 335
 
-> 15 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **NeoST** (10 connections) — `README.md`
-- **👉 **[habib256.github.io/neost](https://habib256.github.io/neost/)**** (4 connections) — `README.md`
-- **Get it** (2 connections) — `README.md`
-- **Try it right now — nothing to install** (2 connections) — `README.md`
-- **A course link, without writing code** (1 connections) — `README.md`
-- **Build from source** (1 connections) — `README.md`
+- **NeoST 0.7.5 — Atari ST, STE, TT030 and Falcon030 Emulator** (13 connections) — `README.md`
+- **Try it** (5 connections) — `README.md`
+- **Using it** (2 connections) — `README.md`
+- **Build it** (1 connections) — `README.md`
+- **Built to be opened up — and honest about what is measured and what is guessed.** (1 connections) — `README.md`
+- **Bundled disks** (1 connections) — `README.md`
+- **Credits and licence** (1 connections) — `README.md`
 - **Documentation** (1 connections) — `README.md`
-- **GEMDOS drives for pages embedding NeoST** (1 connections) — `README.md`
-- **Hard disks in the browser (C:, D:)** (1 connections) — `README.md`
-- **Licence** (1 connections) — `README.md`
+- **First steps** (1 connections) — `README.md`
+- **In your browser — nothing to install** (1 connections) — `README.md`
+- **Looking inside** (1 connections) — `README.md`
+- **On your computer** (1 connections) — `README.md`
 - **Real hardware is the reference** (1 connections) — `README.md`
 - **ROMs** (1 connections) — `README.md`
-- **Using it** (1 connections) — `README.md`
+- **The web page in detail** (1 connections) — `README.md`
+- **What's inside** (1 connections) — `README.md`
 - **Where it stands** (1 connections) — `README.md`
-- **Why you might like it** (1 connections) — `README.md`
+- **Why NeoST** (1 connections) — `README.md`
 
 ## Relationships
 
@@ -30,7 +33,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

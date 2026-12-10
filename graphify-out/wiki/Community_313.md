@@ -1,41 +1,39 @@
 # Community 313
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **run_spec512_truth.py** (16 connections) — `tools/run_spec512_truth.py`
-- **main()** (13 connections) — `tools/run_spec512_truth.py`
-- **Fat** (6 connections) — `tools/run_spec512_truth.py`
-- **.walk()** (5 connections) — `tools/run_spec512_truth.py`
-- **finish_results()** (5 connections) — `tools/run_spec512_truth.py`
-- **screen_area()** (4 connections) — `tools/run_spec512_truth.py`
-- **decode_spc()** (3 connections) — `tools/run_spec512_truth.py`
-- **decode_spu()** (3 connections) — `tools/run_spec512_truth.py`
-- **.read()** (3 connections) — `tools/run_spec512_truth.py`
-- **read_ppm()** (3 connections) — `tools/run_spec512_truth.py`
-- **render()** (3 connections) — `tools/run_spec512_truth.py`
-- **Path** (2 connections)
-- **.__init__()** (1 connections) — `tools/run_spec512_truth.py`
-- **Couleur RVB 3 bits par pixel (une valeur par composante), décalée de `shift`…** (1 connections) — `tools/run_spec512_truth.py`
-- **Comparer uniquement les machines exécutées, sans masquer leurs régressions.** (1 connections) — `tools/run_spec512_truth.py`
-- **FAT12 d'une disquette .ST, en lecture.** (1 connections) — `tools/run_spec512_truth.py`
+- **STE (hardscroll `$FF8264/65`, largeur de ligne, compteur vidéo, 50/60 Hz) et Mega STE, contention DMA/vidéo** (5 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Steem SSE, Hatari tests/, MiST/MiSTer, chzsoft** (5 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Wakestates et lignes synchronisées (Troed/SYNC, Paulo Simoes « ljbk », ijor)** (5 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Sources de test vidéo et contrôleur mémoire (GLUE, MMU, Shifter, GSTMCU) — candidates grade A** (4 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **video_glue_shifter.md** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (10 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 314](Community_314.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `tools/run_spec512_truth.py`
+- `docs/archive/recherche-2026-12-10/notes/video_glue_shifter.md`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 16 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

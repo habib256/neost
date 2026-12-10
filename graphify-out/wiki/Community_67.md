@@ -1,56 +1,64 @@
 # Community 67
 
-> 36 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
-- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
-- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
-- **.export()** (13 connections) — `tools/check_atari_legend.py`
-- **main()** (9 connections) — `tools/import_atari_legend.py`
-- **gzip** (8 connections)
-- **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
-- **main()** (7 connections) — `tools/import_demozoo.py`
-- **csv** (7 connections)
-- **read_export()** (6 connections) — `tools/import_atari_legend.py`
-- **recognise()** (5 connections) — `tools/import_atari_legend.py`
-- **read_export()** (5 connections) — `tools/import_demozoo.py`
-- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
-- **game_label()** (4 connections) — `tools/import_atari_legend.py`
-- **label()** (4 connections) — `tools/import_atari_legend.py`
-- **decode()** (4 connections) — `tools/import_demozoo.py`
-- **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_sql_whitespace_escapes()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_unterminated_final_insert()** (3 connections) — `tools/check_atari_legend.py`
-- **.test_uppercase_dump_format()** (3 connections) — `tools/check_atari_legend.py`
-- **read_values()** (3 connections) — `tools/import_atari_legend.py`
-- **sql_tokens()** (3 connections) — `tools/import_atari_legend.py`
-- **.test_indented_tuple()** (2 connections) — `tools/check_atari_legend.py`
-- *... and 11 more nodes in this community*
+- **MachinePreset** (28 connections) — `src/core/MachinePresets.hpp`
+- **TosInfo** (17 connections) — `src/core/TosChoice.hpp`
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **tosRunsMachine()** (9 connections) — `src/core/TosChoice.cpp`
+- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
+- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
+- **matchMachinePreset()** (7 connections) — `src/core/MachinePresets.cpp`
+- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
+- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
+- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
+- **presetHasFpuSocket()** (3 connections) — `src/core/MachinePresets.cpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **size_t** (3 connections)
+- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
+- **Terminal sobre ; la page ROM choisit le modèle (2026-11-13)** (3 connections) — `CHANGELOG.md`
+- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
+- **fadeStereo()** (2 connections) — `src/core/Pacing.hpp`
+- **string** (1 connections)
+- **vector** (1 connections)
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (14 shared connections)
-- [Community 314](Community_314.md) (8 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 140](Community_140.md) (2 shared connections)
+- [Community 447](Community_447.md) (7 shared connections)
+- [Community 19](Community_19.md) (6 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 701](Community_701.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 123](Community_123.md) (1 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_atari_legend.py`
-- `tools/check_demozoo.py`
-- `tools/import_atari_legend.py`
-- `tools/import_demozoo.py`
+- `CHANGELOG.md`
+- `src/core/MachinePresets.cpp`
+- `src/core/MachinePresets.hpp`
+- `src/core/Pacing.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 97 (87%)
+- INFERRED: 15 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

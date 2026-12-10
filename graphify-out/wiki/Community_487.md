@@ -1,28 +1,33 @@
 # Community 487
 
-> 6 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
-- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
-- **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
-- **array** (4 connections)
-- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
-- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
+- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
+- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
+- **CBuf** (3 connections)
+- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
+- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 294](Community_294.md) (5 shared connections)
-- [Community 425](Community_425.md) (4 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 409](Community_409.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

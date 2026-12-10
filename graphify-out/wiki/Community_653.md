@@ -1,78 +1,78 @@
 # Community 653
 
-> 145 nodes
+> 121 nodes
 
 ## Key Concepts
 
-- **.runTo()** (109 connections) — `src/core/Scheduler.hpp`
-- **.setCallback()** (101 connections) — `src/core/Scheduler.hpp`
-- **.write8()** (74 connections) — `src/io/Mfp.hpp`
+- **.runTo()** (110 connections) — `src/core/Scheduler.hpp`
+- **.liveNow()** (97 connections) — `src/core/Scheduler.hpp`
 - **.read8()** (71 connections) — `src/io/Mfp.hpp`
-- **.setLiveClock()** (67 connections) — `src/core/Scheduler.hpp`
 - **.nextDue()** (59 connections) — `src/core/Scheduler.hpp`
-- **.reset()** (41 connections) — `src/io/Fdc.hpp`
-- **.serialize()** (41 connections) — `src/core/Scheduler.hpp`
-- **.now()** (37 connections) — `src/core/Scheduler.hpp`
-- **.reset()** (36 connections) — `src/core/YM2149.hpp`
-- **.setScheduler()** (28 connections) — `src/io/Fdc.hpp`
-- **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
-- **.setScheduler()** (24 connections) — `src/io/Mfp.hpp`
-- **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
+- **.rawCyclesUntil()** (51 connections) — `src/core/Scheduler.hpp`
 - **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
 - **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
 - **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
-- **.serialize()** (20 connections) — `src/io/Mfp.hpp`
-- **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
 - **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
-- **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
 - **testMfpTx()** (17 connections) — `tests/mfp_tx_logic.cpp`
-- **.receiveByte()** (16 connections) — `src/io/Mfp.hpp`
-- **.setSoundSink()** (16 connections) — `src/io/Fdc.hpp`
+- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
 - **testMfpBreak()** (16 connections) — `tests/mfp_break_logic.cpp`
-- *... and 120 more nodes in this community*
+- **testMfpUnderrun()** (16 connections) — `tests/mfp_underrun_logic.cpp`
+- **.readTimerData()** (13 connections) — `src/io/Mfp.hpp`
+- **testIkbdTxControl()** (13 connections) — `tests/ikbd_tx_control_logic.cpp`
+- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **testMidiBreak()** (12 connections) — `tests/midi_break_logic.cpp`
+- **testMidiTxControl()** (12 connections) — `tests/midi_tx_control_logic.cpp`
+- **Interruptions (MFP 68901)** (12 connections) — `docs/IMPLEMENTED.md`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **testMidiTxReclock()** (11 connections) — `tests/midi_tx_reclock_logic.cpp`
+- **.setSerialSink()** (10 connections) — `src/io/Mfp.hpp`
+- **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
+- **testMidiRxPhase()** (10 connections) — `tests/midi_rx_phase_logic.cpp`
+- *... and 96 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (121 shared connections)
-- [Community 334](Community_334.md) (63 shared connections)
-- [Community 460](Community_460.md) (52 shared connections)
-- [Community 18](Community_18.md) (50 shared connections)
-- [Community 118](Community_118.md) (41 shared connections)
-- [Community 12](Community_12.md) (39 shared connections)
-- [Community 627](Community_627.md) (30 shared connections)
-- [Community 114](Community_114.md) (23 shared connections)
-- [Community 13](Community_13.md) (20 shared connections)
-- [Community 292](Community_292.md) (18 shared connections)
-- [Community 504](Community_504.md) (14 shared connections)
-- [Community 28](Community_28.md) (11 shared connections)
+- [Community 303](Community_303.md) (73 shared connections)
+- [Community 6](Community_6.md) (67 shared connections)
+- [Community 18](Community_18.md) (65 shared connections)
+- [Community 10](Community_10.md) (43 shared connections)
+- [Community 245](Community_245.md) (28 shared connections)
+- [Community 292](Community_292.md) (28 shared connections)
+- [Community 334](Community_334.md) (16 shared connections)
+- [Community 402](Community_402.md) (16 shared connections)
+- [Community 37](Community_37.md) (15 shared connections)
+- [Community 114](Community_114.md) (15 shared connections)
+- [Community 627](Community_627.md) (13 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- `docs/PERFORMANCE.md`
+- `extern/moira/Moira/Moira.h`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Fdc.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.cpp`
 - `src/io/Mfp.hpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/blitter_share_gap_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/falcon_ide_logic.cpp`
-- `tests/fdc_acsi_logic.cpp`
-- `tests/fdc_force_interrupt_logic.cpp`
-- `tests/fdc_live_media_logic.cpp`
-- `tests/fdc_media_change_logic.cpp`
+- `src/io/MidiAcia.cpp`
+- `src/net/HayesModem.cpp`
 - `tests/fdc_mount_guard_logic.cpp`
 - `tests/fdc_register_logic.cpp`
-- `tests/fdc_sector_size_switch_logic.cpp`
-- `tests/fdc_selection_logic.cpp`
-- `tests/fdc_timing_logic.cpp`
+- `tests/fdc_written_marks_logic.cpp`
+- `tests/ikbd_keycode_logic.cpp`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 277 (22%)
-- INFERRED: 963 (78%)
+- EXTRACTED: 226 (29%)
+- INFERRED: 566 (71%)
 - AMBIGUOUS: 0 (0%)
 
 ---

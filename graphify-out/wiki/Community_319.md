@@ -1,64 +1,55 @@
 # Community 319
 
-> 76 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **Fpu.cpp** (36 connections) — `src/io/Fpu.cpp`
-- **.command()** (17 connections) — `src/io/Fpu.hpp`
-- **Ext** (14 connections) — `src/io/Fpu.hpp`
-- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
-- **.encodeFmt()** (10 connections) — `src/io/Fpu.hpp`
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **.decodeFmt()** (9 connections) — `src/io/Fpu.hpp`
-- **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
-- **.completeInput()** (8 connections) — `src/io/Fpu.hpp`
-- **.sfFold()** (8 connections) — `src/io/Fpu.hpp`
-- **.write8()** (8 connections) — `src/io/Fpu.hpp`
-- **.checkException()** (7 connections) — `src/io/Fpu.hpp`
-- **.read8()** (7 connections) — `src/io/Fpu.hpp`
-- **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **.armOut()** (6 connections) — `src/io/Fpu.hpp`
-- **.reset()** (6 connections) — `src/io/Fpu.hpp`
-- **.startMoveOut()** (6 connections) — `src/io/Fpu.hpp`
-- **.armIn()** (5 connections) — `src/io/Fpu.hpp`
-- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
-- **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
-- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
-- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
-- *... and 51 more nodes in this community*
+- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
+- **.trace()** (2 connections) — `src/io/Fpu.hpp`
+- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
+- **BASE** (1 connections) — `src/io/Fpu.hpp`
+- **buf_** (1 connections) — `src/io/Fpu.hpp`
+- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
+- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
+- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
+- **cmd_** (1 connections) — `src/io/Fpu.hpp`
+- **END** (1 connections) — `src/io/Fpu.hpp`
+- **excVector_** (1 connections) — `src/io/Fpu.hpp`
+- **fp_** (1 connections) — `src/io/Fpu.hpp`
+- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
+- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
+- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
+- **latch_** (1 connections) — `src/io/Fpu.hpp`
+- **pad0_** (1 connections) — `src/io/Fpu.hpp`
+- **pad1_** (1 connections) — `src/io/Fpu.hpp`
+- **pad2_** (1 connections) — `src/io/Fpu.hpp`
+- **pad3_** (1 connections) — `src/io/Fpu.hpp`
+- **present** (1 connections) — `src/io/Fpu.hpp`
+- **response_** (1 connections) — `src/io/Fpu.hpp`
+- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 701](Community_701.md) (4 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 296](Community_296.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 179](Community_179.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
+- [Community 143](Community_143.md) (22 shared connections)
+- [Community 604](Community_604.md) (4 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 447](Community_447.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `src/core/Bus.hpp`
-- `src/io/Fpu.cpp`
 - `src/io/Fpu.hpp`
-- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 144 (71%)
-- INFERRED: 60 (29%)
+- EXTRACTED: 54 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,27 +1,37 @@
 # Community 539
 
-> 5 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **retro_vr_hand** (5 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_COUNT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_HAND_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **Rig** (12 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.due()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **.run()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Mfp** (1 connections)
+- **MidiAcia** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **live** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **mfp** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **midi** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **sourceAvailable** (1 connections) — `tests/midi_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/midi_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (81%)
+- INFERRED: 3 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---
