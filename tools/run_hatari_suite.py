@@ -54,18 +54,35 @@ HEADLESS = ROOT / "build" / ("neost-headless" + (".exe" if sys.platform == "win3
 EXIT_SKIPPED = 77
 
 ROM_ST, ROM_STE = "roms/etos192fr.img", "roms/etos256fr.img"
+ROM_030 = "roms/etos512us.img"          # TT030 et Falcon030 : EmuTOS 512 Kio, libre
+
+# Falcon en mode de bus compatible STE : programme lancé AVANT le test dans AUTO (le
+# lecteur GEMDOS trie les noms par octets, A_ précède BUSERR_). Super(0),
+# bclr #5,$FFFF8007.w (bit 5 = mode normal, [B] Falcon030 Service Guide § registres
+# système ; NeoST Bus::buildIoFault), Super(ssp), Pterm0.
+FALCON_COMPAT_PRG = [0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,   # Super(0)
+                     0x08B8, 0x0005, 0x8007,                   # bclr #5,$ffff8007.w
+                     0x2F00, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,   # Super(ancien ssp)
+                     0x4267, 0x4E41]                           # Pterm0
 
 # (nom, programme, fichier produit, attendu, machine, mémoire, ROM)
 CASES = [("cycles", "cycles/cyccheck.prg", "RESULTS.TXT", "cycles/test_out.txt",
           "st", "1m", ROM_ST),
          ("blitter", "blitter/blitemu.ttp", "BLITEMU.TXT", "blitter/test_out.txt",
           "ste", "1m", ROM_STE)]
-for machine, mem, rom, ref in (("st", "1m", ROM_ST, "st"), ("megast", "4m", ROM_ST, "mst4"),
-                               ("ste", "1m", ROM_STE, "ste"), ("megaste", "4m", ROM_STE, "mste4")):
+# TT et Falcon (2026-12-10) : relevés tt_* (« on a TT with TOS 3.06 ») et fal_{n,c}_* des
+# mêmes archives, joués sous EmuTOS 512. [E] fal_n : la machine du relevé portait une carte
+# Magnum qui interceptait $FF8060-$FF8063 ; ces octets ont été corrigés à la main d'après un
+# témoignage (Christian Zietz), commit Hatari 95ba6079 (2021-04-24). Le reste du relevé est [A].
+for case, machine, mem, rom, ref, pre in (
+        ("st", "st", "1m", ROM_ST, "st", None), ("megast", "megast", "4m", ROM_ST, "mst4", None),
+        ("ste", "ste", "1m", ROM_STE, "ste", None), ("megaste", "megaste", "4m", ROM_STE, "mste4", None),
+        ("tt", "tt", "4m", ROM_030, "tt", None), ("falcon", "falcon", "4m", ROM_030, "fal_n", None),
+        ("falcon-compat", "falcon", "4m", ROM_030, "fal_c", FALCON_COMPAT_PRG)):
     for width in ("b", "w"):
-        CASES.append((f"buserror-{machine}-{width}", f"buserror/buserr_{width}.prg",
+        CASES.append((f"buserror-{case}-{width}", f"buserror/buserr_{width}.prg",
                       f"BUSERR_{width.upper()}.TXT", f"buserror/results/{ref}_{width}.txt",
-                      machine, mem, rom))
+                      machine, mem, rom, pre))
 
 # (nom, programme, source C portant la table tests[], machine, mémoire, ROM)
 CONSOLE_CASES = [("cpu-68000", "cpu/int_test.tos", "cpu/int_test.c", "st", "1m", ROM_ST),
@@ -85,8 +102,12 @@ def expected_lines(path: Path) -> list[str]:
             if not line.startswith("(")]
 
 
-def run_auto(drive: Path, prg, machine, mem, rom, extra=()) -> subprocess.CompletedProcess:
+def run_auto(drive: Path, prg, machine, mem, rom, extra=(), pre=None) -> subprocess.CompletedProcess:
     (drive / "AUTO").mkdir()
+    if pre:                                  # programme lancé avant le test (A_ < B…)
+        text = b"".join(w.to_bytes(2, "big") for w in pre)
+        head = (0x601A).to_bytes(2, "big") + len(text).to_bytes(4, "big") + bytes(4 * 5) + bytes(2)
+        (drive / "AUTO" / "A_PRE.PRG").write_bytes(head + text + bytes(4))
     # Seuls les *.PRG du dossier AUTO sont lancés : un .TTP/.TOS est renommé.
     shutil.copy(SUITE / prg, drive / "AUTO" / (Path(prg).stem.upper() + ".PRG"))
     cmd = [str(HEADLESS), str(ROOT / rom), "--machine", machine, "--mem", mem,
@@ -144,10 +165,10 @@ def run_serial_case(name, prg, flag, machine, mem, rom) -> bool:
         return False
 
 
-def run_case(name, prg, produced, reference, machine, mem, rom) -> bool:
+def run_case(name, prg, produced, reference, machine, mem, rom, pre=None) -> bool:
     with tempfile.TemporaryDirectory(prefix="neost-hatari-suite-") as tmp:
         drive = Path(tmp)
-        log = run_auto(drive, prg, machine, mem, rom)
+        log = run_auto(drive, prg, machine, mem, rom, pre=pre)
         if headless_failed(name, log):
             return False
         out = drive / produced

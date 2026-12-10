@@ -73,6 +73,20 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées
+
+- **Rejeu** : `run_hatari_suite.py` joue `buserr_b.prg`/`buserr_w.prg` sous EmuTOS 512 sur le TT et
+  le Falcon, contre les relevés de vraies machines d'Hatari (`tt_*`, `fal_n_*`, `fal_c_*`). Le mode
+  de bus compatible passe par un programme AUTO qui efface le bit 5 de `$FF8007`. 14 verdicts
+  `hardware` au lieu de 8.
+- **Écart trouvé et corrigé** : sur un vrai Falcon, dans les deux modes de bus, les octets
+  `$FF9200-$FF9203` et `$FF9220-$FF9223` se lisent sans bus error. NeoST leur appliquait la règle du
+  STE (crayon optique lisible en mot seulement) : réservée désormais aux autres machines
+  (`Bus::rdStePads`).
+- **Recherche** : inventaire des sources de grade A au-delà des tests de Cyprian, versé dans
+  [`docs/HARDWARE_SOURCES.md`](docs/HARDWARE_SOURCES.md) ; pistes, auteurs à solliciter et recherches
+  restées sans réponse au `TODO.md` § 5.
+
 ## 2026-12-10 — Tests BLiTTER de Cyprian versionnés, photos comprises
 
 - **Licence** : Cyprian a confirmé que ses tests BLiTTER STE et les photos de son STE réel
