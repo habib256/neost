@@ -219,6 +219,27 @@ protected:
     // (68030). Transitoire, remis à faux avant chaque lecture d'opérande (readOp).
     bool dataCacheHit {};
 
+    // NEOST : durée de MOVE et MOVEA dans le cas cache du MC68030. [B] MC68030 User's Manual,
+    // 3e éd. (1990), extern/datasheets/MC68030_UM_3ed_1990.pdf (sha256 ec2a2e6c…), § 11.6.1
+    // p. 11-26 (fea, cas cache : Dn/An 0 ; (An), (An)+ 3 ; -(An), (d16,An), (d16,PC),
+    // (xxx).W, (xxx).L 4 ; #.B/#.W 2, #.L 4 ; format bref (d8,An,Xn)/(d8,PC,Xn) 6) et § 11.6.6
+    // p. 11-37 (MOVE : registre ou EA vers Dn/An 2 ; registre vers (An)/(An)+ 3, EA 4 ;
+    // vers -(An) 4 ; EA vers (d16,An) et (xxx).W 4, vers (xxx).L et (d8,An,Xn) 6, fea de la
+    // source en plus). La colonne 68020 des tables de Moira compte une horloge de plus par
+    // accès mémoire (225 cases sur 9 gestionnaires, relevé du 2026-12-10). [F] Format complet
+    // de l'extension (bit 8) : compté comme le format bref, comme la colonne 68020.
+    template <Mode M, Size S> static constexpr int feaCache030() {
+        if constexpr (M == Mode::DN || M == Mode::AN) return 0;
+        else if constexpr (M == Mode::AI || M == Mode::PI) return 3;
+        else if constexpr (M == Mode::IX || M == Mode::IXPC) return 6;
+        else if constexpr (M == Mode::IM) return S == Long ? 4 : 2;
+        else return 4;     // -(An), (d16,An), (d16,PC), (xxx).W, (xxx).L
+    }
+    template <Mode M, Size S> static constexpr int moveCache030(int fromReg, int fromEa) {
+        return feaCache030<M, S>() + ((M == Mode::DN || M == Mode::AN) ? fromReg : fromEa);
+    }
+    bool is030() const { return cpuModel == CPUModel::M68030 || cpuModel == CPUModel::M68EC030; }
+
     // NEOST : forme « fetch immediate effective address » (fiea, MC68030 UM § 11.6.2) de la
     // prochaine lecture d'opérande : 0 = fea (§ 11.6.1), 1 = immédiat .B/.W ou second mot
     // d'instruction (MULS.L, DIVS.L, CMP2…), 2 = immédiat .L. Posé par le gestionnaire juste

@@ -73,6 +73,28 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé
+
+- **Défaut** : Moira comptait MOVE et MOVEA du 68030 avec la colonne du 68020, une horloge de
+  plus par accès mémoire (225 cases relevées contre les tableaux fea et MOVE du manuel du
+  68030). Révélé par NemBench : les lectures servies par le cache de données étaient 20 % trop
+  lentes face à un Falcon de série.
+- **Correctif** : `Moira::moveCache030` (patch consigné dans `NEOST_VENDOR.md` et
+  `CPU_SWAP_GATE.md`) ; `move.w (a0),d2` en cache 5,03 → 4,02 horloges, Entracte toujours dans
+  sa fenêtre, CoreMark Falcon 16 MHz en ST haute −7,6 % → −4,8 %. Garde : `testFalconMoveCache`.
+- **Port hôte du DSP** : deux attentes par octet au lieu d'une ([F]), la marge d'avant étant
+  due à l'horloge de trop de MOVE ; aucun écrasement sur Warum, Autowaschen Verboten,
+  Sonolumineszenz et Lockup. Les familles d'instructions restantes, la contention du VIDEL et la
+  ST-RAM du TT ont leurs items au `TODO.md` § 10.
+- **Corpus Falcon et TT réenregistré** : 39 archives retéléchargées (empreintes vérifiées),
+  38 titres joués ; 34 empreintes changent avec la nouvelle cadence. R U Experienced est jugé à la
+  trame 3200 et « papa » à 4150, leurs anciennes trames tombant sur un noir de transition.
+- **Piège des archives Atari** : leurs entrées n'ont pas de droits Unix (hôte « atr ») et
+  `unzip` les crée en mode 000 ; le disque GEMDOS ne les lit pas et la démo s'arrête sur « file
+  not found ». `run_falcon_demos.py` refuse désormais un titre aux fichiers illisibles. La mesure
+  « Electric Night −0,1 % » de l'allègement du rattrapage DSP, faite sur l'écran d'alerte, est
+  barrée dans `docs/PERFORMANCE.md`.
+
 ## 2026-12-10 — CoreMark et NemBench : premiers juges du fer pour le 68030
 
 - **Banc `tools/run_coremark.py`** (palier full) : CoreMark de Christian Zietz, versionné, joué

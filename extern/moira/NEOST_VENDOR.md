@@ -1054,6 +1054,32 @@ Garde : `neost-selftest`, « 68030 sous PMMU » (`tests/tt_mmu030_logic.cpp`), c
 une page utilisateur absente, trame relevée par le gestionnaire (SR utilisateur, PC = cible,
 FB + RB, étage B = cible), page validée, code utilisateur exécuté.
 
+## MC68030 : MOVE et MOVEA au tableau du 68030 (2026-12-10)
+
+Le cœur `C68020` comptait MOVE et MOVEA du 68030 avec la colonne « 20 » des tables, celle du
+68020. [B] MC68030UM 3e éd. (`extern/datasheets/MC68030_UM_3ed_1990.pdf`, sha256
+`ec2a2e6c…f08d185d`), § 11.6.1 p. 11-26 (fea, cas cache) et § 11.6.6 p. 11-37 (MOVE) : la
+durée d'un MOVE vaut le fea de la source plus le coût de la destination (vers Dn/An 2 ;
+registre vers (An)/(An)+ 3, EA 4 ; vers -(An) 4 ; EA vers (d16,An) et (xxx).W 4 ; vers
+(xxx).L et (d8,An,Xn) 6). Relevé automatique du 2026-12-10 : la colonne 68020 dépasse ce
+tableau dans 225 cases des 9 gestionnaires (une horloge par accès mémoire, source lue ou
+destination écrite ; justes : (xxx).W/.L vers Dn et registre vers (xxx).W/.L).
+
+Patch : `Moira::feaCache030<M,S>()`, `moveCache030<M,S>(registre, EA)` et `is030()`
+(`Moira.h`) ; dans les 9 gestionnaires, la table est remplacée par
+`CYCLES_68020(moveCache030<M, S>(…))` quand `C == C68020` et que le modèle est M68030 ou
+M68EC030 (comme le patch de BRA). La remise du cache de données (`readOp`) s'applique
+ensuite comme avant. [F] Format complet de l'extension : compté comme le format bref, comme
+la colonne 68020. Recouvrement tête/queue toujours absent.
+
+Mesure : `tools/run_bus030_bench.py`, cas `dc_rw4` : 5,03 → 4,02 horloges par
+`move.w (a0),d2` servi par le cache ([A] NemBench sur un Falcon de série : ~3,9) ; Entracte
+inchangé (16 793 tours, dans sa fenêtre). CoreMark Falcon 16 MHz ST haute 5,995 → 6,178
+(fer 6,49). Le port hôte du DSP passe à deux attentes par octet (`kDspHostBusCycle`,
+`Cpu68k.cpp`) : avec une seule, la rafale de `run_falcon_dsp.py` (cas 5) écrase un mot ;
+Warum, Autowaschen Verboten, Sonolumineszenz et Lockup : aucun écrasement. Garde :
+`neost-selftest`, `testFalconMoveCache` (`tests/bus030_logic.cpp`).
+
 ## ~~MC68040 : écriture fautive terminée, pas relancée~~ et ~~MMU : accès à cheval sur deux pages~~ (2026-12-09)
 
 Deux patches locaux du 2026-12-09 (`2d238cee`), intégrés par l'amont le même jour sous une

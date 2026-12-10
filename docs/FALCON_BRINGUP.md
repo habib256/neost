@@ -346,16 +346,18 @@ Le port est de 8 bits et chaque octet est un cycle de bus du 68030 (`Cpu68k.cpp`
   feuille 11 tire STERM au +5 V (R199), il n'y a pas de cycle synchrone de deux horloges.
   Les tables du § 11.6, que suit Moira, comptent deux horloges par opérande ; le § 11.5 fait
   ajouter les attentes au temps de l'instruction.
-- [F] Une attente par octet : quatre horloges au lieu de trois. C'est la plus petite valeur
-  qui laisse passer Warum et Autowaschen Verboten : leurs `move.w (a2)+,(a3)` déroulés
-  vont à une boucle DSP de 26 Tc par mot. Le UM donne 11 horloges (22 Tc) pour cette
-  instruction sans attente, lecture asynchrone de la ST-RAM comprise : il manque au moins
-  deux attentes par mot, en DRAM ou au port. NeoST les met au port, où elles ne touchent
-  rien d'autre. Depuis que la ST-RAM paie ses quatre horloges
-  ([Cycles de bus du 68030](#cycles-de-bus-du-68030)), trois horloges par octet perdent
-  encore des mots au cas 5 : l'attente reste au port. Tranché par les équations de
+- [F] Deux attentes par octet depuis le 2026-12-10 : cinq horloges au lieu de trois. C'est
+  la plus petite valeur qui laisse passer Warum et Autowaschen Verboten : leurs
+  `move.w (a2)+,(a3)` déroulés vont à une boucle DSP de 26 Tc par mot. Le UM donne 11
+  horloges (22 Tc) pour cette instruction sans attente, lecture asynchrone de la ST-RAM
+  comprise : il manque au moins deux attentes par mot, en DRAM ou au port. NeoST les met au
+  port, où elles ne touchent rien d'autre. Une seule attente suffisait tant que Moira
+  comptait MOVE avec la colonne du 68020 (une horloge de trop par accès) ; depuis que MOVE
+  suit le tableau du 68030 (`Moira::moveCache030`), une attente donne 12 horloges (24 Tc)
+  et écrase un mot au cas 5, deux en donnent 14 (28 Tc). Aucun écrasement sur Warum,
+  Autowaschen Verboten, Sonolumineszenz et Lockup. Tranché par les équations de
   U44/U67/U68 ou par une boucle chronométrée sur un Falcon.
-- Le DSP est rattrapé à la fin du cycle de chaque octet. TXL d'un `move.l` arrive 14
+- Le DSP est rattrapé à la fin du cycle de chaque octet. TXL d'un `move.l` arrive 18
   horloges après le début de l'instruction, et non plus à son début. Le reste de
   l'instruction (adresse, lecture de la source) est compté par Moira à la fin ; la date
   garde ce retard ([F], au plus le temps de table de l'instruction).
@@ -398,7 +400,7 @@ pour un port étroit). Le paiement a lieu avant l'accès.
 | ST-RAM | 4 horloges | [B] Service Guide § 2.1.4 « usually four clock cycles », § 2.1.9 (U56-1 : 0 ou 1 attente) |
 | ROM | 4 horloges | [F] ROM de 125 ns ([B] § 2.1.3) : sans attente, 156 − 25 − 4 = 127 ns ne suffisent pas ([B] Data Sheet spécs 6 et 27, UM § 7.3.1) ; U56-3/4 non relevés |
 | E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [D] listings des GAL U63/U68 reconstruits par R. Czuba, 1997 (`F030_GALs_Czuba.zip`, SHA-256 `bead7487…`) : DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas : max(4 horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4 ; le modèle (4 horloges + 500 ns reprises du ST, [D] Hatari) en est une borne haute, non corrigée (chiffrage dans `Cpu68k.cpp`, 2026-12-05) |
-| Port hôte du DSP | 4 horloges par octet | [B] minimum 3 + [F] une attente ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
+| Port hôte du DSP | 5 horloges par octet | [B] minimum 3 + [F] deux attentes ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
 | Toute zone, processeur à 8 MHz | 3 horloges | [F] minimum du cycle asynchrone |
 
 Restent [F] : la contention vidéo de la ST-RAM ([B] § 2.1.8 : le VIDEL insère des attentes
@@ -415,6 +417,18 @@ règles 1b et 1c), sauf quand la queue du tableau vaut 0 : format complet de l'e
 indirections comprises (tableau fea, § 11.6.1), et, quand un immédiat ou le second mot de
 l'instruction précède (ADDI…CMPI `#,<ea>`, BTST… `#,<ea>`, MULS.L, DIVS.L, CMP2 : tableau fiea,
 § 11.6.2), `#,(d16,An)`, `#.L,(An)` et `#.L,-(An)` (corrigés le 2026-12-05).
+
+Troisième écart, corrigé le 2026-12-10 : MOVE et MOVEA suivent le tableau du 68030 (fea
+§ 11.6.1 + MOVE § 11.6.6, `Moira::moveCache030`) et non plus la colonne du 68020, qui comptait
+une horloge de plus par accès mémoire (225 cases). [A] Juge : NemBench 2.1 sur un Falcon de série
+(« 16bit read (100% hit) », boucle de `move.w (a0),Dn`, ~3,9 horloges). Banc `BUS030.PRG` après
+correction (horloges par tour, même convention que le tableau ci-dessous) : 4 × `move.w (a0),d2`
+servi par le cache de données 34,18 → 30,16 (4 horloges par lecture, nouveaux cas `dc_rw4`,
+`dc_rl4`) ; cache de données coupé, `move.w` 52,29 → 48,27 et `move.l` 68,37 → 64,34 ;
+4 × `move.l d2,(a1)` 54,28 → 50,26 ; 4 × `move.w d2,(a1)` 38,20 → 34,18. Entracte : 16 793 tours,
+dans sa fenêtre. Le port hôte du DSP passe à deux attentes par octet ([Port hôte vu du
+68030](#port-hôte-vu-du-68030)). Les autres familles d'instructions gardent la colonne du 68020
+(`TODO.md`, « Autres familles d'instructions du 68030 au tableau du manuel »).
 
 Juge du fer : la démo Entracte (EXA, 1996) compte une boucle `tst.w $468.w / bne.w /
 addq.w / bra.b` sur une trame RGB, caches actifs, et repart au bureau hors de 16 641 à
