@@ -466,7 +466,20 @@ void Dsp56001::Core::dsp56k_execute_instruction()
 	}
 
 	/* Process the PC */
-	dsp_postexecute_update_pc();
+	/* NeoST (performance) : hors REP et hors boucle DO, dsp_postexecute_update_pc()
+	   se réduit à « pc += cur_inst_len » ; l'appel hors ligne est réservé aux deux cas
+	   qui ont du travail. Même résultat, état compris (A/B par --state-hash-every). */
+	if (S.loop_rep) {
+		dsp_postexecute_update_pc();
+	} else {
+		/* Hors REP : la suite de dsp_postexecute_update_pc(), en ligne. Seule la
+		   dernière instruction d'une boucle DO appelle le traitement hors ligne. */
+		S.pc += S.cur_inst_len;
+		if ((S.registers[DSP_REG_SR] & (1<<DSP_SR_LF)) &&
+		    S.pc == S.registers[DSP_REG_LA] + 1) {
+			dsp_postexecute_do_end();
+		}
+	}
 
 	/* NeoST : après STOP ou WAIT, les interruptions sont prises au réveil
 	   (stepOne), pas ici. */
@@ -475,7 +488,13 @@ void Dsp56001::Core::dsp56k_execute_instruction()
 	}
 
 	/* Process Interrupts */
-	dsp_postexecute_interrupts();
+	/* NeoST (performance) : hors pipeline d'interruption (état DISABLED), sans NMI ni
+	   interruption à la fois levée, autorisée et démasquée, dsp_postexecute_interrupts()
+	   rend la main sans rien toucher : on ne l'appelle pas. */
+	if (S.interrupt_state == DSP_INTERRUPT_DISABLED ||
+	    (S.interrupt_status & (DSP_INTER_NMI_MASK | (S.interrupt_enable & S.interrupt_mask)))) {
+		dsp_postexecute_interrupts();
+	}
 }
 
 /**********************************
@@ -515,21 +534,28 @@ void Dsp56001::Core::dsp_postexecute_update_pc()
 
 		/* Did we execute the last instruction in loop ? */
 		if (S.pc == S.registers[DSP_REG_LA] + 1) {
-			if (S.registers[DSP_REG_LC] == 1) {
-				/* end of the loop */
-				uint32_t saved_pc, saved_sr;
-
-				dsp_stack_pop(&saved_pc, &saved_sr);
-				S.registers[DSP_REG_SR] &= 0x7fff;
-				S.registers[DSP_REG_SR] |= saved_sr & (1<<DSP_SR_LF);
-				dsp_stack_pop(&S.registers[DSP_REG_LA], &S.registers[DSP_REG_LC]);
-			} else {
-				/* Loop one more time */
-				--S.registers[DSP_REG_LC];
-				S.registers[DSP_REG_LC] &= BITMASK(16);
-				S.pc = S.registers[DSP_REG_SSH];
-			}
+			dsp_postexecute_do_end();
 		}
+	}
+}
+
+/* NeoST : fin d'itération d'une boucle DO (PC sur LA + 1), sortie de
+   dsp_postexecute_update_pc() pour que le cas courant reste en ligne. */
+void Dsp56001::Core::dsp_postexecute_do_end()
+{
+	if (S.registers[DSP_REG_LC] == 1) {
+		/* end of the loop */
+		uint32_t saved_pc, saved_sr;
+
+		dsp_stack_pop(&saved_pc, &saved_sr);
+		S.registers[DSP_REG_SR] &= 0x7fff;
+		S.registers[DSP_REG_SR] |= saved_sr & (1<<DSP_SR_LF);
+		dsp_stack_pop(&S.registers[DSP_REG_LA], &S.registers[DSP_REG_LC]);
+	} else {
+		/* Loop one more time */
+		--S.registers[DSP_REG_LC];
+		S.registers[DSP_REG_LC] &= BITMASK(16);
+		S.pc = S.registers[DSP_REG_SSH];
 	}
 }
 
@@ -2038,7 +2064,7 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
     // Instructions entre deux instantanés : grand devant une boucle d'attente (2 à 6
     // instructions), petit devant le coût d'un instantané (~900 octets copiés).
     constexpr unsigned kProbeEvery = 64;
-    Core::SpinKey key;
+    Core::SpinKey& key = c.spinKeyRef;
     bool haveKey = false;
     uint64_t keyCycles = 0;
     uint32_t keyEffects = 0;
@@ -2055,7 +2081,7 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
                     haveKey = false;
                     countdown = kProbeEvery;
                 } else if (c.S.pc == key.pc && c.S.cycles > keyCycles) {
-                    Core::SpinKey now;
+                    Core::SpinKey& now = c.spinKeyNow;
                     c.spinKey(now);
                     if (std::memcmp(&now, &key, sizeof now) == 0) {
                         const uint64_t period = c.S.cycles - keyCycles;
@@ -2088,7 +2114,14 @@ void Dsp56001::runUntil(uint64_t dspCycle) {
                 return;
             }
         }
-        const unsigned n = c.stepOne();
+        // Exécution normale sans trace : stepOne() n'y ajoute rien, appel direct.
+        unsigned n;
+        if (c.S.run == uint8_t(Run::Normal) && !c.traceLeft) {
+            c.dsp56k_execute_instruction();
+            n = c.S.instr_cycle;
+        } else {
+            n = c.stepOne();
+        }
         if (n == 0) {
             // WAIT sans réveil : le temps passe jusqu'à la prochaine échéance du SCI (sa
             // minuterie peut réveiller le cœur). STOP, RESET : jusqu'à la date demandée.

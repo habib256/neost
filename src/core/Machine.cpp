@@ -472,7 +472,34 @@ uint64_t Machine::dspCycleAt(int64_t t) const {
     // 32 MHz du DSP (kDspOscHz), sans débordement ni dérive : quotient et reste.
     const int64_t hz = neost::pacing::busHzExact();
     const int64_t u = t > dspEpoch_ ? t - dspEpoch_ : 0;
-    return uint64_t(u / hz) * uint64_t(kDspOscHz) + uint64_t((u % hz) * kDspOscHz / hz);
+    // Même valeur que u / hz × kDspOscHz + (u % hz) × kDspOscHz / hz, sans division dans le
+    // cas courant. Quotient et reste : par incrément depuis la date précédente, si elle
+    // précède de moins d'une seconde. Dernier terme : x = r × kDspOscHz < 2^49, et
+    // inv = ⌊2^64 / hz⌋ donne ⌊x × inv / 2^64⌋ ∈ {⌊x / hz⌋ − 1, ⌊x / hz⌋} ; une
+    // correction suffit.
+    if (hz != dspAtHz_) {
+        dspAtHz_ = hz;
+        dspAtInv_ = ~uint64_t(0) / uint64_t(hz);   // = ⌊2^64 / hz⌋, hz n'étant pas une puissance de 2
+        dspAtU_ = 0; dspAtQ_ = 0; dspAtR_ = 0;
+    }
+    int64_t q, r;
+    if (u >= dspAtU_ && u - dspAtU_ < hz) {
+        q = dspAtQ_;
+        r = dspAtR_ + (u - dspAtU_);
+        if (r >= hz) { r -= hz; ++q; }
+    } else {
+        q = u / hz;
+        r = u % hz;
+    }
+    dspAtU_ = u; dspAtQ_ = q; dspAtR_ = r;
+    const uint64_t x = uint64_t(r) * uint64_t(kDspOscHz);
+#if defined(__SIZEOF_INT128__)
+    uint64_t f = uint64_t((static_cast<unsigned __int128>(x) * dspAtInv_) >> 64);
+    if (x - f * uint64_t(hz) >= uint64_t(hz)) ++f;
+#else
+    const uint64_t f = x / uint64_t(hz);   // MSVC, cibles 32 bits : la division
+#endif
+    return uint64_t(q) * uint64_t(kDspOscHz) + f;
 }
 
 void Machine::syncDsp() {

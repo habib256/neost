@@ -816,6 +816,12 @@ private:
     void wireCrossbar();              // rappels du Crossbar (ctor)
     void armCrossbar(int64_t next);   // Scheduler::XBAR sur l'échéance annoncée
     uint64_t dspCycleAt(int64_t t) const;
+    // Cache de dspCycleAt (hors état, fonction pure de u et de la fréquence) : quotient et
+    // reste de la dernière date, et inverse de la fréquence pour la dernière division.
+    // Appelé à chaque accès du 68030 au port hôte du DSP (des dizaines de milliers de
+    // fois par trame quand il l'interroge en boucle).
+    mutable int64_t  dspAtHz_ = 0, dspAtU_ = 0, dspAtQ_ = 0, dspAtR_ = 0;
+    mutable uint64_t dspAtInv_ = 0;
     void powerOnDsp();                // mise sous tension : RAM effacée, horloge ancrée
     void applyDspReset();             // RESET du DSP = /IOA4 du PSG
     void armDspSlice();               // (dés)arme Scheduler::DSP selon ICR et l'état du DSP
