@@ -86,6 +86,7 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 - **Recherche** : inventaire des sources de grade A au-delà des tests de Cyprian, versé dans
   [`docs/HARDWARE_SOURCES.md`](docs/HARDWARE_SOURCES.md) ; pistes, auteurs à solliciter et recherches
   restées sans réponse au `TODO.md` § 5.
+
 ## 2026-12-10 — PGO + LTO pour les paquets macOS, AppImage et Windows
 
 - **Build** : `packaging/pgo_build.sh`, commun à `package_macos.sh`, `build_in_bionic.sh`,
