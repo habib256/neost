@@ -371,7 +371,8 @@ Récit, traces et recettes de chacun : [`docs/CASE_STUDIES.md`](docs/CASE_STUDIE
 
 ## 5. 🪜 Harnais et preuve
 
-40 étalons `hatari`, 10 `snapshot`, 7 `rtl` ; les 8 verdicts `buserror-*` sont les seuls au
+40 étalons `hatari`, 10 `snapshot`, 7 `rtl` ; les 14 verdicts `buserror-*` (ST, Mega ST, STE,
+Mega STE, TT, Falcon dans ses deux modes de bus), HWTST et les six tests de Cyprian sont au
 contact du matériel, par des relevés de tiers. Le banc fx68k ajoute 48 variantes `rtl` pour
 le cœur. → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
 
@@ -411,6 +412,70 @@ le cœur. → [`docs/REFERENCE_LADDER.md`](docs/REFERENCE_LADDER.md)
 - **Monter les 10 snapshots** · P3 ⭘ — `blankline_stop_ste` et `blankline_node_late_ste` sont montés en `rtl`
   (2026-11-12). `freq_switch` et `blankline_*_st` n'ont pas de modèle ST ; `closure` et `overscan_top`
   s'expliquent déjà face à Hatari (A41, définitif pour les 27 px de la ligne 0).
+
+### Sources de grade A à exploiter
+
+Recherche du 2026-12-10 (cinq axes : vidéo et GLUE, CPU et bus, son et E/S, TT et Falcon,
+collections) : aucune source n'égale les tests de Cyprian (programme publié + photos du fer +
+accord), mais plusieurs relevés de grade A sont utilisables. Provenances, citations, licences et
+adresses : [`docs/HARDWARE_SOURCES.md`](docs/HARDWARE_SOURCES.md). Un binaire sans licence ou
+réservé aux membres d'un forum se joue en local (cache hors dépôt, empreinte SHA-256), comme les
+tests de Cyprian avant son accord ; seul son versionnement attend l'auteur.
+
+- **Fréquence du son DMA du STE (HWTST)** · P2 ⭘ — [A] tiers, atari-forum t=24853 : 50 067 Hz sur
+  1040 STE, 50 067 à 50 068 Hz sur Mega STE (Cyprian), 49 172 Hz sur Falcon (DarkLord). Ajouter
+  ce verdict, à ±1 Hz, à `tools/run_hwtst_loop.py`, qui ne juge aujourd'hui que l'horloge du CPU.
+- **Loi de volume du YM2149 de gwEm** · P2 ⭘ — [A] tiers, *Alive* n° 9 (2004) : 16 niveaux d'une
+  voie, mesurés à l'oscilloscope Tektronix sur un Mega ST 2. Comparer à `YM2149::dacTable()` (table
+  de Paulo Simoes, citée [D]) et consigner l'écart ; valeurs citées, pas redistribuées.
+- **Banc OSSC des bordures d'overscan** · P2 ⭘ — [A] tiers, https://ae.dhs.nu/hatari_overscan :
+  STfm WS1 à WS4 et STe à 50,03 Hz capturés par un OSSC 0.79 ; bordure gauche 51/48/51/49 px selon
+  le wakestate (Hatari 48), droite 41-42 px (Hatari 44), 9 lignes de fond au-dessus de l'image
+  (Hatari 0). Réassembler la boucle publiée (`m68k-elf-as` est installé sur le Mac de dev), juger
+  d'abord le relatif (écarts entre wakestates, gauche/droite, 4 px face à ST-LOW), puis rouvrir les
+  items `flixfull` et `shforstv`. Auteur de la page non identifié (site du groupe DHS).
+- **Bit 0 de `$FF820A` sur STE : écran noir** · P2 ⭘ — [A] tiers, Steven Seagal (Steem SSE),
+  atari-forum p=291746 : « on my STE + CRT monitor […] instant black display, reset necessary ».
+  NeoST mémorise le bit sans effet visible apparent : vérifier, puis modéliser.
+- **Débits mémoire du TT et du Falcon (NemBench, CoreMark, CENTEK)** · P2 ⭘ — premiers juges
+  `hardware` possibles du TT et du Falcon. [A] NemBench 2.1, Falcon de série (Xerus, atari-forum
+  p=212023) : ST-RAM 5,475 Mo/s en lecture et 6,660 en écriture en 2 couleurs, ×0,75 en True Color
+  — la contention vidéo que `FALCON_BRINGUP.md` tient en [F] ; TT (t=17970, Cyprian p=463354) :
+  ST-RAM 7,867 Mo/s. Binaire NemBench introuvable. [A] CoreMark de Christian Zietz
+  (https://github.com/czietz/coremark/wiki/Results, `coremark-68k.zip` en release, licence non
+  déclarée) : ST 1,92 ; Mega STE 16 MHz 2,12 sans cache, 3,62 avec ; Falcon 3,17 à 6,49 selon le
+  mode ; TT 7,80 et 8,70. Relire la configuration de chaque ligne avant d'en faire une référence.
+  [A] Archive CENTEK (`bench.zip`, R. Czuba) : à citer seulement, publication interdite sans
+  accord écrit ; la colonne « F030 » de `CT2SPEED.TXT` est un Falcon à carte CT2A.
+- **Hardscroll 4 px de Paulo Simoes** · P3 ⏸ utilisateur — `4bit.prg`, `beemove0.prg`,
+  `beeshft0/1/2.prg`, atari-forum p=236046 (août 2013), pièces jointes réservées aux membres ;
+  relevés écrits, wakestate par wakestate, sur les STF de ljbk et de Nicolas Pomarède. Jugement
+  qualitatif possible (plans décalés, bandes). NeoST n'a ce sujet qu'en `rtl` (`rtl_lomedlo`).
+- **Oracles de grade D/E, priorité basse** · P3 ⭘ — `div68kCycleAccurate.c` d'ijor (GPL-2.0+,
+  cycles exacts de DIVU 76-136 et DIVS 120-156, méthode non dite : [E]) comme oracle dans
+  `neost-selftest` ; cible Atari de cputest de WinUAE (`cputest/atari.S`, `makefile.st`, GPL-2.0,
+  attendus du cœur UAE : [D]) pour les trames d'exception dans le vrai plan mémoire.
+- **Auteurs à solliciter** · P2 ⏸ utilisateur — constats et demandes, sans engagement public :
+  Paulo Simoes (licence de ses programmes de scroll et d'HWTST ; protocole et machine de la table
+  YM 16³) ; Cyprian (ses relevés NemBench du TT, ses « good test programs » remerciés par Steem SSE,
+  le kit de mesure TT/Falcon/Mega STE ci-dessus) ; Christian Zietz (licence de CoreMark 68k,
+  configuration de ses machines, `blitemu` relevé ou non sur un STE) ; auteur de la page OSSC
+  (versionner les huit PNG et le binaire, révision des cartes) ; Rodolphe Czuba (archive CENTEK) ;
+  ijor (pièces jointes et licence des schémas Shifter t=29658 et MMU t=30241) ; Miro Kropáček
+  (netlist et photos du VIDEL et du Combel, https://mikrosk.github.io/decap) ; qq1975b et Xerus
+  (configuration exacte de leurs Falcon). Chaque relevé `hardware` nomme la machine exacte : les
+  relevés connus viennent souvent de machines modifiées (Magnum, CT2A, Falcon à 95 MHz, VME).
+- **Recherches restées sans réponse** · P3 ⏸ source — binaires et licences de NemBench 2.1,
+  GemBench 6 et HWTST ; auteur de la page OSSC ; identité de `FRACTAL.PRG` v2 (CENTEK) ; page
+  wiki `ST_STE_Scanlines` de Troed et ses traces d'analyseur logique ; documentation des tests
+  matériels de Steem SSE et notes de `SSEShifter.cpp` (piste la plus prometteuse) ; fils de mesures
+  d'exxosforum hors celui de Cyprian ; atari-forum p=238938 (début de ligne STE 4 cycles plus tôt) ;
+  pages de projets de chzsoft.de ; licence EEMBC de CoreMark ; fil d'origine de la table YM de
+  Paulo Simoes ; fil EAB où Toni Wilen décrit la vérification de cputest sur le fer ; résultat du
+  test de Cyprian sur la lecture du compteur DMA du STE (t=24853) ; relevés de `blitemu`. Aucune
+  source trouvée pour : VIDEL et vidéo TT sur moniteur réel, SCSI, IACK des MFP et du SCC, blitter
+  du Falcon, port hôte du DSP, vecteurs de test du DSP56001, palette à l'oscilloscope, contention
+  DMA/vidéo du ST, LMC1992, RP5C15, disquette libre relue sur un vrai WD1772.
 
 ### Instruments
 

@@ -1559,7 +1559,12 @@ uint8_t Bus::rdStePads(uint32_t a) {
     // à l'adresse PAIRE ($FF9201 reste lisible en octet), et les mots lightpen
     // $FF9220/22 ne se lisent qu'en mot → bus error déclenchée par le périphérique
     // (comme le FDC $FF8604 en mode octet).
-    if (ioAccessWidth_ == 1 && cpu
+    // Pas sur Falcon : [A] tests/buserror/results/fal_n_b.txt et fal_c_b.txt (archive
+    // Hatari @ 36a8acf0, relevés sur un vrai Falcon, la carte Magnum de fal_n ne touchant
+    // que $FF8060-$FF8063, commit Hatari 95ba6079) : les octets $FF9200-$FF9203 et
+    // $FF9220-$FF9223 s'y lisent sans faute, dans les deux modes de bus. Rejoué de bout en
+    // bout par tools/run_hatari_suite.py (buserror-falcon-b).
+    if (ioAccessWidth_ == 1 && cpu && machine != MachineType::Falcon
         && (a == 0xFF9200 || (a >= 0xFF9220 && a <= 0xFF9223))) {
         cpu->triggerBusError(a, false);   // longjmp/throw, sauf double faute
         return 0xFF;                      // double faute → CPU halté
