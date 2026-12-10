@@ -399,6 +399,12 @@ FULL = FAST + [
     # Les mêmes tests de Cyprian sous TOS 1.62 UK (privé) : même image au pixel qu'EmuTOS.
     ("Tests BLiTTER de Cyprian sur STE sous TOS 1.62 UK (même référence qu'EmuTOS)",
      [sys.executable, str(TOOLS / "run_cyprian_blitter.py"), "--rom", "tos"]),
+    # CoreMark (portage de Christian Zietz, versionné) contre les scores de machines de série du
+    # wiki de C. Zietz ([A], ~50 s) : ST et Mega STE dans ses trois modes, Falcon à 8 MHz. Les
+    # écarts connus du 68030 à 16/32 MHz (TODO § 10, « Cycles de bus du 68030 ») s'affichent
+    # sans faire échouer l'étape ; --strict les compte.
+    ("CoreMark contre les scores de machines de série (ST, Mega STE, Falcon, TT)",
+     [sys.executable, str(TOOLS / "run_coremark.py")]),
     # Closure (Sync) trame par trame (EmuTOS, 8 s au repos) : le saut d'attente STOP gardait mal la
     # phase du 68000 et le grand logo sortait des trames noires ou brouillées isolées, qu'un
     # étalon d'UNE image ne voit pas (2026-11-12, docs/CLOSURE_CHANTIER.md § Cycle 7).

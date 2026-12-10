@@ -73,6 +73,18 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-10 — CoreMark et NemBench : premiers juges du fer pour le 68030
+
+- **Banc `tools/run_coremark.py`** (palier full) : CoreMark de Christian Zietz, versionné, joué
+  sous EmuTOS ; un lanceur en AUTO règle la vitesse du Mega STE (`$FF8E21`) ou du Falcon
+  (`$FF8007`) puis lance le programme. ST, Mega STE à 8 et 16 MHz avec et sans cache, Falcon à
+  8 MHz : à ±2 % des scores de machines de série.
+- **Écarts chiffrés du 68030** : Falcon à 16 MHz −7,6 % en ST haute et +11,6 % en True Color
+  (contention du VIDEL absente), TT depuis la ST-RAM +12,3 %. NemBench 2.1, joué sur le Falcon
+  de NeoST face au Falcon de série de Xerus, localise le premier : les lectures servies par le
+  cache de données sont 20 % trop lentes (environ une horloge de trop par lecture), la ST-RAM
+  4 à 5,5 %. Au `TODO.md`, item « Cycles de bus du 68030 sur le Falcon et le TT ».
+
 ## 2026-12-10 — NemBench, CoreMark et relevés OSSC versionnés ; trois relevés du blitter
 
 - **Versionnés tels quels, avec attribution** (règle du projet pour les sources sans licence) :

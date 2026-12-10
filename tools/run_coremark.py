@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""CoreMark sur ST, Mega STE, TT et Falcon contre les scores de machines de série.
+
+CoreMark mesure la vitesse du processeur émulé contre l'horloge système émulée (_hz_200) :
+il juge la durée des instructions, les états d'attente et la contention vidéo, d'un bloc.
+
+[A] Scores de machines de série, wiki de Christian Zietz
+    https://github.com/czietz/coremark/wiki/Results @ d9272da (messages sources sur
+    forum.atari-home.de, topic 15024) : « Stock ST / MegaST / MegaSTE @ 8 MHz » 1.92 ;
+    « MegaSTE @ 16 MHz, no cache » 2.12 ; « MegaSTE @ 16 MHz, cache on » 3.62 ;
+    « Falcon @ 8 MHz, 16 colors » 3.17 ; « Falcon @ 16 MHz in Truecolor » 5.38 ;
+    « Falcon @ 16 MHz in ST high » 6.49 ; « TT, ran from ST-RAM » 8.70. Deux décimales :
+    ±0,5 % d'arrondi, plus la configuration non dite (TOS, moniteur, résolution exacte).
+[F] Configurations reconstruites : moniteur VGA pour la ST haute, RGB 320×200 pour le True
+    Color, VGA 640×480 pour les 16 couleurs à 8 MHz ; TT sans TT-RAM. Tranché par : les
+    messages sources (topic 15024, msg237339 et msg253658).
+
+Programme : coremark-68k.zip de la release « atari_port » (disks/etalons/coremark/, Apache-2.0,
+portage de Christian Zietz), joué sous EmuTOS. Un lanceur en AUTO règle la vitesse
+($FFFF8E21 sur Mega STE : bit 1 16 MHz, bit 0 cache ; bit 0 de $FFFF8007 sur Falcon) puis
+lance C:\\COREMARK.TOS par Pexec ; le score est lu dans la console (--console-log).
+
+  python3 tools/run_coremark.py              # tous les cas, verdict
+  python3 tools/run_coremark.py --only st-8  # un cas
+
+Verdict par cas : écart au score publié dans la tolérance (TOL) → OK ; au-delà → ÉCART.
+Les cas marqués « connu » sont des écarts déjà au TODO : ils s'affichent sans faire échouer
+le banc tant que --strict n'est pas donné. Un CoreMark qui ne se valide pas (« Correct
+operation validated » absent) est toujours un échec : le CPU émulé calcule faux.
+
+(c) 2026 VERHILLE Arnaud — projet NeoST.
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HEADLESS = ROOT / "build" / ("neost-headless.exe" if sys.platform == "win32" else "neost-headless")
+ARCHIVE = ROOT / "disks" / "etalons" / "coremark" / "coremark-68k.zip"
+TOL = 0.02          # ±2 % : arrondi à deux décimales et dispersion de machines de série
+
+# Réglage en superviseur, mots 68000.
+MSTE = lambda v: [0x11FC, v & 0xFF, 0x8E21]          # move.b #v,$ffff8e21.w
+FALCON_8MHZ = [0x08B8, 0x0000, 0x8007]               # bclr #0,$ffff8007.w
+FALCON_16MHZ = [0x08F8, 0x0000, 0x8007]              # bset #0,$ffff8007.w
+
+# (id, ROM, machine, mémoire, options, réglage, score publié, ligne du wiki, connu)
+CASES = [
+    ("st-8", "roms/etos192us.img", "st", "1m", [], [], 1.92,
+     "Stock ST / MegaST / MegaSTE @ 8 MHz", False),
+    ("megaste-8", "roms/etos256us.img", "megaste", "1m", [], MSTE(0x00), 1.92,
+     "Stock ST / MegaST / MegaSTE @ 8 MHz", False),
+    ("megaste-16", "roms/etos256us.img", "megaste", "1m", [], MSTE(0x02), 2.12,
+     "MegaSTE @ 16 MHz, no cache", False),
+    ("megaste-16-cache", "roms/etos256us.img", "megaste", "1m", [], MSTE(0x03), 3.62,
+     "MegaSTE @ 16 MHz, cache on", False),
+    ("falcon-16-sthigh", "roms/etos512us.img", "falcon", "4m",
+     ["--monitor", "vga", "--desk-mode", "0098"], FALCON_16MHZ, 6.49,
+     "Falcon @ 16 MHz in ST high", True),
+    ("falcon-16-truecolor", "roms/etos512us.img", "falcon", "4m",
+     ["--monitor", "rgb", "--desk-mode", "0024"], FALCON_16MHZ, 5.38,
+     "Falcon @ 16 MHz in Truecolor", True),
+    ("falcon-8-16col", "roms/etos512us.img", "falcon", "4m",
+     ["--monitor", "vga", "--desk-mode", "001A"], FALCON_8MHZ, 3.17,
+     "Falcon @ 8 MHz, 16 colors", False),
+    ("tt-stram", "roms/etos512us.img", "tt", "4m", [], [], 8.70,
+     "TT, ran from ST-RAM", True),
+]
+
+
+def launcher(setup: list[int]) -> bytes:
+    """PRG : Mshrink, Super, réglage, Super, Pexec(0, "C:\\COREMARK.TOS", "", NULL), Pterm0."""
+    w = [0x2A6F, 0x0004, 0x4FFA, 0]                       # movea.l 4(sp),a5 ; lea pile(pc),sp
+    fix = [(len(w) - 1, "stk")]
+    w += [0x2F3C, 0x0000, 0x0400, 0x2F0D, 0x4267, 0x3F3C, 0x004A, 0x4E41, 0x4FEF, 0x000C]
+    w += [0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F, 0x2E00]  # Super(0) ; move.l d0,d7
+    w += setup
+    w += [0x2F07, 0x3F3C, 0x0020, 0x4E41, 0x5C8F]          # Super(d7)
+    w += [0x42A7, 0x487A, 0]                               # clr.l -(sp) ; pea cmd(pc)
+    fix.append((len(w) - 1, "cmd"))
+    w += [0x487A, 0]                                       # pea nom(pc)
+    fix.append((len(w) - 1, "name"))
+    w += [0x4267, 0x3F3C, 0x004B, 0x4E41, 0x4FEF, 0x0010, 0x4267, 0x4E41]
+    at = {}
+    name = b"C:\\COREMARK.TOS\0"
+    if len(name) & 1:
+        name += b"\0"
+    at["name"] = len(w)
+    w += [int.from_bytes(name[i:i + 2], "big") for i in range(0, len(name), 2)]
+    at["cmd"] = len(w)
+    w += [0] * 129                                         # ligne de commande vide, puis pile
+    at["stk"] = len(w)
+    w += [0]
+    for idx, label in fix:
+        w[idx] = (2 * (at[label] - idx)) & 0xFFFF
+    text = b"".join(x.to_bytes(2, "big") for x in w)
+    return (0x601A).to_bytes(2, "big") + len(text).to_bytes(4, "big") + bytes(22) + text + bytes(4)
+
+
+def run_case(case, work: Path) -> tuple[float | None, str]:
+    cid, rom, machine, mem, opts, setup, *_ = case
+    drive = work / cid
+    (drive / "AUTO").mkdir(parents=True)
+    with zipfile.ZipFile(ARCHIVE) as z:
+        (drive / "COREMARK.TOS").write_bytes(z.read("COREMARK.TOS"))
+    (drive / "AUTO" / "A_CM.PRG").write_bytes(launcher(setup))
+    log = work / f"{cid}.txt"
+    cmd = [str(HEADLESS), str(ROOT / rom), "--machine", machine, "--mem", mem, "--no-disk",
+           *opts, "--gemdos", str(drive), "--console-log", str(log), "--frames", "3000"]
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=1200)
+    text = log.read_text(errors="replace") if log.exists() else ""
+    m = re.search(r"Iterations/Sec\s*:\s*([0-9.]+)", text)
+    if "Correct operation validated" not in text or not m:
+        return None, f"pas de résultat validé (code {r.returncode}) : " + " / ".join(text.splitlines()[-3:])
+    return float(m.group(1)), ""
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--only", help="ids séparés par des virgules")
+    ap.add_argument("--strict", action="store_true", help="les écarts connus échouent aussi")
+    a = ap.parse_args()
+    if not HEADLESS.exists():
+        print(f"{HEADLESS} absent — cmake --build build", file=sys.stderr)
+        return 2
+    only = set(a.only.split(",")) if a.only else None
+    cases = [c for c in CASES if not only or c[0] in only]
+    failed = 0
+    with tempfile.TemporaryDirectory(prefix="neost-coremark-") as tmp:
+        for case in cases:
+            cid, rom, *_, want, label, known = case
+            if not (ROOT / rom).exists():
+                print(f"  SKIP {cid}: {rom} absent")
+                continue
+            got, why = run_case(case, Path(tmp))
+            if got is None:
+                print(f"  FAIL {cid}: {why}")
+                failed += 1
+                continue
+            dev = got / want - 1
+            ok = abs(dev) <= TOL
+            tag = "OK  " if ok else ("CONNU" if known and not a.strict else "ÉCART")
+            print(f"  {tag} {cid:20s} {got:7.3f} it/s   fer {want:5.2f} ({dev:+6.1%})   [A] « {label} »")
+            if not ok and (a.strict or not known):
+                failed += 1
+    print("CoreMark : " + ("OK" if not failed else f"{failed} cas hors tolérance (±{TOL:.0%})"))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
