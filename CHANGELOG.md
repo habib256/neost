@@ -93,7 +93,8 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   `unzip` les crée en mode 000 ; le disque GEMDOS ne les lit pas et la démo s'arrête sur « file
   not found ». `run_falcon_demos.py` refuse désormais un titre aux fichiers illisibles. La mesure
   « Electric Night −0,1 % » de l'allègement du rattrapage DSP, faite sur l'écran d'alerte, est
-  barrée dans `docs/PERFORMANCE.md`.
+  remesurée démo démarrée : −0,8 % d'instructions, −0,4 % de cycles, état identique
+  (`docs/PERFORMANCE.md`).
 
 ## 2026-12-10 — CoreMark et NemBench : premiers juges du fer pour le 68030
 
@@ -184,7 +185,7 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   dernière ligne) ; date DSP sans division ; instantanés de boucle d'attente hors de la pile ;
   avance du PC, boucles DO et test d'interruption en ligne dans le cas courant.
 - **Mesure** : −7,5 % d'instructions sur Sonolumineszenz, −5,5 % sur Lockup, −3,9 % sur
-  Beams ; empreintes d'état identiques sur huit charges, ST et TT compris.
+  Beams, −0,8 % sur Electric Night (remesuré, voir plus haut) ; empreintes d'état identiques sur huit charges, ST et TT compris.
   [Détail](docs/PERFORMANCE.md#8-sonolumineszenz-dans-le-gui-dun-macbook-air-2026-12-10)
 
 ## 2026-12-10 — Sonolumineszenz au GUI : ralentissements mesurés

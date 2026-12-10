@@ -388,10 +388,10 @@ instructions. Le coût fixe d'un appel compte donc autant que l'interpréteur.
 | Sonolumineszenz, 1 500 trames depuis la trame 11 000 | 171,2 G | 158,4 G | −7,5 % |
 | Lockup (TOS 4.04, 4 200 trames) | 383,8 G | 362,6 G | −5,5 % |
 | Beams (TOS 4.04, 4 500 trames) | 346,9 G | 333,3 G | −3,9 % |
-| ~~Electric Night (TOS 4.04, 4 800 trames)~~ | ~~242,8 G~~ | ~~242,5 G~~ | invalide : la démo ne démarrait pas (archive Atari extraite par `unzip` en mode 000, « file not found » ; constaté le 2026-12-10) |
+| Electric Night (TOS 4.04, 4 800 trames) | 248,3 G | 246,3 G | −0,8 % (−0,4 % de cycles), remesuré le 2026-12-10 : la première mesure (242,8 → 242,5 G, −0,1 %) portait sur l'écran d'alerte, la démo ne démarrant pas (archive Atari extraite par `unzip` en mode 000) ; refaite avec `cmake -E tar`, binaires de `79bef1a7` et `56333c1a`, tunnel 3D visible à la trame 4 800 |
 | Bureaux Falcon, TT, STE, ST (1 200 trames) | — | — | 0 à −0,3 % |
 
-Empreintes d'état identiques sur les huit charges (Electric Night sur son écran d'alerte, cf. ligne barrée). Temps processeur du banc Sonolumineszenz :
+Empreintes d'état identiques sur les huit charges (Electric Night remesuré démo démarrée : 16 empreintes identiques). Temps processeur du banc Sonolumineszenz :
 15,5 s avant, 12,7 s après (Mac chargé, indicatif).
 
 **Reste** : l'interpréteur lui-même (`dsp56k_execute_instruction`, `dsp_calc_ea`, `dsp_pm_*`,
