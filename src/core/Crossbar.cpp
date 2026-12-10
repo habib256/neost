@@ -88,6 +88,7 @@ void Crossbar::reset() {
     gpio_.fill(0);
     play_ = Channel{}; rec_ = Channel{};
     for (Domain& d : dom_) d = Domain{};
+    nextValid_ = false;
     playHsMaster_ = playHsFrame_ = recHsFrame_ = false;
     hsShift_ = 0; hsPrimed_ = false; monoByte_ = 0; playIdle_ = true; playFrameData_ = false;
     xmitWord_ = 0; xmitLoaded_ = false;
@@ -107,6 +108,7 @@ void Crossbar::setUnitsPerSecond(int64_t ups) {
     if (ups <= 0 || ups == ups_) return;
     ups_ = ups;
     for (Domain& d : dom_) d.n = 0;   // le repère de chaque domaine est recalculé
+    nextValid_ = false;
     reconfigure();
     notifyNext();
 }
@@ -116,6 +118,7 @@ void Crossbar::setExternalClockHz(int64_t hz) {
     if (hz == extHz_) return;
     extHz_ = hz;
     dom_[2].n = 0;
+    nextValid_ = false;
     reconfigure();
     notifyNext();
 }
@@ -285,6 +288,7 @@ void Crossbar::reconfigure() {
         d.words = uint8_t(std::min(words, 8u));
         if (d.slot > d.words) { d.slot = 0; d.ticks += 256 * int64_t(d.n); }
     }
+    nextValid_ = false;
     dirty_ = false;
 }
 
@@ -296,14 +300,19 @@ int64_t Crossbar::slotDate(const Domain& d) const {
 }
 
 int64_t Crossbar::nextEvent() const {
+    if (nextValid_) return nextCache_;
     int64_t best = INT64_MAX;
     for (const Domain& d : dom_)
         if (d.n && d.words) best = std::min(best, slotDate(d));
+    nextCache_ = best;
+    nextValid_ = true;
     return best;
 }
 
 void Crossbar::runTo(int64_t date) {
     for (;;) {
+        // Rien d'échu (cas courant) : pas de recherche du domaine.
+        if (nextEvent() > date) break;
         int pick = -1;
         int64_t when = INT64_MAX;
         for (int i = 0; i < 3; ++i) {
@@ -316,6 +325,7 @@ void Crossbar::runTo(int64_t date) {
         if (when > now_) now_ = when;
         Domain& d = dom_[pick];
         const unsigned slot = d.slot;
+        nextValid_ = false;
         if (++d.slot > d.words) {
             d.slot = 0;
             // Nombre de créneaux relu à chaque trame : le DSP peut avoir changé CRA ou CRB.
@@ -1080,6 +1090,7 @@ void Crossbar::serialize(StateArchive& ar) {
         ar.arr(c->fifo); ar(c->fifoRd); ar(c->fifoCount);
         ar.check(c->fifoRd < 32 && c->fifoCount <= 32, "Crossbar FIFO");
     }
+    nextValid_ = false;
     for (Domain& d : dom_) {
         ar(d.clock); ar(d.n); ar(d.words); ar(d.slot); ar(d.epoch); ar(d.ticks); ar(d.num); ar(d.den);
         ar.check(d.n <= 16 && d.words <= 8 && (d.words == 0 || d.slot <= d.words)

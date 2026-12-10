@@ -295,6 +295,12 @@ private:
     // ---- Non sérialisé ----
     bool dirty_ = false;                 // domaines à recalculer
     int64_t notified_ = INT64_MIN;       // dernière échéance annoncée par onNextEvent
+    // Cache de nextEvent() (hors état) : le minimum des dates des domaines, recalculé
+    // seulement après un changement de domaine (reconfigure, créneau servi, chargement).
+    // runTo est appelé à chaque rattrapage du DSP, des dizaines de milliers de fois par
+    // trame, presque toujours sans créneau échu.
+    mutable int64_t nextCache_ = 0;
+    mutable bool nextValid_ = false;
     std::function<int64_t()> clock_;
     Dsp56001* dsp_ = nullptr;
     std::function<void(int64_t)> dspSync_;
