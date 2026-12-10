@@ -477,6 +477,53 @@ tests de Cyprian avant son accord ; seul son versionnement attend l'auteur.
   du Falcon, port hôte du DSP, vecteurs de test du DSP56001, palette à l'oscilloscope, contention
   DMA/vidéo du ST, LMC1992, RP5C15, disquette libre relue sur un vrai WD1772.
 
+### Pistes relevées dans the-st (2026-12-10)
+
+[the-st](https://github.com/laurentprudhon/the-st) (Apache-2.0, 1040 STE en C#/.NET, en
+conception) n'a aucune mesure sur le fer et prend NeoST pour référence ; ses lectures de documents
+primaires signalent des pistes. Rien n'en est copié : chaque document se récupère à sa source, avec
+URL et empreinte (son dossier `atari-st-hardware/docs/downloads/` redistribue des manuels sans
+licence). Ses propres affirmations sans source sont [E].
+
+- **Retard de TAI par le 74LS164 U900 sur STE** · P2 ⭘ — [B] schéma STE C300780-001 rév. A,
+  feuille 2 (`extern/mistery/doc`) : XSINT passe par U211A puis U900 cadencé par CLK2, sortie QH
+  (broche 13) vers TAI (broche 19) ; un front arrive ~4 µs (~32 cycles) plus tard, l'autre est
+  immédiat (remise à zéro). NeoST ne le modélise que sur TT (`DmaSound.cpp`, `DmaSound.hpp`) et
+  `docs/HATARI_MAPPING.md` le dit non émulé ; Hatari le réserve aux « later revisions », ce que la
+  rév. A contredit. Lire la polarité sur la feuille 2, puis l'activer sur STE et Mega STE.
+- **Extraire tout `ASICs-new.zip`** · P2 ⭘ — `tools/setup_silicon_refs.sh` ne garde que `*.pdf`,
+  `*.PDF` et `*.txt` : restent dehors `TXL/DWG/SMOD.TXT` (mémo d'avril 1988 : impulsion SINT de
+  480 ns, fins de trame — NeoST fait retomber et remonter XSINT au même instant,
+  `DmaSound.cpp`), `4081GATE.DOC`, les chaînes des `.DWG` et `SIM/4082C.OPF` (brochage du blitter
+  en texte). `4021.pdf` (blitter TA-4021, 1986) est extrait mais cité nulle part. Lire aussi
+  `ST4081S.PDF` p. 22 (table du multiplexeur d'adresses, que `CYCLE_ACCURACY.md` cite d'après le
+  RTL [D]) et p. 47-49 (« ST TIMING », chronogramme des créneaux).
+- **Documents primaires à rapatrier** · P2 ⭘ — manuel Atari du BLiTTER du 25 janvier 1990
+  (`web.archive.org/web/2020id_/http://dev-docs.atariforge.org/files/BLiTTER_1-25-1990.pdf` ; il
+  dirait que le blitter « will yield to other DMA devices », à vérifier sur le PDF : monterait en
+  [B] l'item « DMA externe prioritaire sur le blitter en HOG ») ; ACSI/DMA Integration Guide
+  d'Atari (1991, double strobe non modélisé) ; fiche du LMC1992 (TL/H/10789, recueil National
+  1995) ; manuels de service du SM124 (répartition verticale en mono : the-st y lit 66 lignes
+  au-dessus et 34 en dessous, NeoST suit Hatari et `gstmcu.v:934-1007 @ 4a6db7cc`). Épingler
+  chacun dans `setup_silicon_refs.sh`.
+- **Largeur de tranche du blitter : relevé de Cyprian** · P2 ⭘ — [A] rapporté, atari-forum
+  t=38994 : 65 accès sur STE, 66 sur Mega STE, dont 63 de données. Lire le fil ; `Blitter.cpp`
+  garde « [F] La largeur reste sans relevé ».
+- **Étiquette des coupures du LMC1992** · P3 ⭘ — `DmaSound.cpp` dit « coupures MESURÉES » pour des
+  valeurs reprises d'Hatari ([D]). Ré-étiqueter d'après la fiche et le schéma STE, feuille 5
+  (C528-C536 = 8,2 nF [B] ; the-st annonce 6,8 nF d'après un magazine, à tort). Code de mixage 00 :
+  la fiche dit « OPEN », l'addendum STE −12 dB (NeoST suit l'addendum) ; tranché par le routage de
+  la feuille 5.
+- **Table BCD de flamewing** · P3 ⭘ — [A] hors ST : ABCD, SBCD et NBCD avec les drapeaux N et V
+  que le manuel déclare indéfinis, validée sur deux Mega Drive. Comparer à Moira.
+- **Citation de Christian Zietz sur les touches tenues au reset (IKBD)** · P3 ⭘ — [A] rapporté
+  dans le source d'EmuTOS ; cohérent avec `src/io/Ikbd.cpp`, à citer.
+- **Méthode** · P3 ⭘ *(proposé)* — un registre des questions ouvertes indexant les « Tranché
+  par » aujourd'hui dispersés ; une section « ce que ce vert ne prouve pas » par palier ; des
+  gardes lues dans l'OS invité (`_frclock` +N±1 par trame, `_gl_apid` non nul) ; deux règles :
+  chercher si quelqu'un a déjà mesuré avant de poser un F, et « une source citée n'est pas une
+  source lue ». Un accord entre MiSTery et `ST4081S.PDF` n'est pas deux témoins.
+
 ### Instruments
 
 - **Suite de tests d'Hatari : restes** · P2 ⏸ source — `run_hatari_suite.py` rejoue cycles, blitter,
