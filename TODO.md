@@ -498,8 +498,19 @@ réservée aux membres d'un forum reste à rapatrier par l'auteur du projet (auc
   3. tests blitter de Cyprian : t=30908 p=313060, 313181, 313292 (`BLiT_H6a4c`) ; t=11630 p=96197
      (2007, capture d'un STE réel) ; t=24488 p=224344 ; t=26988 p=259999 (débit HOG/BLIT) ;
   4. Falcon : t=45254 p=484606 (`FalconBLiTTER.zip`, source) et les traces OneDrive de p=484654 ;
-  5. t=40138 p=412763 (version du blitter, ijor) ; t=46862 p=506829 (`BLITBUG.PRG`).
-  Sans licence déclarée : versionnables tels quels avec attribution (règle ci-dessus).
+  5. t=40138 p=412763 (version du blitter, ijor) ; t=46862 p=506829 (`BLITBUG.PRG`) ;
+  6. GLUE et overscan : p=76105, fil « 68000 clock cycles table » (programmes de bascules
+     d'overscan et relevés sur STF et STE réels, par wakestate : « 44 cases… none of these 24
+     work on my STF ») ; p=238938 (début de ligne haute résolution 4 cycles plus tôt sur STE,
+     fil à lire : bloqué par Cloudflare en invité) ;
+  7. blitter : t=38994, « STE Blitter » (65 accès sur STE, 66 sur Mega STE, à lire) ;
+  8. NemBench : p=233999 et p=234074 (capture `Falcon 030 Magnum.jpg`, Falcon à carte Magnum) ;
+  9. YACHT (table de cycles du 68000 de Nemesis, 2013) : t=24710 ;
+  10. decap du Falcon (mikro) : t=45152, p=486755, p=502155 (photos et netlist du VIDEL et du
+      Combel, quand elles seront publiées) ; decap ST d'ijor : item « Pièces jointes des fils
+      decap d'atari-forum » ci-dessus (t=29658, t=30241).
+  Sans licence déclarée : versionnables tels quels avec attribution (règle ci-dessus). Une fois
+  rapatriés : `disks/etalons/<auteur>/` avec `README.txt` (source, empreinte), comme Cyprian.
 - **Auteurs à solliciter** · P2 ⏸ utilisateur — constats et demandes, sans engagement public :
   Paulo Simoes (protocole et machine de la table YM 16³ ; ses programmes, sans licence, se
   versionnent avec attribution) ; Cyprian (ses relevés NemBench du TT, ses « good test programs » remerciés par Steem SSE,
