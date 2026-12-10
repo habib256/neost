@@ -254,6 +254,45 @@ void testFalconFieaCache() {
     expect(d[6] + d[7] == 6, "Falcon caches : 2 x TST.W (4,A0) = 12 horloges, remis (queue fea 2)", d[6] + d[7]);
 }
 
+void testFalconMoveCache() {
+    // MOVE au tableau du MC68030 (patch NeoST, Moira::moveCache030, 2026-12-10) :
+    // [B] MC68030 UM 3e éd. § 11.6.1 p. 11-26 (fea (An) 3, (d16,An) 4) et § 11.6.6 p. 11-37
+    //   (MOVE EA,Dn 2) ; § 11.4 règle 1 : une horloge de moins quand l'opérande vient du cache
+    //   de données et que la queue fea vaut 1 ou 2. Attendu : move.w (a0),d2 4 horloges,
+    //   move.w (4,a0),d2 5, move.l (a0),d3 4. La colonne 68020 de Moira donnait 5, 6 et 5.
+    // [A] NemBench 2.1 (« 16bit read (100% hit) », boucle de move.w (a0),Dn) : ~3,9 horloges
+    //   par lecture sur le Falcon de série de Xerus (atari-forum p=212022).
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // E00030 move #$2700,sr
+        0x11FC, 0x0021, 0x8007,             // E00034 move.b #$21,$ffff8007.w (16 MHz)
+        0x203C, 0x0000, 0x0101,             // E0003A move.l #$0101,d0 (EI + ED)
+        0x4E7B, 0x0002,                     // E00040 movec d0,cacr
+        0x41F8, 0x1000,                     // E00044 lea $1000.w,a0
+        0x7201,                             // E00048 moveq #1,d1
+        0x3410,                             // E0004A move.w (a0),d2      fea (An) 3 + 2 − 1
+        0x3410,                             // E0004C move.w (a0),d2
+        0x3428, 0x0004,                     // E0004E move.w (4,a0),d2    fea (d16,An) 4 + 2 − 1
+        0x3428, 0x0004,                     // E00052 move.w (4,a0),d2
+        0x2610,                             // E00056 move.l (a0),d3      3 + 2 − 1
+        0x2610,                             // E00058 move.l (a0),d3
+        0x6002,                             // E0005A bra.b E0005E
+        0x4E71,                             // E0005C nop (sauté)
+        0x51C9, 0xFFEA,                     // E0005E dbf d1,E0004A
+        0x60FE,                             // E00062 bra *
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 6 + 8);                     // préparation et premier tour (remplissage)
+    const auto d = stepTimes(m, 6);
+    expect(m.cpu.pc() == 0xE0005A, "Falcon MOVE : second tour mesuré", m.cpu.pc());
+    // 16 MHz : 2 horloges par cycle d'ordonnanceur.
+    expect(d[0] + d[1] == 4, "Falcon caches : 2 x MOVE.W (A0),D2 = 8 horloges (tableau 68030)", d[0] + d[1]);
+    expect(d[2] + d[3] == 5, "Falcon caches : 2 x MOVE.W (4,A0),D2 = 10 horloges (tableau 68030)", d[2] + d[3]);
+    expect(d[4] + d[5] == 4, "Falcon caches : 2 x MOVE.L (A0),D3 = 8 horloges (tableau 68030)", d[4] + d[5]);
+}
+
 int testBus030Cycles() {
     g_fail = 0;
     testFalcon();
@@ -261,6 +300,7 @@ int testBus030Cycles() {
     testFalconOperands();
     testFalconFullFormatCache();
     testFalconFieaCache();
+    testFalconMoveCache();
     testTt();
     return g_fail;
 }

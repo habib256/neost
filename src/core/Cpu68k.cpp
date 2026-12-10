@@ -825,7 +825,7 @@ public:
     //   d'instructions supposent un cycle de deux horloges par opérande, et § 11.5 : les
     //   attentes s'ajoutent au temps de l'instruction. Chaque octet coûte donc
     //   kDspHostBusCycle horloges, moins les deux que la table compte déjà pour l'opérande.
-    // [F] Une attente par octet : quatre horloges au lieu des trois du minimum. Les équations
+    // [F] Deux attentes par octet : cinq horloges au lieu des trois du minimum. Les équations
     //   de U44 manquent et le DSP n'impose rien ([B] DSP56001 Data Sheet 1991, Host I/O
     //   Timing, lignes 31-32 : HEN actif ou inactif ≥ 19 ns à 27 MHz). La valeur est la plus
     //   petite que tolère le logiciel réel. Warum et Autowaschen Verboten (Lazer, 1993)
@@ -835,12 +835,13 @@ public:
     //   1). La lecture de ST-RAM, asynchrone, ajoute au moins 1 horloge, et les deux octets du
     //   port à trois horloges en ajoutent 4. Total : 11 horloges, soit 22 Tc, trop peu pour
     //   la boucle DSP. Il manque au moins deux attentes par mot, en DRAM ou au port. NeoST
-    //   les met au port, seul endroit qui ne touche pas le reste du Falcon : Moira compte 8
-    //   horloges, plus 2 × 4 − 2, soit 14 horloges ou 28 Tc. Depuis que la ST-RAM paie ses
-    //   4 horloges (bus030Cycle), l'essai à trois horloges par octet perd encore des mots au
-    //   cas 5 de run_falcon_dsp.py (2026-12-04) : l'attente reste au port. Tranché par : les
-    //   équations de U44/U67/U68, ou une boucle `move.l (a0)+,$ffffa204.w` chronométrée sur
-    //   un Falcon.
+    //   les met au port, seul endroit qui ne touche pas le reste du Falcon. Depuis le
+    //   2026-12-10, Moira compte MOVE au tableau du 68030 (Moira::moveCache030) : 7 horloges,
+    //   6 quand la source vient du cache de données, comme le manuel ; avec deux attentes par
+    //   octet, 6 + 2 × 5 − 2 = 14 horloges, soit 28 Tc, la marge d'avant. Une seule attente
+    //   (12 horloges, 24 Tc) écrase un mot au cas 5 de run_falcon_dsp.py ; elle ne passait que
+    //   parce que Moira comptait alors 8 horloges, colonne 68020. Tranché par : les équations
+    //   de U44/U67/U68, ou une boucle `move.l (a0)+,$ffffa204.w` chronométrée sur un Falcon.
     //   [D] Hatari falcon/dsp.c:871,897 @ a03cd7c3 ajoute M68000_WaitState(4) par octet après
     //   le premier ; son profileur y mesure 11,6 horloges par `move.w (a1)+,(a3)` en cache
     //   (Hmmm) et 21 par `move.l d0,$ffffa204.w` (Warum).
@@ -850,7 +851,7 @@ public:
     //   en bloc à la fin par Moira : la date garde ce retard-là ([F], au plus le temps de
     //   table de l'instruction ; Hatari, qui fait tourner son DSP après l'instruction, le
     //   garde entier).
-    static constexpr int kDspHostBusCycle = 4;   // horloges du 68030 par octet : 3 [B] + 1 [F]
+    static constexpr int kDspHostBusCycle = 5;   // horloges du 68030 par octet : 3 [B] + 2 [F]
     static bool falconDspHost(moira::u32 a) {
         return (a & 0xFFFFF8u) == 0xFFA200u && g_cur->bus->machine == MachineType::Falcon;
     }

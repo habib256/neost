@@ -465,7 +465,7 @@ de comparaison ; aucune modification de l'émulation matérielle n'en découle.
 Corpus réuni pour le critère de l'auteur : « le TT et le Falcon lancent sans erreurs des
 démos rasters complexes ». Freeware de la scène, jamais versionné : téléchargé dans un
 dossier de travail, une archive par sous-dossier (`unzip` dans `falcon/<nom>` ou
-`tt/<nom>`). Rejeu : `tools/run_falcon_demos.py --corpus DIR` (ou `NEOST_DEMO_CORPUS`).
+`tt/<nom>`). Rejeu : `tools/run_falcon_demos.py --corpus DIR` (ou `NEOST_DEMO_CORPUS`). ⚠ Les archives d'Atari (hôte « atr » au `zipinfo`) n'ont pas de droits Unix : `unzip` crée leurs fichiers en mode 000, illisibles par le disque GEMDOS (Electric Night, 124 Beers…) ; extraire avec `cmake -E tar xf`, ou `chmod -R u+r` après `unzip`. Le banc refuse un titre aux fichiers illisibles (2026-12-10).
 Lancement par le disque GEMDOS hôte et `--auto` (Hatari : `--harddrive` et `--auto`).
 Falcon : TOS 4.04, 4 Mio, RGB. TT : TOS 3.06 UK, 4 + 4 Mio, VGA (ECL pour Monscape),
 Espace à la trame 800. URL relevées sur pouet.net le 2026-12-04. La table de compatibilité
