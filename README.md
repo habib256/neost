@@ -207,8 +207,8 @@ to EmuTOS; the Android package carries EmuTOS and the empty floppy only:
 | `cubase_lite.st` | Steinberg | Cubase Lite, freeware since 1999, on the MIDI ports |
 | `sting_ethernec.st` | STinG + EtherNEC driver | the TCP/IP stack for the built-in network |
 
-The web page adds more ST demos and four Falcon030 demos from the scene — Sonolumineszenz
-(Avena), Lockup (Mystic Bytes), Beams (tSCc) and Electric Night (Dune) — each started in
+The web page adds more ST demos and three Falcon030 demos from the scene — Sonolumineszenz
+(Avena), Lockup (Mystic Bytes) and Electric Night (Dune) — each started in
 its own configuration; a demo's archive is downloaded only when you launch it.
 [Licences and sources](packaging/licenses/THIRD-PARTY.txt)
 

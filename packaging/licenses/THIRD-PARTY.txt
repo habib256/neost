@@ -89,14 +89,13 @@ configuration the page gives them:
 `ika_compofylla.st`, `shforstv.st` and `whatifgame.st` are FAT12 containers holding the
 original program unmodified in `AUTO\` (see `disks/etalons/demos/README.txt`).
 
-Four Falcon030 demos are served next to the web page as their original archives,
+Three Falcon030 demos are served next to the web page as their original archives,
 unmodified, and loaded as drive C: only when chosen (`disks/etalons/falcon/README.txt`):
 
 | File                  | Production          | Authors            | Year |
 |-----------------------|---------------------|--------------------|------|
 | `sono1_2.zip`         | Sonolumineszenz 1.2 | Avena              | 1997 |
 | `lockup_v13.zip`      | Lockup 1.3          | Mystic Bytes       | 2018 |
-| `beams_v01.zip`       | Beams               | tSCc               | 2005 |
 | `electric.zip`        | Electric Night      | Dune               | 2016 |
 
 They are included as freely-distributed demoscene works — productions released to be
