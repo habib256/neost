@@ -1,12 +1,10 @@
 # Community 617
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **Domain** (10 connections) — `src/core/Crossbar.hpp`
-- **.slotDate()** (5 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::nextEvent()** (3 connections) — `src/core/Crossbar.cpp`
 - **clock** (1 connections) — `src/core/Crossbar.hpp`
 - **den** (1 connections) — `src/core/Crossbar.hpp`
 - **epoch** (1 connections) — `src/core/Crossbar.hpp`
@@ -18,19 +16,16 @@
 
 ## Relationships
 
-- [Community 133](Community_133.md) (3 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

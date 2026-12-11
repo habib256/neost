@@ -1,34 +1,33 @@
 # Community 487
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
-- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
-- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
-- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
-- **CBuf** (3 connections)
-- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
-- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
-- **EXTERN_C_BEGIN** (1 connections)
+- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **.finish()** (5 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **vector** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 349](Community_349.md) (2 shared connections)
-- [Community 409](Community_409.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
+- [Community 303](Community_303.md) (3 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zBuf.c`
-- `extern/lzma/7zBuf.h`
+- `tests/mfp_internal_loopback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (77%)
+- INFERRED: 3 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

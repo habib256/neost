@@ -1,72 +1,70 @@
 # Community 58
 
-> 85 nodes
+> 88 nodes
 
 ## Key Concepts
 
-- **main()** (99 connections) — `src/headless/main_headless.cpp`
-- **runDueFrames()** (33 connections) — `src/gui/AppLoop.cpp`
+- **main()** (98 connections) — `src/headless/main_headless.cpp`
+- **main()** (54 connections) — `src/android/main_android.cpp`
 - **Rewind** (31 connections) — `src/core/Rewind.hpp`
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **.parkedInInstruction()** (18 connections) — `src/core/Machine.hpp`
+- **2026-12-04 — TT030 et Falcon030 : restes des lots** (18 connections) — `CHANGELOG.md`
 - **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
 - **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
 - **.blocker()** (15 connections) — `src/core/Rewind.hpp`
+- **string** (12 connections)
 - **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
-- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **prepareData()** (9 connections) — `src/android/main_android.cpp`
+- **.count()** (8 connections) — `src/core/Rewind.hpp`
+- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
+- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
+- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
 - **Snap** (7 connections) — `src/core/Rewind.hpp`
-- **.active()** (7 connections) — `src/io/GemdosHd.hpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **falconCpuName()** (6 connections) — `src/core/MachineType.hpp`
-- **.isStateWithMedia()** (5 connections) — `src/core/Machine.hpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **Machine** (7 connections)
+- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
+- **timing()** (6 connections) — `src/core/VideoGlue.hpp`
+- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
+- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
+- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
 - **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
-- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
-- **.delivered()** (4 connections) — `src/audio/MidiInHost.hpp`
-- *... and 60 more nodes in this community*
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (21 shared connections)
-- [Community 447](Community_447.md) (16 shared connections)
-- [Community 136](Community_136.md) (13 shared connections)
-- [Community 51](Community_51.md) (13 shared connections)
-- [Community 460](Community_460.md) (11 shared connections)
-- [Community 40](Community_40.md) (8 shared connections)
-- [Community 220](Community_220.md) (8 shared connections)
-- [Community 93](Community_93.md) (7 shared connections)
-- [Community 104](Community_104.md) (6 shared connections)
-- [Community 27](Community_27.md) (6 shared connections)
-- [Community 196](Community_196.md) (6 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
+- [Community 550](Community_550.md) (41 shared connections)
+- [Community 10](Community_10.md) (20 shared connections)
+- [Community 136](Community_136.md) (17 shared connections)
+- [Community 93](Community_93.md) (16 shared connections)
+- [Community 67](Community_67.md) (15 shared connections)
+- [Community 189](Community_189.md) (14 shared connections)
+- [Community 175](Community_175.md) (9 shared connections)
+- [Community 62](Community_62.md) (8 shared connections)
+- [Community 71](Community_71.md) (6 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
+- [Community 12](Community_12.md) (4 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.hpp`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiOutHost.hpp`
+- `CHANGELOG.md`
+- `src/android/main_android.cpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/gui/AppLoop.cpp`
+- `src/core/VideoGlue.hpp`
+- `src/gui/App.cpp`
 - `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/GemdosHd.hpp`
 - `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 178 (50%)
-- INFERRED: 175 (50%)
+- EXTRACTED: 225 (57%)
+- INFERRED: 173 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

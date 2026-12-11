@@ -1,41 +1,35 @@
 # Community 497
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Mode** (3 connections)
-- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
-- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **notes_of()** (4 connections) — `tools/midi_compare.py`
+- **.test_midi_pedal_during_the_final_held_note()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_midi_invalid_clock_or_decreasing_timestamp()** (2 connections) — `tools/check_compare_titles.py`
+- **linfit()** (2 connections) — `tools/midi_compare.py`
+- **[(t_on, canal, note, vel, durée)] dans l'ordre des note-on ; CC64 à part.** (1 connections) — `tools/midi_compare.py`
+- **[(secondes, octets du message)] — canal, SysEx complets, temps réel.** (1 connections) — `tools/midi_compare.py`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 54](Community_54.md) (9 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 318](Community_318.md) (1 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraInfo_cpp.h`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (82%)
-- INFERRED: 6 (18%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

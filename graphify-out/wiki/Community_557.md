@@ -1,35 +1,34 @@
 # Community 557
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (11 connections) — `tests/scc_serial_logic.cpp`
-- **.rr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **.wr()** (4 connections) — `tests/scc_serial_logic.cpp`
-- **.arm()** (3 connections) — `tests/scc_serial_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **output** (1 connections) — `tests/scc_serial_logic.cpp`
-- **scc** (1 connections) — `tests/scc_serial_logic.cpp`
-- **sched** (1 connections) — `tests/scc_serial_logic.cpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
+- [Community 241](Community_241.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_serial_logic.cpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (67%)
-- INFERRED: 6 (33%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

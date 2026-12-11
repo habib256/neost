@@ -1,48 +1,56 @@
 # Community 383
 
-> 17 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
+- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **.bootRom()** (7 connections) — `src/io/Ikbd.hpp`
 - **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
 - **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
 - **.clockSciRx()** (6 connections) — `src/io/Ikbd.hpp`
 - **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
-- **.bootRom()** (5 connections) — `src/io/Ikbd.hpp`
+- **.read8()** (6 connections) — `src/io/MidiAcia.hpp`
+- **.rdMidi()** (5 connections) — `src/core/Bus.hpp`
 - **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
-- **.advanceTx()** (4 connections) — `src/io/Ikbd.hpp`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.keycodeTenths()** (4 connections) — `src/io/Ikbd.hpp`
-- **.nextTxClock()** (4 connections) — `src/io/Ikbd.hpp`
-- **.scheduleCpuTx()** (4 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBit()** (3 connections) — `src/io/Ikbd.hpp`
-- **.aciaFrameBits()** (3 connections) — `src/io/Ikbd.hpp`
+- **.warmReset()** (4 connections) — `src/io/MidiAcia.hpp`
+- **.resetHw()** (3 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (3 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::exitExeMode()** (3 connections) — `src/io/Ikbd.cpp`
-- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (17 shared connections)
-- [Community 159](Community_159.md) (15 shared connections)
-- [Community 424](Community_424.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 303](Community_303.md) (3 shared connections)
-- [Community 653](Community_653.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 560](Community_560.md) (1 shared connections)
+- [Community 159](Community_159.md) (14 shared connections)
+- [Community 7](Community_7.md) (11 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 25](Community_25.md) (4 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
 - `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
+- `src/io/MidiAcia.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (59%)
-- INFERRED: 29 (41%)
+- EXTRACTED: 35 (48%)
+- INFERRED: 38 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

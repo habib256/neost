@@ -1,30 +1,31 @@
 # Community 491
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **retro_system_info** (7 connections) — `src/libretro/libretro.h`
-- **retro_get_system_info()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **block_extract** (1 connections) — `src/libretro/libretro.h`
-- **library_name** (1 connections) — `src/libretro/libretro.h`
-- **library_version** (1 connections) — `src/libretro/libretro.h`
-- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
-- **valid_extensions** (1 connections) — `src/libretro/libretro.h`
+- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
+- **bytesOf()** (4 connections) — `tests/state_lost_logic.cpp`
+- **.floppy()** (2 connections) — `tests/state_lost_logic.cpp`
+- **string** (2 connections)
+- **.Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **.~Scratch()** (1 connections) — `tests/state_lost_logic.cpp`
+- **vector** (1 connections)
+- **path** (1 connections)
+- **dir** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
+- [Community 550](Community_550.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

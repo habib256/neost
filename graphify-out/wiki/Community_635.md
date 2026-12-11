@@ -1,19 +1,10 @@
 # Community 635
 
-> 18 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.draw()** (13 connections) — `src/android/AndroidMenu.hpp`
-- **Dev** (10 connections) — `src/libretro/InputMap.hpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **main()** (3 connections) — `tests/android_menu_preview.cpp`
-- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
-- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
-- **string** (1 connections)
-- **ImVec2** (1 connections)
-- **ImVec4** (1 connections)
+- **Dev** (9 connections) — `src/libretro/InputMap.hpp`
 - **Jagpad** (1 connections) — `src/libretro/InputMap.hpp`
 - **Joystick** (1 connections) — `src/libretro/InputMap.hpp`
 - **Keyboard** (1 connections) — `src/libretro/InputMap.hpp`
@@ -25,24 +16,16 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 92](Community_92.md) (3 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
 - `src/libretro/InputMap.hpp`
-- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (78%)
-- INFERRED: 7 (22%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

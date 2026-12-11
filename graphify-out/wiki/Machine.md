@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 338 connections · `src/core/Machine.hpp`
+> God node · 341 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -49,8 +49,8 @@
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
-- .appendMediaState_() `EXTRACTED`
 - .loadState() `EXTRACTED`
+- .appendMediaState_() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
 - .runFrame() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
@@ -60,8 +60,8 @@
 ### references
 - FalconIde `EXTRACTED`
 - loadContent() `INFERRED`
-- EscpPrinter `EXTRACTED`
 - MachineType `EXTRACTED`
+- EscpPrinter `EXTRACTED`
 - testTosImageLoad() `INFERRED`
 - PortDevices `EXTRACTED`
 - CartridgeKey `EXTRACTED`
@@ -73,12 +73,12 @@
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
 - adoptStateMachine() `INFERRED`
-- FalconAudio `EXTRACTED`
+- stepTimes() `INFERRED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
 - string `EXTRACTED`
-- *…and 55 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 58 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

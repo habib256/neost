@@ -1,54 +1,44 @@
 # Community 332
 
-> 19 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
-- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
-- **string** (10 connections)
-- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
-- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **size_t** (2 connections)
+- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
+- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
+- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
+- **function** (3 connections)
+- **Scc** (3 connections)
+- **ring_** (3 connections) — `src/net/HayesModem.cpp`
+- **unique_ptr** (2 connections)
+- **ch_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 418](Community_418.md) (7 shared connections)
-- [Community 18](Community_18.md) (7 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 447](Community_447.md) (3 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 635](Community_635.md) (1 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 104](Community_104.md) (1 shared connections)
-- [Community 618](Community_618.md) (1 shared connections)
+- [Community 241](Community_241.md) (8 shared connections)
+- [Community 402](Community_402.md) (3 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/android/AndroidRoms.hpp`
-- `tests/selftest_logic.cpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (77%)
-- INFERRED: 18 (23%)
+- EXTRACTED: 31 (82%)
+- INFERRED: 7 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

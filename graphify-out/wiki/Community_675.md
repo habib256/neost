@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_register_logic.cpp`
-- **count** (1 connections) — `tests/fdc_register_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_register_logic.cpp`
+- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_register_logic.cpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 

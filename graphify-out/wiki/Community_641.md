@@ -1,32 +1,28 @@
 # Community 641
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **DateTime** (2 connections)
-- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Rtc** (1 connections)
+- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
+- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 430](Community_430.md) (2 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_elapsed_logic.cpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

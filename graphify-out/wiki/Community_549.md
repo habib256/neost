@@ -1,38 +1,37 @@
 # Community 549
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
-- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
-- **run_server()** (4 connections) — `tools/run_server_equiv.py`
-- **check()** (2 connections) — `tools/run_server_equiv.py`
-- **md5()** (2 connections) — `tools/run_server_equiv.py`
-- **Exception** (1 connections)
-- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
-- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
-- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
+- [Community 550](Community_550.md) (5 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 689](Community_689.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_server_equiv.py`
+- `src/io/StxImage.hpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

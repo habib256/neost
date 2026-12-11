@@ -1,30 +1,29 @@
 # Community 672
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Run** (6 connections) — `src/io/Dsp56001.hpp`
-- **Dsp56001::runState()** (2 connections) — `src/io/Dsp56001.cpp`
-- **Normal** (1 connections) — `src/io/Dsp56001.hpp`
-- **Reset** (1 connections) — `src/io/Dsp56001.hpp`
-- **Stop** (1 connections) — `src/io/Dsp56001.hpp`
-- **Wait** (1 connections) — `src/io/Dsp56001.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **HeatMap** (2 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
+- [Community 550](Community_550.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001.hpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

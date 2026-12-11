@@ -1,38 +1,37 @@
 # Community 551
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **vector** (2 connections)
-- **path** (1 connections)
-- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (4 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 51](Community_51.md) (5 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `docs/EXTENSIONS.md`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 17 (81%)
+- INFERRED: 4 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

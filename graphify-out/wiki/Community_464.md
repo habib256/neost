@@ -1,48 +1,37 @@
 # Community 464
 
-> 14 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
-- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
-- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.dispatchCommand()** (2 connections) — `src/io/Ikbd.hpp`
-- **.commandLengthForTest()** (2 connections) — `src/io/Ikbd.hpp`
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
-- **initializer_list** (1 connections)
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 159](Community_159.md) (4 shared connections)
-- [Community 7](Community_7.md) (4 shared connections)
-- [Community 334](Community_334.md) (3 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
-- [Community 400](Community_400.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 189](Community_189.md) (3 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.hpp`
-- `tests/ikbd_monitor_logic.cpp`
-- `tests/ikbd_mouse_monitor_logic.cpp`
-- `tests/ikbd_output_capacity_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
-- `tests/ikbd_response_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (66%)
-- INFERRED: 10 (34%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

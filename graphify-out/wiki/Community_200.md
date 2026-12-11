@@ -1,55 +1,43 @@
 # Community 200
 
-> 34 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **ColumnImage** (20 connections) — `src/core/HeatMapView.hpp`
-- **HeatCell** (9 connections) — `src/core/HeatMapView.hpp`
-- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
-- **testPalette()** (7 connections) — `tests/heatmapview_logic.cpp`
-- **glowImage()** (6 connections) — `src/core/HeatMapView.cpp`
-- **glowColor()** (5 connections) — `src/core/HeatMapView.cpp`
-- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
-- **lumaRun()** (4 connections) — `src/core/HeatMapView.cpp`
-- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
-- **wordLuma()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
-- **size_t** (2 connections)
-- **Rgb** (1 connections)
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
-- **h** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
-- **px** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 9 more nodes in this community*
+- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
+- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **vector** (5 connections)
+- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **string** (2 connections)
+- **Dest** (2 connections)
+- **MIDIObjectRef** (2 connections)
+- **size_t** (1 connections)
+- **HMIDIOUT** (1 connections)
+- **MIDIHDR** (1 connections)
+- **buf** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **h** (1 connections) — `src/audio/MidiOutHost.cpp`
+- **hdr** (1 connections) — `src/audio/MidiOutHost.cpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (13 shared connections)
-- [Community 141](Community_141.md) (7 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 642](Community_642.md) (9 shared connections)
+- [Community 44](Community_44.md) (7 shared connections)
+- [Community 300](Community_300.md) (2 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (90%)
-- INFERRED: 6 (10%)
+- EXTRACTED: 32 (80%)
+- INFERRED: 8 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

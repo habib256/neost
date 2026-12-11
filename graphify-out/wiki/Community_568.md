@@ -4,26 +4,27 @@
 
 ## Key Concepts
 
-- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
-- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
-- **play()** (1 connections) — `tools/run_libretro.py`
-- **Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau.** (1 connections) — `tools/run_libretro.py`
-- **Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et…** (1 connections) — `tools/run_libretro.py`
-- **Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM —…** (1 connections) — `tools/run_libretro.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **.test_detach_keeps_short_note_playable()** (2 connections) — `tools/check_compare_titles.py`
+- **.test_detach_unison_keeps_final_release_velocity()** (2 connections) — `tools/check_compare_titles.py`
+- **is_off()** (2 connections) — `tools/midi_simplify.py`
+- **rank()** (2 connections) — `tools/midi_simplify.py`
+- **is_on()** (1 connections) — `tools/midi_simplify.py`
+- **Rend le flux de notes « monophonique par hauteur », comme le jouait un…** (1 connections) — `tools/midi_simplify.py`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
 - [Community 101](Community_101.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tools/check_compare_titles.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

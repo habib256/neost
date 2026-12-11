@@ -1,6 +1,6 @@
 # Community 81
 
-> 39 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -22,25 +22,23 @@
 - **HotList::restart()** (2 connections) — `src/core/HeatMapView.cpp`
 - **.canBack()** (2 connections) — `src/core/HeatMapView.hpp`
 - **.canForward()** (2 connections) — `src/core/HeatMapView.hpp`
+- **size_t** (2 connections)
 - **.restart()** (1 connections) — `src/core/HeatMapView.hpp`
 - **.HotList()** (1 connections) — `src/core/HeatMapView.hpp`
 - **.NavHistory()** (1 connections) — `src/core/HeatMapView.hpp`
 - **cell** (1 connections) — `src/core/HeatMapView.hpp`
 - **count** (1 connections) — `src/core/HeatMapView.hpp`
 - **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **epoch_** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 14 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (15 shared connections)
-- [Community 82](Community_82.md) (8 shared connections)
-- [Community 52](Community_52.md) (4 shared connections)
+- [Community 141](Community_141.md) (14 shared connections)
+- [Community 82](Community_82.md) (10 shared connections)
+- [Community 52](Community_52.md) (6 shared connections)
 - [Community 221](Community_221.md) (4 shared connections)
 - [Community 121](Community_121.md) (3 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
 - [Community 60](Community_60.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 69 (82%)
+- EXTRACTED: 70 (82%)
 - INFERRED: 15 (18%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,66 +1,49 @@
 # Community 38
 
-> 86 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **shutil** (98 connections)
-- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
-- **check_compare_titles.py** (30 connections) — `tools/check_compare_titles.py`
-- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
-- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
-- **time** (20 connections)
 - **compare()** (13 connections) — `tools/compare_sound.py`
-- **main()** (12 connections) — `tools/check_compare_titles.py`
-- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
-- **build_parser()** (11 connections) — `tools/title_cmd.py`
-- **one()** (11 connections) — `tools/compare_titles.py`
-- **main()** (11 connections) — `tools/drive_oracle.py`
-- **concurrent_futures** (11 connections)
-- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
-- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
-- **main()** (9 connections) — `tools/compare_titles.py`
-- **finish_args()** (8 connections) — `tools/title_cmd.py`
-- **best_match()** (8 connections) — `tools/compare_titles.py`
-- **neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
-- **main()** (8 connections) — `tools/trace_tos206_boot.py`
-- **Path** (8 connections)
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- *... and 61 more nodes in this community*
+- **envelope()** (6 connections) — `tools/compare_sound.py`
+- **Path** (6 connections)
+- **check_sound_capture()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/compare_sound.py`
+- **main_program()** (5 connections) — `tools/compare_sound.py`
+- **run_hatari()** (5 connections) — `tools/compare_sound.py`
+- **.test_audio_constant_active_envelope_has_no_correlation()** (4 connections) — `tools/check_compare_titles.py`
+- **floppy_bytes()** (4 connections) — `tools/compare_sound.py`
+- **.test_audio_halt_with_exit_zero_is_a_capture_error()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_audio_mono_gain_and_stereo_dc()** (3 connections) — `tools/check_compare_titles.py`
+- **.test_audio_opposite_stereo_channels()** (3 connections) — `tools/check_compare_titles.py`
+- **run_neost()** (3 connections) — `tools/compare_sound.py`
+- **.test_audio_fifo_write_error()** (2 connections) — `tools/check_compare_titles.py`
+- **hatari()** (2 connections) — `tools/check_compare_titles.py`
+- **.test_audio_missing_launch_disk()** (2 connections) — `tools/check_compare_titles.py`
+- **.test_audio_same_name_different_disks()** (2 connections) — `tools/check_compare_titles.py`
+- **skipUnless** (2 connections)
+- **start_hatari()** (1 connections) — `tools/check_compare_titles.py`
+- **hatari()** (1 connections) — `tools/check_compare_titles.py`
+- **Image brute d'un .st ou d'un .msa (RLE par piste, marqueur $E5), None sinon.** (1 connections) — `tools/compare_sound.py`
+- **A:\\NOM du plus gros programme de la racine, ou None.** (1 connections) — `tools/compare_sound.py`
+- **RMS à 8 kHz, après retrait de la composante continue de chaque canal.** (1 connections) — `tools/compare_sound.py`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (58 shared connections)
-- [Community 381](Community_381.md) (45 shared connections)
-- [Community 54](Community_54.md) (17 shared connections)
-- [Community 39](Community_39.md) (12 shared connections)
-- [Community 46](Community_46.md) (11 shared connections)
-- [Community 76](Community_76.md) (10 shared connections)
-- [Community 186](Community_186.md) (8 shared connections)
-- [Community 193](Community_193.md) (7 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 49](Community_49.md) (5 shared connections)
-- [Community 34](Community_34.md) (5 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
+- [Community 101](Community_101.md) (8 shared connections)
+- [Community 318](Community_318.md) (2 shared connections)
+- [Community 643](Community_643.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
 - `tools/check_compare_titles.py`
 - `tools/compare_sound.py`
-- `tools/compare_titles.py`
-- `tools/drive_oracle.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/title_cmd.py`
-- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 389 (97%)
-- INFERRED: 12 (3%)
+- EXTRACTED: 46 (92%)
+- INFERRED: 4 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

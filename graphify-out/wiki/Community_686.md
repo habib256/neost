@@ -1,24 +1,25 @@
 # Community 686
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_vfs_interface_info** (3 connections) — `src/libretro/libretro.h`
-- **iface** (1 connections) — `src/libretro/libretro.h`
-- **required_interface_version** (1 connections) — `src/libretro/libretro.h`
+- **Checks** (4 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **count** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/mfp_internal_loopback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

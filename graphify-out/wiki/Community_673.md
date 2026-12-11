@@ -4,26 +4,23 @@
 
 ## Key Concepts
 
-- **FalconIdePort** (6 connections) — `src/core/Bus.hpp`
-- **.ideRead8()** (2 connections) — `src/core/Bus.hpp`
-- **.ideWrite8()** (2 connections) — `src/core/Bus.hpp`
-- **.~FalconIdePort()** (1 connections) — `src/core/Bus.hpp`
+- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_ALL** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_LOG** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_MESSAGE_TARGET_OSD** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (75%)
-- INFERRED: 2 (25%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,27 @@
 # Community 647
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
-- **CPpmd7_Context_Ref** (1 connections)
-- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
-- **UInt16** (1 connections)
+- **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Les captures OSSC des bordures d'overscan** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Relationships
 
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
+- [Community 416](Community_416.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Ppmd7.h`
+- `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 4 (80%)
+- INFERRED: 1 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

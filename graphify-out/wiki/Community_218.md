@@ -23,22 +23,20 @@
 - **MFP_TimerA_Set_Line_Input()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
 - **track()** (2 connections) — `tools/crossbar_diff/hatari_side.c`
 - **MFP_STRUCT** (2 connections)
+- **Crossbar** (2 connections)
 - **Config_IsMachineFalcon()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
 - **CycInt_AcknowledgeInterrupt()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
 - **Cycles_GetClockCounterOnWriteAccess()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
 - **DMA_MaskAddressHigh()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
 - **DSP_SsiReadTxValue()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
-- **DSP_SsiReceive_SC0()** (1 connections) — `tools/crossbar_diff/hatari_side.c`
 - *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 448](Community_448.md) (1 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
 - [Community 36](Community_36.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (80%)
+- EXTRACTED: 53 (80%)
 - INFERRED: 13 (20%)
 - AMBIGUOUS: 0 (0%)
 

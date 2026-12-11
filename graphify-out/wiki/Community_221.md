@@ -1,6 +1,6 @@
 # Community 221
 
-> 108 nodes
+> 99 nodes
 
 ## Key Concepts
 
@@ -26,25 +26,25 @@
 - **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
 - **.copyPages()** (7 connections) — `src/core/HeatMap.hpp`
 - **Detail** (6 connections) — `src/core/HeatMap.hpp`
-- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
 - **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
 - **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- *... and 83 more nodes in this community*
+- **.freezeClockFrom()** (5 connections) — `src/core/HeatMap.hpp`
+- *... and 74 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (48 shared connections)
+- [Community 141](Community_141.md) (39 shared connections)
 - [Community 121](Community_121.md) (23 shared connections)
-- [Community 701](Community_701.md) (9 shared connections)
-- [Community 230](Community_230.md) (8 shared connections)
-- [Community 52](Community_52.md) (5 shared connections)
+- [Community 82](Community_82.md) (14 shared connections)
+- [Community 550](Community_550.md) (9 shared connections)
 - [Community 468](Community_468.md) (5 shared connections)
-- [Community 82](Community_82.md) (5 shared connections)
+- [Community 230](Community_230.md) (5 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
 - [Community 81](Community_81.md) (4 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
 - [Community 91](Community_91.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
+- [Community 671](Community_671.md) (2 shared connections)
+- [Community 398](Community_398.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 218 (69%)
-- INFERRED: 98 (31%)
+- EXTRACTED: 210 (69%)
+- INFERRED: 96 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

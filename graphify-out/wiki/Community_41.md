@@ -1,65 +1,58 @@
 # Community 41
 
-> 76 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_usatan_test.py** (17 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (15 connections) — `tools/make_usatan_test.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_mfp_iack_probe.py** (11 connections) — `tools/run_mfp_iack_probe.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **check_output()** (7 connections) — `tools/run_mfp_iack_probe.py`
-- **main()** (7 connections) — `tools/run_mfp_iack_probe.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **build_prg()** (5 connections) — `tools/make_net_test.py`
-- *... and 51 more nodes in this community*
+- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.serialize()** (12 connections) — `src/io/Ikbd.hpp`
+- **.load()** (6 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.load()** (6 connections) — `tests/ikbd_response_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_response_logic.cpp`
+- **.responseDue()** (3 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.queued()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **vector** (2 connections)
+- **vector** (2 connections)
+- **StateArchive** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **k** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (26 shared connections)
-- [Community 3](Community_3.md) (20 shared connections)
-- [Community 381](Community_381.md) (8 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 303](Community_303.md) (14 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 334](Community_334.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_mfp_iack_probe.py`
-- `tools/test_timing_oracle.py`
+- `src/io/Ikbd.hpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/ikbd_output_capacity_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 220 (95%)
-- INFERRED: 11 (5%)
+- EXTRACTED: 44 (65%)
+- INFERRED: 24 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

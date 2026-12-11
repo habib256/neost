@@ -1,6 +1,6 @@
 # Bus
 
-> God node · 307 connections · `src/core/Bus.hpp`
+> God node · 317 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
@@ -35,7 +35,7 @@
 - blitterWinStart `EXTRACTED`
 - blitterWinEnd `EXTRACTED`
 - blitterMasterAccess `EXTRACTED`
-- *…and 48 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 52 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .write16() `EXTRACTED`
@@ -43,33 +43,33 @@
 - .write8() `EXTRACTED`
 - .read8() `EXTRACTED`
 - .read16() `EXTRACTED`
-- .mmuTranslate() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
+- .mmuTranslate() `EXTRACTED`
 - .videl() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
 - .wide32() `EXTRACTED`
 - .busFault() `EXTRACTED`
 - .read32() `EXTRACTED`
+- .peek8() `EXTRACTED`
 - .dmaWrite8() `EXTRACTED`
 - .mmioWrite8() `EXTRACTED`
 - .ttRtc() `EXTRACTED`
 - .dmaRead8() `EXTRACTED`
-- .peek8() `EXTRACTED`
 - .falconNvram() `EXTRACTED`
 - Bus::peripheralReset() `EXTRACTED`
 - .serialize() `EXTRACTED`
-- *…and 166 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 171 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - main() `EXTRACTED`
 - MachineType `EXTRACTED`
 - .serializeState() `INFERRED`
 - testTosImageLoad() `INFERRED`
-- TtRtc `EXTRACTED`
 - .reset() `INFERRED`
 - Fpu `EXTRACTED`
 - StePads `EXTRACTED`
 - .hardReset() `INFERRED`
+- TtRtc `EXTRACTED`
 - .reconfigure() `INFERRED`
 - FalconNvram `EXTRACTED`
 - TtScsi `EXTRACTED`
@@ -78,10 +78,10 @@
 - drawStatusBar() `INFERRED`
 - testFalconScsi() `INFERRED`
 - Scu `EXTRACTED`
+- FalconCpu `EXTRACTED`
 - namedRanges() `INFERRED`
 - CartDevice `EXTRACTED`
-- machineSummary() `INFERRED`
-- *…and 27 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 28 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

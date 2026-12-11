@@ -1,23 +1,27 @@
 # Community 692
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_set_audio_sample()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_audio_sample_t** (1 connections)
+- **short_name()** (5 connections) — `tools/midi_simplify.py`
+- **.test_simplifier_names_fit_gemdos()** (2 connections) — `tools/check_compare_titles.py`
+- **unicodedata** (2 connections)
+- **Nom 8.3 majuscule, unique — le GEMDOS ne montre rien d'autre. Un « préfixe…** (1 connections) — `tools/midi_simplify.py`
 
 ## Relationships
 
-- [Community 723](Community_723.md) (1 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tools/check_compare_titles.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

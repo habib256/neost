@@ -1,31 +1,26 @@
 # Community 611
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **cd** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mountedPath** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **noFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **path** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **readOnly** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **unpacked** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 723](Community_723.md) (8 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
+- [Community 151](Community_151.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

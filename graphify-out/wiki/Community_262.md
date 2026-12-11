@@ -1,29 +1,25 @@
 # Community 262
 
-> 24 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
 - **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
 - **array** (7 connections)
 - **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
 - **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **manualReset()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **insertNextDisk()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **insertPrevDisk()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **readPad()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **resetAtari()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_reset()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **bit()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **total** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **low** (1 connections) — `src/libretro/neost_libretro.cpp`
@@ -31,17 +27,13 @@
 
 ## Relationships
 
-- [Community 723](Community_723.md) (23 shared connections)
-- [Community 212](Community_212.md) (4 shared connections)
+- [Community 102](Community_102.md) (11 shared connections)
+- [Community 70](Community_70.md) (3 shared connections)
+- [Community 723](Community_723.md) (3 shared connections)
 - [Community 239](Community_239.md) (2 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 276](Community_276.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
 - [Community 99](Community_99.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 212](Community_212.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 61 (91%)
-- INFERRED: 6 (9%)
+- EXTRACTED: 42 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

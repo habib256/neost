@@ -1,6 +1,6 @@
 # Community 213
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.customReadDispatch()** (3 connections) — `src/io/Ikbd.hpp`
 - **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.queued()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.keys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
@@ -28,16 +27,15 @@
 
 ## Relationships
 
-- [Community 159](Community_159.md) (3 shared connections)
+- [Community 303](Community_303.md) (4 shared connections)
 - [Community 7](Community_7.md) (3 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
+- [Community 247](Community_247.md) (2 shared connections)
 - [Community 334](Community_334.md) (2 shared connections)
 - [Community 245](Community_245.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 159](Community_159.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -49,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (70%)
-- INFERRED: 13 (30%)
+- EXTRACTED: 30 (71%)
+- INFERRED: 12 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

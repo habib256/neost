@@ -1,11 +1,10 @@
 # Community 293
 
-> 27 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
-- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
 - **array** (2 connections)
 - **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
 - **busyError** (1 connections) — `src/io/Ncr5380.hpp`
@@ -24,16 +23,10 @@
 - **selecting** (1 connections) — `src/io/Ncr5380.hpp`
 - **target** (1 connections) — `src/io/Ncr5380.hpp`
 - **tcr** (1 connections) — `src/io/Ncr5380.hpp`
-- **Command** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Free** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
-- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 548](Community_548.md) (3 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 
 ## Source Files
 
@@ -41,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

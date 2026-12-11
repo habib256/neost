@@ -1,32 +1,30 @@
 # Community 643
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
-- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
-- **l()** (2 connections) — `tools/make_overscan_lr.py`
-- **label()** (2 connections) — `tools/make_overscan_lr.py`
-- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
+- **best_shift()** (5 connections) — `tools/compare_sound.py`
+- **correlation()** (3 connections) — `tools/compare_sound.py`
+- **.test_audio_constant_fractional_envelope()** (2 connections) — `tools/check_compare_titles.py`
+- **.test_audio_tied_periodic_shifts()** (2 connections) — `tools/check_compare_titles.py`
+- **Meilleure corrélation de a et b, b décalé d'au plus window_s secondes.** (1 connections) — `tools/compare_sound.py`
 
 ## Relationships
 
-- [Community 57](Community_57.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_overscan_lr.py`
+- `tools/check_compare_titles.py`
+- `tools/compare_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,58 +1,57 @@
 # Community 65
 
-> 52 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **main()** (15 connections) — `tools/run_cdrom.py`
-- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **atapi_cart()** (10 connections) — `tools/run_cdrom.py`
-- **Cart** (9 connections) — `tools/run_cdrom.py`
-- **.copy()** (8 connections) — `tools/run_cdrom.py`
-- **audio_track()** (7 connections) — `tools/run_cdrom.py`
-- **.lea()** (7 connections) — `tools/run_cdrom.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **iso_walk()** (6 connections) — `tools/run_cdrom.py`
-- **judge()** (6 connections) — `tools/run_cdrom.py`
-- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **.mark()** (5 connections) — `tools/run_cdrom.py`
-- **default_body()** (5 connections) — `tools/run_cdrom.py`
-- **judge_sound()** (5 connections) — `tools/run_cdrom.py`
-- **read_wav()** (5 connections) — `tools/run_cdrom.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **both16()** (4 connections) — `tools/run_cdrom.py`
-- **both32()** (4 connections) — `tools/run_cdrom.py`
-- **.data()** (4 connections) — `tools/run_cdrom.py`
-- **dir_record()** (4 connections) — `tools/run_cdrom.py`
-- **commands()** (3 connections) — `tools/run_cdrom.py`
-- *... and 27 more nodes in this community*
+- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
+- **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
+- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.setScheduler()** (6 connections) — `src/core/Cpu68k.hpp`
+- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
+- **Scheduler** (2 connections)
+- **Blitter** (2 connections)
+- **Bus** (2 connections)
+- **Cpu68k** (2 connections)
+- **Scheduler** (2 connections)
+- **Mfp** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 204](Community_204.md) (12 shared connections)
-- [Community 646](Community_646.md) (9 shared connections)
-- [Community 3](Community_3.md) (9 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
-- [Community 101](Community_101.md) (3 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
+- [Community 303](Community_303.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `src/core/Cpu68k.hpp`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 126 (88%)
-- INFERRED: 17 (12%)
+- EXTRACTED: 40 (75%)
+- INFERRED: 13 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

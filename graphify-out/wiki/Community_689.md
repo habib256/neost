@@ -1,68 +1,64 @@
 # Community 689
 
-> 33 nodes
+> 40 nodes
 
 ## Key Concepts
 
 - **Fdc::onFdcEvent()** (17 connections) — `src/io/Fdc.cpp`
-- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
-- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
-- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
+- **.nowCyc()** (15 connections) — `src/io/Fdc.hpp`
+- **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
+- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
 - **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
-- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
-- **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.registerWait()** (7 connections) — `src/io/Fdc.hpp`
-- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
-- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
+- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
+- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Fdc::falconScsiDma()** (8 connections) — `src/io/Fdc.cpp`
+- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
+- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
+- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
+- **.onCpuSpeedChange()** (6 connections) — `src/io/Fdc.hpp`
+- **.busToFdcCycles()** (5 connections) — `src/io/Fdc.hpp`
 - **.indexCheckUpdate()** (5 connections) — `src/io/Fdc.hpp`
-- **.onVbl()** (5 connections) — `src/core/Machine.hpp`
-- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
-- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
-- **Bus prêté à un DMA, BR/BG (2026-11-11)** (4 connections) — `docs/FX68K_BENCH.md`
-- **1. Bus & mémoire (ioMem.c, cpu/memory.c, stMemory.c)** (4 connections) — `docs/HATARI_MAPPING.md`
-- **.dmaStatusWord()** (3 connections) — `src/io/Fdc.hpp`
-- **.updateMotorStop()** (3 connections) — `src/io/Fdc.hpp`
-- **.updateReadAddress()** (3 connections) — `src/io/Fdc.hpp`
+- **Fdc::indexCurrentPosBytes()** (5 connections) — `src/io/Fdc.cpp`
+- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
+- **.applyFastFdc()** (4 connections) — `src/io/Fdc.hpp`
+- **Fdc::indexCurrentPosCycles()** (4 connections) — `src/io/Fdc.cpp`
+- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
+- **.fdcClearIrq()** (3 connections) — `src/io/Fdc.hpp`
+- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
 - **.updateWriteSectors()** (3 connections) — `src/io/Fdc.hpp`
 - **.updateWriteTrack()** (3 connections) — `src/io/Fdc.hpp`
-- **.writeTrackBuffer()** (3 connections) — `src/io/Fdc.hpp`
-- **.updateReadSectors()** (2 connections) — `src/io/Fdc.hpp`
-- **.updateReadTrack()** (2 connections) — `src/io/Fdc.hpp`
-- *... and 8 more nodes in this community*
+- **Fdc::clearHdcIrq()** (3 connections) — `src/io/Fdc.cpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (35 shared connections)
-- [Community 114](Community_114.md) (9 shared connections)
-- [Community 117](Community_117.md) (7 shared connections)
-- [Community 37](Community_37.md) (6 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 416](Community_416.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
+- [Community 12](Community_12.md) (38 shared connections)
+- [Community 23](Community_23.md) (19 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 19](Community_19.md) (8 shared connections)
+- [Community 103](Community_103.md) (3 shared connections)
+- [Community 281](Community_281.md) (3 shared connections)
+- [Community 303](Community_303.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FX68K_BENCH.md`
+- `TODO.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (46%)
-- INFERRED: 74 (54%)
+- EXTRACTED: 94 (59%)
+- INFERRED: 65 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

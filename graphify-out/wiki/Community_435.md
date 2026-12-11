@@ -1,23 +1,21 @@
 # Community 435
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.Ne2000()** (5 connections) — `src/io/Ne2000.hpp`
 - **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
 - **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
 - **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
 - **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
+- **.Ne2000()** (3 connections) — `src/io/Ne2000.hpp`
 - **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
-- **.loadProm()** (2 connections) — `src/io/Ne2000.hpp`
-- **.powerUpConfig()** (2 connections) — `src/io/Ne2000.hpp`
 - **.reset()** (2 connections) — `src/io/Ne2000.hpp`
 - **.nicReset()** (2 connections) — `src/net/NetBackend.hpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (9 shared connections)
+- [Community 89](Community_89.md) (7 shared connections)
 - [Community 272](Community_272.md) (3 shared connections)
 - [Community 291](Community_291.md) (1 shared connections)
 
@@ -29,8 +27,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

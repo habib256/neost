@@ -1,78 +1,64 @@
 # Community 653
 
-> 121 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **.runTo()** (110 connections) — `src/core/Scheduler.hpp`
-- **.liveNow()** (97 connections) — `src/core/Scheduler.hpp`
-- **.read8()** (71 connections) — `src/io/Mfp.hpp`
-- **.nextDue()** (59 connections) — `src/core/Scheduler.hpp`
-- **.rawCyclesUntil()** (51 connections) — `src/core/Scheduler.hpp`
-- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
-- **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
-- **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
-- **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **testMfpTx()** (17 connections) — `tests/mfp_tx_logic.cpp`
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **testMfpBreak()** (16 connections) — `tests/mfp_break_logic.cpp`
-- **testMfpUnderrun()** (16 connections) — `tests/mfp_underrun_logic.cpp`
-- **.readTimerData()** (13 connections) — `src/io/Mfp.hpp`
-- **testIkbdTxControl()** (13 connections) — `tests/ikbd_tx_control_logic.cpp`
-- **Rig** (12 connections) — `tests/ikbd_sci_reset_logic.cpp`
-- **testMidiBreak()** (12 connections) — `tests/midi_break_logic.cpp`
-- **testMidiTxControl()** (12 connections) — `tests/midi_tx_control_logic.cpp`
-- **Interruptions (MFP 68901)** (12 connections) — `docs/IMPLEMENTED.md`
-- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
-- **testMidiTxReclock()** (11 connections) — `tests/midi_tx_reclock_logic.cpp`
-- **.setSerialSink()** (10 connections) — `src/io/Mfp.hpp`
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
 - **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
-- **testMidiRxPhase()** (10 connections) — `tests/midi_rx_phase_logic.cpp`
-- *... and 96 more nodes in this community*
+- **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
+- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
+- **.beginFrame_()** (6 connections) — `src/core/Machine.hpp`
+- **.addStolenCycles()** (6 connections) — `src/core/Scheduler.hpp`
+- **P2 — Datation d'événements localisée** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **3. Les optimisations, et ce qu'elles paient** (6 connections) — `docs/PERFORMANCE.md`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.debugBreakHit()** (5 connections) — `src/core/Machine.hpp`
+- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
+- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **P1 — Timing systémique (dérives d'horloge, phase CPU↔faisceau)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
+- **.runBlitterTo()** (4 connections) — `src/core/Scheduler.hpp`
+- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (4 connections) — `docs/PERFORMANCE.md`
+- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 303](Community_303.md) (73 shared connections)
-- [Community 6](Community_6.md) (67 shared connections)
-- [Community 18](Community_18.md) (65 shared connections)
-- [Community 10](Community_10.md) (43 shared connections)
-- [Community 245](Community_245.md) (28 shared connections)
-- [Community 292](Community_292.md) (28 shared connections)
-- [Community 334](Community_334.md) (16 shared connections)
-- [Community 402](Community_402.md) (16 shared connections)
-- [Community 37](Community_37.md) (15 shared connections)
-- [Community 114](Community_114.md) (15 shared connections)
-- [Community 627](Community_627.md) (13 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
+- [Community 303](Community_303.md) (29 shared connections)
+- [Community 6](Community_6.md) (19 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 37](Community_37.md) (7 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 59](Community_59.md) (3 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 632](Community_632.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/CYCLE_ACCURACY.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MOIRA_WINUAE_CONVERGENCE.md`
 - `docs/PERFORMANCE.md`
-- `extern/moira/Moira/Moira.h`
-- `src/core/Cpu68k.hpp`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Mfp.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.cpp`
-- `src/net/HayesModem.cpp`
-- `tests/fdc_mount_guard_logic.cpp`
-- `tests/fdc_register_logic.cpp`
-- `tests/fdc_written_marks_logic.cpp`
-- `tests/ikbd_keycode_logic.cpp`
-- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 226 (29%)
-- INFERRED: 566 (71%)
+- EXTRACTED: 111 (66%)
+- INFERRED: 57 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

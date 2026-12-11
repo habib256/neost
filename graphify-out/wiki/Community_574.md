@@ -1,29 +1,28 @@
 # Community 574
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **keysFor()** (6 connections) — `src/libretro/InputMap.cpp`
+- **addDirectionKeys()** (4 connections) — `src/libretro/InputMap.cpp`
+- **keysBefore()** (4 connections) — `src/libretro/InputMap.cpp`
+- **array** (4 connections)
+- **saveState()** (3 connections) — `src/libretro/InputMap.cpp`
+- **put32()** (2 connections) — `src/libretro/InputMap.cpp`
 
 ## Relationships
 
-- [Community 182](Community_182.md) (1 shared connections)
+- [Community 294](Community_294.md) (5 shared connections)
+- [Community 425](Community_425.md) (4 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `src/libretro/InputMap.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

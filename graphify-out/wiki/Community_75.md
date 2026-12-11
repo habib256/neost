@@ -1,6 +1,6 @@
 # Community 75
 
-> 36 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **rootPrefixLen()** (6 connections) — `src/util/HostPath.cpp`
 - **stripTrailingSep()** (6 connections) — `src/util/HostPath.cpp`
 - **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **system_error** (5 connections)
 - **Precomp** (4 connections) — `src/util/HostPath.cpp`
 - **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
 - **currentDir()** (4 connections) — `src/util/HostPath.cpp`
@@ -29,19 +28,17 @@
 - **neost::hostpath::precomposeUtf8()** (2 connections) — `src/util/HostPath.cpp`
 - **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
 - **direct** (2 connections)
-- *... and 11 more nodes in this community*
+- **function** (1 connections)
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 701](Community_701.md) (2 shared connections)
+- [Community 550](Community_550.md) (9 shared connections)
+- [Community 401](Community_401.md) (2 shared connections)
 - [Community 245](Community_245.md) (2 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
-- [Community 211](Community_211.md) (1 shared connections)
 - [Community 18](Community_18.md) (1 shared connections)
 - [Community 100](Community_100.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 373](Community_373.md) (1 shared connections)
 - [Community 111](Community_111.md) (1 shared connections)
@@ -56,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 91 (95%)
+- EXTRACTED: 87 (95%)
 - INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,59 +1,66 @@
 # Community 19
 
-> 22 nodes
+> 47 nodes
 
 ## Key Concepts
 
-- **MachineType** (81 connections) — `src/core/MachineType.hpp`
-- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
-- **Quartz** (11 connections) — `src/core/Pacing.hpp`
-- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
-- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
-- **string** (11 connections)
-- **.adjustMachineForTosVersion()** (9 connections) — `src/core/Machine.hpp`
-- **.loadTos()** (9 connections) — `src/core/Bus.hpp`
-- **.switchTosImage()** (8 connections) — `src/core/Machine.hpp`
-- **.finishTosSwitch_()** (7 connections) — `src/core/Machine.hpp`
-- **.quartzForRegion()** (7 connections) — `src/core/Machine.hpp`
-- **quartzFromConfig()** (6 connections) — `src/gui/App.cpp`
-- **quartz()** (2 connections) — `src/core/Pacing.hpp`
-- **Falcon** (1 connections) — `src/core/MachineType.hpp`
-- **MegaSt** (1 connections) — `src/core/MachineType.hpp`
-- **MegaSte** (1 connections) — `src/core/MachineType.hpp`
-- **St** (1 connections) — `src/core/MachineType.hpp`
-- **Ste** (1 connections) — `src/core/MachineType.hpp`
-- **Tt** (1 connections) — `src/core/MachineType.hpp`
-- **Pal** (1 connections) — `src/core/Pacing.hpp`
-- **Q32042** (1 connections) — `src/core/Pacing.hpp`
-- **Q32216** (1 connections) — `src/core/Pacing.hpp`
+- **.read8()** (64 connections) — `src/io/Fdc.hpp`
+- **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
+- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
+- **.refreshDriveSide()** (9 connections) — `src/io/Fdc.hpp`
+- **.megaSteCacheFlushIfEnabled()** (9 connections) — `src/core/Bus.hpp`
+- **Fdc::onFalconScsiEvent()** (9 connections) — `src/io/Fdc.cpp`
+- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
+- **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.registerWait()** (7 connections) — `src/io/Fdc.hpp`
+- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
+- **.falconScsiDmaReady()** (5 connections) — `src/io/Fdc.hpp`
+- **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
+- **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
+- **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
+- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
+- **.readReg()** (4 connections) — `src/io/Ncr5380.hpp`
+- **.setDriveEnabled()** (4 connections) — `src/io/Fdc.hpp`
+- **size_t** (4 connections)
+- **.dmaStatusWord()** (3 connections) — `src/io/Fdc.hpp`
+- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
+- **.updateMotorStop()** (3 connections) — `src/io/Fdc.hpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (30 shared connections)
-- [Community 447](Community_447.md) (19 shared connections)
-- [Community 723](Community_723.md) (12 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
-- [Community 91](Community_91.md) (5 shared connections)
-- [Community 245](Community_245.md) (4 shared connections)
-- [Community 332](Community_332.md) (3 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 88](Community_88.md) (3 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
+- [Community 12](Community_12.md) (28 shared connections)
+- [Community 23](Community_23.md) (14 shared connections)
+- [Community 281](Community_281.md) (12 shared connections)
+- [Community 689](Community_689.md) (8 shared connections)
+- [Community 303](Community_303.md) (7 shared connections)
+- [Community 91](Community_91.md) (7 shared connections)
+- [Community 103](Community_103.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 548](Community_548.md) (6 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
 - `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Pacing.hpp`
-- `src/gui/App.cpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
+- `tests/fdc_register_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 132 (81%)
-- INFERRED: 31 (19%)
+- EXTRACTED: 87 (39%)
+- INFERRED: 134 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

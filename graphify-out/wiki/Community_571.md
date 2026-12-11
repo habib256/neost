@@ -1,32 +1,31 @@
 # Community 571
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- **GemdosHd** (1 connections)
-- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
+- **dbra()** (3 connections) — `tools/make_blitter_test.py`
+- **w()** (3 connections) — `tools/make_blitter_test.py`
+- **bra_s()** (2 connections) — `tools/make_blitter_test.py`
+- **l()** (2 connections) — `tools/make_blitter_test.py`
+- **label()** (2 connections) — `tools/make_blitter_test.py`
+- **wsum()** (2 connections) — `tools/make_blitter_test.py`
 
 ## Relationships
 
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 701](Community_701.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 318](Community_318.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `tools/make_blitter_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

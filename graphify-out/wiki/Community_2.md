@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **u32** (471 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **u32** (474 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **u16** (323 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Size** (183 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **StrWriter** (160 connections) — `extern/moira/Moira/StrWriter.h`
@@ -34,17 +34,17 @@
 ## Relationships
 
 - [Community 0](Community_0.md) (150 shared connections)
-- [Community 112](Community_112.md) (111 shared connections)
+- [Community 112](Community_112.md) (116 shared connections)
+- [Community 284](Community_284.md) (52 shared connections)
 - [Community 4](Community_4.md) (52 shared connections)
-- [Community 284](Community_284.md) (49 shared connections)
-- [Community 36](Community_36.md) (47 shared connections)
+- [Community 36](Community_36.md) (49 shared connections)
 - [Community 47](Community_47.md) (38 shared connections)
-- [Community 16](Community_16.md) (36 shared connections)
 - [Community 109](Community_109.md) (36 shared connections)
-- [Community 134](Community_134.md) (35 shared connections)
-- [Community 391](Community_391.md) (30 shared connections)
-- [Community 69](Community_69.md) (24 shared connections)
-- [Community 63](Community_63.md) (23 shared connections)
+- [Community 134](Community_134.md) (36 shared connections)
+- [Community 16](Community_16.md) (35 shared connections)
+- [Community 391](Community_391.md) (27 shared connections)
+- [Community 370](Community_370.md) (21 shared connections)
+- [Community 63](Community_63.md) (21 shared connections)
 
 ## Source Files
 
@@ -60,7 +60,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 1602 (97%)
+- EXTRACTED: 1605 (97%)
 - INFERRED: 49 (3%)
 - AMBIGUOUS: 0 (0%)
 

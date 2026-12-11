@@ -14,10 +14,10 @@
 
 ## Relationships
 
-- [Community 100](Community_100.md) (3 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
 - [Community 303](Community_303.md) (2 shared connections)
 - [Community 230](Community_230.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files

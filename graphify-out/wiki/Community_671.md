@@ -1,10 +1,15 @@
 # Community 671
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
 - **Source** (6 connections) — `src/core/HeatMap.hpp`
+- **Kind** (5 connections) — `src/core/HeatMap.hpp`
+- **Exec** (1 connections) — `src/core/HeatMap.hpp`
+- **Master** (1 connections) — `src/core/HeatMap.hpp`
+- **Read** (1 connections) — `src/core/HeatMap.hpp`
+- **Write** (1 connections) — `src/core/HeatMap.hpp`
 - **Blitter** (1 connections) — `src/core/HeatMap.hpp`
 - **Disk** (1 connections) — `src/core/HeatMap.hpp`
 - **Host** (1 connections) — `src/core/HeatMap.hpp`
@@ -13,7 +18,7 @@
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
 
 ## Source Files
 
@@ -21,7 +26,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

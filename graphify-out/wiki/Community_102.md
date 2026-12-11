@@ -4,65 +4,58 @@
 
 ## Key Concepts
 
-- **La carte, point par point** (22 connections) — `docs/LIBRETRO.md`
-- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
-- **FramingLatch** (14 connections) — `src/core/Framing.hpp`
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
-- **Règles de l'adaptateur** (10 connections) — `docs/LIBRETRO.md`
-- **.armAudioClocks()** (9 connections) — `src/core/Machine.hpp`
+- **neost_libretro.cpp** (232 connections) — `src/libretro/neost_libretro.cpp`
+- **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
+- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_serialize()** (13 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-24 — Frontière libretro : ce qu'un cinquième frontend exige du cœur** (9 connections) — `CHANGELOG.md`
-- **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **Av** (6 connections) — `src/core/Pacing.hpp`
-- **setSink()** (6 connections) — `src/util/Log.cpp`
-- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
-- **Change** (4 connections) — `src/core/Pacing.hpp`
+- **readRuntimeOptions()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **manualReset()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **put32le()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **Principe** (4 connections) — `docs/LIBRETRO.md`
-- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
-- **.freezeHostClocks()** (3 connections) — `src/core/Machine.hpp`
-- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
-- **.same()** (3 connections) — `src/core/Pacing.hpp`
+- **.setStePadAnalog()** (3 connections) — `src/core/Bus.hpp`
 - **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **.reset()** (2 connections) — `src/core/Framing.hpp`
+- **insertNextDisk()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **insertPrevDisk()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **readPad()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **resetAtari()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_memory_data()** (3 connections) — `src/libretro/neost_libretro.cpp`
 - *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 723](Community_723.md) (12 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 85](Community_85.md) (8 shared connections)
-- [Community 123](Community_123.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Community 405](Community_405.md) (3 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
-- [Community 173](Community_173.md) (2 shared connections)
+- [Community 723](Community_723.md) (67 shared connections)
+- [Community 212](Community_212.md) (39 shared connections)
+- [Community 70](Community_70.md) (32 shared connections)
+- [Community 550](Community_550.md) (27 shared connections)
+- [Community 85](Community_85.md) (18 shared connections)
+- [Community 262](Community_262.md) (11 shared connections)
+- [Community 118](Community_118.md) (11 shared connections)
+- [Community 405](Community_405.md) (4 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 99](Community_99.md) (4 shared connections)
+- [Community 496](Community_496.md) (4 shared connections)
+- [Community 123](Community_123.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
 - `docs/LIBRETRO.md`
-- `src/core/Framing.hpp`
-- `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
-- `src/libretro/libretro.h`
+- `src/core/Bus.hpp`
 - `src/libretro/neost_libretro.cpp`
-- `src/util/Log.cpp`
-- `src/util/Log.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (52%)
-- INFERRED: 74 (48%)
+- EXTRACTED: 319 (95%)
+- INFERRED: 17 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

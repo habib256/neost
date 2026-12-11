@@ -1,6 +1,6 @@
 # Dsp56001::Core
 
-> God node · 867 connections · `src/io/Dsp56001Core.hpp`
+> God node · 873 connections · `src/io/Dsp56001Core.hpp`
 
 **Community:** [Community 31](Community_31.md)
 
@@ -21,6 +21,10 @@
 - tueOther `EXTRACTED`
 - traceFrom `EXTRACTED`
 - traceLeft `EXTRACTED`
+- hostTracePc `EXTRACTED`
+- hostSyncCycle `EXTRACTED`
+- hostTraceLeft `EXTRACTED`
+- hostTraceStarted `EXTRACTED`
 - warnings `EXTRACTED`
 - isDsp_in_disasm_mode `EXTRACTED`
 - effects `EXTRACTED`
@@ -28,11 +32,7 @@
 - spinSkips `EXTRACTED`
 - bpMap `EXTRACTED`
 - bpCount `EXTRACTED`
-- bpHit `EXTRACTED`
-- bpSkip `EXTRACTED`
-- bpHitPc `EXTRACTED`
-- spinKeyNow `EXTRACTED`
-- *…and 5 more `defines` connection(s) not listed (lowest-degree first to go)*
+- *…and 9 more `defines` connection(s) not listed (lowest-degree first to go)*
 
 ### method
 - .dsp_ccr_update_e_u_n_z() `EXTRACTED`
@@ -54,8 +54,8 @@
 - Dsp56001::Core::opcode8h_0() `EXTRACTED`
 - .dsp_stack_pop() `EXTRACTED`
 - .dsp_asl56() `EXTRACTED`
-- Dsp56001::Core::ssiIntRun() `EXTRACTED`
-- *…and 816 more `method` connection(s) not listed (lowest-degree first to go)*
+- Dsp56001::Core::read_memory() `EXTRACTED`
+- *…and 818 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - DspSsiLink `EXTRACTED`

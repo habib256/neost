@@ -1,39 +1,29 @@
 # Community 583
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.serializeVidelFrame()** (16 connections) — `src/core/Shifter.hpp`
-- **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
-- **Shifter::videlFrameShown()** (8 connections) — `src/core/Shifter.cpp`
-- **.pictureHeight()** (5 connections) — `src/core/Videl.hpp`
-- **.hasPicture()** (4 connections) — `src/core/Videl.hpp`
-- **.blankVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
-- **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
-- **StateArchive** (2 connections)
+- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 155](Community_155.md) (9 shared connections)
-- [Community 292](Community_292.md) (6 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 162](Community_162.md) (3 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 550](Community_550.md) (3 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (32%)
-- INFERRED: 28 (68%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

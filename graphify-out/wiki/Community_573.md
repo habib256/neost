@@ -4,24 +4,24 @@
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **Discipline de release — NeoST** (6 connections) — `docs/RELEASE.md`
+- **Ce que la machine vérifie déjà** (1 connections) — `docs/RELEASE.md`
+- **Ce qui BLOQUE encore une release publique** (1 connections) — `docs/RELEASE.md`
+- **Dossiers des versions passées** (1 connections) — `docs/RELEASE.md`
+- **La procédure** (1 connections) — `docs/RELEASE.md`
+- **Pourquoi ce fichier** (1 connections) — `docs/RELEASE.md`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `docs/RELEASE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
