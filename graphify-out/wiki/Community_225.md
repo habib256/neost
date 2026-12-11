@@ -1,54 +1,68 @@
 # Community 225
 
-> 27 nodes
+> 113 nodes
 
 ## Key Concepts
 
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **.now()** (36 connections) — `src/core/Scheduler.hpp`
+- **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
 - **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
+- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
 - **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **.send()** (4 connections) — `tests/selftest_logic.cpp`
-- **Scheduler** (4 connections)
-- **.SndRig()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setStart()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setEnd()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **Mfp** (2 connections)
-- **DmaSound** (1 connections)
-- **Fdc** (1 connections)
-- **Ikbd** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **fdc** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **psg** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 2 more nodes in this community*
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
+- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
+- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **.run()** (6 connections) — `tests/selftest_logic.cpp`
+- **.stop()** (6 connections) — `tests/dmasound_mono_logic.cpp`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
+- **.beginFrame_()** (5 connections) — `src/core/Machine.hpp`
+- **.drain()** (5 connections) — `tests/selftest_logic.cpp`
+- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
+- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
+- *... and 88 more nodes in this community*
 
 ## Relationships
 
+- [Community 467](Community_467.md) (49 shared connections)
+- [Community 102](Community_102.md) (16 shared connections)
+- [Community 10](Community_10.md) (13 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 245](Community_245.md) (8 shared connections)
+- [Community 114](Community_114.md) (6 shared connections)
+- [Community 71](Community_71.md) (5 shared connections)
+- [Community 13](Community_13.md) (5 shared connections)
+- [Community 163](Community_163.md) (5 shared connections)
 - [Community 621](Community_621.md) (4 shared connections)
-- [Community 467](Community_467.md) (4 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 264](Community_264.md) (3 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
 
 ## Source Files
 
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
+- `src/io/Mfp.hpp`
+- `tests/dmasound_mono_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/mfp_gpip_composite_logic.cpp`
+- `tests/mfp_pulse_logic.cpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (85%)
-- INFERRED: 7 (15%)
+- EXTRACTED: 186 (63%)
+- INFERRED: 108 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

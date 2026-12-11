@@ -1,33 +1,29 @@
 # Community 590
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 352](Community_352.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

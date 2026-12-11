@@ -1,34 +1,27 @@
 # Community 711
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
-- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
-- **.writeOverlay()** (3 connections) — `src/io/Acsi.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/FalconIde.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/Ncr5380.hpp`
-- **StateArchive** (2 connections)
+- **Ikbd::Ikbd()** (3 connections) — `src/io/Ikbd.cpp`
+- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 103](Community_103.md) (4 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Ncr5380.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (45%)
-- INFERRED: 11 (55%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

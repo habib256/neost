@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **** (4 connections) — `src/io/IpfImage.hpp`
-- **CELL_0** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_1** (1 connections) — `src/io/IpfImage.hpp`
-- **CELL_WEAK** (1 connections) — `src/io/IpfImage.hpp`
+- **Checks** (4 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **count** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **failures** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Audit Trail
 

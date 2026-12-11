@@ -1,37 +1,27 @@
 # Community 611
 
-> 11 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **mapHovered** (1 connections) — `src/gui/App.hpp`
+- **popupOpen** (1 connections) — `src/gui/App.hpp`
+- **windowFocused** (1 connections) — `src/gui/App.hpp`
+- **windowHovered** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (5 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 72](Community_72.md) (2 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 352](Community_352.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_rewrite_logic.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

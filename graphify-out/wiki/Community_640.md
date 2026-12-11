@@ -1,22 +1,21 @@
 # Community 640
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 

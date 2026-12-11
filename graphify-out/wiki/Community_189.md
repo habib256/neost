@@ -1,78 +1,64 @@
 # Community 189
 
-> 126 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **appInit()** (85 connections) — `src/gui/AppInit.cpp`
-- **MachineType** (82 connections) — `src/core/MachineType.hpp`
-- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
-- **.hardReset()** (58 connections) — `src/core/Machine.hpp`
-- **.reconfigure()** (54 connections) — `src/core/Machine.hpp`
-- **.reset()** (52 connections) — `src/core/Machine.hpp`
-- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
-- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
-- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
-- **.loadStateBody_()** (21 connections) — `src/core/Machine.hpp`
-- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
-- **machineName()** (17 connections) — `src/core/MachineType.hpp`
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
-- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
-- **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
-- **.falconFastRam()** (13 connections) — `src/core/Bus.hpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
-- *... and 101 more nodes in this community*
+- **Crossbar.cpp** (59 connections) — `src/core/Crossbar.cpp`
+- **.slotDmaPlay()** (16 connections) — `src/core/Crossbar.hpp`
+- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
+- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
+- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
+- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
+- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
+- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
+- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
+- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
+- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
+- **Démos Falcon et TT (2026-12-04)** (5 connections) — `docs/CASE_STUDIES.md`
+- **10. Suites du Falcon et travaux communs** (5 connections) — `TODO.md`
+- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
+- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
+- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
+- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
+- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
+- **.modeMono()** (4 connections) — `src/core/Crossbar.hpp`
+- **.dacPush()** (3 connections) — `src/core/Crossbar.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (63 shared connections)
-- [Community 14](Community_14.md) (62 shared connections)
-- [Community 27](Community_27.md) (45 shared connections)
-- [Community 136](Community_136.md) (34 shared connections)
-- [Community 102](Community_102.md) (29 shared connections)
-- [Community 51](Community_51.md) (28 shared connections)
-- [Community 327](Community_327.md) (23 shared connections)
-- [Community 230](Community_230.md) (22 shared connections)
-- [Community 673](Community_673.md) (22 shared connections)
-- [Community 175](Community_175.md) (20 shared connections)
-- [Community 6](Community_6.md) (20 shared connections)
-- [Community 397](Community_397.md) (17 shared connections)
+- [Community 133](Community_133.md) (33 shared connections)
+- [Community 165](Community_165.md) (30 shared connections)
+- [Community 179](Community_179.md) (10 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 298](Community_298.md) (3 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 218](Community_218.md) (2 shared connections)
+- [Community 448](Community_448.md) (2 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `extern/moira/Moira/Moira.h`
-- `src/android/main_android.cpp`
+- `TODO.md`
+- `docs/CASE_STUDIES.md`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/core/Crossbar.cpp`
 - `src/core/Crossbar.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Pacing.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppInit.cpp`
-- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 373 (38%)
-- INFERRED: 611 (62%)
+- EXTRACTED: 104 (61%)
+- INFERRED: 66 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

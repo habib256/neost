@@ -1,24 +1,25 @@
 # Community 672
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **ma_device** (1 connections)
-- **ma_uint32** (1 connections)
+- **Checks** (4 connections) — `tests/fdc_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **count** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
+- `tests/fdc_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

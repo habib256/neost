@@ -1,29 +1,25 @@
 # Community 697
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **AxisLabel** (9 connections) — `src/core/HeatMapView.hpp`
-- **focus** (1 connections) — `src/core/HeatMapView.hpp`
-- **moved** (1 connections) — `src/core/HeatMapView.hpp`
-- **row** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **tick** (1 connections) — `src/core/HeatMapView.hpp`
-- **y** (1 connections) — `src/core/HeatMapView.hpp`
+- **Checks** (4 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **count** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/mfp_internal_loopback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

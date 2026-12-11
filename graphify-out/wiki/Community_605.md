@@ -1,32 +1,29 @@
 # Community 605
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
-- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
-- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
-- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
-- **vector** (3 connections)
+- **case_video_formats()** (6 connections) — `tools/run_libretro.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **_env()** (2 connections) — `tools/run_libretro.py`
+- **frames()** (1 connections) — `tools/run_libretro.py`
+- **_video()** (1 connections) — `tools/run_libretro.py`
+- **Frontends 16 bits : pixels, pas de ligne et clavier virtuel, y compris sans…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 352](Community_352.md) (3 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
+- [Community 146](Community_146.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_writetrack_test.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

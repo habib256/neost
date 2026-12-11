@@ -1,61 +1,69 @@
 # Community 41
 
-> 66 nodes
+> 95 nodes
 
 ## Key Concepts
 
-- **neost_libretro.cpp** (232 connections) — `src/libretro/neost_libretro.cpp`
-- **applyLiveOptions()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
-- **emptyTrayIndex()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **setupDriveB()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **insertCompanionDisk()** (14 connections) — `src/libretro/neost_libretro.cpp`
-- **diskControlDrive()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskReplace()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **trayIndex()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **diskLabel()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **mediaMenuAction()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreTray()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskSetEject()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **trayOpen()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **.driveEnabled()** (9 connections) — `src/io/Fdc.hpp`
-- **.inserted()** (9 connections) — `src/io/Fdc.hpp`
-- **diskControlAvailable()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **skipDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **diskFits()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **mediaMenu()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV diskSetIndex()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.setDiskHostWriteBack()** (6 connections) — `src/io/Fdc.hpp`
-- *... and 41 more nodes in this community*
+- **Bus.cpp** (133 connections) — `src/core/Bus.cpp`
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (26 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
+- **.read8Slow()** (22 connections) — `src/core/Bus.hpp`
+- **.busFault()** (20 connections) — `src/core/Bus.hpp`
+- **.wide32()** (20 connections) — `src/core/Bus.hpp`
+- **.peek8()** (17 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.peekMapped8()** (14 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (14 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **.addressMask()** (10 connections) — `src/core/Bus.hpp`
+- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
+- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
+- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
+- *... and 70 more nodes in this community*
 
 ## Relationships
 
-- [Community 673](Community_673.md) (76 shared connections)
-- [Community 101](Community_101.md) (34 shared connections)
-- [Community 397](Community_397.md) (27 shared connections)
-- [Community 8](Community_8.md) (17 shared connections)
-- [Community 128](Community_128.md) (16 shared connections)
-- [Community 203](Community_203.md) (13 shared connections)
-- [Community 321](Community_321.md) (12 shared connections)
-- [Community 413](Community_413.md) (10 shared connections)
-- [Community 38](Community_38.md) (9 shared connections)
-- [Community 12](Community_12.md) (8 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 99](Community_99.md) (6 shared connections)
+- [Community 14](Community_14.md) (79 shared connections)
+- [Community 102](Community_102.md) (28 shared connections)
+- [Community 327](Community_327.md) (21 shared connections)
+- [Community 32](Community_32.md) (12 shared connections)
+- [Community 123](Community_123.md) (12 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 230](Community_230.md) (11 shared connections)
+- [Community 175](Community_175.md) (9 shared connections)
+- [Community 245](Community_245.md) (9 shared connections)
+- [Community 141](Community_141.md) (7 shared connections)
+- [Community 557](Community_557.md) (6 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/core/DmaSound.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/io/Fdc.cpp`
+- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 398 (89%)
-- INFERRED: 48 (11%)
+- EXTRACTED: 281 (50%)
+- INFERRED: 281 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,10 @@
 # Community 239
 
-> 88 nodes
+> 84 nodes
 
 ## Key Concepts
 
 - **Session** (102 connections) — `src/libretro/neost_libretro.cpp`
-- **PointerAction** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **RETROK_LAST** (2 connections) — `src/libretro/libretro.h`
 - **pair** (1 connections)
 - **unique_ptr** (1 connections)
@@ -29,22 +28,23 @@
 - **driveAudioRate** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveBLabel** (1 connections) — `src/libretro/neost_libretro.cpp`
 - **driveDoubleSided** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 63 more nodes in this community*
+- **ejected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 673](Community_673.md) (4 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 321](Community_321.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
+- [Community 673](Community_673.md) (7 shared connections)
 - [Community 281](Community_281.md) (2 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
 - [Community 405](Community_405.md) (1 shared connections)
 - [Community 99](Community_99.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 - [Community 502](Community_502.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 55](Community_55.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 641](Community_641.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 106 (100%)
+- EXTRACTED: 103 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

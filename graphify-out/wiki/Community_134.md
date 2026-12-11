@@ -9,6 +9,7 @@
 - **Guards** (41 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **isize** (25 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **WatchRanges** (18 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.disassembleRange()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.watchpointMatches()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.guardNr()** (9 connections) — `extern/moira/Moira/MoiraDebugger.h`
@@ -28,23 +29,22 @@
 - **.logEntryAbs()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.loggedInstructions()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **.softstopMatches()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **.isDisabledAt()** (6 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - *... and 92 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (36 shared connections)
-- [Community 352](Community_352.md) (13 shared connections)
+- [Community 16](Community_16.md) (9 shared connections)
 - [Community 284](Community_284.md) (8 shared connections)
-- [Community 16](Community_16.md) (8 shared connections)
+- [Community 589](Community_589.md) (4 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
 - [Community 370](Community_370.md) (3 shared connections)
-- [Community 125](Community_125.md) (3 shared connections)
+- [Community 373](Community_373.md) (3 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
 - [Community 74](Community_74.md) (2 shared connections)
-- [Community 589](Community_589.md) (2 shared connections)
-- [Community 81](Community_81.md) (2 shared connections)
-- [Community 689](Community_689.md) (1 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
-- [Community 502](Community_502.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,12 +52,11 @@
 - `extern/moira/Moira/MoiraDebugger.cpp`
 - `extern/moira/Moira/MoiraDebugger.h`
 - `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
 
 ## Audit Trail
 
-- EXTRACTED: 286 (87%)
-- INFERRED: 43 (13%)
+- EXTRACTED: 293 (88%)
+- INFERRED: 41 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

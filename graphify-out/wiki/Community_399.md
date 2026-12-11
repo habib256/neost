@@ -1,36 +1,38 @@
 # Community 399
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.due()** (3 connections) — `tests/ikbd_autosend_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_autosend_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_autosend_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_autosend_logic.cpp`
+- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
+- **main()** (6 connections) — `tools/run_server_equiv.py`
+- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
+- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
+- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
+- **run_server()** (4 connections) — `tools/run_server_equiv.py`
+- **check()** (2 connections) — `tools/run_server_equiv.py`
+- **md5()** (2 connections) — `tools/run_server_equiv.py`
+- **Exception** (1 connections)
+- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
+- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
+- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
 
 ## Relationships
 
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 353](Community_353.md) (3 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_autosend_logic.cpp`
+- `tools/run_server_equiv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (87%)
-- INFERRED: 2 (13%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

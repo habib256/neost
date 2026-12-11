@@ -1,50 +1,50 @@
 # Community 62
 
-> 47 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
-- **.geometry()** (25 connections) — `src/core/Shifter.hpp`
-- **.wakestate()** (15 connections) — `src/core/Shifter.hpp`
-- **Shifter::endVideoLine()** (14 connections) — `src/core/VideoCounter.cpp`
 - **lineLenAttrEnv()** (12 connections) — `src/core/ShifterInternal.hpp`
 - **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
 - **liveFrameClock_** (9 connections) — `src/core/Shifter.hpp`
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
-- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
 - **Shifter::fetchWindowFrom()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
 - **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
 - **.realLinePos()** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::outsideHorizontalDe()** (5 connections) — `src/core/VideoGlue.cpp`
 - **Shifter::recordSyncWrite()** (5 connections) — `src/core/VideoGlue.cpp`
 - **Shifter::writeShifterRes()** (5 connections) — `src/core/VideoGlue.cpp`
-- **.frame()** (4 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
+- **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
 - **Shifter::lineStoppedOver()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.liveTop()** (4 connections) — `src/core/Shifter.hpp`
 - **Shifter::realLinePos()** (4 connections) — `src/core/VideoGlue.cpp`
 - **Shifter::syncCpuBus()** (4 connections) — `src/core/Shifter.cpp`
 - **.datedResWriteCycle()** (3 connections) — `src/core/Shifter.hpp`
-- *... and 22 more nodes in this community*
+- **Shifter::datedResWriteCycle()** (3 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::glueLineBytes()** (3 connections) — `src/core/VideoGlue.cpp`
+- **VideoGlue::vblankAtLine()** (3 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::lineBorder336()** (2 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::setWakeState()** (2 connections) — `src/core/VideoGlue.cpp`
+- **.setStopInc()** (2 connections) — `src/core/Shifter.hpp`
+- **Cpu68k** (2 connections)
+- **2026-12-10 — Tests BLiTTER de Cyprian : six sur six au pixel, bloquants de release** (2 connections) — `CHANGELOG.md`
+- **VideoGlue::detectPhaseScroll()** (1 connections) — `src/core/VideoGlue.cpp`
+- **VideoGlue::startHBL()** (1 connections) — `src/core/VideoGlue.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (34 shared connections)
-- [Community 169](Community_169.md) (26 shared connections)
-- [Community 51](Community_51.md) (7 shared connections)
-- [Community 352](Community_352.md) (7 shared connections)
+- [Community 5](Community_5.md) (17 shared connections)
+- [Community 51](Community_51.md) (8 shared connections)
+- [Community 167](Community_167.md) (7 shared connections)
 - [Community 396](Community_396.md) (6 shared connections)
-- [Community 214](Community_214.md) (4 shared connections)
-- [Community 197](Community_197.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 120](Community_120.md) (2 shared connections)
+- [Community 197](Community_197.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 169](Community_169.md) (4 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,13 +52,12 @@
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/ShifterInternal.hpp`
-- `src/core/VideoCounter.cpp`
 - `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 134 (75%)
-- INFERRED: 44 (25%)
+- EXTRACTED: 76 (72%)
+- INFERRED: 30 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

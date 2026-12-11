@@ -1,29 +1,25 @@
 # Community 713
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **Audio::Audio()** (5 connections) — `src/audio/Audio.cpp`
-- **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **DriveSound** (1 connections)
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
+- **case_state_replay()** (4 connections) — `tools/run_libretro.py`
+- **scripted()** (1 connections) — `tools/run_libretro.py`
+- **Un état repris rejoue à l'identique (exécution anticipée, retour arrière,…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

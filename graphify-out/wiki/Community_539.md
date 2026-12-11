@@ -1,37 +1,30 @@
 # Community 539
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (12 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.due()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.run()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **Mfp** (1 connections)
-- **MidiAcia** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **live** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **midi** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **scheduler** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **sourceAvailable** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Snap** (8 connections) — `src/core/Rewind.hpp`
+- **shared_ptr** (1 connections)
+- **vector** (1 connections)
+- **MediaCopy** (1 connections)
+- **MediaCopy** (1 connections)
+- **disk** (1 connections) — `src/core/Rewind.hpp`
+- **state** (1 connections) — `src/core/Rewind.hpp`
+- **stxWrites** (1 connections) — `src/core/Rewind.hpp`
 
 ## Relationships
 
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 560](Community_560.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/midi_irq_timing_logic.cpp`
+- `src/core/Rewind.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

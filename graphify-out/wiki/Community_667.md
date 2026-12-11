@@ -1,30 +1,25 @@
 # Community 667
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **Checks** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **count** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_media_change_logic.cpp`
 
 ## Relationships
 
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

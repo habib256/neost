@@ -1,42 +1,33 @@
 # Community 435
 
-> 15 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **KeyboardWindow.cpp** (12 connections) — `src/gui/KeyboardWindow.cpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **cfloat** (4 connections)
-- **Machine** (3 connections)
-- **Machine** (2 connections) — `src/gui/KeyboardWindow.hpp`
-- **isArrow()** (2 connections) — `src/gui/KeyboardWindow.cpp`
-- **KeyboardWindow.hpp** (2 connections) — `src/gui/KeyboardWindow.hpp`
-- **ImDrawList** (1 connections)
-- **Machine** (1 connections)
-- **ImU32** (1 connections)
-- **ImVec2** (1 connections)
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
+- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
+- **len** (1 connections) — `src/core/Cpu68k.cpp`
+- **pc** (1 connections) — `src/core/Cpu68k.cpp`
+- **pending** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (7 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/gui/KeyboardWindow.hpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (79%)
-- INFERRED: 8 (21%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

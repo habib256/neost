@@ -1,10 +1,11 @@
 # Community 204
 
-> 133 nodes
+> 165 nodes
 
 ## Key Concepts
 
 - **Assembler** (43 connections) — `tools/timing_extended.py`
+- **run_cdrom.py** (31 connections) — `tools/run_cdrom.py`
 - **.w()** (27 connections) — `tools/timing_extended.py`
 - **run_ossc_overscan.py** (23 connections) — `tools/run_ossc_overscan.py`
 - **timing_extended.py** (22 connections) — `tools/timing_extended.py`
@@ -17,6 +18,7 @@
 - **run_falcon040.py** (17 connections) — `tools/run_falcon040.py`
 - **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
 - **probe_cart()** (16 connections) — `tools/run_falcon_scsi.py`
+- **scsi_cart()** (15 connections) — `tools/run_cdrom.py`
 - **probe_cart()** (15 connections) — `tools/run_falcon_ide.py`
 - **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
 - **run_tt_probes.py** (15 connections) — `tools/run_tt_probes.py`
@@ -27,23 +29,21 @@
 - **build_extended()** (14 connections) — `tools/timing_extended.py`
 - **hardware_disk()** (13 connections) — `tools/run_ossc_overscan.py`
 - **program()** (13 connections) — `tools/run_tt_lan.py`
-- **run_hwtst_loop.py** (13 connections) — `tools/run_hwtst_loop.py`
-- **program()** (12 connections) — `tools/run_falcon040.py`
-- *... and 108 more nodes in this community*
+- *... and 140 more nodes in this community*
 
 ## Relationships
 
+- [Community 353](Community_353.md) (48 shared connections)
 - [Community 48](Community_48.md) (21 shared connections)
-- [Community 543](Community_543.md) (19 shared connections)
-- [Community 565](Community_565.md) (19 shared connections)
-- [Community 3](Community_3.md) (14 shared connections)
-- [Community 69](Community_69.md) (13 shared connections)
-- [Community 34](Community_34.md) (11 shared connections)
-- [Community 353](Community_353.md) (8 shared connections)
+- [Community 69](Community_69.md) (20 shared connections)
+- [Community 3](Community_3.md) (17 shared connections)
+- [Community 543](Community_543.md) (14 shared connections)
 - [Community 193](Community_193.md) (7 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 646](Community_646.md) (6 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 30](Community_30.md) (2 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
@@ -67,8 +67,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 342 (74%)
-- INFERRED: 121 (26%)
+- EXTRACTED: 416 (76%)
+- INFERRED: 134 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,35 @@
 # Community 394
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
+- [Community 353](Community_353.md) (5 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_monitor_logic.cpp`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 23 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

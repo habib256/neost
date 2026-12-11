@@ -1,16 +1,19 @@
 # Community 418
 
-> 23 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
 - **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
+- **function** (8 connections)
 - **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
 - **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
 - **.setPortBSink()** (4 connections) — `src/core/YM2149.hpp`
 - **.setPrinterSink()** (4 connections) — `src/core/YM2149.hpp`
+- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
 - **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
+- **.setPortReadHook()** (2 connections) — `src/core/YM2149.hpp`
 - **vector** (1 connections)
 - **vector** (1 connections)
 - **Bus** (1 connections)
@@ -26,15 +29,17 @@
 - **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
 - **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
 - **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 621](Community_621.md) (4 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 621](Community_621.md) (5 shared connections)
+- [Community 28](Community_28.md) (5 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (74%)
-- INFERRED: 9 (26%)
+- EXTRACTED: 34 (77%)
+- INFERRED: 10 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

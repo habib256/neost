@@ -1,51 +1,68 @@
 # Community 114
 
-> 38 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **Dev** (25 connections) — `src/io/Acsi.hpp`
-- **OverlayState** (12 connections) — `src/io/Acsi.hpp`
-- **DiskBase** (5 connections) — `src/io/Acsi.hpp`
-- **Performance** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **.rememberBases()** (4 connections) — `src/io/Acsi.hpp`
-- **vector** (4 connections)
-- **BasePtr** (4 connections)
-- **Overlay** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **string** (2 connections)
-- **map** (1 connections)
-- **base** (1 connections) — `src/io/Acsi.hpp`
-- **blockSize** (1 connections) — `src/io/Acsi.hpp`
-- **enabled** (1 connections) — `src/io/Acsi.hpp`
-- **fix** (1 connections) — `src/io/Acsi.hpp`
-- **fp** (1 connections) — `src/io/Acsi.hpp`
-- **hdSize** (1 connections) — `src/io/Acsi.hpp`
-- **lastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
-- **lastError** (1 connections) — `src/io/Acsi.hpp`
-- **mountBase** (1 connections) — `src/io/Acsi.hpp`
-- **origin** (1 connections) — `src/io/Acsi.hpp`
-- **overlay** (1 connections) — `src/io/Acsi.hpp`
-- **overlayWriteBack** (1 connections) — `src/io/Acsi.hpp`
-- **path** (1 connections) — `src/io/Acsi.hpp`
-- **readOnly** (1 connections) — `src/io/Acsi.hpp`
-- **scsiVersion** (1 connections) — `src/io/Acsi.hpp`
-- *... and 13 more nodes in this community*
+- **.write8()** (25 connections) — `src/core/DmaSound.hpp`
+- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
+- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
+- **.setScheduler()** (8 connections) — `src/core/DmaSound.hpp`
+- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **.Rig()** (7 connections) — `tests/dmasound_mono_logic.cpp`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.updateDac()** (6 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
+- **.armFrameEnd()** (5 connections) — `src/core/DmaSound.hpp`
+- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
+- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
+- **.reset()** (4 connections) — `src/io/Mfp.hpp`
+- **testTtDmaSoundClock()** (4 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
+- **.wrDmaSnd()** (3 connections) — `src/core/Bus.hpp`
+- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
+- **.resbReset()** (3 connections) — `src/core/DmaSound.hpp`
+- **.startNewFrame()** (3 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::fifoPull()** (3 connections) — `src/core/DmaSound.cpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (12 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 673](Community_673.md) (1 shared connections)
+- [Community 13](Community_13.md) (22 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 128](Community_128.md) (8 shared connections)
+- [Community 225](Community_225.md) (6 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
+- [Community 721](Community_721.md) (5 shared connections)
+- [Community 467](Community_467.md) (5 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `docs/CASE_STUDIES.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
+- `src/io/Mfp.hpp`
+- `tests/dmasound_mono_logic.cpp`
+- `tests/selftest_logic.cpp`
+- `tests/tt_dmasound_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 71 (55%)
+- INFERRED: 58 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,61 +1,53 @@
 # Community 212
 
-> 27 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
-- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **CellRef** (18 connections) — `src/core/HeatMapView.hpp`
-- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
-- **.epoch()** (8 connections) — `src/core/HeatMap.hpp`
-- **heatJump()** (8 connections) — `src/gui/HeatMapCanvas.cpp`
-- **HeatWindow** (7 connections)
-- **heatHere()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatZoomTo()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **labelBox()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatFreeTextures()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatGoSpot()** (4 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **uploadTexture()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ImDrawList** (3 connections)
-- **ImDrawCmd** (2 connections)
-- **HeatMap** (2 connections)
-- **ImVec2** (2 connections)
-- **vector** (1 connections)
-- **cell** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **App** (1 connections)
-- **GLuint** (1 connections)
-- *... and 2 more nodes in this community*
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **.peripheralReset()** (4 connections) — `src/core/Bus.hpp`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **.audioSculptureWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.dragonnelsWrite()** (3 connections) — `src/io/Ikbd.hpp`
+- **.resbReset()** (2 connections) — `src/core/DmaSound.hpp`
+- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
+- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
+- **.resetHw()** (2 connections) — `src/io/Ikbd.hpp`
+- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 121](Community_121.md) (15 shared connections)
-- [Community 397](Community_397.md) (10 shared connections)
-- [Community 141](Community_141.md) (5 shared connections)
-- [Community 628](Community_628.md) (3 shared connections)
-- [Community 242](Community_242.md) (3 shared connections)
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 165](Community_165.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
+- [Community 7](Community_7.md) (13 shared connections)
+- [Community 111](Community_111.md) (12 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
+- [Community 721](Community_721.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
-- `src/core/HeatMapView.hpp`
-- `src/gui/HeatMapCanvas.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (74%)
-- INFERRED: 27 (26%)
+- EXTRACTED: 31 (57%)
+- INFERRED: 23 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

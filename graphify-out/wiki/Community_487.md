@@ -1,61 +1,65 @@
 # Community 487
 
-> 46 nodes
+> 113 nodes
 
 ## Key Concepts
 
 - **GemdosHd.cpp** (111 connections) — `src/io/GemdosHd.cpp`
+- **string** (29 connections)
+- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
 - **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **ParentDirTime** (9 connections) — `src/io/GemdosHd.cpp`
+- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **stat** (7 connections) — `src/libretro/libretro.h`
+- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
+- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
 - **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.clearInternalDTA()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.setAreg()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.setDreg()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.setSR()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllInternalDTAs()** (3 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::getPC()** (3 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::getSR()** (3 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::getUSP()** (3 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::initCurPaths()** (3 connections) — `src/io/GemdosHd.cpp`
-- **GemdosHd::installSystemCart()** (3 connections) — `src/io/GemdosHd.cpp`
-- **addSlash()** (3 connections) — `src/io/GemdosHd.cpp`
-- *... and 21 more nodes in this community*
+- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
+- **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
+- *... and 88 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (32 shared connections)
-- [Community 111](Community_111.md) (27 shared connections)
-- [Community 185](Community_185.md) (24 shared connections)
-- [Community 397](Community_397.md) (7 shared connections)
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 230](Community_230.md) (4 shared connections)
-- [Community 352](Community_352.md) (4 shared connections)
+- [Community 17](Community_17.md) (65 shared connections)
+- [Community 211](Community_211.md) (13 shared connections)
+- [Community 230](Community_230.md) (9 shared connections)
+- [Community 319](Community_319.md) (9 shared connections)
+- [Community 557](Community_557.md) (5 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
 - [Community 27](Community_27.md) (3 shared connections)
 - [Community 245](Community_245.md) (3 shared connections)
-- [Community 647](Community_647.md) (2 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
 - `src/core/Bus.hpp`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 161 (88%)
-- INFERRED: 21 (12%)
+- EXTRACTED: 266 (76%)
+- INFERRED: 85 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

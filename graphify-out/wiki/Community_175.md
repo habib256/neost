@@ -1,66 +1,67 @@
 # Community 175
 
-> 71 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **drawConfigWindow()** (45 connections) — `src/gui/ConfigWindow.cpp`
-- **FloppyCompatibility** (30 connections) — `src/gui/MediaPages.hpp`
-- **string** (18 connections)
-- **resolveData()** (16 connections) — `src/gui/App.cpp`
-- **drawFloppyPage()** (12 connections) — `src/gui/MediaPages.cpp`
-- **parseMachine()** (11 connections) — `src/core/MachineType.hpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **consumeApplyRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **romLoadable()** (9 connections) — `src/gui/App.cpp`
-- **pickMachineForRom()** (9 connections) — `src/gui/ConfigWindow.cpp`
-- **drawHardDiskPage()** (9 connections) — `src/gui/MediaPages.cpp`
-- **romUnloadableReason()** (8 connections) — `src/gui/App.cpp`
-- **string** (8 connections)
-- **archiveCacheRoot()** (7 connections) — `src/gui/App.cpp`
-- **archiveFloppies()** (7 connections) — `src/gui/App.cpp`
-- **fileExists()** (7 connections) — `src/gui/App.cpp`
-- **drawFloppyWindow()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **pickRomForMachine()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **scanRoms()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **findFloppyCompatibility()** (7 connections) — `src/gui/MediaPages.cpp`
-- **string** (7 connections)
-- **mountableFloppy()** (6 connections) — `src/gui/App.cpp`
-- **drawFloppyCompatibility()** (6 connections) — `src/gui/MediaPages.cpp`
-- **floppyProfileRom()** (6 connections) — `src/gui/MediaPages.cpp`
-- *... and 46 more nodes in this community*
+- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
+- **7. Bus, mémoire, bus error — `Bus.cpp` ↔ `ioMem*.c`, `cpu/memory.c`, `stMemory.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **MFP 68901, RTC RP5C15, YM2149 — survol** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdMfp()** (7 connections) — `src/core/Bus.hpp`
+- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
+- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **Docs à corriger** (7 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
+- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
+- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
+- **.read8()** (4 connections) — `src/core/YM2149.hpp`
+- **.checkPendingInterrupts()** (3 connections) — `src/io/Mfp.hpp`
+- **docs/HATARI_DIVERGENCES.md** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.addMfpWaitCycles()** (2 connections) — `src/core/Cpu68k.hpp`
+- **portReadHook_** (2 connections) — `src/core/YM2149.hpp`
+- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `CHANGELOG.md`
+- **DEV.md** (2 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **CHANGELOG.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **docs/CYCLE_ACCURACY.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **TODO.md** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (38 shared connections)
-- [Community 136](Community_136.md) (36 shared connections)
-- [Community 189](Community_189.md) (20 shared connections)
-- [Community 327](Community_327.md) (11 shared connections)
-- [Community 58](Community_58.md) (9 shared connections)
-- [Community 19](Community_19.md) (7 shared connections)
-- [Community 40](Community_40.md) (7 shared connections)
-- [Community 118](Community_118.md) (5 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 373](Community_373.md) (3 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
+- [Community 41](Community_41.md) (9 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 28](Community_28.md) (5 shared connections)
+- [Community 264](Community_264.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 721](Community_721.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.cpp`
-- `src/core/MachineType.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/MediaPages.cpp`
-- `src/gui/MediaPages.hpp`
-- `src/gui/UiCommon.cpp`
+- `CHANGELOG.md`
+- `docs/HARDWARE_SOURCES.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 178 (66%)
-- INFERRED: 92 (34%)
+- EXTRACTED: 40 (50%)
+- INFERRED: 40 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

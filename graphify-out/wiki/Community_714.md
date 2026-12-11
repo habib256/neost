@@ -1,28 +1,29 @@
 # Community 714
 
-> 5 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
-- **file_time_type** (2 connections)
-- **uintmax_t** (1 connections)
-- **checksum** (1 connections) — `src/io/CompDisks.hpp`
-- **modified** (1 connections) — `src/io/CompDisks.hpp`
+- **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
+- **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 300](Community_300.md) (2 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.hpp`
+- `CHANGELOG.md`
+- `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (33%)
+- INFERRED: 4 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

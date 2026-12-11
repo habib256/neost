@@ -1,59 +1,60 @@
 # Community 68
 
-> 35 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **main_web.cpp** (102 connections) — `src/web/main_web.cpp`
 - **EMSCRIPTEN_KEEPALIVE** (53 connections)
+- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
+- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
 - **presetAt()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
+- **neost_load_state()** (5 connections) — `src/web/main_web.cpp`
+- **neost_load_tos()** (5 connections) — `src/web/main_web.cpp`
 - **neost_preset_current()** (5 connections) — `src/web/main_web.cpp`
-- **compileShader()** (4 connections) — `src/web/main_web.cpp`
+- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
+- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
+- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
+- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
 - **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
+- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_dongles()** (4 connections) — `src/web/main_web.cpp`
 - **neost_boot_rom()** (3 connections) — `src/web/main_web.cpp`
 - **neost_cart_key_label()** (3 connections) — `src/web/main_web.cpp`
+- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
 - **neost_get_dongles()** (3 connections) — `src/web/main_web.cpp`
 - **neost_get_port_device()** (3 connections) — `src/web/main_web.cpp`
 - **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
 - **neost_preset_label()** (3 connections) — `src/web/main_web.cpp`
-- **neost_preset_note()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_volume()** (3 connections) — `src/web/main_web.cpp`
-- **initGl()** (2 connections) — `src/web/main_web.cpp`
-- **neost_audio_close()** (2 connections) — `src/web/main_web.cpp`
-- **neost_audio_open()** (2 connections) — `src/web/main_web.cpp`
-- **neost_audio_set_queued()** (2 connections) — `src/web/main_web.cpp`
-- **neost_eject_cd()** (2 connections) — `src/web/main_web.cpp`
-- **neost_get_cart_key()** (2 connections) — `src/web/main_web.cpp`
-- **neost_get_volume()** (2 connections) — `src/web/main_web.cpp`
-- **neost_key_event()** (2 connections) — `src/web/main_web.cpp`
-- **neost_mount_disk_b()** (2 connections) — `src/web/main_web.cpp`
-- **neost_port_device_count()** (2 connections) — `src/web/main_web.cpp`
-- **neost_preset_count()** (2 connections) — `src/web/main_web.cpp`
-- *... and 10 more nodes in this community*
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 437](Community_437.md) (24 shared connections)
-- [Community 215](Community_215.md) (12 shared connections)
-- [Community 397](Community_397.md) (10 shared connections)
-- [Community 694](Community_694.md) (10 shared connections)
+- [Community 215](Community_215.md) (21 shared connections)
+- [Community 573](Community_573.md) (10 shared connections)
 - [Community 451](Community_451.md) (10 shared connections)
-- [Community 705](Community_705.md) (9 shared connections)
-- [Community 241](Community_241.md) (7 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
-- [Community 352](Community_352.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
+- [Community 241](Community_241.md) (9 shared connections)
+- [Community 397](Community_397.md) (8 shared connections)
+- [Community 327](Community_327.md) (6 shared connections)
+- [Community 58](Community_58.md) (6 shared connections)
+- [Community 19](Community_19.md) (5 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 275](Community_275.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 167 (97%)
-- INFERRED: 5 (3%)
+- EXTRACTED: 191 (92%)
+- INFERRED: 17 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

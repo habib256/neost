@@ -1,63 +1,78 @@
 # Community 32
 
-> 60 nodes
+> 100 nodes
 
 ## Key Concepts
 
-- **Dsp56001** (74 connections) — `src/io/Dsp56001.hpp`
-- **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
-- **dspView()** (16 connections) — `src/core/DebugReport.cpp`
-- **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
-- **Run** (6 connections) — `src/io/Dsp56001.hpp`
-- **Space** (6 connections) — `src/io/Dsp56001.hpp`
-- **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
-- **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
-- **.disassemble()** (5 connections) — `src/io/Dsp56001.hpp`
-- **Machine::powerOnDsp()** (5 connections) — `src/core/Machine.cpp`
-- **.breakHit()** (4 connections) — `src/io/Dsp56001.hpp`
-- **.ssiMatrixDrives()** (4 connections) — `src/io/Dsp56001.hpp`
-- **.ssiNetworkSlots()** (4 connections) — `src/io/Dsp56001.hpp`
-- **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
-- **Machine** (4 connections)
-- **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.breakpoints()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.resumeFromBreak()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.runState()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
-- **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
-- **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
-- **.clearBreakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
-- **.interruptVector()** (2 connections) — `src/io/Dsp56001.hpp`
-- *... and 35 more nodes in this community*
+- **Bus.hpp** (99 connections) — `src/core/Bus.hpp`
+- **functional** (55 connections)
+- **Bus.hpp** (49 connections) — `src/core/Bus.hpp`
+- **array** (45 connections)
+- **Machine.hpp** (36 connections) — `src/core/Machine.hpp`
+- **Shifter.hpp** (21 connections) — `src/core/Shifter.hpp`
+- **Acsi.hpp** (20 connections) — `src/io/Acsi.hpp`
+- **YM2149.hpp** (20 connections) — `src/core/YM2149.hpp`
+- **FalconIde.hpp** (16 connections) — `src/io/FalconIde.hpp`
+- **MidiAcia.hpp** (16 connections) — `src/io/MidiAcia.hpp`
+- **Rtc.hpp** (15 connections) — `src/io/Rtc.hpp`
+- **FalconIde.hpp** (14 connections) — `src/io/FalconIde.hpp`
+- **Shifter.hpp** (13 connections) — `src/core/Shifter.hpp`
+- **Rtc.hpp** (13 connections) — `src/io/Rtc.hpp`
+- **UltraSatan.hpp** (13 connections) — `src/io/UltraSatan.hpp`
+- **CdRom.hpp** (13 connections) — `src/io/CdRom.hpp`
+- **string_view** (13 connections)
+- **TtScsi.cpp** (12 connections) — `src/io/TtScsi.cpp`
+- **acsi_capacity_limit_logic.cpp** (12 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **Crossbar.hpp** (12 connections) — `src/core/Crossbar.hpp`
+- **Crossbar.hpp** (12 connections) — `src/core/Crossbar.hpp`
+- **Dsp56001.hpp** (12 connections) — `src/io/Dsp56001.hpp`
+- **Blitter.hpp** (11 connections) — `src/core/Blitter.hpp`
+- **Dsp56001.hpp** (11 connections) — `src/io/Dsp56001.hpp`
+- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (31 shared connections)
-- [Community 133](Community_133.md) (6 shared connections)
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 298](Community_298.md) (5 shared connections)
-- [Community 77](Community_77.md) (5 shared connections)
-- [Community 389](Community_389.md) (4 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 213](Community_213.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 51](Community_51.md) (3 shared connections)
-- [Community 352](Community_352.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
+- [Community 245](Community_245.md) (124 shared connections)
+- [Community 397](Community_397.md) (98 shared connections)
+- [Community 557](Community_557.md) (39 shared connections)
+- [Community 14](Community_14.md) (21 shared connections)
+- [Community 102](Community_102.md) (16 shared connections)
+- [Community 41](Community_41.md) (12 shared connections)
+- [Community 452](Community_452.md) (11 shared connections)
+- [Community 548](Community_548.md) (10 shared connections)
+- [Community 167](Community_167.md) (7 shared connections)
+- [Community 19](Community_19.md) (6 shared connections)
+- [Community 352](Community_352.md) (6 shared connections)
+- [Community 124](Community_124.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/gui/ChipWindows.cpp`
-- `src/io/Dsp56001.cpp`
+- `src/core/Blitter.hpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/EmuFiber.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.hpp`
 - `src/io/Dsp56001.hpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Disasm.cpp`
+- `src/io/EscpModels.hpp`
+- `src/io/EscpPrinter.hpp`
+- `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (73%)
-- INFERRED: 45 (27%)
+- EXTRACTED: 692 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,49 +1,65 @@
 # Community 123
 
-> 21 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **Observe.hpp** (20 connections) — `src/headless/Observe.hpp`
-- **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
-- **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
-- **probeFields()** (8 connections) — `src/headless/Observe.hpp`
-- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
-- **Machine** (6 connections)
-- **probeValue()** (5 connections) — `src/headless/Observe.hpp`
-- **read8()** (5 connections) — `src/headless/Observe.hpp`
-- **addProbe()** (4 connections) — `src/headless/Observe.hpp`
-- **emitProbeLine()** (4 connections) — `src/headless/Observe.hpp`
-- **ramHash()** (4 connections) — `src/headless/Observe.hpp`
-- **string** (4 connections)
-- **parseProbeSpec()** (3 connections) — `src/headless/Observe.hpp`
-- **vector** (1 connections)
-- **hashRam** (1 connections) — `src/headless/Observe.hpp`
-- **hashRamAddr** (1 connections) — `src/headless/Observe.hpp`
-- **hashRamLen** (1 connections) — `src/headless/Observe.hpp`
-- **probes** (1 connections) — `src/headless/Observe.hpp`
-- **addr** (1 connections) — `src/headless/Observe.hpp`
-- **len** (1 connections) — `src/headless/Observe.hpp`
-- **name** (1 connections) — `src/headless/Observe.hpp`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
+- **.updateIpl()** (4 connections) — `src/core/Cpu68k.hpp`
+- **Bus::machineIoBlocks()** (4 connections) — `src/core/Bus.cpp`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
+- **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
+- **size_t** (4 connections)
+- **L'élection de l'exception MFP : la règle chronologique existait mais ne pouvait jamais s'appliquer (2026-09-02)** (4 connections) — `CHANGELOG.md`
+- **.ttVideoPalette()** (3 connections) — `src/core/Bus.hpp`
+- **vector** (3 connections)
+- **Le Bus** (3 connections) — `DEV.md`
+- **.select()** (2 connections) — `src/io/TtRtc.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 352](Community_352.md) (3 shared connections)
-- [Community 203](Community_203.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 678](Community_678.md) (1 shared connections)
+- [Community 14](Community_14.md) (17 shared connections)
+- [Community 41](Community_41.md) (12 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 197](Community_197.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
+- [Community 255](Community_255.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
 
 ## Source Files
 
-- `src/headless/Observe.hpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/core/BitmapView.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 59 (58%)
+- INFERRED: 42 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

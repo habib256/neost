@@ -1,29 +1,25 @@
 # Community 698
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
-- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
-- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
-- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/mfp_mmio_decode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # Community 124
 
-> 64 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -12,12 +12,10 @@
 - **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
 - **.write()** (6 connections) — `src/io/TtRtc.hpp`
 - **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
-- **charconv** (6 connections)
 - **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
-- **.serialize()** (5 connections) — `src/io/TtRtc.hpp`
 - **.updating()** (5 connections) — `src/io/TtRtc.hpp`
 - **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::advanceCalendar()** (5 connections) — `src/io/TtRtc.cpp`
 - **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
 - **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
 - **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
@@ -29,22 +27,24 @@
 - **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
 - **.decode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.encode()** (2 connections) — `src/io/TtRtc.hpp`
-- *... and 39 more nodes in this community*
+- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
+- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 245](Community_245.md) (7 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 52](Community_52.md) (5 shared connections)
 - [Community 6](Community_6.md) (4 shared connections)
-- [Community 182](Community_182.md) (3 shared connections)
-- [Community 52](Community_52.md) (3 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 660](Community_660.md) (1 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 640](Community_640.md) (2 shared connections)
+- [Community 123](Community_123.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 119 (85%)
-- INFERRED: 21 (15%)
+- EXTRACTED: 110 (84%)
+- INFERRED: 21 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

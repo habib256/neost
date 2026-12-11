@@ -1,64 +1,60 @@
 # Community 111
 
-> 32 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **string** (29 connections)
-- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
-- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
-- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
-- **stat** (7 connections) — `src/libretro/libretro.h`
-- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
-- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
-- **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
-- **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
-- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
-- **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
-- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
-- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
-- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
-- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
-- **closedir** (4 connections) — `src/libretro/libretro.h`
-- **opendir** (4 connections) — `src/libretro/libretro.h`
-- **readdir** (4 connections) — `src/libretro/libretro.h`
-- **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.addRemainingPath()** (3 connections) — `src/io/GemdosHd.hpp`
-- **.markDeleted()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 7 more nodes in this community*
+- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
+- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
+- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
+- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::stopJoystickSampling()** (7 connections) — `src/io/Ikbd.cpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::onResetResponse()** (6 connections) — `src/io/Ikbd.cpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **.ocfTick()** (5 connections) — `src/io/Ikbd.hpp`
+- **.onLineIdle()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 487](Community_487.md) (27 shared connections)
-- [Community 17](Community_17.md) (7 shared connections)
-- [Community 319](Community_319.md) (5 shared connections)
-- [Community 185](Community_185.md) (4 shared connections)
-- [Community 211](Community_211.md) (4 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 220](Community_220.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 568](Community_568.md) (1 shared connections)
+- [Community 7](Community_7.md) (45 shared connections)
+- [Community 314](Community_314.md) (20 shared connections)
+- [Community 360](Community_360.md) (14 shared connections)
+- [Community 24](Community_24.md) (13 shared connections)
+- [Community 212](Community_212.md) (12 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 334](Community_334.md) (5 shared connections)
+- [Community 222](Community_222.md) (5 shared connections)
+- [Community 467](Community_467.md) (5 shared connections)
+- [Community 416](Community_416.md) (5 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/libretro/libretro.h`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 80 (68%)
-- INFERRED: 38 (32%)
+- EXTRACTED: 198 (75%)
+- INFERRED: 66 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

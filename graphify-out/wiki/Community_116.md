@@ -1,6 +1,6 @@
 # Community 116
 
-> 56 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **Rtc** (7 connections)
 - **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
 - **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
+- **charconv** (6 connections)
 - **DateTime** (5 connections)
 - **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
 - **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
@@ -28,20 +29,20 @@
 - **.select()** (3 connections) — `src/io/FalconNvram.hpp`
 - **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
 - **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
-- *... and 31 more nodes in this community*
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 52](Community_52.md) (8 shared connections)
-- [Community 102](Community_102.md) (7 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 245](Community_245.md) (4 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 52](Community_52.md) (9 shared connections)
+- [Community 102](Community_102.md) (8 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 - [Community 660](Community_660.md) (1 shared connections)
 - [Community 353](Community_353.md) (1 shared connections)
 
@@ -54,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 103 (79%)
+- EXTRACTED: 108 (79%)
 - INFERRED: 28 (21%)
 - AMBIGUOUS: 0 (0%)
 

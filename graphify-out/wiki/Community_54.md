@@ -1,54 +1,60 @@
 # Community 54
 
-> 35 nodes
+> 144 nodes
 
 ## Key Concepts
 
+- **HeatMapView.hpp** (50 connections) — `src/core/HeatMapView.hpp`
+- **HeatMapView.hpp** (46 connections) — `src/core/HeatMapView.hpp`
 - **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
+- **Options** (19 connections) — `src/core/HeatMapView.hpp`
+- **ComposeScratch** (16 connections) — `src/core/HeatMapView.hpp`
 - **LevelTable** (16 connections) — `src/core/HeatMapView.hpp`
+- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
+- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
 - **Layout** (11 connections) — `src/core/HeatMapView.hpp`
+- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
+- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
+- **Column** (10 connections) — `src/core/HeatMapView.hpp`
 - **Axis** (9 connections) — `src/core/HeatMapView.hpp`
+- **AxisLabel** (9 connections) — `src/core/HeatMapView.hpp`
+- **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
 - **vector** (9 connections)
-- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
-- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
-- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
-- **s0** (1 connections) — `src/core/HeatMapView.hpp`
-- **s1** (1 connections) — `src/core/HeatMapView.hpp`
-- **changed** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **heat** (1 connections) — `src/core/HeatMapView.hpp`
-- **layout** (1 connections) — `src/core/HeatMapView.hpp`
-- **levels** (1 connections) — `src/core/HeatMapView.hpp`
-- **map** (1 connections) — `src/core/HeatMapView.hpp`
-- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
-- **now** (1 connections) — `src/core/HeatMapView.hpp`
-- **show** (1 connections) — `src/core/HeatMapView.hpp`
-- **t** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
-- **HeatMap** (1 connections)
-- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 10 more nodes in this community*
+- **MapKey** (8 connections) — `src/core/HeatMapView.hpp`
+- **PageSpan** (7 connections) — `src/core/HeatMapView.hpp`
+- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
+- **ComposeTap** (5 connections) — `src/core/HeatMapView.hpp`
+- **Rgb** (5 connections) — `src/core/HeatMapView.hpp`
+- **CellSpan** (5 connections) — `src/core/HeatMapView.hpp`
+- **WatchSpan** (5 connections) — `src/core/HeatMapView.hpp`
+- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
+- **registerRegion()** (3 connections) — `src/core/HeatMapView.hpp`
+- *... and 119 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (11 shared connections)
-- [Community 397](Community_397.md) (8 shared connections)
-- [Community 242](Community_242.md) (3 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
+- [Community 141](Community_141.md) (27 shared connections)
+- [Community 82](Community_82.md) (22 shared connections)
+- [Community 242](Community_242.md) (11 shared connections)
+- [Community 557](Community_557.md) (6 shared connections)
+- [Community 496](Community_496.md) (5 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 504](Community_504.md) (4 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 628](Community_628.md) (3 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 452](Community_452.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 
 ## Source Files
 
+- `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 266 (98%)
+- INFERRED: 5 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

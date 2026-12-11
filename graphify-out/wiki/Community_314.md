@@ -1,62 +1,45 @@
 # Community 314
 
-> 23 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **MFloat80.cpp** (11 connections) — `extern/moira/Moira/FPU/MFloat80.cpp`
-- **bit** (9 connections)
-- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.exponent()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toLongDouble()** (5 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
-- **.str()** (3 connections) — `extern/moira/Moira/FPU/MFloat80.h`
-- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **string** (1 connections)
-- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
-- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onAutoSend()** (6 connections) — `src/io/Ikbd.cpp`
+- **.sendAutoInput()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
+- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
+- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
+- **.updateInternalAbsPos()** (3 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (13 shared connections)
-- [Community 139](Community_139.md) (10 shared connections)
-- [Community 202](Community_202.md) (10 shared connections)
-- [Community 98](Community_98.md) (8 shared connections)
-- [Community 74](Community_74.md) (5 shared connections)
-- [Community 97](Community_97.md) (4 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 109](Community_109.md) (3 shared connections)
-- [Community 352](Community_352.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 81](Community_81.md) (2 shared connections)
-- [Community 435](Community_435.md) (1 shared connections)
+- [Community 111](Community_111.md) (20 shared connections)
+- [Community 7](Community_7.md) (13 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/FPU/FpuFormats.h`
-- `extern/moira/Moira/FPU/MFloat80.cpp`
-- `extern/moira/Moira/FPU/MFloat80.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (91%)
-- INFERRED: 8 (9%)
+- EXTRACTED: 39 (65%)
+- INFERRED: 21 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

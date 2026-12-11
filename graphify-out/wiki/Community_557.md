@@ -1,62 +1,78 @@
 # Community 557
 
-> 25 nodes
+> 129 nodes
 
 ## Key Concepts
 
-- **GemdosHd.hpp** (17 connections) — `src/io/GemdosHd.hpp`
-- **map** (17 connections)
-- **GemdosHd.hpp** (15 connections) — `src/io/GemdosHd.hpp`
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **gemdos_dta_reuse_logic.cpp** (12 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **GemdosContent.hpp** (12 connections) — `src/io/GemdosContent.hpp`
-- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **ctime** (10 connections)
-- **testGemdosDtaReuse()** (5 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Bus** (3 connections) — `src/io/GemdosHd.hpp`
-- **Cpu68k** (3 connections) — `src/io/GemdosHd.hpp`
-- **testGemdosDriveMapping()** (3 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **StateArchive** (2 connections) — `src/io/GemdosHd.hpp`
-- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **algorithm** (146 connections)
+- **Machine.hpp** (98 connections) — `src/core/Machine.hpp`
+- **filesystem** (86 connections)
+- **memory** (64 connections)
+- **HeatMapWindow.cpp** (57 connections) — `src/gui/HeatMapWindow.cpp`
+- **fstream** (52 connections)
+- **cmath** (42 connections)
+- **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
+- **DebugWindows.cpp** (31 connections) — `src/gui/DebugWindows.cpp`
+- **cctype** (27 connections)
+- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
+- **iterator** (21 connections)
+- **imgui** (20 connections)
+- **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
+- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
+- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
+- **PrinterWindow.cpp** (17 connections) — `src/gui/PrinterWindow.cpp`
+- **AndroidMenu.cpp** (17 connections) — `src/android/AndroidMenu.cpp`
+- **ChipWindows.cpp** (16 connections) — `src/gui/ChipWindows.cpp`
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **UiCommon.hpp** (14 connections) — `src/gui/UiCommon.hpp`
+- *... and 104 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (27 shared connections)
-- [Community 352](Community_352.md) (14 shared connections)
-- [Community 245](Community_245.md) (11 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 17](Community_17.md) (4 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
-- [Community 487](Community_487.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 397](Community_397.md) (158 shared connections)
+- [Community 245](Community_245.md) (157 shared connections)
+- [Community 121](Community_121.md) (58 shared connections)
+- [Community 32](Community_32.md) (39 shared connections)
+- [Community 452](Community_452.md) (19 shared connections)
+- [Community 102](Community_102.md) (18 shared connections)
+- [Community 223](Community_223.md) (17 shared connections)
+- [Community 673](Community_673.md) (15 shared connections)
+- [Community 19](Community_19.md) (14 shared connections)
+- [Community 221](Community_221.md) (13 shared connections)
+- [Community 136](Community_136.md) (11 shared connections)
+- [Community 167](Community_167.md) (11 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
-- `src/io/GemdosHd.hpp`
-- `tests/gemdos_directory_entries_logic.cpp`
-- `tests/gemdos_drive_mapping_logic.cpp`
-- `tests/gemdos_dta_reuse_logic.cpp`
+- `extern/moira/Moira/FPU/MFloat80.cpp`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
+- `src/android/AndroidMenu.cpp`
+- `src/core/Framing.cpp`
+- `src/core/Framing.hpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatSession.hpp`
+- `src/core/Machine.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/Symbols.cpp`
+- `src/core/TosChoice.cpp`
+- `src/gui/ChipWindows.cpp`
+- `src/gui/CrtUi.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/DebugWindows.hpp`
+- `src/gui/HeatMapCanvas.cpp`
+- `src/gui/HeatMapWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 109 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 1140 (99%)
+- INFERRED: 11 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
