@@ -34,8 +34,7 @@ son auteur et sa source ; seuls un logiciel commercial ou une restriction écrit
   sans bus error, alors que NeoST leur appliquait la règle du STE.
 
 Ces relevés comptent parce qu'ils jugent ce qu'aucun RTL ne juge : la géométrie visible, le
-partage du bus avec la vidéo, les états d'attente. Hors bus errors, NeoST n'a aujourd'hui aucun
-verdict `hardware` sur le TT et le Falcon. Côté CPU nu, rien de public ne dépasse le grade D.
+partage du bus avec la vidéo, les états d'attente. Les bancs CoreMark et NemBench comparent aussi le TT et le Falcon aux mesures de machines de série. Côté CPU nu, rien de public ne dépasse le grade D.
 
 ## Ce qui manque presque partout : le binaire, la licence ou le fer
 
@@ -74,7 +73,7 @@ NemBench du TT et le tableau CoreMark. Le journal de Steem SSE remercie aussi Cy
 test programs », autres que les tests BLiTTER. Ces programmes n'ont pas été identifiés
 ([t2e.pl, Steem SSE beta 3.9.2](https://www.t2e.pl/News/bety-i-svny.406/atari-steem-sse-beta-3.9.2-230417.17468)).
 
-## NeoST exploite déjà neuf sources, dont deux seulement à l'échelon `hardware`
+## Sources et usages dans NeoST
 
 Le tableau sépare ce qui est rejoué de ce qui est seulement cité. Les statuts ont été contrôlés
 dans le dépôt le 2026-12-10.
@@ -102,9 +101,9 @@ relevé du Falcon en mode normal a été pris avec une carte Magnum qui intercep
 Thanks to Christian Zietz for the hint! »
 ([Hatari 95ba6079](https://github.com/hatari/hatari/commit/95ba60799cb9edc8f9ef77cc2f6aa07b33db40bf)).
 
-**HWTST et le son DMA.** `TODO.md` note des fréquences « son DMA à 50 066 Hz concordants ». Mais
-`run_hwtst_loop.py` ne juge pas la ligne SOUND DMA : le banc ne contrôle que la vitesse CPU et le
-quartz MFP.
+**HWTST et le son DMA.** Le banc lit le compteur DMA depuis le 68000 sur cinq secondes
+mesurées au Timer A. À la cadence mono maximale, il obtient 50 066,4 Hz sur STE et
+50 066,0 Hz sur Mega STE, dans la plage publiée (voir le tableau des verdicts).
 
 ## Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari
 
@@ -154,8 +153,95 @@ la même origine que NeoST, donc une constante de décalage par machine est iné
 - l'écart entre bordure gauche et droite ;
 - le décalage de 4 px par rapport à ST-LOW, mesuré dans une même capture.
 
-C'est le témoin que réclament ces items. L'hypothèse reste à vérifier : réassembler la boucle,
-puis mesurer la sortie NeoST dans le même repère.
+Le banc `run_ossc_overscan.py` assemble trois prises de 416 px, décalées de
+huit pixels, en vérifiant leurs recouvrements. Dans l’image de 432 px, le fond
+vert distingue la fin du graphisme de la coupure de la sortie RGB. Les 192
+lignes ST-LOW donnent le repère horizontal. La trace contrôle les octets lus
+sur chacune des huit lignes consécutives du listing.
+
+DHS a mesuré la largeur du fond du test à 230 octets **au-dessus des lignes
+élargies**. Le banc isole la dernière ligne entièrement verte avant la première
+ligne ST-LOW. Dans la capture étendue de 432 px, le fond remplissait auparavant
+toute la largeur. Ses deux bords donnent maintenant 51/51, 48/55, 51/53 et
+49/54 px sur STfm WS1–4, et 51/49 px sur STE, relativement à la zone active
+de 320 px. Les quatre largeurs de droite du STfm sont des valeurs centrales
+relevées à la règle. Le contrôle utilise ces valeurs pour détecter une
+régression du modèle. La prise centrée de 416 px se trouve entièrement dans
+cette fenêtre de fond.
+
+À 230 octets, les cinq couples de largeurs graphiques du tableau sont reproduits,
+avec une phase de −4 px modulo 16. Sur STE, neuf pixels de fond suivent les
+40 px graphiques à droite. À 224 octets, le STE donne 40/49 px graphiques,
+avec une phase de +8 px modulo 16. Pour le fond gauche de ce second essai,
+le texte indique 48 px et le schéma `ste_224.png` en dessine 51. NeoST retient
+le chiffre du texte. La légende de la figure 7 donne également 417 px au total.
+Dans le PNG de 512 px, la plage colorée occupe les colonnes 45 à 464 incluses
+et le cadre ST-LOW les colonnes 96 à 415, soit 420 px au total et 51 px à gauche.
+Le banc signale cette discordance et échoue si la largeur sort des deux valeurs
+publiées. Le fond droit des STfm reprend les valeurs approximatives
+du relevé à la règle.
+
+Le rendu applique ces limites dans le repère du faisceau aux lignes PAL basses
+correspondantes. La boucle stabilisée fait une impulsion haute puis basse en fin
+de ligne (cycles 444 et 456 dans le rejeu). La boucle courte STE ouvre la gauche
+par le retrait à 20 octets, sans bascule tardive. Les largeurs décrivent la
+sortie observée [A]. La répartition des délais entre GLUE, Shifter et sortie
+analogique demeure inconnue [F].
+
+Le test vertical (test 3 de DHS) décrit un retrait des deux bordures et des rasters
+HBL. Le listing vertical n’est pas publié. Notre cartouche ouvre le haut en
+passant à 60 Hz avant la ligne 34, rétablit le PAL, puis ouvre le bas. Elle
+change la couleur 0 pendant la bande supérieure et remplit la mémoire vidéo
+d’une couleur distincte. Sur STfm WS1–4 et STE, le banc exige neuf lignes de
+fond, 274 lignes graphiques (29 + 200 + 45) et deux lignes de fond en bas.
+L’OSSC 0.79 coupait l’image à 273 lignes ; DHS attribue la fin du bas à
+d’autres essais. Les captures portent sur le champ PAL de 285 lignes et le
+banc vérifie que le cadrage adaptatif montre la bande peinte. Bordures fermées,
+deux témoins STfm et STE gardent le même cadre et retrouvent les 200 lignes actives. Les comparaisons
+aux anciens étalons de 276 lignes utilisent leur champ commun.
+
+#### Refaire les deux acquisitions sur STE
+
+Le banc génère deux disquettes FAT12 de 720 Ko avec un programme dans le
+dossier AUTO. Utiliser un STE PAL en couleur, démarrer sur A: et réinitialiser
+la machine pour quitter la sonde. Les images se génèrent depuis la racine du dépôt.
+
+```sh
+python3 tools/run_ossc_overscan.py --hardware-disk OSSC224.ST
+python3 tools/run_ossc_overscan.py --hardware-vertical-disk OSSCVERT.ST
+```
+
+- **OSSC224.ST** affiche huit lignes élargies au-dessous d’une première ligne
+  ST-LOW. Conserver le bord noir à gauche dans la prise. Mesurer, sur la même
+  acquisition, la distance horizontale entre le premier pixel vert d’une ligne
+  élargie et le premier pixel graphique de la ligne ST-LOW. Relever aussi le
+  premier pixel vert sur la ligne de fond juste au-dessus de ST-LOW. Ces deux
+  lectures distinguent un éventuel déplacement du bord entre lignes. Si l’acquisition
+  redimensionne l’image, étalonner l’échelle avec les 320 pixels de ST-LOW et
+  vérifier le pas de 16 pixels du motif. Une incertitude de trois pixels ST
+  laisse les deux lectures possibles. Pour dater les signaux internes, relever
+  sur la même ligne RGB, DE et BLANK avec une base de temps commune.
+- **OSSCVERT.ST** affiche un fond vert puis bleu en haut, une plage graphique
+  rouge et un fond bleu en bas. Enregistrer un champ entier, y compris le retour
+  au noir après le bleu inférieur. Compter au milieu de l’image, en lignes
+  source. Archiver la prise brute, la révision de carte et les réglages
+  d’échantillonnage et de cadrage.
+
+Sur la carte STE C300780-001 rév. A, la feuille 4 montre les sorties
+`DE` et `XBLANK` du GST MCU U400 reliées au GST Shifter U401. La feuille 29
+du ST-4081 permet de suivre les deux chemins jusqu’aux sorties du MCU. Pour
+localiser un décalage sur cette carte, prendre HSYNC comme origine et comparer
+les dates des fronts de DE, de XBLANK et du vert sur une ligne ordinaire et
+une ligne à 224 octets. La période de 16 pixels du motif permet de convertir
+les écarts de temps en pixels sur la même acquisition.
+[Schéma de la carte, feuille 4](https://github.com/gyurco/MiSTery/blob/a00deb5b4e964124987d80ae854163b3edbd7555/doc/Atari_STe_Schematic_Rev_A_C300780-001_Oct_3_1989.pdf) ·
+[Schéma du GST MCU, feuille 29](https://github.com/gyurco/MiSTery/blob/a00deb5b4e964124987d80ae854163b3edbd7555/doc/ST4081S.PDF).
+
+Sous TOS 1.62 FR dans NeoST, la disquette horizontale produit huit lectures
+consécutives de 224 octets et la même prise gauche que la cartouche. La
+disquette verticale donne au centre neuf lignes de fond, 274 rouges et deux
+bleues. Ces contrôles vérifient le démarrage et le motif des sondes. La mesure
+sur STE physique reste à acquérir.
 
 ### Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF
 
@@ -190,8 +276,7 @@ confirmer.
 digital oscilloscope », sur une voie seule, normalisée à $F = 1. Ses 16 valeurs vont de .000 à
 1.00 ($8 = .069, $C = .287, $E = .648). C'est le seul relevé YM publié avec sa machine et son
 instrument, grade [A], sans licence : versionnable avec attribution (règle du projet)
-([Alive 9](https://alive.atari.org/alive9/ymvolum.php)). C'est un relevé nouveau pour NeoST. Il
-jugerait la forme de la loi par voie, en comparant une colonne de `dacTable()`. Il ne juge pas le
+([Alive 9](https://alive.atari.org/alive9/ymvolum.php)). Le selftest `testYmFixedVolume` compare les 16 niveaux via la sortie brute du générateur. Il ne juge pas le
 mélange des voies, que couvre la table Simoes déjà intégrée.
 
 **La fréquence du son DMA.** HWTST donne **50 067 Hz sur un 1040 STE et 50 067 à 50 068 Hz sur un
@@ -218,8 +303,8 @@ nommées**. Ils sont grossiers, mais de grade A, et c'est précisément ce que N
 ### NemBench 2.1, le plus riche
 
 **Falcon d'origine (Xerus).** « control key down (not activated CPX or ACC) and RGB monitor:
-640x400x2C RGB 68030-16MHz » ([atari-forum p=212023](https://www.atari-forum.com/viewtopic.php?p=212023),
-grade [A]). Le même relevé est fait en True Color :
+640x400x2C RGB 68030-16MHz » ([atari-forum p=212022](https://www.atari-forum.com/viewtopic.php?p=212022),
+grade [A]). Le même relevé est fait en 640 × 400 True Color sur RGB :
 
 | Accès linéaire, ST-RAM | 2 couleurs | True Color | Rapport |
 |---|---|---|---|
@@ -228,7 +313,7 @@ grade [A]). Le même relevé est fait en True Color :
 | Copie 32 bits | 3,336 Mo/s | 2,501 Mo/s | 0,75 |
 
 Les lectures en cache, elles, ne bougent pas. Ce **rapport de 0,75 est une mesure [A] de la
-contention vidéo de la ST-RAM**, que `docs/FALCON_BRINGUP.md` note sans chiffre. Il est compatible
+contention vidéo de la ST-RAM**. Le banc `tools/run_nembench.py` reproduit la comparaison dans NeoST. Le relevé matériel est compatible
 avec l'analyse de Rodolphe Czuba : le VIDEL lit « par BURST de 17 LONG… 3, 1, 1, … 1 » et prend
 32 % du bus en True Color. Cette analyse reste de grade [E], affirmée sans relevé
 ([centek.free.fr bench.zip](http://centek.free.fr/atari/ct2/bench.zip), `RAM_DEBI.TXT`).
@@ -333,11 +418,11 @@ grade [E] sans licence
 | Candidat | Machines | Grade | Licence | Effort headless | Permission utile |
 |---|---|---|---|---|---|
 | Bus errors TT et Falcon d'Hatari, rejeu de bout en bout | TT, Falcon | [A] ; [E] sur `$FF8060-63` du `fal_n` | GPL-2.0+ | **Fait le 2026-12-10** : 6 cas dans `run_hatari_suite.py`, un écart trouvé et corrigé | Aucune |
-| Ligne SOUND DMA d'HWTST | STE, Mega STE | [A] | Valeurs citables | Faible : sonde Timer A contre fins de trame DMA, ±1 Hz | Aucune pour les valeurs |
-| Loi YM de gwEm | Mega ST | [A] | Aucune ; valeurs citables | Faible : extraire une voie de `dacTable()` | Aucune pour les valeurs |
-| Captures OSSC des bordures | STfm WS1-4, STe | [A] | Aucune | Moyen : réassembler la boucle, recadrer, compter les pixels | Aucune (sans licence : avec attribution) ; auteur à identifier |
+| Ligne SOUND DMA d'HWTST | STE, Mega STE | [A] | Valeurs citables | Rejoué : compteur de fetch sur 5 s au Timer A | Aucune pour les valeurs |
+| Loi YM de gwEm | Mega ST | [A] | Aucune ; valeurs citables | Rejoué : une voie du générateur sur 16 niveaux | Aucune pour les valeurs |
+| Captures OSSC des bordures | STfm WS1-4, STe | [A] | Aucune | Rejoué pour huit lignes à 230 octets, phase et bords visibles | Aucune (sans licence : avec attribution) ; auteur à identifier |
 | CoreMark | ST à TT et Falcon | [A] (lignes réelles) | NOASSERTION | Faible : binaire en AUTO, lire le score | Aucune (sans licence : avec attribution) |
-| NemBench 2.1 | Falcon, TT | [A] | Freeware sans licence (D. Little) : avec attribution | Moyen : binaire versionné, lire l'écran texte | Aucune |
+| NemBench 2.1 | Falcon, TT | [A] | Freeware sans licence (D. Little) : avec attribution | Rejoué : lecture des trois débits sur la console TOS | Aucune |
 | CENTEK `bench.zip` | Falcon | [A] « ORIGINAL F030 », [E] analyse | Publication interdite sans accord écrit | Comparaison de chiffres | R. Czuba, pour versionner |
 | Hardscroll de ljbk | STF WS1-4 | [A] texte | Aucune ; binaires réservés aux membres | Moyen : compte atari-forum ou réécriture | Aucune ; pièces jointes à rapatrier par l'auteur du projet |
 | `$FF820A` bit 0 sur STE | STE | [A] une phrase | Fait citable | Très faible | Aucune |

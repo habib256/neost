@@ -1403,6 +1403,41 @@ disque 2 en A à 10200 (`--disk-at`), Espace à 10400 ; texte fixe « featuring 
 (`ref_kind` hatari ; `run_etalons.py` apprend `disk_at`). Garde de puce nue :
 `tests/mfp_pulse_logic.cpp` (boucle de ST Connexion, arrêt dans la dernière horloge).
 
+## Beams sur le web — flashes blancs entre les scènes (2026-12-10)
+
+Le passage au blanc signalé sur la démo **Beams** de tSCc est visible sur un
+Falcon030 physique. TPau65 a enregistré son Falcon 14 Mio via OSSC et carte
+Startech USB3HDCAP. Les 13 transitions du premier couplet et du refrain se
+retrouvent dans le même ordre sur la vidéo publiée, dans Chrome et dans le
+cœur natif. [Capture de TPau65, première transition à 42,88 s](https://www.youtube.com/watch?v=noeUHnv9Ayo&t=42s)
+
+| Transition | Falcon filmé, à 25 images/s | Page web, à partir de la navigation | Headless avec contention VIDEL, VBL incluses |
+|---|---|---|---|
+| 1 | 42,88 s · 120 ms | 51,87 s · 144 ms | 2639–2645 |
+| 2 | 45,96 s · 200 ms | 54,93 s · 250 ms | 2792–2803 |
+| 3 | 49,16 s · 240 ms | 58,29 s · 139 ms | 2960–2966 |
+
+Sur les 13 transitions, la durée observée va de 120 à 400 ms sur la vidéo et de
+139 à 384 ms sur le web. Les origines des chronos diffèrent avec le démarrage.
+Le verdict [A] porte sur la présence et la succession des flashes. La vidéo
+publiée est échantillonnée toutes les 40 ms et a subi la chaîne de capture.
+
+**Méthode.** Sur la moitié centrale en largeur et en hauteur, seuil de 80 % des
+pixels échantillonnés proches du blanc. Sur la vidéo, conversion en gris et seuil
+à 190/255 (le plateau blanc de la capture est vers 205) ; sur NeoST, moyenne
+RVB ≥ 235/255. Dans Chrome, la mesure porte sur les pixels transmis à WebGL
+avant dessin. La texture garde sa taille de 420 × 283 pendant ces transitions.
+Le lancement web utilise `?machine=falcon&mem=4m&monitor=rgb&demo=beams`.
+
+Rejeu natif, avec l'archive `disks/etalons/falcon/BEAMS_V01.ZIP` décompressée,
+depuis la racine du dépôt :
+
+```sh
+build/neost-headless roms/etos512us.img --machine falcon --mem 4m --monitor rgb \
+  --no-disk --gemdos /chemin/vers/beams --gemdos-ro --auto 'C:\BEAMS.PRG' \
+  --frames 2647 --shot-from 2637 --shot-every 1 /tmp/beams-
+```
+
 ## Démos Falcon et TT (2026-12-04)
 
 Critère fixé par l'auteur : les profils TT030 et Falcon030 seront présentables « quand le TT

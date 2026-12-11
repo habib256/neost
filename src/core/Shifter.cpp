@@ -266,7 +266,7 @@ uint32_t Shifter::stColorToArgb(uint16_t c) {
     return 0xFF000000u | (ex(r4) << 16) | (ex(g4) << 8) | ex(b4);
 }
 
-Shifter::FrameGeometry Shifter::geometryFor(Mode m) {
+Shifter::FrameGeometry Shifter::frameGeometry(Mode m, bool showPalTop) {
     // Lignes ACTIVES (display-enable) décodées et offset de l'écran actif dans le
     // buffer. En basse rés bordée, le buffer overscan ajoute des bordures autour
     // de l'écran 320×200 (cf. kBorder*). Sinon le buffer = l'écran actif (offset 0).
@@ -279,15 +279,15 @@ Shifter::FrameGeometry Shifter::geometryFor(Mode m) {
     const bool border = (m == Mode::Low) && kBordersEnabled;
     FrameGeometry g;
     g.x  = border ? kBorderLeftPx   : 0;
-    g.y  = border ? kBorderTopLines : 0;
+    g.y  = border ? kBorderTopLines + (showPalTop ? kPalTopBackground : 0) : 0;
     g.w  = border ? (kBorderLeftPx + aw + kBorderRightPx) : aw;
-    g.h  = border ? (kBorderTopLines + ah + kBorderBotLines) : ah;
+    g.h  = border ? (g.y + ah + kBorderBotLines) : ah;
     g.ah = ah;
     return g;
 }
 
 void Shifter::resizeFor(Mode m) {
-    const FrameGeometry g = geometryFor(m);
+    const FrameGeometry g = frameGeometry(m, supportsPalTop());
     activeX_ = g.x;
     activeY_ = g.y;
     const int w = g.w;
@@ -951,6 +951,16 @@ void Shifter::finishVidelFrame() {
     nativeActiveH_ = L.ysize;
 }
 
+static int diagnosticCapturePan() {
+    static const int capturePan = [] {
+        const char* value = std::getenv("NEOST_RENDER_PAN");
+        if (!value) return std::getenv("NEOST_RENDER_LEFT8") ? 8 : 0;
+        if (std::strcmp(value, "left") == 0) return 8;
+        return std::strcmp(value, "right") == 0 ? -8 : 0;
+    }();
+    return capturePan;
+}
+
 // Fin de trame : re-rendu spec512 (palette intra-ligne) si détecté. Port du
 // modèle Hatari spec512.c — au lieu de mémoriser une palette par ligne (figée à
 // DE_END), on rejoue les écritures palette datées et on met à jour une palette
@@ -998,6 +1008,11 @@ void Shifter::finishFrame() {
     // par scanline + bordures haut/bas (détection de retrait). Bon marché si aucun
     // switch (cas normal → glue_.bordersTrick reste faux).
     glue_.replayGlue();
+
+    // Un état antérieur peut reprendre en cours de trame avec le tampon de
+    // 276 lignes. Le rejeu complet restaure les neuf lignes de fond datées.
+    const bool reframe = supportsPalTop() && activeY_ == kBorderTopLines;
+    if (reframe) resizeFor(frameMode_);
 
     // DEBUG (NEOST_PAL_TRACE) : dump PAR TRAME des écritures palette (ligne, cyc,
     // idx, couleur, PC), même hors spec512 — diagnostic des rasters « normaux »
@@ -1058,7 +1073,7 @@ void Shifter::finishFrame() {
     // une ligne individuellement.
     const bool stoppedLine = std::any_of(lineScrollSnap_.begin(), lineScrollSnap_.end(),
         [](uint8_t m) { return (m & 0x80) != 0; });
-    if (glue_.bordersTrick || spec512Active_ || maskedLine || shifterStopLine_ >= 0 || stoppedLine
+    if ((bordered() && diagnosticCapturePan()) || reframe || glue_.bordersTrick || spec512Active_ || maskedLine || shifterStopLine_ >= 0 || stoppedLine
         || !glue_.phaseEvents.empty() || !scrollWrites_.empty()
         || glue_.vblankAtLine(vg.dispStartLine + vg.displayLines - 1))
         renderGlueFrame();
@@ -1279,7 +1294,10 @@ void Shifter::renderGlueFrame() {
     // Cycle du pixel balayé à la colonne x=0 du buffer : bordure gauche incluse en
     // basse rés bordée (56−48=8) ; en moyenne rés le buffer n'a PAS de bordure
     // (bordered() = low seulement) → colonne 0 = début DE nominal.
-    const int visFirst  = g.lineStartCycle - (bordered() ? kBorderLeftPx : 0);
+    // Prises latérales du banc OSSC : observer huit cycles de plus de chaque côté.
+    // Les dates du faisceau restent communes aux trois cadrages.
+    const int pan = bordered() && ppc == 1 ? diagnosticCapturePan() : 0;
+    const int visFirst = g.lineStartCycle - (bordered() ? kBorderLeftPx : 0) - pan;
     // Scroll fin STE : appliqué par decodeWindowIndices* (même modèle que
     // decodeLineIndices) ; l'émetteur lit idx[s + scroll]. 0 sur ST/STF.
     const int scroll    = hwScrollCount;
@@ -1687,6 +1705,35 @@ void Shifter::renderGlueFrame() {
         const int winShift = (stopShifted && !lineMed && ppc == 1) ? shift : 0;
         if (winShift) shEff = winShift;
         const int wds = ds + winShift + phaseA, wde = de + winShift + phaseB;
+        // [A] Sortie RGB, mesure OSSC des boucles PAL à 230 et 224 octets
+        // (disks/etalons/ossc_overscan). Dates exprimées relativement au ST-LOW.
+        // [F] Modèle des bords visibles : ces mesures ne datent pas les broches
+        // internes. Garder la phase des données et la fenêtre DE indépendantes.
+        int blackLeft = 0, blackRight = W;
+        if (blankTailFrom != W) blankTailFrom += pan;
+        const bool measuredPal = frameMode_ == Mode::Low && g.cyclesPerLine == 512
+                              && !lineMed && !lineScroll && !lineBorder && !stopShifted;
+        if (measuredPal && (bus_.machine == MachineType::St || bus_.machine == MachineType::Ste)) {
+            // Le test 1 de DHS mesure le fond AU-DESSUS des lignes élargies.
+            // La ligne ST-LOW et les lignes de fond ont la même fenêtre RGB.
+            // Indices 0 = STE, 1..4 = wakestate du STfm.
+            static constexpr int left[] = {51, 51, 48, 51, 49};
+            static constexpr int backgroundRight[] = {49, 51, 55, 53, 54};
+            static constexpr int graphicsRight[] = {40, 42, 41, 42, 41};
+            const int state = bus_.machine == MachineType::Ste ? 0 : wakestate();
+            const bool stabilized = bm == (glue::LEFT_OFF | glue::RIGHT_OFF)
+                && glue_.lines[sl].lateResolution == VideoGlue::LateResolution::Stabilized;
+            const bool shortSte = bus_.machine == MachineType::Ste
+                && bm == (glue::LEFT_OFF_2_STE | glue::RIGHT_OFF)
+                && glue_.lines[sl].lateResolution == VideoGlue::LateResolution::Unchanged;
+            if (bm == 0 || stabilized || shortSte) {
+                // Boucle courte : le texte donne 48, le dessin 51. Voir HARDWARE_SOURCES.
+                const int backgroundLeft = shortSte ? 48 : left[state];
+                blackLeft = std::clamp(g.lineStartCycle - backgroundLeft - visFirst, 0, W);
+                blackRight = std::clamp(g.lineEndCycle + backgroundRight[state] - visFirst, 0, W);
+            }
+            if (stabilized) blankTailFrom = g.lineEndCycle + graphicsRight[state] - visFirst;
+        }
         uint32_t* dst = frame_.data() + static_cast<std::size_t>(row) * W;
         for (int x = 0; x < W; ++x) {
             const int cyc = visFirst + x / ppc;            // cycle du pixel balayé à cette colonne
@@ -1746,6 +1793,8 @@ void Shifter::renderGlueFrame() {
                 dst[x] = paletteArgb[0];                    // hors fenêtre / bordure / blank → registre 0
             }
         }
+        std::fill(dst, dst + blackLeft, 0xFF000000u);
+        std::fill(dst + blackRight, dst + W, 0xFF000000u);
         // Adresse vidéo ACCUMULÉE : avance par NOMBRES D'OCTETS FIXES selon les
         // drapeaux de bordure (port de Video_CopyScreenLineColor / BORDERBYTES_*,
         // [D] video.h:111-115 @ f0736b24) et NON par (DE_end-DE_start)/2 : la fenêtre RIGHT_OFF

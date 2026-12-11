@@ -10,7 +10,7 @@
 #    A   : le boot en entier, une empreinte toutes les N trames ;
 #    A'  : la même chose, qui doit rendre les mêmes empreintes ;
 #    B   : reprise depuis un save-state pris en cours de route, mêmes entrées : mêmes empreintes ;
-#    C   : le même état, numéro de format décrémenté : refus EXPLICITE (message, code non nul),
+#    C   : le même état, numéro de format antérieur au plus ancien pris en charge : refus EXPLICITE (message, code non nul),
 #          jamais un chargement silencieux ni un plantage. C'est l'attendu de l'échange du cœur
 #          tant qu'il change le format (TODO § 2, « Sort des .state à l'échange »).
 #  La première ligne qui diffère date la perte. Le test porte sur la ROM libre, sans disque privé.
@@ -102,7 +102,9 @@ def main() -> int:
         # C : l'en-tête porte magic(4) puis la version (2 octets, petit-boutiste).
         data = bytearray(Path(state).read_bytes())
         version = int.from_bytes(data[4:6], "little")
-        data[4:6] = ((version - 1) & 0xFFFF).to_bytes(2, "little")
+        # La v91 est encore lisible depuis la v92. La v90 est hors contrat.
+        unsupported = 90
+        data[4:6] = unsupported.to_bytes(2, "little")
         older = Path(tmp) / "older.state"
         older.write_bytes(data)
         r = subprocess.run(base + ["--load-state", str(older), "--frames", "1"], cwd=ROOT,
@@ -111,11 +113,11 @@ def main() -> int:
     if gap is not None:
         print(f"ÉCHEC — la reprise depuis le save-state diverge à la trame {gap}")
         return 1
-    if r.returncode in (0, None) or r.returncode < 0 or "unsupported format" not in r.stderr + r.stdout:
-        print(f"ÉCHEC — un état au format v{version - 1} n'est pas refusé explicitement (code {r.returncode})")
+    if r.returncode <= 0 or f"unsupported format v{unsupported} " not in r.stderr + r.stdout:
+        print(f"ÉCHEC — un état au format v{unsupported} n'est pas refusé explicitement (code {r.returncode})")
         return 1
     print(f"DÉTERMINISME OK : {len(first)} empreintes, reprise à la trame {split} identique sur {len(resumed)} "
-          f"empreintes ; état v{version - 1} refusé par le format v{version}")
+          f"empreintes ; état v{unsupported} refusé par le format v{version}")
     return 0
 
 

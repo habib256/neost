@@ -228,6 +228,10 @@ def pixel_difference(a: Image.Image, b: Image.Image) -> float:
 
 
 def best_match(shots: Path, frame: int, args, ref: Image.Image):
+    # Hatari capture à partir de la première ligne graphique du plein écran.
+    # Garder le PNG NeoST entier ; comparer uniquement le champ commun.
+    if ref.size == (416, 285):
+        ref = ref.crop((0, 9, 416, 285))
     best, best_img, best_vbl = 100.0, None, None
     for vbl in range(max(1, frame + args.offset - args.window),
                      frame + args.offset + args.window + 1, args.step):

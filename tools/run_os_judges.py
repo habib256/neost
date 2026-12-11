@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # =============================================================================
-#  run_os_judges.py — systèmes et pilotes réels comme juges du TT030 et du Falcon030.
+#  run_os_judges.py — systèmes et pilotes réels comme juges du TT030 et des Falcon 030/040.
 #
 #  Hors paliers : les médias se téléchargent (logiciel libre ou gratuit), ne se
 #  versionnent pas, et sont épinglés par leur SHA-256 (docs/TEST_SOFTWARE.md,
@@ -8,18 +8,20 @@
 #
 #    --media DIR  dossier qui contient, au choix :
 #      freemint-1-19-428c9f2f-tt_falcon_clones.zip   (FreeMiNT, GPL)
+#      freemint-1-19-816d5f70-tt_falcon_clones.zip   (FreeMiNT, Falcon 040)
 #      hddrdemo130_scsi.img                          (HDDRIVER 13.02 démo, hddriver.net)
 #      loadbsd.ttp, netbsd-ATARITT.gz, sysinst.fs.gz (NetBSD 11.1/atari, BSD)
 #
 #  Cas :
 #    mint-tt       FreeMiNT sous EmuTOS 512k, TT 4 + 16 Mio, SCSI 0
 #    mint-falcon   FreeMiNT sous EmuTOS 512k, Falcon 14 Mio + 68882, IDE maître
+#    mint-falcon040  FreeMiNT mint040, Falcon 040, IDE maître, TeraDesk
 #    hddriver      HDDRIVER démo : TT TOS 3.06 SCSI, Falcon TOS 4.04 SCSI et IDE
 #    netbsd-tt     NetBSD 11.1 : noyau, ramdisk de sysinst depuis A:, shell, dd sur sd0
 #
 #  Juge FreeMiNT : `exec u:/bin/bash u:/c/test.sh` avant GEM= dans mint.cnf ; le script
 #  écrit /c/result.txt, relu par mtools après le run : empreintes MD5 de binaires lus par
-#  XHDI, écriture de 700 000 octets relue, et deux PRG forgés : MPOK lit un bloc Mxalloc,
+#  XHDI, écriture de 700 000 octets relue, et, sur les profils 030, deux PRG forgés : MPOK lit un bloc Mxalloc,
 #  MPBAD le relit après Mfree et doit mourir de SIGBUS (protection mémoire, PMMU).
 #  Juge NetBSD : la copie par `dd` des secteurs 2000-2007 vers 2-9 de sd0, vue de l'hôte.
 #
@@ -49,6 +51,8 @@ MAKE_HD = os.path.join(HERE, 'tools', 'make_hd_image.py')
 PINS = {
     'freemint-1-19-428c9f2f-tt_falcon_clones.zip':
         '9858002a1d3b4e5ae4e75a184908f6b59a589f2d89e2961ce3d2bea880fe93de',
+    'freemint-1-19-816d5f70-tt_falcon_clones.zip':
+        'd3fbff3c42b936ad56312d85cd79c8ccec98ea8f4855d94b94e39805b38c601e',
     'hddrdemo130_scsi.img': 'e03f3a4ce32eeaeaf9dc0c37b0d16d3a814b82c642c84ae8ad6d4e60513e61e7',
     'loadbsd.ttp': 'd8f8e725cb551e4fcd300385ea6e3bee4428aac1b6166e6f471ccc44b5716182',
     'netbsd-ATARITT.gz': '27443b09f45643f1caa885f8e048b67e2530b54492761a317787c90ed5226db9',
@@ -118,9 +122,8 @@ def rom(name: str) -> str | None:
     return path
 
 
-def headless(cwd: str, *args: str) -> str:
-    r = subprocess.run([HEADLESS, *args], cwd=cwd, capture_output=True, text=True)
-    return r.stdout + r.stderr
+def headless(cwd: str, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run([HEADLESS, *args], cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
 
 def make_image(tree: str, out: str, size_mb: int, donor: str | None = None) -> None:
@@ -141,23 +144,37 @@ echo BEGIN
 cat /kern/cpuinfo
 sysctl hw.model
 /c/mpok.tos ; echo "mpok rc=$?"
-/c/mpbad.tos ; echo "mpbad rc=$?"
+{mpbad}
 md5sum {bins}
 dd if={src} of=/c/wr.bin bs=1000 count=700
 md5sum /c/wr.bin
-sync
 echo END
-sync
+"""
+MINT_DESKTOP_WATCH = """(
+    until (( SECONDS >= 90 )); do
+        for proc in /proc/desktop.[0-9]*; do
+            if test -e "$proc"; then
+                echo "$proc" > /c/desktop.txt
+                exit
+            fi
+        done
+    done
+) </dev/null >/dev/null 2>&1 &
 """
 MINT_BINS = ('bash', 'cat', 'cp', 'dd', 'e2fsck', 'sysctl')
 
 
-def mint_tree(zip_path: str, work: str) -> str:
+def mint_tree(zip_path: str, work: str, version: str, falcon040: bool) -> str:
     tree = os.path.join(work, 'tree')
     with zipfile.ZipFile(zip_path) as z:
         z.extractall(tree)
     shutil.rmtree(os.path.join(tree, 'guides'), ignore_errors=True)
-    sysdir = os.path.join(tree, 'mint', '1-19-428')
+    sysdir = os.path.join(tree, 'mint', version)
+    if falcon040:
+        # Laisser le chargeur AUTO choisir son noyau, en excluant tout repli sur le 030.
+        for name in os.listdir(sysdir):
+            if name.startswith('mint') and name.endswith('.prg') and name != 'mint040.prg':
+                os.remove(os.path.join(sysdir, name))
     for d in ('fonts', 'keyboard'):
         shutil.rmtree(os.path.join(sysdir, d), ignore_errors=True)
     gem = os.path.join(sysdir, 'sys-root', 'opt', 'GEM')
@@ -171,26 +188,32 @@ def mint_tree(zip_path: str, work: str) -> str:
                   b'exec u:/bin/bash u:/c/test.sh\r\nGEM=${SYSDIR}xaaes/xaloader.prg', 1)
     with open(cnf, 'wb') as f:
         f.write(s)
-    bins = ' '.join(f'/c/mint/1-19-428/sys-root/bin/{b}' for b in MINT_BINS)
+    guest_bin = f'/c/mint/{version}/sys-root/bin'
+    bins = ' '.join(f'{guest_bin}/{b}' for b in MINT_BINS)
     with open(os.path.join(tree, 'test.sh'), 'w', newline='\n') as f:
-        f.write(MINT_SCRIPT.format(bins=bins, src='/c/mint/1-19-428/sys-root/bin/bash'))
+        mpbad = '' if falcon040 else '/c/mpbad.tos ; echo "mpbad rc=$?"'
+        f.write(MINT_SCRIPT.format(bins=bins, src=f'{guest_bin}/bash', mpbad=mpbad))
+        if falcon040:
+            # Observer le processus dans procfs après le retour du script à MiNT.
+            f.write(MINT_DESKTOP_WATCH)
     with open(os.path.join(tree, 'MPOK.TOS'), 'wb') as f:
         f.write(mp_probe(False))
-    with open(os.path.join(tree, 'MPBAD.TOS'), 'wb') as f:
-        f.write(mp_probe(True))
+    if not falcon040:
+        with open(os.path.join(tree, 'MPBAD.TOS'), 'wb') as f:
+            f.write(mp_probe(True))
     return tree
 
 
-def judge_mint(label: str, image: str, tree: str) -> bool:
+def judge_mint(label: str, image: str, tree: str, version: str, falcon040: bool) -> bool:
     res = mget(image, 'result.txt')
     if res is None:
         print(f'FAIL: {label}: no result.txt (FreeMiNT did not run the script)')
         return False
     text = res.decode('latin-1')
-    binroot = os.path.join(tree, 'mint', '1-19-428', 'sys-root', 'bin')
+    binroot = os.path.join(tree, 'mint', version, 'sys-root', 'bin')
     want = {b: hashlib.md5(open(os.path.join(binroot, b), 'rb').read()).hexdigest() for b in MINT_BINS}
     got = dict((m.group(2), m.group(1)) for m in
-               re.finditer(r'^([0-9a-f]{32})  /c/mint/1-19-428/sys-root/bin/(\S+)$', text, re.M))
+               re.finditer(rf'^([0-9a-f]{{32}})  /c/mint/{version}/sys-root/bin/(\S+)$', text, re.M))
     src = open(os.path.join(binroot, 'bash'), 'rb').read()[:700000]
     wr = re.search(r'^([0-9a-f]{32})  /c/wr\.bin$', text, re.M)
     checks = {
@@ -198,11 +221,17 @@ def judge_mint(label: str, image: str, tree: str) -> bool:
         'file written then read back': bool(wr) and wr.group(1) == hashlib.md5(src).hexdigest(),
         'host copy of the written file': mget(image, 'wr.bin') == src,
         'own memory readable (MPOK rc=0)': 'mpok rc=0' in text,
-        'freed block faults (MPBAD rc=138, SIGBUS)': 'mpbad rc=138' in text,
         'script complete': '\nEND' in text,
     }
-    xa = mget(image, 'mint/1-19-428/xaaes/xa_boot.log')
-    checks['XaAES launches its shell'] = bool(xa) and b'Launch shell' in xa
+    xa = mget(image, f'mint/{version}/xaaes/xa_boot.log')
+    if falcon040:
+        checks['FreeMiNT identifies the Falcon 040'] = 'hw.model = Atari Falcon (68040 CPU/FPU)' in text
+        checks['XaAES selects TeraDesk'] = br"Launch shell 'u:\opt\GEM\teradesk\desktop.prg'" in (xa or b'')
+        observed = mget(image, 'desktop.txt') or b''
+        checks['TeraDesk process observed'] = bool(re.fullmatch(rb'/proc/desktop\.[0-9]+', observed.strip(), re.I))
+    else:
+        checks['XaAES launches its shell'] = bool(xa) and b'Launch shell' in xa
+        checks['freed block faults (MPBAD rc=138, SIGBUS)'] = 'mpbad rc=138' in text
     bad = [k for k, ok in checks.items() if not ok]
     model = re.search(r'hw\.model = (.*)', text)
     bogo = re.search(r'BogoMIPS:\s*(\S+)', text)
@@ -210,27 +239,38 @@ def judge_mint(label: str, image: str, tree: str) -> bool:
     if bad:
         print(f'FAIL: {label}: {"; ".join(bad)} ({info})')
         return False
-    print(f'PASS: {label}: {info}; MD5 x{len(MINT_BINS)}, write, memory protection, XaAES')
+    detail = 'XaAES, TeraDesk' if falcon040 else 'memory protection, XaAES'
+    print(f'PASS: {label}: {info}; MD5 x{len(MINT_BINS)}, write, {detail}')
     return True
 
 
-def case_mint(dir_: str, falcon: bool) -> int:
-    z = media(dir_, 'freemint-1-19-428c9f2f-tt_falcon_clones.zip')
+def case_mint(dir_: str, machine: str) -> int:
+    falcon040 = machine == 'falcon040'
+    revision = '816d5f70' if falcon040 else '428c9f2f'
+    version = f'1-19-{revision[:3]}'
+    z = media(dir_, f'freemint-1-19-{revision}-tt_falcon_clones.zip')
     etos = rom('etos512us.img')
     if not z or not etos:
         return SKIP
     with tempfile.TemporaryDirectory(prefix='neost-os-') as work:
-        tree = mint_tree(z, work)
+        tree = mint_tree(z, work, version, falcon040)
         image = os.path.join(work, 'disk.img')
         make_image(tree, image, 24)
-        if falcon:
+        if falcon040:
+            args = ['--machine', 'falcon', '--falcon-cpu', '68040', '--falcon-cpu-mhz', '32',
+                    '--mem', '14m', '--tt-ram', '64m', '--ide', image, '--frames', '7000']
+            label = 'FreeMiNT mint040, Falcon 040 EmuTOS, IDE'
+        elif machine == 'falcon':
             args = ['--machine', 'falcon', '--mem', '14m', '--fpu', '--ide', image, '--frames', '7000']
             label = 'FreeMiNT, Falcon EmuTOS, IDE'
         else:
             args = ['--machine', 'tt', '--mem', '4m', '--tt-ram', '16m', '--scsi', image, '--frames', '4500']
             label = 'FreeMiNT, TT EmuTOS, SCSI'
-        headless(work, etos, '--no-disk', *args)
-        return 0 if judge_mint(label, image, tree) else 1
+        result = headless(work, etos, '--no-disk', *args)
+        if result.returncode or 'CPU halted' in result.stdout:
+            print(f'FAIL: {label}: headless returned {result.returncode}\n{result.stdout[-1000:]}')
+            return 1
+        return 0 if judge_mint(label, image, tree, version, falcon040) else 1
 
 
 # --- HDDRIVER -------------------------------------------------------------------------
@@ -258,7 +298,7 @@ def case_hddriver(dir_: str) -> int:
             out = headless(work, os.path.join(ROMS, tos), '--no-disk', *args, disk, '--frames', '2000',
                            '--key-hold', '5', '--scancode-at', '800', '39',
                            '--probe', 'drvbits=4c2:4', '--probe', 'bootdev=446:2', '--probe-every', '1999')
-            m = re.findall(r'drvbits=0x([0-9a-f]+) bootdev=0x([0-9a-f]+)', out)
+            m = re.findall(r'drvbits=0x([0-9a-f]+) bootdev=0x([0-9a-f]+)', out.stdout)
             drv, boot = (int(m[-1][0], 16), int(m[-1][1], 16)) if m else (0, 0)
             if drv & 4 and boot == 2:
                 print(f'PASS: HDDRIVER 13.02 demo, {label}: C: mounted (_drvbits ${drv:08X}), _bootdev = C:')
@@ -329,16 +369,17 @@ def case_netbsd(dir_: str) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description='Real systems and drivers as judges of the TT030 and Falcon030')
+    ap = argparse.ArgumentParser(description='Real systems and drivers as judges of the TT030 and Falcon 030/040')
     ap.add_argument('--media', required=True, help='folder with the downloaded media')
-    ap.add_argument('--only', choices=('mint-tt', 'mint-falcon', 'hddriver', 'netbsd-tt'), action='append')
+    ap.add_argument('--only', choices=('mint-tt', 'mint-falcon', 'mint-falcon040', 'hddriver', 'netbsd-tt'), action='append')
     args = ap.parse_args()
     if not os.path.exists(HEADLESS):
         print(f'SKIP: {HEADLESS} not built')
         return SKIP
     cases = {
-        'mint-tt': lambda: case_mint(args.media, False),
-        'mint-falcon': lambda: case_mint(args.media, True),
+        'mint-tt': lambda: case_mint(args.media, 'tt'),
+        'mint-falcon': lambda: case_mint(args.media, 'falcon'),
+        'mint-falcon040': lambda: case_mint(args.media, 'falcon040'),
         'hddriver': lambda: case_hddriver(args.media),
         'netbsd-tt': lambda: case_netbsd(args.media),
     }

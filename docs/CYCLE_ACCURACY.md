@@ -319,8 +319,13 @@ et le code ne change pas tant qu'une source de rang supérieur n'a pas tranché.
 
 - **Contention DMA vidéo et son sur la RAM** : **tranché sur STE, il n'y en a pas au-delà du créneau.** `[B]` ST-4081,
   `ST4081S.PDF` (sha256 `935c4dd9…`) : feuille 21, `RAMCYC` n'a pour entrées que `RAMSEL` et `CYCSEL` ; feuille 19, `RAMSEL`
-  ne voit qu'AS, les strobes, la zone et le DMA ; feuille 8, `DTACK` en découle. Ni `VIDEN`, ni `SNDEN`, ni `REFB`. `[D]`
-  `gstmcu.v:133-139 @ 4a6db7cc` : `addrselb` donne à la vidéo, au son et au rafraîchissement la phase que le CPU n'a pas.
+  ne voit qu'AS, les strobes, la zone et le DMA ; feuille 8, `DTACK` en découle. Ni `VIDEN`, ni `SNDEN`, ni `REFB`.
+  [B] Feuille **23**, « Memory Addr Mux 1 of 3 », table en bas à gauche : pour
+  `ADDRSELB=0`, `IXDMAB` sélectionne DMA (0) ou CPU (1). Pour `ADDRSELB=1`,
+  `REF=1` sélectionne le rafraîchissement ; avec `REF=0`, `SADSEL` sélectionne vidéo (0)
+  ou son (1). La feuille 22 dessine les sorties RAS/CAS. Dans le même PDF, le chronogramme
+  p. 48 alterne les créneaux VIDEO/REF et CPU ; p. 49 montre VIDEO, CPU, SOUND, CPU, REFRESH.
+  Le RTL `gstmcu.v:133-139 @ 4a6db7cc` reproduit cette sélection.
   Mesuré sur ce modèle (`Vste_tb --dtack`, palier `full`) : même latence, DE actif ou non, son à 50 kHz ou non.
   MAME (`stmmu.cpp`) modélise une contention : non retenue. `[F]` ST et Mega STE sans netlist.
 - **Vol de cycles du DMA disque** : `[B]` il prend le bus par BR/BG et cadence ASO/DSO sur 4 cycles par mot (feuille 8). Les

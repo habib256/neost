@@ -174,11 +174,12 @@ def read_ppm(path: Path):
 
 def screen_area(path: Path):
     w, h, pix = read_ppm(path)
-    if (w, h) != (416, 276):
+    if w != 416 or h not in (276, 285):
         return None
+    top = Y0 + h - 276
     out = bytearray(320 * 199 * 3)
     for y in range(199):
-        row = pix[((y + Y0) * w + X0) * 3:((y + Y0) * w + X0 + 320) * 3]
+        row = pix[((y + top) * w + X0) * 3:((y + top) * w + X0 + 320) * 3]
         out[y * 960:(y + 1) * 960] = bytes(v // 34 for v in row)
     return bytes(out)
 

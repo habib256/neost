@@ -3050,6 +3050,34 @@ static void testDongleTable() {
     checkBool("identifiant inconnu → None", neost::cartKeyFromId("x") == CartridgeKey::Model::None, true);
 }
 
+// [A] gwEm, Mega ST 2, oscilloscope, Alive 9 (nov. 2004), une seule voie :
+// http://alive.atari.org/alive9/ymvolum.php. Niveaux fixes, normalisés à $F.
+static void testYmFixedVolume() {
+    constexpr double measured[] = {0, .005, .008, .012, .018, .024, .036, .048,
+                                   .069, .095, .139, .191, .287, .407, .648, 1};
+    YM2149 ym;
+    ym.reset();
+    ym.write8(0, 7); ym.write8(2, 0x3f); // portes du ton et du bruit ouvertes
+    double amplitude[16];
+    for (int level = 0; level < 16; ++level) {
+        ym.write8(0, 8); ym.write8(2, level);
+        ym.tapApplyRegs();
+        amplitude[level] = ym.tapRaw(1);
+    }
+    const double span = amplitude[15] - amplitude[0];
+    checkBool("YM fixed volume: positive full scale", span > 0, true);
+    if (!(span > 0)) return;
+    double maxError = 0;
+    for (int level = 0; level < 16; ++level) {
+        const double ratio = (amplitude[level] - amplitude[0]) / span;
+        maxError = std::max(maxError, std::abs(ratio - measured[level]));
+        std::printf("  YM $%X NeoST %.4f, Mega ST 2 %.3f\n", level, ratio, measured[level]);
+    }
+    // Budget de non-régression sur l'écart constaté, en fraction de pleine échelle.
+    // L'article ne donne ni dispersion inter-machine ni incertitude instrumentale.
+    checkBool("YM fixed volume: within 0.02 of measured full scale", maxError <= .020, true);
+}
+
 // -----------------------------------------------------------------------------
 //  YM2149 — file d'écritures horodatées : le DOMAINE des registres empilés par
 //  write8 et la garde qui le vérifie au chargement doivent coïncider. Ni machine
@@ -6872,6 +6900,7 @@ int main() {
     testDongleTable();
     testCartridgeKey();
     testPortDevices();
+    testYmFixedVolume();
     testYmEventDomain();
     testMidiTdre();
     testMidiInJitter();

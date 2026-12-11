@@ -71,6 +71,9 @@ def parse_p6(data: bytes) -> tuple[int, int, bytes]:
 def features(path: Path) -> tuple[float, float]:
     """(moyenne de toute l'image, moyenne de la bande gauche x<24, y 40..229)."""
     w, h, px = parse_p6(path.read_bytes())
+    if (w, h) == (416, 285):
+        px = px[9 * w * 3:]
+        h -= 9
     total = sum(px[:3 * w * h]) / (3 * w * h)
     strip = 0
     y0, y1 = (40 * h) // 276, (230 * h) // 276          # repère 416x276 (buffer moitié)

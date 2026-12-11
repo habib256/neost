@@ -88,6 +88,9 @@ def one(sc) -> dict:
     words = list(struct.unpack(f"<{len(raw) // 2}H", raw))
     starts = falling(words, 13)
     w, h, pix = read_ppm(ppm)
+    if (w, h) == (416, 285):
+        pix = pix[9 * w * 3:]
+        h -= 9  # coordonnées des lignes dans les références du banc
     wrong, lines, per_line = 0, set(), {}
     for y in range(h):
         li = FIRST_LINE + y - 29

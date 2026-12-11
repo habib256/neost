@@ -1029,6 +1029,14 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
     // [F] Fenêtre exacte (16 cycles pile, haute posée sur la ligne même) : seul cas exhibé. Le
     //     banc RTL corrigé rend une autre géométrie à 20 cycles et une ligne instable à 24.
     //     Tranché par : une capture d'un vrai STE ou d'un STF en WS2.
+    // Impulsion de fin de ligne du listing OSSC à 230 octets. Les bords mesurés
+    // ne renseignent pas la sortie pour une impulsion d'une autre durée.
+    // À 504, après HSYNC, la boucle à 224 octets prépare le bord gauche suivant.
+    if (lineCycles >= T.HDE_Off_Low_50 && lineCycles < CyclesLine_50 + T.HSync_On_Off_Low) {
+        const bool stabilized = prevRes == 2 && newRes == 0 && hiLine == line
+                             && hiCyc == 444 && lineCycles == 456;
+        GL.lateResolution = stabilized ? LateResolution::Stabilized : LateResolution::Other;
+    }
     if (newRes == 2) { hiLine = line; hiCyc = lineCycles; }
     static const int hiStab = [] { const char* s = std::getenv("NEOST_HISTAB"); return s ? std::atoi(s) : 3; }();
     if (prevRes == 2 && newRes == 0 && hiLine == line && (GL.borderMask & LEFT_OFF)

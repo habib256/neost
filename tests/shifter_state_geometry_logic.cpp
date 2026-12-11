@@ -26,7 +26,7 @@ int testShifterStateGeometry() {
         check(ar.ok(), "untouched state reloads");
     }
     // Géométrie basse rés bordée telle que sérialisée : w, h, ah, x, y (int32 LE).
-    const int32_t geo[5] = { 416, 276, 200, 48, 29 };
+    const int32_t geo[5] = { 416, sh.height(), 200, 48, sh.activeTop() };
     uint8_t pat[sizeof geo]; std::memcpy(pat, geo, sizeof geo);
     size_t at = SIZE_MAX;
     for (size_t i = 0; i + sizeof pat <= bytes.size(); ++i)
@@ -36,12 +36,32 @@ int testShifterStateGeometry() {
     // Forge : curW_ 416 → 1024, frame_ grossi pour passer le contrôle de taille.
     const size_t cntAt = at + sizeof pat + 2;              // + frameMode_ + frameSync_
     uint32_t count = 0; std::memcpy(&count, bytes.data() + cntAt, 4);
-    check(count == 416u * 276u, "framebuffer size follows geometry");
-    if (count != 416u * 276u) return failures;
+    check(count == 416u * sh.height(), "framebuffer size follows geometry");
+    if (count != 416u * sh.height()) return failures;
+    // Les anciens états PAL omettaient les neuf premières lignes du tampon.
+    const int32_t oldHeight = 276, oldTop = 29;
+    const uint32_t oldCount = 416u * oldHeight;
+    check(sh.height() == 285 && sh.activeTop() == 38, "PAL geometry includes the top background");
+    if (count > oldCount) {
+        auto legacy = bytes;
+        std::memcpy(legacy.data() + at + 4, &oldHeight, 4);
+        std::memcpy(legacy.data() + at + 16, &oldTop, 4);
+        std::memcpy(legacy.data() + cntAt, &oldCount, 4);
+        legacy.erase(legacy.begin() + cntAt + 4, legacy.begin() + cntAt + 4 + (count - oldCount) * 4);
+        Shifter restored(bus);
+        auto ar = StateArchive::loader(legacy.data(), legacy.size());
+        restored.serialize(ar);
+        check(ar.ok() && restored.height() == oldHeight, "legacy PAL framebuffer reloads");
+        if (ar.ok()) {
+            restored.finishFrame();
+            check(restored.height() == 285 && restored.activeTop() == 38,
+                  "first completed PAL frame restores the full field");
+        }
+    }
     const int32_t wide = 1024;
     std::vector<uint8_t> forged(bytes.begin(), bytes.begin() + cntAt);
     std::memcpy(forged.data() + at, &wide, 4);
-    const uint32_t newCount = 1024u * 276u;
+    const uint32_t newCount = 1024u * sh.height();
     forged.insert(forged.end(), reinterpret_cast<const uint8_t*>(&newCount),
                   reinterpret_cast<const uint8_t*>(&newCount) + 4);
     forged.insert(forged.end(), size_t(newCount) * 4, 0);

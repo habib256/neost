@@ -245,11 +245,20 @@ if [[ -n "$MISSING" ]]; then
   echo "documents manquants ou d'empreinte inattendue :$MISSING" >&2
   exit 1
 fi
-# Noms d'entrée à antislashs : unzip les normalise, pas zipfile de Python.
+# Cette archive Atari épinglée contient des séparateurs DOS dans son répertoire
+# central et Unix dans ses en-têtes locaux. Info-ZIP extrait avec avertissement (1).
 mkdir -p "$DOCS/asic"
-(cd "$DOCS/asic" && { unzip -qo ../ASICs-new.zip '*.pdf' '*.PDF' '*.txt' 2>/dev/null || true; })
-[[ -s "$DOCS/asic/Atari_ASICs/ASIC/4081_COMBO/4081/DWG/pdf/ST4081S.PDF" ]] \
-  || { echo "schéma ST4081S absent après extraction" >&2; exit 1; }
+(
+    cd "$DOCS/asic"
+    unzip -qo ../ASICs-new.zip 2>unzip.log || {
+        rc=$?
+        if [[ $rc != 1 ]]; then cat unzip.log >&2; exit "$rc"; fi
+    }
+    for piece in 4081/DWG/pdf/ST4081S.PDF TXL/DWG/SMOD.TXT 4081.ORG/DWG/4081GATE.DOC; do
+        [[ -s "Atari_ASICs/ASIC/4081_COMBO/$piece" ]] || { echo "$piece missing" >&2; exit 1; }
+    done
+    [[ -s Atari_ASICs/ASIC/4051/SIM/4082C.OPF ]] || { echo "4082C.OPF missing" >&2; exit 1; }
+)
 
 echo "fx68k   ${FX68K_PIN:0:12}"
 echo "MiSTery ${MISTERY_PIN:0:12} (gstmcu $(git -C "$ROOT/extern/mistery/gstmcu" rev-parse --short=12 HEAD))"

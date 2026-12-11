@@ -86,6 +86,11 @@ void DmaSound::setMfp(Mfp* m) {
     if (mfp_) mfp_->setHasDmaSound(true);
 }
 
+// [B] Atari, SMOD.TXT (4 avril 1988, § « Three new signal pins ») spécifie une
+// impulsion SINT haute de 480 ns à la frontière. ST-4081 rév. A, feuille 20
+// (8 novembre 1988), distingue le PAD SINT (PK001–004) de SFRAME (PK054–056).
+// [F] Largeur et polarité au MFP pendant le repeat sur carte STE de série :
+// à relever simultanément au pad et sur GPIP7/TAI ; ici les deux fronts coïncident.
 // Met à jour la ligne XSINT et la propage au MFP. Réf. Hatari DmaSnd_Update_XSINT_Line :
 // HAUT = trame en cours, BAS = son DMA inactif. La ligne est câblée à DEUX entrées du
 // MFP — GPIP7 (XOR détection moniteur) ET TAI du Timer A (event-count) — donc chaque
@@ -138,6 +143,8 @@ void DmaSound::onTaiRise() {
     if (xsint_ && mfp_) mfp_->timerA_setLineInput(true);
 }
 
+// [B] Atari, SMOD.TXT, 4 avril 1988, paragraphes FF8903–FF8913 : base et fin
+// inscriptibles à tout moment, prises en compte à la frontière ; fin exclusive.
 // (Re)démarre une trame DMA : recale le fetch sur l'adresse de début et latche
 // début/fin. Port de Hatari DmaSnd_StartNewFrame ([D] dmaSnd.c:456-479 @ f0736b24) : si début ==
 // fin (égalité STRICTE, comparateur du HW) ET repeat OFF, la trame est VIDE → on

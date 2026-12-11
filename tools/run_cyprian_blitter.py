@@ -231,11 +231,15 @@ def photo_report(cache: Path) -> int:
             x += 1
         return out
 
+    def capture_in_reference_frame(path):
+        image = Image.open(path).convert("RGB")
+        return image.crop((0, 9, 416, 285)) if image.size == (416, 285) else image
+
     print("BLiT_H6a4f — red bar centres, ST px from the digit row centroid:")
     print("  real STE photo :", ", ".join(f"{v:+.1f}" for v in bars(photo("BLiT_H6a4f.jpg"), 22, 37, 200, 60, 760)))
     cap = OUT_DIR / "h6a4f_etos.ppm"
     if cap.exists():
-        print("  NeoST          :", ", ".join(f"{v:+.1f}" for v in bars(Image.open(cap).convert("RGB"), 29, 36, 100, 0, 416)))
+        print("  NeoST          :", ", ".join(f"{v:+.1f}" for v in bars(capture_in_reference_frame(cap), 29, 36, 100, 0, 416)))
 
     # BLT_STE2 : décalage horizontal des rangées 6-15 sur la rangée 1, par corrélation des profils
     # RVB (3 lignes) de chaque bande, sous-pixel ; échelle : période des tirets (8 px ST).
@@ -276,7 +280,7 @@ def photo_report(cache: Path) -> int:
              sum(blue(y, 540, 740) for y in (149, 150, 151)) / 3))
     cap = OUT_DIR / "ste2_etos.ppm"
     if cap.exists():
-        e = Image.open(cap).convert("RGB"); ep = e.load()
+        e = capture_in_reference_frame(cap); ep = e.load()
         r1 = [ep[x, 38] for x in range(416)]; r6 = [ep[x, 83] for x in range(416)]
         best = max(range(-24, 25), key=lambda s: sum(r6[x + s] == r1[x] for x in range(30, 180)))
         right = sum(ep[x, 73] == (0, 0, 255) for x in range(273, 373))
@@ -299,7 +303,7 @@ def photo_report(cache: Path) -> int:
     print(f"  real STE photo : {span / period:.2f}  (period {period:.0f} px, span {span} px)")
     cap = OUT_DIR / "h6a_etos.ppm"
     if cap.exists():
-        e = Image.open(cap).convert("L"); ep = e.load()
+        e = capture_in_reference_frame(cap).convert("L"); ep = e.load()
         t = trans(ep, 120, 36, 276, half=8)
         stripes = trans(ep, 60, 36, 276, half=8)[-1]
         print(f"  NeoST          : {(stripes - 34) / (t[2] - t[0]):.2f}  (period {t[2] - t[0]} lines)")

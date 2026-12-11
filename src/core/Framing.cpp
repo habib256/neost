@@ -128,6 +128,8 @@ void stContentRegion(const Shifter& sh, FramingLatch& latch, int& cTop, int& cH,
         }
         return true;
     };
+    const int topBackground = sh.palTopBackgroundRows();
+    if (px && topBackground > 0 && liveTop == topBackground && !blackRows(0, topBackground)) liveTop = 0;
     if (px && !wide && !latchWide) {
         if (liveTop < aTop && blackRows(liveTop, std::min(aTop, liveBot))) liveTop = aTop;
         if (liveBot > aBot && blackRows(std::max(aBot, liveTop), liveBot)) liveBot = aBot;
@@ -139,12 +141,17 @@ void stContentRegion(const Shifter& sh, FramingLatch& latch, int& cTop, int& cH,
     // l'UNION de ce qui a été affiché pendant la fenêtre de maintien. Une trame
     // isolée qui rouvre une bordure ne fait donc pas « respirer » le zoom, et une
     // démo qui ouvre progressivement ses bordures ne le fait pas sauter en arrière.
-    if (latchBot == 0) { latchTop = liveTop; latchBot = liveBot; }   // 1ʳᵉ trame du latch
-    else { latchTop = std::min(latchTop, liveTop); latchBot = std::max(latchBot, liveBot); }
+    // Repère ST-LOW : les neuf lignes ajoutées ou retirées en tête de tampon
+    // déplacent les coordonnées du buffer, pas le contenu suivi par le verrou.
+    if (latchBot == 0) { latchTop = liveTop - aTop; latchBot = liveBot - aTop; }
+    else {
+        latchTop = std::min(latchTop, liveTop - aTop);
+        latchBot = std::max(latchBot, liveBot - aTop);
+    }
     latchWide = latchWide || wide;
 
-    cTop = latchTop;
-    cH   = std::max(1, latchBot - latchTop);
+    cTop = std::clamp(aTop + latchTop, 0, sh.height() - 1);
+    cH   = std::clamp(aTop + latchBot - cTop, 1, sh.height() - cTop);
     cW   = std::max(1, latchWide ? sh.width() : sh.activeWidth());
 }
 

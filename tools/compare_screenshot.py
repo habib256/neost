@@ -225,6 +225,10 @@ def _downscale2(px: bytes, w: int, h: int) -> tuple[int, int, bytes]:
 def _align_buffer(w: int, h: int, px: bytes) -> tuple[int, int, bytes]:
     """Recadre un plein écran Hatari 2× sur le buffer NeoST 416×276."""
     bw, bh = BUFFER[2], BUFFER[3]
+    if w == bw and h == bh + 9:
+        # Les références historiques commencent à la première ligne graphique
+        # ouverte. Les neuf lignes de fond supplémentaires ont leur propre banc.
+        return bw, bh, px[9 * w * 3:]
     if w == bw and h == bh:
         return w, h, px
     if w == bw * 2 and h == bh * 2:
@@ -258,9 +262,11 @@ def parse_zone(text: str) -> tuple[int, int, int, int]:
 
 
 def compare(a_path: Path, b_path: Path, crop: str = "active",
-            report: bool = False, zones=()) -> tuple[int, int, dict]:
+            report: bool = False, zones=(), right_background=()) -> tuple[int, int, dict]:
     aw, ah, apx = _load_image(a_path)
     bw, bh, bpx = _load_image(b_path)
+    if crop == "full" and (416, 285) in ((aw, ah), (bw, bh)) and (aw, ah) != (bw, bh):
+        raise ValueError(f"plein cadre PAL différent : {aw}x{ah} vs {bw}x{bh}")
     if crop != "full" or (aw, ah) != (bw, bh):
         aw, ah, apx = _align_buffer(aw, ah, apx)
         bw, bh, bpx = _align_buffer(bw, bh, bpx)
@@ -300,6 +306,17 @@ def compare(a_path: Path, b_path: Path, crop: str = "active",
     for zx, zy, zw, zh in zones:
         if zx + zw > cw or zy + zh > ch:
             raise ValueError(f"zone {zx},{zy},{zw},{zh} hors de la zone comparée {cw}x{ch}")
+    # Bords graphiques dont la limite mesurée précède celle d'Hatari.
+    # Dans ces colonnes, l'attendu est le fond de la même ligne de la référence.
+    if right_background:
+        b = bytearray(b)
+        for zx, zy, zw, zh in right_background:
+            if zx + zw >= cw or zy + zh > ch:
+                raise ValueError(f"bande de fond {zx},{zy},{zw},{zh} hors cadre ou sans pixel témoin")
+            for row in range(zy, zy + zh):
+                last = ((row + 1) * cw - 1) * 3
+                start = (row * cw + zx) * 3
+                b[start:start + 3 * zw] = b[last:last + 3] * zw
     diff = 0
     info = {"rows": [], "first": None, "w": cw, "h": ch, "tolerated": 0}   # diagnostic par ligne
     for row in range(ch):
@@ -349,13 +366,16 @@ def main() -> int:
     ap.add_argument("--max", type=int, default=None, help="seuil max (exit 1 si dépassé)")
     ap.add_argument("--tolerate", action="append", default=[], metavar="X,Y,W,H",
                     help="zone où un écart est toléré (répétable), coordonnées de la zone comparée")
+    ap.add_argument("--right-background", action="append", default=[], metavar="X,Y,W,H",
+                    help="exige dans cette bande la couleur du dernier pixel de la ligne de référence")
     ap.add_argument("--report", action="store_true",
                     help="diagnostic par scanline (localise un décalage spec512)")
     args = ap.parse_args()
     try:
         zones = [parse_zone(z) for z in args.tolerate]
         diff, total, info = compare(Path(args.a), Path(args.b), args.crop,
-                                    report=args.report, zones=zones)
+                                    report=args.report, zones=zones,
+                                    right_background=[parse_zone(z) for z in args.right_background])
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as exc:
         print(f"ERREUR : {exc}", file=sys.stderr)
         return 2

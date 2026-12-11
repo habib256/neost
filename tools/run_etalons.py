@@ -283,7 +283,8 @@ def oracle_scan_pick(entry: dict, out_png: Path, neost_ppm: Path, scan: int) -> 
     return False
 
 
-def compare_shots(neost: Path, ref: Path, entry: dict, quiet: bool = False) -> int:
+def compare_shots(neost: Path, ref: Path, entry: dict, quiet: bool = False,
+                  *, oracle_pair: bool = False) -> int:
     crop = entry.get("crop", "active")
     mx = entry.get("max_diff_px", 0)
     cmd = [sys.executable, str(COMPARE), str(neost), str(ref),
@@ -292,6 +293,9 @@ def compare_shots(neost: Path, ref: Path, entry: dict, quiet: bool = False) -> i
     # la zone comparée) plutôt que par un nombre : hors zone, le seuil reste max_diff_px.
     for z in entry.get("tolerated_zones", []):
         cmd += ["--tolerate", ",".join(str(int(v)) for v in z)]
+    if not oracle_pair:
+        for z in entry.get("right_background", []):
+            cmd += ["--right-background", ",".join(str(int(v)) for v in z)]
     if quiet:
         # Balayage de fenêtre : une centaine de diffs, dont on ne veut QUE le verdict.
         return run_timed(cmd, 300, cwd=ROOT, stdout=subprocess.DEVNULL,
@@ -482,7 +486,7 @@ def run_one(entry: dict, args) -> bool:
                 print(f"  ✗ {eid}: ref_kind=hatari mais {ref_png.name} absent — "
                       f"rien à confronter", file=sys.stderr)
                 return False
-            if compare_shots(tmp_png, ref_png, entry) != 0:
+            if compare_shots(tmp_png, ref_png, entry, oracle_pair=True) != 0:
                 print(f"  ÉCHEC oracle-check {eid} : l'oracle Hatari REGÉNÉRÉ diffère de "
                       f"la référence commise {ref_png.name}")
                 return False

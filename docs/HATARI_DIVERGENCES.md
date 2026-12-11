@@ -442,6 +442,21 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
 
 ### Écarts voulus — ne pas réaligner
 
+- **Neuf lignes de fond au-dessus de la bordure haute ouverte** · voulu [A] · 2026-12-11 —
+  Le test vertical OSSC de DHS observe neuf lignes de fond sur STfm et STE, zéro dans la
+  capture Hatari de 2017. Le rendu PAL de NeoST inclut les écritures de palette du début
+  de trame dans ces neuf lignes. Le banc `run_ossc_overscan.py` contrôle également le
+  cadre présenté en zoom adaptatif. [Relevé et limites](HARDWARE_SOURCES.md#les-captures-ossc-des-bordures-doverscan).
+
+- **Overscan PAL à 230 et 224 octets** · voulu [A] · 2026-12-11 — L’essai OSSC de DHS
+  mesure 48/44 px pour Hatari du 2017-08-13 à 230 octets, et 40/48 px à 224 octets.
+  NeoST reproduit les quatre largeurs propres aux wakestates du STfm et les couples
+  51/40 et 40/49 du STE. Dans The Overscan Demos, Suretrip 49 % et shforstv,
+  les colonnes 410–411 des bandes stabilisées en WS3 prennent la couleur du fond.
+  Le comparateur y exige le dernier pixel de la même ligne de l’oracle ; il compare
+  les deux captures Hatari entre elles dans leur forme originale. Voir
+  [le protocole et les limites](HARDWARE_SOURCES.md#les-captures-ossc-des-bordures-doverscan).
+
 - **Écritures palette du blitter sur la 1ʳᵉ ligne d'un blit HOG lancé après un MULU** · voulu [A] ·
   basse · 2026-12-10 — `BLT_STE2` de Cyprian, rangée 5 : le blit part hors de la grille de 4 cycles,
   après un MULU de 62 cycles. NeoST montre ses écritures dès cette ligne (y=73, x≥265) ; Hatari

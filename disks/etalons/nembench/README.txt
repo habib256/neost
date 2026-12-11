@@ -18,10 +18,10 @@ fe66569a (le même que dans le ToolKit 4.09 du CD STraTOS 1). Doc : NEMBENCH.TXT
 « with a stock Falcon030 », en ST haute monochrome (640×400×2) : la référence d'un Falcon de
 série est intégrée au binaire.
 
-Relevés publiés sur le fer ([A] tiers, atari-forum) : Falcon de série de Xerus, p=212022/212023
+Relevés publiés sur le fer ([A] tiers, atari-forum) : Falcon de série de Xerus, p=212022, RGB 640 × 400 dans les deux modes
 (ST-RAM 5,475 / 6,660 / 3,336 Mo/s en 2 couleurs, 4,113 / 4,983 / 2,501 en True Color) ; TT de
 dexterslab (t=17970 p=155683), lp et Moulinaie (p=211597, p=211677) : ST-RAM 7,867 / 7,867 /
 3,947 ; tableau de Cyprian, p=463169. Le « Falcon 030/16 5.345/6.488 » de ce tableau vient d'un
 Falcon à carte Magnum (qq1975b, p=234074) : pas un Falcon de série.
 
-Usage : TODO.md § 5, « Débits mémoire du TT et du Falcon ».
+Usage : python3 tools/run_nembench.py [--strict]

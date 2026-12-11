@@ -441,11 +441,11 @@ Ika et shforstv démarrent sans disque dur virtuel; exécutables inchangés.
 |---|---|---|
 | Blue Period | `blue_period` | Effet observé identique à Hatari, grade D ; retour visuel utilisateur positif dans NeoST le 2026-11-15 |
 | Infinite Live of the Blitter | `infinite_live_blitter` | Capture isolée identique à Hatari, grade D ; utilisateur signale un nuage de points suspect et un clignotement du scroll final, à investiguer ; EmuTOS revient au bureau |
-| The Overscan Demos | `overscan_demos` | Menu/scroller identique à Hatari (oracle depuis le 2026-11-18, grade D) : l'écart de 15–17 % était le retrait gauche standard rendu 4 px à gauche |
-| Suretrip 49% | `suretrip49_tunnel` | Tunnel identique à Hatari (oracle depuis le 2026-11-18, grade D) : l'écart de 33,45 % était le même décalage de 4 px |
+| The Overscan Demos | `overscan_demos` | Menu/scroller comparé à Hatari (grade D). Les 244 pixels de fond en colonnes 410–411 des bandes stabilisées suivent le bord mesuré sur STfm WS3. |
+| Suretrip 49% | `suretrip49_tunnel` | Tunnel comparé à Hatari (grade D). Les colonnes 410 et 411 du bord stabilisé reprennent le fond (224 pixels différents hors LED). |
 | The LoSTE Screens | `loste_sowatt_st`, `loste_newyear_ste` | Fullscreens atteints sous TOS Atari, comparaison Hatari non tranchée ; EmuTOS bloque le chargement |
 | Ika I Compofylla | `ika_compofylla` | Motifs busdisplay et scroll après correction de l’historique CPU ; snapshot, phase matérielle à confirmer |
-| shforstv | `shforstv` | Forêt en mouvement depuis disquette AUTO, identique à Hatari (oracle depuis le 2026-11-18, grade D) ; Espace à 2020, capture à 2400 |
+| shforstv | `shforstv` | Forêt en mouvement depuis disquette AUTO, Espace à 2020 et capture à 2400. Accord avec Hatari hors des deux colonnes du bord stabilisé (520 pixels de fond sur STfm WS3). |
 | Punish Your Machine | `punish_your_machine`, `punish_your_machine_stcnx` | Crédits du menu ; écran ST Connexion (F8 du menu HELP, disque B à 10200) identique à Hatari au pixel, grade D, depuis le décompte engagé à l'arrêt du MFP (2026-12-05) ; autres parties non couvertes |
 | what.if.game (SYNC, 2022) | `whatifgame` | Moteur à défilement de 4 pixels par la résolution 3 du Shifter (horloge arrêtée), identique à Hatari @ 36a8acf0 sur 17 points de 2600 à 9000, grade D ; ST 4 Mo, Espace à 700, capture à 4600 ; tourne aussi sous EmuTOS 192 Ko (page web) |
 
@@ -623,9 +623,10 @@ Juges de la PMMU, des fautes du 68030, du SCSI, de l'IDE et de la TT-RAM. Rien n
 versionné ; `tools/run_os_judges.py --media DIR` vérifie l'empreinte de chaque fichier
 et rend 77 sans eux (hors paliers).
 
-| Logiciel | Source, licence, SHA-256 | Résultat (2026-12-04) |
+| Logiciel | Source, licence, SHA-256 | Résultat |
 |---|---|---|
 | FreeMiNT 1.19, instantané `428c9f2f` (noyau `mint030`, XaAES, TeraDesk) | <https://atari.joska.no/snapshots/freemint/bootable/freemint-1-19-428c9f2f-tt_falcon_clones.zip> ; GPL v2 ; `9858002a1d3b4e5ae4e75a184908f6b59a589f2d89e2961ce3d2bea880fe93de` | Sous EmuTOS 512k : TT 4 + 16 Mio sur SCSI, Falcon 14 Mio + 68882 sur IDE et SCSI ; sous TOS 3.06 et 4.04 avec HDDRIVER démo. « Memory protection enabled », XaAES et TeraDesk. Script bash : MD5 des binaires lus, écriture relue, bloc libéré lu → SIGBUS (« MEMORY VIOLATION … AA=… PC=… » exacts). `/kern/cpuinfo` : TT 32,0 MHz, 8,01 BogoMIPS ; Falcon 15,8-15,9 MHz, 3,92-3,99 BogoMIPS. |
+| FreeMiNT 1.19, instantané `816d5f70` (noyau `mint040`) | <https://atari.joska.no/snapshots/freemint/bootable/freemint-1-19-816d5f70-tt_falcon_clones.zip> · GPL v2 · `d3fbff3c42b936ad56312d85cd79c8ccec98ea8f4855d94b94e39805b38c601e` | `--only mint-falcon040` (2026-12-10). Falcon 040 à 32 MHz, EmuTOS 512 Ko, 14 + 64 Mio, IDE maître. Six binaires lus, 700 000 octets écrits et relus. XaAES journalise le chemin de TeraDesk et un script invité observe son processus dans `/proc`. Ce noyau indique `MMU: none` dans cette configuration. |
 | HDDRIVER 13.02 démo (Uwe Seimet) | <https://www.hddriver.net/downloads/hddrdemo130_scsi.img> (et `_ide.img`, les mêmes octets échangés par paires ; `hddrdemo130.zip`) ; gratuit, non libre ; SCSI `e03f3a4ce32eeaeaf9dc0c37b0d16d3a814b82c642c84ae8ad6d4e60513e61e7`, IDE `e13cd5f8661b7fac0c8fabf346da9c2d4337d3fe938fa6d81b9d6eeea7fc0406`, zip `d858410db5a24c56f5e82d4101e937541c236545403eef455b89af66875197a0` | TT TOS 3.06 SCSI, Falcon TOS 4.04 SCSI et IDE : balayage des bus, « Drives: C », `_drvbits` = 7, `_bootdev` = C:. Greffé par `make_hd_image.py --driver-from` sur une image de 24 Mio, il amorce FreeMiNT. |
 | NetBSD 11.1/atari : `loadbsd.ttp`, noyaux `netbsd-ATARITT.gz` et `netbsd-FALCON.gz`, `sysinst.fs.gz` | <https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/atari/> (`installation/misc`, `binary/kernel`, `installation/miniroot`) ; BSD ; `d8f8e725…16182`, `27443b09…26db9`, `94c97c47…30a68`, `1408905b…96d77` (SHA-512 des trois premiers vérifiés contre les fichiers `SHA512` du miroir) | TT (EmuTOS, 4 + 16 Mio) : autoconfiguration complète, ramdisk de sysinst chargé depuis A:, `init`, menu de l'installeur, shell, `dd` sur `sd0` relu à l'hôte. Falcon : autoconfiguration (wd0, ncrscsi0) jusqu'au root device ; le ramdisk se charge à un secteur par tour. |
 

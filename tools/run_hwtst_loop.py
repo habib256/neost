@@ -138,6 +138,45 @@ def measure_clock(quartz):
     return (hits[-1] - hits[0]) / (len(hits) - 1) * 2457600 / 51200
 
 
+def measure_sound(machine):
+    """Compteur de fetch mono (un octet par échantillon), lu à 241 IRQ du Timer A."""
+    a = Assembler()
+    a.w(0x46fc, 0x2700, 0x2e7c); a.long(0x10000)
+    for address in (0xfa07, 0xfa09, 0xfa13, 0xfa15, 0xfa19):
+        a.byte(address, 0)
+    if machine == "megaste":
+        a.byte(0x8e0d, 0x40)  # SCU : autoriser le niveau 6 du MFP
+    a.vector(0x134, "sample")
+    a.byte(0xfa17, 0x40); a.byte(0xfa1f, 0)
+    a.byte(0xfa07, 0x20); a.byte(0xfa13, 0x20)
+    # Tampon $020000..$080000 ; la mesure se termine avant la fin.
+    for address, value in ((0x8903, 2), (0x8905, 0), (0x8907, 0),
+                           (0x890f, 8), (0x8911, 0), (0x8913, 0), (0x8921, 0x83)):
+        a.byte(address, value)
+    a.w(0x207c); a.long(0xffff8907)       # MOVEP lit les octets impairs du compteur
+    a.w(0x227c); a.long(0x18000)
+    a.w(0x323c, 240)
+    a.byte(0x8901, 1); a.byte(0xfa19, 7)
+    a.label("wait"); a.w(0x4e72, 0x2500); a.branch(0x51c9, "wait")
+    a.byte(0xfa19, 0); a.byte(0x8901, 0)
+    a.w(0x4e72, 0x2700)
+    a.label("sample"); a.w(0x0148, 0, 0x22c0, 0x4e73)  # movep.l (0,a0),d0 ; move.l d0,(a1)+
+    data, _ = a.finish()
+    cart = OUT / "sound.bin"
+    cart.write_bytes(data)
+    dump = OUT / f"sound_{machine}.bin"
+    dump.unlink(missing_ok=True)
+    timing.run([timing.NEOST, timing.ROM, "--machine", machine, "--mem", "1m",
+                "--cart", cart, "--frames", "330", "--dump-at", "329", "18000",
+                str(241 * 4), dump], OUT / f"sound_{machine}.log")
+    raw = dump.read_bytes()
+    samples = [int.from_bytes(raw[i+1:i+4], "big") for i in range(0, len(raw), 4)]
+    if len(samples) != 241 or not all(0x20000 <= x < y < 0x80000
+                                       for x, y in zip(samples, samples[1:])):
+        raise ValueError(f"{machine}: incomplete DMA counter samples")
+    return (samples[-1] - samples[0]) / 5   # 240 × 51200 / 2457600 s
+
+
 def main():
     # neost-headless et EmuTOS 256 Ko (versionnée) : un manque est une casse du dépôt, pas
     # un saut légitime — sortie 2, jamais 77.
@@ -173,6 +212,12 @@ def main():
             good = good and in_range
         print(f"  {'OK' if good else 'FAIL'} quartz {quartz} : CPU mesuré contre le MFP "
               f"{hz:.0f} Hz, choisi {want} Hz (relevé HWTST : {real})")
+        ok = ok and good
+    for machine in ("ste", "megaste"):
+        hz = measure_sound(machine)
+        good = 50065 - 4 <= hz <= 50068 + 4
+        print(f"  {'OK' if good else 'FAIL'} {machine} sound DMA: {hz:.1f} Hz "
+              "(HWTST 50065..50068 Hz, reported accuracy ±4 Hz)")
         ok = ok and good
     print("HWTST LOOP OK" if ok else "HWTST LOOP FAIL")
     return 0 if ok else 1

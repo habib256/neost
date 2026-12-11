@@ -74,11 +74,13 @@ public:
     int    sideTrickLines = 0;                     // NOMBRE de lignes élargies (cf. sideTrick)
     // État d'affichage d'UNE scanline, port de Hatari SHIFTER_LINE. Calculé par le
     // replay Glue (replayGlue) puis consommé par le rendu fenêtré (renderGlueFrame).
+    enum class LateResolution : uint8_t { Unchanged, Stabilized, Other };
     struct GlueLine {
         int16_t  displayStartCycle;   // début DE (cycle dans la ligne) ; -1 = pas encore posé
         int16_t  displayEndCycle;     // fin DE (0/160/372/376/458/512…)
         int16_t  displayPixelShift;   // décalage pixels (<0 = vers la gauche)
         uint32_t borderMask;          // BORDERMASK_* (cf. Shifter.cpp)
+        LateResolution lateResolution = LateResolution::Unchanged;  // recalculé au rejeu
     };
     std::vector<GlueLine> lines;               // état par scanline (taille lpf+2)
     bool lateHiOn = false;                     // rejeu STE : haute résolution posée dans (40, 56]
@@ -417,6 +419,9 @@ public:
     int activeWidth() const { return hasNativeFrame() ? nativeActiveW_ : rasterWidth(); }
     int activeLeft() const { return hasNativeFrame() ? nativeActiveX_ : activeX_; }
     int activeTop()  const { return hasNativeFrame() ? nativeActiveY_ : activeY_; }
+    int palTopBackgroundRows() const {
+        return !hasNativeFrame() && supportsPalTop() ? activeY_ - kBorderTopLines : 0;
+    }
     // Hauteur à l'écran d'une ligne de l'image du VIDEL, en lignes d'un moniteur 31 kHz
     // (l'unité où 640 × 400 remplit l'écran, celle de neost::displayScale). 0 hors image
     // du VIDEL. Cf. Shifter.cpp pour la règle et ses sources.
@@ -581,7 +586,11 @@ private:
     // Géométrie du tampon imposée par une résolution verrouillée (seule source de
     // vérité, partagée par resizeFor et la validation du save-state).
     struct FrameGeometry { int w, h, ah, x, y; };
-    static FrameGeometry geometryFor(Mode m);
+    static FrameGeometry frameGeometry(Mode m, bool showPalTop = false);
+    bool supportsPalTop() const {
+        return frameMode_ == Mode::Low && (frameSync_ & 2)
+            && (bus_.machine == MachineType::St || bus_.machine == MachineType::Ste);
+    }
     void resizeFor(Mode m);                       // ajuste le buffer si la rés. change
     // A32 : NON const. Elle l'était, et se rattrapait avec quatre `const_cast`
     // pour appeler liveGlueCatchUp — une méthode qui AVANCE la machine Glue.
@@ -851,7 +860,7 @@ private:
     }
 
     // --- Bordures (overscan) — port des dimensions visibles Hatari (conv_st.h) ----
-    // Buffer visible basse rés couleur = 48+320+48 px × 29+200+47 lignes = 416×276,
+    // Buffer basse rés couleur = 48+320+48 px × (29 ou 38)+200+47 lignes,
     // l'écran actif 320×200 centré (bordures = couleur registre 0). Phase 1 :
     // bordures VISIBLES, sans encore les tricks de RETRAIT (50/60 Hz, hi/lo res) —
     // ceux-ci élargiront la fenêtre d'affichage par ligne (cf. TODO §Vidéo bordures).
@@ -859,6 +868,8 @@ private:
     static constexpr int kBorderLeftPx   = 48;
     static constexpr int kBorderRightPx  = 48;
     static constexpr int kBorderTopLines = 29;    // OVERSCAN_TOP
+    // [A] OSSC de DHS : neuf lignes de fond au-dessus des 29 lignes graphiques ouvertes.
+    static constexpr int kPalTopBackground = 9;
     static constexpr int kBorderBotLines = 47;    // MAX_OVERSCAN_BOTTOM
     static constexpr bool kBordersEnabled = true;
     bool bordered() const { return frameMode_ == Mode::Low && kBordersEnabled; }
@@ -1110,7 +1121,8 @@ public:
         // dans son tampon de pile idx[660] (débordement, SIGABRT). On exige donc
         // EXACTEMENT ce que resizeFor(frameMode_) produirait.
         {
-            const FrameGeometry g = geometryFor(frameMode_);
+            const FrameGeometry g = frameGeometry(frameMode_, supportsPalTop()
+                && activeY_ == kBorderTopLines + kPalTopBackground);
             ar.check(curW_ == g.w && curH_ == g.h && curAH_ == g.ah
                      && activeX_ == g.x && activeY_ == g.y,
                      "Shifter geometry does not match the locked resolution");

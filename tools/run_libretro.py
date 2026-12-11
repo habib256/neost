@@ -222,21 +222,21 @@ def case_boot_ntsc(module, work):
 
 
 def case_framing(module, work):
-    """Cadrage : zone active 320x200, cadre entier 416x276 bordé, annoncé par SET_GEOMETRY."""
+    """Cadrage : zone active 320x200, cadre PAL entier 416x285 bordé, annoncé par SET_GEOMETRY."""
     c, _ = core(module, work)
     assert c.load(None)
     c.run(300)
     assert c.frame[:2] == (320, 200), c.frame[:2]
     c.set_option("neost_framing", "full")
     c.run(10)
-    assert c.frame[:2] == (416, 276), c.frame[:2]
-    assert c.geometries and c.geometries[-1][:2] == (416, 276), c.geometries
+    assert c.frame[:2] == (416, 285), c.frame[:2]
+    assert c.geometries and c.geometries[-1][:2] == (416, 285), c.geometries
     full = c.geometries[-1]
     c.set_option("neost_framing", "active")
     c.run(10)
     assert c.frame[:2] == (320, 200) and c.geometries[-1][:2] == (320, 200), c.geometries
     c.set_option("neost_framing", "adaptive")
-    for margin, shape in (("25", (344, 218)), ("50", (368, 237)), ("75", (392, 256))):
+    for margin, shape in (("25", (344, 220)), ("50", (368, 242)), ("75", (392, 263))):
         c.set_option("neost_overscan_margin", margin)
         c.run(10)
         assert c.frame[:2] == c.geometries[-1][:2] == shape, (margin, c.geometries)
@@ -268,6 +268,9 @@ def case_framing(module, work):
     c.set_option("neost_video_double", "both")
     c.run(10)
     assert c.frame[:2] == c.geometries[-1][:2] == (688, 480), c.geometries
+    c.set_option("neost_framing", "full")
+    c.run(10)
+    assert c.frame[:2] == c.geometries[-1][:2] == (832, 570), c.geometries
     c.close()
     return f"full {full[0]}×{full[1]}, adaptive margins, fixed crops and live overscan with CRT correction"
 

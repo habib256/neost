@@ -227,7 +227,7 @@ FAST = [
      [str(HEADLESS), "roms/etos192fr.img", "--machine", "st", "--disk", "disks/diskA.st",
       "--disk-ro", "--frames", "400", "--rewind-test"]),
     # Relevés HWTST de tiers sur de vrais Mega STE : boucle registre à 8, 16 et 16 MHz + cache.
-    ("hwtst-loop", "HWTST (Mega STE réel : rapport de vitesse 16 MHz sans cache et avec cache)",
+    ("hwtst-loop", "HWTST (vitesse Mega STE, horloge CPU et cadence DMA STE/Mega STE)",
      [sys.executable, str(TOOLS / "run_hwtst_loop.py")]),
     # Le vrai pilote ENEC.STX sur la NE2000, sans réseau.
     ("sting-boot", "STinG + ENEC.STX (le vrai pilote trouve la NE2000, hors réseau)",
@@ -407,6 +407,10 @@ FULL = FAST + [
     # wiki de C. Zietz ([A], ~50 s) : ST et Mega STE dans ses trois modes, Falcon à 8 MHz. Les
     # écarts connus du 68030 à 16/32 MHz (TODO § 10, « Cycles de bus du 68030 ») s'affichent
     # sans faire échouer l'étape ; --strict les compte.
+    ("ossc-overscan", "Bordures des STfm et STE contre les mesures OSSC",
+     [sys.executable, str(TOOLS / "run_ossc_overscan.py")]),
+    ("nembench", "Débits ST-RAM du Falcon et du TT contre NemBench",
+     [sys.executable, str(TOOLS / "run_nembench.py")]),
     ("coremark", "CoreMark contre les scores de machines de série (ST, Mega STE, Falcon, TT)",
      [sys.executable, str(TOOLS / "run_coremark.py")]),
     # Closure (Sync) trame par trame (EmuTOS, 8 s au repos) : le saut d'attente STOP gardait mal la

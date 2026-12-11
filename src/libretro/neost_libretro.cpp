@@ -90,11 +90,11 @@ retro_pixel_format         g_pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
 
 constexpr uint32_t kDefaultSampleRate = 48000;
 // Le plus grand tampon du Shifter (geometryFor : mono 640 × 400 ; basse résolution
-// bordée 416 × 276 ; moyenne 640 × 200). Une géométrie hors de ce cadre forcerait
+// bordée jusqu’à 416 × 285 ; moyenne 640 × 200). Une géométrie hors de ce cadre forcerait
 // SET_SYSTEM_AV_INFO, qui réinitialise le pilote vidéo (docs/LIBRETRO.md, « Zoom
 // adaptatif : ce que libretro permet »).
 // Tampon ST couleur avec les bordures, doublé sur les deux axes (Shifter.hpp).
-constexpr unsigned kMaxWidth = 832, kMaxHeight = 552;
+constexpr unsigned kMaxWidth = 832, kMaxHeight = 570;
 // Trames émulées au plus par retro_run quand le lecteur tourne (« Fast floppy »).
 constexpr int kFastFloppyFrames = 8;
 

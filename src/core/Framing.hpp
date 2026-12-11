@@ -54,7 +54,7 @@ namespace neost {
 struct FramingLatch {
     int  overscanLatch = 0;   // trames de maintien restantes, bordure ouverte (haut ou bas)
     int  openStreak = 0;      // trames CONSÉCUTIVES à bordure ouverte (cf. kAttack)
-    int  latchTop = 0, latchBot = 0;   // étendue verticale RETENUE
+    int  latchTop = 0, latchBot = 0;   // étendue verticale retenue, relative au haut de ST-LOW
     bool latchWide = false;   // largeur RETENUE : buffer entier ?
     void reset() { *this = FramingLatch{}; }
 };

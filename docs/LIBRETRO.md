@@ -578,8 +578,8 @@ deux leviers, et ils suffisent :
 Les règles qui en découlent :
 
 - **Un maximum qui couvre tout.** `retro_get_system_av_info` annonce `max_width × max_height =
-  640 × 400`, le plus grand tampon du Shifter (`geometryFor` : basse résolution 416 × 276 avec
-  ses bordures, moyenne 640 × 200, mono 640 × 400). Une géométrie hors de ce cadre forcerait
+  832 × 570` pour la famille ST. Cette limite couvre le tampon PAL à bordure haute ouverte
+  de 416 × 285, même avec le doublage sur les deux axes. Une géométrie hors de ce cadre forcerait
   `SET_SYSTEM_AV_INFO`, qui réinitialise le pilote. Celui-ci n'est permis qu'au changement de
   cadence (50, 60, 71 Hz), rare.
 - **L'aspect se calcule comme au bureau.** `aspect = (cW · sx) / (cH · sy)`, avec `sx = 2` si le

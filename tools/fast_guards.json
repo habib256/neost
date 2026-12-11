@@ -114,7 +114,7 @@
       "since": "2026-11-11",
       "last_real_catch": null
     },
-    "HWTST (Mega STE réel : rapport de vitesse 16 MHz sans cache et avec cache)": {
+    "HWTST (vitesse Mega STE, horloge CPU et cadence DMA STE/Mega STE)": {
       "since": "2026-11-11",
       "last_real_catch": null
     },

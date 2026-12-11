@@ -24,10 +24,7 @@ lance C:\\COREMARK.TOS par Pexec ; le score est lu dans la console (--console-lo
   python3 tools/run_coremark.py --only st-8  # un cas
 
 Verdict par cas : écart au score publié dans la tolérance (TOL) → OK ; au-delà → ÉCART.
-Les cas marqués « connu » sont des écarts déjà au TODO (le Falcon à 8 MHz en 16 couleurs
-porte la contention vidéo, non modélisée : il tombait juste par compensation avant le
-2026-12-10, quand MOVE comptait une horloge de trop) : ils s'affichent sans faire échouer
-le banc tant que --strict n'est pas donné. Un CoreMark qui ne se valide pas (« Correct
+Les cas marqués « connu » sont des écarts déjà au TODO. Ils s'affichent sans faire échouer le banc tant que --strict n'est pas donné. Un CoreMark qui ne se valide pas (« Correct
 operation validated » absent) est toujours un échec : le CPU émulé calcule faux.
 
 (c) 2026 VERHILLE Arnaud — projet NeoST.
@@ -70,7 +67,7 @@ CASES = [
      "Falcon @ 16 MHz in Truecolor", True),
     ("falcon-8-16col", "roms/etos512us.img", "falcon", "4m",
      ["--monitor", "vga", "--desk-mode", "001A"], FALCON_8MHZ, 3.17,
-     "Falcon @ 8 MHz, 16 colors", True),
+     "Falcon @ 8 MHz, 16 colors", False),
     ("tt-stram", "roms/etos512us.img", "tt", "4m", [], [], 8.70,
      "TT, ran from ST-RAM", True),
 ]

@@ -312,7 +312,7 @@ TITLES = {
     "ruexp":    dict(machine="falcon", rom="tos404.img", dir="falcon/r_u_exp/r_u_exp", prg="R_U_EXP.TOS",
                      frames={2400: "8f642bcaa700e945", 3200: "5c91a7d8a3e20551", 3900: "d75112244e5c0ae1"}),
     "electric": dict(machine="falcon", rom="tos404.img", dir="falcon/electric/ELECTRIC.NGT", prg="ELECTRIC.PRG",
-                     frames={1800: "1ba77f285fbf31fc", 3000: "c503d8a4984313d5", 4800: "3698a4a460e7311d", 6600: "fde344eb2467ffac"}),
+                     frames={1800: "1ba77f285fbf31fc", 3000: "efadecb286415bd3", 4800: "9ec4ad71c48c4b83", 6600: "3271a37470d7e645"}),
     "w1600":    dict(machine="falcon", rom="tos404.img", dir="falcon/1600x600/1600X600", prg="1600X600.PRG",
                      opts=["--key-hold", "10", "--keys-at", "2000", " ", "--keys-at", "2300", " "],
                      frames={3000: "874efcdcc07ab9bc"}),
@@ -328,7 +328,7 @@ TITLES = {
     # ligne, puis la scène des faisceaux ; avant le correctif de l'arbitrage du 68030
     # (Cpu68k.cpp bus030Cycle), lignes brouillées puis démo morte.
     "beams":    dict(machine="falcon", rom="tos404.img", dir="tt/beams_v01/beams", prg="BEAMS.PRG",
-                     frames={3000: "958aa6e4125630a7", 4200: "213181c6802983f1", 6000: "cce4d54fa8f8271a", 7200: "6f74d67319d74ef9"}),
+                     frames={3000: "8379c1a876864d09", 4200: "4a7ba31523f45a20", 6000: "1fc17b26701526d0", 7200: "749312d03134771a"}),
     "yepyha":   dict(machine="falcon", rom="tos404.img", dir="falcon/yepyha/YEPYHA", prg="YEPYHA.TOS",
                      frames={3000: "68f07b59c89e9e20", 4800: "33ce0d0d83310587"}),
     # Trame 4200 relevée le 2026-12-05 après l'AJAX à 8,000 MHz (Fdc.cpp) : même scène, l'objet
@@ -361,7 +361,7 @@ TITLES = {
     "joy":      dict(machine="falcon", rom="tos404.img", dir="falcon/joy11", prg="JOY_RGB.PRG",
                      frames={3000: "5bd6cec2399093b9", 4200: "8db76c8e8621ecdc"}),
     "sono":     dict(machine="falcon", rom="tos404.img", dir="falcon/sono1_2/SONO1_2", prg="SL1_2.PRG",
-                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "4c0fdfbf2615ca54", 5400: "1a0c893e33f76c6e"}),
+                     opts=["--key-hold", "10", "--keys-at", "2000", " "], frames={3600: "02c135c918b9e3c5", 5400: "201322c304383c83"}),
     "papa":     dict(machine="falcon", rom="tos404.img", dir="falcon/bladerun/PAPAWAS.94", prg="PAPA_WAS.TOS",
                      frames={3600: "9406f15821e7b3eb", 4150: "5d4a708a15c6317c"}),
     # Warum : la trame 4800 tombe depuis le 2026-12-05 sur un noir de transition (empreinte de
@@ -393,7 +393,7 @@ TITLES = {
                      opts=["--desk-mode", "0022", "--key-hold", "10", "--scancode-at", "2000", "39"],
                      frames={4400: "73a8ad5b68e6f9b2", 9600: "a63c9c420cbe45cb"}),
     "beams-falcon": dict(machine="falcon", rom="tos404.img", dir="falcon/beams", prg="BEAMS.PRG",
-                        frames={2500: "4fc263b1615811c5", 3500: "74c73f7ebaa7f56e", 4500: "33d61fa7f0ed2d93"}),
+                        frames={2500: "4d924ce5b928b657", 3500: "6442410cb4ee66b5", 4500: "d1e8509a7dd9a307"}),
     # Falkenflug utilise le coprocesseur dès son initialisation, puis attend une touche
     # après l'autotest DSP. Les deux captures jugent le jeu spatial et le plasma.
     "falkenflug": dict(machine="falcon", rom="tos404.img", dir="falcon/falkenflug", prg="DEMO.TOS",

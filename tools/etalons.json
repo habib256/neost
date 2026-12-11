@@ -1421,7 +1421,8 @@
      57
     ]
    ],
-   "ref_note": "Oracle Hatari depuis le 2026-11-18 (était un snapshot NeoST du 2026-11-15). L'écart persistant de 15–17 % était le retrait gauche STANDARD (glue::LEFT_OFF, shift −4) rendu 4 px trop à gauche : même algèbre qu'A40, exhibée par le menu de Transbeauce 2 (cf. Shifter.cpp, cas −4). Corrigé, compare_titles donne 0,0 % ; la trame Hatari retenue est identique à la capture NeoST. Grade D : d'accord avec Hatari, pas une preuve matérielle. Ancienne note : Snapshot NeoST du 2026-11-15, référence de non-régression uniquement. Écart Hatari persistant (15–17 %), cause non tranchée. Capture du menu/scroller seulement; les écrans Spectrum 512 restent à parcourir. Aucune preuve de fidélité matérielle.",
+   "right_background": [[410, 37, 2, 25], [410, 101, 2, 25], [410, 201, 2, 72]],
+   "ref_note": "Le bord droit stabilisé du STfm WS3 suit le relevé OSSC. Seules les colonnes 410 et 411 des trois bandes concernées diffèrent de l’oracle (244 px de couleur de fond). Oracle Hatari depuis le 2026-11-18 (était un snapshot NeoST du 2026-11-15). L'écart persistant de 15–17 % était le retrait gauche STANDARD (glue::LEFT_OFF, shift −4) rendu 4 px trop à gauche : même algèbre qu'A40, exhibée par le menu de Transbeauce 2 (cf. Shifter.cpp, cas −4). Corrigé, compare_titles donne 0,0 % ; la trame Hatari retenue est identique à la capture NeoST. Grade D : d'accord avec Hatari, pas une preuve matérielle. Ancienne note : Snapshot NeoST du 2026-11-15, référence de non-régression uniquement. Écart Hatari persistant (15–17 %), cause non tranchée. Capture du menu/scroller seulement; les écrans Spectrum 512 restent à parcourir. Aucune preuve de fidélité matérielle.",
    "rom_note": "TOS Atari privé fourni par utilisateur, jamais versionné. Migration EmuTOS non validée pour cette scène.",
    "media_sha256": "15dcce51236aeb0eedbeb33e05f263bc4318cc4b0de61a3d8dbaa334eb089e7d",
    "oracle_scan": 90
@@ -1440,7 +1441,8 @@
    "crop": "buffer_noled",
    "max_diff_px": 0,
    "ref_kind": "hatari",
-   "ref_note": "Oracle Hatari depuis le 2026-11-18 (était un snapshot NeoST du 2026-11-15). L'écart de 33,45 % sur le tunnel vert était le retrait gauche STANDARD (glue::LEFT_OFF, shift −4) rendu 4 px trop à gauche : même algèbre qu'A40, exhibée par le menu de Transbeauce 2 (cf. Shifter.cpp, cas −4). Corrigé, compare_titles donne 0,0 % ; la trame Hatari retenue est identique à la capture NeoST. Grade D : d'accord avec Hatari, pas une preuve matérielle. Ancienne note : Snapshot NeoST du 2026-11-15, référence de non-régression uniquement. Tunnel vert divergent de 33,45 % à 16000 contre Hatari, malgré quatre scènes précédentes exactes. Le README de cette version party signale un défaut possible des plans/couleurs. Ne pas remplacer cette référence par Hatari sans établir la cause.",
+   "right_background": [[410, 1, 2, 245]],
+   "ref_note": "Le bord stabilisé du STfm WS3 laisse le fond dans les colonnes 410 et 411 du tunnel (224 pixels différents du témoin Hatari hors LED). Oracle Hatari depuis le 2026-11-18 (était un snapshot NeoST du 2026-11-15). L'écart de 33,45 % sur le tunnel vert était le retrait gauche STANDARD (glue::LEFT_OFF, shift −4) rendu 4 px trop à gauche : même algèbre qu'A40, exhibée par le menu de Transbeauce 2 (cf. Shifter.cpp, cas −4). Corrigé, compare_titles donne 0,0 % ; la trame Hatari retenue est identique à la capture NeoST. Grade D : d'accord avec Hatari, pas une preuve matérielle. Ancienne note : Snapshot NeoST du 2026-11-15, référence de non-régression uniquement. Tunnel vert divergent de 33,45 % à 16000 contre Hatari, malgré quatre scènes précédentes exactes. Le README de cette version party signale un défaut possible des plans/couleurs. Ne pas remplacer cette référence par Hatari sans établir la cause.",
    "rom_note": "TOS Atari privé fourni par utilisateur, jamais versionné. Migration EmuTOS non validée pour cette scène.",
    "media_sha256": "34769915f950e33f8405f6a871fe318288cb6a9efbc4d209e3dd0bee71d8411a",
    "oracle_scan": 90
@@ -1473,7 +1475,7 @@
      2
     ]
    ],
-   "ref_note": "Snapshot NeoST du 2026-11-15, référence de non-régression uniquement. Le fullscreen SOWATT est atteint sous TOS Atari; EmuTOS reste sur LOADING. L'ancienne divergence Hatari venait de l'oracle : « keydown 2 » tapait le caractère « 2 » (scancode 3), corrigé le 2026-11-26 ; compare_titles --key 6000:2 donne désormais 0,0 % à la trame 9000. Un snapshot protège le comportement actuel, sans verdict matériel.",
+   "ref_note": "Snapshot actualisé au bord stabilisé OSSC : 510 pixels en colonnes 410–411. Snapshot NeoST du 2026-11-15, référence de non-régression uniquement. Le fullscreen SOWATT est atteint sous TOS Atari; EmuTOS reste sur LOADING. L'ancienne divergence Hatari venait de l'oracle : « keydown 2 » tapait le caractère « 2 » (scancode 3), corrigé le 2026-11-26 ; compare_titles --key 6000:2 donne désormais 0,0 % à la trame 9000. Un snapshot protège le comportement actuel, sans verdict matériel.",
    "rom_note": "TOS Atari privé fourni par utilisateur, jamais versionné. Migration EmuTOS non validée pour cette scène.",
    "media_sha256": "e9d22bc6de3125d96957ac8a87d7a816b26087e76a54c40c016c5869c38c436b"
   },
@@ -1505,7 +1507,7 @@
      3
     ]
    ],
-   "ref_note": "Snapshot NeoST du 2026-11-15, référence de non-régression uniquement. Le fullscreen NEWYEAR2 est atteint sous TOS Atari; EmuTOS reste sur LOADING. Snapshot refait le 2026-11-26 : la ligne 9 démarrait en 508 cycles (60 Hz) entre deux bascules de la ligne 8, alors que la HBL la trouve en 50 Hz (512) ; la démo lit le compteur et change de texture. La comparaison Hatari reste non concluante : avec la touche corrigée le 2026-11-26 (« keydown 3 » tapait le caractère « 3 »), même écran NEWYEAR2, 52 % d'écart dû à la phase de la texture animée. Snapshot sans verdict matériel.",
+   "ref_note": "Snapshot actualisé au bord stabilisé OSSC : 135 pixels en colonnes 408–411. Snapshot NeoST du 2026-11-15, référence de non-régression uniquement. Le fullscreen NEWYEAR2 est atteint sous TOS Atari; EmuTOS reste sur LOADING. Snapshot refait le 2026-11-26 : la ligne 9 démarrait en 508 cycles (60 Hz) entre deux bascules de la ligne 8, alors que la HBL la trouve en 50 Hz (512) ; la démo lit le compteur et change de texture. La comparaison Hatari reste non concluante : avec la touche corrigée le 2026-11-26 (« keydown 3 » tapait le caractère « 3 »), même écran NEWYEAR2, 52 % d'écart dû à la phase de la texture animée. Snapshot sans verdict matériel.",
    "rom_note": "TOS Atari privé fourni par utilisateur, jamais versionné. Migration EmuTOS non validée pour cette scène.",
    "media_sha256": "e9d22bc6de3125d96957ac8a87d7a816b26087e76a54c40c016c5869c38c436b"
   },
@@ -1541,7 +1543,8 @@
    "crop": "buffer_noled",
    "max_diff_px": 0,
    "ref_kind": "hatari",
-   "ref_note": "Oracle Hatari depuis le 2026-11-18 (était un snapshot NeoST du 2026-11-15). L'écart de l'écran en défilement était le retrait gauche STANDARD (glue::LEFT_OFF, shift −4) rendu 4 px trop à gauche : même algèbre qu'A40, exhibée par le menu de Transbeauce 2 (cf. Shifter.cpp, cas −4). Corrigé, compare_titles donne 0,0 % ; la trame Hatari retenue est identique à la capture NeoST. Grade D : d'accord avec Hatari, pas une preuve matérielle. Ancienne note : Snapshot NeoST du 2026-11-15, référence de non-régression uniquement. Disquette AUTO dérivée, exécutable et fichiers de données inchangés. Le BPB de la MSA source annonce zéro secteur réservé; la disquette dérivée utilise un FAT12 standard. La source originale est conservée dans Downloads. Lancement sans cartouche virtuelle; référence reposée sur cette image. Espace à la trame 2020 active le défilement ; capture à 2400 après correction de la GLUE live. Géométrie matérielle non certifiée.",
+   "right_background": [[410, 8, 2, 266]],
+   "ref_note": "Sur les lignes stabilisées du STfm WS3, le bord droit mesuré à l’OSSC finit en colonne 409. Les colonnes 410 et 411 contiennent le fond (520 px changés). Oracle Hatari depuis le 2026-11-18 (était un snapshot NeoST du 2026-11-15). L'écart de l'écran en défilement était le retrait gauche STANDARD (glue::LEFT_OFF, shift −4) rendu 4 px trop à gauche : même algèbre qu'A40, exhibée par le menu de Transbeauce 2 (cf. Shifter.cpp, cas −4). Corrigé, compare_titles donne 0,0 % ; la trame Hatari retenue est identique à la capture NeoST. Grade D : d'accord avec Hatari, pas une preuve matérielle. Ancienne note : Snapshot NeoST du 2026-11-15, référence de non-régression uniquement. Disquette AUTO dérivée, exécutable et fichiers de données inchangés. Le BPB de la MSA source annonce zéro secteur réservé; la disquette dérivée utilise un FAT12 standard. La source originale est conservée dans Downloads. Lancement sans cartouche virtuelle; référence reposée sur cette image. Espace à la trame 2020 active le défilement ; capture à 2400 après correction de la GLUE live. Géométrie matérielle non certifiée.",
    "rom_note": "TOS Atari privé fourni par utilisateur, jamais versionné. Migration EmuTOS non validée pour cette scène.",
    "media_sha256": "66cddb66b17dc8edf9df9217cf5021130020b213e721312f74291594c0786ed4",
    "scancodes_at": [
@@ -1607,7 +1610,7 @@
    "crop": "buffer_noled",
    "max_diff_px": 0,
    "ref_kind": "snapshot",
-   "ref_note": "Snapshot NeoST du 2026-11-15 après correction du réveil STOP lorsque HBL est préarmée. STE détecté par la démo, Espace à 2020, forêt en défilement à 2400. Garde contre le retour de la corruption puis de l’écran noir. Non-régression uniquement ; fidélité matérielle au pixel non certifiée.",
+   "ref_note": "Snapshot actualisé après validation du bord droit stabilisé sur le relevé OSSC STE : les 1 060 pixels changés sont du fond dans les colonnes 408 à 411. Snapshot NeoST du 2026-11-15 après correction du réveil STOP lorsque HBL est préarmée. STE détecté par la démo, Espace à 2020, forêt en défilement à 2400. Garde contre le retour de la corruption puis de l’écran noir. Non-régression uniquement ; fidélité matérielle au pixel non certifiée.",
    "rom_note": "TOS Atari privé fourni par utilisateur, jamais versionné. Migration EmuTOS non validée pour cette scène.",
    "media_sha256": "66cddb66b17dc8edf9df9217cf5021130020b213e721312f74291594c0786ed4",
    "scancodes_at": [
