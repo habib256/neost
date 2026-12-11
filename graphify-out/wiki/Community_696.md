@@ -1,26 +1,26 @@
 # Community 696
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **count** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **App::neBackend()** (4 connections) — `src/gui/App.cpp`
+- **NetBackend** (1 connections)
 
 ## Relationships
 
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_timing_logic.cpp`
+- `src/gui/App.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

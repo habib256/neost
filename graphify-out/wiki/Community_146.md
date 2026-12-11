@@ -1,6 +1,6 @@
 # Community 146
 
-> 44 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -21,25 +21,26 @@
 - **child()** (6 connections) — `tools/libretro_fuzz.py`
 - **case_video_formats()** (6 connections) — `tools/run_libretro.py`
 - **Log** (5 connections) — `tools/libretro_fuzz.py`
+- **.__init__()** (5 connections) — `tools/libretro_frontend.py`
 - **.ram()** (4 connections) — `tools/libretro_frontend.py`
 - **.key()** (3 connections) — `tools/libretro_frontend.py`
 - **.set_option()** (3 connections) — `tools/libretro_frontend.py`
 - **.tap()** (3 connections) — `tools/libretro_frontend.py`
 - **.touch()** (3 connections) — `tools/libretro_frontend.py`
-- **.lit_fraction()** (2 connections) — `tools/libretro_frontend.py`
-- **.write_ppm()** (2 connections) — `tools/libretro_frontend.py`
-- **._audio()** (1 connections) — `tools/libretro_frontend.py`
-- *... and 19 more nodes in this community*
+- **MidiInterface** (2 connections) — `tools/libretro_frontend.py`
+- **classify()** (2 connections) — `tools/libretro_corpus.py`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (11 shared connections)
-- [Community 80](Community_80.md) (7 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
 - [Community 81](Community_81.md) (6 shared connections)
 - [Community 39](Community_39.md) (6 shared connections)
-- [Community 79](Community_79.md) (6 shared connections)
+- [Community 80](Community_80.md) (6 shared connections)
 - [Community 296](Community_296.md) (5 shared connections)
 - [Community 273](Community_273.md) (4 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
 - [Community 565](Community_565.md) (1 shared connections)
 - [Community 34](Community_34.md) (1 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
@@ -54,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 94 (69%)
-- INFERRED: 42 (31%)
+- EXTRACTED: 98 (69%)
+- INFERRED: 45 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

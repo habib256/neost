@@ -1,57 +1,66 @@
 # Community 486
 
-> 18 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **mixEmulatedFrame()** (20 connections) — `src/core/AudioMix.cpp`
 - **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
-- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
-- **.onHbl()** (6 connections) — `src/core/Machine.hpp`
-- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
+- **.setXsintLine()** (7 connections) — `src/io/Mfp.hpp`
+- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
+- **.setMonitorButton()** (6 connections) — `src/io/Mfp.hpp`
+- **.setRs232Ri()** (6 connections) — `src/io/Mfp.hpp`
+- **3. MFP 68901 (mfp.c)** (6 connections) — `docs/HATARI_MAPPING.md`
 - **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **.clearEvents()** (4 connections) — `src/core/DmaSound.hpp`
-- **.clearEvents()** (4 connections) — `src/core/YM2149.hpp`
-- **1. Bus & mémoire (ioMem.c, cpu/memory.c, stMemory.c)** (4 connections) — `docs/HATARI_MAPPING.md`
-- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **P4 — Audio (registre-exactitude et chaîne STE)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.onHbl()** (2 connections) — `src/core/DmaSound.hpp`
-- **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
-- **✗ Candidats réfutés (mémo anti-faux-positifs)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Suites de cet audit** (1 connections) — `docs/HATARI_MAPPING.md`
+- **9. CPU / cycles / ordonnanceur (cycInt.c, cycles.c, clocks_timings.c, hatari-glue.c, newcpu.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
+- **.onPortA()** (5 connections) — `src/io/PortDevices.hpp`
+- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
+- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
+- **.peripheralReset()** (4 connections) — `src/core/Bus.hpp`
+- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
+- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **Mfp** (3 connections)
+- **Mfp** (3 connections)
+- **.resbReset()** (2 connections) — `src/core/DmaSound.hpp`
+- **.resetHw()** (2 connections) — `src/io/Ikbd.hpp`
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 206](Community_206.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 133](Community_133.md) (3 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 232](Community_232.md) (2 shared connections)
-- [Community 408](Community_408.md) (2 shared connections)
+- [Community 6](Community_6.md) (17 shared connections)
+- [Community 467](Community_467.md) (9 shared connections)
+- [Community 58](Community_58.md) (9 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 621](Community_621.md) (3 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/HATARI_MAPPING.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/AudioMix.cpp`
+- `src/core/Bus.hpp`
 - `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/PortDevices.hpp`
+- `src/net/HayesModem.cpp`
+- `tests/mfp_gpip_composite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (48%)
-- INFERRED: 38 (52%)
+- EXTRACTED: 57 (49%)
+- INFERRED: 60 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

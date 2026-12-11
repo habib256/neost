@@ -1,6 +1,6 @@
 # Community 58
 
-> 102 nodes
+> 109 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **.fits()** (13 connections) — `src/io/PortDevices.hpp`
 - **.portsApply()** (12 connections) — `src/core/Machine.hpp`
 - **.plugPort()** (11 connections) — `src/core/Machine.hpp`
+- **Port** (9 connections) — `src/io/PortDevices.hpp`
 - **.id()** (9 connections) — `src/io/PortDevices.hpp`
 - **.label()** (9 connections) — `src/io/PortDevices.hpp`
 - **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
@@ -24,31 +25,31 @@
 - **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
 - **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
 - **Device** (8 connections)
+- **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
 - **.plug()** (7 connections) — `src/io/PortDevices.hpp`
 - **.portFromId()** (7 connections) — `src/io/PortDevices.hpp`
 - **.portId()** (7 connections) — `src/io/PortDevices.hpp`
-- **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
-- **string** (7 connections)
-- *... and 77 more nodes in this community*
+- *... and 84 more nodes in this community*
 
 ## Relationships
 
-- [Community 275](Community_275.md) (14 shared connections)
-- [Community 102](Community_102.md) (14 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
+- [Community 275](Community_275.md) (19 shared connections)
+- [Community 327](Community_327.md) (18 shared connections)
+- [Community 102](Community_102.md) (15 shared connections)
+- [Community 397](Community_397.md) (9 shared connections)
+- [Community 486](Community_486.md) (9 shared connections)
 - [Community 65](Community_65.md) (8 shared connections)
-- [Community 136](Community_136.md) (8 shared connections)
-- [Community 397](Community_397.md) (7 shared connections)
-- [Community 327](Community_327.md) (7 shared connections)
 - [Community 10](Community_10.md) (7 shared connections)
-- [Community 281](Community_281.md) (7 shared connections)
-- [Community 175](Community_175.md) (6 shared connections)
-- [Community 68](Community_68.md) (6 shared connections)
-- [Community 243](Community_243.md) (5 shared connections)
+- [Community 68](Community_68.md) (7 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 292](Community_292.md) (4 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/EXTENSIONS.md`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
 - `src/io/CartridgeKey.hpp`
@@ -56,12 +57,11 @@
 - `src/io/DongleTable.hpp`
 - `src/io/PortDevices.cpp`
 - `src/io/PortDevices.hpp`
-- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 254 (82%)
-- INFERRED: 56 (18%)
+- EXTRACTED: 254 (81%)
+- INFERRED: 60 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,30 @@
 # Community 562
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **midi_irq_timing_logic.cpp** (7 connections) — `tests/midi_irq_timing_logic.cpp`
-- **Checks** (4 connections) — `tests/midi_irq_timing_logic.cpp`
-- **testMidiIrqTiming()** (3 connections) — `tests/midi_irq_timing_logic.cpp`
-- **main()** (2 connections) — `tests/midi_irq_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **count** (1 connections) — `tests/midi_irq_timing_logic.cpp`
-- **failures** (1 connections) — `tests/midi_irq_timing_logic.cpp`
+- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
+- **Command** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Free** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Status** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 539](Community_539.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/midi_irq_timing_logic.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

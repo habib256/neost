@@ -1,6 +1,6 @@
 # Community 12
 
-> 188 nodes
+> 194 nodes
 
 ## Key Concepts
 
@@ -9,58 +9,60 @@
 - **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.nowCyc()** (15 connections) — `src/io/Fdc.hpp`
 - **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
+- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
 - **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
 - **Refermés** (11 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
 - **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
 - **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
-- **.nextSectorIDStx()** (8 connections) — `src/io/Fdc.hpp`
 - **Fdc::falconScsiDma()** (8 connections) — `src/io/Fdc.cpp`
 - **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.bytesPerTrackStx()** (7 connections) — `src/io/Fdc.hpp`
+- **.emitSound()** (7 connections) — `src/io/Fdc.hpp`
 - **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
 - **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
-- **.densityFactor()** (6 connections) — `src/io/Fdc.hpp`
-- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
-- **.onCpuSpeedChange()** (6 connections) — `src/io/Fdc.hpp`
-- **.refreshDriveSide()** (6 connections) — `src/io/Fdc.hpp`
-- **Fdc::cyclesPerRev()** (6 connections) — `src/io/Fdc.cpp`
+- **Fdc::indexCheckUpdate()** (6 connections) — `src/io/Fdc.cpp`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.busToFdcCycles()** (5 connections) — `src/io/Fdc.hpp`
-- **.captureTurn()** (5 connections) — `src/io/Fdc.hpp`
 - **.cyclesPerRev()** (5 connections) — `src/io/Fdc.hpp`
-- *... and 163 more nodes in this community*
+- **.falconScsiDmaReady()** (5 connections) — `src/io/Fdc.hpp`
+- **.indexIncrease()** (5 connections) — `src/io/Fdc.hpp`
+- **.refreshDriveSide()** (5 connections) — `src/io/Fdc.hpp`
+- **Fdc::indexCurrentPosBytes()** (5 connections) — `src/io/Fdc.cpp`
+- **Fdc::indexInit()** (5 connections) — `src/io/Fdc.cpp`
+- *... and 169 more nodes in this community*
 
 ## Relationships
 
-- [Community 9](Community_9.md) (85 shared connections)
-- [Community 52](Community_52.md) (71 shared connections)
-- [Community 621](Community_621.md) (35 shared connections)
-- [Community 264](Community_264.md) (18 shared connections)
-- [Community 103](Community_103.md) (15 shared connections)
-- [Community 467](Community_467.md) (12 shared connections)
-- [Community 189](Community_189.md) (11 shared connections)
-- [Community 67](Community_67.md) (9 shared connections)
-- [Community 19](Community_19.md) (8 shared connections)
-- [Community 20](Community_20.md) (8 shared connections)
-- [Community 504](Community_504.md) (7 shared connections)
-- [Community 96](Community_96.md) (6 shared connections)
+- [Community 9](Community_9.md) (83 shared connections)
+- [Community 52](Community_52.md) (69 shared connections)
+- [Community 621](Community_621.md) (33 shared connections)
+- [Community 264](Community_264.md) (19 shared connections)
+- [Community 19](Community_19.md) (12 shared connections)
+- [Community 673](Community_673.md) (12 shared connections)
+- [Community 548](Community_548.md) (12 shared connections)
+- [Community 103](Community_103.md) (8 shared connections)
+- [Community 245](Community_245.md) (7 shared connections)
+- [Community 359](Community_359.md) (6 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/FX68K_BENCH.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
 - `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/io/Acsi.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 447 (74%)
-- INFERRED: 158 (26%)
+- EXTRACTED: 448 (75%)
+- INFERRED: 151 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

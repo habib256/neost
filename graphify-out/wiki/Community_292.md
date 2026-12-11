@@ -1,6 +1,6 @@
 # Community 292
 
-> 112 nodes
+> 111 nodes
 
 ## Key Concepts
 
@@ -15,13 +15,13 @@
 - **.serialize()** (14 connections) — `src/core/Bus.hpp`
 - **.arr()** (14 connections) — `src/core/StateArchive.hpp`
 - **.serialize()** (13 connections) — `src/core/DmaSound.hpp`
-- **.serialize()** (12 connections) — `src/core/Cpu68k.hpp`
 - **.readMediaCopy()** (12 connections) — `src/io/Fdc.hpp`
 - **.serialize()** (12 connections) — `src/io/Ikbd.hpp`
+- **.serialize()** (11 connections) — `src/core/Cpu68k.hpp`
 - **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
+- **.serializeState()** (11 connections) — `src/core/Cpu68k.cpp`
 - **.serialize()** (10 connections) — `src/io/CdRom.hpp`
 - **.serialize()** (10 connections) — `src/io/FalconIde.hpp`
-- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
 - **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
 - **.serialize()** (10 connections) — `src/io/Fdc.hpp`
 - **.serialize()** (10 connections) — `src/io/Rtc.hpp`
@@ -29,28 +29,29 @@
 - **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
 - **.writeMedia()** (9 connections) — `src/io/Fdc.hpp`
 - **.serialize()** (9 connections) — `src/io/Isp1160.hpp`
-- *... and 87 more nodes in this community*
+- *... and 86 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (34 shared connections)
-- [Community 467](Community_467.md) (32 shared connections)
-- [Community 102](Community_102.md) (15 shared connections)
+- [Community 10](Community_10.md) (33 shared connections)
+- [Community 467](Community_467.md) (19 shared connections)
+- [Community 102](Community_102.md) (18 shared connections)
 - [Community 9](Community_9.md) (13 shared connections)
-- [Community 548](Community_548.md) (13 shared connections)
-- [Community 103](Community_103.md) (12 shared connections)
+- [Community 275](Community_275.md) (12 shared connections)
 - [Community 163](Community_163.md) (11 shared connections)
-- [Community 230](Community_230.md) (11 shared connections)
-- [Community 327](Community_327.md) (9 shared connections)
+- [Community 230](Community_230.md) (10 shared connections)
+- [Community 103](Community_103.md) (9 shared connections)
 - [Community 155](Community_155.md) (9 shared connections)
-- [Community 53](Community_53.md) (8 shared connections)
-- [Community 4](Community_4.md) (8 shared connections)
+- [Community 548](Community_548.md) (9 shared connections)
+- [Community 4](Community_4.md) (9 shared connections)
+- [Community 53](Community_53.md) (7 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/Crossbar.hpp`
 - `src/core/DmaSound.hpp`
@@ -61,7 +62,6 @@
 - `src/core/YM2149.hpp`
 - `src/io/Acsi.hpp`
 - `src/io/CartridgeKey.hpp`
-- `src/io/CdImage.hpp`
 - `src/io/CdRom.hpp`
 - `src/io/FalconIde.hpp`
 - `src/io/FalconNvram.hpp`
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 227 (42%)
-- INFERRED: 310 (58%)
+- EXTRACTED: 235 (44%)
+- INFERRED: 301 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

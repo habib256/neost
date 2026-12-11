@@ -1,32 +1,41 @@
 # Community 462
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **cd** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mountedPath** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **noFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **path** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **readOnly** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **unpacked** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
+- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
+- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
+- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
+- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
+- **UInt32** (4 connections)
+- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
+- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
+- **arm_acle** (2 connections)
+- **Z7_CRC_UPDATE_FUNC** (1 connections)
+- **7zcrcemu** (1 connections)
+- **intrin** (1 connections)
 
 ## Relationships
 
-- [Community 673](Community_673.md) (7 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
+- [Community 263](Community_263.md) (3 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 409](Community_409.md) (2 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 229](Community_229.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `extern/lzma/7zCrc.c`
+- `extern/lzma/7zCrc.h`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

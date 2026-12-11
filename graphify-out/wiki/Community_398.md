@@ -1,41 +1,38 @@
 # Community 398
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
-- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **OptionGetter** (1 connections)
-- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.cr()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **.count()** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **pair** (1 connections)
+- **vector** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **got** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_sci_framing_logic.cpp`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 368](Community_368.md) (2 shared connections)
-- [Community 329](Community_329.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 638](Community_638.md) (1 shared connections)
+- [Community 621](Community_621.md) (3 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
+- `tests/ikbd_sci_framing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

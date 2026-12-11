@@ -1,25 +1,28 @@
 # Community 667
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **case_floppy_writes_toggle()** (7 connections) — `tools/run_libretro.py`
+- **_flopwr_twice_prg()** (3 connections) — `tools/run_libretro.py`
+- **until()** (1 connections) — `tools/run_libretro.py`
+- **Flopwr de `first` (piste 79, face 1, secteur 9) du lecteur `dev`, « ONE! » à…** (1 connections) — `tools/run_libretro.py`
+- **Écritures jetées puis gardées en cours de partie, en A puis en B : la copie…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 646](Community_646.md) (3 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_written_track_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

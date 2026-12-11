@@ -1,33 +1,30 @@
 # Community 628
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
-- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
-- **IKBD — cadence commune et monitoring (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
-- **IKBD — PAUSE et octet SCI engagé (actualisé le 2026-10-18)** (1 connections) — `docs/HATARI_MAPPING.md`
+- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
+- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
+- **shift()** (1 connections) — `tools/run_libretro.py`
+- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
+- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 486](Community_486.md) (1 shared connections)
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 273](Community_273.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `src/io/GemdosHd.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (60%)
-- INFERRED: 4 (40%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

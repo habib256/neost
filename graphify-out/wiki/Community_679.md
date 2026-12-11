@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
-- **early_frame()** (1 connections) — `tools/run_libretro.py`
-- **left_down()** (1 connections) — `tools/run_libretro.py`
-- **La souris relative reste disponible avant GEM et reprend le bouton au…** (1 connections) — `tools/run_libretro.py`
+- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/acsi_capacity_limit_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

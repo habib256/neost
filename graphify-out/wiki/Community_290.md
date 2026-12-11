@@ -1,45 +1,43 @@
 # Community 290
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
-- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
-- **barrel** (1 connections) — `src/gui/CrtParams.h`
-- **brightness** (1 connections) — `src/gui/CrtParams.h`
-- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
-- **contrast** (1 connections) — `src/gui/CrtParams.h`
-- **hue** (1 connections) — `src/gui/CrtParams.h`
-- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
-- **persistence** (1 connections) — `src/gui/CrtParams.h`
-- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
-- **saturation** (1 connections) — `src/gui/CrtParams.h`
-- **scanlines** (1 connections) — `src/gui/CrtParams.h`
-- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
-- **sharpness** (1 connections) — `src/gui/CrtParams.h`
+- **Sector** (21 connections) — `src/io/StxImage.hpp`
+- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
+- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
+- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
+- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **pData** (1 connections) — `src/io/StxImage.hpp`
+- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
+- **pTiming** (1 connections) — `src/io/StxImage.hpp`
+- **readTime** (1 connections) — `src/io/StxImage.hpp`
+- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
+- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
+- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 580](Community_580.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

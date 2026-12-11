@@ -1,26 +1,29 @@
 # Community 580
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **After** (9 connections) — `src/io/Fpu.hpp`
+- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
+- **GenOp** (1 connections) — `src/io/Fpu.hpp`
+- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
+- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
+- **None** (1 connections) — `src/io/Fpu.hpp`
+- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 143](Community_143.md) (2 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtParams.h`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

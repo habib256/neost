@@ -1,43 +1,40 @@
 # Community 394
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
-- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
-- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
-- **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
-- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **App** (3 connections)
-- **GlScreen** (3 connections)
-- **GLuint** (1 connections)
+- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
+- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
+- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **lines** (1 connections) — `src/core/HeatMapView.hpp`
+- **planes** (1 connections) — `src/core/HeatMapView.hpp`
+- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
+- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **block** (1 connections) — `src/core/HeatMapView.hpp`
+- **line** (1 connections) — `src/core/HeatMapView.hpp`
+- **plane** (1 connections) — `src/core/HeatMapView.hpp`
+- **shown** (1 connections) — `src/core/HeatMapView.hpp`
+- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (5 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 177](Community_177.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 496](Community_496.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
-- [Community 556](Community_556.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 350](Community_350.md) (4 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/StScreenView.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (56%)
-- INFERRED: 16 (44%)
+- EXTRACTED: 22 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,37 @@
 # Community 419
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
-- **crc32()** (7 connections) — `src/util/Crc32.cpp`
-- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
-- **size_t** (5 connections)
-- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
-- **tables()** (4 connections) — `src/util/Crc32.cpp`
-- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
-- **Tables** (3 connections) — `src/util/Crc32.cpp`
-- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
-- **multModP()** (3 connections) — `src/util/Crc32.cpp`
-- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
-- **t** (1 connections) — `src/util/Crc32.cpp`
+- **DemozooCases** (15 connections) — `tools/check_demozoo.py`
+- **.export()** (10 connections) — `tools/check_demozoo.py`
+- **.convert()** (8 connections) — `tools/check_demozoo.py`
+- **.rows()** (6 connections) — `tools/check_demozoo.py`
+- **.test_column_order()** (3 connections) — `tools/check_demozoo.py`
+- **.test_crlf()** (3 connections) — `tools/check_demozoo.py`
+- **.test_failed_write_preserves_catalogue()** (3 connections) — `tools/check_demozoo.py`
+- **.test_missing_associations_table()** (3 connections) — `tools/check_demozoo.py`
+- **.test_no_ste_matches()** (3 connections) — `tools/check_demozoo.py`
+- **.test_output_is_source()** (3 connections) — `tools/check_demozoo.py`
+- **.test_quoted_identifiers()** (3 connections) — `tools/check_demozoo.py`
+- **.test_unknown_type_reference()** (3 connections) — `tools/check_demozoo.py`
+- **.test_unterminated_copy()** (3 connections) — `tools/check_demozoo.py`
+- **.setUp()** (1 connections) — `tools/check_demozoo.py`
 
 ## Relationships
 
-- [Community 229](Community_229.md) (1 shared connections)
-- [Community 409](Community_409.md) (1 shared connections)
-- [Community 590](Community_590.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 401](Community_401.md) (2 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Crc32.cpp`
+- `tools/check_demozoo.py`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

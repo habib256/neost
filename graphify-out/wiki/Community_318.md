@@ -1,34 +1,42 @@
 # Community 318
 
-> 10 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Précision cycle — modèle, acquis, restant (oracle : Hatari)** (7 connections) — `docs/CYCLE_ACCURACY.md`
-- **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
-- **1. Pourquoi — le timing au cycle change le comportement** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.1 Une horloge globale, des compteurs par instruction (`cycles.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.2 Ordonnanceur d'événements datés (`cycInt.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.3 Unité interne CPU↔MFP (anti-arrondi)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.4 Vidéo au cycle (`video.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **2.5 MFP (`mfp.c`) et FDC (`fdc.c`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **5. Décisions rouvertes (2026-11-03)** (1 connections) — `docs/CYCLE_ACCURACY.md`
-- **6. Méthode de validation** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **HdImageCases** (14 connections) — `tools/check_hd_image.py`
+- **.generate()** (10 connections) — `tools/check_hd_image.py`
+- **.fake_tools()** (8 connections) — `tools/check_hd_image.py`
+- **.test_directory_read_error()** (4 connections) — `tools/check_hd_image.py`
+- **.test_donor_as_output()** (4 connections) — `tools/check_hd_image.py`
+- **.test_conflicting_driver_options()** (3 connections) — `tools/check_hd_image.py`
+- **.test_dash_prefixed_source()** (3 connections) — `tools/check_hd_image.py`
+- **.test_directory_symlink()** (3 connections) — `tools/check_hd_image.py`
+- **.test_existing_part_file()** (3 connections) — `tools/check_hd_image.py`
+- **.test_output_inside_source()** (3 connections) — `tools/check_hd_image.py`
+- **deny()** (2 connections) — `tools/check_hd_image.py`
+- **.test_missing_mmd()** (2 connections) — `tools/check_hd_image.py`
+- **.test_multibyte_batch()** (2 connections) — `tools/check_hd_image.py`
+- **.test_uppercase_donor_extension()** (2 connections) — `tools/check_hd_image.py`
+- **sub()** (2 connections) — `tools/dsp_lockstep/patch_hatari.py`
+- **patch_hatari.py** (2 connections) — `tools/dsp_lockstep/patch_hatari.py`
+- **.setUp()** (1 connections) — `tools/check_hd_image.py`
+- **copy_driver()** (1 connections) — `tools/check_hd_image.py`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 543](Community_543.md) (3 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/CYCLE_ACCURACY.md`
+- `tools/check_hd_image.py`
+- `tools/dsp_lockstep/patch_hatari.py`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 34 (92%)
+- INFERRED: 3 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

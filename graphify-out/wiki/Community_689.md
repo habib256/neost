@@ -1,18 +1,19 @@
 # Community 689
 
-> 2 nodes
+> 3 nodes
 
 ## Key Concepts
 
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
 - **.flush()** (4 connections) — `src/net/MidiRing.hpp`
 - **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
 
 ## Relationships
 
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 70](Community_70.md) (3 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
 
 ## Source Files
 
@@ -21,8 +22,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 4 (67%)
-- INFERRED: 2 (33%)
+- EXTRACTED: 6 (55%)
+- INFERRED: 5 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

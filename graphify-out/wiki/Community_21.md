@@ -1,14 +1,10 @@
 # Community 21
 
-> 120 nodes
+> 109 nodes
 
 ## Key Concepts
 
 - **Config** (129 connections) — `src/gui/AppConfig.hpp`
-- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
-- **string** (4 connections)
-- **vector** (2 connections)
 - **array** (1 connections)
 - **time_t** (1 connections)
 - **acsi** (1 connections) — `src/gui/AppConfig.hpp`
@@ -29,20 +25,23 @@
 - **driveSound** (1 connections) — `src/gui/AppConfig.hpp`
 - **ethernec** (1 connections) — `src/gui/AppConfig.hpp`
 - **falconCpu** (1 connections) — `src/gui/AppConfig.hpp`
-- *... and 95 more nodes in this community*
+- **falconCpuMhz** (1 connections) — `src/gui/AppConfig.hpp`
+- **falconMonitor** (1 connections) — `src/gui/AppConfig.hpp`
+- **falconNvram** (1 connections) — `src/gui/AppConfig.hpp`
+- **falconOutput** (1 connections) — `src/gui/AppConfig.hpp`
+- *... and 84 more nodes in this community*
 
 ## Relationships
 
-- [Community 373](Community_373.md) (8 shared connections)
-- [Community 11](Community_11.md) (3 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 478](Community_478.md) (2 shared connections)
+- [Community 373](Community_373.md) (9 shared connections)
+- [Community 478](Community_478.md) (4 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 290](Community_290.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
+- [Community 11](Community_11.md) (1 shared connections)
 - [Community 58](Community_58.md) (1 shared connections)
 - [Community 136](Community_136.md) (1 shared connections)
 - [Community 397](Community_397.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 141 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 127 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

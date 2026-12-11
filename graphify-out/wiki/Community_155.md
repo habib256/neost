@@ -1,6 +1,6 @@
 # Community 155
 
-> 45 nodes
+> 48 nodes
 
 ## Key Concepts
 
@@ -23,27 +23,27 @@
 - **.pictureWidth()** (11 connections) — `src/core/Videl.hpp`
 - **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
 - **testVidel()** (11 connections) — `tests/videl_logic.cpp`
+- **.read8()** (10 connections) — `src/core/Videl.hpp`
 - **.serialize()** (10 connections) — `src/core/Videl.hpp`
 - **.frameTiming()** (10 connections) — `src/core/Videl.hpp`
 - **check()** (10 connections) — `tests/videl_logic.cpp`
 - **checkMode()** (10 connections) — `tests/videl_logic.cpp`
 - **w16()** (10 connections) — `tests/videl_logic.cpp`
-- **w8()** (9 connections) — `tests/videl_logic.cpp`
-- *... and 20 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (27 shared connections)
-- [Community 183](Community_183.md) (23 shared connections)
+- [Community 162](Community_162.md) (29 shared connections)
+- [Community 183](Community_183.md) (22 shared connections)
 - [Community 292](Community_292.md) (9 shared connections)
-- [Community 5](Community_5.md) (7 shared connections)
-- [Community 51](Community_51.md) (6 shared connections)
-- [Community 467](Community_467.md) (6 shared connections)
-- [Community 169](Community_169.md) (3 shared connections)
+- [Community 5](Community_5.md) (8 shared connections)
+- [Community 102](Community_102.md) (8 shared connections)
+- [Community 167](Community_167.md) (6 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
 - [Community 316](Community_316.md) (3 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
 - [Community 597](Community_597.md) (3 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
 - [Community 270](Community_270.md) (2 shared connections)
 
 ## Source Files
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 141 (51%)
-- INFERRED: 134 (49%)
+- EXTRACTED: 149 (51%)
+- INFERRED: 141 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

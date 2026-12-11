@@ -1,56 +1,64 @@
 # Community 100
 
-> 29 nodes
+> 58 nodes
 
 ## Key Concepts
 
 - **MachinePreset** (28 connections) — `src/core/MachinePresets.hpp`
+- **TosInfo** (17 connections) — `src/core/TosChoice.hpp`
 - **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **tosRunsMachine()** (9 connections) — `src/core/TosChoice.cpp`
+- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
 - **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
 - **matchMachinePreset()** (7 connections) — `src/core/MachinePresets.cpp`
+- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
+- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **scanRoms()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **string** (7 connections)
 - **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **pickRomForPreset()** (5 connections) — `src/gui/ConfigWindow.cpp`
+- **system_error** (5 connections)
 - **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
 - **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
 - **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **falconRezLabel()** (3 connections) — `src/gui/ConfigWindow.cpp`
 - **size_t** (3 connections)
-- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
-- **string** (1 connections)
-- **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconBootMode** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconCpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **falconMhz** (1 connections) — `src/core/MachinePresets.hpp`
-- **fastRamMiB** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpu** (1 connections) — `src/core/MachinePresets.hpp`
-- **fpuModel** (1 connections) — `src/core/MachinePresets.hpp`
-- **id** (1 connections) — `src/core/MachinePresets.hpp`
-- **label** (1 connections) — `src/core/MachinePresets.hpp`
-- **machine** (1 connections) — `src/core/MachinePresets.hpp`
-- **mem** (1 connections) — `src/core/MachinePresets.hpp`
-- **monitor** (1 connections) — `src/core/MachinePresets.hpp`
-- **note** (1 connections) — `src/core/MachinePresets.hpp`
-- **Color** (1 connections) — `src/core/MachinePresets.hpp`
-- *... and 4 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 111](Community_111.md) (6 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 673](Community_673.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 150](Community_150.md) (1 shared connections)
+- [Community 327](Community_327.md) (21 shared connections)
+- [Community 397](Community_397.md) (13 shared connections)
+- [Community 673](Community_673.md) (3 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `src/core/MachinePresets.cpp`
 - `src/core/MachinePresets.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/gui/ConfigWindow.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 119 (88%)
+- INFERRED: 17 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

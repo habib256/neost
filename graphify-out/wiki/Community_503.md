@@ -1,37 +1,41 @@
 # Community 503
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **undocumented()** (9 connections) — `tools/check_release.py`
-- **check_release.py** (7 connections) — `tools/check_release.py`
-- **HoleCases** (6 connections) — `tools/check_release_cases.py`
-- **main()** (4 connections) — `tools/check_release.py`
-- **check_release_cases.py** (4 connections) — `tools/check_release_cases.py`
-- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
-- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
-- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
-- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
-- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
-- **parts()** (2 connections) — `tools/check_release.py`
-- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
-- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
+- **main()** (8 connections) — `tests/nat_backend_test.cpp`
+- **.open()** (7 connections) — `src/net/NatBackend.hpp`
+- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
+- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
+- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
+- **.send()** (3 connections) — `src/net/NatBackend.hpp`
+- **check()** (2 connections) — `tests/nat_backend_test.cpp`
+- **vector** (1 connections)
+- **Options** (1 connections)
+- **natpacket** (1 connections)
+- **socketcompat** (1 connections)
 
 ## Relationships
 
-- [Community 565](Community_565.md) (3 shared connections)
-- [Community 353](Community_353.md) (3 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 275](Community_275.md) (4 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 588](Community_588.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_release.py`
-- `tools/check_release_cases.py`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
+- `tests/nat_backend_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

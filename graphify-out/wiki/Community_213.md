@@ -1,44 +1,50 @@
 # Community 213
 
-> 18 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
-- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
-- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
-- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
-- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.close()** (3 connections) — `src/core/Tracer.hpp`
+- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
+- **.close()** (2 connections) — `src/core/Tracer.hpp`
+- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
+- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
+- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
+- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
+- **string** (1 connections)
+- **FILE** (1 connections)
+- **count_** (1 connections) — `src/core/Tracer.hpp`
+- **cpu_** (1 connections) — `src/core/Tracer.hpp`
+- **f_** (1 connections) — `src/core/Tracer.hpp`
+- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
+- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
+- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
+- **ownsFile_** (1 connections) — `src/core/Tracer.hpp`
 
 ## Relationships
 
-- [Community 264](Community_264.md) (4 shared connections)
-- [Community 122](Community_122.md) (3 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 327](Community_327.md) (6 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fuzz_diskimage.cpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 34 (83%)
+- INFERRED: 7 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

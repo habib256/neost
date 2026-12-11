@@ -1,43 +1,37 @@
 # Community 508
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
-- **findAction()** (9 connections) — `src/libretro/InputMap.cpp`
-- **ActionDef** (8 connections) — `src/libretro/InputMap.cpp`
-- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
-- **actionLabel()** (5 connections) — `src/libretro/InputMap.cpp`
-- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
-- **actionValue()** (3 connections) — `src/libretro/InputMap.cpp`
-- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
-- **act** (1 connections) — `src/libretro/InputMap.cpp`
-- **arg** (1 connections) — `src/libretro/InputMap.cpp`
-- **en** (1 connections) — `src/libretro/InputMap.cpp`
-- **fr** (1 connections) — `src/libretro/InputMap.cpp`
-- **value** (1 connections) — `src/libretro/InputMap.cpp`
-- **act** (1 connections) — `src/libretro/InputMap.hpp`
-- **arg** (1 connections) — `src/libretro/InputMap.hpp`
+- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
+- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
 
 ## Relationships
 
-- [Community 294](Community_294.md) (12 shared connections)
-- [Community 425](Community_425.md) (5 shared connections)
-- [Community 529](Community_529.md) (3 shared connections)
-- [Community 616](Community_616.md) (1 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 113](Community_113.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
-- `src/libretro/InputMap.hpp`
+- `tests/stx_deleted_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

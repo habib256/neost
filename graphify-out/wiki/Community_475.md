@@ -4,35 +4,37 @@
 
 ## Key Concepts
 
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
-- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
-- **run_server()** (4 connections) — `tools/run_server_equiv.py`
-- **check()** (2 connections) — `tools/run_server_equiv.py`
-- **md5()** (2 connections) — `tools/run_server_equiv.py`
-- **Exception** (1 connections)
-- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
-- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
-- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
+- **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
+- **impl_** (4 connections) — `src/net/NatBackend.hpp`
+- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
+- **natallowlist** (2 connections)
+- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
+- **trace** (1 connections) — `src/net/NatBackend.cpp`
+- **builtinnatbackend** (1 connections)
 
 ## Relationships
 
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 503](Community_503.md) (4 shared connections)
+- [Community 400](Community_400.md) (3 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_server_equiv.py`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
+- EXTRACTED: 32 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

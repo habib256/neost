@@ -1,6 +1,6 @@
 # Community 129
 
-> 72 nodes
+> 73 nodes
 
 ## Key Concepts
 
@@ -14,8 +14,10 @@
 - **.readRaw()** (7 connections) — `src/io/CdImage.hpp`
 - **File** (6 connections) — `src/io/CdImage.hpp`
 - **Session** (6 connections) — `src/io/CdImage.hpp`
+- **.buildStreamBlock()** (6 connections) — `src/io/CdRom.hpp`
 - **string** (6 connections)
 - **Mode** (5 connections) — `src/io/CdImage.hpp`
+- **.readUser()** (5 connections) — `src/io/CdImage.hpp`
 - **.path()** (5 connections) — `src/io/CdImage.hpp`
 - **.sessions()** (5 connections) — `src/io/CdImage.hpp`
 - **.path()** (5 connections) — `src/io/CdRom.hpp`
@@ -27,24 +29,20 @@
 - **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
 - **parseNum()** (4 connections) — `src/io/CdImage.cpp`
 - **words()** (4 connections) — `src/io/CdImage.cpp`
-- **vector** (4 connections)
-- **.catalog()** (3 connections) — `src/io/CdImage.hpp`
-- *... and 47 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (35 shared connections)
-- [Community 548](Community_548.md) (4 shared connections)
-- [Community 590](Community_590.md) (3 shared connections)
+- [Community 53](Community_53.md) (38 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
 - [Community 354](Community_354.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
-- [Community 8](Community_8.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 138 (82%)
-- INFERRED: 31 (18%)
+- EXTRACTED: 139 (80%)
+- INFERRED: 34 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

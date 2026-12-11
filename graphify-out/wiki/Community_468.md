@@ -1,6 +1,6 @@
 # Community 468
 
-> 21 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **Presence** (5 connections) — `src/core/HeatSession.hpp`
 - **.detach()** (4 connections) — `src/core/HeatSession.hpp`
 - **.release()** (4 connections) — `src/core/HeatSession.hpp`
-- **.setScheduler()** (3 connections) — `src/core/HeatMap.hpp`
 - **.attached()** (2 connections) — `src/core/HeatSession.hpp`
 - **.attaches()** (2 connections) — `src/core/HeatSession.hpp`
 - **.~Session()** (2 connections) — `src/core/HeatSession.hpp`
@@ -29,22 +28,20 @@
 ## Relationships
 
 - [Community 141](Community_141.md) (9 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 27](Community_27.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
 - `src/core/HeatSession.hpp`
 - `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (70%)
-- INFERRED: 13 (30%)
+- EXTRACTED: 28 (68%)
+- INFERRED: 13 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

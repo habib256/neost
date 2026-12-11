@@ -67,11 +67,11 @@
 - .serializeState() `INFERRED`
 - testTosImageLoad() `INFERRED`
 - TtRtc `EXTRACTED`
-- .reset() `INFERRED`
 - .hardReset() `INFERRED`
 - Fpu `EXTRACTED`
 - StePads `EXTRACTED`
 - .reconfigure() `INFERRED`
+- .reset() `INFERRED`
 - FalconNvram `EXTRACTED`
 - TtScsi `EXTRACTED`
 - testMmuMapping() `INFERRED`

@@ -33,10 +33,10 @@
 - [Community 93](Community_93.md) (2 shared connections)
 - [Community 220](Community_220.md) (2 shared connections)
 - [Community 538](Community_538.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
 - [Community 263](Community_263.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
+- [Community 59](Community_59.md) (1 shared connections)
 - [Community 185](Community_185.md) (1 shared connections)
 
 ## Source Files

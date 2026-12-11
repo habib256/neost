@@ -1,51 +1,53 @@
 # Community 176
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **DriveSound** (23 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
+- **.init()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
+- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
+- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
+- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **miniaudio** (2 connections)
+- **.motorStop()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
+- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
+- **string** (1 connections)
+- **string** (1 connections)
+- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
+- **motorPlaying_** (1 connections) — `src/audio/DriveSound.hpp`
+- **seekPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **startupPath_** (1 connections) — `src/audio/DriveSound.hpp`
+- **tick_** (1 connections) — `src/audio/DriveSound.hpp`
 
 ## Relationships
 
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 467](Community_467.md) (5 shared connections)
-- [Community 135](Community_135.md) (3 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 327](Community_327.md) (5 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 203](Community_203.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 39 (85%)
+- INFERRED: 7 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

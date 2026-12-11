@@ -58,9 +58,9 @@
 
 ### references
 - testTosImageLoad() `INFERRED`
-- .reset() `INFERRED`
 - .hardReset() `INFERRED`
 - .reconfigure() `INFERRED`
+- .reset() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
 - testMfpGpipLines() `INFERRED`
 - testMfpAsyncBreak() `INFERRED`

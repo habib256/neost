@@ -1,11 +1,12 @@
 # Community 364
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
 - **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
 - **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
 - **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
 - **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
@@ -19,10 +20,10 @@
 
 ## Relationships
 
-- [Community 24](Community_24.md) (5 shared connections)
 - [Community 245](Community_245.md) (3 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
 
 ## Source Files
 
@@ -30,8 +31,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

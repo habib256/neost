@@ -1,11 +1,11 @@
 # Community 542
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
 - **9. BadMooD 2.01 dans Hangar, NeoST face à Hatari (2026-12-10)** (15 connections) — `docs/PERFORMANCE.md`
-- **Performance du cœur NeoST — profil, optimisations, recette de build** (11 connections) — `docs/PERFORMANCE.md`
+- **Performance du cœur NeoST — profil, optimisations, recette de build** (12 connections) — `docs/PERFORMANCE.md`
 - **3. Les optimisations, et ce qu'elles paient** (6 connections) — `docs/PERFORMANCE.md`
 - **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
 - **5. La recette de build : PGO + LTO** (2 connections) — `docs/PERFORMANCE.md`
@@ -17,6 +17,7 @@
 - **BadMooD 2.01 sur DFB1 à 50 MHz** (1 connections) — `docs/PERFORMANCE.md`
 - **Cadence produite par le Falcon invité** (1 connections) — `docs/PERFORMANCE.md`
 - **Contre-épreuve sans MMU dans les deux émulateurs (2026-12-10)** (1 connections) — `docs/PERFORMANCE.md`
+- **CoreMark du TT030 en ST-RAM** (1 connections) — `docs/PERFORMANCE.md`
 - **Correction de la lecture DSP → ST-RAM sur Falcon030 à 16 MHz** (1 connections) — `docs/PERFORMANCE.md`
 - **Correction des écritures vers le DSP du Falcon de série** (1 connections) — `docs/PERFORMANCE.md`
 - **Coût d’une écriture DSP selon la source du mot** (1 connections) — `docs/PERFORMANCE.md`
@@ -28,7 +29,7 @@
 - **Port DSP depuis registre selon la largeur du MOVE** (1 connections) — `docs/PERFORMANCE.md`
 - **Warum, intervalles entre deux écritures du 68030** (1 connections) — `docs/PERFORMANCE.md`
 - **Warum, mot par mot du 68030 au DSP** (1 connections) — `docs/PERFORMANCE.md`
-- **Écriture ST-RAM → DSP sur Falcon030 à 16 MHz** (1 connections) — `docs/PERFORMANCE.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
@@ -36,7 +37,7 @@
 - [Community 504](Community_504.md) (2 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 - [Community 169](Community_169.md) (1 shared connections)
 
 ## Source Files
@@ -45,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (97%)
+- EXTRACTED: 32 (97%)
 - INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 

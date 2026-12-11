@@ -1,14 +1,13 @@
 # Community 273
 
-> 39 nodes
+> 67 nodes
 
 ## Key Concepts
 
+- **write_prg()** (76 connections) — `tools/run_libretro.py`
 - **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
 - **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
 - **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
-- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
 - **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
 - **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
 - **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
@@ -16,28 +15,35 @@
 - **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
 - **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
 - **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
-- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
 - **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
+- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
 - **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
-- **drvmap()** (4 connections) — `tools/run_libretro.py`
-- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
-- **swap_pairs()** (2 connections) — `tools/run_libretro.py`
-- **copy_of()** (1 connections) — `tools/run_libretro.py`
-- **disk_copy()** (1 connections) — `tools/run_libretro.py`
-- **install()** (1 connections) — `tools/run_libretro.py`
-- **play()** (1 connections) — `tools/run_libretro.py`
-- **disk_copy()** (1 connections) — `tools/run_libretro.py`
-- **Image de disque dur (.hd) : montée en ACSI 0, EmuTOS lit sa partition et lance…** (1 connections) — `tools/run_libretro.py`
-- **Disque dur ACSI : secteur racine Atari (taille du disque à $1C2, table de…** (1 connections) — `tools/run_libretro.py`
-- *... and 14 more nodes in this community*
+- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
+- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
+- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_av_query_after_frequency_change()** (4 connections) — `tools/run_libretro.py`
+- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
+- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
+- **case_fast_floppy_idle()** (4 connections) — `tools/run_libretro.py`
+- **case_midi_in()** (4 connections) — `tools/run_libretro.py`
+- **case_needs_ste()** (4 connections) — `tools/run_libretro.py`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (27 shared connections)
+- [Community 646](Community_646.md) (57 shared connections)
 - [Community 79](Community_79.md) (13 shared connections)
+- [Community 95](Community_95.md) (7 shared connections)
+- [Community 164](Community_164.md) (6 shared connections)
+- [Community 543](Community_543.md) (6 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
 - [Community 146](Community_146.md) (4 shared connections)
-- [Community 95](Community_95.md) (3 shared connections)
-- [Community 153](Community_153.md) (1 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 435](Community_435.md) (2 shared connections)
 - [Community 574](Community_574.md) (1 shared connections)
 
 ## Source Files
@@ -46,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 99 (100%)
+- EXTRACTED: 197 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,44 +1,53 @@
 # Community 293
 
-> 14 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
-- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
-- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
-- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **system_error** (5 connections)
-- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
-- **string** (4 connections)
-- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
-- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
-- **function** (1 connections)
+- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
+- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
+- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
+- **.write()** (6 connections) — `src/io/TtRtc.hpp`
+- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
+- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
+- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
+- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
+- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
+- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
+- **.now()** (3 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::batteryImage()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
+- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
 - **string** (1 connections)
-- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
-- **env** (1 connections) — `src/util/ConfigPath.hpp`
-- **exists** (1 connections) — `src/util/ConfigPath.hpp`
+- **DateTime** (1 connections)
 
 ## Relationships
 
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 75](Community_75.md) (3 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 590](Community_590.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 124](Community_124.md) (23 shared connections)
+- [Community 182](Community_182.md) (5 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 660](Community_660.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ConfigPath.cpp`
-- `src/util/ConfigPath.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 63 (80%)
+- INFERRED: 16 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,78 +1,63 @@
 # Community 590
 
-> 103 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **cstring** (103 connections)
-- **filesystem** (86 connections)
-- **memory** (65 connections)
-- **fstream** (52 connections)
-- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
-- **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
-- **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
-- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
-- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
-- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
-- **fuzz_devices.cpp** (14 connections) — `tests/fuzz_devices.cpp`
+- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
+- **Crc32.hpp** (16 connections) — `src/util/Crc32.hpp`
 - **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
-- **Rewind.hpp** (13 connections) — `src/core/Rewind.hpp`
-- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
-- **unistd** (13 connections)
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
-- **gemdos_dta_reuse_logic.cpp** (12 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **acsi_capacity_limit_logic.cpp** (12 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **acsi_large_bounds_logic.cpp** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **tt_scsi_dmac_logic.cpp** (12 connections) — `tests/tt_scsi_dmac_logic.cpp`
-- **gemdos_names_logic.cpp** (12 connections) — `tests/gemdos_names_logic.cpp`
-- **stat** (12 connections)
-- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- *... and 78 more nodes in this community*
+- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **state_refusal_logic.cpp** (8 connections) — `tests/state_refusal_logic.cpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **Machine** (5 connections)
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 245](Community_245.md) (104 shared connections)
-- [Community 397](Community_397.md) (72 shared connections)
-- [Community 460](Community_460.md) (64 shared connections)
-- [Community 102](Community_102.md) (18 shared connections)
-- [Community 354](Community_354.md) (15 shared connections)
-- [Community 230](Community_230.md) (14 shared connections)
-- [Community 103](Community_103.md) (13 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 281](Community_281.md) (8 shared connections)
-- [Community 467](Community_467.md) (8 shared connections)
-- [Community 150](Community_150.md) (7 shared connections)
-- [Community 177](Community_177.md) (6 shared connections)
+- [Community 397](Community_397.md) (11 shared connections)
+- [Community 460](Community_460.md) (10 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 167](Community_167.md) (4 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 376](Community_376.md) (2 shared connections)
+- [Community 229](Community_229.md) (2 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
+- [Community 673](Community_673.md) (1 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Rewind.hpp`
-- `src/io/Dsp56001Disasm.cpp`
-- `src/io/GemdosContent.cpp`
-- `src/util/ImageKey.hpp`
-- `tests/acsi_capacity_limit_logic.cpp`
-- `tests/acsi_large_bounds_logic.cpp`
-- `tests/acsi_partitions_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/cpu_glue_logic.cpp`
-- `tests/desktop_mouse_logic.cpp`
-- `tests/falcon_ide_logic.cpp`
-- `tests/falcon_scsi_logic.cpp`
-- `tests/fuzz_devices.cpp`
-- `tests/gemdos_directory_entries_logic.cpp`
-- `tests/gemdos_drive_mapping_logic.cpp`
-- `tests/gemdos_dta_reuse_logic.cpp`
-- `tests/gemdos_names_logic.cpp`
-- `tests/gemdos_process_logic.cpp`
-- `tests/gemdos_snapshot_logic.cpp`
+- `src/util/Crc32.hpp`
+- `tests/archive_total_logic.cpp`
 - `tests/hog_rig.hpp`
+- `tests/png_logic.cpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 666 (97%)
-- INFERRED: 24 (3%)
+- EXTRACTED: 101 (86%)
+- INFERRED: 17 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

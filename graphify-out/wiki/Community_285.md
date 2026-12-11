@@ -33,11 +33,11 @@
 
 ## Relationships
 
-- [Community 349](Community_349.md) (13 shared connections)
-- [Community 538](Community_538.md) (8 shared connections)
-- [Community 203](Community_203.md) (3 shared connections)
-- [Community 409](Community_409.md) (3 shared connections)
+- [Community 349](Community_349.md) (15 shared connections)
+- [Community 538](Community_538.md) (9 shared connections)
 - [Community 376](Community_376.md) (2 shared connections)
+- [Community 409](Community_409.md) (2 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
 - [Community 587](Community_587.md) (1 shared connections)
 - [Community 397](Community_397.md) (1 shared connections)
 

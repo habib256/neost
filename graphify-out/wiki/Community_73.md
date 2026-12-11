@@ -1,6 +1,6 @@
 # Community 73
 
-> 50 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -11,9 +11,6 @@
 - **wait_busy()** (15 connections) — `tools/make_blitter_programs.py`
 - **P** (10 connections) — `tools/make_blitter_programs.py`
 - **gen()** (8 connections) — `tools/make_blitter_programs.py`
-- **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
-- **flicker()** (7 connections) — `tools/ppm_flicker.py`
-- **PpmCases** (6 connections) — `tools/check_shell_tools.py`
 - **.w()** (6 connections) — `tools/make_blitter_programs.py`
 - **edit_during_pause()** (5 connections) — `tools/make_blitter_programs.py`
 - **gen()** (5 connections) — `tools/make_blitter_programs.py`
@@ -28,27 +25,28 @@
 - **gen()** (5 connections) — `tools/make_blitter_programs.py`
 - **two_blits()** (5 connections) — `tools/make_blitter_programs.py`
 - **write_hop_byte()** (5 connections) — `tools/make_blitter_programs.py`
-- **ppm()** (4 connections) — `tools/check_shell_tools.py`
-- *... and 25 more nodes in this community*
+- **gap()** (4 connections) — `tools/make_blitter_programs.py`
+- **start_then()** (4 connections) — `tools/make_blitter_programs.py`
+- **pause_at()** (3 connections) — `tools/make_blitter_programs.py`
+- **.mark()** (2 connections) — `tools/make_blitter_programs.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 353](Community_353.md) (7 shared connections)
-- [Community 543](Community_543.md) (3 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
 - [Community 690](Community_690.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 - [Community 3](Community_3.md) (1 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_shell_tools.py`
 - `tools/make_blitter_programs.py`
-- `tools/ppm_flicker.py`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (89%)
-- INFERRED: 15 (11%)
+- EXTRACTED: 90 (86%)
+- INFERRED: 15 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

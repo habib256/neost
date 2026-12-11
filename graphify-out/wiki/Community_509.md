@@ -1,10 +1,11 @@
 # Community 509
 
-> 30 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
+- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
 - **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
 - **string** (10 connections)
 - **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
@@ -28,19 +29,17 @@
 - **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
 - **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
 - **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
-- *... and 5 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (11 shared connections)
-- [Community 397](Community_397.md) (5 shared connections)
+- [Community 327](Community_327.md) (9 shared connections)
+- [Community 102](Community_102.md) (7 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
 - [Community 92](Community_92.md) (2 shared connections)
-- [Community 673](Community_673.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
 - [Community 127](Community_127.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 65](Community_65.md) (1 shared connections)
 - [Community 643](Community_643.md) (1 shared connections)
 
@@ -48,11 +47,12 @@
 
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidRoms.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (81%)
-- INFERRED: 15 (19%)
+- EXTRACTED: 72 (80%)
+- INFERRED: 18 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

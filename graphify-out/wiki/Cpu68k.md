@@ -1,6 +1,6 @@
 # Cpu68k
 
-> God node · 319 connections · `src/core/Cpu68k.hpp`
+> God node · 314 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
@@ -31,8 +31,8 @@
 - .addBusWaitCycles() `EXTRACTED`
 - ArchState `EXTRACTED`
 - ArchState `EXTRACTED`
-- .serialize() `EXTRACTED`
 - .activate() `EXTRACTED`
+- .serialize() `EXTRACTED`
 - .disassemble() `EXTRACTED`
 - .busClockNow() `EXTRACTED`
 - .inRun() `EXTRACTED`
@@ -47,10 +47,10 @@
 ### references
 - .serializeState() `INFERRED`
 - testTosImageLoad() `INFERRED`
-- .reset() `INFERRED`
 - .hardReset() `INFERRED`
 - main() `INFERRED`
 - .reconfigure() `INFERRED`
+- .reset() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
 - .restartLostSession_() `INFERRED`
 - retro_run() `INFERRED`
@@ -65,7 +65,7 @@
 - dspTab() `INFERRED`
 - .retargetTimerB() `INFERRED`
 - checkMissingHardware() `INFERRED`
-- *…and 98 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 93 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

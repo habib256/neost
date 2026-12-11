@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **run_bus030_bench.py** (19 connections) — `tools/run_bus030_bench.py`
+- **run_bus030_bench.py** (20 connections) — `tools/run_bus030_bench.py`
 - **run_heatmap_gestures.py** (15 connections) — `tools/run_heatmap_gestures.py`
 - **checks()** (7 connections) — `tools/run_heatmap_gestures.py`
 - **checks_more()** (7 connections) — `tools/run_heatmap_gestures.py`
@@ -33,11 +33,13 @@
 
 ## Relationships
 
-- [Community 565](Community_565.md) (9 shared connections)
+- [Community 565](Community_565.md) (6 shared connections)
 - [Community 353](Community_353.md) (4 shared connections)
-- [Community 543](Community_543.md) (2 shared connections)
+- [Community 304](Community_304.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
 - [Community 48](Community_48.md) (1 shared connections)
 - [Community 3](Community_3.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (96%)
+- EXTRACTED: 73 (96%)
 - INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 

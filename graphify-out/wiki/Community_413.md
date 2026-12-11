@@ -1,32 +1,39 @@
 # Community 413
 
-> 9 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Dev** (10 connections) — `src/libretro/InputMap.hpp`
-- **Jagpad** (1 connections) — `src/libretro/InputMap.hpp`
-- **Joystick** (1 connections) — `src/libretro/InputMap.hpp`
-- **Keyboard** (1 connections) — `src/libretro/InputMap.hpp`
-- **Mouse** (1 connections) — `src/libretro/InputMap.hpp`
-- **NetMouse** (1 connections) — `src/libretro/InputMap.hpp`
-- **None** (1 connections) — `src/libretro/InputMap.hpp`
-- **Paddles** (1 connections) — `src/libretro/InputMap.hpp`
-- **Parallel** (1 connections) — `src/libretro/InputMap.hpp`
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 212](Community_212.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.hpp`
+- `tests/scc_rx_stop_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 23 (82%)
+- INFERRED: 5 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

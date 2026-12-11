@@ -12,7 +12,7 @@
 
 ## Relationships
 
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 673](Community_673.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files

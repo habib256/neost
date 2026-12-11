@@ -1,49 +1,63 @@
 # Community 26
 
-> 15 nodes
+> 63 nodes
 
 ## Key Concepts
 
-- **.hasNativeFrame()** (18 connections) — `src/core/Shifter.hpp`
-- **stContentRegion()** (18 connections) — `src/core/Framing.cpp`
-- **.pixels()** (12 connections) — `src/core/Shifter.hpp`
-- **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
-- **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
-- **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
-- **.snapLiveTop()** (5 connections) — `src/core/Shifter.hpp`
-- **.activeLeft()** (4 connections) — `src/core/Shifter.hpp`
-- **.palTopBackgroundRows()** (4 connections) — `src/core/Shifter.hpp`
-- **.snapLiveHeight()** (4 connections) — `src/core/Shifter.hpp`
-- **.snapBordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideTrickLines()** (3 connections) — `src/core/Shifter.hpp`
-- **.snapSideBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **.snapVertBordersOpen()** (2 connections) — `src/core/Shifter.hpp`
-- **Shifter** (2 connections)
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_usatan_test.py** (18 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (17 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **build_prg()** (5 connections) — `tools/make_net_test.py`
+- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
+- **build_code()** (4 connections) — `tools/make_net_test.py`
+- **.cmd()** (4 connections) — `tools/check_server_media.py`
+- **build_prg()** (4 connections) — `tools/make_gemdos_irq_test.py`
+- **check_rw_pos()** (4 connections) — `tools/make_gemdos_irq_test.py`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (13 shared connections)
-- [Community 86](Community_86.md) (12 shared connections)
-- [Community 394](Community_394.md) (4 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 169](Community_169.md) (3 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 123](Community_123.md) (1 shared connections)
-- [Community 172](Community_172.md) (1 shared connections)
+- [Community 353](Community_353.md) (20 shared connections)
+- [Community 3](Community_3.md) (15 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 193](Community_193.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 204](Community_204.md) (3 shared connections)
+- [Community 34](Community_34.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Framing.cpp`
-- `src/core/Shifter.hpp`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (49%)
-- INFERRED: 37 (51%)
+- EXTRACTED: 185 (94%)
+- INFERRED: 11 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

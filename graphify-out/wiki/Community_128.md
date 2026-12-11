@@ -1,62 +1,57 @@
 # Community 128
 
-> 34 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **AudioMix.hpp** (17 connections) — `src/core/AudioMix.hpp`
-- **Audio.hpp** (16 connections) — `src/audio/Audio.hpp`
-- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
-- **Audio.hpp** (14 connections) — `src/audio/Audio.hpp`
-- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
-- **AudioMix.hpp** (11 connections) — `src/core/AudioMix.hpp`
-- **atomic** (11 connections)
-- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
-- **SampleRing.hpp** (8 connections) — `src/audio/SampleRing.hpp`
-- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
-- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
-- **string** (4 connections)
-- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
-- **DmaSound** (3 connections) — `src/audio/Audio.hpp`
-- **DriveSound** (3 connections) — `src/audio/Audio.hpp`
-- **YM2149** (3 connections) — `src/audio/Audio.hpp`
-- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
-- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
-- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
-- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
-- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
-- **function** (1 connections)
-- **vector** (1 connections)
-- **size_t** (1 connections)
-- **error_code** (1 connections)
-- *... and 9 more nodes in this community*
+- **run_all.py** (22 connections) — `tools/run_all.py`
+- **main()** (8 connections) — `tools/run_all.py`
+- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
+- **run_tier()** (6 connections) — `tools/run_all.py`
+- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
+- **ReplayTests** (5 connections) — `tools/check_suite_result.py`
+- **run_step()** (5 connections) — `tools/run_all.py`
+- **git_hooks_dir()** (4 connections) — `tools/run_all.py`
+- **.invoke()** (4 connections) — `tools/check_suite_result.py`
+- **gui_available()** (4 connections) — `tools/run_all.py`
+- **report_guards()** (4 connections) — `tools/run_all.py`
+- **parse_counts()** (4 connections) — `tools/suite_result.py`
+- **check_guard_registry()** (3 connections) — `tools/run_all.py`
+- **install_hook()** (3 connections) — `tools/run_all.py`
+- **.test_all_skipped()** (2 connections) — `tools/check_suite_result.py`
+- **.test_failure_with_skip()** (2 connections) — `tools/check_suite_result.py`
+- **.test_partial()** (2 connections) — `tools/check_suite_result.py`
+- **.test_failure_commands_replay_only_the_failed_steps()** (2 connections) — `tools/check_suite_result.py`
+- **.test_gui_image_regenerates_its_input()** (2 connections) — `tools/check_suite_result.py`
+- **fast_tier_proprietary()** (2 connections) — `tools/run_all.py`
+- **Quatre bugs d'outillage que Windows a mis au jour** (2 connections) — `CHANGELOG.md`
+- **run_one()** (1 connections) — `tools/check_suite_result.py`
+- **.test_ids_are_unique_and_safe_to_paste()** (1 connections) — `tools/check_suite_result.py`
+- **Path** (1 connections)
+- **None si le boot GUI peut tourner, sinon la raison du SKIP (recensée).** (1 connections) — `tools/run_all.py`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 94](Community_94.md) (13 shared connections)
-- [Community 460](Community_460.md) (12 shared connections)
-- [Community 397](Community_397.md) (11 shared connections)
-- [Community 245](Community_245.md) (10 shared connections)
-- [Community 65](Community_65.md) (3 shared connections)
-- [Community 486](Community_486.md) (2 shared connections)
-- [Community 590](Community_590.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 353](Community_353.md) (10 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 131](Community_131.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/AudioMix.hpp`
-- `src/util/HostFile.cpp`
+- `CHANGELOG.md`
+- `tools/check_suite_result.py`
+- `tools/run_all.py`
+- `tools/suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 111 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 62 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

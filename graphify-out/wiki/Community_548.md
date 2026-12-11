@@ -1,65 +1,70 @@
 # Community 548
 
-> 125 nodes
+> 115 nodes
 
 ## Key Concepts
 
 - **Ncr5380** (96 connections) — `src/io/Ncr5380.hpp`
 - **Ncr5380.cpp** (28 connections) — `src/io/Ncr5380.cpp`
 - **.transferByte()** (21 connections) — `src/io/Ncr5380.hpp`
-- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
+- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
+- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
 - **.checkState()** (14 connections) — `src/io/Ncr5380.hpp`
 - **.runDma()** (14 connections) — `src/io/TtScsi.hpp`
-- **fuzzCdRom()** (13 connections) — `tests/fuzz_devices.cpp`
+- **testAcsiCapacityLimit()** (13 connections) — `tests/acsi_capacity_limit_logic.cpp`
 - **.changeCdRom()** (12 connections) — `src/io/Ncr5380.hpp`
-- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
+- **testAcsiLargeBounds()** (11 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.selectTarget()** (10 connections) — `src/io/Acsi.hpp`
 - **.dataLength()** (10 connections) — `src/io/CdRom.hpp`
+- **testAcsiTransfer()** (10 connections) — `tests/acsi_transfer_logic.cpp`
 - **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
-- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
+- **.status()** (9 connections) — `src/io/Acsi.hpp`
 - **.mountCdRom()** (8 connections) — `src/io/Ncr5380.hpp`
 - **.writeReg()** (8 connections) — `src/io/Ncr5380.hpp`
 - **.changePhase()** (7 connections) — `src/io/Ncr5380.hpp`
-- **.execute()** (6 connections) — `src/io/CdRom.hpp`
+- **.readBuffer()** (7 connections) — `src/io/Acsi.hpp`
+- **Ncr5380::data()** (7 connections) — `src/io/Ncr5380.cpp`
 - **.mount()** (6 connections) — `src/io/Ncr5380.hpp`
 - **.dataOut()** (6 connections) — `src/io/CdRom.hpp`
-- **.hasImage()** (6 connections) — `src/io/CdRom.hpp`
 - **.isCd()** (6 connections) — `src/io/Ncr5380.hpp`
 - **Ncr5380::unmount()** (6 connections) — `src/io/Ncr5380.cpp`
-- **.dataOutByte()** (5 connections) — `src/io/CdRom.hpp`
-- **.packetChunk()** (5 connections) — `src/io/FalconIde.hpp`
-- **.dmaOut()** (5 connections) — `src/io/Ncr5380.hpp`
-- **.dmaRequest()** (5 connections) — `src/io/Ncr5380.hpp`
-- *... and 100 more nodes in this community*
+- **send()** (6 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- *... and 90 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (30 shared connections)
-- [Community 53](Community_53.md) (23 shared connections)
-- [Community 292](Community_292.md) (13 shared connections)
-- [Community 19](Community_19.md) (10 shared connections)
-- [Community 64](Community_64.md) (10 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 460](Community_460.md) (5 shared connections)
-- [Community 504](Community_504.md) (4 shared connections)
-- [Community 129](Community_129.md) (4 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 301](Community_301.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
+- [Community 103](Community_103.md) (44 shared connections)
+- [Community 53](Community_53.md) (19 shared connections)
+- [Community 19](Community_19.md) (12 shared connections)
+- [Community 12](Community_12.md) (12 shared connections)
+- [Community 460](Community_460.md) (9 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 264](Community_264.md) (9 shared connections)
+- [Community 64](Community_64.md) (8 shared connections)
+- [Community 114](Community_114.md) (7 shared connections)
+- [Community 504](Community_504.md) (6 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
+- [Community 102](Community_102.md) (5 shared connections)
 
 ## Source Files
 
+- `docs/HATARI_AUTOMATION.md`
 - `src/io/Acsi.hpp`
 - `src/io/CdRom.hpp`
 - `src/io/FalconIde.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 - `src/io/Ncr5380.cpp`
 - `src/io/Ncr5380.hpp`
 - `src/io/TtScsi.hpp`
-- `tests/fuzz_devices.cpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 201 (65%)
-- INFERRED: 110 (35%)
+- EXTRACTED: 202 (55%)
+- INFERRED: 162 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---
