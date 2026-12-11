@@ -1,36 +1,45 @@
 # Community 477
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **Frame** (6 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **geo** (1 connections) — `src/core/Shifter.hpp`
-- **mode** (1 connections) — `src/core/Shifter.hpp`
-- **startRes** (1 connections) — `src/core/Shifter.hpp`
-- **sync** (1 connections) — `src/core/Shifter.hpp`
+- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
+- **main()** (15 connections) — `tools/run_falcon_sound.py`
+- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
+- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
+- **wave** (5 connections)
+- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
+- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
+- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
+- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
+- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
+- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
+- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
+- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
+- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 151](Community_151.md) (10 shared connections)
+- [Community 95](Community_95.md) (6 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
+- [Community 34](Community_34.md) (2 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 54 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

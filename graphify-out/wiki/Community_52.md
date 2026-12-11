@@ -1,60 +1,60 @@
 # Community 52
 
-> 57 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
-- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
-- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
-- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
-- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
-- **.nextSectorIDStx()** (8 connections) — `src/io/Fdc.hpp`
-- *... and 32 more nodes in this community*
+- **Rtc** (65 connections) — `src/io/Rtc.hpp`
+- **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
+- **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
+- **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
+- **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
+- **.setHour24()** (6 connections) — `src/io/Rtc.hpp`
+- **.catchUp()** (5 connections) — `src/io/Rtc.hpp`
+- **Rtc::getDateTime()** (5 connections) — `src/io/Rtc.cpp`
+- **.hour24()** (4 connections) — `src/io/Rtc.hpp`
+- **.rebaseClock()** (4 connections) — `src/io/Rtc.hpp`
+- **.setFalconCalendar()** (4 connections) — `src/io/Rtc.hpp`
+- **Rtc::tickOneSecond()** (4 connections) — `src/io/Rtc.cpp`
+- **DateTime** (4 connections)
+- **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
+- **.catchUp()** (3 connections) — `src/io/Rtc.hpp`
+- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::subsecondTicks()** (3 connections) — `src/io/Rtc.cpp`
+- **Rtc::hour24()** (2 connections) — `src/io/Rtc.cpp`
+- **function** (2 connections)
+- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.getDateTime()** (1 connections) — `src/io/Rtc.hpp`
+- **.hour24()** (1 connections) — `src/io/Rtc.hpp`
+- **.initFromHostTime()** (1 connections) — `src/io/Rtc.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (77 shared connections)
-- [Community 9](Community_9.md) (50 shared connections)
-- [Community 264](Community_264.md) (4 shared connections)
-- [Community 435](Community_435.md) (3 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 182](Community_182.md) (23 shared connections)
+- [Community 116](Community_116.md) (8 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 124](Community_124.md) (3 shared connections)
+- [Community 189](Community_189.md) (3 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 686](Community_686.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/io/Rtc.cpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 228 (73%)
-- INFERRED: 85 (27%)
+- EXTRACTED: 84 (74%)
+- INFERRED: 30 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

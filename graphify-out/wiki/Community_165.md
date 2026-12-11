@@ -1,6 +1,6 @@
 # Community 165
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **.load()** (8 connections) — `src/core/Symbols.hpp`
 - **.lookup()** (8 connections) — `src/core/Symbols.hpp`
 - **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
+- **.count()** (6 connections) — `src/core/Symbols.hpp`
 - **string** (6 connections)
 - **Sym** (5 connections) — `src/core/Symbols.hpp`
 - **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
@@ -28,21 +29,21 @@
 - **string** (1 connections)
 - **addressMask_** (1 connections) — `src/core/Symbols.hpp`
 - **byName_** (1 connections) — `src/core/Symbols.hpp`
-- **addr** (1 connections) — `src/core/Symbols.hpp`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (4 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
 - [Community 27](Community_27.md) (4 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 281](Community_281.md) (3 shared connections)
-- [Community 352](Community_352.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
+- [Community 213](Community_213.md) (4 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
+- [Community 212](Community_212.md) (3 shared connections)
+- [Community 628](Community_628.md) (2 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 689](Community_689.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 - [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
@@ -53,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 58 (75%)
-- INFERRED: 19 (25%)
+- EXTRACTED: 58 (71%)
+- INFERRED: 24 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

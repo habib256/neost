@@ -1,32 +1,30 @@
 # Community 708
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
+- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
+- **lines()** (5 connections) — `tools/make_doublerez_test.py`
+- **relative()** (4 connections) — `tools/make_doublerez_test.py`
+- **w()** (4 connections) — `tools/make_doublerez_test.py`
+- **delay()** (3 connections) — `tools/make_doublerez_test.py`
+- **label()** (3 connections) — `tools/make_doublerez_test.py`
+- **Path** (1 connections)
 
 ## Relationships
 
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/machine_fdc_media_vbl_logic.cpp`
+- `tools/make_doublerez_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 14 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

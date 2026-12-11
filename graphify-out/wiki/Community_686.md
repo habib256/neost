@@ -1,25 +1,29 @@
 # Community 686
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **DateTime** (8 connections) — `src/io/Rtc.hpp`
+- **day** (1 connections) — `src/io/Rtc.hpp`
+- **hour** (1 connections) — `src/io/Rtc.hpp`
+- **min** (1 connections) — `src/io/Rtc.hpp`
+- **month** (1 connections) — `src/io/Rtc.hpp`
+- **sec** (1 connections) — `src/io/Rtc.hpp`
+- **wday** (1 connections) — `src/io/Rtc.hpp`
+- **year** (1 connections) — `src/io/Rtc.hpp`
 
 ## Relationships
 
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_large_bounds_logic.cpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

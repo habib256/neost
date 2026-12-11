@@ -1,25 +1,33 @@
 # Community 669
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **case_ctr_floppy()** (5 connections) — `tools/run_libretro.py`
-- **pack()** (1 connections) — `tools/run_libretro.py`
-- **record()** (1 connections) — `tools/run_libretro.py`
-- **La disquette CT Raw passe par le chargement, Disc Control et les états.** (1 connections) — `tools/run_libretro.py`
+- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
+- **function** (1 connections)
+- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
+- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
+- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
+- **output** (1 connections) — `src/core/AudioMix.hpp`
+- **t0** (1 connections) — `src/core/AudioMix.hpp`
+- **t1** (1 connections) — `src/core/AudioMix.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 65](Community_65.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

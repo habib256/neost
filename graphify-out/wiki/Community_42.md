@@ -1,6 +1,6 @@
 # Community 42
 
-> 36 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **report()** (19 connections) — `src/core/DebugReport.cpp`
 - **Out** (18 connections) — `src/core/DebugReport.cpp`
 - **Machine** (17 connections)
-- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
 - **ideView()** (10 connections) — `src/core/DebugReport.cpp`
 - **mmuView()** (10 connections) — `src/core/DebugReport.cpp`
 - **rtcView()** (10 connections) — `src/core/DebugReport.cpp`
@@ -29,33 +28,35 @@
 - **falconModeText()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramChecksumOk()** (3 connections) — `src/core/DebugReport.cpp`
 - **nvramFixChecksum()** (3 connections) — `src/core/DebugReport.cpp`
-- *... and 11 more nodes in this community*
+- **onOff()** (3 connections) — `src/core/DebugReport.cpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 19](Community_19.md) (18 shared connections)
-- [Community 24](Community_24.md) (5 shared connections)
+- [Community 189](Community_189.md) (7 shared connections)
+- [Community 64](Community_64.md) (6 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 136](Community_136.md) (5 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
 - [Community 133](Community_133.md) (4 shared connections)
 - [Community 32](Community_32.md) (4 shared connections)
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 155](Community_155.md) (4 shared connections)
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 213](Community_213.md) (2 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 357](Community_357.md) (4 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 352](Community_352.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/DebugReport.cpp`
 - `src/core/DebugReport.hpp`
+- `src/io/FalconIde.hpp`
 - `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 115 (73%)
-- INFERRED: 42 (27%)
+- EXTRACTED: 117 (77%)
+- INFERRED: 35 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

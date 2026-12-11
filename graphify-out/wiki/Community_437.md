@@ -1,46 +1,49 @@
 # Community 437
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
-- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **Connector** (1 connections)
+- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
+- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
+- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
+- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
+- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_dongles()** (4 connections) — `src/web/main_web.cpp`
+- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
+- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 56](Community_56.md) (5 shared connections)
-- [Community 154](Community_154.md) (4 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 400](Community_400.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 68](Community_68.md) (24 shared connections)
+- [Community 19](Community_19.md) (5 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 241](Community_241.md) (2 shared connections)
+- [Community 694](Community_694.md) (2 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
+- [Community 705](Community_705.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (53%)
-- INFERRED: 15 (47%)
+- EXTRACTED: 46 (75%)
+- INFERRED: 15 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

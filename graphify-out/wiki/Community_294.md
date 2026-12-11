@@ -35,16 +35,16 @@
 
 - [Community 425](Community_425.md) (24 shared connections)
 - [Community 372](Community_372.md) (12 shared connections)
-- [Community 397](Community_397.md) (6 shared connections)
+- [Community 397](Community_397.md) (10 shared connections)
 - [Community 482](Community_482.md) (4 shared connections)
-- [Community 352](Community_352.md) (4 shared connections)
 - [Community 432](Community_432.md) (3 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
 - [Community 329](Community_329.md) (1 shared connections)
 - [Community 281](Community_281.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 

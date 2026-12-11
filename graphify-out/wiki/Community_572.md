@@ -1,28 +1,37 @@
 # Community 572
 
-> 6 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/HeatMap.hpp`
-- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
-- **Disk** (1 connections) — `src/core/HeatMap.hpp`
-- **Host** (1 connections) — `src/core/HeatMap.hpp`
-- **None** (1 connections) — `src/core/HeatMap.hpp`
-- **Sound** (1 connections) — `src/core/HeatMap.hpp`
+- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
+- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 352](Community_352.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `tests/scc_mie_ius_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (83%)
+- INFERRED: 5 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

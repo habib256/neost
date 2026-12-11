@@ -1,30 +1,35 @@
 # Community 537
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Port** (9 connections) — `src/io/PortDevices.hpp`
-- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
-- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
-- **Printer** (1 connections) — `src/io/PortDevices.hpp`
-- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 509](Community_509.md) (7 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

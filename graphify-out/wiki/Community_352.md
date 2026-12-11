@@ -1,78 +1,78 @@
 # Community 352
 
-> 169 nodes
+> 192 nodes
 
 ## Key Concepts
 
 - **cstdio** (289 connections)
 - **vector** (271 connections)
 - **cstring** (103 connections)
-- **Machine.hpp** (98 connections) — `src/core/Machine.hpp`
-- **filesystem** (86 connections)
-- **Pacing.hpp** (75 connections) — `src/core/Pacing.hpp`
-- **memory** (64 connections)
-- **fstream** (52 connections)
+- **cstdlib** (69 connections)
 - **Scc.hpp** (47 connections) — `src/io/Scc.hpp`
-- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
 - **utility** (30 connections)
 - **Ikbd.hpp** (28 connections) — `src/io/Ikbd.hpp`
-- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
-- **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
-- **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
-- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
+- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
 - **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
-- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
 - **MidiAcia.hpp** (17 connections) — `src/io/MidiAcia.hpp`
 - **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
+- **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
 - **initializer_list** (16 connections)
 - **fuzz_devices.cpp** (14 connections) — `tests/fuzz_devices.cpp`
-- **hog_rig.hpp** (14 connections) — `tests/hog_rig.hpp`
-- **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
-- *... and 144 more nodes in this community*
+- **unistd** (13 connections)
+- **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
+- **blitter_bare_bench.cpp** (12 connections) — `tools/blitter_bare_bench.cpp`
+- **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
+- **acsi_capacity_limit_logic.cpp** (12 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **acsi_large_bounds_logic.cpp** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
+- *... and 167 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (221 shared connections)
-- [Community 245](Community_245.md) (181 shared connections)
-- [Community 460](Community_460.md) (104 shared connections)
-- [Community 102](Community_102.md) (74 shared connections)
-- [Community 167](Community_167.md) (31 shared connections)
-- [Community 20](Community_20.md) (28 shared connections)
-- [Community 467](Community_467.md) (26 shared connections)
-- [Community 18](Community_18.md) (26 shared connections)
-- [Community 177](Community_177.md) (16 shared connections)
-- [Community 230](Community_230.md) (15 shared connections)
-- [Community 65](Community_65.md) (15 shared connections)
-- [Community 24](Community_24.md) (14 shared connections)
+- [Community 397](Community_397.md) (240 shared connections)
+- [Community 245](Community_245.md) (176 shared connections)
+- [Community 102](Community_102.md) (86 shared connections)
+- [Community 467](Community_467.md) (23 shared connections)
+- [Community 18](Community_18.md) (19 shared connections)
+- [Community 389](Community_389.md) (18 shared connections)
+- [Community 557](Community_557.md) (14 shared connections)
+- [Community 134](Community_134.md) (13 shared connections)
+- [Community 45](Community_45.md) (12 shared connections)
+- [Community 103](Community_103.md) (12 shared connections)
+- [Community 182](Community_182.md) (12 shared connections)
+- [Community 16](Community_16.md) (10 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
 - `extern/moira/Moira/MoiraDebugger.h`
-- `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
-- `src/core/Rewind.hpp`
-- `src/io/EscpModels.hpp`
-- `src/io/EscpPrinter.hpp`
-- `src/io/GemdosContent.cpp`
+- `src/audio/MidiAlsa.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.hpp`
+- `src/headless/Server.cpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Disasm.cpp`
+- `src/io/FloppyCatalog.hpp`
 - `src/io/Ikbd.hpp`
+- `src/io/Isp1160.cpp`
 - `src/io/MidiAcia.hpp`
 - `src/io/Scc.hpp`
-- `src/util/ImageKey.hpp`
-- `src/util/Log.cpp`
-- `tests/acia_odd_byte_logic.cpp`
-- `tests/acsi_capacity_limit_logic.cpp`
-- `tests/acsi_large_bounds_logic.cpp`
-- `tests/acsi_partitions_logic.cpp`
-- `tests/blitter_reset_instruction_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/cpu_glue_logic.cpp`
+- `src/util/JoyScript.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1734 (99%)
-- INFERRED: 13 (1%)
+- EXTRACTED: 1476 (99%)
+- INFERRED: 10 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

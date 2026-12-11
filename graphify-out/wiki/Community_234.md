@@ -1,56 +1,54 @@
 # Community 234
 
-> 22 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **Fpu** (56 connections) — `src/io/Fpu.hpp`
+- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
+- **.trace()** (2 connections) — `src/io/Fpu.hpp`
+- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
+- **BASE** (1 connections) — `src/io/Fpu.hpp`
+- **buf_** (1 connections) — `src/io/Fpu.hpp`
+- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
+- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
+- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
+- **cmd_** (1 connections) — `src/io/Fpu.hpp`
+- **END** (1 connections) — `src/io/Fpu.hpp`
+- **excVector_** (1 connections) — `src/io/Fpu.hpp`
+- **fp_** (1 connections) — `src/io/Fpu.hpp`
+- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
+- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
+- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
+- **latch_** (1 connections) — `src/io/Fpu.hpp`
+- **pad0_** (1 connections) — `src/io/Fpu.hpp`
+- **pad1_** (1 connections) — `src/io/Fpu.hpp`
+- **pad2_** (1 connections) — `src/io/Fpu.hpp`
+- **pad3_** (1 connections) — `src/io/Fpu.hpp`
+- **present** (1 connections) — `src/io/Fpu.hpp`
+- **response_** (1 connections) — `src/io/Fpu.hpp`
+- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 300](Community_300.md) (15 shared connections)
-- [Community 360](Community_360.md) (11 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 352](Community_352.md) (2 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
+- [Community 143](Community_143.md) (27 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 702](Community_702.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 245](Community_245.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (81%)
-- INFERRED: 21 (19%)
+- EXTRACTED: 54 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

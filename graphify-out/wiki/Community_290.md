@@ -1,10 +1,19 @@
 # Community 290
 
-> 19 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **Sector** (21 connections) — `src/io/StxImage.hpp`
+- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
+- **vector** (6 connections)
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **bytes** (1 connections) — `src/io/StxImage.hpp`
+- **present** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
 - **bitPosition** (1 connections) — `src/io/StxImage.hpp`
 - **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
 - **dataOffset** (1 connections) — `src/io/StxImage.hpp`
@@ -20,15 +29,19 @@
 - **readTime** (1 connections) — `src/io/StxImage.hpp`
 - **saveIndex** (1 connections) — `src/io/StxImage.hpp`
 - **sectorSize** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 152](Community_152.md) (3 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
+- [Community 605](Community_605.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 36 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

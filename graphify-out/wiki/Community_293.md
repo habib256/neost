@@ -1,40 +1,51 @@
 # Community 293
 
-> 13 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
-- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
-- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
-- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
-- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
-- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
-- **.now()** (3 connections) — `src/io/TtRtc.hpp`
-- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
-- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
-- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
-- **DateTime** (1 connections)
+- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
+- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
+- **Blitter** (2 connections)
+- **Bus** (2 connections)
+- **Cpu68k** (2 connections)
+- **Scheduler** (2 connections)
+- **Mfp** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
 
 ## Relationships
 
-- [Community 124](Community_124.md) (12 shared connections)
-- [Community 362](Community_362.md) (10 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 621](Community_621.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.cpp`
-- `src/io/TtRtc.hpp`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (79%)
-- INFERRED: 10 (21%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

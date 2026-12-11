@@ -65,8 +65,8 @@
 ### references
 - loadContent() `INFERRED`
 - VideoGlue `EXTRACTED`
-- .reset() `INFERRED`
 - .hardReset() `INFERRED`
+- .reset() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
 - VideoCounter `EXTRACTED`
 - Machine::onHbl() `INFERRED`

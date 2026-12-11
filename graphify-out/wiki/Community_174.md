@@ -1,15 +1,10 @@
 # Community 174
 
-> 23 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **string** (3 connections)
-- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
 - **deque** (1 connections)
 - **vector** (1 connections)
 - **unordered_set** (1 connections)
@@ -26,13 +21,12 @@
 - **size** (1 connections) — `src/io/GemdosContent.hpp`
 - **sum** (1 connections) — `src/io/GemdosContent.hpp`
 - **used** (1 connections) — `src/io/GemdosContent.hpp`
-- **path_** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 354](Community_354.md) (4 shared connections)
+- [Community 354](Community_354.md) (2 shared connections)
 - [Community 497](Community_497.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 332](Community_332.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

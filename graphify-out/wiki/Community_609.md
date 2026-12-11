@@ -1,26 +1,37 @@
 # Community 609
 
-> 4 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **HeatHostScope** (4 connections) — `src/core/Bus.hpp`
-- **.HeatHostScope()** (2 connections) — `src/core/Bus.hpp`
-- **.~HeatHostScope()** (1 connections) — `src/core/Bus.hpp`
-- **saved** (1 connections) — `src/core/Bus.hpp`
+- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
+- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 245](Community_245.md) (5 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 247](Community_247.md) (3 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 32 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

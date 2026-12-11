@@ -17,8 +17,10 @@
 ## Relationships
 
 - [Community 68](Community_68.md) (10 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 215](Community_215.md) (2 shared connections)
+- [Community 203](Community_203.md) (2 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 705](Community_705.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 43](Community_43.md) (1 shared connections)
 

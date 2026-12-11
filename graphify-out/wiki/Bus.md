@@ -65,13 +65,13 @@
 - main() `EXTRACTED`
 - MachineType `EXTRACTED`
 - .serializeState() `INFERRED`
-- .reset() `INFERRED`
 - testTosImageLoad() `INFERRED`
 - TtRtc `EXTRACTED`
 - .hardReset() `INFERRED`
 - Fpu `EXTRACTED`
 - StePads `EXTRACTED`
 - .reconfigure() `INFERRED`
+- .reset() `INFERRED`
 - FalconNvram `EXTRACTED`
 - TtScsi `EXTRACTED`
 - testMmuMapping() `INFERRED`

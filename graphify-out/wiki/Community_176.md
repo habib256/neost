@@ -1,11 +1,12 @@
 # Community 176
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **DriveSound** (23 connections) — `src/audio/DriveSound.hpp`
 - **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
+- **.setEnabled()** (6 connections) — `src/audio/DriveSound.hpp`
 - **.init()** (5 connections) — `src/audio/DriveSound.hpp`
 - **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
 - **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
@@ -31,14 +32,13 @@
 
 ## Relationships
 
-- [Community 19](Community_19.md) (5 shared connections)
-- [Community 397](Community_397.md) (4 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
+- [Community 189](Community_189.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
 - [Community 118](Community_118.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
 - [Community 352](Community_352.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 39 (85%)
-- INFERRED: 7 (15%)
+- EXTRACTED: 39 (80%)
+- INFERRED: 10 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

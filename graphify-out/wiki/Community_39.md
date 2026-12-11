@@ -1,6 +1,6 @@
 # Community 39
 
-> 118 nodes
+> 116 nodes
 
 ## Key Concepts
 
@@ -29,29 +29,27 @@
 - **run()** (7 connections) — `tools/run_perfbench.py`
 - **platform** (7 connections)
 - **SystemInfo** (6 connections) — `tools/libretro_frontend.py`
-- *... and 93 more nodes in this community*
+- *... and 91 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (57 shared connections)
-- [Community 353](Community_353.md) (14 shared connections)
-- [Community 543](Community_543.md) (11 shared connections)
+- [Community 565](Community_565.md) (33 shared connections)
+- [Community 353](Community_353.md) (21 shared connections)
+- [Community 543](Community_543.md) (15 shared connections)
+- [Community 34](Community_34.md) (14 shared connections)
+- [Community 20](Community_20.md) (13 shared connections)
 - [Community 48](Community_48.md) (7 shared connections)
-- [Community 304](Community_304.md) (7 shared connections)
 - [Community 146](Community_146.md) (6 shared connections)
-- [Community 85](Community_85.md) (4 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
 - [Community 3](Community_3.md) (2 shared connections)
-- [Community 192](Community_192.md) (2 shared connections)
 - [Community 79](Community_79.md) (2 shared connections)
 - [Community 193](Community_193.md) (2 shared connections)
+- [Community 192](Community_192.md) (2 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HW_VALIDATION.md`
 - `tools/bench_badmood.py`
 - `tools/bench_badmood_dfb1.py`
-- `tools/check_perfbench.py`
 - `tools/libretro_bench.py`
 - `tools/libretro_frontend.py`
 - `tools/libretro_game_bench.py`
@@ -60,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 341 (97%)
+- EXTRACTED: 339 (97%)
 - INFERRED: 12 (3%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,32 +1,39 @@
 # Community 561
 
-> 6 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
-- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
-- **Mono** (1 connections) — `src/core/Bus.hpp`
-- **Rgb** (1 connections) — `src/core/Bus.hpp`
-- **Tv** (1 connections) — `src/core/Bus.hpp`
-- **Vga** (1 connections) — `src/core/Bus.hpp`
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 19 (76%)
+- INFERRED: 6 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

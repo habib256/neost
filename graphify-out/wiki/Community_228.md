@@ -1,42 +1,51 @@
 # Community 228
 
-> 17 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix** (22 connections) — `src/audio/DriveSoundMix.hpp`
-- **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **size_t** (2 connections)
-- **vector** (2 connections)
-- **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorRamp_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pcm** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **pos** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **voices_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **Rig** (26 connections) — `tests/fdc_live_media_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_live_media_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_live_media_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_live_media_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_live_media_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_live_media_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **live** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_live_media_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_live_media_logic.cpp`
 
 ## Relationships
 
-- [Community 424](Community_424.md) (6 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 508](Community_508.md) (1 shared connections)
+- [Community 264](Community_264.md) (5 shared connections)
+- [Community 467](Community_467.md) (5 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.hpp`
+- `tests/fdc_live_media_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

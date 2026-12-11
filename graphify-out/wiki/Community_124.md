@@ -1,56 +1,60 @@
 # Community 124
 
-> 29 nodes
+> 64 nodes
 
 ## Key Concepts
 
 - **TtRtc** (63 connections) — `src/io/TtRtc.hpp`
-- **.advanceCalendar()** (1 connections) — `src/io/TtRtc.hpp`
-- **.batteryImage()** (1 connections) — `src/io/TtRtc.hpp`
-- **.batteryImage()** (1 connections) — `src/io/TtRtc.hpp`
-- **.disconnect()** (1 connections) — `src/io/TtRtc.hpp`
-- **.disconnect()** (1 connections) — `src/io/TtRtc.hpp`
-- **.now()** (1 connections) — `src/io/TtRtc.hpp`
-- **.onEvent()** (1 connections) — `src/io/TtRtc.hpp`
-- **.onEvent()** (1 connections) — `src/io/TtRtc.hpp`
-- **.periodicTicks()** (1 connections) — `src/io/TtRtc.hpp`
-- **.powerOn()** (1 connections) — `src/io/TtRtc.hpp`
-- **.powerOn()** (1 connections) — `src/io/TtRtc.hpp`
-- **.read()** (1 connections) — `src/io/TtRtc.hpp`
-- **.read()** (1 connections) — `src/io/TtRtc.hpp`
-- **.updateIrq()** (1 connections) — `src/io/TtRtc.hpp`
-- **array** (1 connections)
-- **Rtc** (1 connections)
-- **alarms_** (1 connections) — `src/io/TtRtc.hpp`
-- **calendar_** (1 connections) — `src/io/TtRtc.hpp`
-- **controlA_** (1 connections) — `src/io/TtRtc.hpp`
-- **controlB_** (1 connections) — `src/io/TtRtc.hpp`
-- **fallBackDone_** (1 connections) — `src/io/TtRtc.hpp`
-- **flags_** (1 connections) — `src/io/TtRtc.hpp`
-- **halfSecondLead_** (1 connections) — `src/io/TtRtc.hpp`
-- **index_** (1 connections) — `src/io/TtRtc.hpp`
-- *... and 4 more nodes in this community*
+- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
+- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
+- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
+- **.write()** (6 connections) — `src/io/TtRtc.hpp`
+- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
+- **charconv** (6 connections)
+- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **.serialize()** (5 connections) — `src/io/TtRtc.hpp`
+- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
+- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
+- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
+- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
+- **.loadBatteryImage()** (3 connections) — `src/io/TtRtc.hpp`
+- **.now()** (3 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::batteryImage()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
+- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
+- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [Community 293](Community_293.md) (12 shared connections)
-- [Community 362](Community_362.md) (12 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 683](Community_683.md) (1 shared connections)
+- [Community 245](Community_245.md) (7 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 182](Community_182.md) (3 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 660](Community_660.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/TtRtc.cpp`
 - `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 119 (85%)
+- INFERRED: 21 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

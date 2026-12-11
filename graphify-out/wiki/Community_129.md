@@ -1,6 +1,6 @@
 # Community 129
 
-> 73 nodes
+> 71 nodes
 
 ## Key Concepts
 
@@ -14,10 +14,8 @@
 - **.readRaw()** (7 connections) — `src/io/CdImage.hpp`
 - **File** (6 connections) — `src/io/CdImage.hpp`
 - **Session** (6 connections) — `src/io/CdImage.hpp`
-- **.buildStreamBlock()** (6 connections) — `src/io/CdRom.hpp`
 - **string** (6 connections)
 - **Mode** (5 connections) — `src/io/CdImage.hpp`
-- **.readUser()** (5 connections) — `src/io/CdImage.hpp`
 - **.path()** (5 connections) — `src/io/CdImage.hpp`
 - **.sessions()** (5 connections) — `src/io/CdImage.hpp`
 - **.path()** (5 connections) — `src/io/CdRom.hpp`
@@ -29,22 +27,22 @@
 - **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
 - **parseNum()** (4 connections) — `src/io/CdImage.cpp`
 - **words()** (4 connections) — `src/io/CdImage.cpp`
-- *... and 48 more nodes in this community*
+- **vector** (4 connections)
+- **.catalog()** (3 connections) — `src/io/CdImage.hpp`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (36 shared connections)
-- [Community 548](Community_548.md) (4 shared connections)
-- [Community 352](Community_352.md) (3 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
+- [Community 53](Community_53.md) (37 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 332](Community_332.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
 - [Community 175](Community_175.md) (1 shared connections)
 - [Community 8](Community_8.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
 - [Community 58](Community_58.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 139 (80%)
-- INFERRED: 34 (20%)
+- EXTRACTED: 137 (82%)
+- INFERRED: 30 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

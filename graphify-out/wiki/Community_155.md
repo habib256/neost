@@ -1,11 +1,10 @@
 # Community 155
 
-> 47 nodes
+> 46 nodes
 
 ## Key Concepts
 
 - **videl_logic.cpp** (30 connections) — `tests/videl_logic.cpp`
-- **.videl()** (25 connections) — `src/core/Bus.hpp`
 - **testVerticalLive()** (23 connections) — `tests/videl_logic.cpp`
 - **testScan()** (21 connections) — `tests/videl_logic.cpp`
 - **testBorders()** (19 connections) — `tests/videl_logic.cpp`
@@ -28,38 +27,37 @@
 - **check()** (10 connections) — `tests/videl_logic.cpp`
 - **checkMode()** (10 connections) — `tests/videl_logic.cpp`
 - **w16()** (10 connections) — `tests/videl_logic.cpp`
-- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 22 more nodes in this community*
+- **w8()** (9 connections) — `tests/videl_logic.cpp`
+- **Shifter::videlFrameShown()** (8 connections) — `src/core/Shifter.cpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (33 shared connections)
+- [Community 162](Community_162.md) (31 shared connections)
 - [Community 183](Community_183.md) (16 shared connections)
-- [Community 292](Community_292.md) (10 shared connections)
 - [Community 5](Community_5.md) (8 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 102](Community_102.md) (6 shared connections)
-- [Community 167](Community_167.md) (5 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
+- [Community 102](Community_102.md) (8 shared connections)
+- [Community 169](Community_169.md) (6 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 357](Community_357.md) (4 shared connections)
 - [Community 316](Community_316.md) (3 shared connections)
 - [Community 371](Community_371.md) (3 shared connections)
 - [Community 597](Community_597.md) (3 shared connections)
+- [Community 352](Community_352.md) (3 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Bus.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
 - `src/core/Videl.hpp`
-- `src/libretro/neost_libretro.cpp`
 - `tests/videl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 150 (50%)
-- INFERRED: 153 (50%)
+- EXTRACTED: 145 (53%)
+- INFERRED: 131 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

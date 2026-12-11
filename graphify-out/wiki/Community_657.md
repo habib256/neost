@@ -1,25 +1,31 @@
 # Community 657
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_response_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **StxStats** (12 connections) — `src/io/IpfImage.hpp`
+- **dataCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
+- **deleted** (1 connections) — `src/io/IpfImage.hpp`
+- **fuzzySectors** (1 connections) — `src/io/IpfImage.hpp`
+- **idCrcErrors** (1 connections) — `src/io/IpfImage.hpp`
+- **noData** (1 connections) — `src/io/IpfImage.hpp`
+- **sectors** (1 connections) — `src/io/IpfImage.hpp`
+- **timedSectors** (1 connections) — `src/io/IpfImage.hpp`
+- **tracks** (1 connections) — `src/io/IpfImage.hpp`
 
 ## Relationships
 
-- [Community 352](Community_352.md) (1 shared connections)
+- [Community 610](Community_610.md) (3 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `src/io/IpfImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

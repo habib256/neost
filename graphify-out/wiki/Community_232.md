@@ -1,6 +1,6 @@
 # Community 232
 
-> 46 nodes
+> 49 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **LIBRETRO.md** (7 connections) — `docs/LIBRETRO.md`
 - **MFP_IACK_MEASUREMENT.md** (7 connections) — `docs/MFP_IACK_MEASUREMENT.md`
 - **HATARI_MEGASTE_AUDIT.md** (6 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- *... and 21 more nodes in this community*
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
 - [Community 369](Community_369.md) (4 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
 - [Community 170](Community_170.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 181](Community_181.md) (1 shared connections)
 - [Community 411](Community_411.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 234 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 237 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

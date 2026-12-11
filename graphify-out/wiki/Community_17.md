@@ -1,12 +1,13 @@
 # Community 17
 
-> 127 nodes
+> 128 nodes
 
 ## Key Concepts
 
 - **GemdosHd** (229 connections) — `src/io/GemdosHd.hpp`
 - **.reg()** (5 connections) — `src/io/GemdosHd.hpp`
 - **function** (5 connections)
+- **.getSR()** (3 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::partitionCount()** (3 connections) — `src/io/GemdosHd.cpp`
 - **.setAutoStartFilter()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setClockProvider()** (3 connections) — `src/io/GemdosHd.hpp`
@@ -28,23 +29,22 @@
 - **.currentBasepage()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.currentDrive()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.driveMask()** (1 connections) — `src/io/GemdosHd.hpp`
-- **.findFreeFileHandle()** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 102 more nodes in this community*
+- *... and 103 more nodes in this community*
 
 ## Relationships
 
-- [Community 185](Community_185.md) (42 shared connections)
-- [Community 487](Community_487.md) (13 shared connections)
-- [Community 111](Community_111.md) (12 shared connections)
-- [Community 319](Community_319.md) (10 shared connections)
+- [Community 487](Community_487.md) (32 shared connections)
+- [Community 185](Community_185.md) (24 shared connections)
+- [Community 319](Community_319.md) (8 shared connections)
 - [Community 160](Community_160.md) (7 shared connections)
+- [Community 111](Community_111.md) (7 shared connections)
 - [Community 230](Community_230.md) (6 shared connections)
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 464](Community_464.md) (2 shared connections)
+- [Community 189](Community_189.md) (5 shared connections)
+- [Community 647](Community_647.md) (5 shared connections)
+- [Community 557](Community_557.md) (4 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
 - [Community 673](Community_673.md) (2 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 231 (95%)
-- INFERRED: 13 (5%)
+- EXTRACTED: 231 (94%)
+- INFERRED: 15 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

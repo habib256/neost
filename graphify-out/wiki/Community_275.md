@@ -1,11 +1,13 @@
 # Community 275
 
-> 36 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **CartridgeKey** (57 connections) — `src/io/CartridgeKey.hpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
 - **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
+- **.serialize()** (8 connections) — `src/io/CartridgeKey.hpp`
 - **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **.setModel()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
@@ -16,46 +18,46 @@
 - **.clock3()** (3 connections) — `src/io/CartridgeKey.hpp`
 - **.rom3Read()** (3 connections) — `src/io/CartridgeKey.hpp`
 - **.setLog()** (3 connections) — `src/io/CartridgeKey.hpp`
+- **.state()** (3 connections) — `src/io/CartridgeKey.hpp`
 - **.ster()** (3 connections) — `src/io/CartridgeKey.hpp`
 - **.wantsUds()** (3 connections) — `src/io/CartridgeKey.hpp`
 - **Dongles, 2e passe : oracle de rejeu, un périphérique par port, port cartouche abstrait (2026-08-23)** (3 connections) — `CHANGELOG.md`
+- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
 - **.outputByte()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **.reset()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **.armed()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **CartridgeKey::outputByte()** (2 connections) — `src/io/CartridgeKey.cpp`
 - **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
-- **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
-- **FILE** (2 connections)
-- **.outputByte()** (1 connections) — `src/io/CartridgeKey.hpp`
-- **.lastByte()** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 11 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (10 shared connections)
 - [Community 58](Community_58.md) (9 shared connections)
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 102](Community_102.md) (7 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
 - [Community 397](Community_397.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
+- [Community 189](Community_189.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 157](Community_157.md) (2 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 461](Community_461.md) (1 shared connections)
-- [Community 464](Community_464.md) (1 shared connections)
-- [Community 485](Community_485.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (69%)
-- INFERRED: 31 (31%)
+- EXTRACTED: 76 (66%)
+- INFERRED: 40 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

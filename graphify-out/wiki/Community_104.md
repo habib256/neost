@@ -32,9 +32,8 @@
 ## Relationships
 
 - [Community 264](Community_264.md) (4 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
+- [Community 574](Community_574.md) (3 shared connections)
 - [Community 467](Community_467.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
 - [Community 621](Community_621.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 

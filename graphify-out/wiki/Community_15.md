@@ -34,22 +34,21 @@
 ## Relationships
 
 - [Community 143](Community_143.md) (5 shared connections)
-- [Community 352](Community_352.md) (3 shared connections)
+- [Community 352](Community_352.md) (4 shared connections)
 - [Community 397](Community_397.md) (2 shared connections)
 - [Community 25](Community_25.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
 - [Community 169](Community_169.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 - [Community 245](Community_245.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
 - `src/io/SoftFloatDecimal.hpp`
 - `src/io/SoftFloatFpsp.hpp`
 - `src/io/SoftFloatX80.hpp`
@@ -58,7 +57,7 @@
 ## Audit Trail
 
 - EXTRACTED: 859 (94%)
-- INFERRED: 55 (6%)
+- INFERRED: 54 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

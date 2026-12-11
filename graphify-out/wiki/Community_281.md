@@ -1,71 +1,66 @@
 # Community 281
 
-> 84 nodes
+> 83 nodes
 
 ## Key Concepts
 
-- **main()** (99 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (35 connections) — `src/core/Rewind.hpp`
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **DriveSoundMix** (22 connections) — `src/audio/DriveSoundMix.hpp`
 - **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
 - **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
 - **.blocker()** (15 connections) — `src/core/Rewind.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
+- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
+- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
 - **Snap** (8 connections) — `src/core/Rewind.hpp`
-- **.count()** (8 connections) — `src/core/Rewind.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
+- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
 - **.active()** (7 connections) — `src/io/GemdosHd.hpp`
-- **.device()** (6 connections) — `src/io/Isp1160.hpp`
+- **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
+- **.load()** (6 connections) — `src/audio/DriveSoundMix.hpp`
 - **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
-- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
-- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
-- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.isStateWithMedia()** (5 connections) — `src/core/Machine.hpp`
 - **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSoundMix.hpp`
 - **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
 - **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
-- **.isOpen()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- *... and 59 more nodes in this community*
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.trim()** (3 connections) — `src/core/Rewind.hpp`
+- **.mix()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.stxWrites()** (3 connections) — `src/io/Fdc.hpp`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (17 shared connections)
-- [Community 19](Community_19.md) (16 shared connections)
-- [Community 397](Community_397.md) (15 shared connections)
-- [Community 136](Community_136.md) (15 shared connections)
-- [Community 58](Community_58.md) (13 shared connections)
-- [Community 327](Community_327.md) (13 shared connections)
-- [Community 352](Community_352.md) (9 shared connections)
-- [Community 40](Community_40.md) (8 shared connections)
-- [Community 9](Community_9.md) (6 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 70](Community_70.md) (6 shared connections)
-- [Community 220](Community_220.md) (5 shared connections)
+- [Community 397](Community_397.md) (18 shared connections)
+- [Community 136](Community_136.md) (12 shared connections)
+- [Community 213](Community_213.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 157](Community_157.md) (5 shared connections)
+- [Community 12](Community_12.md) (5 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 - `src/core/Machine.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
-- `src/core/Tracer.hpp`
-- `src/gui/App.cpp`
-- `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
 - `src/io/GemdosHd.hpp`
-- `src/io/Isp1160.hpp`
-- `src/net/HayesModem.cpp`
 - `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 173 (55%)
-- INFERRED: 144 (45%)
+- EXTRACTED: 134 (67%)
+- INFERRED: 67 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---
