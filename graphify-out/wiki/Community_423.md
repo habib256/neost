@@ -1,54 +1,39 @@
 # Community 423
 
-> 16 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **main()** (8 connections) — `tests/nat_backend_test.cpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
-- **.lastError()** (6 connections) — `src/net/NatBackend.hpp`
-- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
-- **NetBackend** (5 connections) — `src/io/Ne2000.hpp`
-- **.send()** (3 connections) — `src/net/NatBackend.hpp`
-- **string** (3 connections)
-- **.backend()** (2 connections) — `src/io/Ne2000.hpp`
-- **check()** (2 connections) — `tests/nat_backend_test.cpp`
-- **Options** (1 connections)
-- **natpacket** (1 connections)
-- **socketcompat** (1 connections)
+- **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
+- **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
+- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::transmit()** (6 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
+- **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
+- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
+- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
+- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
+- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
+- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
+- **.send()** (2 connections) — `src/net/NetBackend.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (12 shared connections)
-- [Community 275](Community_275.md) (8 shared connections)
-- [Community 89](Community_89.md) (4 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 174](Community_174.md) (3 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 89](Community_89.md) (12 shared connections)
+- [Community 299](Community_299.md) (9 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
-- `src/headless/main_headless.cpp`
+- `src/io/Ne2000.cpp`
 - `src/io/Ne2000.hpp`
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
-- `tests/nat_backend_test.cpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (58%)
-- INFERRED: 25 (42%)
+- EXTRACTED: 29 (74%)
+- INFERRED: 10 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

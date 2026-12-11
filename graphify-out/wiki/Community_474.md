@@ -1,31 +1,36 @@
 # Community 474
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
+- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
 
 ## Relationships
 
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `tests/scc_mie_ius_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (83%)
+- INFERRED: 5 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -16,9 +16,8 @@
 
 - [Community 466](Community_466.md) (6 shared connections)
 - [Community 67](Community_67.md) (6 shared connections)
-- [Community 454](Community_454.md) (2 shared connections)
+- [Community 454](Community_454.md) (3 shared connections)
 - [Community 572](Community_572.md) (1 shared connections)
-- [Community 720](Community_720.md) (1 shared connections)
 
 ## Source Files
 

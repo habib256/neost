@@ -1,6 +1,6 @@
 # Community 204
 
-> 165 nodes
+> 166 nodes
 
 ## Key Concepts
 
@@ -29,26 +29,25 @@
 - **modem_program()** (14 connections) — `tools/run_tt_serial.py`
 - **build_extended()** (14 connections) — `tools/timing_extended.py`
 - **hardware_disk()** (13 connections) — `tools/run_ossc_overscan.py`
-- *... and 140 more nodes in this community*
+- *... and 141 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (37 shared connections)
 - [Community 48](Community_48.md) (21 shared connections)
 - [Community 69](Community_69.md) (20 shared connections)
-- [Community 3](Community_3.md) (17 shared connections)
+- [Community 3](Community_3.md) (19 shared connections)
+- [Community 576](Community_576.md) (16 shared connections)
+- [Community 165](Community_165.md) (16 shared connections)
+- [Community 415](Community_415.md) (13 shared connections)
 - [Community 543](Community_543.md) (12 shared connections)
-- [Community 101](Community_101.md) (12 shared connections)
+- [Community 558](Community_558.md) (8 shared connections)
 - [Community 193](Community_193.md) (7 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
 - [Community 76](Community_76.md) (5 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 49](Community_49.md) (4 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
 - [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/make_timing_probe.py`
 - `tools/make_tt_ram_probe.py`
 - `tools/make_tt_timing_probe.py`
 - `tools/run_cdrom.py`

@@ -4,22 +4,23 @@
 
 ## Key Concepts
 
-- **retro_message_target** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_ALL** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_LOG** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_MESSAGE_TARGET_OSD** (1 connections) — `src/libretro/libretro.h`
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

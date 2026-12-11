@@ -1,64 +1,72 @@
 # Community 272
 
-> 33 nodes
+> 66 nodes
 
 ## Key Concepts
 
 - **main()** (54 connections) — `src/android/main_android.cpp`
-- **switchRom()** (16 connections) — `src/android/main_android.cpp`
-- **2026-12-04 — TT030 et Falcon030 : restes des lots** (16 connections) — `CHANGELOG.md`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **runDueFrames()** (33 connections) — `src/gui/AppLoop.cpp`
+- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
+- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
 - **string** (12 connections)
+- **.frameCycles()** (11 connections) — `src/core/Machine.hpp`
+- **Machine::syncDsp()** (9 connections) — `src/core/Machine.cpp`
 - **prepareData()** (9 connections) — `src/android/main_android.cpp`
 - **applyOutput()** (8 connections) — `src/android/main_android.cpp`
 - **loadDongles()** (8 connections) — `src/android/main_android.cpp`
 - **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
 - **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
 - **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
 - **Machine** (7 connections)
+- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
+- **.device()** (6 connections) — `src/io/Isp1160.hpp`
+- **.falconAudio()** (6 connections) — `src/core/Machine.hpp`
+- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
 - **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
-- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
-- **injectClick()** (5 connections) — `src/android/main_android.cpp`
-- **readAsset()** (5 connections) — `src/android/main_android.cpp`
-- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
-- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
-- **saveHw()** (4 connections) — `src/android/main_android.cpp`
-- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
-- **.ciin()** (3 connections) — `src/core/Cpu68k.cpp`
-- **cancelPendingInput()** (3 connections) — `src/android/main_android.cpp`
-- **fileSize()** (3 connections) — `src/android/main_android.cpp`
-- **importDir()** (3 connections) — `src/android/main_android.cpp`
-- *... and 8 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
+- [Community 136](Community_136.md) (29 shared connections)
 - [Community 65](Community_65.md) (25 shared connections)
-- [Community 58](Community_58.md) (11 shared connections)
-- [Community 136](Community_136.md) (11 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 275](Community_275.md) (6 shared connections)
-- [Community 389](Community_389.md) (6 shared connections)
-- [Community 174](Community_174.md) (5 shared connections)
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
+- [Community 10](Community_10.md) (20 shared connections)
+- [Community 397](Community_397.md) (10 shared connections)
+- [Community 718](Community_718.md) (9 shared connections)
+- [Community 327](Community_327.md) (9 shared connections)
+- [Community 58](Community_58.md) (9 shared connections)
+- [Community 174](Community_174.md) (7 shared connections)
+- [Community 461](Community_461.md) (7 shared connections)
+- [Community 220](Community_220.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/android/main_android.cpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Isp1160.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 99 (56%)
-- INFERRED: 79 (44%)
+- EXTRACTED: 154 (47%)
+- INFERRED: 171 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 124
 
-> 57 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -15,7 +15,6 @@
 - **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
 - **.updating()** (5 connections) — `src/io/TtRtc.hpp`
 - **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::advanceCalendar()** (5 connections) — `src/io/TtRtc.cpp`
 - **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
 - **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
 - **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
@@ -29,22 +28,23 @@
 - **.encode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
 - **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
-- *... and 32 more nodes in this community*
+- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (6 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
 - [Community 32](Community_32.md) (5 shared connections)
-- [Community 52](Community_52.md) (5 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
+- [Community 736](Community_736.md) (3 shared connections)
+- [Community 154](Community_154.md) (3 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
 - [Community 475](Community_475.md) (3 shared connections)
 - [Community 721](Community_721.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 736](Community_736.md) (2 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 185](Community_185.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 660](Community_660.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 110 (84%)
-- INFERRED: 21 (16%)
+- EXTRACTED: 110 (86%)
+- INFERRED: 18 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

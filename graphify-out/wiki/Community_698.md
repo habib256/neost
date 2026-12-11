@@ -1,29 +1,25 @@
 # Community 698
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **mfp_mmio_decode_logic.cpp** (6 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
-- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **TempDir** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.~TempDir()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **path** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.TempDir()** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/mfp_mmio_decode_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

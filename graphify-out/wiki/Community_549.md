@@ -1,29 +1,34 @@
 # Community 549
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **Blitter** (1 connections)
-- **Bus** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/blitter_reset_retention_logic.cpp`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

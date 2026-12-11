@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
-- **extensions** (1 connections) — `src/libretro/libretro.h`
-- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
-- **persistent_data** (1 connections) — `src/libretro/libretro.h`
+- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
+- **Data** (1 connections) — `src/core/Cpu68k.hpp`
+- **Fetch** (1 connections) — `src/core/Cpu68k.hpp`
+- **Outside** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

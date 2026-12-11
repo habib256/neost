@@ -1,44 +1,26 @@
 # Community 673
 
-> 16 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (7 connections)
-- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
+- **click** (1 connections) — `src/android/AndroidMenu.hpp`
+- **label** (1 connections) — `src/android/AndroidMenu.hpp`
+- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
 
 ## Relationships
 
-- [Community 158](Community_158.md) (13 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 8](Community_8.md) (2 shared connections)
-- [Community 718](Community_718.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/android/AndroidMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

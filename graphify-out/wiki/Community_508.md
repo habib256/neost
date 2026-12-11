@@ -1,27 +1,37 @@
 # Community 508
 
-> 5 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **2. TOS et ROM** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **2.1 Firmware des cartes** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **2.2 EmuTOS @ `05285e510226c5ca4258376b8aed120cd02278a4` (2026-11-27), grade [C] (source de ROM)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **2.3 FreeMiNT @ `428c9f2f` (2026-12-03), grade [C]** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **2.4 Licences des paquets Motorola, grade [B] (notice d'origine reproduite)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **vector** (2 connections)
+- **path** (1 connections)
+- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 226](Community_226.md) (1 shared connections)
+- [Community 475](Community_475.md) (7 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

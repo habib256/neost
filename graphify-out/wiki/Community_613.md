@@ -1,27 +1,36 @@
 # Community 613
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_audio_sample_batch_multi_float_t** (1 connections)
-- **retro_audio_sample_batch_multi_int16_t** (1 connections)
-- **batch_float** (1 connections) — `src/libretro/libretro.h`
-- **batch_int16** (1 connections) — `src/libretro/libretro.h`
+- **.Ne2000()** (5 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
+- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
+- **.loadProm()** (2 connections) — `src/io/Ne2000.hpp`
+- **.powerUpConfig()** (2 connections) — `src/io/Ne2000.hpp`
+- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
+- **.nicReset()** (2 connections) — `src/net/NetBackend.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 89](Community_89.md) (9 shared connections)
+- [Community 299](Community_299.md) (3 shared connections)
+- [Community 291](Community_291.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

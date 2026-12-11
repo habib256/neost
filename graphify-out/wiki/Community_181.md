@@ -6,7 +6,7 @@
 
 - **Six relevés du fer attendent encore NeoST** (10 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 - **.dacTable()** (7 connections) — `src/core/YM2149.hpp`
-- **6. Inventaire de synthèse** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **1. YM2149 : tables de volume mesurées, enregistrements, licences** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 - **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 - **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 - **Cited Findings** (2 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`

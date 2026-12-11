@@ -1,27 +1,25 @@
 # Community 699
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Options** (6 connections) — `src/net/NatBackend.hpp`
-- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
-- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
-- **forwards** (1 connections) — `src/net/NatBackend.hpp`
-- **restricted** (1 connections) — `src/net/NatBackend.hpp`
+- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_register_logic.cpp`
+- **count** (1 connections) — `tests/fdc_register_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_register_logic.cpp`
 
 ## Relationships
 
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.hpp`
+- `tests/fdc_register_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

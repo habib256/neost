@@ -1,37 +1,41 @@
 # Community 413
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
-- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
-- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
-- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
-- **string** (3 connections)
-- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
-- **map** (1 connections)
-- **time_point** (1 connections)
-- **asked** (1 connections) — `src/net/NatBackend.cpp`
-- **on** (1 connections) — `src/net/NatBackend.cpp`
+- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- **time_t** (3 connections)
+- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 34](Community_34.md) (10 shared connections)
+- [Community 17](Community_17.md) (9 shared connections)
+- [Community 487](Community_487.md) (3 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (71%)
+- INFERRED: 11 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

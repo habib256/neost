@@ -1,51 +1,41 @@
 # Community 394
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
-- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
-- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
-- **function** (2 connections)
-- **unique_ptr** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
+- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
+- **produceAudioFrame()** (4 connections) — `src/web/main_web.cpp`
+- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
+- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
+- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 154](Community_154.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 400](Community_400.md) (2 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
+- [Community 68](Community_68.md) (21 shared connections)
+- [Community 628](Community_628.md) (2 shared connections)
+- [Community 655](Community_655.md) (1 shared connections)
+- [Community 138](Community_138.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (56%)
-- INFERRED: 20 (44%)
+- EXTRACTED: 43 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

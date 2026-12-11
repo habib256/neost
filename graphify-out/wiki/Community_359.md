@@ -10,11 +10,11 @@
 - **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
 - **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.setSndintLevel()** (4 connections) — `src/io/Mfp.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
 - **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
 - **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
+- **.setSndintLevel()** (3 connections) — `src/io/Mfp.hpp`
 - **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
 - **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
 - **function** (1 connections)
 - **Dsp56001** (1 connections)
@@ -31,18 +31,18 @@
 
 ## Relationships
 
-- [Community 133](Community_133.md) (6 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
 - [Community 6](Community_6.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
 - [Community 28](Community_28.md) (4 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 461](Community_461.md) (2 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
 - [Community 389](Community_389.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 461](Community_461.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,14 +50,13 @@
 - `src/core/Crossbar.hpp`
 - `src/core/Machine.cpp`
 - `src/core/PsgAdcTap.hpp`
-- `src/core/YM2149.hpp`
 - `src/io/Dsp56001.hpp`
 - `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (61%)
-- INFERRED: 27 (39%)
+- EXTRACTED: 41 (59%)
+- INFERRED: 29 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

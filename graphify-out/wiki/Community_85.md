@@ -1,62 +1,55 @@
 # Community 85
 
-> 60 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
-- **P** (18 connections) — `tools/make_stcpu_rom.py`
-- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
-- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
-- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
-- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
-- **main()** (11 connections) — `tools/audit_vbl_witness.py`
-- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
-- **main()** (9 connections) — `tools/run_stcpu_bench.py`
-- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
-- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
-- **build()** (7 connections) — `tools/make_stcpu_raster.py`
-- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
-- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **check_dma_sound()** (6 connections) — `tools/run_stcpu_bench.py`
-- **main()** (6 connections) — `tools/run_vbl_entry_probe.py`
-- **program()** (6 connections) — `tools/run_vbl_entry_probe.py`
-- **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
-- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
-- **build()** (5 connections) — `tools/make_stcpu_rom.py`
-- **build()** (5 connections) — `tools/make_stcpu_snd.py`
-- **analyse()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **make_screen()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **execute()** (4 connections) — `tools/audit_vbl_witness.py`
-- *... and 35 more nodes in this community*
+- **MachinePreset** (28 connections) — `src/core/MachinePresets.hpp`
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **matchMachinePreset()** (7 connections) — `src/core/MachinePresets.cpp`
+- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
+- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
+- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
+- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
+- **size_t** (3 connections)
+- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
+- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
+- **string** (1 connections)
+- **vector** (1 connections)
+- **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconBootMode** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconCpu** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconMhz** (1 connections) — `src/core/MachinePresets.hpp`
+- **fastRamMiB** (1 connections) — `src/core/MachinePresets.hpp`
+- **fpu** (1 connections) — `src/core/MachinePresets.hpp`
+- **fpuModel** (1 connections) — `src/core/MachinePresets.hpp`
+- **id** (1 connections) — `src/core/MachinePresets.hpp`
+- **label** (1 connections) — `src/core/MachinePresets.hpp`
+- **machine** (1 connections) — `src/core/MachinePresets.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (38 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 415](Community_415.md) (7 shared connections)
-- [Community 101](Community_101.md) (6 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
+- [Community 327](Community_327.md) (13 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/audit_vbl_witness.py`
-- `tools/make_rtl_screen.py`
-- `tools/make_stcpu_raster.py`
-- `tools/make_stcpu_rom.py`
-- `tools/make_stcpu_snd.py`
-- `tools/run_gstmcu_bench.py`
-- `tools/run_stcpu_bench.py`
-- `tools/run_vbl_entry_probe.py`
-- `tools/test_stcpu_driver.py`
+- `CHANGELOG.md`
+- `src/core/MachinePresets.cpp`
+- `src/core/MachinePresets.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 175 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 60 (90%)
+- INFERRED: 7 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

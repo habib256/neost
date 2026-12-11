@@ -41,8 +41,8 @@
 - [Community 32](Community_32.md) (1 shared connections)
 - [Community 649](Community_649.md) (1 shared connections)
 - [Community 495](Community_495.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 

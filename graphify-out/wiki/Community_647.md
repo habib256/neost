@@ -4,33 +4,29 @@
 
 ## Key Concepts
 
-- **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
-- **parse()** (6 connections) — `src/util/JoyScript.hpp`
-- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
-- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
-- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
-- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
-- **string** (2 connections)
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
 - **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/JoyScript.hpp`
+- `tests/scc_echo_brg_config_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

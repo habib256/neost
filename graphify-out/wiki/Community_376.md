@@ -1,6 +1,6 @@
 # Community 376
 
-> 42 nodes
+> 55 nodes
 
 ## Key Concepts
 
@@ -16,35 +16,35 @@
 - **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
 - **MemInStream** (8 connections) — `src/util/Archive.cpp`
 - **string** (8 connections)
+- **string** (8 connections)
 - **fail()** (7 connections) — `src/util/Archive.cpp`
 - **inflateRaw()** (5 connections) — `src/util/Archive.cpp`
 - **utf16ToUtf8()** (5 connections) — `src/util/Archive.cpp`
+- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **isGzip()** (4 connections) — `src/util/Archive.cpp`
 - **le16()** (4 connections) — `src/util/Archive.cpp`
 - **le32()** (4 connections) — `src/util/Archive.cpp`
 - **safeMemberPath()** (4 connections) — `src/util/Archive.cpp`
 - **szError()** (4 connections) — `src/util/Archive.cpp`
-- **LookToRead2_CreateVTable()** (3 connections) — `extern/lzma/7zStream.c`
-- **is7z()** (3 connections) — `src/util/Archive.cpp`
-- **isZip()** (3 connections) — `src/util/Archive.cpp`
-- **size_t** (3 connections)
-- **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- *... and 17 more nodes in this community*
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 223](Community_223.md) (8 shared connections)
+- [Community 397](Community_397.md) (12 shared connections)
 - [Community 166](Community_166.md) (5 shared connections)
 - [Community 538](Community_538.md) (5 shared connections)
-- [Community 123](Community_123.md) (3 shared connections)
+- [Community 123](Community_123.md) (5 shared connections)
+- [Community 466](Community_466.md) (3 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
 - [Community 32](Community_32.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
-- [Community 718](Community_718.md) (1 shared connections)
+- [Community 272](Community_272.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 113 (85%)
-- INFERRED: 20 (15%)
+- EXTRACTED: 142 (88%)
+- INFERRED: 20 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

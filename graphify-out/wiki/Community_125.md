@@ -1,6 +1,6 @@
 # Community 125
 
-> 86 nodes
+> 87 nodes
 
 ## Key Concepts
 
@@ -29,28 +29,27 @@
 - **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **WRITE()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- *... and 61 more nodes in this community*
+- *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (48 shared connections)
-- [Community 112](Community_112.md) (15 shared connections)
+- [Community 2](Community_2.md) (49 shared connections)
 - [Community 4](Community_4.md) (15 shared connections)
+- [Community 112](Community_112.md) (14 shared connections)
 - [Community 16](Community_16.md) (9 shared connections)
-- [Community 370](Community_370.md) (6 shared connections)
-- [Community 81](Community_81.md) (6 shared connections)
+- [Community 370](Community_370.md) (7 shared connections)
+- [Community 81](Community_81.md) (7 shared connections)
 - [Community 284](Community_284.md) (6 shared connections)
 - [Community 391](Community_391.md) (5 shared connections)
-- [Community 293](Community_293.md) (5 shared connections)
 - [Community 74](Community_74.md) (5 shared connections)
 - [Community 134](Community_134.md) (3 shared connections)
-- [Community 97](Community_97.md) (2 shared connections)
+- [Community 293](Community_293.md) (3 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/CPU_SWAP_GATE.md`
-- `docs/FALCON_BRINGUP.md`
 - `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
@@ -63,7 +62,7 @@
 ## Audit Trail
 
 - EXTRACTED: 171 (62%)
-- INFERRED: 105 (38%)
+- INFERRED: 106 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

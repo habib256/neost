@@ -1,31 +1,35 @@
 # Community 596
 
-> 6 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatMapWindow.hpp** (6 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
-- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
+- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
+- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
+- **softfloat** (1 connections)
 
 ## Relationships
 
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindow.hpp`
+- `tests/fpu_decimal_oracle.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 32 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

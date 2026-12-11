@@ -4,9 +4,8 @@
 
 ## Key Concepts
 
-- **Rtc** (65 connections) — `src/io/Rtc.hpp`
+- **Rtc** (63 connections) — `src/io/Rtc.hpp`
 - **Rtc.cpp** (20 connections) — `src/io/Rtc.cpp`
-- **.advanceSeconds()** (9 connections) — `src/io/Rtc.hpp`
 - **.advanceWholeSeconds()** (8 connections) — `src/io/Rtc.hpp`
 - **.loadDateTime()** (6 connections) — `src/io/Rtc.hpp`
 - **.setDigits()** (6 connections) — `src/io/Rtc.hpp`
@@ -20,6 +19,7 @@
 - **DateTime** (4 connections)
 - **.advanceDays()** (3 connections) — `src/io/Rtc.hpp`
 - **.catchUp()** (3 connections) — `src/io/Rtc.hpp`
+- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
 - **Rtc::catchUp()** (3 connections) — `src/io/Rtc.cpp`
 - **Rtc::initFromHostTime()** (3 connections) — `src/io/Rtc.cpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 736](Community_736.md) (20 shared connections)
-- [Community 116](Community_116.md) (9 shared connections)
-- [Community 124](Community_124.md) (5 shared connections)
+- [Community 736](Community_736.md) (22 shared connections)
+- [Community 116](Community_116.md) (7 shared connections)
 - [Community 32](Community_32.md) (3 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 124](Community_124.md) (3 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
 - [Community 53](Community_53.md) (1 shared connections)
 - [Community 686](Community_686.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 - [Community 182](Community_182.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 84 (70%)
-- INFERRED: 36 (30%)
+- EXTRACTED: 84 (74%)
+- INFERRED: 29 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

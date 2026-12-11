@@ -1,60 +1,66 @@
 # Community 189
 
-> 30 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **DmaSound.cpp** (50 connections) — `src/core/DmaSound.cpp`
-- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
-- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
-- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
-- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
-- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
-- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
-- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::startNewFrame()** (3 connections) — `src/core/DmaSound.cpp`
-- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
-- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
-- **.syncAudioFromCpu()** (2 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::decodeMicrowire()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::fifoSetStereo()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::gainLeft()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::gainRight()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::lmcYmFactor()** (2 connections) — `src/core/DmaSound.cpp`
-- *... and 5 more nodes in this community*
+- **.onSerialEvent()** (27 connections) — `src/io/Scc.hpp`
+- **.onBrgEvent()** (16 connections) — `src/io/Scc.hpp`
+- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
+- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
+- **.resetChannel()** (9 connections) — `src/io/Scc.hpp`
+- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
+- **.BrgEchoRig()** (6 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.BrgControlRig()** (6 connections) — `tests/scc_echo_brg_control_logic.cpp`
+- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.StopRig()** (6 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
+- **serialSource()** (6 connections) — `src/io/Scc.cpp`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **brgSource()** (5 connections) — `src/io/Scc.cpp`
+- **function** (5 connections)
+- **.nextBrgPeriod()** (4 connections) — `src/io/Scc.hpp`
+- **.updateRR2()** (4 connections) — `src/io/Scc.hpp`
+- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
+- **.setTtClock()** (4 connections) — `src/io/Scc.hpp`
+- **.updateTtClock()** (4 connections) — `src/io/Scc.hpp`
+- **SCC Z85C30 (Mega STE)** (4 connections) — `docs/MAME_DIVERGENCES.md`
+- **.setDmaRequestSink()** (2 connections) — `src/io/Scc.hpp`
+- **Source** (2 connections)
+- **Scheduler** (2 connections)
 
 ## Relationships
 
-- [Community 13](Community_13.md) (24 shared connections)
-- [Community 6](Community_6.md) (10 shared connections)
-- [Community 164](Community_164.md) (6 shared connections)
-- [Community 640](Community_640.md) (4 shared connections)
-- [Community 466](Community_466.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 298](Community_298.md) (2 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 24](Community_24.md) (45 shared connections)
+- [Community 18](Community_18.md) (14 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 467](Community_467.md) (6 shared connections)
+- [Community 408](Community_408.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 644](Community_644.md) (2 shared connections)
+- [Community 360](Community_360.md) (2 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
+- [Community 653](Community_653.md) (1 shared connections)
+- [Community 642](Community_642.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/io/Scc.cpp`
+- `src/io/Scc.hpp`
+- `tests/scc_echo_brg_config_logic.cpp`
+- `tests/scc_echo_brg_control_logic.cpp`
+- `tests/scc_echo_tx_clock_logic.cpp`
+- `tests/scc_rx_stop_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (82%)
-- INFERRED: 19 (18%)
+- EXTRACTED: 48 (37%)
+- INFERRED: 83 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

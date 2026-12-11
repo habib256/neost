@@ -1,31 +1,29 @@
 # Community 678
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **DebugWindows.hpp** (10 connections) — `src/gui/DebugWindows.hpp`
-- **DebugWindows.hpp** (8 connections) — `src/gui/DebugWindows.hpp`
-- **App** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
-- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
+- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
+- **HeatMap** (2 connections)
+- **Machine** (1 connections)
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/DebugWindows.hpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (71%)
+- INFERRED: 2 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

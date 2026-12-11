@@ -1,6 +1,6 @@
 # Community 206
 
-> 47 nodes
+> 46 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **Layout** (11 connections) — `src/core/HeatMapView.hpp`
 - **Axis** (9 connections) — `src/core/HeatMapView.hpp`
 - **vector** (9 connections)
-- **.top()** (5 connections) — `src/core/HeatMapView.hpp`
 - **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
 - **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
 - **bounds** (1 connections) — `src/core/HeatMapView.hpp`
@@ -29,16 +28,17 @@
 - **t** (1 connections) — `src/core/HeatMapView.hpp`
 - **viewH** (1 connections) — `src/core/HeatMapView.hpp`
 - **viewW** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 22 more nodes in this community*
+- **acc** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (14 shared connections)
-- [Community 54](Community_54.md) (11 shared connections)
+- [Community 141](Community_141.md) (12 shared connections)
+- [Community 32](Community_32.md) (11 shared connections)
 - [Community 242](Community_242.md) (3 shared connections)
 - [Community 306](Community_306.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
 - [Community 428](Community_428.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 - [Community 60](Community_60.md) (1 shared connections)
 
 ## Source Files
@@ -47,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 78 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 76 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

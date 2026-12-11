@@ -1,6 +1,6 @@
 # Community 47
 
-> 71 nodes
+> 66 nodes
 
 ## Key Concepts
 
@@ -28,32 +28,31 @@
 - **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 46 more nodes in this community*
+- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 158](Community_158.md) (95 shared connections)
-- [Community 718](Community_718.md) (24 shared connections)
-- [Community 327](Community_327.md) (17 shared connections)
-- [Community 8](Community_8.md) (16 shared connections)
-- [Community 123](Community_123.md) (16 shared connections)
-- [Community 10](Community_10.md) (12 shared connections)
-- [Community 389](Community_389.md) (7 shared connections)
+- [Community 718](Community_718.md) (76 shared connections)
+- [Community 327](Community_327.md) (30 shared connections)
+- [Community 158](Community_158.md) (26 shared connections)
+- [Community 8](Community_8.md) (15 shared connections)
+- [Community 123](Community_123.md) (15 shared connections)
+- [Community 410](Community_410.md) (14 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 136](Community_136.md) (11 shared connections)
+- [Community 248](Community_248.md) (7 shared connections)
 - [Community 14](Community_14.md) (6 shared connections)
-- [Community 38](Community_38.md) (6 shared connections)
-- [Community 12](Community_12.md) (5 shared connections)
-- [Community 42](Community_42.md) (5 shared connections)
-- [Community 94](Community_94.md) (5 shared connections)
+- [Community 461](Community_461.md) (4 shared connections)
+- [Community 38](Community_38.md) (4 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.hpp`
 - `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 398 (81%)
+- EXTRACTED: 380 (81%)
 - INFERRED: 92 (19%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,30 +1,32 @@
 # Community 634
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **case_halt_recovery()** (5 connections) — `tools/run_libretro.py`
-- **diagnostic_cartridge()** (5 connections) — `tools/run_libretro.py`
-- **case_megaste_coprocessor()** (4 connections) — `tools/run_libretro.py`
-- **restarts()** (1 connections) — `tools/run_libretro.py`
-- **ROM de diagnostic Atari, code superviseur à $FA0004.** (1 connections) — `tools/run_libretro.py`
-- **Un double bus fault arrête le MPU. STOP reste une instruction d'attente normale.** (1 connections) — `tools/run_libretro.py`
-- **Le CIR du 68881 répond à l'invité uniquement avec le socket peuplé.** (1 connections) — `tools/run_libretro.py`
+- **Dev** (10 connections) — `src/libretro/InputMap.hpp`
+- **Jagpad** (1 connections) — `src/libretro/InputMap.hpp`
+- **Joystick** (1 connections) — `src/libretro/InputMap.hpp`
+- **Keyboard** (1 connections) — `src/libretro/InputMap.hpp`
+- **Mouse** (1 connections) — `src/libretro/InputMap.hpp`
+- **NetMouse** (1 connections) — `src/libretro/InputMap.hpp`
+- **None** (1 connections) — `src/libretro/InputMap.hpp`
+- **Paddles** (1 connections) — `src/libretro/InputMap.hpp`
+- **Parallel** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

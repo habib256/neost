@@ -1,35 +1,61 @@
 # Community 62
 
-> 9 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **GmSynth** (41 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
+- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **.open()** (5 connections) — `src/audio/GmSynth.hpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.byteAt()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (4 connections) — `src/audio/GmSynth.hpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
+- **.soundFont()** (3 connections) — `src/audio/GmSynth.hpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **string** (3 connections)
+- **GmSynth::clearEvents()** (2 connections) — `src/audio/GmSynth.cpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- **path** (2 connections)
+- **tsf** (2 connections)
+- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.available()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.clearEvents()** (1 connections) — `src/audio/GmSynth.hpp`
+- **.close()** (1 connections) — `src/audio/GmSynth.hpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
-- [Community 120](Community_120.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
+- [Community 118](Community_118.md) (7 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 640](Community_640.md) (3 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 44](Community_44.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 502](Community_502.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiMessageParser.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 83 (83%)
+- INFERRED: 17 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

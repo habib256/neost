@@ -4,43 +4,47 @@
 
 ## Key Concepts
 
-- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
-- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
-- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
-- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
-- **.blank()** (3 connections) — `src/core/StateArchive.hpp`
-- **.fail()** (3 connections) — `src/core/StateArchive.hpp`
-- **.trial()** (3 connections) — `src/core/StateArchive.hpp`
-- **StateArchive** (3 connections)
-- **logged()** (2 connections) — `tests/state_lost_logic.cpp`
-- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
-- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
-- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (17 connections) — `DEV.md`
+- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
+- **Architecture** (8 connections) — `DEV.md`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **.runFrame()** (4 connections) — `src/core/Machine.hpp`
+- **.endTimeslice()** (3 connections) — `src/core/Cpu68k.hpp`
+- **.requestParkedAbort()** (2 connections) — `src/core/Machine.hpp`
+- **.lastRunFrames()** (2 connections) — `src/core/Machine.hpp`
+- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
+- **Bisect** (1 connections) — `DEV.md`
+- **Builds spécialisés** (1 connections) — `DEV.md`
+- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
+- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (10 shared connections)
-- [Community 245](Community_245.md) (6 shared connections)
-- [Community 167](Community_167.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 470](Community_470.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 154](Community_154.md) (2 shared connections)
+- [Community 111](Community_111.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 143](Community_143.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/StateArchive.hpp`
-- `tests/state_lost_logic.cpp`
+- `DEV.md`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (43%)
-- INFERRED: 29 (57%)
+- EXTRACTED: 22 (44%)
+- INFERRED: 28 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

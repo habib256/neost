@@ -1,6 +1,6 @@
 # Community 303
 
-> 18 nodes
+> 17 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
 - **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
 - **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
-- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
 - **.start()** (2 connections) — `src/audio/Audio.hpp`
 - **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
 - **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (2 connections) — `packaging/raspberry/README.md`
@@ -25,12 +24,10 @@
 
 ## Relationships
 
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 640](Community_640.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (75%)
-- INFERRED: 6 (25%)
+- EXTRACTED: 18 (82%)
+- INFERRED: 4 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

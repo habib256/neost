@@ -55,10 +55,10 @@
 - Shifter::finishFrame() `EXTRACTED`
 - .height() `EXTRACTED`
 - Shifter::finishVidelFrame() `EXTRACTED`
-- .pixels() `EXTRACTED`
 - .resizeFor() `EXTRACTED`
 - .nativeTiming() `EXTRACTED`
 - Shifter::beginFrame() `EXTRACTED`
+- .pixels() `EXTRACTED`
 - FrameGeometry `EXTRACTED`
 - *…and 164 more `method` connection(s) not listed (lowest-degree first to go)*
 

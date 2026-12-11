@@ -1,23 +1,20 @@
 # Community 467
 
-> 97 nodes
+> 77 nodes
 
 ## Key Concepts
 
-- **.setCallback()** (101 connections) — `src/core/Scheduler.hpp`
-- **.write8()** (74 connections) — `src/io/Mfp.hpp`
-- **.setLiveClock()** (67 connections) — `src/core/Scheduler.hpp`
-- **.reset()** (41 connections) — `src/io/Fdc.hpp`
-- **.reset()** (37 connections) — `src/core/YM2149.hpp`
-- **.setScheduler()** (28 connections) — `src/io/Fdc.hpp`
-- **.write8()** (26 connections) — `src/io/Ikbd.hpp`
+- **.setCallback()** (95 connections) — `src/core/Scheduler.hpp`
+- **.setLiveClock()** (65 connections) — `src/core/Scheduler.hpp`
+- **.reset()** (40 connections) — `src/io/Fdc.hpp`
+- **.reset()** (34 connections) — `src/core/YM2149.hpp`
+- **.setScheduler()** (27 connections) — `src/io/Fdc.hpp`
 - **.setPortASink()** (26 connections) — `src/core/YM2149.hpp`
+- **.write8()** (23 connections) — `src/io/Ikbd.hpp`
 - **.setHostWriteBack()** (23 connections) — `src/io/Fdc.hpp`
-- **.setScheduler()** (18 connections) — `src/io/Ikbd.hpp`
 - **testFdcTiming()** (18 connections) — `tests/fdc_timing_logic.cpp`
-- **Rig** (16 connections) — `tests/ikbd_sci_framing_logic.cpp`
 - **.setSoundSink()** (16 connections) — `src/io/Fdc.hpp`
-- **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
+- **.setScheduler()** (16 connections) — `src/io/Ikbd.hpp`
 - **.FdcRig()** (12 connections) — `tests/fuzz_diskimage.cpp`
 - **.Rig()** (12 connections) — `tests/fdc_live_media_logic.cpp`
 - **.Rig()** (12 connections) — `tests/fdc_media_change_logic.cpp`
@@ -29,22 +26,25 @@
 - **.Rig()** (12 connections) — `tests/fdc_written_marks_logic.cpp`
 - **.Rig()** (12 connections) — `tests/stx_raw_track_overlay_logic.cpp`
 - **.Rig()** (12 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- *... and 72 more nodes in this community*
+- **.Rig()** (12 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.Rig()** (12 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.Rig()** (11 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (75 shared connections)
-- [Community 6](Community_6.md) (63 shared connections)
-- [Community 12](Community_12.md) (34 shared connections)
-- [Community 7](Community_7.md) (29 shared connections)
-- [Community 102](Community_102.md) (17 shared connections)
-- [Community 264](Community_264.md) (10 shared connections)
-- [Community 334](Community_334.md) (10 shared connections)
-- [Community 28](Community_28.md) (10 shared connections)
+- [Community 6](Community_6.md) (50 shared connections)
+- [Community 499](Community_499.md) (48 shared connections)
+- [Community 12](Community_12.md) (33 shared connections)
+- [Community 7](Community_7.md) (27 shared connections)
+- [Community 475](Community_475.md) (11 shared connections)
+- [Community 334](Community_334.md) (11 shared connections)
+- [Community 18](Community_18.md) (11 shared connections)
+- [Community 399](Community_399.md) (9 shared connections)
+- [Community 28](Community_28.md) (7 shared connections)
 - [Community 461](Community_461.md) (6 shared connections)
-- [Community 24](Community_24.md) (6 shared connections)
 - [Community 191](Community_191.md) (6 shared connections)
-- [Community 230](Community_230.md) (5 shared connections)
+- [Community 189](Community_189.md) (6 shared connections)
 
 ## Source Files
 
@@ -53,10 +53,8 @@
 - `src/core/YM2149.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Ikbd.hpp`
-- `src/io/Mfp.hpp`
 - `tests/acsi_transfer_logic.cpp`
 - `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_rmw_logic.cpp`
 - `tests/blitter_share_gap_logic.cpp`
 - `tests/cdrom_logic.cpp`
 - `tests/dmasound_microwire_byte_logic.cpp`
@@ -68,11 +66,13 @@
 - `tests/fdc_live_media_logic.cpp`
 - `tests/fdc_media_change_logic.cpp`
 - `tests/fdc_mount_guard_logic.cpp`
+- `tests/fdc_register_logic.cpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 128 (18%)
-- INFERRED: 575 (82%)
+- EXTRACTED: 102 (17%)
+- INFERRED: 487 (83%)
 - AMBIGUOUS: 0 (0%)
 
 ---

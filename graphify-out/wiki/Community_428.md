@@ -1,12 +1,12 @@
 # Community 428
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
 - **Segment** (12 connections) — `src/core/HeatMapView.hpp`
 - **Column** (10 connections) — `src/core/HeatMapView.hpp`
-- **columnY0()** (5 connections) — `src/core/HeatMapView.cpp`
+- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
 - **rows** (1 connections) — `src/core/HeatMapView.hpp`
 - **seg** (1 connections) — `src/core/HeatMapView.hpp`
 - **segs** (1 connections) — `src/core/HeatMapView.hpp`
@@ -16,20 +16,21 @@
 - **region** (1 connections) — `src/core/HeatMapView.hpp`
 - **row0** (1 connections) — `src/core/HeatMapView.hpp`
 - **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (1 connections)
 
 ## Relationships
 
-- [Community 82](Community_82.md) (5 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
 - [Community 206](Community_206.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 

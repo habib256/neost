@@ -1,6 +1,6 @@
 # Community 103
 
-> 146 nodes
+> 144 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.readOverlays()** (7 connections) — `src/io/Acsi.hpp`
 - **.rebase()** (7 connections) — `src/io/Acsi.hpp`
 - **Acsi::cmdInquiry()** (7 connections) — `src/io/Acsi.cpp`
-- *... and 121 more nodes in this community*
+- *... and 119 more nodes in this community*
 
 ## Relationships
 
 - [Community 548](Community_548.md) (22 shared connections)
-- [Community 100](Community_100.md) (13 shared connections)
-- [Community 245](Community_245.md) (13 shared connections)
-- [Community 389](Community_389.md) (10 shared connections)
+- [Community 100](Community_100.md) (14 shared connections)
+- [Community 475](Community_475.md) (11 shared connections)
+- [Community 136](Community_136.md) (10 shared connections)
 - [Community 64](Community_64.md) (9 shared connections)
 - [Community 292](Community_292.md) (9 shared connections)
+- [Community 304](Community_304.md) (8 shared connections)
 - [Community 12](Community_12.md) (8 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
 - [Community 32](Community_32.md) (5 shared connections)
 - [Community 29](Community_29.md) (5 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 - `src/io/Acsi.cpp`
 - `src/io/Acsi.hpp`
 - `src/io/Fdc.hpp`
-- `src/io/Ncr5380.cpp`
+- `src/io/Ncr5380.hpp`
 - `tests/acsi_capacity_limit_logic.cpp`
 - `tests/acsi_large_bounds_logic.cpp`
 - `tests/acsi_partitions_logic.cpp`
@@ -61,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 314 (70%)
-- INFERRED: 137 (30%)
+- EXTRACTED: 309 (69%)
+- INFERRED: 139 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

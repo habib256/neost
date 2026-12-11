@@ -1,33 +1,32 @@
 # Community 353
 
-> 14 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
 - **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
 - **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
-- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
-- **time_t** (3 connections)
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
-- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
-- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 - **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (7 shared connections)
-- [Community 487](Community_487.md) (6 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 461](Community_461.md) (2 shared connections)
+- [Community 487](Community_487.md) (2 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
+- [Community 655](Community_655.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
 
 ## Source Files
 
@@ -37,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (66%)
-- INFERRED: 11 (34%)
+- EXTRACTED: 13 (50%)
+- INFERRED: 13 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

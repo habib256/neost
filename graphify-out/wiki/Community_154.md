@@ -1,60 +1,66 @@
 # Community 154
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
-- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
-- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
-- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
-- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
-- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
-- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
-- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
-- **.out()** (7 connections) — `src/net/HayesModem.hpp`
-- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
-- **string** (7 connections)
-- **dial_** (6 connections) — `src/net/HayesModem.hpp`
-- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
-- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
-- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
-- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
-- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
-- **.answer()** (3 connections) — `src/net/HayesModem.hpp`
-- **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
-- **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 2 more nodes in this community*
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.mmioTableDisjoint()** (5 connections) — `src/core/Bus.hpp`
+- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
+- **.updateIpl()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (4 connections) — `src/core/Bus.cpp`
+- **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
+- **size_t** (4 connections)
+- **L'élection de l'exception MFP : la règle chronologique existait mais ne pouvait jamais s'appliquer (2026-09-02)** (4 connections) — `CHANGELOG.md`
+- **.mmioChipAt()** (3 connections) — `src/core/Bus.hpp`
+- **.ttVideoPalette()** (3 connections) — `src/core/Bus.hpp`
+- **Le Bus** (3 connections) — `DEV.md`
+- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.select()** (2 connections) — `src/io/TtRtc.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (22 shared connections)
-- [Community 400](Community_400.md) (8 shared connections)
-- [Community 394](Community_394.md) (5 shared connections)
-- [Community 452](Community_452.md) (4 shared connections)
-- [Community 174](Community_174.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 551](Community_551.md) (2 shared connections)
+- [Community 14](Community_14.md) (16 shared connections)
+- [Community 32](Community_32.md) (9 shared connections)
+- [Community 41](Community_41.md) (6 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 124](Community_124.md) (3 shared connections)
+- [Community 120](Community_120.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 255](Community_255.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
 
 ## Source Files
 
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/core/BitmapView.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (73%)
-- INFERRED: 36 (27%)
+- EXTRACTED: 48 (48%)
+- INFERRED: 53 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

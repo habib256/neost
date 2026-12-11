@@ -1,9 +1,10 @@
 # Community 34
 
-> 34 nodes
+> 59 nodes
 
 ## Key Concepts
 
+- **GemdosHd.cpp** (111 connections) — `src/io/GemdosHd.cpp`
 - **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
 - **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
 - **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
@@ -28,26 +29,33 @@
 - **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 9 more nodes in this community*
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 487](Community_487.md) (30 shared connections)
-- [Community 17](Community_17.md) (27 shared connections)
-- [Community 41](Community_41.md) (7 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
+- [Community 17](Community_17.md) (43 shared connections)
+- [Community 487](Community_487.md) (28 shared connections)
+- [Community 230](Community_230.md) (10 shared connections)
+- [Community 413](Community_413.md) (10 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
+- [Community 229](Community_229.md) (5 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 353](Community_353.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 466](Community_466.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (65%)
-- INFERRED: 43 (35%)
+- EXTRACTED: 184 (79%)
+- INFERRED: 50 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

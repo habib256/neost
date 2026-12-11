@@ -35,12 +35,14 @@
 
 - [Community 333](Community_333.md) (10 shared connections)
 - [Community 418](Community_418.md) (4 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
 - [Community 478](Community_478.md) (1 shared connections)
 - [Community 487](Community_487.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
-- [Community 401](Community_401.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 - [Community 397](Community_397.md) (1 shared connections)
+- [Community 401](Community_401.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
 - [Community 321](Community_321.md) (1 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
 

@@ -1,6 +1,6 @@
 # Community 454
 
-> 17 nodes
+> 21 nodes
 
 ## Key Concepts
 
@@ -14,9 +14,13 @@
 - **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
 - **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
 - **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
+- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
+- **vector** (5 connections)
 - **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
 - **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
 - **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
+- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
 - **Sector** (3 connections)
 - **rd16be()** (2 connections) — `src/io/StxImage.cpp`
 - **rd32be()** (2 connections) — `src/io/StxImage.cpp`
@@ -24,13 +28,13 @@
 
 ## Relationships
 
-- [Community 466](Community_466.md) (15 shared connections)
+- [Community 466](Community_466.md) (19 shared connections)
 - [Community 67](Community_67.md) (10 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
 - [Community 243](Community_243.md) (2 shared connections)
-- [Community 720](Community_720.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
 - [Community 471](Community_471.md) (1 shared connections)
 - [Community 572](Community_572.md) (1 shared connections)
 
@@ -41,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 45 (67%)
-- INFERRED: 22 (33%)
+- EXTRACTED: 55 (71%)
+- INFERRED: 22 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---
