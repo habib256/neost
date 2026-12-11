@@ -159,13 +159,13 @@ jobs:
           sudo apt-get update -qq -o Acquire::Retries=3
           # ffmpeg : cf. le job arm64 — compare_screenshot.py décode les références
           # .png via ffmpeg, sans quoi les 5 étalons à référence PNG échouent.
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-pil
           cmake -B build -DCMAKE_BUILD_TYPE=Release
           # neost-selftest AUSSI : le palier « fast » l'exécute (logique pure —
           # chemins hôte, neost.cfg). Ne bâtir que le headless faisait échouer
           # la suite sur un binaire absent.
           cmake --build build -j"$(nproc)" --target neost-headless neost-selftest neost-stx-test neost-fuzz-disk neost-fuzz-state neost-fuzz-devices
-          python3 tools/run_all.py --tier full
+          /usr/bin/python3 tools/run_all.py --tier full
 
       - name: Vérifier l'AppImage (ET_EXEC, magic, glibc <= 2.27, GLFW, contenu libre)
         run: |
@@ -278,7 +278,7 @@ jobs:
           # référence PNG (nocooper, nocooper_greetings, spec512 ×3) lèvent une
           # FileNotFoundError et la garde de validation tombe.
           sudo apt-get install -y --no-install-recommends \
-            cmake g++ libglfw3-dev libgl1-mesa-dev file ffmpeg
+            cmake g++ libglfw3-dev libgl1-mesa-dev file ffmpeg python3-pil
 
       - name: Build (Release) — neost + neost-headless
         env:
@@ -304,7 +304,7 @@ jobs:
       # garde est censée arrêter. Tous les disques d'étalons et les références sont
       # suivis par git, donc « full » tourne sans rien télécharger (~2 min).
       - name: Suite de validation (palier full — inclut les étalons PIXEL)
-        run: python3 tools/run_all.py --tier full
+        run: /usr/bin/python3 tools/run_all.py --tier full
 
       - name: Empaqueter l'AppImage
         env:
