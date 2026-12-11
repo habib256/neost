@@ -1427,7 +1427,7 @@ pixels échantillonnés proches du blanc. Sur la vidéo, conversion en gris et s
 à 190/255 (le plateau blanc de la capture est vers 205) ; sur NeoST, moyenne
 RVB ≥ 235/255. Dans Chrome, la mesure porte sur les pixels transmis à WebGL
 avant dessin. La texture garde sa taille de 420 × 283 pendant ces transitions.
-Le lancement web utilise `?machine=falcon&mem=4m&monitor=rgb&demo=beams`.
+La mesure web du 10 décembre utilisait `?machine=falcon&mem=4m&monitor=rgb&demo=beams`.
 
 Rejeu natif, avec l'archive `disks/etalons/falcon/BEAMS_V01.ZIP` décompressée,
 depuis la racine du dépôt :

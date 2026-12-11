@@ -1,10 +1,9 @@
-Démos Falcon030 de la page web — 10 décembre 2026
+Démos Falcon030 de référence — 10 décembre 2026
 
 Quatre productions de la scène, freeware, choisies parmi les démos Falcon les mieux
 notées sur pouet.net et validées à l'œil par l'auteur dans NeoST le 2026-12-09/10.
-Archives ORIGINALES, octets inchangés : la page web les sert à côté de index.html
-(wasm/demos/) et les charge en C: (GEMDOS) seulement quand on lance la démo ; le
-programme démarre par le bureau d'EmuTOS (autostart).
+La page web propose Sonolumineszenz, Lockup et Electric Night. Elle charge leur
+archive originale en C: (GEMDOS) au lancement. Beams reste dans le corpus natif.
 
 Configuration jouée : Falcon030 16 MHz, moniteur RGB, EmuTOS 512 Ko (etos512us.img).
 
