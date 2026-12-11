@@ -1114,3 +1114,9 @@ pour ADDI, SUBI, ANDI, ORI, EORI et CMPI. [B] MC68030 UM, 3e éd.,
 § 11.6.9 et § 11.6.2 : les deux horloges d’opération s’ajoutent aux deux
 ou quatre du champ immédiat, dont la queue est nulle. Le test
 `testTtImmediateRegister` chronomètre la séquence en cache.
+
+## MC68030, transferts MOVEP (2026-12-11)
+
+`execMovepDxEa` et `execMovepEaDx` appliquent les durées du MC68030 UM,
+3e éd., § 11.6.7, soit 10 horloges pour MOVEP.W et 14 pour MOVEP.L,
+déplacement compris. `testTtMovepStRam` vérifie les deux sens en ST-RAM.

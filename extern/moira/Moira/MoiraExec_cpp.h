@@ -3921,9 +3921,15 @@ Moira::execMovepDxEa(u16 opcode)
     }
     prefetch<C, POLL>();
 
-    //           00  10  20        00  10  20        00  10  20
-    //           .b  .b  .b        .w  .w  .w        .l  .l  .l
-    CYCLES_DI   ( 0,  0,  0,       16, 16, 11,       24, 24, 17)
+    // [B] MC68030 UM § 11.6.7 : déplacement inclus, 10 horloges
+    // pour deux octets espacés, 14 pour quatre, en lecture comme en écriture.
+    if (C == Core::C68020 && is030()) {
+        CYCLES_68020(S == Word ? 10 : 14)
+    } else {
+        //           00  10  20        00  10  20        00  10  20
+        //           .b  .b  .b        .w  .w  .w        .l  .l  .l
+        CYCLES_DI   ( 0,  0,  0,       16, 16, 11,       24, 24, 17)
+    }
 
     FINALIZE
 }
@@ -3961,9 +3967,15 @@ Moira::execMovepEaDx(u16 opcode)
     writeD<S>(dst, dx);
     prefetch<C>();
 
-    //           00  10  20        00  10  20        00  10  20
-    //           .b  .b  .b        .w  .w  .w        .l  .l  .l
-    CYCLES_DI   ( 0,  0,  0,       16, 16, 12,       24, 24, 18)
+    // [B] MC68030 UM § 11.6.7 : déplacement inclus, 10 horloges
+    // pour deux octets espacés, 14 pour quatre, en lecture comme en écriture.
+    if (C == Core::C68020 && is030()) {
+        CYCLES_68020(S == Word ? 10 : 14)
+    } else {
+        //           00  10  20        00  10  20        00  10  20
+        //           .b  .b  .b        .w  .w  .w        .l  .l  .l
+        CYCLES_DI   ( 0,  0,  0,       16, 16, 12,       24, 24, 18)
+    }
 
     FINALIZE
 }

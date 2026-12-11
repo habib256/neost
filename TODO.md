@@ -4,11 +4,11 @@
 
 ## Ordre de reprise au 11 décembre 2026
 
-**À commencer dans le dépôt.** Isoler l’écart CoreMark du TT030. Reprendre le cas
-`tt-stram` avec la même ROM, les mêmes caches et le même placement du programme.
-Comparer les boucles et les accès du 68030, puis vérifier toute correction avec
-CoreMark et NemBench. Les deux parcours CoreMark donnent +13,0 % et −8,1 %, le débit linéaire de NemBench
-est à 0,12 % du matériel. Les familles d’instructions à vérifier figurent au § 10.
+**Mesure TT030 à poursuivre.** Relever sur un TT les scores et CRC des deux
+[disquettes CoreMark](docs/PERFORMANCE.md#coremark-du-tt030-en-st-ram) sous
+TOS 3.06 UK. Deux octets de placement changent le score de NeoST de 9,892 à
+8,103 it/s avec le même lanceur. Le débit linéaire de NemBench est à 0,12 %
+du matériel.
 
 **Autre chantier disponible.** Rendre le corpus Falcon/TT reproductible dans un
 dossier vide sur un système sensible à la casse (§ 5.4). Vérifier les empreintes des
@@ -1111,7 +1111,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **Cycles de bus du 68030 sur le Falcon et le TT** · P2 ◐ · [F → A/B] — Dater sur Falcon la ROM (U56-3/4), les E/S (U44/U63) et le port DSP (U44/U67/U68). Sur TT, dater les rafales TT-RAM (U111/U112), la ROM, les E/S et les tranches ST-RAM hors affichage. Mesurer aussi l’attente MFP, PSG et ACIA, actuellement estimée à 500 ns. Confronter les boucles au matériel ou aux équations des GAL et préserver le calage d’Entracte. [Banc](tools/run_bus030_bench.py)
 - **Autres familles d'instructions du 68030 au tableau du manuel** · P2 ⭘ — même défaut probable que MOVE : la colonne 68020 de Moira compte une horloge de plus par accès mémoire. Relever, comme pour MOVE (script de comparaison colonne 68020 contre fea § 11.6.1 + tableau de l'opération), les familles fréquentes : arithmétique et logique `<ea>,Dn` et `Dn,<ea>` (ADD, SUB, AND, OR, EOR, CMP : § 11.6.7-11.6.9), TST, CLR, NEG, NOT, Scc, immédiats en mémoire (§ 11.6.9, fiea), décalages en mémoire, LEA/PEA (§ 11.6.4), MOVEM. Juges : CoreMark Falcon 16 MHz ST haute (6,099 contre 6,49), NemBench « Integer multiply » (0,593 contre 0,616), Entracte (doit rester dans sa fenêtre). Garde au selftest par famille, comme `testFalconMoveCache`.
 - **Contention vidéo de la ST-RAM du Falcon** · P2 ◐ — les rafales du VIDEL retardent les accès du 68030 à la ST-RAM. NemBench 640 × 400 RGB donne en True Color 83,5 % du débit monochrome en lecture, 79,2 % en écriture et 80,3 % en copie, contre 75 % sur le Falcon de Xerus. Relever sur le matériel la phase des rafales par rapport à HDB, le remplissage du FIFO et les délais de reprise CPU avant d’affiner l’arbitrage.
-- **Écart CoreMark du TT en ST-RAM** · P2 ◐ — [A] CoreMark « TT, ran from ST-RAM » 8,70, NeoST 9,830 sous EmuTOS (+13,0 %) et 7,997 sous TOS 3.06 UK avec le lanceur officiel (−8,1 %) ; [A] NemBench, TT de dexterslab, lp, Moulinaie et Cyprian : ST-RAM 7,867 Mo/s en lecture et en écriture. Le banc NemBench donne 7,876 Mo/s en lecture et en écriture et 3,947 en copie, à 0,12 % près du fer. Chronométrer sur TT la boucle de liste chaînée isolée dans la [trace CoreMark](docs/PERFORMANCE.md#coremark-du-tt030-en-st-ram), cache chaud puis avec conflits, avant de revoir les créneaux de la ST-RAM.
+- **Écart CoreMark du TT en ST-RAM** · P2 ◐ — [A] CoreMark « TT, ran from ST-RAM » 8,70, NeoST 9,923 sous EmuTOS (+14,1 %) et 8,097 sous TOS 3.06 UK avec le lanceur officiel (−6,9 %) ; [A] NemBench, TT de dexterslab, lp, Moulinaie et Cyprian : ST-RAM 7,867 Mo/s en lecture et en écriture. Le banc NemBench donne 7,876 Mo/s en lecture et en écriture et 3,947 en copie, à 0,12 % près du fer. Chronométrer sur TT la boucle de liste chaînée isolée dans la [trace CoreMark](docs/PERFORMANCE.md#coremark-du-tt030-en-st-ram), cache chaud puis avec conflits, avant de revoir les créneaux de la ST-RAM.
 - **Recouvrement tête/queue du 68030** · P3 ⭘ — [B] UM § 11.3 : la queue d'une instruction recouvre la tête de la suivante ; Moira compte en séquence. Effet attendu faible (le Falcon de série fait ~3,9 horloges par `move.w (a0),Dn` en cache, NeoST 4,0) ; à reprendre après les familles d'instructions.
 - **TT030 et Falcon030 hors du bureau : essais réels** · P3 ⭘ — proposés depuis le 2026-12-04 par l'APK, la page web, la borne et tous les paquets, avec l'EmuTOS 512 Kio ([guide](docs/FALCON_BRINGUP.md#interfaces)). Restent :
   - Web : mesurer l'empreinte mémoire à la sauvegarde et à la reprise au plafond actuel de 256 Mio dans `check_web_jspi.mjs`, puis vérifier le refus d'une allocation au-delà du budget. Toute hausse du plafond dépend de ces résultats.

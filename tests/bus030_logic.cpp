@@ -254,6 +254,31 @@ void testFalconFieaCache() {
     expect(d[6] + d[7] == 6, "Falcon caches : 2 x TST.W (4,A0) = 12 horloges, remis (queue fea 2)", d[6] + d[7]);
 }
 
+void testTtMovepStRam() {
+    // Même phase initiale et même flux de mots d'instructions en ROM.
+    // Deux octets de plus : deux créneaux ST-RAM supplémentaires. Les
+    // quatre horloges de table en plus (14 contre 10) sont comprises dans
+    // ces transferts. Le registre de destination et le déplacement sont identiques.
+    auto duration = [](uint16_t opcode) {
+        Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+        tt.bus.rom = romWith({
+            0x46FC, 0x2700,                 // move #$2700,sr
+            0x41F8, 0x1000,                 // lea $1000.w,a0
+            opcode, 0,                      // movep.w/l en ST-RAM
+            0x60FE
+        });
+        tt.bus.romBase = 0xE00000;
+        tt.freezeHostClocks();
+        tt.reset();
+        stepTimes(tt, 2);
+        return stepTimes(tt, 1)[0];
+    };
+    const auto read = duration(0x0148) - duration(0x0108);
+    const auto write = duration(0x01C8) - duration(0x0188);
+    expect(read == 8, "TT : deux lectures MOVEP de plus en 32 horloges", read);
+    expect(write == 8, "TT : deux écritures MOVEP de plus en 32 horloges", write);
+}
+
 void testTtImmediateRegister() {
     Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
     tt.bus.rom = romWith({
@@ -398,6 +423,7 @@ int testBus030Cycles() {
     testFalconOperands();
     testFalconFullFormatCache();
     testFalconFieaCache();
+    testTtMovepStRam();
     testTtImmediateRegister();
     testFalconMoveCache();
     testFalconDspWordRead();

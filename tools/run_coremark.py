@@ -24,6 +24,7 @@ lance C:\\COREMARK.TOS par Pexec ; le score est lu dans la console (--console-lo
   python3 tools/run_coremark.py              # tous les cas, verdict
   python3 tools/run_coremark.py --only st-8  # un cas
   python3 tools/run_coremark.py --only tt-stram-tos306  # lanceur officiel depuis GEM
+  python3 tools/run_coremark.py --tt-placement-disks build/tt-placement
 
 Verdict par cas : écart au score publié dans la tolérance (TOL) → OK ; au-delà → ÉCART.
 Les cas marqués « connu » sont des écarts déjà au TODO. Ils s'affichent sans faire échouer le banc tant que --strict n'est pas donné. Un CoreMark qui ne se valide pas (« Correct
@@ -78,11 +79,11 @@ CASES = [
 ]
 
 
-def launcher(setup: list[int], executable: bytes = b"C:\\COREMARK.TOS") -> bytes:
+def launcher(setup: list[int], executable: bytes = b"C:\\COREMARK.TOS", *, retained_bytes: int = 1024) -> bytes:
     """PRG : Mshrink, Super, réglage, Super, Pexec(0, "C:\\COREMARK.TOS", "", NULL), Pterm0."""
     w = [0x2A6F, 0x0004, 0x4FFA, 0]                       # movea.l 4(sp),a5 ; lea pile(pc),sp
     fix = [(len(w) - 1, "stk")]
-    w += [0x2F3C, 0x0000, 0x0400, 0x2F0D, 0x4267, 0x3F3C, 0x004A, 0x4E41, 0x4FEF, 0x000C]
+    w += [0x2F3C, 0x0000, retained_bytes, 0x2F0D, 0x4267, 0x3F3C, 0x004A, 0x4E41, 0x4FEF, 0x000C]
     w += [0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F, 0x2E00]  # Super(0) ; move.l d0,d7
     w += setup
     w += [0x2F07, 0x3F3C, 0x0020, 0x4E41, 0x5C8F]          # Super(d7)
@@ -105,6 +106,21 @@ def launcher(setup: list[int], executable: bytes = b"C:\\COREMARK.TOS") -> bytes
         w[idx] = (2 * (at[label] - idx)) & 0xFFFF
     text = b"".join(x.to_bytes(2, "big") for x in w)
     return (0x601A).to_bytes(2, "big") + len(text).to_bytes(4, "big") + bytes(22) + text + bytes(4)
+
+
+def write_tt_placement_disks(directory: Path) -> None:
+    """Deux démarrages de TOS 3.06 depuis A: avec le même lanceur à deux octets près."""
+    from run_libretro import write_floppy
+
+    directory.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(ARCHIVE) as archive:
+        files = {name: archive.read(name) for name in ("COREMARK.TOS", "!RUNME.TOS", "AUTOEXEC.BAT")}
+    files["NEWDESK.INF"] = b"#a000000\r\n#Z 00 A:\\START.TOS@ \r\n#E 18 03 00 06\r\n"
+    for size in (1024, 1026):
+        files["START.TOS"] = launcher([], br"A:\!RUNME.TOS", retained_bytes=size)
+        path = directory / f"tt-coremark-{size}.st"
+        write_floppy(path, files)
+        print(path)
 
 
 def run_case(case, work: Path) -> tuple[float | None, str]:
@@ -135,7 +151,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", help="ids séparés par des virgules")
     ap.add_argument("--strict", action="store_true", help="les écarts connus échouent aussi")
+    ap.add_argument("--tt-placement-disks", metavar="DIR", type=Path,
+                    help="écrire les deux disquettes de mesure pour un TT sous TOS 3.06")
     a = ap.parse_args()
+    if a.tt_placement_disks is not None:
+        write_tt_placement_disks(a.tt_placement_disks)
+        return 0
     if not HEADLESS.exists():
         print(f"{HEADLESS} absent — cmake --build build", file=sys.stderr)
         return 2

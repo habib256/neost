@@ -153,6 +153,7 @@ struct CpuState {
     bool        bus030       = false;
     uint64_t    instrSeq     = 0;         // incrémenté avant chaque execute()
     uint64_t    b030Seq      = 0;
+    int         ttDeferredClocks = 0;     // horloges des transferts déjà faits, comptées à la fin de l’instruction
     uint32_t    b030Next     = 0;         // adresse qui prolongerait le dernier cycle
     moira::i64  b030Stamp    = -1;        // horloge du cœur à la fin du dernier cycle
     uint8_t     b030Kind     = 0;         // 1 lecture, 2 écriture, 3 lecture du flux d'instructions
@@ -1074,11 +1075,11 @@ public:
             //   sur la première moitié de chaque période de 500 ns de l'horloge de bus : le
             //   cycle attend le début de son créneau et dure la tranche entière. Hors
             //   affichage, le texte laisse entendre que le processeur peut prendre deux
-            //   tranches de suite ; non modélisé. La phase est lue sur l'horloge du cœur, en
-            //   retard du temps de table de l'instruction en cours (compté à sa fin). Tranché
+            //   tranches de suite ; non modélisé. Les transferts antérieurs de la même instruction
+            //   incluent leur part de table, que Moira ne facture qu’en fin d’instruction. Tranché
             //   par : le chronogramme du MCU, ou
             //   une boucle de lectures en ST-RAM chronométrée bordure contre affichage.
-            const int phase = int((getClock() + g_cur->cpuBias) & 15);
+            const int phase = int((getClock() + g_cur->cpuBias + g_cur->ttDeferredClocks) & 15);
             return ((16 - phase) & 15) + 8;
         }
         case Bus030Region::TtRam:
@@ -1158,6 +1159,9 @@ public:
         // Battement de rafale (TT-RAM seule, cf. cback) : même ligne de 16 octets, mot long.
         const bool beat = cont && bytes == 4 && r == Bus030Region::TtRam
                        && (a & ~15u) == ((s.b030Next - 4) & ~15u);
+        if (s.bus->machine == MachineType::Tt &&
+            (!s.inExecute || s.b030Seq != s.instrSeq || getClock() != s.b030Stamp))
+            s.ttDeferredClocks = 0;
         int clocks = bus030Clocks(r, beat, write);
         if (r == Bus030Region::StRam && s.bus->machine == MachineType::Falcon) {
             const int half = s.cpuMul == kDfbClock ? int(((getClock() % kDfbHz) * (2 * neost::pacing::cpuHzInt()) / kDfbHz) & 1)
@@ -1174,6 +1178,10 @@ public:
                          static_cast<long long>(getClock()), unsigned(a), write ? 'W' : fetch ? 'I' : 'R',
                          bytes, clocks, counted);
         }
+        // Sur le TT, le prochain accès doit voir la fin physique de celui-ci.
+        // Exemple : pour 8 horloges dont 2 de table, sync avance de 6 mais le
+        // prochain créneau se calcule 8 horloges après le départ.
+        if (s.bus->machine == MachineType::Tt && s.inExecute) s.ttDeferredClocks += counted;
         const int extra = clocks - counted;
         if (s.cpuMul == kDfbClock && r != Bus030Region::TtRam)
             const_cast<NeostMoira*>(this)->dfbBridgeWait(clocks, counted);

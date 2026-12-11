@@ -1080,3 +1080,26 @@ restent inconnues. Rejeu des deux parcours et contrôle du débit linéaire :
 python3 tools/run_coremark.py --only tt-stram,tt-stram-tos306
 python3 tools/run_nembench.py --only tt --strict
 ```
+
+Sur TT, les transferts successifs d’une même instruction se placent désormais
+sur la grille ST-RAM en incluant les horloges que le cœur facture en fin
+d’instruction. Dans la trace, le second accès prend 16 horloges contre 18
+auparavant. La phase de la grille reste une hypothèse [F]. Les deux parcours
+ci-dessus donnent désormais 9,923 et 8,097 it/s. NemBench conserve 7,876 Mio/s
+en lecture et en écriture et 3,947 Mio/s en copie.
+
+Pour isoler le placement, deux lancements directs depuis C: sous TOS 3.06 UK,
+avant cette correction, ne différaient que par la taille conservée par
+`Mshrink` dans le parent. Avec 1 024 puis 1 026 octets, les scores étaient
+7,997 et 9,760 it/s. Dans la boucle de liste, A2 passait de 2 à 0 modulo 4,
+avec le même CACR ($3111) et les mêmes CRC. Cela établit la sensibilité de
+NeoST au placement. Son amplitude sur un TT réel reste à mesurer.
+
+Pour reproduire la comparaison sur matériel, créer les deux disquettes avec
+`python3 tools/run_coremark.py --tt-placement-disks build/tt-placement`.
+Démarrer chaque image depuis A: avec TOS 3.06 UK, 4 Mio de ST-RAM, sans
+TT-RAM, dans le même mode vidéo et avec les mêmes caches. Les deux images
+diffèrent d’un octet et exécutent le lanceur officiel de CoreMark. Relever
+les itérations/s et les CRC à la pause finale. Avec ce démarrage depuis A:
+sur NeoST corrigé, les scores sont respectivement 9,892 et 8,103 it/s,
+avec validation de CoreMark dans les deux cas.
