@@ -1,30 +1,32 @@
 # Community 558
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Snap** (8 connections) — `src/core/Rewind.hpp`
-- **shared_ptr** (1 connections)
-- **vector** (1 connections)
-- **MediaCopy** (1 connections)
-- **MediaCopy** (1 connections)
-- **disk** (1 connections) — `src/core/Rewind.hpp`
-- **state** (1 connections) — `src/core/Rewind.hpp`
-- **stxWrites** (1 connections) — `src/core/Rewind.hpp`
+- **ikbd_irq_timing_logic.cpp** (7 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **testIkbdIrqTiming()** (3 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **main()** (2 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 281](Community_281.md) (1 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 483](Community_483.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Rewind.hpp`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

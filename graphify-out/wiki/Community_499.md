@@ -1,40 +1,31 @@
 # Community 499
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
-- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **vector** (3 connections)
-- **main()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **count** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **Kind** (10 connections) — `tests/ipf_image_logic.cpp`
+- **BAD_DATA_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **BAD_ID_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
+- **DELETED** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NO_DAM** (1 connections) — `tests/ipf_image_logic.cpp`
+- **NORMAL** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WEAK** (1 connections) — `tests/ipf_image_logic.cpp`
+- **WEAK_BYTE** (1 connections) — `tests/ipf_image_logic.cpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (6 shared connections)
-- [Community 245](Community_245.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 104](Community_104.md) (3 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `tests/ipf_image_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

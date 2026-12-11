@@ -1,13 +1,13 @@
 # Community 306
 
-> 49 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **HeatColumnCache** (22 connections) — `src/gui/HeatMapWindowState.hpp`
 - **ColumnImage** (21 connections) — `src/core/HeatMapView.hpp`
 - **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
-- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
+- **HeatCell** (10 connections) — `src/core/HeatMapView.hpp`
 - **vector** (2 connections)
 - **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **cells** (1 connections) — `src/core/HeatMapView.hpp`
@@ -23,33 +23,33 @@
 - **x1** (1 connections) — `src/core/HeatMapView.hpp`
 - **y0** (1 connections) — `src/core/HeatMapView.hpp`
 - **y1** (1 connections) — `src/core/HeatMapView.hpp`
+- **bg** (1 connections) — `src/core/HeatMapView.hpp`
+- **flags** (1 connections) — `src/core/HeatMapView.hpp`
+- **k** (1 connections) — `src/core/HeatMapView.hpp`
 - **gh** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **glowH** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **glowPx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **glowTex** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **glowValid** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **glowW** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- *... and 24 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 350](Community_350.md) (4 shared connections)
-- [Community 82](Community_82.md) (4 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
+- [Community 350](Community_350.md) (5 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
 - [Community 60](Community_60.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 - [Community 121](Community_121.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
 - `src/core/HeatMapView.hpp`
 - `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 69 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

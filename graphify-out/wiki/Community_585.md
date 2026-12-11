@@ -4,25 +4,30 @@
 
 ## Key Concepts
 
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (1 connections)
-- **Sector** (1 connections)
+- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **main()** (3 connections) — `tests/fuzz_devices.cpp`
+- **path** (2 connections)
 
 ## Relationships
 
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [Community 45](Community_45.md) (4 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
+- [Community 53](Community_53.md) (2 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
+- `src/io/Isp1160.hpp`
+- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (53%)
+- INFERRED: 9 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

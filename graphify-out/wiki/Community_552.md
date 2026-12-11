@@ -1,36 +1,33 @@
 # Community 552
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
-- **main()** (7 connections) — `tools/drive_memdiff.py`
-- **Server** (6 connections) — `tools/drive_memdiff.py`
-- **runs()** (3 connections) — `tools/drive_memdiff.py`
-- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
-- **.dump()** (3 connections) — `tools/drive_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
-- **read_word()** (2 connections) — `tools/drive_memdiff.py`
-- **.close()** (2 connections) — `tools/drive_memdiff.py`
-- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
+- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
+- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
+- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
+- **vector** (1 connections)
+- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
 
 ## Relationships
 
-- [Community 565](Community_565.md) (3 shared connections)
-- [Community 353](Community_353.md) (2 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 621](Community_621.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_memdiff.py`
+- `tests/blitter_share_gap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (67%)
+- INFERRED: 5 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

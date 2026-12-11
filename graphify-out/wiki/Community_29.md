@@ -1,11 +1,12 @@
 # Community 29
 
-> 56 nodes
+> 57 nodes
 
 ## Key Concepts
 
 - **UltraSatan** (38 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan.cpp** (21 connections) — `src/io/UltraSatan.cpp`
+- **.serialize()** (10 connections) — `src/io/UltraSatan.hpp`
 - **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
 - **Acsi::executeUltraSatan()** (7 connections) — `src/io/Acsi.cpp`
 - **Pending** (6 connections) — `src/io/UltraSatan.hpp`
@@ -19,7 +20,6 @@
 - **.writeData()** (4 connections) — `src/io/UltraSatan.hpp`
 - **.inquiryName()** (4 connections) — `src/io/UltraSatan.hpp`
 - **DateTime** (4 connections)
-- **.buildInquiry()** (3 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan::initFromHostTime()** (3 connections) — `src/io/UltraSatan.cpp`
 - **.catchUp()** (2 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan::catchUp()** (2 connections) — `src/io/UltraSatan.cpp`
@@ -29,20 +29,22 @@
 - **.readBuffer()** (2 connections) — `src/io/UltraSatan.hpp`
 - **.reset()** (2 connections) — `src/io/UltraSatan.hpp`
 - **.setClock()** (2 connections) — `src/io/UltraSatan.hpp`
-- *... and 31 more nodes in this community*
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (5 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 167](Community_167.md) (3 shared connections)
+- [Community 103](Community_103.md) (6 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
 - [Community 460](Community_460.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
 - [Community 19](Community_19.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
 - [Community 182](Community_182.md) (1 shared connections)
 - [Community 621](Community_621.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 - [Community 397](Community_397.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 88 (85%)
-- INFERRED: 16 (15%)
+- EXTRACTED: 89 (82%)
+- INFERRED: 20 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

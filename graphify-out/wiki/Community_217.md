@@ -1,13 +1,16 @@
 # Community 217
 
-> 49 nodes
+> 61 nodes
 
 ## Key Concepts
 
 - **Unit** (37 connections) — `src/io/FalconIde.hpp`
 - **Action** (12 connections) — `src/io/FalconIde.hpp`
 - **Phase** (7 connections) — `src/io/FalconIde.hpp`
+- **NeoST 0.7.0 — migration du cœur 68000** (7 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **Relevés du port sur le commit de code `ea55549d`** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
 - **array** (2 connections)
+- **Actualisation du pin au 28 novembre 2026** (2 connections) — `docs/MIGRATION_MOIRA_070.md`
 - **vector** (1 connections)
 - **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
 - **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
@@ -26,25 +29,23 @@
 - **Packet** (1 connections) — `src/io/FalconIde.hpp`
 - **action** (1 connections) — `src/io/FalconIde.hpp`
 - **block** (1 connections) — `src/io/FalconIde.hpp`
-- **buf** (1 connections) — `src/io/FalconIde.hpp`
-- **command** (1 connections) — `src/io/FalconIde.hpp`
-- **count** (1 connections) — `src/io/FalconIde.hpp`
-- *... and 24 more nodes in this community*
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
 - [Community 64](Community_64.md) (4 shared connections)
 - [Community 589](Community_589.md) (2 shared connections)
-- [Community 560](Community_560.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/MIGRATION_MOIRA_070.md`
 - `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 64 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

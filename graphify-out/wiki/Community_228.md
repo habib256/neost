@@ -1,63 +1,42 @@
 # Community 228
 
-> 42 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **DriveSoundMix** (22 connections) — `src/audio/DriveSoundMix.hpp`
-- **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
-- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
-- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
 - **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **.load()** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
-- **.mix()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
-- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **vector** (3 connections)
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
 - **size_t** (2 connections)
 - **vector** (2 connections)
-- **string** (2 connections)
 - **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **vector** (1 connections)
-- *... and 17 more nodes in this community*
+- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **motorRamp_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **startup_** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **gain** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **pcm** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **pos** (1 connections) — `src/audio/DriveSoundMix.hpp`
+- **voices_** (1 connections) — `src/audio/DriveSoundMix.hpp`
 
 ## Relationships
 
-- [Community 397](Community_397.md) (8 shared connections)
-- [Community 281](Community_281.md) (4 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 424](Community_424.md) (6 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
 - `src/audio/DriveSoundMix.hpp`
-- `src/core/Rewind.hpp`
-- `src/io/Fdc.hpp`
-- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (82%)
-- INFERRED: 16 (18%)
+- EXTRACTED: 27 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,26 @@
 # Community 580
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
+- **Dest** (6 connections) — `src/core/Crossbar.hpp`
+- **Dac** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
+- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (2 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

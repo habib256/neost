@@ -1,31 +1,26 @@
 # Community 608
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
-- **lines()** (5 connections) — `tools/make_doublerez_test.py`
-- **relative()** (4 connections) — `tools/make_doublerez_test.py`
-- **w()** (4 connections) — `tools/make_doublerez_test.py`
-- **delay()** (3 connections) — `tools/make_doublerez_test.py`
-- **label()** (3 connections) — `tools/make_doublerez_test.py`
-- **Path** (1 connections)
+- **Base** (5 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **E** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **TEN** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **TWO** (1 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
+- [Community 202](Community_202.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/make_doublerez_test.py`
+- `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

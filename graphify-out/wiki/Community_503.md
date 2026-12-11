@@ -1,41 +1,37 @@
 # Community 503
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **main()** (8 connections) — `tests/nat_backend_test.cpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
-- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
-- **.recv()** (4 connections) — `src/net/NatBackend.hpp`
-- **.send()** (3 connections) — `src/net/NatBackend.hpp`
-- **check()** (2 connections) — `tests/nat_backend_test.cpp`
-- **vector** (1 connections)
-- **Options** (1 connections)
-- **natpacket** (1 connections)
-- **socketcompat** (1 connections)
+- **.draw()** (13 connections) — `src/android/AndroidMenu.hpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **main()** (3 connections) — `tests/android_menu_preview.cpp`
+- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
+- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
 
 ## Relationships
 
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 275](Community_275.md) (4 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 588](Community_588.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 537](Community_537.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
-- `tests/nat_backend_test.cpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 13 (65%)
+- INFERRED: 7 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

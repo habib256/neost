@@ -1,47 +1,58 @@
 # Community 189
 
-> 14 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
-- **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Annexe — où sont passées les anciennes sections** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Bilan par sous-système** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Mode d'emploi** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Modèle d'horloge (`Machine::runFrame`)** (17 connections) — `DEV.md`
+- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
+- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
+- **Architecture** (8 connections) — `DEV.md`
+- **Cœur & boot** (7 connections) — `docs/IMPLEMENTED.md`
+- **.rollFrameInInstruction_()** (5 connections) — `src/core/Machine.hpp`
+- **Le CPU (Moira, cycle-exact)** (5 connections) — `DEV.md`
+- **Blitter** (5 connections) — `docs/IMPLEMENTED.md`
+- **.disassemble()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **.runFrame()** (4 connections) — `src/core/Machine.hpp`
+- **.endTimeslice()** (3 connections) — `src/core/Cpu68k.hpp`
+- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
+- **.requestParkedAbort()** (2 connections) — `src/core/Machine.hpp`
+- **.lastRunFrames()** (2 connections) — `src/core/Machine.hpp`
+- **string** (1 connections)
+- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
+- **Bisect** (1 connections) — `DEV.md`
+- **Builds spécialisés** (1 connections) — `DEV.md`
+- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
+- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
 
 ## Relationships
 
-- [Community 408](Community_408.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 405](Community_405.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 213](Community_213.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
+- `DEV.md`
+- `docs/IMPLEMENTED.md`
+- `extern/moira/Moira/Moira.h`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 31 (43%)
+- INFERRED: 41 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

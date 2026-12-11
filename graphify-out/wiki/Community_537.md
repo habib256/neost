@@ -4,26 +4,27 @@
 
 ## Key Concepts
 
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **accepted** (1 connections) — `src/net/MidiRing.hpp`
-- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
-- **foreign** (1 connections) — `src/net/MidiRing.hpp`
-- **lost** (1 connections) — `src/net/MidiRing.hpp`
-- **malformed** (1 connections) — `src/net/MidiRing.hpp`
-- **overflow** (1 connections) — `src/net/MidiRing.hpp`
+- **Port** (9 connections) — `src/io/PortDevices.hpp`
+- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
+- **Printer** (1 connections) — `src/io/PortDevices.hpp`
+- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

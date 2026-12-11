@@ -1,31 +1,26 @@
 # Community 611
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **MidiZones.hpp** (10 connections) — `src/audio/MidiZones.hpp`
-- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
-- **vector** (3 connections)
-- **string** (2 connections)
+- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
+- **Data** (1 connections) — `src/core/Cpu68k.hpp`
+- **Fetch** (1 connections) — `src/core/Cpu68k.hpp`
+- **Outside** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 186](Community_186.md) (4 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiZones.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,39 @@
 # Community 424
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
-- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
-- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
-- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
-- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
-- **.open()** (4 connections) — `src/net/MidiRing.hpp`
-- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **.load()** (6 connections) — `src/audio/DriveSoundMix.hpp`
+- **.mix()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (3 connections) — `src/audio/DriveSoundMix.hpp`
+- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **string** (2 connections)
 - **vector** (1 connections)
 
 ## Relationships
 
-- [Community 70](Community_70.md) (7 shared connections)
-- [Community 397](Community_397.md) (5 shared connections)
-- [Community 327](Community_327.md) (3 shared connections)
-- [Community 470](Community_470.md) (3 shared connections)
-- [Community 689](Community_689.md) (2 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
+- [Community 228](Community_228.md) (6 shared connections)
+- [Community 281](Community_281.md) (3 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 508](Community_508.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
-- `tests/midi_ring_logic.cpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (43%)
-- INFERRED: 21 (57%)
+- EXTRACTED: 23 (82%)
+- INFERRED: 5 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

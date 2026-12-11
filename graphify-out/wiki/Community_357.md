@@ -11,18 +11,18 @@
 - **videlBitmapLayout()** (8 connections) — `src/core/BitmapView.cpp`
 - **.reg16()** (6 connections) — `src/core/Videl.hpp`
 - **screenBitmapLayout()** (6 connections) — `src/core/BitmapView.cpp`
-- **.stCompatible()** (5 connections) — `src/core/Videl.hpp`
 - **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
 - **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
-- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
 - **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
+- **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **.falconPaletteByte()** (3 connections) — `src/core/Videl.hpp`
 - **bitmapBytes()** (3 connections) — `src/core/BitmapView.cpp`
 - **bitmapGrayPalette()** (3 connections) — `src/core/BitmapView.cpp`
 - **bitmapPixelIndex()** (3 connections) — `src/core/BitmapView.cpp`
 - **ttBitmapLayout()** (3 connections) — `src/core/BitmapView.cpp`
 - **Interfaces** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **Bus** (2 connections)
 - **Videl** (2 connections)
 - **size_t** (1 connections)
 - **height** (1 connections) — `src/core/BitmapView.hpp`
@@ -32,16 +32,18 @@
 
 ## Relationships
 
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 162](Community_162.md) (6 shared connections)
-- [Community 155](Community_155.md) (3 shared connections)
-- [Community 504](Community_504.md) (3 shared connections)
+- [Community 162](Community_162.md) (4 shared connections)
+- [Community 434](Community_434.md) (3 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
 - [Community 183](Community_183.md) (2 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
 - [Community 169](Community_169.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 53 (74%)
-- INFERRED: 19 (26%)
+- EXTRACTED: 51 (75%)
+- INFERRED: 17 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,32 +4,25 @@
 
 ## Key Concepts
 
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
-- **alloc()** (2 connections) — `tools/run_libretro.py`
-- **fat()** (2 connections) — `tools/run_libretro.py`
-- **entry()** (1 connections) — `tools/run_libretro.py`
-- **Volume FAT12 de 720 Kio ou 1 440 Kio, NON amorçable. `files` = {"NOM.EXT" ou…** (1 connections) — `tools/run_libretro.py`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **busHz** (1 connections) — `src/core/Pacing.hpp`
+- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
+- **label** (1 connections) — `src/core/Pacing.hpp`
+- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
+- **name** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 164](Community_164.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/run_libretro.py`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (79%)
-- INFERRED: 3 (21%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

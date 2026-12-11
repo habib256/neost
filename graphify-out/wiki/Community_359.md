@@ -13,11 +13,11 @@
 - **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
 - **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
 - **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
 - **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
 - **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
 - **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
 - **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (3 connections) — `TODO.md`
 - **.onFalconScsiEvent()** (2 connections) — `src/io/Fdc.hpp`
 - **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
 - **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
@@ -36,13 +36,13 @@
 - [Community 12](Community_12.md) (6 shared connections)
 - [Community 327](Community_327.md) (4 shared connections)
 - [Community 28](Community_28.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
 - [Community 9](Community_9.md) (3 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 464](Community_464.md) (2 shared connections)
+- [Community 116](Community_116.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
 - [Community 52](Community_52.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
 
@@ -59,8 +59,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (63%)
-- INFERRED: 28 (37%)
+- EXTRACTED: 48 (62%)
+- INFERRED: 30 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

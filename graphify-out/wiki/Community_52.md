@@ -1,6 +1,6 @@
 # Community 52
 
-> 52 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
 - **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
+- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
 - **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
 - **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
@@ -28,19 +29,19 @@
 - **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
 - **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
 - **.nextSectorIDStx()** (8 connections) — `src/io/Fdc.hpp`
-- **.readSectorStx()** (8 connections) — `src/io/Fdc.hpp`
-- *... and 27 more nodes in this community*
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (69 shared connections)
-- [Community 9](Community_9.md) (53 shared connections)
+- [Community 12](Community_12.md) (77 shared connections)
+- [Community 9](Community_9.md) (50 shared connections)
 - [Community 264](Community_264.md) (4 shared connections)
-- [Community 243](Community_243.md) (2 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 504](Community_504.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 435](Community_435.md) (3 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 - [Community 621](Community_621.md) (1 shared connections)
 - [Community 359](Community_359.md) (1 shared connections)
 - [Community 7](Community_7.md) (1 shared connections)
@@ -52,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 212 (74%)
-- INFERRED: 74 (26%)
+- EXTRACTED: 228 (73%)
+- INFERRED: 85 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

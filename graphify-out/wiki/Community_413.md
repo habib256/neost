@@ -1,39 +1,42 @@
 # Community 413
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
+- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
+- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
+- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
+- **path** (2 connections)
+- **string** (2 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 212](Community_212.md) (2 shared connections)
+- [Community 673](Community_673.md) (15 shared connections)
+- [Community 100](Community_100.md) (6 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 352](Community_352.md) (4 shared connections)
+- [Community 376](Community_376.md) (3 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_stop_logic.cpp`
+- `CHANGELOG.md`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (82%)
-- INFERRED: 5 (18%)
+- EXTRACTED: 40 (75%)
+- INFERRED: 13 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,39 +1,39 @@
 # Community 180
 
-> 38 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **Regs030** (28 connections) — `src/core/Cpu68k.hpp`
-- **Regs030** (26 connections) — `src/core/Cpu68k.hpp`
 - **AtcLine** (9 connections) — `src/core/Cpu68k.hpp`
 - **.atcLines()** (5 connections) — `src/core/Cpu68k.hpp`
 - **5.c Ce que NeoST a dû patcher pour le 68030 et ce qui serait à refaire** (4 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **Cpu68k::regs030()** (2 connections) — `src/core/Cpu68k.cpp`
-- **caar** (2 connections) — `src/core/Cpu68k.hpp`
-- **cacr** (2 connections) — `src/core/Cpu68k.hpp`
-- **cpu030** (2 connections) — `src/core/Cpu68k.hpp`
-- **crp** (2 connections) — `src/core/Cpu68k.hpp`
-- **dfc** (2 connections) — `src/core/Cpu68k.hpp`
-- **fc** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpcr** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpiar** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpMantissa** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpSignExp** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpsr** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpu** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpu68881** (2 connections) — `src/core/Cpu68k.hpp`
-- **fpValue** (2 connections) — `src/core/Cpu68k.hpp`
-- **isp** (2 connections) — `src/core/Cpu68k.hpp`
-- **mmuEnabled** (2 connections) — `src/core/Cpu68k.hpp`
-- **mmusr** (2 connections) — `src/core/Cpu68k.hpp`
-- **msp** (2 connections) — `src/core/Cpu68k.hpp`
-- **sfc** (2 connections) — `src/core/Cpu68k.hpp`
-- *... and 13 more nodes in this community*
+- **busError** (1 connections) — `src/core/Cpu68k.hpp`
+- **ci** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **logical** (1 connections) — `src/core/Cpu68k.hpp`
+- **modified** (1 connections) — `src/core/Cpu68k.hpp`
+- **physical** (1 connections) — `src/core/Cpu68k.hpp`
+- **wp** (1 connections) — `src/core/Cpu68k.hpp`
+- **caar** (1 connections) — `src/core/Cpu68k.hpp`
+- **cacr** (1 connections) — `src/core/Cpu68k.hpp`
+- **cpu030** (1 connections) — `src/core/Cpu68k.hpp`
+- **crp** (1 connections) — `src/core/Cpu68k.hpp`
+- **dfc** (1 connections) — `src/core/Cpu68k.hpp`
+- **fc** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpcr** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpiar** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpMantissa** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpSignExp** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpsr** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpu** (1 connections) — `src/core/Cpu68k.hpp`
+- **fpu68881** (1 connections) — `src/core/Cpu68k.hpp`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (6 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
 - [Community 42](Community_42.md) (1 shared connections)
 - [Community 226](Community_226.md) (1 shared connections)
 - [Community 327](Community_327.md) (1 shared connections)
@@ -46,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 66 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 40 (91%)
+- INFERRED: 4 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

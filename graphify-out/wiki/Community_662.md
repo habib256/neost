@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **How** (5 connections) — `tests/state_lost_logic.cpp`
-- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
-- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
-- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
+- **Checks** (4 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **count** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/state_lost_logic.cpp`
+- `tests/mfp_internal_loopback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

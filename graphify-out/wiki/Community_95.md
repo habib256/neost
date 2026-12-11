@@ -1,52 +1,65 @@
 # Community 95
 
-> 21 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **iso_image()** (15 connections) — `tools/run_cdrom.py`
-- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
-- **emutos512_core()** (11 connections) — `tools/run_libretro.py`
-- **case_cdrom_iso()** (8 connections) — `tools/run_libretro.py`
-- **audio_body()** (6 connections) — `tools/run_cdrom.py`
-- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
-- **case_scsi_targets()** (6 connections) — `tools/run_libretro.py`
-- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
-- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
-- **drvmap()** (4 connections) — `tools/run_libretro.py`
-- **case_tt_ram_option()** (3 connections) — `tools/run_libretro.py`
-- **body()** (1 connections) — `tools/run_cdrom.py`
-- **put()** (1 connections) — `tools/run_cdrom.py`
-- **psg_adc()** (1 connections) — `tools/run_libretro.py`
-- **Rend (image, LBA du fichier témoin). Racine au bloc 20, fichier au bloc 21.** (1 connections) — `tools/run_cdrom.py`
-- **Cœur avec EmuTOS 512 Kio (TT ou Falcon) ; None si la ROM n'est pas déposée.** (1 connections) — `tools/run_libretro.py`
-- **TT : neost_tt_ram propose les tailles du headless jusqu'à 1 024 Mio (cartes de…** (1 connections) — `tools/run_libretro.py`
-- **TT : une liste .m3u de deux disques SCSI monte les cibles 0 et 1 (copie privée…** (1 connections) — `tools/run_libretro.py`
-- **CD seul, avec deux disques SCSI sur TT, ou sur ATAPI derrière un IDE Falcon.** (1 connections) — `tools/run_libretro.py`
-- **Disques compacts dans Disc Control : une liste .m3u de deux disques (`.cue`…** (1 connections) — `tools/run_libretro.py`
-- **Une piste CD lue par le 68030, d'abord via Audio In, puis via le micro.** (1 connections) — `tools/run_libretro.py`
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
+- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **Bus::resetTtIo()** (5 connections) — `src/core/Bus.cpp`
+- **.readTtSccDma()** (4 connections) — `src/core/Bus.hpp`
+- **.syncTtSccDmaIrq()** (4 connections) — `src/core/Bus.hpp`
+- **.mbit()** (4 connections) — `src/core/Bus.hpp`
+- **.mmioChipAt()** (4 connections) — `src/core/Bus.hpp`
+- **size_t** (4 connections)
+- **Bus** (4 connections)
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **.resetTtSccDma()** (3 connections) — `src/core/Bus.hpp`
+- **Bus::resetTtSccDma()** (3 connections) — `src/core/Bus.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 69](Community_69.md) (14 shared connections)
-- [Community 646](Community_646.md) (13 shared connections)
-- [Community 273](Community_273.md) (7 shared connections)
-- [Community 146](Community_146.md) (3 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 632](Community_632.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 14](Community_14.md) (21 shared connections)
+- [Community 460](Community_460.md) (12 shared connections)
+- [Community 19](Community_19.md) (5 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 88](Community_88.md) (4 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_cdrom.py`
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/io/TtRtc.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 70 (52%)
+- INFERRED: 64 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

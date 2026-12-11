@@ -1,41 +1,31 @@
 # Community 475
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **NatBackend.cpp** (22 connections) — `src/net/NatBackend.cpp`
-- **impl_** (4 connections) — `src/net/NatBackend.hpp`
-- **NatBackend::close()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::isOpen()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::nicReset()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::poll()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::rxFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **NatBackend::txFrames()** (2 connections) — `src/net/NatBackend.cpp`
-- **natallowlist** (2 connections)
-- **NatBackend::NatBackend()** (1 connections) — `src/net/NatBackend.cpp`
-- **trace** (1 connections) — `src/net/NatBackend.cpp`
-- **builtinnatbackend** (1 connections)
+- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
+- **capW** (1 connections) — `src/core/DmaSound.hpp`
+- **cycle** (1 connections) — `src/core/DmaSound.hpp`
+- **end** (1 connections) — `src/core/DmaSound.hpp`
+- **kind** (1 connections) — `src/core/DmaSound.hpp`
+- **mode** (1 connections) — `src/core/DmaSound.hpp`
+- **repeat** (1 connections) — `src/core/DmaSound.hpp`
+- **start** (1 connections) — `src/core/DmaSound.hpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (7 shared connections)
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 503](Community_503.md) (4 shared connections)
-- [Community 400](Community_400.md) (3 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `src/core/DmaSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

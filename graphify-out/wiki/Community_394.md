@@ -1,40 +1,41 @@
 # Community 394
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
-- [Community 350](Community_350.md) (4 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
+- [Community 621](Community_621.md) (3 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 352](Community_352.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 17 (77%)
+- INFERRED: 5 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

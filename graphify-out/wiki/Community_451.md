@@ -1,44 +1,36 @@
 # Community 451
 
-> 13 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.write()** (11 connections) — `src/io/FalconNvram.hpp`
-- **.read()** (8 connections) — `src/io/FalconNvram.hpp`
-- **.internal()** (7 connections) — `src/io/FalconNvram.hpp`
-- **.userCopy()** (7 connections) — `src/io/FalconNvram.hpp`
-- **Rtc** (7 connections)
-- **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
-- **DateTime** (5 connections)
-- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.restartSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **.select()** (3 connections) — `src/io/FalconNvram.hpp`
-- **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
-- **.running()** (2 connections) — `src/io/FalconNvram.hpp`
+- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
+- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
+- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
+- **displaySize()** (3 connections) — `src/web/main_web.cpp`
+- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_fullscreen()** (3 connections) — `src/web/main_web.cpp`
+- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
+- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
+- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 372](Community_372.md) (9 shared connections)
-- [Community 116](Community_116.md) (7 shared connections)
-- [Community 182](Community_182.md) (7 shared connections)
-- [Community 102](Community_102.md) (3 shared connections)
-- [Community 504](Community_504.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 43](Community_43.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/FalconNvram.hpp`
-- `src/io/Rtc.hpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (61%)
-- INFERRED: 20 (39%)
+- EXTRACTED: 20 (77%)
+- INFERRED: 6 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,64 +1,65 @@
 # Community 401
 
-> 65 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **run_os_judges.py** (29 connections) — `tools/run_os_judges.py`
 - **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
 - **inspect_badmood.py** (15 connections) — `tools/inspect_badmood.py`
+- **run_cyclebench.py** (15 connections) — `tools/run_cyclebench.py`
 - **LegendCases** (14 connections) — `tools/check_atari_legend.py`
 - **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
 - **.export()** (13 connections) — `tools/check_atari_legend.py`
-- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **stat** (12 connections)
+- **collections** (13 connections)
+- **check_demozoo.py** (12 connections) — `tools/check_demozoo.py`
 - **main()** (9 connections) — `tools/import_atari_legend.py`
-- **case_mint()** (9 connections) — `tools/run_os_judges.py`
 - **csv** (9 connections)
 - **inspect()** (8 connections) — `tools/inspect_badmood.py`
 - **gzip** (8 connections)
 - **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
 - **main()** (7 connections) — `tools/import_demozoo.py`
-- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
-- **headless()** (6 connections) — `tools/run_os_judges.py`
+- **measure()** (7 connections) — `tools/run_cyclebench.py`
 - **read_export()** (6 connections) — `tools/import_atari_legend.py`
-- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
 - **recognise()** (5 connections) — `tools/import_atari_legend.py`
 - **read_export()** (5 connections) — `tools/import_demozoo.py`
-- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
-- **launcher()** (5 connections) — `tools/run_os_judges.py`
-- **main()** (5 connections) — `tools/run_os_judges.py`
-- **media()** (5 connections) — `tools/run_os_judges.py`
-- *... and 40 more nodes in this community*
+- **check()** (5 connections) — `tools/run_cyclebench.py`
+- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
+- **game_label()** (4 connections) — `tools/import_atari_legend.py`
+- **label()** (4 connections) — `tools/import_atari_legend.py`
+- **decode()** (4 connections) — `tools/import_demozoo.py`
+- **main()** (4 connections) — `tools/run_cyclebench.py`
+- **run_timed()** (4 connections) — `tools/run_cyclebench.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (23 shared connections)
-- [Community 353](Community_353.md) (21 shared connections)
-- [Community 304](Community_304.md) (10 shared connections)
-- [Community 48](Community_48.md) (5 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 419](Community_419.md) (2 shared connections)
+- [Community 565](Community_565.md) (35 shared connections)
+- [Community 353](Community_353.md) (10 shared connections)
+- [Community 304](Community_304.md) (7 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 419](Community_419.md) (3 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
 - [Community 164](Community_164.md) (2 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 178](Community_178.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
 
 ## Source Files
 
 - `tools/check_atari_legend.py`
 - `tools/check_demozoo.py`
+- `tools/check_warum_dsp_trace.py`
 - `tools/import_atari_legend.py`
 - `tools/import_demozoo.py`
 - `tools/inspect_badmood.py`
-- `tools/run_os_judges.py`
+- `tools/run_cyclebench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 210 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 175 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

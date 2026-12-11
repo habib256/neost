@@ -1,6 +1,6 @@
 # Community 121
 
-> 77 nodes
+> 76 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,21 @@
 - **keyboard()** (8 connections) — `src/gui/HeatMapWindow.cpp`
 - **heatRegionName()** (7 connections) — `src/gui/HeatMapCanvas.cpp`
 - **clearMap()** (7 connections) — `src/gui/HeatMapWindow.cpp`
-- *... and 52 more nodes in this community*
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
 - [Community 221](Community_221.md) (24 shared connections)
-- [Community 397](Community_397.md) (17 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 165](Community_165.md) (6 shared connections)
+- [Community 397](Community_397.md) (14 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 242](Community_242.md) (7 shared connections)
+- [Community 352](Community_352.md) (7 shared connections)
 - [Community 141](Community_141.md) (5 shared connections)
-- [Community 362](Community_362.md) (5 shared connections)
 - [Community 216](Community_216.md) (4 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
 - [Community 82](Community_82.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 167](Community_167.md) (4 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 165](Community_165.md) (4 shared connections)
 - [Community 504](Community_504.md) (3 shared connections)
 
 ## Source Files
@@ -57,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 250 (75%)
+- EXTRACTED: 248 (75%)
 - INFERRED: 84 (25%)
 - AMBIGUOUS: 0 (0%)
 

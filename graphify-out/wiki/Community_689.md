@@ -1,29 +1,27 @@
 # Community 689
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
+- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 424](Community_424.md) (2 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
+- `CHANGELOG.md`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (55%)
-- INFERRED: 5 (45%)
+- EXTRACTED: 2 (50%)
+- INFERRED: 2 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

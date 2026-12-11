@@ -1,41 +1,50 @@
 # Community 362
 
-> 12 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **CellRef** (18 connections) — `src/core/HeatMapView.hpp`
-- **CellRange** (14 connections) — `src/core/HeatMapView.hpp`
-- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
-- **spanCells()** (6 connections) — `src/core/HeatMapView.cpp`
-- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **valid** (1 connections) — `src/core/HeatMapView.hpp`
-- **cell** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
+- **.write()** (6 connections) — `src/io/TtRtc.hpp`
+- **.serialize()** (5 connections) — `src/io/TtRtc.hpp`
+- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
+- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
+- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
+- **.loadBatteryImage()** (3 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::batteryImage()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
+- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
+- **string** (1 connections)
+- **string_view** (1 connections)
+- **StateArchive** (1 connections)
 
 ## Relationships
 
-- [Community 141](Community_141.md) (10 shared connections)
-- [Community 82](Community_82.md) (6 shared connections)
-- [Community 121](Community_121.md) (5 shared connections)
-- [Community 350](Community_350.md) (5 shared connections)
-- [Community 221](Community_221.md) (3 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
+- [Community 124](Community_124.md) (12 shared connections)
+- [Community 293](Community_293.md) (10 shared connections)
+- [Community 182](Community_182.md) (3 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 660](Community_660.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 683](Community_683.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (82%)
-- INFERRED: 8 (18%)
+- EXTRACTED: 43 (78%)
+- INFERRED: 12 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

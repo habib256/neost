@@ -1,11 +1,14 @@
 # Community 77
 
-> 109 nodes
+> 128 nodes
 
 ## Key Concepts
 
 - **Dsp56001.cpp** (104 connections) — `src/io/Dsp56001.cpp`
 - **.dsp_set_interrupt()** (21 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
+- **DspSsiLink** (9 connections) — `src/io/Dsp56001.hpp`
+- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::dsp_reset()** (8 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::hardwareReset()** (8 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::ssiIntRun()** (8 connections) — `src/io/Dsp56001.cpp`
@@ -26,25 +29,22 @@
 - **Dsp56001::Core::ssiPccChanged()** (5 connections) — `src/io/Dsp56001.cpp`
 - **.dsp_core_hostport_update_trdy()** (4 connections) — `src/io/Dsp56001Core.hpp`
 - **.omrChanged()** (4 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiIntSchedule()** (4 connections) — `src/io/Dsp56001Core.hpp`
-- **.ssiResetFlags()** (4 connections) — `src/io/Dsp56001Core.hpp`
-- **Dsp56001::Core::dsp_core_dsp2host()** (4 connections) — `src/io/Dsp56001.cpp`
-- *... and 84 more nodes in this community*
+- *... and 103 more nodes in this community*
 
 ## Relationships
 
-- [Community 31](Community_31.md) (84 shared connections)
+- [Community 31](Community_31.md) (102 shared connections)
+- [Community 389](Community_389.md) (9 shared connections)
 - [Community 163](Community_163.md) (9 shared connections)
+- [Community 32](Community_32.md) (8 shared connections)
 - [Community 33](Community_33.md) (8 shared connections)
-- [Community 389](Community_389.md) (7 shared connections)
-- [Community 119](Community_119.md) (6 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 332](Community_332.md) (5 shared connections)
+- [Community 119](Community_119.md) (7 shared connections)
 - [Community 386](Community_386.md) (5 shared connections)
-- [Community 167](Community_167.md) (5 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 133](Community_133.md) (3 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
+- [Community 352](Community_352.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
 - [Community 298](Community_298.md) (2 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,10 +52,11 @@
 - `src/io/Dsp56001.hpp`
 - `src/io/Dsp56001Core.hpp`
 - `src/io/Dsp56001Ops.cpp`
+- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 295 (98%)
+- EXTRACTED: 337 (98%)
 - INFERRED: 7 (2%)
 - AMBIGUOUS: 0 (0%)
 

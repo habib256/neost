@@ -1,63 +1,56 @@
 # Community 131
 
-> 64 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **run_etalons.py** (35 connections) — `tools/run_etalons.py`
-- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
-- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
 - **main()** (15 connections) — `tools/run_etalons.py`
 - **run_one()** (14 connections) — `tools/run_etalons.py`
-- **main()** (14 connections) — `tools/run_spec512_truth.py`
-- **report_cases()** (11 connections) — `tools/suite_result.py`
 - **run_timed()** (10 connections) — `tools/run_etalons.py`
-- **suite_result.py** (10 connections) — `tools/suite_result.py`
 - **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
-- **run_one()** (7 connections) — `tools/run_selftests.py`
 - **Path** (7 connections)
-- **Fat** (6 connections) — `tools/run_spec512_truth.py`
 - **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
-- **finish_results()** (6 connections) — `tools/run_spec512_truth.py`
 - **compare_shots()** (5 connections) — `tools/run_etalons.py`
 - **headless_cmd()** (5 connections) — `tools/run_etalons.py`
 - **missing_disk()** (5 connections) — `tools/run_etalons.py`
 - **oracle_blocker()** (5 connections) — `tools/run_etalons.py`
 - **run_hatari_oracle()** (5 connections) — `tools/run_etalons.py`
 - **verify_refs()** (5 connections) — `tools/run_etalons.py`
-- **ensure_rom_asset()** (5 connections) — `tools/run_selftests.py`
-- **main()** (5 connections) — `tools/run_selftests.py`
-- **run_timed()** (5 connections) — `tools/run_selftests.py`
-- **.walk()** (5 connections) — `tools/run_spec512_truth.py`
-- *... and 39 more nodes in this community*
+- **oracle_env()** (4 connections) — `tools/run_etalons.py`
+- **_ref_content()** (4 connections) — `tools/run_etalons.py`
+- **resolve_ref()** (4 connections) — `tools/run_etalons.py`
+- **uses_media()** (4 connections) — `tools/run_etalons.py`
+- **ensure_disk()** (3 connections) — `tools/run_etalons.py`
+- **ladder_errors()** (3 connections) — `tools/run_etalons.py`
+- **load_manifest()** (3 connections) — `tools/run_etalons.py`
+- **_png_dims()** (3 connections) — `tools/run_etalons.py`
+- **rom_is_free()** (3 connections) — `tools/run_etalons.py`
+- **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
+- **run_selftest()** (3 connections) — `tools/run_etalons.py`
+- **ladder_summary()** (2 connections) — `tools/run_etalons.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 353](Community_353.md) (20 shared connections)
-- [Community 565](Community_565.md) (15 shared connections)
-- [Community 34](Community_34.md) (6 shared connections)
-- [Community 128](Community_128.md) (3 shared connections)
-- [Community 3](Community_3.md) (3 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
+- [Community 565](Community_565.md) (8 shared connections)
+- [Community 353](Community_353.md) (7 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
+- [Community 34](Community_34.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
 - [Community 253](Community_253.md) (1 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
 - [Community 91](Community_91.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `tools/run_etalons.py`
-- `tools/run_selftests.py`
-- `tools/run_spec512_truth.py`
-- `tools/suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 183 (97%)
-- INFERRED: 6 (3%)
+- EXTRACTED: 96 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

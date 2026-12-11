@@ -1,64 +1,78 @@
 # Community 20
 
-> 64 nodes
+> 88 nodes
 
 ## Key Concepts
 
-- **os** (97 connections)
-- **time** (23 connections)
-- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
-- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
-- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **main()** (13 connections) — `tools/bench_badmood.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
-- **host_info()** (10 connections) — `tools/run_perfbench.py`
-- **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
-- **run()** (7 connections) — `tools/run_perfbench.py`
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **platform** (7 connections)
-- **launcher()** (6 connections) — `tools/bench_badmood.py`
-- **prepare_hatari()** (6 connections) — `tools/bench_badmood.py`
-- **main()** (6 connections) — `tools/make_ref_traces.py`
-- **budget()** (6 connections) — `tools/run_perfbench.py`
-- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
-- **measure_load()** (6 connections) — `tools/run_perfbench.py`
-- **entry_args()** (5 connections) — `tools/make_ref_traces.py`
-- **features()** (5 connections) — `tools/run_closure_intro_guard.py`
-- *... and 39 more nodes in this community*
+- **main()** (247 connections) — `tests/selftest_logic.cpp`
+- **selftest_logic.cpp** (124 connections) — `tests/selftest_logic.cpp`
+- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
+- **checkBool()** (52 connections) — `tests/selftest_logic.cpp`
+- **.run()** (31 connections) — `src/core/Cpu68k.hpp`
+- **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
+- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
+- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
+- **.saveState()** (22 connections) — `src/core/Machine.hpp`
+- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
+- **checkInt()** (21 connections) — `tests/selftest_logic.cpp`
+- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
+- **.loadState()** (20 connections) — `src/core/Machine.hpp`
+- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
+- **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
+- **Frontend & outillage** (17 connections) — `docs/IMPLEMENTED.md`
+- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
+- **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
+- **testGmSynth()** (11 connections) — `tests/selftest_logic.cpp`
+- **testYmDacContinuity()** (11 connections) — `tests/selftest_logic.cpp`
+- **testYmEventDomain()** (11 connections) — `tests/selftest_logic.cpp`
+- **testAdcPsgRecord()** (10 connections) — `tests/crossbar_logic.cpp`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 565](Community_565.md) (46 shared connections)
-- [Community 353](Community_353.md) (30 shared connections)
-- [Community 34](Community_34.md) (13 shared connections)
-- [Community 48](Community_48.md) (11 shared connections)
-- [Community 39](Community_39.md) (11 shared connections)
-- [Community 543](Community_543.md) (10 shared connections)
-- [Community 304](Community_304.md) (7 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 3](Community_3.md) (5 shared connections)
-- [Community 61](Community_61.md) (5 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 91](Community_91.md) (4 shared connections)
+- [Community 102](Community_102.md) (62 shared connections)
+- [Community 230](Community_230.md) (36 shared connections)
+- [Community 467](Community_467.md) (33 shared connections)
+- [Community 352](Community_352.md) (28 shared connections)
+- [Community 397](Community_397.md) (28 shared connections)
+- [Community 10](Community_10.md) (24 shared connections)
+- [Community 621](Community_621.md) (24 shared connections)
+- [Community 327](Community_327.md) (21 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 58](Community_58.md) (18 shared connections)
+- [Community 373](Community_373.md) (18 shared connections)
+- [Community 292](Community_292.md) (16 shared connections)
 
 ## Source Files
 
-- `tools/bench_badmood.py`
-- `tools/bench_badmood_dfb1.py`
-- `tools/drive_explore.py`
-- `tools/make_ref_traces.py`
-- `tools/run_closure_intro_guard.py`
-- `tools/run_perfbench.py`
+- `docs/IMPLEMENTED.md`
+- `src/audio/MidiInHost.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/CartridgeKey.hpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/crossbar_logic.cpp`
+- `tests/ikbd_clock_rate_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/libretro_frontier_logic.cpp`
+- `tests/machine_mfp_tx_logic.cpp`
+- `tests/machine_midi_logic.cpp`
+- `tests/mfp_mode_change_logic.cpp`
+- `tests/mfp_pulse_logic.cpp`
+- `tests/psg_odd_write_logic.cpp`
+- `tests/selftest_logic.cpp`
+- `tests/tt_audio_level_logic.cpp`
+- `tests/tt_fpu_model_logic.cpp`
+- `tests/tt_ring_indicator_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 304 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 370 (41%)
+- INFERRED: 528 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

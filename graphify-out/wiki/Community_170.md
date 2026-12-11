@@ -1,55 +1,50 @@
 # Community 170
 
-> 25 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
-- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
-- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
-- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::available()** (4 connections) — `src/audio/Mt32Synth.cpp`
-- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
-- **.byteAt()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
-- **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
-- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
-- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::clearEvents()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::panic()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **dataBytesFor()** (2 connections) — `src/audio/Mt32Synth.cpp`
-- **string** (2 connections)
-- **ROMImage** (2 connections)
-- **.showLCDMessage()** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **Mt32Synth::Mt32Synth()** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **path** (1 connections)
-- **ReportHandler** (1 connections)
-- **va_list** (1 connections)
-- **foreignSysexSeen_** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **last_** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **repeats_** (1 connections) — `src/audio/Mt32Synth.cpp`
-- **mt32emu** (1 connections)
+- **run_os_judges.py** (29 connections) — `tools/run_os_judges.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- **case_mint()** (9 connections) — `tools/run_os_judges.py`
+- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
+- **headless()** (6 connections) — `tools/run_os_judges.py`
+- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
+- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
+- **launcher()** (5 connections) — `tools/run_os_judges.py`
+- **main()** (5 connections) — `tools/run_os_judges.py`
+- **media()** (5 connections) — `tools/run_os_judges.py`
+- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
+- **make_image()** (4 connections) — `tools/run_os_judges.py`
+- **prg()** (4 connections) — `tools/run_os_judges.py`
+- **rom()** (4 connections) — `tools/run_os_judges.py`
+- **words()** (4 connections) — `tools/run_os_judges.py`
+- **mget()** (3 connections) — `tools/run_os_judges.py`
+- **sha256()** (3 connections) — `tools/run_os_judges.py`
+- **typed()** (2 connections) — `tools/run_os_judges.py`
+- **CompletedProcess** (1 connections)
+- **Mxalloc(16 Kio, ST) ; [Mfree] ; lecture du bloc ; Cconws ; Pterm0.** (1 connections) — `tools/run_os_judges.py`
+- **PRG d'AUTO : Mshrink à 2 Kio, puis Pexec(0, path, args) et Pterm0.** (1 connections) — `tools/run_os_judges.py`
 
 ## Relationships
 
-- [Community 117](Community_117.md) (7 shared connections)
-- [Community 327](Community_327.md) (3 shared connections)
-- [Community 397](Community_397.md) (2 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 203](Community_203.md) (1 shared connections)
+- [Community 565](Community_565.md) (15 shared connections)
+- [Community 304](Community_304.md) (3 shared connections)
+- [Community 543](Community_543.md) (3 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 401](Community_401.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Mt32Synth.cpp`
-- `src/audio/Mt32Synth.hpp`
+- `tools/run_os_judges.py`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 76 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

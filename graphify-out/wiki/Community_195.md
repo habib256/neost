@@ -1,18 +1,26 @@
 # Community 195
 
-> 33 nodes
+> 49 nodes
 
 ## Key Concepts
 
 - **FetchCases** (16 connections) — `tools/check_fetch_disk.py`
 - **fetch_disk.py** (16 connections) — `tools/fetch_disk.py`
+- **check_fetch_disk.py** (15 connections) — `tools/check_fetch_disk.py`
+- **fetch_etalons.py** (13 connections) — `tools/fetch_etalons.py`
 - **.fetch()** (10 connections) — `tools/check_fetch_disk.py`
 - **download()** (9 connections) — `tools/fetch_disk.py`
 - **main()** (6 connections) — `tools/fetch_disk.py`
+- **adopt_download()** (6 connections) — `tools/fetch_etalons.py`
 - **zip_of()** (5 connections) — `tools/check_fetch_disk.py`
 - **candidate_links()** (5 connections) — `tools/fetch_disk.py`
 - **find_download_links()** (5 connections) — `tools/fetch_disk.py`
+- **download_zip_member()** (5 connections) — `tools/fetch_etalons.py`
+- **fetch_entry()** (5 connections) — `tools/fetch_etalons.py`
+- **images_in()** (5 connections) — `tools/fetch_etalons.py`
 - **is_direct_link()** (4 connections) — `tools/fetch_disk.py`
+- **Handler** (3 connections) — `tools/check_fetch_disk.py`
+- **.test_only_a_new_file_is_adopted()** (3 connections) — `tools/check_fetch_disk.py`
 - **.test_existing_image_is_never_overwritten()** (3 connections) — `tools/check_fetch_disk.py`
 - **.test_member_paths_stay_in_the_destination()** (3 connections) — `tools/check_fetch_disk.py`
 - **.test_namesakes_in_one_archive_are_both_kept()** (3 connections) — `tools/check_fetch_disk.py`
@@ -20,21 +28,16 @@
 - **image_name()** (3 connections) — `tools/fetch_disk.py`
 - **is_http()** (3 connections) — `tools/fetch_disk.py`
 - **write_new()** (3 connections) — `tools/fetch_disk.py`
-- **urllib_request** (3 connections)
-- **.test_content_disposition_names_the_image()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_direct_image_does_not_overwrite()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_direct_link_with_query_is_direct()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_error_page_is_not_saved_as_a_disk()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_local_file_urls_are_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_oversized_download_is_refused()** (2 connections) — `tools/check_fetch_disk.py`
-- **.test_page_links_keep_http_only()** (2 connections) — `tools/check_fetch_disk.py`
-- **.setUp()** (1 connections) — `tools/check_fetch_disk.py`
-- *... and 8 more nodes in this community*
+- **main()** (3 connections) — `tools/fetch_etalons.py`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 353](Community_353.md) (11 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
+- [Community 353](Community_353.md) (9 shared connections)
+- [Community 565](Community_565.md) (8 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 543](Community_543.md) (3 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
 - [Community 304](Community_304.md) (1 shared connections)
 - [Community 61](Community_61.md) (1 shared connections)
 
@@ -42,10 +45,11 @@
 
 - `tools/check_fetch_disk.py`
 - `tools/fetch_disk.py`
+- `tools/fetch_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (100%)
+- EXTRACTED: 109 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

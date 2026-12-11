@@ -1,53 +1,62 @@
 # Community 117
 
-> 29 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Mt32Synth** (46 connections) — `src/audio/Mt32Synth.hpp`
-- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **vector** (2 connections)
-- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.available()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.clearEvents()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.close()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.close()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.panic()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **.panic()** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **data_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **error_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **cycle** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **msg** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **sysex** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **gain_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **got_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **inSysex_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **needed_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **outputRate_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **pending_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **romControl_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **romPcm_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- **scratch_** (1 connections) — `src/audio/Mt32Synth.hpp`
-- *... and 4 more nodes in this community*
+- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
+- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
+- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
+- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
+- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
+- **ILookInStreamPtr** (6 connections)
+- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
+- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
+- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
+- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
+- **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
+- **7z.h** (4 connections) — `extern/lzma/7z.h`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
+- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
+- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **CSzFolder** (2 connections)
+- **UInt32** (2 connections)
+- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **CSzCoderInfo** (1 connections)
+- **CSzAr** (1 connections)
+- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
+- **CBcj2Enc_ip_signed** (1 connections) — `extern/lzma/Bcj2.h`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 170](Community_170.md) (7 shared connections)
-- [Community 136](Community_136.md) (5 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 203](Community_203.md) (3 shared connections)
+- [Community 349](Community_349.md) (18 shared connections)
+- [Community 538](Community_538.md) (10 shared connections)
+- [Community 409](Community_409.md) (5 shared connections)
+- [Community 305](Community_305.md) (4 shared connections)
+- [Community 285](Community_285.md) (3 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 462](Community_462.md) (2 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 - [Community 397](Community_397.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Mt32Synth.hpp`
+- `extern/lzma/7z.h`
+- `extern/lzma/7zDec.c`
+- `extern/lzma/7zTypes.h`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
+- `extern/lzma/Lzma2Dec.h`
+- `extern/lzma/LzmaDec.h`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (88%)
-- INFERRED: 6 (12%)
+- EXTRACTED: 85 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

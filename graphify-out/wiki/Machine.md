@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 362 connections · `src/core/Machine.hpp`
+> God node · 375 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -37,9 +37,9 @@
 
 ### method
 - .serializeState() `EXTRACTED`
+- .reset() `EXTRACTED`
 - .hardReset() `EXTRACTED`
 - .reconfigure() `EXTRACTED`
-- .reset() `EXTRACTED`
 - .machineType() `EXTRACTED`
 - Machine::installSchedulerCallbacks() `EXTRACTED`
 - .restartLostSession_() `EXTRACTED`
@@ -50,8 +50,8 @@
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
 - .loadStateBody_() `EXTRACTED`
-- .appendMediaState_() `EXTRACTED`
 - .loadState() `EXTRACTED`
+- .appendMediaState_() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
@@ -74,12 +74,12 @@
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
 - adoptStateMachine() `INFERRED`
+- stepTimes() `INFERRED`
 - FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
-- string `EXTRACTED`
-- *…and 48 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 61 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

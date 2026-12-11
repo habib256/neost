@@ -1,46 +1,48 @@
 # Community 435
 
-> 14 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
-- **main()** (15 connections) — `tools/run_falcon_sound.py`
-- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
-- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
-- **wave** (5 connections)
-- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
-- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
-- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
-- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
-- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
-- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
-- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
-- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
-- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
+- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
+- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
+- **.megaSteCacheFlushIfEnabled()** (10 connections) — `src/core/Bus.hpp`
+- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
+- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (7 connections) — `CHANGELOG.md`
+- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
+- **Bus prêté à un DMA, BR/BG (2026-11-11)** (4 connections) — `docs/FX68K_BENCH.md`
+- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
+- **.megaSteCacheEnabled()** (2 connections) — `src/core/Bus.hpp`
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 151](Community_151.md) (10 shared connections)
-- [Community 88](Community_88.md) (6 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 565](Community_565.md) (4 shared connections)
-- [Community 353](Community_353.md) (3 shared connections)
-- [Community 273](Community_273.md) (2 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 71](Community_71.md) (5 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 88](Community_88.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 589](Community_589.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `CHANGELOG.md`
+- `docs/FX68K_BENCH.md`
+- `src/core/Bus.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (42%)
+- INFERRED: 28 (58%)
 - AMBIGUOUS: 0 (0%)
 
 ---
