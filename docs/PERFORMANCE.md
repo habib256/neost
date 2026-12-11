@@ -1085,7 +1085,7 @@ Sur TT, les transferts successifs d’une même instruction se placent désormai
 sur la grille ST-RAM en incluant les horloges que le cœur facture en fin
 d’instruction. Dans la trace, le second accès prend 16 horloges contre 18
 auparavant. La phase de la grille reste une hypothèse [F]. Les deux parcours
-ci-dessus donnent désormais 9,923 et 8,097 it/s. NemBench conserve 7,876 Mio/s
+ci-dessus donnaient alors 9,923 et 8,097 it/s. NemBench conserve 7,876 Mio/s
 en lecture et en écriture et 3,947 Mio/s en copie.
 
 Pour isoler le placement, deux lancements directs depuis C: sous TOS 3.06 UK,
@@ -1101,5 +1101,44 @@ Démarrer chaque image depuis A: avec TOS 3.06 UK, 4 Mio de ST-RAM, sans
 TT-RAM, dans le même mode vidéo et avec les mêmes caches. Les deux images
 diffèrent d’un octet et exécutent le lanceur officiel de CoreMark. Relever
 les itérations/s et les CRC à la pause finale. Avec ce démarrage depuis A:
-sur NeoST corrigé, les scores sont respectivement 9,892 et 8,103 it/s,
+après la correction des créneaux, les scores étaient de 9,892 et 8,103 it/s,
 avec validation de CoreMark dans les deux cas.
+
+Les durées de CMP, CMPA, JSR, BSR et RTS dans les modes utilisés par le
+banc ont ensuite été revues d’après le manuel Motorola (§ 11.6).
+Sous TOS 3.06 UK, les disquettes natives contenant le binaire original
+donnent **9,955 et 8,151 it/s**. Les deux parcours du banc depuis C:
+donnent 9,982 sous EmuTOS et 8,145 sous TOS 3.06 UK.
+
+#### Influence de la pile et des données
+
+Les huit disquettes créées par
+`python3 tools/run_coremark.py --tt-layout-probes build/tt-placement`
+croisent les deux tailles du lanceur avec deux positions de la pile et deux
+positions du bloc de travail. À adresse de code fixe, le démarrage de la
+libc peut réserver deux octets de plus sous SP. Les relais de
+`portable_malloc` et `portable_free` réservent quatre octets de marge et
+décalent de zéro ou deux octets le pointeur utilisable. Ces changements
+interviennent en dehors de la région chronométrée. Chaque variante vérifie
+les CRC du benchmark. Démarrage depuis A:, même configuration que ci-dessus.
+
+| Déplacement par rapport au témoin du lanceur | 1 024 octets (it/s) | 1 026 octets (it/s) |
+| --- | ---: | ---: |
+| Aucun | 9,955 | 8,151 |
+| Bloc de données de deux octets | 9,418 | 8,547 |
+| Pile de deux octets | 8,574 | 9,358 |
+| Pile et données de deux octets | 8,175 | 9,879 |
+
+Dans la boucle de liste, la trace retrouve `MOVE.L (A2),D1` à $1DF94
+pour le premier lanceur et à $1DF96 pour le second. CACR vaut $3111 dans
+les huit cas. Sur les témoins, A7 et A2 valent tous deux 0 modulo 4 dans
+la première colonne, 2 modulo 4 dans la seconde. La sonde de pile change
+uniquement l’alignement d’A7, celle de données uniquement celui d’A2.
+
+La pile explique la plus grande variation à code fixe dans les deux colonnes.
+En compensant à la fois la pile et le bloc de données du second lanceur,
+la différence avec le premier témoin passe de 1,804 à 0,076 it/s.
+Motorola documente les transferts supplémentaires d’un mot long à cheval sur
+deux entrées (§ 6.1.2 et fig. 6-10). Ces durées sont des mesures de NeoST.
+Les mêmes comparaisons sur un TT à 32 MHz permettraient de vérifier leur
+amplitude indépendamment de la configuration du score publié de 8,70.

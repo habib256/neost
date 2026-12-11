@@ -25,6 +25,7 @@ lance C:\\COREMARK.TOS par Pexec ; le score est lu dans la console (--console-lo
   python3 tools/run_coremark.py --only st-8  # un cas
   python3 tools/run_coremark.py --only tt-stram-tos306  # lanceur officiel depuis GEM
   python3 tools/run_coremark.py --tt-placement-disks build/tt-placement
+  python3 tools/run_coremark.py --tt-layout-probes build/tt-placement
 
 Verdict par cas : écart au score publié dans la tolérance (TOL) → OK ; au-delà → ÉCART.
 Les cas marqués « connu » sont des écarts déjà au TODO. Ils s'affichent sans faire échouer le banc tant que --strict n'est pas donné. Un CoreMark qui ne se valide pas (« Correct
@@ -35,6 +36,7 @@ operation validated » absent) est toujours un échec : le CPU émulé calcule f
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import subprocess
 import sys
@@ -108,19 +110,49 @@ def launcher(setup: list[int], executable: bytes = b"C:\\COREMARK.TOS", *, retai
     return (0x601A).to_bytes(2, "big") + len(text).to_bytes(4, "big") + bytes(22) + text + bytes(4)
 
 
-def write_tt_placement_disks(directory: Path) -> None:
-    """Deux démarrages de TOS 3.06 depuis A: avec le même lanceur à deux octets près."""
+def tt_layout_probe(program: bytes, stack_shift: int, data_shift: int) -> bytes:
+    """Copie de diagnostic du port Atari. Les offsets sont relatifs au segment TEXT."""
+    if hashlib.sha256(program).hexdigest() != "297c0b2a63b5b7f93cfd1ec7c027536d5ba4bdccdb487924d250a42d5ee37599":
+        raise ValueError("version de COREMARK.TOS inconnue pour la sonde de placement")
+    prg = bytearray(program)
+    text = memoryview(prg)[28:]
+    # Les JMP absolus de portable_malloc/free restent relogés par TOS. Leurs
+    # nouvelles cibles occupent deux zones inutilisées de l'en-tête MiNT.
+    text[0x2482:0x2486] = (0xA0).to_bytes(4, "big")
+    text[0x2488:0x248C] = (0xC0).to_bytes(4, "big")
+    alloc = [0x202F, 4, 0x5880, 0x2F00,    # move.l 4(sp),d0 ; addq.l #4,d0 ; move.l d0,-(sp)
+             0x6100, 0x24A0, 0x588F,       # bsr.w malloc ($254A) ; addq.l #4,sp
+             0x4A80, 0x6706,               # tst.l d0 ; beq.s au rts
+             0x0680, 0, data_shift, 0x4E75]  # addi.l #décalage,d0 ; rts
+    release = [0x202F, 4, 0x670A,          # move.l 4(sp),d0 ; beq.s au bra.w (NULL)
+               0x0480, 0, data_shift,      # subi.l #décalage,d0
+               0x2F40, 4, 0x6000, 0x256C]  # move.l d0,4(sp) ; bra.w free ($263E)
+    for offset, words in ((0xA0, alloc), (0xC0, release)):
+        text[offset:offset + 2 * len(words)] = b"".join(w.to_bytes(2, "big") for w in words)
+    # Le démarrage de la libc réserve 68 octets sous le nouveau SP avant main.
+    text[0x36EE:0x36F0] = (68 + stack_shift).to_bytes(2, "big")
+    return bytes(prg)
+
+
+def write_tt_placement_disks(directory: Path, *, probes: bool = False) -> None:
+    """Disquettes TOS 3.06 natives avec deux placements du lanceur."""
     from run_libretro import write_floppy
 
     directory.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(ARCHIVE) as archive:
         files = {name: archive.read(name) for name in ("COREMARK.TOS", "!RUNME.TOS", "AUTOEXEC.BAT")}
     files["NEWDESK.INF"] = b"#a000000\r\n#Z 00 A:\\START.TOS@ \r\n#E 18 03 00 06\r\n"
+    original = files["COREMARK.TOS"]
     for size in (1024, 1026):
         files["START.TOS"] = launcher([], br"A:\!RUNME.TOS", retained_bytes=size)
-        path = directory / f"tt-coremark-{size}.st"
-        write_floppy(path, files)
-        print(path)
+        variants = {f"tt-coremark-{size}": original}
+        if probes:
+            variants = {f"tt-probe-{size}-stack{stack}-data{data}": tt_layout_probe(original, stack, data)
+                        for stack in (0, 2) for data in (0, 2)}
+        for name, program in variants.items():
+            path = directory / f"{name}.st"
+            write_floppy(path, {**files, "COREMARK.TOS": program})
+            print(path)
 
 
 def run_case(case, work: Path) -> tuple[float | None, str]:
@@ -151,9 +183,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", help="ids séparés par des virgules")
     ap.add_argument("--strict", action="store_true", help="les écarts connus échouent aussi")
-    ap.add_argument("--tt-placement-disks", metavar="DIR", type=Path,
+    disks = ap.add_mutually_exclusive_group()
+    disks.add_argument("--tt-placement-disks", metavar="DIR", type=Path,
                     help="écrire les deux disquettes de mesure pour un TT sous TOS 3.06")
+    disks.add_argument("--tt-layout-probes", metavar="DIR", type=Path,
+                       help="écrire les huit disquettes de diagnostic du placement du programme, de la pile et des données")
     a = ap.parse_args()
+    if a.tt_layout_probes is not None:
+        write_tt_placement_disks(a.tt_layout_probes, probes=True)
+        return 0
     if a.tt_placement_disks is not None:
         write_tt_placement_disks(a.tt_placement_disks)
         return 0

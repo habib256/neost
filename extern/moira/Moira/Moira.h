@@ -238,6 +238,16 @@ protected:
     template <Mode M, Size S> static constexpr int moveCache030(int fromReg, int fromEa) {
         return feaCache030<M, S>() + ((M == Mode::DN || M == Mode::AN) ? fromReg : fromEa);
     }
+    // CMP et CMPA : différence entre la table 68020 des gestionnaires et
+    // fea + 2 (CMP) ou fea + 4 (CMPA), MC68030 UM § 11.6.1 et 11.6.8.
+    // Lire l'extension avant readOp, qui avance la file de prélecture.
+    template <Mode M> int cmpEaAdjustment030() const {
+        if (!is030()) return 0;
+        if constexpr (M == Mode::IX || M == Mode::IXPC) return (queue.irc & 0x0100) ? 0 : -1;
+        if constexpr (M == Mode::AI || M == Mode::PI || M == Mode::PD ||
+                      M == Mode::DI || M == Mode::DIPC) return -1;
+        return 0;
+    }
     bool is030() const { return cpuModel == CPUModel::M68030 || cpuModel == CPUModel::M68EC030; }
 
     // NEOST : forme « fetch immediate effective address » (fiea, MC68030 UM § 11.6.2) de la

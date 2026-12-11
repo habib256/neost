@@ -279,6 +279,52 @@ void testTtMovepStRam() {
     expect(write == 8, "TT : deux écritures MOVEP de plus en 32 horloges", write);
 }
 
+void testTtSubroutineStack() {
+    Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+    tt.bus.rom = romWith({
+        0x46FC, 0x2700, 0x7001, 0x4E7B, 0x0002, // cache I seul
+        0x4FF9, 0x0100, 0x1000,                 // pile alignée en TT-RAM
+        0x41F9, 0x00E0, 0x005C,                 // lea retour,a0
+        0x4E90, 0x4E90, 0x4E90, 0x4E90,         // quatre jsr (a0)
+        0x610C, 0x610A, 0x6108, 0x6106,         // quatre bsr.s retour
+        0x60EE, 0x4E71, 0x4E71, 0x4E75          // boucle ; retour: rts
+    });
+    tt.bus.romBase = 0xE00000;
+    tt.setTtRamSize(4u << 20);
+    tt.freezeHostClocks();
+    tt.reset();
+    stepTimes(tt, 5 + 17);
+    for (const char* label : {"TT : quatre JSR (A0) et RTS", "TT : quatre BSR et RTS"}) {
+        const auto start = tt.sched.now();
+        stepTimes(tt, 8);
+        // Code en cache, deux attentes par accès à la pile en TT-RAM.
+        // Quatre paires de (6+2) + (9+2) horloges, soit 19 cycles à 8 MHz.
+        const auto elapsed = tt.sched.now() - start;
+        expect(elapsed == 19, label, elapsed);
+    }
+}
+
+void testTtCompareDisplacement() {
+    Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+    tt.bus.rom = romWith({
+        0x46FC, 0x2700,                     // move #$2700,sr
+        0x203C, 0, 0x0101, 0x4E7B, 0x0002,   // caches I et D actifs
+        0x41F8, 0x1000,                     // lea $1000.w,a0
+        0xB068, 2, 0xB068, 2,               // deux cmp.w (2,a0),d0
+        0xB0E8, 2, 0xB0E8, 2,               // deux cmpa.w (2,a0),a0
+        0x60EE                              // bra.s au premier cmp
+    });
+    tt.bus.romBase = 0xE00000;
+    tt.freezeHostClocks();
+    tt.reset();
+    stepTimes(tt, 4 + 5);
+    const auto d = stepTimes(tt, 4);
+    // Cache chaud : fea (d16,An) = 4 - 1, plus 2 pour CMP, 4 pour CMPA.
+    // 2 × (5 + 7) = 24 horloges, soit 6 cycles d'ordonnanceur.
+    const auto elapsed = d[0] + d[1] + d[2] + d[3];
+    expect(elapsed == 6, "TT : CMP et CMPA avec déplacement, 24 horloges en cache", elapsed);
+}
+
 void testTtImmediateRegister() {
     Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
     tt.bus.rom = romWith({
@@ -424,6 +470,8 @@ int testBus030Cycles() {
     testFalconFullFormatCache();
     testFalconFieaCache();
     testTtMovepStRam();
+    testTtSubroutineStack();
+    testTtCompareDisplacement();
     testTtImmediateRegister();
     testFalconMoveCache();
     testFalconDspWordRead();

@@ -1120,3 +1120,19 @@ ou quatre du champ immédiat, dont la queue est nulle. Le test
 `execMovepDxEa` et `execMovepEaDx` appliquent les durées du MC68030 UM,
 3e éd., § 11.6.7, soit 10 horloges pour MOVEP.W et 14 pour MOVEP.L,
 déplacement compris. `testTtMovepStRam` vérifie les deux sens en ST-RAM.
+
+## MC68030, comparaisons et appels de sous-programmes (2026-12-11)
+
+Dans la recherche d’un élément de CoreMark, `CMP.W (2,A1),D0` utilise le
+calcul d’adresse de 4 horloges et l’opération de 2 horloges du MC68030 UM
+(3e éd., § 11.6.1 et 11.6.8). Le cache D retire une horloge en cas de hit
+(§ 11.4). CMPA utilise la même adresse avec une opération de 4 horloges.
+La correction couvre les modes indirects par registre, avec déplacement et
+avec index bref dont la table 68020 diffère.
+
+Pour les appels en cache, le § 11.6.16 donne 6 horloges pour BSR et 9 pour
+RTS. JSR ajoute au temps d’opération de 4 horloges le calcul de cible du
+§ 11.6.5 (2 pour (An) et les modes absolus, 4 avec déplacement, 6 avec
+index bref). Le format indexé complet reste à vérifier. Les tests
+`testTtCompareDisplacement` et `testTtSubroutineStack` chronomètrent
+les comparaisons et les allers-retours sur une pile alignée en TT-RAM.
