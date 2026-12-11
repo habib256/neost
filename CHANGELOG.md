@@ -73,6 +73,13 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-11 — Immédiats du 68030 et CoreMark sur TT
+
+Le 68030 compte la lecture de l’immédiat des six opérations vers Dn du
+tableau Motorola § 11.6.9. Le banc CoreMark rejoue aussi le lanceur
+officiel sous TOS 3.06 UK. Les deux configurations TT encadrent le score
+matériel publié. [Mesures et conditions](docs/PERFORMANCE.md#coremark-du-tt030-en-st-ram)
+
 ## 2026-12-11 — Bilan depuis le matin du 10 décembre
 
 Travaux intégrés sur `main` et présents dans la copie de travail au matin du 11,

@@ -202,5 +202,6 @@ Détail et preuves → `extern/moira/NEOST_VENDOR.md`. Origine des adaptations �
 | 2026-12-09 | ~~MMU : `*ci` posé sur les chemins à cheval et d'écriture gardée~~ — sans objet depuis `8668f3d8` (le code amont l'initialise) |
 | 2026-12-09 | épingle `8668f3d8` (PR #61, #62) : deux patches locaux retirés ; adaptation : type d'accès des watchpoints dans `readAcrossPages`/`writeAcrossPages` ; `serialize040` reprend `writeBacks`, format d'état v90 ; arch-hash et état identiques à `2d238cee^` sur ST, STE, Mega STE, TT et Falcon |
 | 2026-12-10 | MC68030, TT0/TT1.CI pris en compte avec TC.E à zéro avant tout accès aux tables. MC68030UM § 9.7.3, contrôle par le compteur MFP du Falcon et DSPBench 3.0b. |
+| 2026-12-11 | MC68030, immédiats arithmétiques, logiques et CMPI vers Dn, durée de lecture de l’opérande selon sa taille (MC68030 UM § 11.6.2 et 11.6.9). |
 
 Le moyen le plus sûr : un `diff` de `extern/moira/Moira` contre le pin officiel, en mode 68000.

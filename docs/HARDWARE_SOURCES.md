@@ -350,7 +350,7 @@ machines :
 - **Mega STE à 16 MHz** : 2,12 sans cache, 3,62 avec ;
 - **Falcon** : 3,17 à 8 MHz en 16 couleurs, 5,38 à 16 MHz en True Color, 6,49 à 16 MHz en ST haute ;
 - **TT** : 7,80 sur la ligne « TT 68030 @ 16 MHz », 8,70 sur la ligne « Ran from ST-RAM »
-  (fréquence de cette ligne à relire dans le message source).
+  sur un TT sans carte Storm, cache activé. Le message ne précise ni CACR, ni TOS, ni fréquence pour ce second essai. [Relevé de Christian Zietz du 21 février 2019](https://forum.atari-home.de/index.php/topic,15024.msg237339.html)
 
 Les lignes MiSTery restent de grade [D]
 ([czietz/coremark wiki](https://github.com/czietz/coremark/wiki/Results)). Le binaire

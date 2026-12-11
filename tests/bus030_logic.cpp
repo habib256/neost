@@ -254,6 +254,28 @@ void testFalconFieaCache() {
     expect(d[6] + d[7] == 6, "Falcon caches : 2 x TST.W (4,A0) = 12 horloges, remis (queue fea 2)", d[6] + d[7]);
 }
 
+void testTtImmediateRegister() {
+    Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
+    tt.bus.rom = romWith({
+        0x46FC, 0x2700,                     // move #$2700,sr
+        0x7001, 0x4E7B, 0x0002,             // cache d'instructions actif
+        0x0600, 0x0001,                     // addi.b #1,d0
+        0x0240, 0x00FF,                     // andi.w #$ff,d0
+        0x0C80, 0, 1,                       // cmpi.l #1,d0
+        0x0A80, 0, 1,                       // eori.l #1,d0
+        0x60EA                              // bra.s au premier immédiat
+    });
+    tt.bus.romBase = 0xE00000;
+    tt.freezeHostClocks();
+    tt.reset();
+    stepTimes(tt, 3 + 5);
+    expect(tt.cpu.pc() == 0xE0003A, "TT : boucle immédiate en cache", tt.cpu.pc());
+    const auto d = stepTimes(tt, 4);
+    // Le TT exécute quatre horloges par cycle de l'ordonnanceur.
+    expect(d[0] == 1 && d[1] == 1, "TT : immédiats B et W vers Dn en 4 horloges", d[0] + d[1]);
+    expect(d[2] + d[3] == 3, "TT : deux immédiats L vers Dn en 12 horloges", d[2] + d[3]);
+}
+
 void testFalconMoveCache() {
     // MOVE au tableau du MC68030 (patch NeoST, Moira::moveCache030, 2026-12-10) :
     // [B] MC68030 UM 3e éd. § 11.6.1 p. 11-26 (fea (An) 3, (d16,An) 4) et § 11.6.6 p. 11-37
@@ -376,6 +398,7 @@ int testBus030Cycles() {
     testFalconOperands();
     testFalconFullFormatCache();
     testFalconFieaCache();
+    testTtImmediateRegister();
     testFalconMoveCache();
     testFalconDspWordRead();
     testFalconDspWordWrite();

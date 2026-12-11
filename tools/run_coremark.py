@@ -16,12 +16,14 @@ il juge la durée des instructions, les états d'attente et la contention vidéo
     messages sources (topic 15024, msg237339 et msg253658).
 
 Programme : coremark-68k.zip de la release « atari_port » (disks/etalons/coremark/, Apache-2.0,
-portage de Christian Zietz), joué sous EmuTOS. Un lanceur en AUTO règle la vitesse
+portage de Christian Zietz). Sous EmuTOS, un lanceur en AUTO règle la vitesse
 ($FFFF8E21 sur Mega STE : bit 1 16 MHz, bit 0 cache ; bit 0 de $FFFF8007 sur Falcon) puis
-lance C:\\COREMARK.TOS par Pexec ; le score est lu dans la console (--console-log).
+lance C:\\COREMARK.TOS par Pexec ; le score est lu dans la console (--console-log). Sous TOS 3.06 UK, le bureau ouvre
+!RUNME.TOS, qui exécute la commande du fichier AUTOEXEC.BAT de la distribution.
 
   python3 tools/run_coremark.py              # tous les cas, verdict
   python3 tools/run_coremark.py --only st-8  # un cas
+  python3 tools/run_coremark.py --only tt-stram-tos306  # lanceur officiel depuis GEM
 
 Verdict par cas : écart au score publié dans la tolérance (TOL) → OK ; au-delà → ÉCART.
 Les cas marqués « connu » sont des écarts déjà au TODO. Ils s'affichent sans faire échouer le banc tant que --strict n'est pas donné. Un CoreMark qui ne se valide pas (« Correct
@@ -70,6 +72,9 @@ CASES = [
      "Falcon @ 8 MHz, 16 colors", False),
     ("tt-stram", "roms/etos512us.img", "tt", "4m", [], [], 8.70,
      "TT, ran from ST-RAM", True),
+    ("tt-stram-tos306", "roms/tos306uk.img", "tt", "4m",
+     ["--auto", "!RUNME.TOS", "--scancode-at", "800", "39"], [], 8.70,
+     "TT, ran from ST-RAM", True),
 ]
 
 
@@ -105,17 +110,23 @@ def launcher(setup: list[int], executable: bytes = b"C:\\COREMARK.TOS") -> bytes
 def run_case(case, work: Path) -> tuple[float | None, str]:
     cid, rom, machine, mem, opts, setup, *_ = case
     drive = work / cid
-    (drive / "AUTO").mkdir(parents=True)
+    drive.mkdir()
     with zipfile.ZipFile(ARCHIVE) as z:
         (drive / "COREMARK.TOS").write_bytes(z.read("COREMARK.TOS"))
-    (drive / "AUTO" / "A_CM.PRG").write_bytes(launcher(setup))
+        if cid == "tt-stram-tos306":
+            # Parcours publié : le bureau ouvre le lanceur, qui lit AUTOEXEC.BAT.
+            for name in ("!RUNME.TOS", "AUTOEXEC.BAT"):
+                (drive / name).write_bytes(z.read(name))
+        else:
+            (drive / "AUTO").mkdir()
+            (drive / "AUTO" / "A_CM.PRG").write_bytes(launcher(setup))
     log = work / f"{cid}.txt"
     cmd = [str(HEADLESS), str(ROOT / rom), "--machine", machine, "--mem", mem, "--no-disk",
            *opts, "--gemdos", str(drive), "--console-log", str(log), "--frames", "3000"]
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=1200)
     text = log.read_text(errors="replace") if log.exists() else ""
     m = re.search(r"Iterations/Sec\s*:\s*([0-9.]+)", text)
-    if "Correct operation validated" not in text or not m:
+    if r.returncode or "Correct operation validated" not in text or not m:
         return None, f"pas de résultat validé (code {r.returncode}) : " + " / ".join(text.splitlines()[-3:])
     return float(m.group(1)), ""
 

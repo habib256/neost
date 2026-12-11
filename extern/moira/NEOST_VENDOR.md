@@ -1106,3 +1106,11 @@ lorsque la traduction de pages est coupée. `MMU030::translate` renvoie alors
 l’adresse directement en cas d’absence de correspondance. DSPBench 3.0b sur
 Falcon termine avec TC à zéro et TT1.CI couvrant le port hôte du DSP.
 Le test de régression est dans `tests/tt_ciin_logic.cpp`.
+
+## MC68030, immédiats vers registre de données (2026-12-11)
+
+`execAddiRg`, `execAndiRg` et `execCmpiRg` incluent la lecture immédiate
+pour ADDI, SUBI, ANDI, ORI, EORI et CMPI. [B] MC68030 UM, 3e éd.,
+§ 11.6.9 et § 11.6.2 : les deux horloges d’opération s’ajoutent aux deux
+ou quatre du champ immédiat, dont la queue est nulle. Le test
+`testTtImmediateRegister` chronomètre la séquence en cache.

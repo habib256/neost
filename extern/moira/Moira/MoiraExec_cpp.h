@@ -460,6 +460,12 @@ Moira::execAddiRg(u16 opcode)
     }
     writeD<S>(dst, result);
 
+    // NEOST : MC68030 UM § 11.6.2 et 11.6.9. La table ci-dessous compte
+    // l'opération ; la lecture de l'immédiat vers Dn ajoute 2 ou 4 horloges.
+    if constexpr (C == Core::C68020) {
+        if (is030()) budget.penalty += S == Long ? 4 : 2;
+    }
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
     CYCLES_DN   (8,   8,  2,        8,  8,  2,       16, 14,  2)
@@ -890,6 +896,12 @@ Moira::execAndiRg(u16 opcode)
         }
     }
     writeD<S>(dst, result);
+
+    // NEOST : MC68030 UM § 11.6.2 et 11.6.9. La table ci-dessous compte
+    // l'opération ; la lecture de l'immédiat vers Dn ajoute 2 ou 4 horloges.
+    if constexpr (C == Core::C68020) {
+        if (is030()) budget.penalty += S == Long ? 4 : 2;
+    }
 
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
@@ -2098,6 +2110,12 @@ Moira::execCmpiRg(u16 opcode)
     prefetchLate<C, POLL, (S == Long)>();
 
     if constexpr (S == Long && C == Core::C68000) SYNC(2);
+
+    // NEOST : MC68030 UM § 11.6.2 et 11.6.9. La table ci-dessous compte
+    // l'opération ; la lecture de l'immédiat vers Dn ajoute 2 ou 4 horloges.
+    if constexpr (C == Core::C68020) {
+        if (is030()) budget.penalty += S == Long ? 4 : 2;
+    }
 
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l

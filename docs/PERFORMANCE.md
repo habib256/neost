@@ -1040,3 +1040,43 @@ dans Hangar. Une comparaison directe sur une carte DFB1 physique reste à faire.
 Dans un essai indépendant sous DSPBench 3.0b, MMU désactivée sur le profil
 DFB1, les transferts 16 bits donnent 1,826 Mo/s du DSP vers la ST-RAM et
 1,806 Mo/s en sens inverse. Le test de rafale reçoit les 200 mots dans l'ordre.
+
+
+## CoreMark du TT030 en ST-RAM
+
+Avant la correction des immédiats du 11 décembre, sous EmuTOS 512 US, TT 4 Mio, le cas `tt-stram` donne 9,932 it/s. Avec
+la même ROM et un lecteur C: GEMDOS, lancer le `!RUNME.TOS` de
+l’archive avec son `AUTOEXEC.BAT` donne 9,914 it/s (110 itérations,
+2 219 ticks, CRC validés). Le lanceur officiel explique moins de 0,02 it/s
+sur les 1,23 it/s qui séparent le banc du relevé de 8,70 sur TT sans Storm,
+cache activé. [Configuration publiée](HARDWARE_SOURCES.md#coremark-de-christian-zietz-le-plus-facile-à-lancer)
+
+Avec le lanceur du banc, ajouter `--trace-from 600 --trace trace.txt
+--regs030` et ramener `--frames` à 601. Sur les 73 023 instructions de
+cette trame, 23 490 appartiennent à la boucle $14692–$1469C qui inverse
+les liens de la liste. Chaque tour lit puis réécrit le mot long en (A2)
+et branche sur le lien suivant. CACR vaut $3111 dans la boucle. Cette
+fenêtre localise des accès dépendants que le débit linéaire de NemBench
+ne mesure pas. Leur fréquence dans la trace ne donne pas leur coût sur
+le matériel. Le contrôle `python3 tools/run_nembench.py --only tt --strict`
+donne 7,876 Mio/s en lecture et en écriture et 3,947 Mio/s en copie.
+
+
+Sur la même ROM TOS 3.06 UK, avant correction, le lancement depuis le bureau
+(`--auto COREMARK.TOS`) donne 9,852 it/s contre 8,065 avec `--auto !RUNME.TOS`.
+Dans la boucle de multiplication de matrice, le premier MOVE est à $17CFC
+dans le premier cas et à $1EF56 dans le second. Le code commence donc sur
+deux alignements différents et CACR vaut $3111 dans les deux traces.
+Le lancement officiel depuis une disquette FAT12 native donne 8,073 it/s.
+Changer de lanceur change aussi le placement des données.
+
+Le chronométrage des immédiats vers Dn du MC68030 (§ 11.6.2 et 11.6.9)
+donne désormais 9,830 it/s sous EmuTOS et 7,997 sous TOS 3.06 UK avec
+le lanceur officiel. Le score publié de 8,70 se trouve entre les deux.
+La ROM et les adresses du programme et de ses données sur le TT mesuré
+restent inconnues. Rejeu des deux parcours et contrôle du débit linéaire :
+
+```sh
+python3 tools/run_coremark.py --only tt-stram,tt-stram-tos306
+python3 tools/run_nembench.py --only tt --strict
+```
