@@ -146,7 +146,7 @@
 
     /* Barre d'état sous l'écran : statut + badge machine + plein écran */
     #screenbar {
-      display: flex; align-items: center; gap: 0.6rem;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;
       margin-top: 8px; min-height: 1.8em;
     }
     #status { flex: 1; font-size: 0.8rem; color: var(--muted);
@@ -256,6 +256,7 @@
     <div id="screenbar">
       <span id="status">Loading the WebAssembly module…</span>
       <span class="badge" id="machineBadge">—</span>
+      <button class="iconbtn" id="btnMouseCapture" aria-pressed="false" disabled>Use Atari mouse</button>
       <button class="iconbtn" id="btnFullscreen" title="Full screen — adaptive zoom on the active area (Esc to leave)">⛶ Full screen</button>
     </div>
   </div>
@@ -278,8 +279,8 @@
         <input type="file" id="fileInsert">
       </div>
       <div class="row">
-        <select id="demoSel" title="Demoscene productions bundled with this page, each started in the machine, RAM and TOS it was checked with"></select>
-        <button id="btnDemo" class="primary" title="Rebuild the machine for this demo (reloads the page) and boot it">Run demo</button>
+        <select id="demoSel" title="Games and demos with their machine settings"></select>
+        <button id="btnDemo" class="primary" title="Rebuild the machine for this demo (reloads the page) and boot it">Run</button>
       </div>
       <div id="demoInfo" class="keyhint"></div>
       <div class="row">
@@ -410,6 +411,7 @@
     <fieldset>
       <legend>Joystick &amp; touch</legend>
       <div class="row">
+        <button id="btnTrackpad" class="toggle" aria-pressed="false" title="Drag to move the Atari pointer. Click or secondary-click to click at its current position. Release to use the page.">Trackpad mode: off</button>
         <button id="btnTouchMouse" class="toggle" title="Drag a finger on the screen to move the ST mouse; tap = left click, two-finger tap = right click; L and R buttons hold a button">Touch mouse: off</button>
         <select id="joyPortSel" title="Which of the ST's two DE-9 ports the keyboard joystick is plugged into">
           <option value="1">Port 1 (games)</option>
@@ -444,20 +446,21 @@
   <details>
     <summary>Help &amp; shortcuts</summary>
     <ul>
-      <li><b>Mouse</b>: click the middle button (usually the wheel), or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, to <b>capture or release</b> it (GEM cursor). While it is captured, <kbd>Esc</kbd> belongs to the browser and releases it (a browser rule the page cannot change); otherwise <kbd>Esc</kbd> and <kbd>Del</kbd> are sent to the ST.</li>
+      <li><b>Mouse</b>: choose <b>Use Atari mouse</b>, click the middle button (usually the wheel), or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>, to <b>capture or release</b> it (GEM cursor). While it is captured, <kbd>Esc</kbd> belongs to the browser and releases it (a browser rule the page cannot change); otherwise <kbd>Esc</kbd> and <kbd>Del</kbd> are sent to the ST.</li>
       <li><b>Keyboard</b>: routed to the IKBD; letters follow your keyboard layout and the TOS language (AZERTY under a French TOS), other keys are positional (US layout). <b>Keyboard joystick</b>: arrows + <kbd>right Alt</kbd> (right Option on a Mac) = fire, on the port picked in <b>More settings → Joystick &amp; touch</b> (port 1 by default).</li>
       <li><b>USB pads</b>: detected automatically — first pad on port 1, second on port 0. The <b>dead zone</b> slider only affects analog sticks, not the D-pad.</li>
       <li><b>Reset</b>: a <b>cold</b> reset (power-cycle) — ST-RAM is wiped and TOS boots from scratch, which is also what "Mount A: + Reset" and <kbd>Shift</kbd>+drop do.</li>
       <li><b>Keys the browser would take</b> (F1–F12, arrows, Space, Page Up/Down, Ctrl/Alt+letter) go to the ST while the screen has the focus or the mouse is captured: click the screen first.</li>
       <li><b>Game floppies</b>: "Mount A: + Reset" switches to a <b>real TOS</b> when one is available (EmuTOS boots system floppies only) — TOS 2.06 on STE/Mega STE, TOS 1.0x on ST. <b>This build bundles EmuTOS alone</b>, which is free software; original Atari TOS ROMs are not ours to ship. Most commercial games therefore need your own TOS image: <b>drop it on the screen</b> (<code>.img</code> / <code>.rom</code> / <code>.tos</code> / <code>.bin</code>). It is loaded in this page only — never uploaded — joins the ROM list and boots cold; a TOS 1.04 or older turns an STE back into an ST, as on the desktop. The bundled <b>demos</b> boot fine on EmuTOS.</li>
-      <li><b>Demos</b>: pick one and press <b>Run demo</b>. The page reloads with the machine, the RAM and the TOS that demo was checked with — EmuTOS at 50 Hz, since these productions were written for PAL screens — and boots straight into it. The demos that do not run under EmuTOS are not offered here.</li>
+      <li><b>Games and demos</b>: choose a title and press <b>Run</b>. The page reloads with its machine settings. Doom shareware opens at its title screen on the Falcon030 + DFB1 at 50 MHz.</li>
       <li><b>Save states</b>: <b>⤓ Save state</b> downloads the whole machine (CPU, RAM, every chip) as a <code>.state</code> file; drop it on the screen to come back to that instant. It restores only on the same machine model, RAM size and exact ROM image. The floppies in A: and B: are inside it, writes included: after a reload, a floppy you had dropped comes back from the state (a <code>.stx</code> or <code>.ipf</code> image must be dropped again first). A hard disk folder (C:, D:) is not inside it.</li>
+      <li><b>Trackpad mode</b> under <b>More settings → Joystick &amp; touch</b> lets you hold a click and slide on the screen to move the Atari pointer. Release to use the page again. A stationary click or secondary click acts at the Atari pointer.</li>
       <li><b>Touch screens</b>: <b>Touch mouse</b> (on by default on phones and tablets) turns the screen into a touchpad — drag to move, tap to click, tap with two fingers for a right click; hold <b>L</b> or <b>R</b> to keep a button down (dragging in GEM). <b>Touch joystick</b>: slide your finger on the pad (eight directions), <b>FIRE</b> and <b>SPACE</b> on the right, plugged into the port picked in <b>More settings → Joystick &amp; touch</b>. <b>ST keyboard</b>: Atari ST keys sent as they are; <b>Shift</b>, <b>Ctrl</b> and <b>Alt</b> stay down until the next key (tap again to release). Letters are labelled for the TOS language (AZERTY under a French TOS, QWERTZ under a German one). In full screen, the buttons at the top right open the keyboard and the joystick, and <b>✕</b> leaves. On a touch device, the <b>Boot floppy…</b>, <b>Insert floppy…</b> and <b>Open state / TOS…</b> buttons replace dropping a file.</li>
       <li><b>Screenshot</b>: saves what the screen shows — the cropped picture when Auto zoom is on — as a PNG, low resolution pixels doubled to keep the screen's shape.</li>
       <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
       <li><b>Your floppies live in this page only</b>: what the ST writes to them (saved games…) is lost when the page is closed or reloaded. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
       <li><b>Hard disk (GEMDOS)</b>: <b>Folder as C:…</b> and <b>Folder as D:…</b> copy a folder of your computer into the page and show it to the ST as a hard disk — tools on C:, your work on D:, for example. <b>Empty D:</b> gives a blank D:. <b>Start at boot</b> names a program the desktop launches at each boot (<code>C:\DEVPAC\DEVPAC.PRG</code>). Each change reboots the ST. Nothing is uploaded, and <b>the files live in this page only</b>: <b>⤓ Download C:/D: (.zip)</b> saves them, with what the ST wrote, before you close or reload it; <b>Load .zip…</b> brings such an archive back next time. A teacher can also give a link that sets everything up: <code>index.html?machine=st&amp;mem=1m&amp;mono=1&amp;hd=course.zip&amp;boot=C:\DEVPAC\DEVPAC.PRG</code> loads <code>course.zip</code> (served next to the page, with <code>C/</code> and <code>D/</code> folders) and starts the program. Pages that embed NeoST can do the same from JavaScript (README, "GEMDOS drives for pages embedding NeoST").</li>
-      <li><b>Model</b>: the Atari as it was sold — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE, TT030, Falcon 030, and Falcon 040: a Falcon030 with a generic 68040 at 32 MHz and 64 MB of fast RAM. Each model sets the machine, the RAM, the processor and the monitor it came with, and reloads the page (<code>?profile=falcon040</code> in a link does the same). <b>More settings → Machine</b> fine-tunes it.</li>
+      <li><b>Model</b>: the Atari as it was sold — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE, TT030, Falcon 030, Falcon030 + DFB1 (50 MHz, 64 MB of local RAM), and Falcon 040: a Falcon030 with a generic 68040 at 32 MHz and 64 MB of fast RAM. Each model sets the machine, the RAM, the processor and the monitor it came with, and reloads the page (<code>?profile=falcon040</code> in a link does the same). <b>More settings → Machine</b> fine-tunes it.</li>
       <li><b>Machine &amp; RAM</b>: fixed when the machine is built → changing them reloads the page (URL parameters <code>?machine=</code> and <code>?mem=</code>, shareable). The TT030 and the Falcon030 start on EmuTOS 512 KB, and the Falcon030 has a monitor choice (<code>?monitor=vga|rgb|tv</code>; monochrome is the Screen button). You are asked first when a floppy of yours is in use.</li>
       <li><b>Sound</b>: browsers require a user gesture — the first click or key press anywhere on the page unlocks audio (YM2149 + STE DMA + drive noises).</li>
     </ul>
@@ -590,6 +593,10 @@
       // Falcon030 (2026-12-10, disks/etalons/falcon/README.txt) : l'archive d'origine,
       // servie à côté de la page (wasm/demos/), devient C: au lancement et le bureau
       // d'EmuTOS 512 Ko démarre le programme ; moniteur RGB. Validées à l'œil par l'auteur.
+      { id: 'doom', title: 'Doom shareware — BadMooD (Falcon DFB1 50 MHz)', hd: 'demos/doom-shareware.zip',
+        boot: 'C:\\BADMOOD.TOS', machine: 'falcon', mem: '14m', monitor: 'vga',
+        params: { profile: 'dfb1', falconcpu: 'dfb1', mhz: '50', ttram: '64m', vmode: '001a' },
+        rom: '/roms/etos512us.img', hint: 'Press Esc for the game menu. Up/down to move, A/S to turn, Ctrl to fire, Space to open doors.' },
       { id: 'sono', title: 'Sonolumineszenz — Avena (Falcon030)', hd: 'demos/sono1_2.zip',
         boot: 'C:\\SL1_2.PRG', machine: 'falcon', mem: '4m', monitor: 'rgb',
         rom: '/roms/etos512us.img', hint: 'Press Space on the title screen.' },
@@ -609,16 +616,17 @@
     }
     function demoUrl(d) {
       var p = new URLSearchParams(location.search);
+      ['profile', 'falconcpu', 'mhz', 'ttram', 'vmode', 'mono', 'fpu', 'hd', 'boot'].forEach(function (k) { p.delete(k); });
       p.set('machine', d.machine); p.set('mem', d.mem); p.set('demo', d.id);
       if (d.monitor) p.set('monitor', d.monitor); else p.delete('monitor');
+      Object.keys(d.params || {}).forEach(function (k) { p.set(k, d.params[k]); });
       return '?' + p.toString();
     }
     // La démo demandée ne vaut que dans SA configuration : une URL retouchée à la main
     // (autre machine ou RAM) est ramenée à la bonne avant que le module ne démarre.
     var demo = findDemo(urlParams.get('demo'));
     var demoArgs = null;
-    if (demo && (machineParam !== demo.machine || memParam !== demo.mem ||
-                 (demo.monitor && urlParams.get('monitor') !== demo.monitor))) {
+    if (demo && demoUrl(demo) !== '?' + urlParams.toString()) {
       location.replace(demoUrl(demo));
       demo = null;
     } else if (demo) {
@@ -753,10 +761,11 @@
 
     window.neostOnReady = function () {
       ready = true;
+      updateMouseControls();
       populateProfiles();
       onFullscreenChange();
       session.live = true;
-      setStatusOk('Ready — middle-click or press Ctrl+Alt+G to capture the mouse.');
+      setStatusOk('Ready');
       // Peuple les menus depuis le FS virtuel : montre exactement ce qui a été
       // embarqué (tout en local, EmuTOS+diskA pour le déploiement libre). La ROM
       // présélectionnée suit la machine : EmuTOS 256 Ko (STE/Mega STE) ou 192 Ko.
@@ -1946,8 +1955,7 @@
     function hdLoadZip(bytes, label) {
       Module.setStatus('Loading ' + label + '…');
       return hdImportZip(bytes).then(function (letters) {
-        hdMount(label + ' → ' + letters.join(': ') + ':');
-        return letters;
+        return hdMount(label + ' → ' + letters.join(': ') + ':') ? letters : null;
       }, function (err) {
         hdRefresh();
         Module.setStatus('Cannot load ' + label + ' (' + err.message + ')');
@@ -2261,13 +2269,55 @@
     }
 
     // --- Souris : l'écran entier sert de pavé tactile ---------------------------
+    var captureBtn = document.getElementById('btnMouseCapture');
+    var trackpadBtn = document.getElementById('btnTrackpad');
+    var trackpadOn = false;
+    try { trackpadOn = localStorage.getItem('neost-trackpad') === '1'; } catch (e) {}
+
+    function updateMouseControls() {
+      var locked = document.pointerLockElement === canvasEl;
+      captureBtn.disabled = !ready || !canvasEl.requestPointerLock;
+      captureBtn.textContent = locked ? 'Atari mouse · Esc to release' : 'Use Atari mouse';
+      captureBtn.setAttribute('aria-pressed', String(locked));
+      trackpadBtn.disabled = locked;
+      trackpadBtn.setAttribute('aria-pressed', String(trackpadOn));
+      setToggle(trackpadBtn, trackpadOn, 'Trackpad mode');
+    }
+    captureBtn.addEventListener('click', function () {
+      focusScreen();
+      Module.ccall('neost_set_mouse_capture', null, ['number'], [document.pointerLockElement === canvasEl ? 0 : 1]);
+    });
+    document.addEventListener('pointerlockchange', function () {
+      cancelTouchMouse();
+      updateMouseControls();
+    });
+    document.addEventListener('pointerlockerror', function () {
+      if (ready && !document.pointerLockElement) {
+        Module.ccall('neost_set_mouse_capture', null, ['number'], [0]);
+        Module.setStatus('Mouse capture refused. Click Use Atari mouse to try again.');
+      }
+      updateMouseControls();
+    });
+    trackpadBtn.addEventListener('click', function () {
+      cancelTouchMouse();
+      trackpadOn = !trackpadOn;
+      try { localStorage.setItem('neost-trackpad', trackpadOn ? '1' : '0'); } catch (e) {}
+      updateMouseControls();
+      focusScreen();
+    });
+    updateMouseControls();
     var tm = { on: false, pts: {}, count: 0, mover: null, peak: 0, start: 0,
                travel: 0, remX: 0, remY: 0, cancelled: false };
     // Échelle de l'APK (kTouchSpeed = 900 unités ST par largeur d'écran) : un glissé
     // sur toute la largeur du canvas parcourt ~2,8 écrans basse résolution.
     var kTouchSpeed = 900, kTapMaxMs = 250, kTapMaxTravel = 0.02;
     function cancelTouchMouse() {
-      tm.pts = {}; tm.count = 0; tm.mover = null; tm.remX = 0; tm.remY = 0;
+      var ids = Object.keys(tm.pts);
+      tm.pts = {};
+      ids.forEach(function (id) {
+        if (canvasEl.hasPointerCapture(+id)) canvasEl.releasePointerCapture(+id);
+      });
+      tm.count = 0; tm.mover = null; tm.remX = 0; tm.remY = 0;
       releaseMouseL(); releaseMouseR();
     }
     function setTouchMouse(on) {
@@ -2278,7 +2328,12 @@
       setToggle(document.getElementById('btnTouchMouse'), on, 'Touch mouse');
     }
     canvasEl.addEventListener('pointerdown', function (e) {
-      if (!tm.on || e.pointerType !== 'touch') return;
+      var mouse = e.pointerType === 'mouse';
+      if (mouse) {
+        if (!ready || !trackpadOn || document.pointerLockElement || (e.button !== 0 && e.button !== 2)) return;
+      } else if (!tm.on || e.pointerType !== 'touch') return;
+      if (tm.count && tm.mouse !== mouse) return;
+      tm.mouse = mouse;
       e.preventDefault();
       try { canvasEl.setPointerCapture(e.pointerId); } catch (x) {}
       canvasEl.focus();                         // un clavier physique suit
@@ -2292,7 +2347,7 @@
     });
     canvasEl.addEventListener('pointermove', function (e) {
       var p = tm.pts[e.pointerId];
-      if (!tm.on || !p) return;
+      if (!p) return;
       e.preventDefault();
       // Chaque doigt se diffe contre SA position : l'écart entre deux doigts ne devient
       // jamais un saut de souris (constat de l'APK).
@@ -2319,8 +2374,9 @@
         tm.mover = ids.length ? +ids[0] : null;
       }
       if (tm.count > 0) return;                 // geste pas fini
-      var tap = !tm.cancelled && performance.now() - tm.start <= kTapMaxMs && tm.travel <= kTapMaxTravel;
-      if (tap && ready) Module.ccall('neost_touch_tap', 'number', ['number'], [tm.peak >= 2 ? 1 : 0]);
+      var tap = !tm.cancelled && (tm.mouse ? tm.travel * canvasEl.clientWidth <= 3 :
+        performance.now() - tm.start <= kTapMaxMs && tm.travel <= kTapMaxTravel);
+      if (tap && ready) Module.ccall('neost_touch_tap', 'number', ['number'], [(tm.mouse ? e.button === 2 : tm.peak >= 2) ? 1 : 0]);
       tm.mover = null; tm.remX = 0; tm.remY = 0;
     }
     canvasEl.addEventListener('pointerup', touchEnd);

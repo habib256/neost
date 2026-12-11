@@ -1083,7 +1083,7 @@ async function main() {
       // Secondes avant la capture : le premier écran parlant de chaque démo (relevé au headless).
       // Démos Falcon (champ hd, 2026-12-10) : archive téléchargée, C: monté par un démarrage
       // à froid, bureau d'EmuTOS 512 Ko puis programme (autostart) : bien plus long.
-      const wait = { suretrip: 35, sono: 60, lockup: 90, beams: 60, electric: 60 };
+      const wait = { doom: 3, suretrip: 35, sono: 60, lockup: 90, beams: 60, electric: 60 };
       for (const d of demos) {
         const mon = d.monitor ? `&monitor=${d.monitor}` : '';
         await loadPage(cdp, base, `?machine=${d.machine}&mem=${d.mem}${mon}&demo=${d.id}`, {});
@@ -1107,7 +1107,8 @@ async function main() {
         const machTxt = `machine: ${d.machine} | RAM: ${d.mem}`;
         const file = d.file || '/disks/diskA.st';
         const logsAfter = cdp.logs.join('\n');
-        const hdOk = !d.hd || (logsAfter.includes('autostart') && /gemdos/i.test(logsAfter));
+        const hdOk = !d.hd || (/gemdos/i.test(logsAfter) &&
+          logsAfter.includes(d.resume ? '[state] load OK' : 'autostart'));
         const ok = page[0] === d.rom && page[1] === file && (/^Demo: /.test(page[2]) || !!d.hd)
           && logs.includes(`TOS loaded: ${d.rom}`) && logs.includes(`drive A: ${file}`)
           && logs.includes(machTxt) && hdOk;
@@ -1207,7 +1208,7 @@ async function main() {
       check(/machine=falcon/.test(st[0]) && /mem=14m/.test(st[0]) && /ttram=64m/.test(st[0])
             && /falconcpu=68040/.test(st[0]) && /mhz=32/.test(st[0]),
             '?profile=falcon040 expands into explicit parameters');
-      check(st[1].split('|').length === 9 && !/Custom/.test(st[1]), 'the model list holds the 9 models');
+      check(st[1].includes('Atari Falcon030 + DFB1 50 MHz') && !/Custom/.test(st[1]), 'the model list includes the DFB1 accelerator');
       check(logs.includes('generic 68040 at 32 MHz') && logs.includes('fast RAM: 64 MB')
             && logs.includes('machine: falcon | RAM: 14m'),
             'Falcon 040: generic 68040 at 32 MHz, 14 MB + 64 MB fast RAM');
@@ -1218,6 +1219,11 @@ async function main() {
       check(rom === '/roms/etos512us.img' && logs.includes('TOS loaded: /roms/etos512us.img'),
             'Falcon 040: EmuTOS 512 KB loaded and preselected');
       check(st[4] === false && st[5] === '64m', 'fast RAM selector shown, at 64 MB');
+      await loadPage(cdp, base, '?profile=dfb1', {});
+      const dfb = await cdp.ev("[location.search, document.getElementById('machineBadge').textContent]");
+      check(/falconcpu=dfb1/.test(dfb[0]) && /mhz=50/.test(dfb[0]) && /DFB1 50 MHz/.test(dfb[1])
+            && logsHave(/dfb1 at 50 MHz/i) && logsHave(/fast RAM: 64 MB/),
+            'DFB1 starts at 50 MHz with 64 MB local RAM');
       await cdp.ev(`(() => { session.leaving = true; const s = document.getElementById('profileSel');
         s.value = Array.from(s.options).find((o) => o.textContent === 'Atari 520 ST').value;
         s.onchange(); return 1; })()`);
@@ -1316,6 +1322,52 @@ async function main() {
       await loadPage(cdp, base, '?machine=st', {});
       check(await cdp.ev("document.getElementById('drivesBox').hidden") === true, 'drives: an ST has no drives block');
       console.log('[web-jspi] drives: TT-RAM, TT and Falcon hard disks, .cue then .iso then eject');
+    }
+    if (want('trackpad') && browser === 'chrome') {
+      await loadPage(cdp, base, '', {});
+      const center = (id) => cdp.ev(`(() => {
+        const el = document.getElementById('${id}'); el.scrollIntoView({block:'center'});
+        const r = el.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2};
+      })()`);
+      const mouse = (type, pos, button = 'none', buttons = 0) =>
+        cdp.send('Input.dispatchMouseEvent', {type, ...pos, button, buttons, clickCount:1});
+      const click = async (pos, button = 'left') => {
+        await mouse('mousePressed', pos, button, button === 'left' ? 1 : 2);
+        await mouse('mouseReleased', pos, button);
+      };
+      await cdp.send('Page.bringToFront');
+      await click(await center('btnMouseCapture'));
+      await sleep(200);
+      check(await cdp.ev("document.pointerLockElement === canvasEl && captureBtn.getAttribute('aria-pressed') === 'true'"),
+            'capture button locks the Atari pointer and reports ownership');
+      await cdp.ev('document.exitPointerLock()');
+      await sleep(200);
+      check(await cdp.ev("!document.pointerLockElement && captureBtn.getAttribute('aria-pressed') === 'false'"),
+            'browser release restores the capture button');
+      await cdp.ev("document.getElementById('more').open=true");
+      await click(await center('btnTrackpad'));
+      await cdp.ev(`(() => {
+        window.__mouseInputs = [];
+        const call = Module.ccall.bind(Module);
+        Module.ccall = (name, ret, types, args) => {
+          if (['neost_touch_mouse','neost_touch_tap'].includes(name)) __mouseInputs.push([name,...args]);
+          return call(name, ret, types, args);
+        };
+      })()`);
+      const start = await center('canvas');
+      const end = {x:start.x+24, y:start.y+12};
+      await mouse('mousePressed', start, 'left', 1);
+      await mouse('mouseMoved', end, 'none', 1);
+      await mouse('mouseReleased', end, 'left');
+      await mouse('mouseMoved', start);
+      await click(start);
+      await sleep(150);
+      await click(start, 'right');
+      check(await cdp.ev(`!document.pointerLockElement && __mouseInputs.length === 3 &&
+        __mouseInputs[0][0] === 'neost_touch_mouse' && __mouseInputs[0][1] > 0 && __mouseInputs[0][2] > 0 &&
+        __mouseInputs[1].join() === 'neost_touch_tap,0' && __mouseInputs[2].join() === 'neost_touch_tap,1'`),
+            'trackpad drag moves only while held, stationary clicks send left and right');
+      await click(await center('btnTrackpad'));
     }
     if (want('touch') && browser !== 'chrome') {
       console.log('[web-jspi] touch: SKIP (needs CDP Input.dispatchTouchEvent, Chrome only)');

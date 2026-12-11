@@ -34,3 +34,20 @@ modes à lignes doublées (Sonolumineszenz), VBL du VIDEL au VBB (Sonolumineszen
 Night), attente du blitter par le 68030 (Beams).
 
 La validation est visuelle et de non-régression ; elle ne prouve pas le rendu matériel.
+
+Doom shareware 1.9 dans BadMooD 2.01 — profil DFB1 à 50 MHz, VGA, EmuTOS
+512 Ko, 14 Mio de ST-RAM et 64 Mio locaux. Le lien ?demo=doom démarre le
+Falcon à froid. EmuTOS lance C:\BADMOOD.TOS, qui affiche son illustration
+d’origine. Échap ouvre le menu de Doom shareware.
+Le disque contient le DOOM1.WAD original et sa notice, le moteur DFB1 adapté,
+les trois résolutions du titre de BadMooD extraites de BM102U.WAD, les tables
+de couleur et le cache de Hangar. Pour réutiliser le cache, exporter C: après
+le lancement et passer l’archive à --drive-export lors de la reconstruction.
+
+Reconstruction avec tools/make_badmood_shareware.py, dans l'ordre des arguments :
+- BM201_base.zip et BM201_accel.zip de https://www.leonik.net/dml/sec_bm.py
+- doom1.wad de doom-wad-shareware_1.9.fixed.orig.tar.gz
+  https://deb.debian.org/debian/pool/non-free/d/doom-wad-shareware/
+- notice de Doom (id Software) et autorisation de redistribution du WAD :
+  https://metadata.ftp-master.debian.org/changelogs/non-free/d/doom-wad-shareware/doom-wad-shareware_1.9.fixed-5_copyright
+- chemin de sortie : disks/etalons/falcon/doom-shareware.zip.

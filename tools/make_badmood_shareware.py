@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Prépare le disque GEMDOS de Doom shareware pour le Falcon DFB1."""
+import argparse
+import hashlib
+import re
+import struct
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+
+def title_wad(base):
+    """Isole les trois illustrations originales, dans leurs formats Falcon natifs."""
+    data = base.read('BM102U.WAD')
+    count, directory = struct.unpack_from('<II', data, 4)
+    titles = {}
+    for offset, size, name in struct.iter_unpack('<II8s', data[directory:directory + 16 * count]):
+        if name in (b'TITLE320', b'TITLE384', b'TITLE416'):
+            titles[name] = data[offset:offset + size]
+    if len(titles) != 3:
+        raise ValueError('Illustrations BadMooD 2.01 manquantes')
+    payload = bytearray()
+    entries = bytearray()
+    for name, image in titles.items():
+        entries.extend(struct.pack('<II8s', 12 + len(payload), len(image), name))
+        payload.extend(image)
+    return struct.pack('<4sII', b'PWAD', len(titles), 12 + len(payload)) + payload + entries
+
+
+def make_disk(base, accel, wad, notice, output, drive_export=None):
+    if hashlib.sha256(wad).hexdigest() != '1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771':
+        raise ValueError('DOOM1.WAD shareware 1.9 attendu')
+    prefix = 'platforms/dfb1_50/'
+    program = bytearray(accel.read(prefix + 'badmood.tos'))
+    if hashlib.sha256(program).hexdigest() != '49ed02834ecadc408bb66388fa1efdb0ab067d0d74fbebdb0d1529271e75aed1':
+        raise ValueError('BadMooD 2.01 DFB1 attendu')
+    # Adaptation de cet exécutable au seul IWAD identifié ci-dessus.
+    # BRA.S vers le traitement TEXTURE1 seul ; DOOM1.WAD ne contient pas TEXTURE2.
+    program[0x5D120:0x5D122] = bytes.fromhex('601c')
+    # La boucle PNAMES parcourt aussi 187 noms sans données dans le shareware.
+    # TEXTURE1 n'utilise aucun de ces noms. Y appeler directement la recherche
+    # optionnelle ($5B684) : elle renvoie zéro pour leurs cases dans la table.
+    program[0x5D29C:0x5D29E] = bytes.fromhex('e3e8')
+    # Réservation de la table des textures composites (MULU #128 au lieu de #64).
+    # Les descripteurs de cet IWAD dépassent le budget moyen de 64 octets.
+    program[0x5D142:0x5D144] = bytes.fromhex('0080')
+    # Mode shareware : poursuivre vers le calcul du hash BMC sans l'attente clavier
+    # du message invitant à installer le jeu commercial (déplacement du BNE.W).
+    program[0x9218:0x921A] = bytes.fromhex('0016')
+    # Charger le PWAD des titres aussi en shareware, puis laisser le moteur choisir
+    # sa résolution Falcon. Les autres pages et le menu gardent le mode shareware.
+    program[0x912C:0x9130] = bytes.fromhex('4e714e71')
+    program[0x82DC:0x82DE] = bytes.fromhex('4e71')
+    cfg = accel.read(prefix + 'std.cfg').replace(b'key_fire 0\t', b'key_fire 0x9d\t')
+    # VGA standard, colonnes pleine largeur pour le canevas du navigateur.
+    cfg = cfg.replace(b'xdetaillevel 1', b'xdetaillevel 0')
+    cfg = cfg.replace(b'vga_refresh_tweaks 1', b'vga_refresh_tweaks 0')
+    files = {
+        'BM102U.WAD': title_wad(base), 'DOOM1.WAD': wad, 'BADMOOD.TOS': program, 'DEFAULT.CFG': cfg,
+        'DOOM-LIC.TXT': notice, 'ACCEL.TXT': accel.read('accel.txt'),
+        'CREDITS.TXT': (b'BadMooD 2.01 by Doug Little and contributors.\r\n'
+                        b'https://www.leonik.net/dml/sec_bm.py\r\n'
+                        b'DFB1 executable adapted for Doom shareware 1.9 by NeoST.\r\n'
+                        b'Doom shareware by id Software. See DOOM-LIC.TXT.\r\n'),
+    }
+    for name in ('shppaddb', 'shppquan', 'shppsubb'):
+        files[name.upper()] = base.read(name)
+    # Le moteur construit ses ressources à la demande dans ces répertoires.
+    for name in ('FLT/', 'SPR/', 'TEX/', 'MUS/', 'VALID.TAG'):
+        files['BMC/02029169/' + name] = b''
+    if drive_export:
+        with ZipFile(drive_export) as drive:
+            if drive.read('C/DOOM1.WAD') != wad or drive.read('C/BADMOOD.TOS') != program:
+                raise ValueError('Le cache doit provenir de cette installation shareware')
+            for name in drive.namelist():
+                if re.fullmatch(r'C/BMC/02029169/(?:TEX|SPR|FLT)/[A-Za-z0-9_]{1,8}\.BM[TF]', name):
+                    files[name[2:]] = drive.read(name)
+    with ZipFile(output, 'w') as archive:
+        for name, data in sorted(files.items()):
+            archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    for arg in ('base', 'accel', 'wad', 'notice', 'output'):
+        parser.add_argument(arg, type=Path)
+    parser.add_argument('--drive-export', type=Path, help='export C:/D: au moment de la capture du titre')
+    args = parser.parse_args()
+    with ZipFile(args.base) as base, ZipFile(args.accel) as accel:
+        make_disk(base, accel, args.wad.read_bytes(), args.notice.read_bytes(), args.output, args.drive_export)

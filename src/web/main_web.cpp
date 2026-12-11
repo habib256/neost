@@ -1150,7 +1150,8 @@ EMSCRIPTEN_KEEPALIVE int neost_load_state(const char* path) {
     if (std::FILE* f = std::fopen(path, "rb")) {
         if (std::fseek(f, 0, SEEK_END) == 0) {
             const long n = std::ftell(f);
-            if (n > 0 && n <= 64L * 1024 * 1024 && std::fseek(f, 0, SEEK_SET) == 0) {
+            if (n > 0 && static_cast<unsigned long>(n) <= 64UL * 1024 * 1024 + g_machine->bus.ttRam.size()
+                && std::fseek(f, 0, SEEK_SET) == 0) {
                 data.resize(std::size_t(n));
                 if (std::fread(data.data(), 1, data.size(), f) != data.size()) data.clear();
             }
@@ -1198,6 +1199,10 @@ EMSCRIPTEN_KEEPALIVE void neost_screenshot() {
 // l'APK Android. Idée de départ : la copie ajfarrell75/atarist1 (2026-09-06/14).
 
 // Mouvement relatif (unités IKBD, déjà mises à l'échelle par la page), boutons tenus.
+EMSCRIPTEN_KEEPALIVE void neost_set_mouse_capture(int captured) {
+    if (g_window) setMouseCaptured(g_window, captured != 0);
+}
+
 EMSCRIPTEN_KEEPALIVE void neost_touch_mouse(int dx, int dy) {
     if (g_machine && (dx || dy))
         g_machine->mouseEvent(dx * MOUSE_X_SIGN, dy * MOUSE_Y_SIGN, touchLeft(), touchRight());

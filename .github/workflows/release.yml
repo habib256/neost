@@ -739,7 +739,7 @@ jobs:
           NEOST_VERSION: ${{ needs.version.outputs.neost_version }}
         run: |
           mkdir -p dist
-          (cd wasm && zip -9 -r "../dist/NeoST-$NEOST_VERSION-web-wasm.zip" index.html index.js index.wasm index.data licenses)
+          (cd wasm && zip -9 -r "../dist/NeoST-$NEOST_VERSION-web-wasm.zip" index.html index.js index.wasm index.data licenses demos)
 
       - uses: actions/upload-artifact@v5
         with:
