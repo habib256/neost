@@ -18,7 +18,7 @@
 - **nvramLoad()** (8 connections) — `src/core/DebugReport.cpp`
 - **nvramStore()** (8 connections) — `src/core/DebugReport.cpp`
 - **string** (8 connections)
-- **NvramImage** (7 connections) — `src/core/DebugReport.hpp`
+- **NvramImage** (8 connections) — `src/core/DebugReport.hpp`
 - **mfpView()** (6 connections) — `src/core/DebugReport.cpp`
 - **available()** (5 connections) — `src/core/DebugReport.cpp`
 - **fpuView()** (5 connections) — `src/core/DebugReport.cpp`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 175](Community_175.md) (12 shared connections)
-- [Community 67](Community_67.md) (6 shared connections)
-- [Community 402](Community_402.md) (5 shared connections)
+- [Community 19](Community_19.md) (7 shared connections)
+- [Community 65](Community_65.md) (6 shared connections)
+- [Community 24](Community_24.md) (5 shared connections)
 - [Community 27](Community_27.md) (5 shared connections)
 - [Community 133](Community_133.md) (4 shared connections)
 - [Community 32](Community_32.md) (4 shared connections)
 - [Community 64](Community_64.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 155](Community_155.md) (3 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 460](Community_460.md) (4 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
+- [Community 155](Community_155.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 114 (73%)
+- EXTRACTED: 115 (73%)
 - INFERRED: 42 (27%)
 - AMBIGUOUS: 0 (0%)
 

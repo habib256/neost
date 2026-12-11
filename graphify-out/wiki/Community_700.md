@@ -1,27 +1,28 @@
 # Community 700
 
-> 3 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Ikbd::Ikbd()** (3 connections) — `src/io/Ikbd.cpp`
-- **.initClockFromHostTime()** (2 connections) — `src/io/Ikbd.hpp`
-- **Mfp** (1 connections)
+- **Discipline de release — NeoST** (6 connections) — `docs/RELEASE.md`
+- **Ce que la machine vérifie déjà** (1 connections) — `docs/RELEASE.md`
+- **Ce qui BLOQUE encore une release publique** (1 connections) — `docs/RELEASE.md`
+- **Dossiers des versions passées** (1 connections) — `docs/RELEASE.md`
+- **La procédure** (1 connections) — `docs/RELEASE.md`
+- **Pourquoi ce fichier** (1 connections) — `docs/RELEASE.md`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 159](Community_159.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `docs/RELEASE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (75%)
-- INFERRED: 1 (25%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

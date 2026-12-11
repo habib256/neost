@@ -7,8 +7,8 @@
 - **Logiciels étalons — cas limites d'émulation** (19 connections) — `docs/TEST_SOFTWARE.md`
 - **Suite headless NeoST (`tools/run_etalons.py`)** (7 connections) — `docs/TEST_SOFTWARE.md`
 - **⚠ Configuration : PAL/NTSC et couverture de la suite** (4 connections) — `docs/TEST_SOFTWARE.md`
-- **1. Shifter / synchro CPU-vidéo** (3 connections) — `docs/TEST_SOFTWARE.md`
 - **4 quater. Réseau — installer STinG (EtherNEC + NAT, modem)** (3 connections) — `docs/TEST_SOFTWARE.md`
+- **1. Shifter / synchro CPU-vidéo** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Démos Falcon et TT (2026-12-04)** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Falcon — DSP56001 et Crossbar** (2 connections) — `docs/TEST_SOFTWARE.md`
 - **Lignes masquées ST/STE (2026-10-19)** (2 connections) — `docs/TEST_SOFTWARE.md`
@@ -33,7 +33,6 @@
 
 ## Relationships
 
-- [Community 632](Community_632.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
@@ -43,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 33 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

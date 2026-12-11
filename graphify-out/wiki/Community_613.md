@@ -4,25 +4,24 @@
 
 ## Key Concepts
 
-- **6. Inventaire de synthèse** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (2 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
+- **retro_audio_sample_batch_multi_float_t** (1 connections)
+- **retro_audio_sample_batch_multi_int16_t** (1 connections)
+- **batch_float** (1 connections) — `src/libretro/libretro.h`
+- **batch_int16** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 151](Community_151.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

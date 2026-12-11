@@ -4,30 +4,31 @@
 
 ## Key Concepts
 
-- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
-- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
-- **vector** (1 connections)
-- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **testMachineTimerBAer()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **main()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 287](Community_287.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_share_gap_logic.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (67%)
-- INFERRED: 5 (33%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

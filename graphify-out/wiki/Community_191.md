@@ -1,38 +1,61 @@
 # Community 191
 
-> 14 nodes
+> 87 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
+- **Source** (52 connections) — `src/core/Scheduler.hpp`
+- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
+- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
+- **.beginFrame_()** (5 connections) — `src/core/Machine.hpp`
+- **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
+- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
+- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **function** (5 connections)
+- **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
+- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
+- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
+- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
+- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
+- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
+- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
+- **Callback** (2 connections)
+- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
+- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
+- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
+- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
+- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
+- **array** (1 connections)
+- **armed_** (1 connections) — `src/core/Scheduler.hpp`
+- *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 402](Community_402.md) (5 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
+- [Community 467](Community_467.md) (29 shared connections)
+- [Community 10](Community_10.md) (12 shared connections)
+- [Community 621](Community_621.md) (6 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 163](Community_163.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (88%)
-- INFERRED: 3 (12%)
+- EXTRACTED: 134 (85%)
+- INFERRED: 23 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

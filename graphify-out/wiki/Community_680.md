@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **count** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **DtaResult** (4 connections) — `src/io/GemdosHd.hpp`
+- **Error** (1 connections) — `src/io/GemdosHd.hpp`
+- **Ok** (1 connections) — `src/io/GemdosHd.hpp`
+- **Skip** (1 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_capacity_limit_logic.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 

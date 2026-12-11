@@ -1,50 +1,64 @@
 # Community 86
 
-> 24 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Rig** (27 connections) — `tests/stx_absent_track_logic.cpp`
-- **.reg()** (8 connections) — `tests/stx_absent_track_logic.cpp`
-- **.dma()** (7 connections) — `tests/stx_absent_track_logic.cpp`
-- **.finish()** (7 connections) — `tests/stx_absent_track_logic.cpp`
-- **.mode()** (6 connections) — `tests/stx_absent_track_logic.cpp`
-- **.data()** (6 connections) — `tests/stx_absent_track_logic.cpp`
-- **.writeTrack()** (6 connections) — `tests/stx_absent_track_logic.cpp`
-- **.writeSector()** (6 connections) — `tests/stx_absent_track_logic.cpp`
-- **.readSector()** (4 connections) — `tests/stx_absent_track_logic.cpp`
-- **.seek()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **.seekVerify()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_absent_track_logic.cpp`
-- **.select()** (2 connections) — `tests/stx_absent_track_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **live** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **psg** (1 connections) — `tests/stx_absent_track_logic.cpp`
-- **sched** (1 connections) — `tests/stx_absent_track_logic.cpp`
+- **.width()** (15 connections) — `src/core/Shifter.hpp`
+- **.height()** (13 connections) — `src/core/Shifter.hpp`
+- **frameRect()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **Rect** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **beginDraw()** (8 connections) — `src/gui/AppLoop.cpp`
+- **applyPointer()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
+- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
+- **displayScale()** (5 connections) — `src/core/Framing.cpp`
+- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **geometry** (1 connections) — `src/libretro/libretro.h`
+- **timing** (1 connections) — `src/libretro/libretro.h`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **h** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **w** (1 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 303](Community_303.md) (3 shared connections)
-- [Community 281](Community_281.md) (3 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 20](Community_20.md) (15 shared connections)
+- [Community 26](Community_26.md) (12 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 673](Community_673.md) (4 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 504](Community_504.md) (4 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 123](Community_123.md) (2 shared connections)
+- [Community 172](Community_172.md) (2 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/stx_absent_track_logic.cpp`
+- `src/core/Framing.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 68 (61%)
+- INFERRED: 44 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,29 +1,27 @@
 # Community 585
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
-- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (1 connections)
+- **Sector** (1 connections)
 
 ## Relationships
 
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/scc_extended_read_logic.cpp`
+- `src/io/WrittenTrack.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,43 +1,37 @@
 # Community 372
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
-- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
-- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
-- **path** (8 connections)
-- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
-- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
+- **main()** (7 connections) — `tools/check_hog_park.py`
+- **run()** (5 connections) — `tools/check_hog_park.py`
+- **hashes()** (2 connections) — `tools/check_hog_park.py`
+- **Path** (2 connections)
+- **mvb()** (1 connections) — `tools/check_hog_park.py`
+- **mvl()** (1 connections) — `tools/check_hog_park.py`
+- **mvw()** (1 connections) — `tools/check_hog_park.py`
+- **check()** (1 connections) — `tools/check_hog_park.py`
+- **CompletedProcess** (1 connections)
+- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (20 shared connections)
-- [Community 550](Community_550.md) (10 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 360](Community_360.md) (4 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 177](Community_177.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 301](Community_301.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `tools/check_hog_park.py`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (86%)
-- INFERRED: 10 (14%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

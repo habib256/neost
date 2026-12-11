@@ -1,54 +1,44 @@
 # Community 213
 
-> 20 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Rig** (19 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keyEvent()** (10 connections) — `src/io/Ikbd.hpp`
-- **.advance()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.next()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.customReadDispatch()** (3 connections) — `src/io/Ikbd.hpp`
-- **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.keys()** (2 connections) — `tests/ikbd_pause_logic.cpp`
-- **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **Fenêtre « Keyboard » : le clavier ST en photo, toutes ses touches cliquables (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **Ikbd** (1 connections)
+- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
+- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
+- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
+- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.select()** (2 connections) — `tests/fuzz_diskimage.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
-- **ikbd** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **fdc** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **live** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **mfp** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **psg** (1 connections) — `tests/fuzz_diskimage.cpp`
+- **sched** (1 connections) — `tests/fuzz_diskimage.cpp`
 
 ## Relationships
 
-- [Community 303](Community_303.md) (4 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 334](Community_334.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 159](Community_159.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 264](Community_264.md) (4 shared connections)
+- [Community 122](Community_122.md) (3 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.hpp`
-- `tests/ikbd_output_capacity_logic.cpp`
-- `tests/ikbd_pause_logic.cpp`
+- `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (71%)
-- INFERRED: 12 (29%)
+- EXTRACTED: 30 (86%)
+- INFERRED: 5 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,12 +1,13 @@
 # Cpu68k
 
-> God node · 273 connections · `src/core/Cpu68k.hpp`
+> God node · 319 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
 ## Connections by Relation
 
 ### contains
+- Cpu68k.hpp `EXTRACTED`
 - Cpu68k.hpp `EXTRACTED`
 - AtcLine `EXTRACTED`
 - Fault `EXTRACTED`
@@ -23,25 +24,25 @@
 ### method
 - .run() `EXTRACTED`
 - Regs030 `EXTRACTED`
+- Regs030 `EXTRACTED`
 - .setReg() `EXTRACTED`
 - .setSr() `EXTRACTED`
 - .reg() `EXTRACTED`
 - .addBusWaitCycles() `EXTRACTED`
 - ArchState `EXTRACTED`
-- .activate() `EXTRACTED`
+- ArchState `EXTRACTED`
 - .serialize() `EXTRACTED`
+- .activate() `EXTRACTED`
 - .disassemble() `EXTRACTED`
-- .setBreakpoint() `EXTRACTED`
 - .busClockNow() `EXTRACTED`
 - .inRun() `EXTRACTED`
 - .setMegaSteSpeed() `EXTRACTED`
 - .rebaseQuantumAndSync() `EXTRACTED`
 - .parseCore() `EXTRACTED`
+- .setBreakpoint() `EXTRACTED`
 - Cpu68k::raiseVbl() `EXTRACTED`
 - Cpu68k::raiseHbl() `EXTRACTED`
-- .triggerBusError() `EXTRACTED`
-- HeatAccess `EXTRACTED`
-- *…and 121 more `method` connection(s) not listed (lowest-degree first to go)*
+- *…and 170 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - .serializeState() `INFERRED`
@@ -64,7 +65,7 @@
 - dspTab() `INFERRED`
 - .retargetTimerB() `INFERRED`
 - checkMissingHardware() `INFERRED`
-- *…and 102 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 98 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

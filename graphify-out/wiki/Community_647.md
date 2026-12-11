@@ -4,24 +4,26 @@
 
 ## Key Concepts
 
-- **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Les captures OSSC des bordures d'overscan** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 416](Community_416.md) (1 shared connections)
+- [Community 289](Community_289.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/rapport.md`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (80%)
-- INFERRED: 1 (20%)
+- EXTRACTED: 5 (62%)
+- INFERRED: 3 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

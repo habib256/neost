@@ -1,70 +1,53 @@
 # Community 91
 
-> 73 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (26 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (22 connections) — `src/core/Bus.hpp`
-- **.busFault()** (20 connections) — `src/core/Bus.hpp`
-- **.wide32()** (20 connections) — `src/core/Bus.hpp`
-- **.peek8()** (17 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (14 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (14 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **.addressMask()** (10 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
-- **drawBitmapExplorer()** (10 connections) — `src/gui/DebugWindows.cpp`
-- **.heatNoteHostRange()** (9 connections) — `src/core/Bus.hpp`
-- **.protectedBusCycle()** (9 connections) — `src/core/Bus.hpp`
-- **.cartPortSelect()** (9 connections) — `src/core/Bus.hpp`
-- **Bus::heatLocate()** (9 connections) — `src/core/Bus.cpp`
-- *... and 48 more nodes in this community*
+- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
+- **main()** (11 connections) — `tools/cpu_swap_gate.py`
+- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
+- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
+- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
+- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
+- **run()** (5 connections) — `tools/cpu_swap_gate.py`
+- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
+- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
+- **build()** (4 connections) — `tools/cpu_swap_gate.py`
+- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
+- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
+- **build()** (3 connections) — `tools/cpu_swap_gate.py`
+- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
+- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
+- **build()** (1 connections) — `tools/cpu_swap_gate.py`
+- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
+- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
+- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
+- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
+- **dataclasses** (1 connections)
+- **typing** (1 connections)
 
 ## Relationships
 
-- [Community 14](Community_14.md) (47 shared connections)
-- [Community 460](Community_460.md) (30 shared connections)
-- [Community 67](Community_67.md) (22 shared connections)
-- [Community 230](Community_230.md) (21 shared connections)
-- [Community 18](Community_18.md) (14 shared connections)
-- [Community 27](Community_27.md) (11 shared connections)
-- [Community 19](Community_19.md) (7 shared connections)
-- [Community 141](Community_141.md) (7 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 175](Community_175.md) (5 shared connections)
-- [Community 79](Community_79.md) (5 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
+- [Community 565](Community_565.md) (8 shared connections)
+- [Community 353](Community_353.md) (6 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/IMPLEMENTED.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/Shifter.hpp`
-- `src/gui/DebugWindows.cpp`
+- `tools/cpu_swap_gate.py`
 
 ## Audit Trail
 
-- EXTRACTED: 159 (38%)
-- INFERRED: 258 (62%)
+- EXTRACTED: 58 (87%)
+- INFERRED: 9 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

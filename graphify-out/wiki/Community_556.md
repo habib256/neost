@@ -1,32 +1,37 @@
 # Community 556
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (7 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **GlScreen** (12 connections) — `src/gui/StScreenView.hpp`
+- **.blitTexFullscreen()** (5 connections) — `src/gui/StScreenView.hpp`
+- **.drawFullscreen()** (2 connections) — `src/gui/StScreenView.hpp`
+- **.init()** (2 connections) — `src/gui/StScreenView.hpp`
+- **.update()** (2 connections) — `src/gui/StScreenView.hpp`
+- **GLuint** (2 connections)
+- **h** (1 connections) — `src/gui/StScreenView.hpp`
+- **sx** (1 connections) — `src/gui/StScreenView.hpp`
+- **sy** (1 connections) — `src/gui/StScreenView.hpp`
+- **tex** (1 connections) — `src/gui/StScreenView.hpp`
+- **w** (1 connections) — `src/gui/StScreenView.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 52](Community_52.md) (1 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/gui/StScreenView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 15 (83%)
+- INFERRED: 3 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

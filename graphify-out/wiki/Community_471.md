@@ -1,47 +1,59 @@
 # Community 471
 
-> 10 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **.fixBools()** (8 connections) — `src/core/StateArchive.hpp`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **.fixSerializedBools()** (4 connections) — `src/io/Fpu.hpp`
-- **.fixSerializedBools()** (3 connections) — `src/io/StePads.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **StateArchive** (1 connections)
-- **StateArchive** (1 connections)
+- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
+- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
+- **GlueLine** (8 connections) — `src/core/Shifter.hpp`
+- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
+- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
+- **SyncWrite** (5 connections) — `src/core/Shifter.hpp`
+- **LateResolution** (5 connections) — `src/core/Shifter.hpp`
+- **capW** (1 connections) — `src/core/DmaSound.hpp`
+- **cycle** (1 connections) — `src/core/DmaSound.hpp`
+- **end** (1 connections) — `src/core/DmaSound.hpp`
+- **kind** (1 connections) — `src/core/DmaSound.hpp`
+- **mode** (1 connections) — `src/core/DmaSound.hpp`
+- **repeat** (1 connections) — `src/core/DmaSound.hpp`
+- **start** (1 connections) — `src/core/DmaSound.hpp`
+- **colour** (1 connections) — `src/core/Shifter.hpp`
+- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
+- **index** (1 connections) — `src/core/Shifter.hpp`
+- **pc** (1 connections) — `src/core/Shifter.hpp`
+- **borderMask** (1 connections) — `src/core/Shifter.hpp`
+- **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
+- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **lateResolution** (1 connections) — `src/core/Shifter.hpp`
+- **Other** (1 connections) — `src/core/Shifter.hpp`
+- **Stabilized** (1 connections) — `src/core/Shifter.hpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
-- [Community 258](Community_258.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
+- [Community 396](Community_396.md) (3 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/StateArchive.hpp`
-- `src/io/Fpu.hpp`
-- `src/io/StePads.hpp`
+- `docs/IMPLEMENTED.md`
+- `src/core/DmaSound.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (37%)
-- INFERRED: 17 (63%)
+- EXTRACTED: 33 (79%)
+- INFERRED: 9 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

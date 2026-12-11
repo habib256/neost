@@ -1,34 +1,31 @@
 # Community 461
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
-- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
-- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
-- **main()** (3 connections) — `tests/fuzz_devices.cpp`
-- **function** (2 connections)
-- **path** (2 connections)
+- **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **node** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **x** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **y** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 
 ## Relationships
 
-- [Community 45](Community_45.md) (6 shared connections)
-- [Community 189](Community_189.md) (5 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 53](Community_53.md) (2 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Isp1160.hpp`
-- `tests/fuzz_devices.cpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (57%)
-- INFERRED: 10 (43%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

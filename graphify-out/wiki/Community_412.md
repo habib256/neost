@@ -4,34 +4,36 @@
 
 ## Key Concepts
 
-- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
-- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
-- **main()** (7 connections) — `tools/check_hog_park.py`
-- **run()** (5 connections) — `tools/check_hog_park.py`
-- **hashes()** (2 connections) — `tools/check_hog_park.py`
-- **Path** (2 connections)
-- **mvb()** (1 connections) — `tools/check_hog_park.py`
-- **mvl()** (1 connections) — `tools/check_hog_park.py`
-- **mvw()** (1 connections) — `tools/check_hog_park.py`
-- **check()** (1 connections) — `tools/check_hog_park.py`
-- **CompletedProcess** (1 connections)
-- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
+- **ModemPort** (17 connections) — `src/net/HayesModem.hpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (3 connections) — `src/net/HayesModem.hpp`
+- **unique_ptr** (3 connections)
+- **Mfp** (2 connections)
+- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
+- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
+- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
+- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 318](Community_318.md) (2 shared connections)
+- [Community 56](Community_56.md) (4 shared connections)
+- [Community 212](Community_212.md) (3 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_hog_park.py`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

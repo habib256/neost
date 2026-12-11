@@ -1,41 +1,53 @@
 # Community 304
 
-> 17 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **deque** (1 connections)
-- **vector** (1 connections)
-- **unordered_set** (1 connections)
-- **File** (1 connections)
-- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
-- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **known** (1 connections) — `src/io/GemdosContent.hpp`
-- **last** (1 connections) — `src/io/GemdosContent.hpp`
-- **meta** (1 connections) — `src/io/GemdosContent.hpp`
-- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
-- **order** (1 connections) — `src/io/GemdosContent.hpp`
-- **seen** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
-- **sum** (1 connections) — `src/io/GemdosContent.hpp`
-- **used** (1 connections) — `src/io/GemdosContent.hpp`
+- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
+- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
+- **main()** (11 connections) — `tools/render_shaders.py`
+- **expand()** (8 connections) — `tools/slang_to_glsl.py`
+- **generate()** (7 connections) — `tools/slang_to_glsl.py`
+- **Pass** (6 connections) — `tools/slang_to_glsl.py`
+- **read_preset()** (6 connections) — `tools/render_shaders.py`
+- **render_glsl()** (6 connections) — `tools/render_shaders.py`
+- **slang_program()** (6 connections) — `tools/render_shaders.py`
+- **parse_slangp()** (6 connections) — `tools/slang_to_glsl.py`
+- **translate_pass()** (6 connections) — `tools/slang_to_glsl.py`
+- **render_slang()** (5 connections) — `tools/render_shaders.py`
+- **translate_preset()** (5 connections) — `tools/slang_to_glsl.py`
+- **parameter_defaults()** (4 connections) — `tools/render_shaders.py`
+- **pass_sizes()** (4 connections) — `tools/render_shaders.py`
+- **pil** (4 connections)
+- **glsl_program()** (3 connections) — `tools/render_shaders.py`
+- **set_uniform()** (3 connections) — `tools/render_shaders.py`
+- **test_card()** (3 connections) — `tools/render_shaders.py`
+- **main()** (3 connections) — `tools/slang_to_glsl.py`
+- **sampler_glue()** (3 connections) — `tools/slang_to_glsl.py`
+- **make_context()** (2 connections) — `tools/render_shaders.py`
+- **next_pow2()** (2 connections) — `tools/render_shaders.py`
+- **preset_paths()** (2 connections) — `tools/render_shaders.py`
+- **pot_tex()** (2 connections) — `tools/render_shaders.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 301](Community_301.md) (2 shared connections)
-- [Community 546](Community_546.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
+- [Community 565](Community_565.md) (22 shared connections)
+- [Community 353](Community_353.md) (4 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `tools/render_shaders.py`
+- `tools/slang_to_glsl.py`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 95 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

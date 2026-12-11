@@ -1,41 +1,42 @@
 # Community 474
 
-> 16 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
-- **.event()** (7 connections) — `tests/tt_sdlc_logic.cpp`
-- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
-- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
-- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
-- **vector** (3 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
-- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **string** (4 connections)
+- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **size_t** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 402](Community_402.md) (6 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/tt_sdlc_logic.cpp`
+- `CHANGELOG.md`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (80%)
-- INFERRED: 7 (20%)
+- EXTRACTED: 18 (64%)
+- INFERRED: 10 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

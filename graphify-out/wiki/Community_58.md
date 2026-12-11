@@ -1,70 +1,67 @@
 # Community 58
 
-> 88 nodes
+> 102 nodes
 
 ## Key Concepts
 
-- **main()** (98 connections) — `src/headless/main_headless.cpp`
-- **main()** (54 connections) — `src/android/main_android.cpp`
-- **Rewind** (31 connections) — `src/core/Rewind.hpp`
-- **2026-12-04 — TT030 et Falcon030 : restes des lots** (18 connections) — `CHANGELOG.md`
-- **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
-- **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
-- **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
-- **.blocker()** (15 connections) — `src/core/Rewind.hpp`
-- **string** (12 connections)
-- **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
-- **prepareData()** (9 connections) — `src/android/main_android.cpp`
-- **.count()** (8 connections) — `src/core/Rewind.hpp`
-- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
-- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
-- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
-- **Snap** (7 connections) — `src/core/Rewind.hpp`
-- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
-- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
-- **Machine** (7 connections)
-- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
-- **timing()** (6 connections) — `src/core/VideoGlue.hpp`
-- **argKeys()** (6 connections) — `src/headless/main_headless.cpp`
-- **stScancode()** (6 connections) — `src/headless/main_headless.cpp`
-- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
-- **.setBudget()** (5 connections) — `src/core/Rewind.hpp`
-- *... and 63 more nodes in this community*
+- **PortDevices** (61 connections) — `src/io/PortDevices.hpp`
+- **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
+- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
+- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
+- **.at()** (16 connections) — `src/io/PortDevices.hpp`
+- **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
+- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
+- **.fits()** (13 connections) — `src/io/PortDevices.hpp`
+- **.portsApply()** (12 connections) — `src/core/Machine.hpp`
+- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
+- **.id()** (9 connections) — `src/io/PortDevices.hpp`
+- **.label()** (9 connections) — `src/io/PortDevices.hpp`
+- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
+- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
+- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **.defaultPort()** (8 connections) — `src/io/PortDevices.hpp`
+- **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
+- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
+- **Device** (8 connections)
+- **.plug()** (7 connections) — `src/io/PortDevices.hpp`
+- **.portFromId()** (7 connections) — `src/io/PortDevices.hpp`
+- **.portId()** (7 connections) — `src/io/PortDevices.hpp`
+- **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
+- **string** (7 connections)
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (41 shared connections)
-- [Community 10](Community_10.md) (20 shared connections)
-- [Community 136](Community_136.md) (17 shared connections)
-- [Community 93](Community_93.md) (16 shared connections)
-- [Community 67](Community_67.md) (15 shared connections)
-- [Community 189](Community_189.md) (14 shared connections)
-- [Community 175](Community_175.md) (9 shared connections)
-- [Community 62](Community_62.md) (8 shared connections)
-- [Community 71](Community_71.md) (6 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
-- [Community 163](Community_163.md) (5 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
+- [Community 275](Community_275.md) (14 shared connections)
+- [Community 102](Community_102.md) (14 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
+- [Community 65](Community_65.md) (8 shared connections)
+- [Community 136](Community_136.md) (8 shared connections)
+- [Community 397](Community_397.md) (7 shared connections)
+- [Community 327](Community_327.md) (7 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 281](Community_281.md) (7 shared connections)
+- [Community 175](Community_175.md) (6 shared connections)
+- [Community 68](Community_68.md) (6 shared connections)
+- [Community 243](Community_243.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/android/main_android.cpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
-- `src/core/Rewind.cpp`
-- `src/core/Rewind.hpp`
-- `src/core/VideoGlue.hpp`
 - `src/gui/App.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Fdc.hpp`
-- `tests/libretro_frontier_logic.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/DongleTable.cpp`
+- `src/io/DongleTable.hpp`
+- `src/io/PortDevices.cpp`
+- `src/io/PortDevices.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 225 (57%)
-- INFERRED: 173 (43%)
+- EXTRACTED: 254 (82%)
+- INFERRED: 56 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

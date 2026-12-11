@@ -1,57 +1,67 @@
 # Community 34
 
-> 42 nodes
+> 156 nodes
 
 ## Key Concepts
 
-- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
-- **P** (18 connections) — `tools/make_stcpu_rom.py`
-- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
-- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
-- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
-- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
-- **build()** (7 connections) — `tools/make_stcpu_raster.py`
-- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
-- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
-- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
-- **build()** (5 connections) — `tools/make_stcpu_rom.py`
-- **build()** (5 connections) — `tools/make_stcpu_snd.py`
-- **analyse()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **make_screen()** (5 connections) — `tools/run_gstmcu_bench.py`
-- **.run_case()** (4 connections) — `tools/test_stcpu_driver.py`
-- **build()** (3 connections) — `tools/run_gstmcu_bench.py`
-- **falling()** (3 connections) — `tools/run_gstmcu_bench.py`
-- **physical()** (3 connections) — `tools/run_gstmcu_bench.py`
-- **done_dbra()** (2 connections) — `tools/make_stcpu_rom.py`
-- **lea_a0()** (2 connections) — `tools/make_stcpu_rom.py`
-- **.addr()** (2 connections) — `tools/make_stcpu_rom.py`
-- **.b8()** (2 connections) — `tools/make_stcpu_rom.py`
-- **.l()** (2 connections) — `tools/make_stcpu_rom.py`
-- *... and 17 more nodes in this community*
+- **shutil** (102 connections)
+- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
+- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
+- **check_compare_titles.py** (30 connections) — `tools/check_compare_titles.py`
+- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
+- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
+- **compare()** (13 connections) — `tools/compare_sound.py`
+- **main()** (12 connections) — `tools/check_compare_titles.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
+- **build_parser()** (11 connections) — `tools/title_cmd.py`
+- **one()** (11 connections) — `tools/compare_titles.py`
+- **main()** (11 connections) — `tools/run_stblitter_bench.py`
+- **concurrent_futures** (11 connections)
+- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
+- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **main()** (9 connections) — `tools/compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- *... and 131 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (14 shared connections)
-- [Community 318](Community_318.md) (12 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
+- [Community 565](Community_565.md) (66 shared connections)
+- [Community 353](Community_353.md) (35 shared connections)
+- [Community 3](Community_3.md) (12 shared connections)
+- [Community 39](Community_39.md) (12 shared connections)
+- [Community 543](Community_543.md) (11 shared connections)
+- [Community 48](Community_48.md) (10 shared connections)
+- [Community 85](Community_85.md) (10 shared connections)
+- [Community 61](Community_61.md) (7 shared connections)
+- [Community 81](Community_81.md) (7 shared connections)
+- [Community 131](Community_131.md) (5 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
+- [Community 304](Community_304.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/make_rtl_screen.py`
-- `tools/make_stcpu_raster.py`
-- `tools/make_stcpu_rom.py`
-- `tools/make_stcpu_snd.py`
-- `tools/run_gstmcu_bench.py`
-- `tools/test_stcpu_driver.py`
+- `docs/CASE_STUDIES.md`
+- `tools/check_compare_titles.py`
+- `tools/compare_sound.py`
+- `tools/compare_titles.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
+- `tools/run_stblitter_bench.py`
+- `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 536 (97%)
+- INFERRED: 16 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

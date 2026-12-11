@@ -1,63 +1,71 @@
 # Community 281
 
-> 64 nodes
+> 84 nodes
 
 ## Key Concepts
 
-- **.write8()** (90 connections) — `src/io/Fdc.hpp`
-- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
-- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.falconScsiDma()** (3 connections) — `src/io/Fdc.hpp`
-- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- *... and 39 more nodes in this community*
+- **main()** (99 connections) — `src/headless/main_headless.cpp`
+- **Rewind** (35 connections) — `src/core/Rewind.hpp`
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
+- **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
+- **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
+- **.blocker()** (15 connections) — `src/core/Rewind.hpp`
+- **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
+- **Snap** (8 connections) — `src/core/Rewind.hpp`
+- **.active()** (7 connections) — `src/io/GemdosHd.hpp`
+- **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
+- **falconCpuName()** (6 connections) — `src/core/MachineType.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
+- **.trim()** (3 connections) — `src/core/Rewind.hpp`
+- **.close()** (3 connections) — `src/core/Tracer.hpp`
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 303](Community_303.md) (13 shared connections)
-- [Community 19](Community_19.md) (12 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 689](Community_689.md) (3 shared connections)
-- [Community 103](Community_103.md) (3 shared connections)
-- [Community 179](Community_179.md) (3 shared connections)
-- [Community 264](Community_264.md) (3 shared connections)
-- [Community 273](Community_273.md) (3 shared connections)
-- [Community 157](Community_157.md) (3 shared connections)
-- [Community 174](Community_174.md) (3 shared connections)
-- [Community 165](Community_165.md) (3 shared connections)
+- [Community 397](Community_397.md) (18 shared connections)
+- [Community 10](Community_10.md) (16 shared connections)
+- [Community 136](Community_136.md) (14 shared connections)
+- [Community 590](Community_590.md) (8 shared connections)
+- [Community 175](Community_175.md) (7 shared connections)
+- [Community 58](Community_58.md) (7 shared connections)
+- [Community 19](Community_19.md) (6 shared connections)
+- [Community 228](Community_228.md) (6 shared connections)
+- [Community 65](Community_65.md) (5 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
+- [Community 275](Community_275.md) (5 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `CHANGELOG.md`
+- `src/audio/DriveSoundMix.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Rewind.cpp`
+- `src/core/Rewind.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/headless/Observe.hpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/acsi_write_destination_logic.cpp`
-- `tests/fdc_written_marks_logic.cpp`
+- `src/io/GemdosHd.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (47%)
-- INFERRED: 102 (53%)
+- EXTRACTED: 169 (58%)
+- INFERRED: 122 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

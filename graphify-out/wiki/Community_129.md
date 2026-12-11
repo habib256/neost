@@ -1,50 +1,61 @@
 # Community 129
 
-> 22 nodes
+> 72 nodes
 
 ## Key Concepts
 
-- **9. BadMooD 2.01 dans Hangar, NeoST face à Hatari (2026-12-10)** (15 connections) — `docs/PERFORMANCE.md`
-- **Performance du cœur NeoST — profil, optimisations, recette de build** (11 connections) — `docs/PERFORMANCE.md`
-- **6. Ce qui reste sur la table** (4 connections) — `docs/PERFORMANCE.md`
-- **5. La recette de build : PGO + LTO** (2 connections) — `docs/PERFORMANCE.md`
-- **1. Refaire le profil** (1 connections) — `docs/PERFORMANCE.md`
-- **4. Résultat des optimisations de code** (1 connections) — `docs/PERFORMANCE.md`
-- **Attribution de l'écart de cadence de Hangar** (1 connections) — `docs/PERFORMANCE.md`
-- **BadMooD 2.01 sur DFB1 à 50 MHz** (1 connections) — `docs/PERFORMANCE.md`
-- **Cadence produite par le Falcon invité** (1 connections) — `docs/PERFORMANCE.md`
-- **Contre-épreuve sans MMU dans les deux émulateurs (2026-12-10)** (1 connections) — `docs/PERFORMANCE.md`
-- **Correction de la lecture DSP → ST-RAM sur Falcon030 à 16 MHz** (1 connections) — `docs/PERFORMANCE.md`
-- **Correction des écritures vers le DSP du Falcon de série** (1 connections) — `docs/PERFORMANCE.md`
-- **Coût d’une écriture DSP selon la source du mot** (1 connections) — `docs/PERFORMANCE.md`
-- **DSPBench 3.0b sans traduction de pages** (1 connections) — `docs/PERFORMANCE.md`
-- **DSPBench sur le port hôte et accélérateurs 68030** (1 connections) — `docs/PERFORMANCE.md`
-- **Débit sur le Mac** (1 connections) — `docs/PERFORMANCE.md`
-- **Flux séquentiel de mots vers le DSP** (1 connections) — `docs/PERFORMANCE.md`
-- **⚠ Le piège du PGO, qui coûte le gain sans rien dire** (1 connections) — `docs/PERFORMANCE.md`
-- **Port DSP depuis registre selon la largeur du MOVE** (1 connections) — `docs/PERFORMANCE.md`
-- **Warum, intervalles entre deux écritures du 68030** (1 connections) — `docs/PERFORMANCE.md`
-- **Warum, mot par mot du 68030 au DSP** (1 connections) — `docs/PERFORMANCE.md`
-- **Écriture ST-RAM → DSP sur Falcon030 à 16 MHz** (1 connections) — `docs/PERFORMANCE.md`
+- **CdImage** (42 connections) — `src/io/CdImage.hpp`
+- **CdImage.cpp** (31 connections) — `src/io/CdImage.cpp`
+- **Track** (21 connections) — `src/io/CdImage.hpp`
+- **.insert()** (16 connections) — `src/io/CdRom.hpp`
+- **.openCue()** (10 connections) — `src/io/CdImage.hpp`
+- **string** (9 connections)
+- **.open()** (8 connections) — `src/io/CdImage.hpp`
+- **.readRaw()** (7 connections) — `src/io/CdImage.hpp`
+- **File** (6 connections) — `src/io/CdImage.hpp`
+- **Session** (6 connections) — `src/io/CdImage.hpp`
+- **string** (6 connections)
+- **Mode** (5 connections) — `src/io/CdImage.hpp`
+- **.path()** (5 connections) — `src/io/CdImage.hpp`
+- **.sessions()** (5 connections) — `src/io/CdImage.hpp`
+- **.path()** (5 connections) — `src/io/CdRom.hpp`
+- **.close()** (4 connections) — `src/io/CdImage.hpp`
+- **.fail()** (4 connections) — `src/io/CdImage.hpp`
+- **.openIso()** (4 connections) — `src/io/CdImage.hpp`
+- **.readFile()** (4 connections) — `src/io/CdImage.hpp`
+- **.swap()** (4 connections) — `src/io/CdImage.hpp`
+- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
+- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
+- **words()** (4 connections) — `src/io/CdImage.cpp`
+- **vector** (4 connections)
+- **.catalog()** (3 connections) — `src/io/CdImage.hpp`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 653](Community_653.md) (1 shared connections)
+- [Community 53](Community_53.md) (35 shared connections)
+- [Community 548](Community_548.md) (4 shared connections)
+- [Community 590](Community_590.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
+- `src/io/CdImage.cpp`
+- `src/io/CdImage.hpp`
+- `src/io/CdRom.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (90%)
-- INFERRED: 3 (10%)
+- EXTRACTED: 138 (82%)
+- INFERRED: 31 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

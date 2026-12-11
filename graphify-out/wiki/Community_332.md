@@ -1,44 +1,41 @@
 # Community 332
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
-- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
-- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
-- **.SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.~SccModemPort()** (3 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtr()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::dropIncoming()** (3 connections) — `src/net/HayesModem.cpp`
-- **.dtrAsserted()** (3 connections) — `src/io/Scc.hpp`
-- **function** (3 connections)
-- **Scc** (3 connections)
-- **ring_** (3 connections) — `src/net/HayesModem.cpp`
-- **unique_ptr** (2 connections)
-- **ch_** (1 connections) — `src/net/HayesModem.cpp`
+- **.closeFileHandle()** (12 connections) — `src/io/GemdosHd.hpp`
+- **.emulatedNow()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.romGemdosClock()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
+- **tos2Time()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.replaceForcedTarget()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.unforceFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- **time_t** (3 connections)
+- **.closeInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.forgetInfHandles()** (2 connections) — `src/io/GemdosHd.hpp`
+- **dateTime2Tos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **errno2gemdos()** (2 connections) — `src/io/GemdosHd.cpp`
+- **clockProvider_** (2 connections) — `src/io/GemdosHd.hpp`
 
 ## Relationships
 
-- [Community 241](Community_241.md) (8 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 415](Community_415.md) (2 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 185](Community_185.md) (10 shared connections)
+- [Community 17](Community_17.md) (9 shared connections)
+- [Community 319](Community_319.md) (3 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (82%)
-- INFERRED: 7 (18%)
+- EXTRACTED: 27 (71%)
+- INFERRED: 11 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

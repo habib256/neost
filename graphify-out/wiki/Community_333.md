@@ -1,35 +1,38 @@
 # Community 333
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **NeoST 0.7.0 — migration du cœur 68000** (7 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Relevés du port sur le commit de code `ea55549d`** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Actualisation du pin au 28 novembre 2026** (2 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Contrats et témoins** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Doubles fautes déjà présentes dans les deux cœurs** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Débit sur le poste macOS arm64** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Ordre de livraison** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Parcours Pacemaker sur STE** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Recette d'acceptation** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Retours d'exception dans la collection** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Source et périmètre** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Verdict du comparatif avec le parent** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **ResetRig** (11 connections) — `tests/scc_channel_reset_logic.cpp`
+- **testSccChannelReset()** (7 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.control()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.configure()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.resetChannel()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.ResetRig()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pending()** (3 connections) — `tests/scc_channel_reset_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_channel_reset_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_channel_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/MIGRATION_MOIRA_070.md`
+- `tests/scc_channel_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 25 (86%)
+- INFERRED: 4 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

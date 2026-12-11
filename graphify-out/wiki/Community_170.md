@@ -1,51 +1,45 @@
 # Community 170
 
-> 25 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.data()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
 - **Bus** (1 connections)
 - **Fdc** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_overlay_logic.cpp`
+- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 303](Community_303.md) (6 shared connections)
-- [Community 442](Community_442.md) (4 shared connections)
-- [Community 281](Community_281.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 264](Community_264.md) (5 shared connections)
+- [Community 621](Community_621.md) (2 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_overlay_logic.cpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (78%)
-- INFERRED: 11 (22%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

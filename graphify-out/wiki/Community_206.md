@@ -1,50 +1,60 @@
 # Community 206
 
-> 22 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **UsbDevice.cpp** (23 connections) — `src/io/UsbDevice.cpp`
-- **.bulk()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.report()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
-- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
-- **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
-- **.scsi()** (4 connections) — `src/io/UsbDevice.hpp`
-- **UsbDevice::setup()** (4 connections) — `src/io/UsbDevice.cpp`
-- **.control()** (3 connections) — `src/io/UsbDevice.hpp`
-- **le16()** (3 connections) — `src/io/UsbDevice.cpp`
-- **le32()** (3 connections) — `src/io/UsbDevice.cpp`
-- **Result** (3 connections)
-- **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
-- **.mouseEvent()** (2 connections) — `src/io/UsbDevice.hpp`
-- **UsbDevice::reset()** (2 connections) — `src/io/UsbDevice.cpp`
-- **UsbDevice::tick()** (2 connections) — `src/io/UsbDevice.cpp`
-- **be32()** (2 connections) — `src/io/UsbDevice.cpp`
-- **put32()** (2 connections) — `src/io/UsbDevice.cpp`
-- **string** (2 connections)
-- **vector** (2 connections)
-- **Kind** (2 connections)
-- **UsbDevice::~UsbDevice()** (1 connections) — `src/io/UsbDevice.cpp`
+- **DmaSound.cpp** (50 connections) — `src/core/DmaSound.cpp`
+- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
+- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
+- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
+- **.advanceMicrowire()** (7 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
+- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
+- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
+- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::onMicrowireShift()** (5 connections) — `src/core/DmaSound.cpp`
+- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
+- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
+- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
+- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
+- **.decodeMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
+- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::onTaiRise()** (3 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::startNewFrame()** (3 connections) — `src/core/DmaSound.cpp`
+- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
+- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
+- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
+- **.syncAudioFromCpu()** (2 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::decodeMicrowire()** (2 connections) — `src/core/DmaSound.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 22](Community_22.md) (11 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 13](Community_13.md) (28 shared connections)
+- [Community 467](Community_467.md) (14 shared connections)
+- [Community 234](Community_234.md) (8 shared connections)
+- [Community 486](Community_486.md) (4 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UsbDevice.cpp`
-- `src/io/UsbDevice.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 48 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 94 (78%)
+- INFERRED: 26 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

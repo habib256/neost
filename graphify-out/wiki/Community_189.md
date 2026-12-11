@@ -1,73 +1,64 @@
 # Community 189
 
-> 77 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **CartridgeKey** (55 connections) — `src/io/CartridgeKey.hpp`
-- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
-- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
-- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
-- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
-- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- *... and 52 more nodes in this community*
+- **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
+- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
+- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
+- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
+- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
+- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
+- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.acsiDmaTransfer()** (2 connections) — `src/io/Fdc.hpp`
+- **.onAcsiIrq()** (2 connections) — `src/io/Fdc.hpp`
+- **.onFalconScsiEvent()** (2 connections) — `src/io/Fdc.hpp`
+- **Refermés** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Annexe — où sont passées les anciennes sections** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Bilan par sous-système** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (37 shared connections)
-- [Community 10](Community_10.md) (24 shared connections)
-- [Community 93](Community_93.md) (20 shared connections)
-- [Community 18](Community_18.md) (20 shared connections)
-- [Community 58](Community_58.md) (14 shared connections)
-- [Community 550](Community_550.md) (10 shared connections)
-- [Community 292](Community_292.md) (10 shared connections)
-- [Community 67](Community_67.md) (9 shared connections)
-- [Community 40](Community_40.md) (9 shared connections)
-- [Community 1](Community_1.md) (8 shared connections)
-- [Community 45](Community_45.md) (8 shared connections)
-- [Community 89](Community_89.md) (8 shared connections)
+- [Community 12](Community_12.md) (11 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 673](Community_673.md) (1 shared connections)
+- [Community 15](Community_15.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/CartridgeKey.cpp`
-- `src/io/CartridgeKey.hpp`
+- `TODO.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/Isp1160.hpp`
 - `src/io/Mfp.hpp`
-- `src/io/Ne2000.hpp`
-- `src/io/UsbDevice.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 162 (41%)
-- INFERRED: 237 (59%)
+- EXTRACTED: 63 (70%)
+- INFERRED: 27 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,39 @@
 # Community 288
 
-> 17 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
-- **string** (4 connections)
-- **vector** (2 connections)
-- **channel** (1 connections) — `src/gui/AppConfig.hpp`
-- **name** (1 connections) — `src/gui/AppConfig.hpp`
-- **uid** (1 connections) — `src/gui/AppConfig.hpp`
-- **zones** (1 connections) — `src/gui/AppConfig.hpp`
-- **channels** (1 connections) — `src/gui/AppConfig.hpp`
-- **name** (1 connections) — `src/gui/AppConfig.hpp`
-- **uid** (1 connections) — `src/gui/AppConfig.hpp`
-- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
-- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **.deliverFrame()** (8 connections) — `src/io/Ne2000.hpp`
+- **.setIsr()** (7 connections) — `src/io/Ne2000.hpp`
+- **.remoteDmaWriteByte()** (6 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::transmit()** (6 connections) — `src/io/Ne2000.cpp`
+- **Ne2000::remoteDmaReadByte()** (5 connections) — `src/io/Ne2000.cpp`
+- **.localDmaOff()** (4 connections) — `src/io/Ne2000.hpp`
+- **.advanceRemoteDma()** (3 connections) — `src/io/Ne2000.hpp`
+- **.multicastHit()** (3 connections) — `src/io/Ne2000.hpp`
+- **.trace()** (3 connections) — `src/io/Ne2000.hpp`
+- **Ne2000::countMissed()** (3 connections) — `src/io/Ne2000.cpp`
+- **.poweredDown()** (3 connections) — `src/io/Ne2000.hpp`
+- **.countMissed()** (2 connections) — `src/io/Ne2000.hpp`
+- **.send()** (2 connections) — `src/net/NetBackend.hpp`
 
 ## Relationships
 
-- [Community 21](Community_21.md) (4 shared connections)
-- [Community 11](Community_11.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
+- [Community 89](Community_89.md) (12 shared connections)
+- [Community 299](Community_299.md) (9 shared connections)
+- [Community 291](Community_291.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/AppConfig.hpp`
+- `src/io/Ne2000.cpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NetBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 29 (74%)
+- INFERRED: 10 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

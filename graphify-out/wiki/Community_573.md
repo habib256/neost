@@ -1,28 +1,36 @@
 # Community 573
 
-> 6 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Discipline de release — NeoST** (6 connections) — `docs/RELEASE.md`
-- **Ce que la machine vérifie déjà** (1 connections) — `docs/RELEASE.md`
-- **Ce qui BLOQUE encore une release publique** (1 connections) — `docs/RELEASE.md`
-- **Dossiers des versions passées** (1 connections) — `docs/RELEASE.md`
-- **La procédure** (1 connections) — `docs/RELEASE.md`
-- **Pourquoi ce fichier** (1 connections) — `docs/RELEASE.md`
+- **setMouseCaptured()** (5 connections) — `src/web/main_web.cpp`
+- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
+- **onKey()** (4 connections) — `src/web/main_web.cpp`
+- **onPointerLockChange()** (4 connections) — `src/web/main_web.cpp`
+- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
+- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
+- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
+- **onMouseButton()** (3 connections) — `src/web/main_web.cpp`
+- **GLFWwindow** (3 connections)
+- **EM_BOOL** (1 connections)
+- **EmscriptenPointerlockChangeEvent** (1 connections)
 
 ## Relationships
 
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/RELEASE.md`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

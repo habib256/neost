@@ -1,75 +1,50 @@
 # Community 37
 
-> 89 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **Blitter** (57 connections) — `src/core/Blitter.hpp`
-- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
-- **.addBusWaitCycles()** (15 connections) — `src/core/Cpu68k.hpp`
-- **.reset()** (14 connections) — `src/core/Blitter.hpp`
-- **Refermés** (14 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
-- **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.onSlice()** (11 connections) — `src/core/Blitter.hpp`
-- **8. Blitter (blitter.c)** (11 connections) — `docs/HATARI_MAPPING.md`
-- **.write8()** (10 connections) — `src/core/Blitter.hpp`
-- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
-- **.setBlitterLine()** (10 connections) — `src/io/Mfp.hpp`
-- **Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25)** (10 connections) — `CHANGELOG.md`
-- **.readWord()** (9 connections) — `src/core/Blitter.hpp`
-- **.writeWord()** (9 connections) — `src/core/Blitter.hpp`
-- **.rebaseQuantumAndSync()** (9 connections) — `src/core/Cpu68k.hpp`
-- **Blitter::start()** (9 connections) — `src/core/Blitter.cpp`
-- **.inRun()** (9 connections) — `src/core/Cpu68k.hpp`
-- **.controlWritten()** (8 connections) — `src/core/Blitter.hpp`
-- **.noteCpuBusAccess()** (8 connections) — `src/core/Blitter.hpp`
-- **.write16()** (8 connections) — `src/core/Blitter.hpp`
-- **.write32()** (8 connections) — `src/core/Blitter.hpp`
-- **Blitter::onSlice()** (8 connections) — `src/core/Blitter.cpp`
-- **Écarts voulus — ne pas réaligner** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.copyToOperand()** (7 connections) — `tests/blitter_rmw_logic.cpp`
-- *... and 64 more nodes in this community*
+- **.dsp_sub56()** (48 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_abs56()** (13 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asl56()** (10 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asr56()** (8 connections) — `src/io/Dsp56001Core.hpp`
+- **Dsp56001::Core::dsp_cmpm_a_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_b_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_x1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_cmpm_y1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_div()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_norm()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subl_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subl_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subr_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_subr_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_abs_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_abs_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asl_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asl_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- **Dsp56001::Core::dsp_asr_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (16 shared connections)
-- [Community 27](Community_27.md) (15 shared connections)
-- [Community 460](Community_460.md) (11 shared connections)
-- [Community 303](Community_303.md) (9 shared connections)
-- [Community 65](Community_65.md) (8 shared connections)
-- [Community 230](Community_230.md) (8 shared connections)
-- [Community 653](Community_653.md) (7 shared connections)
-- [Community 130](Community_130.md) (5 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
-- [Community 243](Community_243.md) (4 shared connections)
+- [Community 33](Community_33.md) (110 shared connections)
+- [Community 31](Community_31.md) (58 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CPU_SWAP_GATE.md`
-- `docs/FX68K_BENCH.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Blitter.cpp`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Mfp.hpp`
-- `tests/blitter_rmw_logic.cpp`
-- `tests/fdc_force_interrupt_logic.cpp`
-- `tests/selftest_logic.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 147 (46%)
-- INFERRED: 176 (54%)
+- EXTRACTED: 239 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

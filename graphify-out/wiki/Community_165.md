@@ -1,48 +1,61 @@
 # Community 165
 
-> 22 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **live** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **SymbolTable** (23 connections) — `src/core/Symbols.hpp`
+- **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
+- **.nameFor()** (9 connections) — `src/core/Symbols.hpp`
+- **.load()** (8 connections) — `src/core/Symbols.hpp`
+- **.lookup()** (8 connections) — `src/core/Symbols.hpp`
+- **.loadTosProgram()** (7 connections) — `src/core/Symbols.hpp`
+- **string** (6 connections)
+- **Sym** (5 connections) — `src/core/Symbols.hpp`
+- **.loadSymText()** (5 connections) — `src/core/Symbols.hpp`
+- **symbolSuffix()** (5 connections) — `src/headless/HeatReport.hpp`
+- **.all()** (4 connections) — `src/core/Symbols.hpp`
+- **lower()** (4 connections) — `src/core/Symbols.cpp`
+- **.finalize()** (3 connections) — `src/core/Symbols.hpp`
+- **SymbolTable::finalize()** (3 connections) — `src/core/Symbols.cpp`
+- **SymbolTable::clear()** (2 connections) — `src/core/Symbols.cpp`
+- **be16()** (2 connections) — `src/core/Symbols.cpp`
+- **be32()** (2 connections) — `src/core/Symbols.cpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **.clear()** (1 connections) — `src/core/Symbols.hpp`
+- **unordered_map** (1 connections)
+- **string** (1 connections)
+- **addressMask_** (1 connections) — `src/core/Symbols.hpp`
+- **byName_** (1 connections) — `src/core/Symbols.hpp`
+- **addr** (1 connections) — `src/core/Symbols.hpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 303](Community_303.md) (4 shared connections)
+- [Community 121](Community_121.md) (5 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 - [Community 281](Community_281.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 590](Community_590.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 - [Community 460](Community_460.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_sector_size_switch_logic.cpp`
+- `src/core/Symbols.cpp`
+- `src/core/Symbols.hpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 58 (75%)
+- INFERRED: 19 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

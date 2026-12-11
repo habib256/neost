@@ -1,32 +1,43 @@
 # Community 394
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
+- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
+- **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
+- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
+- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **App** (3 connections)
+- **GlScreen** (3 connections)
+- **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 43](Community_43.md) (5 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 496](Community_496.md) (1 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
+- [Community 215](Community_215.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/psg_odd_write_logic.cpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (56%)
+- INFERRED: 16 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

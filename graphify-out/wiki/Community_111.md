@@ -1,61 +1,59 @@
 # Community 111
 
-> 60 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **GemdosHd.cpp** (111 connections) — `src/io/GemdosHd.cpp`
-- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
-- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
-- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
-- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
-- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
-- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
-- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::flushCache()** (5 connections) — `src/io/GemdosHd.cpp`
-- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- *... and 35 more nodes in this community*
+- **TosInfo** (17 connections) — `src/core/TosChoice.hpp`
+- **tosRunsMachine()** (9 connections) — `src/core/TosChoice.cpp`
+- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
+- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **neost_boot_rom()** (3 connections) — `src/web/main_web.cpp`
+- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **country** (1 connections) — `src/core/TosChoice.hpp`
+- **emuTos** (1 connections) — `src/core/TosChoice.hpp`
+- **ntsc** (1 connections) — `src/core/TosChoice.hpp`
+- **size** (1 connections) — `src/core/TosChoice.hpp`
+- **ver** (1 connections) — `src/core/TosChoice.hpp`
 
 ## Relationships
 
-- [Community 17](Community_17.md) (44 shared connections)
-- [Community 428](Community_428.md) (27 shared connections)
-- [Community 550](Community_550.md) (10 shared connections)
-- [Community 401](Community_401.md) (9 shared connections)
-- [Community 230](Community_230.md) (8 shared connections)
-- [Community 419](Community_419.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 460](Community_460.md) (4 shared connections)
-- [Community 537](Community_537.md) (4 shared connections)
-- [Community 91](Community_91.md) (3 shared connections)
-- [Community 100](Community_100.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
+- [Community 100](Community_100.md) (6 shared connections)
+- [Community 673](Community_673.md) (5 shared connections)
+- [Community 175](Community_175.md) (4 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 504](Community_504.md) (2 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 590](Community_590.md) (2 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `CHANGELOG.md`
+- `src/core/MachinePresets.cpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 185 (78%)
-- INFERRED: 53 (22%)
+- EXTRACTED: 49 (80%)
+- INFERRED: 12 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

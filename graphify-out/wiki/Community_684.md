@@ -1,28 +1,27 @@
 # Community 684
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **makeMachine()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **testMachineReconstruct()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
+- **EM_JS()** (3 connections) — `src/web/main_web.cpp`
+- **r** (2 connections) — `src/core/HeatMapView.hpp`
+- **neost_jspi_start_loop** (1 connections)
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/libretro_frontier_logic.cpp`
+- `src/core/HeatMapView.hpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

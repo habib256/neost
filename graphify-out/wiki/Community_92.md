@@ -1,61 +1,51 @@
 # Community 92
 
-> 86 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **AndroidMenu** (44 connections) — `src/android/AndroidMenu.hpp`
-- **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
-- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
-- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **string** (10 connections)
-- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
-- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
-- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **string** (4 connections)
-- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
-- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
-- *... and 61 more nodes in this community*
+- **.refresh()** (1 connections) — `src/android/AndroidMenu.hpp`
+- **string** (1 connections)
+- **vector** (1 connections)
+- **cartKey** (1 connections) — `src/android/AndroidMenu.hpp`
+- **cdImages** (1 connections) — `src/android/AndroidMenu.hpp`
+- **dataDir** (1 connections) — `src/android/AndroidMenu.hpp`
+- **disks** (1 connections) — `src/android/AndroidMenu.hpp`
+- **diskSel** (1 connections) — `src/android/AndroidMenu.hpp`
+- **donglePage** (1 connections) — `src/android/AndroidMenu.hpp`
+- **dongleSlot** (1 connections) — `src/android/AndroidMenu.hpp`
+- **drivesPage** (1 connections) — `src/android/AndroidMenu.hpp`
+- **drivesSlot** (1 connections) — `src/android/AndroidMenu.hpp`
+- **hdImages** (1 connections) — `src/android/AndroidMenu.hpp`
+- **hw** (1 connections) — `src/android/AndroidMenu.hpp`
+- **hwSlot** (1 connections) — `src/android/AndroidMenu.hpp`
+- **importDir** (1 connections) — `src/android/AndroidMenu.hpp`
+- **keysPage** (1 connections) — `src/android/AndroidMenu.hpp`
+- **mounted** (1 connections) — `src/android/AndroidMenu.hpp`
+- **open** (1 connections) — `src/android/AndroidMenu.hpp`
+- **portDev** (1 connections) — `src/android/AndroidMenu.hpp`
+- **reqCartKey** (1 connections) — `src/android/AndroidMenu.hpp`
+- **reqClick** (1 connections) — `src/android/AndroidMenu.hpp`
+- **reqHw** (1 connections) — `src/android/AndroidMenu.hpp`
+- **reqKeyPress** (1 connections) — `src/android/AndroidMenu.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (18 shared connections)
-- [Community 18](Community_18.md) (11 shared connections)
-- [Community 67](Community_67.md) (7 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 645](Community_645.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 509](Community_509.md) (2 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
-- `src/android/AndroidRoms.hpp`
-- `src/io/MediaScan.cpp`
-- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 136 (83%)
-- INFERRED: 27 (17%)
+- EXTRACTED: 43 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

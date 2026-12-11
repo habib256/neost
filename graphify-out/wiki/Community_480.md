@@ -1,33 +1,42 @@
 # Community 480
 
-> 9 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **Sources de test relevées sur le fer** (10 connections) — `docs/HARDWARE_SOURCES.md`
+- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/HARDWARE_SOURCES.md`
+- **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/HARDWARE_SOURCES.md`
+- **Relevés recueillis dans les fils (2026-12-10)** (3 connections) — `docs/HARDWARE_SOURCES.md`
+- **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **Les captures OSSC des bordures d'overscan** (2 connections) — `docs/HARDWARE_SOURCES.md`
+- **Autres tests du blitter, relevés sur le fer** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **Ce qui manque presque partout : le binaire, la licence ou le fer** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **Conclusion** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **HWTST de Paulo Simoes (ljbk)** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **Le CPU nu plafonne au grade D** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **NemBench 2.1, le plus riche** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **Refaire les deux acquisitions sur STE** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **Suite** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **Tableau de décision des candidats nouveaux** (1 connections) — `docs/HARDWARE_SOURCES.md`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (6 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 408](Community_408.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `docs/HARDWARE_SOURCES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

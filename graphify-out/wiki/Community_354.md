@@ -1,52 +1,55 @@
 # Community 354
 
-> 23 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **.startLine()** (9 connections) — `src/core/Videl.hpp`
-- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
-- **.lineIsFrame()** (6 connections) — `src/core/Videl.hpp`
-- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
-- **VIDEL** (5 connections) — `docs/FALCON_BRINGUP.md`
-- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
-- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **deEnd** (1 connections) — `src/core/Videl.hpp`
-- **deStart** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **flags** (1 connections) — `src/core/Videl.hpp`
-- **hEnd** (1 connections) — `src/core/Videl.hpp`
-- **hStart** (1 connections) — `src/core/Videl.hpp`
-- **pixDen** (1 connections) — `src/core/Videl.hpp`
-- **pixels** (1 connections) — `src/core/Videl.hpp`
-- **pixNum** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **visEnd** (1 connections) — `src/core/Videl.hpp`
-- **visStart** (1 connections) — `src/core/Videl.hpp`
+- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
+- **File** (20 connections) — `src/io/GemdosContent.hpp`
+- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
+- **string** (10 connections)
+- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
+- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
+- **.metaOf()** (7 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
+- **.saw()** (5 connections) — `src/io/GemdosContent.hpp`
+- **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
+- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
+- **.firstNotice()** (4 connections) — `src/io/GemdosContent.hpp`
+- **.seen()** (4 connections) — `src/io/GemdosContent.hpp`
+- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
+- **GemdosContent::GuestEdit::GuestEdit()** (4 connections) — `src/io/GemdosContent.cpp`
+- **FILE** (4 connections)
+- **file** (4 connections) — `src/io/CdImage.hpp`
+- **.replaced()** (3 connections) — `src/io/GemdosContent.hpp`
+- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
+- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
+- **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
+- **mix()** (3 connections) — `src/io/GemdosContent.cpp`
+- **size_t** (3 connections)
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 183](Community_183.md) (12 shared connections)
-- [Community 162](Community_162.md) (9 shared connections)
-- [Community 155](Community_155.md) (3 shared connections)
-- [Community 459](Community_459.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 233](Community_233.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 590](Community_590.md) (15 shared connections)
+- [Community 430](Community_430.md) (5 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/FALCON_BRINGUP.md`
-- `src/core/Videl.hpp`
+- `src/io/CdImage.hpp`
+- `src/io/GemdosContent.cpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (69%)
-- INFERRED: 17 (31%)
+- EXTRACTED: 106 (89%)
+- INFERRED: 13 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

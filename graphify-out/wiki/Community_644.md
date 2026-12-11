@@ -1,32 +1,27 @@
 # Community 644
 
-> 8 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
-- **w()** (4 connections) — `tools/make_respulse_test.py`
-- **dbra()** (3 connections) — `tools/make_respulse_test.py`
-- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
-- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
-- **l()** (2 connections) — `tools/make_respulse_test.py`
-- **label()** (2 connections) — `tools/make_respulse_test.py`
-- **wsum()** (2 connections) — `tools/make_respulse_test.py`
+- **retro_execution_phase** (5 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_REPLAY** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_RETAINED** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_SPECULATIVE** (1 connections) — `src/libretro/libretro.h`
+- **RETRO_EXECUTION_PHASE_UNKNOWN** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 57](Community_57.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 318](Community_318.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_respulse_test.py`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

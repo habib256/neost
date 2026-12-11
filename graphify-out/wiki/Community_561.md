@@ -1,29 +1,32 @@
 # Community 561
 
-> 7 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
-- **accepted** (1 connections) — `src/net/MidiRing.hpp`
-- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
-- **foreign** (1 connections) — `src/net/MidiRing.hpp`
-- **lost** (1 connections) — `src/net/MidiRing.hpp`
-- **malformed** (1 connections) — `src/net/MidiRing.hpp`
-- **overflow** (1 connections) — `src/net/MidiRing.hpp`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.hpp`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

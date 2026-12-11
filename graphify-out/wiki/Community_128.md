@@ -1,46 +1,61 @@
 # Community 128
 
-> 23 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **RuntimeOptions** (19 connections) — `src/libretro/neost_libretro.cpp`
-- **FloppyIndicators** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **VideoDouble** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **driveSound** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **driveVolume** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **fastFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Activity** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Status** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **haltResetRepeat** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **haltResetSeconds** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **highPass** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **hostKeyboard** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **hostMouse** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **lowPass** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **midiOut** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseHostGain** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mousePadGain** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mouseStick** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **overscanMargin** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Both** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Medium** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Off** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **AudioMix.hpp** (17 connections) — `src/core/AudioMix.hpp`
+- **Audio.hpp** (16 connections) — `src/audio/Audio.hpp`
+- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
+- **Audio.hpp** (14 connections) — `src/audio/Audio.hpp`
+- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
+- **AudioMix.hpp** (11 connections) — `src/core/AudioMix.hpp`
+- **atomic** (11 connections)
+- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
+- **SampleRing.hpp** (8 connections) — `src/audio/SampleRing.hpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
+- **DmaSound** (3 connections) — `src/audio/Audio.hpp`
+- **DriveSound** (3 connections) — `src/audio/Audio.hpp`
+- **YM2149** (3 connections) — `src/audio/Audio.hpp`
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
+- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **function** (1 connections)
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- **error_code** (1 connections)
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 392](Community_392.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 94](Community_94.md) (13 shared connections)
+- [Community 460](Community_460.md) (12 shared connections)
+- [Community 397](Community_397.md) (11 shared connections)
+- [Community 245](Community_245.md) (10 shared connections)
+- [Community 65](Community_65.md) (3 shared connections)
+- [Community 486](Community_486.md) (2 shared connections)
+- [Community 590](Community_590.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/AudioMix.hpp`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 111 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

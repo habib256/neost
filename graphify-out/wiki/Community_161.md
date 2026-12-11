@@ -1,56 +1,44 @@
 # Community 161
 
-> 28 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Observe.hpp** (20 connections) — `src/headless/Observe.hpp`
-- **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
-- **ProbeSet** (11 connections) — `src/headless/Observe.hpp`
-- **ProbeSpec** (9 connections) — `src/headless/Observe.hpp`
-- **probeFields()** (8 connections) — `src/headless/Observe.hpp`
-- **parse()** (6 connections) — `src/util/JoyScript.hpp`
-- **Machine** (6 connections)
-- **probeValue()** (5 connections) — `src/headless/Observe.hpp`
-- **read8()** (5 connections) — `src/headless/Observe.hpp`
-- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
-- **addProbe()** (4 connections) — `src/headless/Observe.hpp`
-- **emitProbeLine()** (4 connections) — `src/headless/Observe.hpp`
-- **ramHash()** (4 connections) — `src/headless/Observe.hpp`
-- **string** (4 connections)
-- **parseProbeSpec()** (3 connections) — `src/headless/Observe.hpp`
-- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
-- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
-- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
-- **string** (2 connections)
-- **vector** (1 connections)
-- **vector** (1 connections)
-- **hashRam** (1 connections) — `src/headless/Observe.hpp`
-- **hashRamAddr** (1 connections) — `src/headless/Observe.hpp`
-- **hashRamLen** (1 connections) — `src/headless/Observe.hpp`
-- **probes** (1 connections) — `src/headless/Observe.hpp`
-- *... and 3 more nodes in this community*
+- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
+- **main()** (8 connections) — `tools/run_glue_sweep.py`
+- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
+- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
+- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
+- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
+- **one()** (4 connections) — `tools/run_glue_sweep.py`
+- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
+- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
+- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
+- **compare()** (2 connections) — `tools/run_glue_sweep.py`
+- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
+- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
+- **Path** (1 connections)
+- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
+- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
+- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (11 shared connections)
-- [Community 245](Community_245.md) (4 shared connections)
-- [Community 123](Community_123.md) (3 shared connections)
-- [Community 276](Community_276.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 565](Community_565.md) (7 shared connections)
+- [Community 353](Community_353.md) (7 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/Observe.hpp`
-- `src/util/JoyScript.hpp`
+- `tools/probe_vroom_intro_glue.py`
+- `tools/run_glue_sweep.py`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 47 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

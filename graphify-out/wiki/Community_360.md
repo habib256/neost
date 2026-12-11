@@ -1,57 +1,38 @@
 # Community 360
 
-> 27 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
-- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
-- **string** (10 connections)
-- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
-- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
-- **.metaOf()** (7 connections) — `src/io/GemdosContent.hpp`
-- **.saw()** (5 connections) — `src/io/GemdosContent.hpp`
-- **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
-- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
-- **.firstNotice()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.seen()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
-- **GemdosContent::GuestEdit::GuestEdit()** (4 connections) — `src/io/GemdosContent.cpp`
-- **FILE** (4 connections)
-- **file** (4 connections) — `src/io/CdImage.hpp`
-- **.replaced()** (3 connections) — `src/io/GemdosContent.hpp`
-- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
-- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
-- **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
-- **mix()** (3 connections) — `src/io/GemdosContent.cpp`
-- **size_t** (3 connections)
-- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
-- **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
-- **vector** (1 connections)
-- *... and 2 more nodes in this community*
+- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
+- **stb_image** (2 connections)
 
 ## Relationships
 
-- [Community 301](Community_301.md) (10 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
-- [Community 372](Community_372.md) (4 shared connections)
-- [Community 546](Community_546.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 304](Community_304.md) (1 shared connections)
-- [Community 131](Community_131.md) (1 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.hpp`
-- `src/io/GemdosContent.cpp`
-- `src/io/GemdosContent.hpp`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (86%)
-- INFERRED: 11 (14%)
+- EXTRACTED: 31 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

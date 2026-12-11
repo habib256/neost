@@ -1,55 +1,50 @@
 # Community 87
 
-> 25 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Sector** (21 connections) — `src/io/StxImage.hpp`
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
-- **vector** (6 connections)
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **data** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
-- **bitPosition** (1 connections) — `src/io/StxImage.hpp`
-- **checkWeakCrc** (1 connections) — `src/io/StxImage.hpp`
-- **dataOffset** (1 connections) — `src/io/StxImage.hpp`
-- **fdcStatus** (1 connections) — `src/io/StxImage.hpp`
-- **idCrc** (1 connections) — `src/io/StxImage.hpp`
-- **idHead** (1 connections) — `src/io/StxImage.hpp`
-- **idSector** (1 connections) — `src/io/StxImage.hpp`
-- **idSize** (1 connections) — `src/io/StxImage.hpp`
-- **idTrack** (1 connections) — `src/io/StxImage.hpp`
-- **pData** (1 connections) — `src/io/StxImage.hpp`
-- **pFuzzy** (1 connections) — `src/io/StxImage.hpp`
-- **pTiming** (1 connections) — `src/io/StxImage.hpp`
-- **readTime** (1 connections) — `src/io/StxImage.hpp`
-- **saveIndex** (1 connections) — `src/io/StxImage.hpp`
-- **sectorSize** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSeed** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcStable** (1 connections) — `src/io/StxImage.hpp`
-- **weakCrcSuffix** (1 connections) — `src/io/StxImage.hpp`
+- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
+- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
+- **Blitter** (2 connections)
+- **Bus** (2 connections)
+- **Cpu68k** (2 connections)
+- **Scheduler** (2 connections)
+- **Mfp** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
 
 ## Relationships
 
-- [Community 152](Community_152.md) (3 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
-- [Community 549](Community_549.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 437](Community_437.md) (1 shared connections)
-- [Community 408](Community_408.md) (1 shared connections)
+- [Community 243](Community_243.md) (4 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

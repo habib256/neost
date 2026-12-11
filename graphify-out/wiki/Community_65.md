@@ -1,57 +1,63 @@
 # Community 65
 
-> 27 nodes
+> 76 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **.Rig()** (14 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.setScheduler()** (6 connections) — `src/core/Cpu68k.hpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Scheduler** (2 connections)
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- *... and 2 more nodes in this community*
+- **main_android.cpp** (56 connections) — `src/android/main_android.cpp`
+- **main()** (54 connections) — `src/android/main_android.cpp`
+- **.machineType()** (50 connections) — `src/core/Machine.hpp`
+- **Touch** (18 connections) — `src/android/main_android.cpp`
+- **switchRom()** (16 connections) — `src/android/main_android.cpp`
+- **string** (12 connections)
+- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
+- **.cdRomId()** (10 connections) — `src/io/Ncr5380.hpp`
+- **handleTouch()** (9 connections) — `src/android/main_android.cpp`
+- **prepareData()** (9 connections) — `src/android/main_android.cpp`
+- **applyOutput()** (8 connections) — `src/android/main_android.cpp`
+- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
+- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **.setFalconOutput()** (7 connections) — `src/core/Machine.hpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **Machine** (7 connections)
+- **Finger** (6 connections) — `src/android/main_android.cpp`
+- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
+- **.pressPortButton()** (5 connections) — `src/core/Machine.hpp`
+- **.setTtSpeaker()** (5 connections) — `src/core/Machine.hpp`
+- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
+- **injectClick()** (5 connections) — `src/android/main_android.cpp`
+- **readAsset()** (5 connections) — `src/android/main_android.cpp`
+- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
+- **App::soundOutputApply()** (4 connections) — `src/gui/App.cpp`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [Community 37](Community_37.md) (8 shared connections)
-- [Community 303](Community_303.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
+- [Community 19](Community_19.md) (18 shared connections)
+- [Community 136](Community_136.md) (12 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 673](Community_673.md) (9 shared connections)
+- [Community 327](Community_327.md) (8 shared connections)
+- [Community 58](Community_58.md) (8 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
+- [Community 42](Community_42.md) (6 shared connections)
+- [Community 281](Community_281.md) (5 shared connections)
+- [Community 175](Community_175.md) (5 shared connections)
+- [Community 275](Community_275.md) (4 shared connections)
+- [Community 172](Community_172.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `tests/blitter_rmw_logic.cpp`
+- `CHANGELOG.md`
+- `src/android/main_android.cpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (75%)
-- INFERRED: 13 (25%)
+- EXTRACTED: 168 (58%)
+- INFERRED: 121 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

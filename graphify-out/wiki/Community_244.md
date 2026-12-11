@@ -1,52 +1,54 @@
 # Community 244
 
-> 29 nodes
+> 35 nodes
 
 ## Key Concepts
 
+- **run_bus030_bench.py** (19 connections) — `tools/run_bus030_bench.py`
 - **run_heatmap_gestures.py** (15 connections) — `tools/run_heatmap_gestures.py`
-- **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
 - **checks()** (7 connections) — `tools/run_heatmap_gestures.py`
 - **checks_more()** (7 connections) — `tools/run_heatmap_gestures.py`
+- **main()** (6 connections) — `tools/run_bus030_bench.py`
+- **w()** (6 connections) — `tools/run_bus030_bench.py`
 - **fnum()** (6 connections) — `tools/run_heatmap_gestures.py`
+- **bus030_prg()** (5 connections) — `tools/run_bus030_bench.py`
+- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
 - **scenario()** (5 connections) — `tools/run_heatmap_gestures.py`
+- **prg()** (4 connections) — `tools/run_bus030_bench.py`
 - **main()** (4 connections) — `tools/run_heatmap_gestures.py`
 - **opt()** (4 connections) — `tools/run_heatmap_gestures.py`
-- **.valid()** (4 connections) — `tools/test_timing_oracle.py`
-- **.validate()** (4 connections) — `tools/test_timing_oracle.py`
+- **dsp_width_cases()** (3 connections) — `tools/run_bus030_bench.py`
+- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
+- **run()** (3 connections) — `tools/run_bus030_bench.py`
 - **more()** (3 connections) — `tools/run_heatmap_gestures.py`
-- **.test_lower_bounds_keep_blitter_at_bus_frequency()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_missing_sample_rejected()** (3 connections) — `tools/test_timing_oracle.py`
-- **.test_one_impossible_completion_or_irq_rejected()** (3 connections) — `tools/test_timing_oracle.py`
+- **machines()** (2 connections) — `tools/run_bus030_bench.py`
+- **run_hatari_widths()** (2 connections) — `tools/run_bus030_bench.py`
 - **f()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **f()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **pair()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **pair()** (2 connections) — `tools/run_heatmap_gestures.py`
 - **parse()** (2 connections) — `tools/run_heatmap_gestures.py`
-- **.setUpClass()** (2 connections) — `tools/test_timing_oracle.py`
-- **.test_irq_while_busy_rejected_even_with_valid_counts_and_durations()** (2 connections) — `tools/test_timing_oracle.py`
-- **near()** (1 connections) — `tools/run_heatmap_gestures.py`
-- **near()** (1 connections) — `tools/run_heatmap_gestures.py`
-- **menu()** (1 connections) — `tools/run_heatmap_gestures.py`
-- **submenu()** (1 connections) — `tools/run_heatmap_gestures.py`
-- *... and 4 more nodes in this community*
+- **menu()** (2 connections) — `tools/run_heatmap_gestures.py`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 318](Community_318.md) (3 shared connections)
-- [Community 39](Community_39.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
+- [Community 565](Community_565.md) (9 shared connections)
+- [Community 353](Community_353.md) (4 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
+- `tools/run_bus030_bench.py`
 - `tools/run_heatmap_gestures.py`
 - `tools/test_timing_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 72 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

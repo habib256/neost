@@ -1,40 +1,32 @@
 # Community 413
 
-> 15 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (11 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (9 connections) — `src/core/HeatMapView.hpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **Dev** (10 connections) — `src/libretro/InputMap.hpp`
+- **Jagpad** (1 connections) — `src/libretro/InputMap.hpp`
+- **Joystick** (1 connections) — `src/libretro/InputMap.hpp`
+- **Keyboard** (1 connections) — `src/libretro/InputMap.hpp`
+- **Mouse** (1 connections) — `src/libretro/InputMap.hpp`
+- **NetMouse** (1 connections) — `src/libretro/InputMap.hpp`
+- **None** (1 connections) — `src/libretro/InputMap.hpp`
+- **Paddles** (1 connections) — `src/libretro/InputMap.hpp`
+- **Parallel** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

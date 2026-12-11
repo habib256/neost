@@ -4,34 +4,35 @@
 
 ## Key Concepts
 
-- **DemozooCases** (15 connections) — `tools/check_demozoo.py`
-- **.export()** (10 connections) — `tools/check_demozoo.py`
-- **.convert()** (8 connections) — `tools/check_demozoo.py`
-- **.rows()** (6 connections) — `tools/check_demozoo.py`
-- **.test_column_order()** (3 connections) — `tools/check_demozoo.py`
-- **.test_crlf()** (3 connections) — `tools/check_demozoo.py`
-- **.test_failed_write_preserves_catalogue()** (3 connections) — `tools/check_demozoo.py`
-- **.test_missing_associations_table()** (3 connections) — `tools/check_demozoo.py`
-- **.test_no_ste_matches()** (3 connections) — `tools/check_demozoo.py`
-- **.test_output_is_source()** (3 connections) — `tools/check_demozoo.py`
-- **.test_quoted_identifiers()** (3 connections) — `tools/check_demozoo.py`
-- **.test_unknown_type_reference()** (3 connections) — `tools/check_demozoo.py`
-- **.test_unterminated_copy()** (3 connections) — `tools/check_demozoo.py`
-- **.setUp()** (1 connections) — `tools/check_demozoo.py`
+- **SdlcRig** (16 connections) — `tests/tt_sdlc_logic.cpp`
+- **.cmd()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.send()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.drain()** (5 connections) — `tests/tt_sdlc_logic.cpp`
+- **.rr()** (4 connections) — `tests/tt_sdlc_logic.cpp`
+- **.wr()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.tx()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **.pop()** (3 connections) — `tests/tt_sdlc_logic.cpp`
+- **vector** (3 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **scc** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **sched** (1 connections) — `tests/tt_sdlc_logic.cpp`
+- **wire** (1 connections) — `tests/tt_sdlc_logic.cpp`
 
 ## Relationships
 
-- [Community 164](Community_164.md) (2 shared connections)
-- [Community 318](Community_318.md) (1 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_demozoo.py`
+- `tests/tt_sdlc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (87%)
+- INFERRED: 4 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

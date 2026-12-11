@@ -1,27 +1,30 @@
 # Community 533
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
-- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **size_t** (1 connections)
-- **Key** (1 connections)
+- **Port** (9 connections) — `src/io/PortDevices.hpp`
+- **CartButton** (1 connections) — `src/io/PortDevices.hpp`
+- **Count** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy0** (1 connections) — `src/io/PortDevices.hpp`
+- **Joy1** (1 connections) — `src/io/PortDevices.hpp`
+- **Printer** (1 connections) — `src/io/PortDevices.hpp`
+- **Rs232** (1 connections) — `src/io/PortDevices.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeyboardLayout.cpp`
+- `src/io/PortDevices.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

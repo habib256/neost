@@ -4,23 +4,23 @@
 
 ## Key Concepts
 
-- **compile()** (4 connections) — `src/android/main_android.cpp`
-- **initGl()** (3 connections) — `src/android/main_android.cpp`
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
+- **How** (5 connections) — `tests/state_lost_logic.cpp`
+- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
+- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
+- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/main_android.cpp`
+- `tests/state_lost_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,60 +1,29 @@
 # Community 117
 
-> 34 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **StxImage** (65 connections) — `src/io/StxImage.hpp`
-- **.overlayBytes()** (4 connections) — `src/io/StxImage.hpp`
-- **2026-11-25 — Écritures des disquettes protégées dans l'état** (4 connections) — `CHANGELOG.md`
-- **.sides()** (1 connections) — `src/io/StxImage.hpp`
-- **.tracksPerSide()** (1 connections) — `src/io/StxImage.hpp`
-- **.revision()** (1 connections) — `src/io/StxImage.hpp`
-- **.tracksCount()** (1 connections) — `src/io/StxImage.hpp`
-- **.valid()** (1 connections) — `src/io/StxImage.hpp`
-- **deque** (1 connections)
-- **optional** (1 connections)
-- **string** (1 connections)
-- **unique_ptr** (1 connections)
-- **buf_** (1 connections) — `src/io/StxImage.hpp`
-- **captures_** (1 connections) — `src/io/StxImage.hpp`
-- **companionPath_** (1 connections) — `src/io/StxImage.hpp`
-- **companionUnread_** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_CRC** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_FUZZY** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_LOST_DATA** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_RECORD_TYPE** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_RNF** (1 connections) — `src/io/StxImage.hpp`
-- **FLAG_VARIABLE_TIME** (1 connections) — `src/io/StxImage.hpp`
-- **hostCompanion_** (1 connections) — `src/io/StxImage.hpp`
-- **imagingTool_** (1 connections) — `src/io/StxImage.hpp`
-- **keptBlocks_** (1 connections) — `src/io/StxImage.hpp`
-- *... and 9 more nodes in this community*
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **bg** (1 connections) — `src/core/HeatMapView.cpp`
+- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
+- **flash** (1 connections) — `src/core/HeatMapView.cpp`
+- **kind** (1 connections) — `src/core/HeatMapView.cpp`
 
 ## Relationships
 
-- [Community 61](Community_61.md) (13 shared connections)
-- [Community 437](Community_437.md) (7 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 408](Community_408.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/StxImage.hpp`
+- `src/core/HeatMapView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (87%)
-- INFERRED: 9 (13%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

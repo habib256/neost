@@ -1,76 +1,62 @@
 # Community 62
 
-> 128 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Mt32Synth** (41 connections) — `src/audio/Mt32Synth.hpp`
-- **GmSynth** (37 connections) — `src/audio/GmSynth.hpp`
-- **runDueFrames()** (33 connections) — `src/gui/AppLoop.cpp`
-- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
-- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
-- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
-- **mixEmulatedFrame()** (20 connections) — `src/core/AudioMix.cpp`
-- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
-- **testGmSynth()** (11 connections) — `tests/selftest_logic.cpp`
-- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
-- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
-- **.open()** (6 connections) — `src/audio/GmSynth.hpp`
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
-- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **.byteAt()** (5 connections) — `src/audio/GmSynth.hpp`
-- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
-- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
-- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
-- **.isOpen()** (5 connections) — `src/audio/Mt32Synth.hpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
-- **Event** (4 connections) — `src/audio/GmSynth.hpp`
-- *... and 103 more nodes in this community*
+- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
+- **.wakestate()** (15 connections) — `src/core/Shifter.hpp`
+- **lineLenAttrEnv()** (12 connections) — `src/core/ShifterInternal.hpp`
+- **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
+- **liveFrameClock_** (9 connections) — `src/core/Shifter.hpp`
+- **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::fetchWindowFrom()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.realLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::outsideHorizontalDe()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::recordSyncWrite()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::writeShifterRes()** (5 connections) — `src/core/VideoGlue.cpp`
+- **.timerBPosForLine()** (4 connections) — `src/core/Shifter.hpp`
+- **.startHBL()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::lineStoppedOver()** (4 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::realLinePos()** (4 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::syncCpuBus()** (4 connections) — `src/core/Shifter.cpp`
+- **glueLineLenFor()** (4 connections) — `src/core/VideoGlue.cpp`
+- **SpreadTable** (3 connections) — `src/core/ShifterInternal.hpp`
+- **.datedResWriteCycle()** (3 connections) — `src/core/Shifter.hpp`
+- **.detectPhaseScroll()** (3 connections) — `src/core/Shifter.hpp`
+- **Shifter::datedResWriteCycle()** (3 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::glueLineBytes()** (3 connections) — `src/core/VideoGlue.cpp`
+- **VideoGlue::vblankAtLine()** (3 connections) — `src/core/VideoGlue.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (23 shared connections)
-- [Community 550](Community_550.md) (12 shared connections)
-- [Community 44](Community_44.md) (8 shared connections)
-- [Community 58](Community_58.md) (8 shared connections)
-- [Community 94](Community_94.md) (7 shared connections)
-- [Community 220](Community_220.md) (6 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
-- [Community 133](Community_133.md) (3 shared connections)
+- [Community 5](Community_5.md) (18 shared connections)
+- [Community 169](Community_169.md) (16 shared connections)
+- [Community 41](Community_41.md) (9 shared connections)
+- [Community 396](Community_396.md) (5 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 120](Community_120.md) (4 shared connections)
+- [Community 197](Community_197.md) (3 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 673](Community_673.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/Audio.hpp`
-- `src/audio/GmSynth.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/Mt32Synth.cpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/core/AudioMix.cpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Rewind.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/net/HayesModem.hpp`
-- `src/net/MidiRing.hpp`
-- `tests/selftest_logic.cpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 194 (60%)
-- INFERRED: 128 (40%)
+- EXTRACTED: 90 (68%)
+- INFERRED: 42 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

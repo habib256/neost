@@ -1,42 +1,36 @@
 # Community 496
 
-> 12 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
+- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
+- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
+- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
+- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
 - **string** (2 connections)
-- **size_t** (1 connections)
+- **App** (2 connections)
+- **string** (1 connections)
 
 ## Relationships
 
-- [Community 723](Community_723.md) (14 shared connections)
-- [Community 212](Community_212.md) (6 shared connections)
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 228](Community_228.md) (4 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 290](Community_290.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 175](Community_175.md) (1 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtUi.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (75%)
-- INFERRED: 13 (25%)
+- EXTRACTED: 12 (67%)
+- INFERRED: 6 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

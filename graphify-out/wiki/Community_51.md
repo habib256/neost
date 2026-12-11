@@ -1,67 +1,67 @@
 # Community 51
 
-> 64 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Socket.cpp** (29 connections) — `src/net/Socket.cpp`
-- **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
-- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
-- **SocketHandle** (18 connections) — `src/net/Socket.hpp`
-- **midi_ring_logic.cpp** (17 connections) — `tests/midi_ring_logic.cpp`
-- **TtLan** (14 connections) — `src/headless/TtLan.hpp`
-- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
-- **Socket.hpp** (11 connections) — `src/net/Socket.hpp`
-- **limits** (9 connections)
-- **random** (9 connections)
-- **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
-- **tcpListen()** (8 connections) — `src/net/Socket.cpp`
-- **TtLan.hpp** (8 connections) — `src/headless/TtLan.hpp`
-- **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
-- **socketValid()** (7 connections) — `src/net/Socket.hpp`
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.open()** (6 connections) — `src/headless/TtLan.hpp`
-- **in** (6 connections)
-- **winsock2** (6 connections)
-- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.send()** (5 connections) — `src/headless/TtLan.hpp`
-- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **sockAcceptPending()** (5 connections) — `src/net/Socket.cpp`
-- **sockClose()** (5 connections) — `src/net/Socket.cpp`
-- **fcntl** (5 connections)
-- *... and 39 more nodes in this community*
+- **.videl()** (25 connections) — `src/core/Bus.hpp`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::videlRowUnits()** (6 connections) — `src/core/Shifter.cpp`
+- **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
+- **.tbiTracked()** (5 connections) — `src/io/Mfp.hpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.liveLineLength()** (5 connections) — `src/core/Shifter.hpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (35 shared connections)
-- [Community 245](Community_245.md) (14 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 415](Community_415.md) (5 shared connections)
-- [Community 551](Community_551.md) (5 shared connections)
-- [Community 475](Community_475.md) (5 shared connections)
-- [Community 241](Community_241.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 460](Community_460.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
+- [Community 10](Community_10.md) (32 shared connections)
+- [Community 5](Community_5.md) (22 shared connections)
+- [Community 467](Community_467.md) (16 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 169](Community_169.md) (7 shared connections)
+- [Community 155](Community_155.md) (6 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
+- [Community 62](Community_62.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 120](Community_120.md) (3 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/headless/TtLan.cpp`
-- `src/headless/TtLan.hpp`
-- `src/net/MidiRing.cpp`
-- `src/net/Socket.cpp`
-- `src/net/Socket.hpp`
-- `tests/hayes_modem_logic.cpp`
-- `tests/midi_ring_logic.cpp`
-- `tests/rtc_long_elapsed_logic.cpp`
+- `docs/CYCLE_ACCURACY.md`
+- `src/core/Bus.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 213 (92%)
-- INFERRED: 19 (8%)
+- EXTRACTED: 83 (44%)
+- INFERRED: 106 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

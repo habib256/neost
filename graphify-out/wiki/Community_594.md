@@ -1,27 +1,26 @@
 # Community 594
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.bordersOpen()** (3 connections) — `src/core/Shifter.hpp`
-- **Le zoom auto cadrait Enchanted Land sur 416 px de large pour une image de 320 (2026-09-02)** (2 connections) — `CHANGELOG.md`
+- **Checks** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.expect()** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **count** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 434](Community_434.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Shifter.hpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (50%)
-- INFERRED: 2 (50%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

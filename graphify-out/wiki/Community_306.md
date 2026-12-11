@@ -1,48 +1,55 @@
 # Community 306
 
-> 22 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/ipf_image_logic.cpp`
-- **.reg()** (7 connections) — `tests/ipf_image_logic.cpp`
-- **.dma()** (7 connections) — `tests/ipf_image_logic.cpp`
-- **.mode()** (6 connections) — `tests/ipf_image_logic.cpp`
-- **.data()** (6 connections) — `tests/ipf_image_logic.cpp`
-- **.writeSector()** (5 connections) — `tests/ipf_image_logic.cpp`
-- **.readSector()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.finish()** (4 connections) — `tests/ipf_image_logic.cpp`
-- **.irq()** (3 connections) — `tests/ipf_image_logic.cpp`
-- **.readTrack()** (3 connections) — `tests/ipf_image_logic.cpp`
-- **.select()** (2 connections) — `tests/ipf_image_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/ipf_image_logic.cpp`
-- **fdc** (1 connections) — `tests/ipf_image_logic.cpp`
-- **live** (1 connections) — `tests/ipf_image_logic.cpp`
-- **mfp** (1 connections) — `tests/ipf_image_logic.cpp`
-- **psg** (1 connections) — `tests/ipf_image_logic.cpp`
-- **sched** (1 connections) — `tests/ipf_image_logic.cpp`
+- **HeatColumnCache** (22 connections) — `src/gui/HeatMapWindowState.hpp`
+- **ColumnImage** (21 connections) — `src/core/HeatMapView.hpp`
+- **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowBounds()** (3 connections) — `src/core/HeatMapView.cpp`
+- **vector** (2 connections)
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
+- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
+- **h** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
+- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
+- **px** (1 connections) — `src/core/HeatMapView.hpp`
+- **w** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **x1** (1 connections) — `src/core/HeatMapView.hpp`
+- **y0** (1 connections) — `src/core/HeatMapView.hpp`
+- **y1** (1 connections) — `src/core/HeatMapView.hpp`
+- **gh** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowH** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowPx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowTex** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowValid** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **glowW** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 303](Community_303.md) (4 shared connections)
-- [Community 281](Community_281.md) (3 shared connections)
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 350](Community_350.md) (4 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ipf_image_logic.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (83%)
-- INFERRED: 8 (17%)
+- EXTRACTED: 61 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

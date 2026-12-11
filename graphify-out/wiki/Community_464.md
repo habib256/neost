@@ -1,37 +1,35 @@
 # Community 464
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
-- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
-- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
-- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
-- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
-- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
-- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
+- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
+- **.send()** (4 connections) — `tests/selftest_logic.cpp`
+- **initializer_list** (2 connections)
+- **Mfp** (2 connections)
+- **Ikbd** (1 connections)
+- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
+- **mfp** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
+- [Community 621](Community_621.md) (2 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 264](Community_264.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (70%)
-- INFERRED: 7 (30%)
+- EXTRACTED: 15 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

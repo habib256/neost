@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/selftest_scc.cpp`
-- **.equal()** (1 connections) — `tests/selftest_scc.cpp`
-- **failed** (1 connections) — `tests/selftest_scc.cpp`
-- **passed** (1 connections) — `tests/selftest_scc.cpp`
+- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
+- **early_frame()** (1 connections) — `tools/run_libretro.py`
+- **left_down()** (1 connections) — `tools/run_libretro.py`
+- **La souris relative reste disponible avant GEM et reprend le bouton au…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/selftest_scc.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

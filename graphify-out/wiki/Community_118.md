@@ -1,58 +1,72 @@
 # Community 118
 
-> 24 nodes
+> 107 nodes
 
 ## Key Concepts
 
-- **Rect** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
-- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
-- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
-- **geometry** (1 connections) — `src/libretro/libretro.h`
-- **timing** (1 connections) — `src/libretro/libretro.h`
-- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **h** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **w** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Le reste du métier, à hauteur de POM2** (1 connections) — `docs/LIBRETRO.md`
-- **Shaders : ce qu'un shader slang peut savoir** (1 connections) — `docs/LIBRETRO.md`
+- **Mt32Synth** (46 connections) — `src/audio/Mt32Synth.hpp`
+- **GmSynth** (42 connections) — `src/audio/GmSynth.hpp`
+- **.produceFrame()** (25 connections) — `src/audio/Audio.hpp`
+- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
+- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
+- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
+- **testGmSynth()** (11 connections) — `tests/selftest_logic.cpp`
+- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
+- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
+- **.open()** (6 connections) — `src/audio/GmSynth.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **.isOpen()** (6 connections) — `src/audio/GmSynth.hpp`
+- **Event** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **.addStateMsg()** (5 connections) — `src/gui/App.hpp`
+- **.byteAt()** (5 connections) — `src/audio/GmSynth.hpp`
+- **.render()** (5 connections) — `src/audio/GmSynth.hpp`
+- **GmSynth::available()** (5 connections) — `src/audio/GmSynth.cpp`
+- **.lastError()** (5 connections) — `src/audio/GmSynth.hpp`
+- **MidiOutHost::synthAvailable()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **.isOpen()** (5 connections) — `src/audio/Mt32Synth.hpp`
+- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
+- **Event** (4 connections) — `src/audio/GmSynth.hpp`
+- **.apply()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.soundFont()** (4 connections) — `src/audio/GmSynth.hpp`
+- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
+- *... and 82 more nodes in this community*
 
 ## Relationships
 
-- [Community 123](Community_123.md) (11 shared connections)
-- [Community 102](Community_102.md) (11 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 85](Community_85.md) (3 shared connections)
-- [Community 723](Community_723.md) (2 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 582](Community_582.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
+- [Community 136](Community_136.md) (20 shared connections)
+- [Community 497](Community_497.md) (9 shared connections)
+- [Community 397](Community_397.md) (7 shared connections)
+- [Community 94](Community_94.md) (6 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 187](Community_187.md) (3 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 281](Community_281.md) (3 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `CHANGELOG.md`
+- `src/audio/Audio.hpp`
+- `src/audio/GmSynth.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/Mt32Synth.cpp`
+- `src/audio/Mt32Synth.hpp`
+- `src/core/Rewind.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/net/HayesModem.hpp`
+- `src/net/MidiRing.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (80%)
-- INFERRED: 14 (20%)
+- EXTRACTED: 166 (67%)
+- INFERRED: 82 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 285
 
-> 31 nodes
+> 32 nodes
 
 ## Key Concepts
 
@@ -29,18 +29,17 @@
 - **SzBitUi64s_Free()** (4 connections) — `extern/lzma/7zArcIn.c`
 - **CSzBitUi32s** (4 connections)
 - **CountDefinedBits()** (3 connections) — `extern/lzma/7zArcIn.c`
-- *... and 6 more nodes in this community*
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
 - [Community 349](Community_349.md) (13 shared connections)
-- [Community 140](Community_140.md) (8 shared connections)
+- [Community 538](Community_538.md) (8 shared connections)
+- [Community 203](Community_203.md) (3 shared connections)
+- [Community 409](Community_409.md) (3 shared connections)
 - [Community 376](Community_376.md) (2 shared connections)
-- [Community 282](Community_282.md) (2 shared connections)
-- [Community 409](Community_409.md) (2 shared connections)
-- [Community 538](Community_538.md) (2 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 102 (97%)
+- EXTRACTED: 103 (97%)
 - INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 

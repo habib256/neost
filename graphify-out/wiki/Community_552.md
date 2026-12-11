@@ -1,28 +1,35 @@
 # Community 552
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **string** (1 connections)
-- **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (2 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 543](Community_543.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiDeviceProfiles.hpp`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

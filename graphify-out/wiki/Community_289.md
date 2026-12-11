@@ -1,44 +1,48 @@
 # Community 289
 
-> 21 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **map** (1 connections)
-- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 389](Community_389.md) (2 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 647](Community_647.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 642](Community_642.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

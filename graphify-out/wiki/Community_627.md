@@ -1,49 +1,30 @@
 # Community 627
 
-> 47 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Source** (52 connections) — `src/core/Scheduler.hpp`
-- **SRC_COUNT** (2 connections) — `src/core/Scheduler.hpp`
-- **ACSI_IRQ** (1 connections) — `src/core/Scheduler.hpp`
-- **BLITTER** (1 connections) — `src/core/Scheduler.hpp`
-- **DMASND** (1 connections) — `src/core/Scheduler.hpp`
-- **DSP** (1 connections) — `src/core/Scheduler.hpp`
-- **FDC** (1 connections) — `src/core/Scheduler.hpp`
-- **FDC_INDEX** (1 connections) — `src/core/Scheduler.hpp`
-- **HBL** (1 connections) — `src/core/Scheduler.hpp`
-- **IDE** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_AUTOSEND** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_MONITOR** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_RX** (1 connections) — `src/core/Scheduler.hpp`
-- **IKBD_TX** (1 connections) — `src/core/Scheduler.hpp`
-- **MFP_IRQ** (1 connections) — `src/core/Scheduler.hpp`
-- **MICROWIRE** (1 connections) — `src/core/Scheduler.hpp`
-- **MIDI_RX** (1 connections) — `src/core/Scheduler.hpp`
-- **MIDI_TX** (1 connections) — `src/core/Scheduler.hpp`
-- **RENDER** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_BRG_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_BRG_B** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_RX_A** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_RX_B** (1 connections) — `src/core/Scheduler.hpp`
-- **SCC_TX_A** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 22 more nodes in this community*
+- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **vector** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
 
 ## Relationships
 
-- [Community 303](Community_303.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 653](Community_653.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Scheduler.hpp`
+- `tests/mfp_internal_loopback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

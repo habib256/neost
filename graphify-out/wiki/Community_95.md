@@ -1,52 +1,51 @@
 # Community 95
 
-> 48 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **FloppyDisk** (37 connections) — `src/io/Fdc.hpp`
-- **Fdc::MediaCopy** (12 connections) — `src/io/Fdc.cpp`
-- **StOverrideTrack** (8 connections) — `src/io/Fdc.hpp`
-- **ImgFormat** (4 connections) — `src/io/Fdc.hpp`
-- **TransitionPhase** (4 connections) — `src/io/Fdc.hpp`
-- **ImgType** (3 connections) — `src/io/Fdc.hpp`
-- **Fdc::stOverrideHere()** (3 connections) — `src/io/Fdc.cpp`
-- **vector** (3 connections)
-- **map** (1 connections)
-- **map** (1 connections)
-- **unique_ptr** (1 connections)
-- **density** (1 connections) — `src/io/Fdc.hpp`
-- **gen** (1 connections) — `src/io/Fdc.hpp`
-- **headTrack** (1 connections) — `src/io/Fdc.hpp`
-- **hostImage** (1 connections) — `src/io/Fdc.hpp`
-- **hostWriteBack** (1 connections) — `src/io/Fdc.hpp`
-- **image** (1 connections) — `src/io/Fdc.hpp`
-- **FMT_DIM** (1 connections) — `src/io/Fdc.hpp`
-- **FMT_MSA** (1 connections) — `src/io/Fdc.hpp`
-- **FMT_ST** (1 connections) — `src/io/Fdc.hpp`
-- **IMG_ST** (1 connections) — `src/io/Fdc.hpp`
-- **IMG_STX** (1 connections) — `src/io/Fdc.hpp`
-- **msaSides** (1 connections) — `src/io/Fdc.hpp`
-- **msaSpt** (1 connections) — `src/io/Fdc.hpp`
-- **path** (1 connections) — `src/io/Fdc.hpp`
-- *... and 23 more nodes in this community*
+- **iso_image()** (15 connections) — `tools/run_cdrom.py`
+- **main()** (15 connections) — `tools/run_cdrom.py`
+- **case_falcon_cd_audio_in()** (12 connections) — `tools/run_libretro.py`
+- **audio_track()** (7 connections) — `tools/run_cdrom.py`
+- **audio_body()** (6 connections) — `tools/run_cdrom.py`
+- **judge_audio()** (6 connections) — `tools/run_cdrom.py`
+- **case_cdrom_disc_control()** (6 connections) — `tools/run_libretro.py`
+- **audio_commands()** (4 connections) — `tools/run_cdrom.py`
+- **case_playlist_cd_without_drive()** (4 connections) — `tools/run_libretro.py`
+- **falcon_mic_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **falcon_unmute_preamble()** (3 connections) — `tools/run_cdrom.py`
+- **body()** (1 connections) — `tools/run_cdrom.py`
+- **put()** (1 connections) — `tools/run_cdrom.py`
+- **want()** (1 connections) — `tools/run_cdrom.py`
+- **psg_adc()** (1 connections) — `tools/run_libretro.py`
+- **Sinus de 441 Hz ; voie droite opposée (défaut) ou en phase (in_phase : une…** (1 connections) — `tools/run_cdrom.py`
+- **Codec du Falcon : ADC sur la prise micro des deux voies ($FF8938 = 0), cadence…** (1 connections) — `tools/run_cdrom.py`
+- **Codec sorti du silence ($FF8921 = 3), ADC laissé sur le PSG ($FF8938 = 3,…** (1 connections) — `tools/run_cdrom.py`
+- **Rend (image, LBA du fichier témoin). Racine au bloc 20, fichier au bloc 21.** (1 connections) — `tools/run_cdrom.py`
+- **Disques compacts dans Disc Control : une liste .m3u de deux disques (`.cue`…** (1 connections) — `tools/run_libretro.py`
+- **Une piste CD lue par le 68030, d'abord via Audio In, puis via le micro.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 23](Community_23.md) (10 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 204](Community_204.md) (20 shared connections)
+- [Community 646](Community_646.md) (9 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 273](Community_273.md) (3 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 80](Community_80.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `tools/run_cdrom.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 61 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,36 @@
 # Community 503
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **undocumented()** (9 connections) — `tools/check_release.py`
+- **check_release.py** (7 connections) — `tools/check_release.py`
+- **HoleCases** (6 connections) — `tools/check_release_cases.py`
+- **main()** (4 connections) — `tools/check_release.py`
+- **check_release_cases.py** (4 connections) — `tools/check_release_cases.py`
+- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
+- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
+- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
+- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
+- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
+- **parts()** (2 connections) — `tools/check_release.py`
+- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
+- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 105](Community_105.md) (3 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 353](Community_353.md) (3 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiTimecode.hpp`
+- `tools/check_release.py`
+- `tools/check_release_cases.py`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

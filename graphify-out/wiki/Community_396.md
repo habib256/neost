@@ -1,63 +1,63 @@
 # Community 396
 
-> 75 nodes
+> 78 nodes
 
 ## Key Concepts
 
-- **VideoGlue** (69 connections) — `src/core/Shifter.hpp`
+- **VideoGlue** (70 connections) — `src/core/Shifter.hpp`
 - **A32 clos : le Shifter en trois classes (2026-11-11)** (13 connections) — `CHANGELOG.md`
-- **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
-- **.updateGlueState()** (6 connections) — `src/core/Shifter.hpp`
-- **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
-- **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
+- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
+- **VideoGeometry** (9 connections) — `src/core/Shifter.hpp`
+- **Frame** (6 connections) — `src/core/Shifter.hpp`
 - **PhaseEvent** (4 connections) — `src/core/Shifter.hpp`
 - **.liveGlueCatchUp()** (4 connections) — `src/core/Shifter.hpp`
-- **.startHBL()** (4 connections) — `src/core/Shifter.hpp`
-- **glueLineLenFor()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.writeVideoCounterByte()** (3 connections) — `src/core/Shifter.hpp`
-- **.detectPhaseScroll()** (3 connections) — `src/core/Shifter.hpp`
+- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
 - **.replayGlue()** (3 connections) — `src/core/Shifter.hpp`
-- **VideoGlue::updateGlueRes()** (3 connections) — `src/core/VideoGlue.cpp`
+- **1. Masques d'adresse 24 bits** (3 connections) — `docs/HYPOTHESES_ST.md`
 - **.updateLiveStartHBL()** (2 connections) — `src/core/Shifter.hpp`
 - **.vblankAtLine()** (2 connections) — `src/core/Shifter.hpp`
 - **VideoGlue::liveLineDisplayed()** (2 connections) — `src/core/VideoGlue.cpp`
 - **vector** (2 connections)
-- **border336At** (2 connections) — `src/core/Shifter.hpp`
-- **lineGeom** (2 connections) — `src/core/Shifter.hpp`
-- **V3 est CLOS : l'attribution de ligne à la grille réelle devient le défaut — et le verrou ne faisait rien (2026-09-01)** (2 connections) — `CHANGELOG.md`
 - **Comment** (2 connections) — `docs/GLUE_SWEEP.md`
+- **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
 - **.liveLineDisplayed()** (1 connections) — `src/core/Shifter.hpp`
 - **size_t** (1 connections)
-- *... and 50 more nodes in this community*
+- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
+- **displayLines** (1 connections) — `src/core/Shifter.hpp`
+- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [Community 243](Community_243.md) (8 shared connections)
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 473](Community_473.md) (2 shared connections)
-- [Community 438](Community_438.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
+- [Community 62](Community_62.md) (5 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 471](Community_471.md) (3 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 120](Community_120.md) (2 shared connections)
+- [Community 673](Community_673.md) (2 shared connections)
+- [Community 219](Community_219.md) (2 shared connections)
 - [Community 197](Community_197.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 - [Community 632](Community_632.md) (1 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/GLUE_SWEEP.md`
-- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
 - `src/core/Shifter.hpp`
 - `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (70%)
-- INFERRED: 37 (30%)
+- EXTRACTED: 94 (78%)
+- INFERRED: 26 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

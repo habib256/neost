@@ -1,36 +1,58 @@
 # Community 509
 
-> 13 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
-- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **string** (3 connections)
-- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **string** (10 connections)
+- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
+- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
+- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
+- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
 - **size_t** (2 connections)
-- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 642](Community_642.md) (3 shared connections)
+- [Community 102](Community_102.md) (11 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 673](Community_673.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 643](Community_643.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 65 (81%)
+- INFERRED: 15 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

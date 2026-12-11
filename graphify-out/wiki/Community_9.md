@@ -1,50 +1,64 @@
 # Community 9
 
-> 58 nodes
+> 70 nodes
 
 ## Key Concepts
 
-- **.dsp_sub56()** (48 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_abs56()** (13 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_asl56()** (10 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_asr56()** (8 connections) — `src/io/Dsp56001Core.hpp`
-- **Dsp56001::Core::dsp_cmpm_a_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_b_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_x1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y0_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y0_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y1_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_cmpm_y1_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_div()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_norm()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subl_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subl_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subr_a()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_subr_b()** (5 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_abs_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_abs_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asl_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asl_b()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_asr_a()** (4 connections) — `src/io/Dsp56001Ops.cpp`
-- *... and 33 more nodes in this community*
+- **Fdc.cpp** (161 connections) — `src/io/Fdc.cpp`
+- **.loadImage()** (33 connections) — `src/io/Fdc.hpp`
+- **.restoreMediaPair()** (18 connections) — `src/io/Fdc.hpp`
+- **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
+- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
+- **string** (12 connections)
+- **vector** (12 connections)
+- **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
+- **.present()** (11 connections) — `src/io/Fdc.hpp`
+- **.eject()** (10 connections) — `src/io/Fdc.hpp`
+- **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
+- **.sameHostFile()** (10 connections) — `src/io/Fdc.hpp`
+- **.touchMedia()** (10 connections) — `src/io/Fdc.hpp`
+- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
+- **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
+- **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
+- **.refreshImageGeometry()** (8 connections) — `src/io/Fdc.hpp`
+- **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
+- **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
+- **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
+- **MediaCopy** (8 connections)
+- **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
+- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
+- **.transitionSetState()** (7 connections) — `src/io/Fdc.hpp`
+- **Fdc::msaSelfTest()** (7 connections) — `src/io/Fdc.cpp`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 33](Community_33.md) (110 shared connections)
-- [Community 31](Community_31.md) (58 shared connections)
+- [Community 12](Community_12.md) (85 shared connections)
+- [Community 52](Community_52.md) (51 shared connections)
+- [Community 292](Community_292.md) (13 shared connections)
+- [Community 57](Community_57.md) (10 shared connections)
+- [Community 67](Community_67.md) (7 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 264](Community_264.md) (7 shared connections)
+- [Community 460](Community_460.md) (7 shared connections)
+- [Community 281](Community_281.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 245](Community_245.md) (5 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Ops.cpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 239 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 330 (75%)
+- INFERRED: 110 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

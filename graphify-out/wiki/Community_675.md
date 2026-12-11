@@ -1,25 +1,27 @@
 # Community 675
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **GenOptions** (6 connections) — `tools/dsp_lockstep/gen.hpp`
+- **allow_reset** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **pct_control_regs** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **pct_parallel** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **pct_periph** (1 connections) — `tools/dsp_lockstep/gen.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 422](Community_422.md) (1 shared connections)
+- [Community 188](Community_188.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `tools/dsp_lockstep/gen.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,67 +1,62 @@
 # Community 150
 
-> 79 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **Moira — copie vendorisée (fork NeoST)** (39 connections) — `extern/moira/NEOST_VENDOR.md`
-- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
-- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.watchAccessRead()** (8 connections) — `extern/moira/Moira/Moira.h`
-- **Import pour la 0.7.0** (7 connections) — `extern/moira/NEOST_VENDOR.md`
-- **WriteBacks** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
-- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **Patches de NeoST à vérifier à chaque import** (5 connections) — `docs/CPU_SWAP_GATE.md`
-- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
-- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **size_t** (4 connections)
-- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
-- **Questions du 68000** (4 connections) — `TODO.md`
-- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
-- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.heatFetching()** (3 connections) — `src/core/Cpu68k.cpp`
-- *... and 54 more nodes in this community*
+- **stx_absent_track_logic.cpp** (23 connections) — `tests/stx_absent_track_logic.cpp`
+- **stx_read_address_crc_logic.cpp** (21 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **iterator** (21 connections)
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **KioskMenu.hpp** (10 connections) — `src/gui/KioskMenu.hpp`
+- **testStxAbsentTrack()** (8 connections) — `tests/stx_absent_track_logic.cpp`
+- **KioskMenu.hpp** (8 connections) — `src/gui/KioskMenu.hpp`
+- **testStxReadAddressCrc()** (7 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **writeImage()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **KioskKey** (5 connections) — `src/gui/KioskMenu.hpp`
+- **Checks** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **Checks** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **kioskMoveKey()** (4 connections) — `src/gui/KioskMenu.hpp`
+- **formatFlux()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **hatariCompatibleExtraBlocks()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **sectorIs()** (4 connections) — `tests/stx_absent_track_logic.cpp`
+- **idBytes()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **readAddress()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **pattern()** (3 connections) — `tests/stx_absent_track_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 16](Community_16.md) (11 shared connections)
-- [Community 284](Community_284.md) (7 shared connections)
-- [Community 4](Community_4.md) (6 shared connections)
-- [Community 167](Community_167.md) (6 shared connections)
-- [Community 134](Community_134.md) (5 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 370](Community_370.md) (2 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
+- [Community 245](Community_245.md) (23 shared connections)
+- [Community 397](Community_397.md) (12 shared connections)
+- [Community 590](Community_590.md) (7 shared connections)
+- [Community 460](Community_460.md) (6 shared connections)
+- [Community 102](Community_102.md) (4 shared connections)
+- [Community 104](Community_104.md) (3 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 205](Community_205.md) (2 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `docs/CPU_SWAP_GATE.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/gui/KioskMenu.hpp`
+- `tests/stx_absent_track_logic.cpp`
+- `tests/stx_read_address_crc_logic.cpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 111 (66%)
-- INFERRED: 57 (34%)
+- EXTRACTED: 139 (96%)
+- INFERRED: 6 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

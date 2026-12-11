@@ -1,31 +1,32 @@
 # Community 670
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
-- **lines()** (5 connections) — `tools/make_doublerez_test.py`
-- **relative()** (4 connections) — `tools/make_doublerez_test.py`
-- **w()** (4 connections) — `tools/make_doublerez_test.py`
-- **delay()** (3 connections) — `tools/make_doublerez_test.py`
-- **label()** (3 connections) — `tools/make_doublerez_test.py`
-- **Path** (1 connections)
+- **case_audio_output_filter()** (8 connections) — `tools/run_libretro.py`
+- **case_audio_sample_callback()** (5 connections) — `tools/run_libretro.py`
+- **batch()** (2 connections) — `tools/run_libretro.py`
+- **batch()** (1 connections) — `tools/run_libretro.py`
+- **capture()** (1 connections) — `tools/run_libretro.py`
+- **swing()** (1 connections) — `tools/run_libretro.py`
+- **sample()** (1 connections) — `tools/run_libretro.py`
+- **Le rappel échantillon rend les mêmes paires PCM que le rappel par blocs.** (1 connections) — `tools/run_libretro.py`
+- **Les filtres agissent sur le PCM et conservent leur phase à la reprise.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 57](Community_57.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 318](Community_318.md) (1 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_doublerez_test.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 10 (77%)
+- INFERRED: 3 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

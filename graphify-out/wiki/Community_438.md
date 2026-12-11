@@ -1,59 +1,45 @@
 # Community 438
 
-> 27 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
-- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
-- **GlueLine** (6 connections) — `src/core/Shifter.hpp`
-- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
-- **RegEvent** (5 connections) — `src/core/YM2149.hpp`
-- **SyncWrite** (5 connections) — `src/core/Shifter.hpp`
-- **capW** (1 connections) — `src/core/DmaSound.hpp`
-- **cycle** (1 connections) — `src/core/DmaSound.hpp`
-- **end** (1 connections) — `src/core/DmaSound.hpp`
-- **kind** (1 connections) — `src/core/DmaSound.hpp`
-- **mode** (1 connections) — `src/core/DmaSound.hpp`
-- **repeat** (1 connections) — `src/core/DmaSound.hpp`
-- **start** (1 connections) — `src/core/DmaSound.hpp`
-- **colour** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **index** (1 connections) — `src/core/Shifter.hpp`
-- **pc** (1 connections) — `src/core/Shifter.hpp`
-- **borderMask** (1 connections) — `src/core/Shifter.hpp`
-- **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
-- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **isRes** (1 connections) — `src/core/Shifter.hpp`
-- **val** (1 connections) — `src/core/Shifter.hpp`
-- **cycle** (1 connections) — `src/core/YM2149.hpp`
-- *... and 2 more nodes in this community*
+- **Rig** (19 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.advance()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.next()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.queued()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_output_capacity_logic.cpp`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/core/DmaSound.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/YM2149.hpp`
+- `tests/ikbd_output_capacity_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (75%)
-- INFERRED: 9 (25%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

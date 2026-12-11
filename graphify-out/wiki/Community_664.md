@@ -1,26 +1,27 @@
 # Community 664
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.halted()** (2 connections) — `src/core/Cpu68k.hpp`
-- **Le halt du 68000 s'annonce (double faute de bus/adresse) (2026-08-25)** (2 connections) — `CHANGELOG.md`
+- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
+- **size_t** (1 connections)
+- **Key** (1 connections)
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Cpu68k.hpp`
+- `src/gui/StKeyboardLayout.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

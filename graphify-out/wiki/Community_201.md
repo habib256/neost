@@ -4,47 +4,46 @@
 
 ## Key Concepts
 
-- **Gen** (18 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.below()** (15 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.chance()** (9 connections) — `tools/dsp_lockstep/gen.hpp`
-- **Rng** (8 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.ea6()** (7 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.random_state()** (7 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.data24()** (6 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.u32()** (5 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.addr_p()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.addr_xy()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.alu_op()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.pp()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.reg_any()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.reg_movec()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.ea5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.fill_program()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.reg5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
-- **alu_defined()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **.Gen()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
-- **.Rng()** (1 connections) — `tools/dsp_lockstep/gen.hpp`
-- **vector** (1 connections)
-- **opt** (1 connections) — `tools/dsp_lockstep/gen.hpp`
-- **s** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
 
 ## Relationships
 
-- [Community 188](Community_188.md) (15 shared connections)
-- [Community 587](Community_587.md) (1 shared connections)
-- [Community 458](Community_458.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 467](Community_467.md) (5 shared connections)
+- [Community 264](Community_264.md) (5 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/gen.hpp`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 45 (66%)
-- INFERRED: 23 (34%)
+- EXTRACTED: 34 (79%)
+- INFERRED: 9 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

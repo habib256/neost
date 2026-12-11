@@ -1,35 +1,50 @@
 # Community 422
 
-> 12 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
-- **main()** (7 connections) — `tools/drive_memdiff.py`
-- **Server** (6 connections) — `tools/drive_memdiff.py`
-- **runs()** (3 connections) — `tools/drive_memdiff.py`
-- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
-- **.dump()** (3 connections) — `tools/drive_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
-- **read_word()** (2 connections) — `tools/drive_memdiff.py`
-- **.close()** (2 connections) — `tools/drive_memdiff.py`
-- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
+- **Gen** (18 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.below()** (15 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.chance()** (9 connections) — `tools/dsp_lockstep/gen.hpp`
+- **Rng** (8 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.ea6()** (7 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.random_state()** (7 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.data24()** (6 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.u32()** (5 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.addr_p()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.addr_xy()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.alu_op()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.pp()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.reg_any()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.reg_movec()** (4 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.ea5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.fill_program()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.reg5()** (3 connections) — `tools/dsp_lockstep/gen.hpp`
+- **alu_defined()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **.Gen()** (2 connections) — `tools/dsp_lockstep/gen.hpp`
+- **.Rng()** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **vector** (1 connections)
+- **opt** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **s** (1 connections) — `tools/dsp_lockstep/gen.hpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 318](Community_318.md) (2 shared connections)
+- [Community 188](Community_188.md) (15 shared connections)
+- [Community 675](Community_675.md) (1 shared connections)
+- [Community 458](Community_458.md) (1 shared connections)
+- [Community 389](Community_389.md) (1 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_memdiff.py`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/dsp_lockstep/gen.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 45 (66%)
+- INFERRED: 23 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

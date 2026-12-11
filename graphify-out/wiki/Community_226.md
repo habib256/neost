@@ -1,6 +1,6 @@
 # Community 226
 
-> 26 nodes
+> 21 nodes
 
 ## Key Concepts
 
@@ -8,11 +8,9 @@
 - **2. TOS et ROM** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **5. Manques dans Moira (épingle `5011f37f` + patches NeoST)** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **6. Côté machine NeoST** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **1. Inventaire des cartes** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **3. Documents constructeurs et sources primaires** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **4. Ce que font les autres émulateurs** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.2 Scénarios — lots ordonnés (effort relatif = estimation, pas une mesure)** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **ETUDE_ACCELERATEURS_FALCON_040_060.md** (2 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **5.a Modèles** (2 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **5.b Le 68040 dans Moira, point par point** (2 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
@@ -27,20 +25,17 @@
 - **4.1 Hatari @ `36a8acf0` (cœur CPU = WinUAE embarqué, `src/cpu/`)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **4.2 MAME, WinUAE, Aranym, Musashi, Moira amont (lus par `gh api`)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **5.d Tests disponibles** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.1 Ce qui est établi (avec source)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- **7.3 Recommandation (estimation de l'auteur)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
-- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 4](Community_4.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 125](Community_125.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 63](Community_63.md) (1 shared connections)
 - [Community 180](Community_180.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 645](Community_645.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (77%)
-- INFERRED: 8 (23%)
+- EXTRACTED: 23 (79%)
+- INFERRED: 6 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

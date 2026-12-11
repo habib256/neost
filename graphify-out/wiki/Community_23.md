@@ -1,67 +1,60 @@
 # Community 23
 
-> 66 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **Fdc.cpp** (161 connections) — `src/io/Fdc.cpp`
-- **.loadImage()** (33 connections) — `src/io/Fdc.hpp`
-- **.restoreMediaPair()** (18 connections) — `src/io/Fdc.hpp`
-- **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
-- **string** (12 connections)
-- **vector** (12 connections)
-- **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
-- **.present()** (11 connections) — `src/io/Fdc.hpp`
-- **.eject()** (10 connections) — `src/io/Fdc.hpp`
-- **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
-- **.sameHostFile()** (10 connections) — `src/io/Fdc.hpp`
-- **.touchMedia()** (10 connections) — `src/io/Fdc.hpp`
-- **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
-- **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
-- **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
-- **.refreshImageGeometry()** (8 connections) — `src/io/Fdc.hpp`
-- **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
-- **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **MediaCopy** (8 connections)
-- **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
-- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
-- **.transitionSetState()** (7 connections) — `src/io/Fdc.hpp`
-- **Fdc::msaSelfTest()** (7 connections) — `src/io/Fdc.cpp`
-- **Fdc::refreshDriveSide()** (7 connections) — `src/io/Fdc.cpp`
-- *... and 41 more nodes in this community*
+- **MidiOutHost.cpp** (50 connections) — `src/audio/MidiOutHost.cpp`
+- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
+- **.closeDest_()** (8 connections) — `src/audio/MidiOutHost.hpp`
+- **SysExJob** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **.emit()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendTo()** (7 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
+- **.panicTo_()** (6 connections) — `src/audio/MidiOutHost.hpp`
+- **.parse()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.reapSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.releasePort_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **.sendSysEx_()** (5 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeDestinations()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **vector** (5 connections)
+- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::workerLoop()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
+- **MidiOutHost::closeVirtualPort()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::destinationsAvailable()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- **MidiOutHost::panic()** (3 connections) — `src/audio/MidiOutHost.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (101 shared connections)
-- [Community 689](Community_689.md) (19 shared connections)
-- [Community 19](Community_19.md) (14 shared connections)
-- [Community 292](Community_292.md) (13 shared connections)
-- [Community 95](Community_95.md) (10 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 550](Community_550.md) (9 shared connections)
-- [Community 212](Community_212.md) (7 shared connections)
-- [Community 460](Community_460.md) (6 shared connections)
-- [Community 58](Community_58.md) (5 shared connections)
-- [Community 171](Community_171.md) (5 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
+- [Community 44](Community_44.md) (32 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 105](Community_105.md) (4 shared connections)
+- [Community 325](Community_325.md) (3 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 175](Community_175.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ncr5380.hpp`
+- `src/audio/MidiOutHost.cpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 315 (76%)
-- INFERRED: 101 (24%)
+- EXTRACTED: 117 (85%)
+- INFERRED: 20 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

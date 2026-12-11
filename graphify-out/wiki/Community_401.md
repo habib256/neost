@@ -1,56 +1,56 @@
 # Community 401
 
-> 19 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)** (23 connections) — `CHANGELOG.md`
-- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
-- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
-- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
-- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
-- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
-- **closedir** (4 connections) — `src/libretro/libretro.h`
-- **opendir** (4 connections) — `src/libretro/libretro.h`
-- **readdir** (4 connections) — `src/libretro/libretro.h`
-- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
-- **clip_to_83()** (3 connections) — `src/io/GemdosHd.cpp`
-- **host2atari()** (3 connections) — `src/io/GemdosHd.cpp`
-- **Sur macOS, un fichier accentué du lecteur GEMDOS était introuvable (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **import_atari_legend.py** (19 connections) — `tools/import_atari_legend.py`
+- **DemozooCases** (15 connections) — `tools/check_demozoo.py`
+- **LegendCases** (14 connections) — `tools/check_atari_legend.py`
+- **import_demozoo.py** (14 connections) — `tools/import_demozoo.py`
+- **.export()** (13 connections) — `tools/check_atari_legend.py`
+- **.export()** (10 connections) — `tools/check_demozoo.py`
+- **main()** (9 connections) — `tools/import_atari_legend.py`
+- **csv** (9 connections)
+- **.convert()** (8 connections) — `tools/check_demozoo.py`
+- **gzip** (8 connections)
+- **make_catalogue()** (7 connections) — `tools/import_atari_legend.py`
+- **main()** (7 connections) — `tools/import_demozoo.py`
+- **.rows()** (6 connections) — `tools/check_demozoo.py`
+- **read_export()** (6 connections) — `tools/import_atari_legend.py`
+- **recognise()** (5 connections) — `tools/import_atari_legend.py`
+- **read_export()** (5 connections) — `tools/import_demozoo.py`
+- **.test_zip_contains_second_mountable_disk()** (4 connections) — `tools/check_atari_legend.py`
+- **game_label()** (4 connections) — `tools/import_atari_legend.py`
+- **label()** (4 connections) — `tools/import_atari_legend.py`
+- **decode()** (4 connections) — `tools/import_demozoo.py`
+- **.test_archive_and_raw_image_agree()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_failed_publication_cleans_temp()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_literal_null_title()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_sql_whitespace_escapes()** (3 connections) — `tools/check_atari_legend.py`
+- **.test_unterminated_final_insert()** (3 connections) — `tools/check_atari_legend.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 111](Community_111.md) (9 shared connections)
-- [Community 428](Community_428.md) (7 shared connections)
-- [Community 17](Community_17.md) (3 shared connections)
-- [Community 211](Community_211.md) (3 shared connections)
-- [Community 167](Community_167.md) (3 shared connections)
-- [Community 303](Community_303.md) (3 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 75](Community_75.md) (2 shared connections)
-- [Community 419](Community_419.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Community 565](Community_565.md) (16 shared connections)
+- [Community 353](Community_353.md) (9 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 590](Community_590.md) (2 shared connections)
+- [Community 164](Community_164.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
-- `src/libretro/libretro.h`
+- `tools/check_atari_legend.py`
+- `tools/check_demozoo.py`
+- `tools/import_atari_legend.py`
+- `tools/import_demozoo.py`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (47%)
-- INFERRED: 39 (53%)
+- EXTRACTED: 136 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

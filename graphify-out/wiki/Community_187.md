@@ -1,58 +1,55 @@
 # Community 187
 
-> 67 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **CompDiskCatalog** (33 connections) — `src/io/CompDisks.hpp`
-- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **Reader** (17 connections) — `src/io/CompDisks.cpp`
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **CompDiskInfo** (9 connections) — `src/io/CompDisks.hpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.skipValue()** (8 connections) — `src/io/CompDisks.cpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.eat()** (6 connections) — `src/io/CompDisks.cpp`
-- **.str()** (6 connections) — `src/io/CompDisks.cpp`
-- **.ws()** (6 connections) — `src/io/CompDisks.cpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- *... and 42 more nodes in this community*
+- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (6 connections) — `CHANGELOG.md`
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
+- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
+- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
+- **.portAvailable()** (2 connections) — `src/audio/MidiOutHost.hpp`
+- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
+- **size_t** (1 connections)
+- **vector** (1 connections)
+- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 18](Community_18.md) (5 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 11](Community_11.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
+- [Community 220](Community_220.md) (4 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 497](Community_497.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `CHANGELOG.md`
+- `src/audio/GmSynth.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 156 (88%)
-- INFERRED: 21 (12%)
+- EXTRACTED: 27 (69%)
+- INFERRED: 12 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

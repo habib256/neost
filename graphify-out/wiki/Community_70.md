@@ -1,61 +1,56 @@
 # Community 70
 
-> 40 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **notify()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
-- **logf()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **undoRestartFor()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **publishMemoryMap()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **restartSnapshot()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
-- **parseRam()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **loadContentOrDrop()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_cheat_set()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **tosAvailableFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 15 more nodes in this community*
+- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
+- **deque** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- **fd_** (1 connections) — `src/net/MidiRing.hpp`
+- **haveOldSession_** (1 connections) — `src/net/MidiRing.hpp`
+- **haveSrc_** (1 connections) — `src/net/MidiRing.hpp`
+- **jitter_** (1 connections) — `src/net/MidiRing.hpp`
+- **kDefaultListen** (1 connections) — `src/net/MidiRing.hpp`
+- **kHeader** (1 connections) — `src/net/MidiRing.hpp`
+- **kMaxPayload** (1 connections) — `src/net/MidiRing.hpp`
+- **kRelatchMs** (1 connections) — `src/net/MidiRing.hpp`
+- **lastRxMs_** (1 connections) — `src/net/MidiRing.hpp`
+- **lastSeq_** (1 connections) — `src/net/MidiRing.hpp`
+- **oldSession_** (1 connections) — `src/net/MidiRing.hpp`
+- **peerAddr_** (1 connections) — `src/net/MidiRing.hpp`
+- **peerAddrLen_** (1 connections) — `src/net/MidiRing.hpp`
+- **src_** (1 connections) — `src/net/MidiRing.hpp`
+- **srcSession_** (1 connections) — `src/net/MidiRing.hpp`
+- **tx_** (1 connections) — `src/net/MidiRing.hpp`
+- **txSeq_** (1 connections) — `src/net/MidiRing.hpp`
+- **txSession_** (1 connections) — `src/net/MidiRing.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 723](Community_723.md) (36 shared connections)
-- [Community 102](Community_102.md) (32 shared connections)
-- [Community 67](Community_67.md) (12 shared connections)
-- [Community 212](Community_212.md) (11 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 175](Community_175.md) (9 shared connections)
-- [Community 85](Community_85.md) (9 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 262](Community_262.md) (3 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 243](Community_243.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
+- [Community 689](Community_689.md) (2 shared connections)
+- [Community 470](Community_470.md) (2 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 537](Community_537.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/MachineType.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 159 (77%)
-- INFERRED: 47 (23%)
+- EXTRACTED: 38 (88%)
+- INFERRED: 5 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

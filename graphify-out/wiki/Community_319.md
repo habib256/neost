@@ -1,55 +1,64 @@
 # Community 319
 
-> 24 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **string** (29 connections)
+- **.setDirectory()** (17 connections) — `src/io/GemdosHd.hpp`
+- **.initDrives()** (12 connections) — `src/io/GemdosHd.hpp`
+- **.atariNames()** (10 connections) — `src/io/GemdosHd.hpp`
+- **determineMaxPartitions()** (9 connections) — `src/io/GemdosHd.cpp`
+- **.matchHostDirEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.addPathComponent()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::unmount()** (7 connections) — `src/io/GemdosHd.cpp`
+- **stat** (7 connections) — `src/libretro/libretro.h`
+- **.setExtraAttr()** (6 connections) — `src/io/GemdosHd.hpp`
+- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
+- **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.clearAllFileHandles()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.extraAttrOf()** (5 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::GemdosHd()** (5 connections) — `src/io/GemdosHd.cpp`
+- **dirExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **hostDriveFolderExists()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.renameHostEntry()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
+- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
+- **convertAttribute()** (4 connections) — `src/io/GemdosHd.cpp`
+- **hostFileReadOnly()** (4 connections) — `src/io/GemdosHd.cpp`
+- **closedir** (4 connections) — `src/libretro/libretro.h`
+- **opendir** (4 connections) — `src/libretro/libretro.h`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 143](Community_143.md) (19 shared connections)
-- [Community 604](Community_604.md) (8 shared connections)
-- [Community 471](Community_471.md) (2 shared connections)
-- [Community 541](Community_541.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 185](Community_185.md) (30 shared connections)
+- [Community 17](Community_17.md) (20 shared connections)
+- [Community 230](Community_230.md) (5 shared connections)
+- [Community 211](Community_211.md) (4 shared connections)
+- [Community 332](Community_332.md) (3 shared connections)
+- [Community 487](Community_487.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 673](Community_673.md) (2 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 354](Community_354.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `CHANGELOG.md`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (92%)
-- INFERRED: 5 (8%)
+- EXTRACTED: 107 (66%)
+- INFERRED: 54 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

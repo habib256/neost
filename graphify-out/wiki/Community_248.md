@@ -1,42 +1,42 @@
 # Community 248
 
-> 18 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **HdImageCases** (14 connections) — `tools/check_hd_image.py`
-- **.generate()** (10 connections) — `tools/check_hd_image.py`
-- **.fake_tools()** (8 connections) — `tools/check_hd_image.py`
-- **.test_directory_read_error()** (4 connections) — `tools/check_hd_image.py`
-- **.test_donor_as_output()** (4 connections) — `tools/check_hd_image.py`
-- **.test_conflicting_driver_options()** (3 connections) — `tools/check_hd_image.py`
-- **.test_dash_prefixed_source()** (3 connections) — `tools/check_hd_image.py`
-- **.test_directory_symlink()** (3 connections) — `tools/check_hd_image.py`
-- **.test_existing_part_file()** (3 connections) — `tools/check_hd_image.py`
-- **.test_output_inside_source()** (3 connections) — `tools/check_hd_image.py`
-- **deny()** (2 connections) — `tools/check_hd_image.py`
-- **.test_missing_mmd()** (2 connections) — `tools/check_hd_image.py`
-- **.test_multibyte_batch()** (2 connections) — `tools/check_hd_image.py`
-- **.test_uppercase_donor_extension()** (2 connections) — `tools/check_hd_image.py`
-- **sub()** (2 connections) — `tools/dsp_lockstep/patch_hatari.py`
-- **patch_hatari.py** (2 connections) — `tools/dsp_lockstep/patch_hatari.py`
-- **.setUp()** (1 connections) — `tools/check_hd_image.py`
-- **copy_driver()** (1 connections) — `tools/check_hd_image.py`
+- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
+- **provisionSaveFloppy()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **writeSaveFloppy()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
+- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
+- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
+- **path** (2 connections)
+- **string** (2 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 46](Community_46.md) (3 shared connections)
-- [Community 318](Community_318.md) (2 shared connections)
+- [Community 673](Community_673.md) (16 shared connections)
+- [Community 20](Community_20.md) (12 shared connections)
+- [Community 590](Community_590.md) (4 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_hd_image.py`
-- `tools/dsp_lockstep/patch_hatari.py`
+- `CHANGELOG.md`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 47 (78%)
+- INFERRED: 13 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

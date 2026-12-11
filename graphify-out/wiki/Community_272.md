@@ -1,50 +1,49 @@
 # Community 272
 
-> 18 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Ne2000.cpp** (34 connections) — `src/io/Ne2000.cpp`
-- **.readReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.writeReg()** (7 connections) — `src/io/Ne2000.hpp`
-- **.page3Write()** (4 connections) — `src/io/Ne2000.hpp`
-- **.cartRead()** (3 connections) — `src/io/Ne2000.hpp`
-- **.loadConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page0Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page1Write()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page2Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **.page3Read()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerUpConfig()** (3 connections) — `src/io/Ne2000.cpp`
-- **.remoteDmaReadByte()** (2 connections) — `src/io/Ne2000.hpp`
-- **.transmit()** (2 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::advanceRemoteDma()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadConfig()** (2 connections) — `src/io/Ne2000.cpp`
-- **Ne2000::loadProm()** (2 connections) — `src/io/Ne2000.cpp`
+- **run_os_judges.py** (28 connections) — `tools/run_os_judges.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- **case_mint()** (9 connections) — `tools/run_os_judges.py`
+- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
+- **headless()** (6 connections) — `tools/run_os_judges.py`
+- **mint_tree()** (6 connections) — `tools/run_os_judges.py`
+- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
+- **launcher()** (5 connections) — `tools/run_os_judges.py`
+- **main()** (5 connections) — `tools/run_os_judges.py`
+- **media()** (5 connections) — `tools/run_os_judges.py`
+- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
+- **make_image()** (4 connections) — `tools/run_os_judges.py`
+- **prg()** (4 connections) — `tools/run_os_judges.py`
+- **rom()** (4 connections) — `tools/run_os_judges.py`
+- **words()** (4 connections) — `tools/run_os_judges.py`
+- **mget()** (3 connections) — `tools/run_os_judges.py`
+- **sha256()** (3 connections) — `tools/run_os_judges.py`
+- **typed()** (2 connections) — `tools/run_os_judges.py`
+- **CompletedProcess** (1 connections)
+- **Mxalloc(16 Kio, ST) ; [Mfree] ; lecture du bloc ; Cconws ; Pterm0.** (1 connections) — `tools/run_os_judges.py`
+- **PRG d'AUTO : Mshrink à 2 Kio, puis Pexec(0, path, args) et Pterm0.** (1 connections) — `tools/run_os_judges.py`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (17 shared connections)
-- [Community 325](Community_325.md) (9 shared connections)
-- [Community 435](Community_435.md) (3 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
-- [Community 550](Community_550.md) (2 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 565](Community_565.md) (15 shared connections)
+- [Community 543](Community_543.md) (3 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 401](Community_401.md) (2 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
+- `tools/run_os_judges.py`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (81%)
-- INFERRED: 12 (19%)
+- EXTRACTED: 75 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,64 +1,36 @@
 # Community 392
 
-> 44 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Dev** (25 connections) — `src/io/Acsi.hpp`
-- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
-- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
-- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
-- **.serializeIdentity()** (6 connections) — `src/io/TtScsi.hpp`
-- **Performance** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **.writeOverlay()** (3 connections) — `src/io/Acsi.hpp`
-- **.acsiImageFingerprint()** (3 connections) — `src/io/Fdc.hpp`
-- **Overlay** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **StateArchive** (2 connections) — `src/io/TtScsi.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/FalconIde.hpp`
-- **.imageFingerprint()** (2 connections) — `src/io/Ncr5380.hpp`
-- **string** (2 connections)
-- **StateArchive** (2 connections)
-- **map** (1 connections)
-- **base** (1 connections) — `src/io/Acsi.hpp`
-- **blockSize** (1 connections) — `src/io/Acsi.hpp`
-- **enabled** (1 connections) — `src/io/Acsi.hpp`
-- **fix** (1 connections) — `src/io/Acsi.hpp`
-- **fp** (1 connections) — `src/io/Acsi.hpp`
-- **hdSize** (1 connections) — `src/io/Acsi.hpp`
-- **lastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
-- **lastError** (1 connections) — `src/io/Acsi.hpp`
-- *... and 19 more nodes in this community*
+- **FirstResetRig** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **testSccFirstErrorReset()** (9 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **.FirstResetRig()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **main()** (2 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
+- **scc** (1 connections) — `tests/scc_first_error_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 103](Community_103.md) (10 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 64](Community_64.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 175](Community_175.md) (3 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tests/scc_first_error_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 59 (71%)
-- INFERRED: 24 (29%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

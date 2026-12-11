@@ -1,25 +1,29 @@
 # Community 694
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **ma_device** (1 connections)
-- **ma_uint32** (1 connections)
+- **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
+- **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 673](Community_673.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
+- `CHANGELOG.md`
+- `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (33%)
+- INFERRED: 4 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,52 +1,55 @@
 # Community 193
 
-> 25 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **cpu_swap_gate.py** (29 connections) — `tools/cpu_swap_gate.py`
-- **main()** (11 connections) — `tools/cpu_swap_gate.py`
-- **Scenario** (7 connections) — `tools/cpu_swap_gate.py`
-- **scenarios()** (7 connections) — `tools/cpu_swap_gate.py`
-- **megaste_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **replay_scenarios()** (6 connections) — `tools/cpu_swap_gate.py`
-- **collection_scenarios()** (5 connections) — `tools/cpu_swap_gate.py`
-- **run()** (5 connections) — `tools/cpu_swap_gate.py`
-- **assemble_at_speed()** (4 connections) — `tools/cpu_swap_gate.py`
-- **etalon_scenarios()** (4 connections) — `tools/cpu_swap_gate.py`
-- **build()** (4 connections) — `tools/cpu_swap_gate.py`
-- **__init__()** (3 connections) — `tools/cpu_swap_gate.py`
-- **compare()** (3 connections) — `tools/cpu_swap_gate.py`
-- **build()** (3 connections) — `tools/cpu_swap_gate.py`
-- **self_blit()** (3 connections) — `tools/cpu_swap_gate.py`
-- **suite_of()** (2 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **diag()** (1 connections) — `tools/cpu_swap_gate.py`
-- **build()** (1 connections) — `tools/cpu_swap_gate.py`
-- **Assemble une sonde pour le Mega STE : `move.b #$40,$FF8E0D` (SCU : MFP…** (1 connections) — `tools/cpu_swap_gate.py`
-- **Le blitter écrit sa RAM de demi-teinte ($FF8A00), le CPU la relit, puis le…** (1 connections) — `tools/cpu_swap_gate.py`
-- **(id, statut, empreintes). Statut : 'ok', ou 'skip: …', ou 'error: …'.** (1 connections) — `tools/cpu_swap_gate.py`
-- **None si accord ; sinon la description de la première divergence.** (1 connections) — `tools/cpu_swap_gate.py`
-- **dataclasses** (1 connections)
-- **typing** (1 connections)
+- **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
+- **threading** (12 connections)
+- **net_localdns.py** (9 connections) — `tools/net_localdns.py`
+- **handle()** (8 connections) — `tools/net_gateway80.py`
+- **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
+- **local_peer()** (5 connections) — `tools/net_gateway80.py`
+- **read_head()** (5 connections) — `tools/net_gateway80.py`
+- **serve()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_address()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_host()** (5 connections) — `tools/net_gateway80.py`
+- **local_peer()** (5 connections) — `tools/net_localdns.py`
+- **ipaddress** (5 connections)
+- **reply()** (4 connections) — `tools/net_localdns.py`
+- **serve()** (4 connections) — `tools/net_localdns.py`
+- **.test_only_loopback_peers_are_served()** (3 connections) — `tools/check_net_helpers.py`
+- **.test_this_machine_is_never_the_upstream()** (3 connections) — `tools/check_net_helpers.py`
+- **main()** (3 connections) — `tools/net_gateway80.py`
+- **main()** (3 connections) — `tools/net_localdns.py`
+- **.test_complete_header_is_returned()** (2 connections) — `tools/check_net_helpers.py`
+- **.test_endless_header_is_dropped()** (2 connections) — `tools/check_net_helpers.py`
+- **.test_host_header()** (2 connections) — `tools/check_net_helpers.py`
+- **pump()** (2 connections) — `tools/net_gateway80.py`
+- **qname()** (2 connections) — `tools/net_localdns.py`
+- **resolver()** (1 connections) — `tools/check_net_helpers.py`
+- **Vrai si l'appelant est sur la boucle locale (le NAT de NeoST en sort).** (1 connections) — `tools/net_gateway80.py`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (11 shared connections)
-- [Community 39](Community_39.md) (4 shared connections)
-- [Community 381](Community_381.md) (3 shared connections)
-- [Community 318](Community_318.md) (3 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
+- [Community 353](Community_353.md) (8 shared connections)
+- [Community 76](Community_76.md) (5 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/cpu_swap_gate.py`
+- `tools/check_net_helpers.py`
+- `tools/net_gateway80.py`
+- `tools/net_localdns.py`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (87%)
-- INFERRED: 9 (13%)
+- EXTRACTED: 69 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,37 +1,38 @@
 # Community 352
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
-- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
-- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
-- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
-- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
-- **0.7.2.md** (2 connections) — `docs/release-notes/0.7.2.md`
-- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
-- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
-- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
+- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
+- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
+- **scc_mie_ius_logic.cpp** (6 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
+- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
 
 ## Relationships
 
-- [Community 232](Community_232.md) (4 shared connections)
-- [Community 369](Community_369.md) (1 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/RELEASES_PASSEES.md`
-- `docs/release-notes/0.6.3.md`
-- `docs/release-notes/0.6.4.md`
-- `docs/release-notes/0.6.5.md`
-- `docs/release-notes/0.7.0.md`
-- `docs/release-notes/0.7.2.md`
+- `tests/scc_mie_ius_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

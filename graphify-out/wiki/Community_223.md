@@ -1,40 +1,45 @@
 # Community 223
 
-> 11 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
-- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
-- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
-- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
-- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
-- **UInt32** (4 connections)
-- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
-- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
-- **Z7_CRC_UPDATE_FUNC** (1 connections)
-- **7zcrcemu** (1 connections)
-- **intrin** (1 connections)
+- **ArchiveDisks.cpp** (22 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
+- **string** (8 connections)
+- **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **extOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **lowerOf()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
+- **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **isMacMetadata()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **readAll()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
+- **vector** (4 connections)
+- **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **path** (3 connections)
+- **uintmax_t** (1 connections)
 
 ## Relationships
 
-- [Community 263](Community_263.md) (3 shared connections)
-- [Community 282](Community_282.md) (2 shared connections)
-- [Community 409](Community_409.md) (2 shared connections)
-- [Community 229](Community_229.md) (1 shared connections)
-- [Community 285](Community_285.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 376](Community_376.md) (5 shared connections)
+- [Community 248](Community_248.md) (4 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
+- [Community 590](Community_590.md) (3 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 166](Community_166.md) (1 shared connections)
+- [Community 150](Community_150.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zCrc.c`
-- `extern/lzma/7zCrc.h`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 49 (83%)
+- INFERRED: 10 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

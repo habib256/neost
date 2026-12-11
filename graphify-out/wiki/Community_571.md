@@ -4,28 +4,28 @@
 
 ## Key Concepts
 
-- **make_blitter_test.py** (8 connections) — `tools/make_blitter_test.py`
-- **dbra()** (3 connections) — `tools/make_blitter_test.py`
-- **w()** (3 connections) — `tools/make_blitter_test.py`
-- **bra_s()** (2 connections) — `tools/make_blitter_test.py`
-- **l()** (2 connections) — `tools/make_blitter_test.py`
-- **label()** (2 connections) — `tools/make_blitter_test.py`
-- **wsum()** (2 connections) — `tools/make_blitter_test.py`
+- **Rig** (9 connections) — `tests/mfp_pulse_logic.cpp`
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **expiredA** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **expiredB** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **mfp** (1 connections) — `tests/mfp_pulse_logic.cpp`
+- **sched** (1 connections) — `tests/mfp_pulse_logic.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 318](Community_318.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blitter_test.py`
+- `tests/mfp_pulse_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

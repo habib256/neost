@@ -1,37 +1,49 @@
 # Community 181
 
-> 13 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Sources de test relevées sur le fer** (10 connections) — `docs/HARDWARE_SOURCES.md`
-- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/HARDWARE_SOURCES.md`
-- **Relevés recueillis dans les fils (2026-12-10)** (3 connections) — `docs/HARDWARE_SOURCES.md`
-- **NeoST exploite déjà neuf sources, dont deux seulement à l'échelon `hardware`** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **Autres tests du blitter, relevés sur le fer** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- **Ce qui manque presque partout : le binaire, la licence ou le fer** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- **Conclusion** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- **HWTST de Paulo Simoes (ljbk)** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- **Le CPU nu plafonne au grade D** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- **NemBench 2.1, le plus riche** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- **Suite** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **Six relevés du fer attendent encore NeoST** (10 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **.dacTable()** (7 connections) — `src/core/YM2149.hpp`
+- **6. Inventaire de synthèse** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Cited Findings** (2 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Prochaines étapes pour NeoST, par priorité** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Tableau de décision des candidats nouveaux** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **rapport.md** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Ce qui manque presque partout : le binaire, la licence ou le fer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Conclusion** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le CPU nu plafonne au grade D** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Les captures OSSC des bordures d'overscan** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **NemBench 2.1, le plus riche** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **NeoST exploite déjà neuf sources, dont deux seulement à l'échelon `hardware`** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **Recherches non abouties** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Relationships
 
-- [Community 543](Community_543.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 692](Community_692.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HARDWARE_SOURCES.md`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `docs/archive/recherche-2026-12-10/rapport.md`
+- `src/core/YM2149.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 22 (79%)
+- INFERRED: 6 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

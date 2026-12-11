@@ -1,57 +1,58 @@
 # Community 196
 
-> 35 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix** (22 connections) — `src/audio/DriveSoundMix.hpp`
-- **FdcSound** (12 connections) — `src/io/Fdc.hpp`
-- **DriveSoundMix.cpp** (12 connections) — `src/audio/DriveSoundMix.cpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **Voice** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **.load()** (6 connections) — `src/audio/DriveSoundMix.hpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **.mix()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (3 connections) — `src/audio/DriveSoundMix.hpp`
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
-- **size_t** (2 connections)
-- **vector** (2 connections)
-- **.reset()** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **vector** (1 connections)
-- **click_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorLevel_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **motorRamp_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **seek_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spin_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- **spinPos_** (1 connections) — `src/audio/DriveSoundMix.hpp`
-- *... and 10 more nodes in this community*
+- **Vidéo (Shifter)** (15 connections) — `docs/IMPLEMENTED.md`
+- **Architecture** (8 connections) — `DEV.md`
+- **4. Ce qui RESTE — l'angle « précision cycle »** (8 connections) — `docs/CYCLE_ACCURACY.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **.runFrame()** (5 connections) — `src/core/Machine.hpp`
+- **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::commitScanline()** (5 connections) — `src/core/VideoCounter.cpp`
+- **.commitScanline()** (4 connections) — `src/core/Shifter.hpp`
+- **.glueSelfTest()** (2 connections) — `src/core/Shifter.hpp`
+- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
+- **P1 — Registres vidéo STE : 2 restes** (2 connections) — `docs/CYCLE_ACCURACY.md`
+- **P3 — Précision « démos extrêmes »** (2 connections) — `docs/CYCLE_ACCURACY.md`
+- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **✅ Beam-sync : CLOS (2026-07-09, complété 2026-08-06) — ex-P1 de tête** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **P2 — Blitter non-hog (`blitter.c:251,395`)** (1 connections) — `docs/CYCLE_ACCURACY.md`
+- **P3 — Horloges & divers** (1 connections) — `docs/CYCLE_ACCURACY.md`
 
 ## Relationships
 
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 58](Community_58.md) (4 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 460](Community_460.md) (2 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 169](Community_169.md) (3 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 460](Community_460.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
+- [Community 197](Community_197.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
-- `src/io/Fdc.hpp`
+- `DEV.md`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (87%)
-- INFERRED: 8 (13%)
+- EXTRACTED: 31 (51%)
+- INFERRED: 30 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,36 @@
 # Community 435
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
-- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
-- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
-- **.Ne2000()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
-- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
-- **.nicReset()** (2 connections) — `src/net/NetBackend.hpp`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **headless_failed()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_console_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **run_serial_case()** (6 connections) — `tools/run_hatari_suite.py`
+- **main()** (4 connections) — `tools/run_hatari_suite.py`
+- **expected_lines()** (3 connections) — `tools/run_hatari_suite.py`
+- **CompletedProcess** (2 connections)
+- **Path** (2 connections)
+- **Le headless a-t-il échoué ? Son code de sortie était ignoré : une capture…** (1 connections) — `tools/run_hatari_suite.py`
+- **serial/ : le programme émet sur son port, l'octet qui sort doit égaler…** (1 connections) — `tools/run_hatari_suite.py`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (7 shared connections)
-- [Community 272](Community_272.md) (3 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
+- [Community 565](Community_565.md) (8 shared connections)
+- [Community 34](Community_34.md) (2 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
-- `src/net/NetBackend.hpp`
+- `tools/run_hatari_suite.py`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,53 @@
 # Community 447
 
-> 10 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
-- **raw()** (3 connections) — `tools/make_selftest_cart.py`
-- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
-- **main()** (3 connections) — `tools/make_selftest_cart.py`
-- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
-- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
-- **br()** (1 connections) — `tools/make_selftest_cart.py`
-- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
-- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **UsbDevice.cpp** (23 connections) — `src/io/UsbDevice.cpp`
+- **.bulk()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.report()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.transfer()** (5 connections) — `src/io/UsbDevice.hpp`
+- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
+- **.descriptor()** (4 connections) — `src/io/UsbDevice.hpp`
+- **.scsi()** (4 connections) — `src/io/UsbDevice.hpp`
+- **UsbDevice::setup()** (4 connections) — `src/io/UsbDevice.cpp`
+- **.control()** (3 connections) — `src/io/UsbDevice.hpp`
+- **le16()** (3 connections) — `src/io/UsbDevice.cpp`
+- **le32()** (3 connections) — `src/io/UsbDevice.cpp`
+- **Result** (3 connections)
+- **.keyEvent()** (2 connections) — `src/io/UsbDevice.hpp`
+- **.mouseEvent()** (2 connections) — `src/io/UsbDevice.hpp`
+- **UsbDevice::reset()** (2 connections) — `src/io/UsbDevice.cpp`
+- **UsbDevice::tick()** (2 connections) — `src/io/UsbDevice.cpp`
+- **be32()** (2 connections) — `src/io/UsbDevice.cpp`
+- **put32()** (2 connections) — `src/io/UsbDevice.cpp`
+- **string** (2 connections)
+- **vector** (2 connections)
+- **Kind** (2 connections)
+- **UsbDevice::~UsbDevice()** (1 connections) — `src/io/UsbDevice.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 318](Community_318.md) (1 shared connections)
+- [Community 22](Community_22.md) (12 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_selftest_cart.py`
+- `src/io/UsbDevice.cpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 52 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

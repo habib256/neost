@@ -1,54 +1,67 @@
 # Community 54
 
-> 23 nodes
+> 102 nodes
 
 ## Key Concepts
 
-- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
-- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
-- **read_smf()** (10 connections) — `tools/midi_compare.py`
-- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
-- **parse()** (10 connections) — `tools/midi_simplify.py`
-- **build()** (9 connections) — `tools/midi_simplify.py`
-- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
-- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
-- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
-- **main()** (5 connections) — `tools/midi_compare.py`
-- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
-- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
-- **to_smf()** (5 connections) — `tools/midi_compare.py`
-- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
-- **mtrk()** (2 connections) — `tools/midi_simplify.py`
-- **encode_tempo()** (2 connections) — `tools/midi_simplify.py`
-- **Compare ce qu'un séquenceur ST a RÉELLEMENT émis (journal `neost-headless…** (1 connections) — `tools/midi_compare.py`
-- **Ramène tout tempo > MAX_BPM dans la plage du séquenceur en doublant les durées.…** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 0, division `ppqn`, statut courant, une seule piste.** (1 connections) — `tools/midi_simplify.py`
-- **SMF format 1, une piste PAR CANAL MIDI (+ une piste de tempo). Pourquoi cette…** (1 connections) — `tools/midi_simplify.py`
-- **Réunit les pistes et garde la durée totale, silences de fin compris.** (1 connections) — `tools/midi_simplify.py`
+- **Registers** (31 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **MoiraExceptions_cpp.h** (29 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **StackFrame** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **M68kException** (23 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **BusError** (16 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.didExecute()** (15 connections) — `src/core/Cpu68k.cpp`
+- **.willExecute()** (14 connections) — `src/core/Cpu68k.cpp`
+- **Moira::execBusError()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::execInterrupt()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::execAddressError()** (11 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **.peekInstr()** (9 connections) — `extern/moira/Moira/Moira.h`
+- **.clearTraceFlags()** (9 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::setSR()** (9 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
+- **.setSupervisorMode()** (8 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execException()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **Moira::execFpuTrap()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **DoubleFault** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.getIrqVector()** (7 connections) — `extern/moira/Moira/Moira.h`
+- **.getSR()** (7 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::processException()** (7 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::jumpToVector()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **write** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **9. CPU / cycles / ordonnanceur (cycInt.c, cycles.c, clocks_timings.c, hatari-glue.c, newcpu.c)** (6 connections) — `docs/HATARI_MAPPING.md`
+- **Moira::rethrow()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [Community 497](Community_497.md) (9 shared connections)
-- [Community 101](Community_101.md) (8 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 318](Community_318.md) (5 shared connections)
-- [Community 568](Community_568.md) (3 shared connections)
-- [Community 692](Community_692.md) (3 shared connections)
-- [Community 39](Community_39.md) (1 shared connections)
+- [Community 2](Community_2.md) (39 shared connections)
+- [Community 16](Community_16.md) (21 shared connections)
+- [Community 4](Community_4.md) (12 shared connections)
+- [Community 125](Community_125.md) (10 shared connections)
+- [Community 370](Community_370.md) (9 shared connections)
+- [Community 112](Community_112.md) (9 shared connections)
+- [Community 284](Community_284.md) (8 shared connections)
+- [Community 134](Community_134.md) (3 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 391](Community_391.md) (2 shared connections)
+- [Community 589](Community_589.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_compare.py`
-- `tools/midi_simplify.py`
+- `docs/HATARI_MAPPING.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraExceptions_cpp.h`
+- `extern/moira/Moira/MoiraExec_cpp.h`
+- `extern/moira/Moira/MoiraRegisters_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 205 (71%)
+- INFERRED: 85 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -5,17 +5,17 @@
 ## Key Concepts
 
 - **** (28 connections) — `src/io/JoystickInput.hpp`
-- **Frontend & outillage** (18 connections) — `docs/IMPLEMENTED.md`
 - **** (14 connections) — `src/io/StJoyBits.hpp`
 - **compose()** (7 connections) — `src/io/JoystickInput.hpp`
-- **resolveAssign()** (5 connections) — `src/io/JoystickInput.hpp`
-- **composeAux()** (4 connections) — `src/io/JoystickInput.hpp`
+- **JoyMap.cpp** (7 connections) — `src/gui/JoyMap.cpp`
 - **debug()** (4 connections) — `src/io/JoystickInput.hpp`
 - **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
-- **readStickRaw()** (4 connections) — `src/io/JoystickInput.hpp`
+- **resolveAssign()** (4 connections) — `src/io/JoystickInput.hpp`
 - **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
-- **readAux()** (3 connections) — `src/io/JoystickInput.hpp`
+- **composeAux()** (3 connections) — `src/io/JoystickInput.hpp`
+- **readStickRaw()** (3 connections) — `src/io/JoystickInput.hpp`
 - **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
+- **readAux()** (2 connections) — `src/io/JoystickInput.hpp`
 - **analogDirections()** (2 connections) — `src/io/StJoyBits.hpp`
 - **GLFWwindow** (2 connections)
 - **AUX_RETURN** (1 connections) — `src/io/JoystickInput.hpp`
@@ -32,30 +32,30 @@
 
 ## Relationships
 
-- [Community 550](Community_550.md) (9 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 43](Community_43.md) (2 shared connections)
-- [Community 373](Community_373.md) (2 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 397](Community_397.md) (8 shared connections)
+- [Community 136](Community_136.md) (4 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 - [Community 294](Community_294.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
+- [Community 628](Community_628.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
+- `src/gui/JoyMap.cpp`
 - `src/io/JoystickInput.hpp`
 - `src/io/StJoyBits.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (68%)
-- INFERRED: 24 (32%)
+- EXTRACTED: 55 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

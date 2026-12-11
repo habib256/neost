@@ -1,36 +1,52 @@
 # Community 542
 
-> 12 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **InterruptRig** (10 connections) — `tests/scc_mie_ius_logic.cpp`
-- **testSccMieIus()** (8 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.control()** (5 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.master()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.receive()** (4 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **.InterruptRig()** (3 connections) — `tests/scc_mie_ius_logic.cpp`
-- **main()** (2 connections) — `tests/scc_mie_ius_logic.cpp`
-- **Scc** (1 connections)
-- **scc** (1 connections) — `tests/scc_mie_ius_logic.cpp`
+- **9. BadMooD 2.01 dans Hangar, NeoST face à Hatari (2026-12-10)** (15 connections) — `docs/PERFORMANCE.md`
+- **Performance du cœur NeoST — profil, optimisations, recette de build** (11 connections) — `docs/PERFORMANCE.md`
+- **3. Les optimisations, et ce qu'elles paient** (6 connections) — `docs/PERFORMANCE.md`
+- **3.5 `busDiag` — un diagnostic éteint qui coûtait à chaque accès bus** (2 connections) — `docs/PERFORMANCE.md`
+- **5. La recette de build : PGO + LTO** (2 connections) — `docs/PERFORMANCE.md`
+- **1. Refaire le profil** (1 connections) — `docs/PERFORMANCE.md`
+- **3.3 `busFaultN` — sortie anticipée pour la RAM ordinaire** (1 connections) — `docs/PERFORMANCE.md`
+- **3.4 Shifter — deux tables au lieu de deux boucles** (1 connections) — `docs/PERFORMANCE.md`
+- **4. Résultat des optimisations de code** (1 connections) — `docs/PERFORMANCE.md`
+- **Attribution de l'écart de cadence de Hangar** (1 connections) — `docs/PERFORMANCE.md`
+- **BadMooD 2.01 sur DFB1 à 50 MHz** (1 connections) — `docs/PERFORMANCE.md`
+- **Cadence produite par le Falcon invité** (1 connections) — `docs/PERFORMANCE.md`
+- **Contre-épreuve sans MMU dans les deux émulateurs (2026-12-10)** (1 connections) — `docs/PERFORMANCE.md`
+- **Correction de la lecture DSP → ST-RAM sur Falcon030 à 16 MHz** (1 connections) — `docs/PERFORMANCE.md`
+- **Correction des écritures vers le DSP du Falcon de série** (1 connections) — `docs/PERFORMANCE.md`
+- **Coût d’une écriture DSP selon la source du mot** (1 connections) — `docs/PERFORMANCE.md`
+- **DSPBench 3.0b sans traduction de pages** (1 connections) — `docs/PERFORMANCE.md`
+- **DSPBench sur le port hôte et accélérateurs 68030** (1 connections) — `docs/PERFORMANCE.md`
+- **Débit sur le Mac** (1 connections) — `docs/PERFORMANCE.md`
+- **Flux séquentiel de mots vers le DSP** (1 connections) — `docs/PERFORMANCE.md`
+- **⚠ Le piège du PGO, qui coûte le gain sans rien dire** (1 connections) — `docs/PERFORMANCE.md`
+- **Port DSP depuis registre selon la largeur du MOVE** (1 connections) — `docs/PERFORMANCE.md`
+- **Warum, intervalles entre deux écritures du 68030** (1 connections) — `docs/PERFORMANCE.md`
+- **Warum, mot par mot du 68030 au DSP** (1 connections) — `docs/PERFORMANCE.md`
+- **Écriture ST-RAM → DSP sur Falcon030 à 16 MHz** (1 connections) — `docs/PERFORMANCE.md`
 
 ## Relationships
 
-- [Community 402](Community_402.md) (4 shared connections)
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
+- [Community 504](Community_504.md) (2 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 169](Community_169.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_mie_ius_logic.cpp`
+- `docs/PERFORMANCE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (83%)
-- INFERRED: 5 (17%)
+- EXTRACTED: 31 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,27 +1,33 @@
 # Community 587
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **GenOptions** (6 connections) — `tools/dsp_lockstep/gen.hpp`
-- **allow_reset** (1 connections) — `tools/dsp_lockstep/gen.hpp`
-- **pct_control_regs** (1 connections) — `tools/dsp_lockstep/gen.hpp`
-- **pct_parallel** (1 connections) — `tools/dsp_lockstep/gen.hpp`
-- **pct_periph** (1 connections) — `tools/dsp_lockstep/gen.hpp`
+- **7zBuf.c** (5 connections) — `extern/lzma/7zBuf.c`
+- **7zBuf.h** (4 connections) — `extern/lzma/7zBuf.h`
+- **Buf_Create()** (3 connections) — `extern/lzma/7zBuf.c`
+- **Buf_Free()** (3 connections) — `extern/lzma/7zBuf.c`
+- **CBuf** (3 connections)
+- **Buf_Init()** (2 connections) — `extern/lzma/7zBuf.c`
+- **typedef()** (2 connections) — `extern/lzma/7zBuf.h`
+- **EXTERN_C_BEGIN** (1 connections)
 
 ## Relationships
 
-- [Community 201](Community_201.md) (1 shared connections)
-- [Community 188](Community_188.md) (1 shared connections)
+- [Community 349](Community_349.md) (2 shared connections)
+- [Community 409](Community_409.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/gen.hpp`
+- `extern/lzma/7zBuf.c`
+- `extern/lzma/7zBuf.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

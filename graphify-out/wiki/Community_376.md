@@ -1,6 +1,6 @@
 # Community 376
 
-> 39 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **extractZip()** (10 connections) — `src/util/Archive.cpp`
 - **gunzip()** (10 connections) — `src/util/Archive.cpp`
 - **listZip()** (9 connections) — `src/util/Archive.cpp`
+- **Débogage headless (l'outil n°1)** (9 connections) — `DEV.md`
 - **MemInStream** (8 connections) — `src/util/Archive.cpp`
 - **string** (8 connections)
 - **fail()** (7 connections) — `src/util/Archive.cpp`
@@ -28,26 +29,26 @@
 - **size_t** (3 connections)
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
 - **size** (2 connections) — `src/util/Archive.cpp`
-- **Reader::Reader()** (1 connections) — `src/util/Archive.cpp`
-- *... and 14 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 228](Community_228.md) (5 shared connections)
-- [Community 550](Community_550.md) (5 shared connections)
+- [Community 223](Community_223.md) (5 shared connections)
+- [Community 538](Community_538.md) (5 shared connections)
 - [Community 166](Community_166.md) (4 shared connections)
-- [Community 140](Community_140.md) (4 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
+- [Community 397](Community_397.md) (3 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
-- [Community 538](Community_538.md) (2 shared connections)
+- [Community 460](Community_460.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
 
 ## Source Files
 
+- `DEV.md`
 - `extern/lzma/7zStream.c`
 - `extern/lzma/7zTypes.h`
 - `src/util/Archive.cpp`
@@ -55,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 103 (90%)
-- INFERRED: 12 (10%)
+- EXTRACTED: 105 (87%)
+- INFERRED: 16 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

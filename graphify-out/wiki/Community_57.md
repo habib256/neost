@@ -1,63 +1,53 @@
 # Community 57
 
-> 47 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
-- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
-- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
-- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
-- **delay()** (4 connections) — `tools/make_blankline_test.py`
-- **relative()** (4 connections) — `tools/make_blankline_test.py`
-- **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_poll_entry_test.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
-- **label()** (3 connections) — `tools/make_blankline_test.py`
-- **w()** (3 connections) — `tools/make_blankline_test.py`
-- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
-- **w()** (3 connections) — `tools/make_freqswitch_test.py`
-- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
-- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
-- **dbra()** (3 connections) — `tools/make_spec512_test.py`
-- **w()** (3 connections) — `tools/make_spec512_test.py`
-- **bcc_s()** (2 connections) — `tools/make_freqswitch_test.py`
-- *... and 22 more nodes in this community*
+- **FloppyDisk** (37 connections) — `src/io/Fdc.hpp`
+- **Fdc::MediaCopy** (12 connections) — `src/io/Fdc.cpp`
+- **StOverrideTrack** (9 connections) — `src/io/Fdc.hpp`
+- **ImgFormat** (4 connections) — `src/io/Fdc.hpp`
+- **TransitionPhase** (4 connections) — `src/io/Fdc.hpp`
+- **ImgType** (3 connections) — `src/io/Fdc.hpp`
+- **Fdc::stOverrideHere()** (3 connections) — `src/io/Fdc.cpp`
+- **vector** (3 connections)
+- **map** (1 connections)
+- **map** (1 connections)
+- **unique_ptr** (1 connections)
+- **density** (1 connections) — `src/io/Fdc.hpp`
+- **gen** (1 connections) — `src/io/Fdc.hpp`
+- **headTrack** (1 connections) — `src/io/Fdc.hpp`
+- **hostImage** (1 connections) — `src/io/Fdc.hpp`
+- **hostWriteBack** (1 connections) — `src/io/Fdc.hpp`
+- **image** (1 connections) — `src/io/Fdc.hpp`
+- **FMT_DIM** (1 connections) — `src/io/Fdc.hpp`
+- **FMT_MSA** (1 connections) — `src/io/Fdc.hpp`
+- **FMT_ST** (1 connections) — `src/io/Fdc.hpp`
+- **IMG_ST** (1 connections) — `src/io/Fdc.hpp`
+- **IMG_STX** (1 connections) — `src/io/Fdc.hpp`
+- **msaSides** (1 connections) — `src/io/Fdc.hpp`
+- **msaSpt** (1 connections) — `src/io/Fdc.hpp`
+- **path** (1 connections) — `src/io/Fdc.hpp`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (45 shared connections)
-- [Community 153](Community_153.md) (11 shared connections)
-- [Community 318](Community_318.md) (6 shared connections)
-- [Community 108](Community_108.md) (4 shared connections)
-- [Community 644](Community_644.md) (4 shared connections)
-- [Community 571](Community_571.md) (3 shared connections)
-- [Community 572](Community_572.md) (3 shared connections)
-- [Community 670](Community_670.md) (2 shared connections)
-- [Community 693](Community_693.md) (1 shared connections)
-- [Community 634](Community_634.md) (1 shared connections)
+- [Community 9](Community_9.md) (10 shared connections)
+- [Community 52](Community_52.md) (3 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_blankline_test.py`
-- `tools/make_freqswitch_test.py`
-- `tools/make_overscan_lr.py`
-- `tools/make_poll_entry_test.py`
-- `tools/make_poll_test.py`
-- `tools/make_spec512_test.py`
-- `tools/run_falcon_dsp.py`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 80 (52%)
-- INFERRED: 74 (48%)
+- EXTRACTED: 67 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

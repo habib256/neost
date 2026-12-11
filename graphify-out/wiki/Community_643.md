@@ -1,29 +1,26 @@
 # Community 643
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **best_shift()** (5 connections) — `tools/compare_sound.py`
-- **correlation()** (3 connections) — `tools/compare_sound.py`
-- **.test_audio_constant_fractional_envelope()** (2 connections) — `tools/check_compare_titles.py`
-- **.test_audio_tied_periodic_shifts()** (2 connections) — `tools/check_compare_titles.py`
-- **Meilleure corrélation de a et b, b décalé d'au plus window_s secondes.** (1 connections) — `tools/compare_sound.py`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **file** (1 connections) — `src/android/AndroidRoms.hpp`
+- **label** (1 connections) — `src/android/AndroidRoms.hpp`
+- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 673](Community_673.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/compare_sound.py`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

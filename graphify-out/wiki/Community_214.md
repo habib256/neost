@@ -1,70 +1,53 @@
 # Community 214
 
-> 50 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
-- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
-- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **.mountedCartPath()** (7 connections) — `src/core/Bus.hpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **GLFWwindow** (7 connections)
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **.setLatencyMs()** (5 connections) — `src/audio/Audio.hpp`
-- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **Mode kiosk — invariants d'implémentation (`gui/AppInit.cpp`, `gui/AppLoop.cpp`, `gui/KioskMenu.cpp`)** (5 connections) — `DEV.md`
-- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
-- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
-- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- **.start()** (3 connections) — `src/audio/Audio.hpp`
-- **hostWindowFocused()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
-- *... and 25 more nodes in this community*
+- **Chantier CLOSURE (Sync) — état de l'enquête** (12 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Cycle 5 (2026-08-12) — LE FIX : datation par parité d'`into` ; la démo VIT** (5 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Cycle Timer B (2026-08-11 soir) — portage posé, activation à débugger** (5 connections) — `docs/CLOSURE_CHANTIER.md`
+- **.onTimerB()** (4 connections) — `src/core/Machine.hpp`
+- **Cycle 6 (2026-08-12) — le hachis cerné : motifs de transitoires hors répertoire** (4 connections) — `docs/CLOSURE_CHANTIER.md`
+- **.lineLenEnv()** (3 connections) — `src/core/Shifter.hpp`
+- **.timerBFrameCycleForLine()** (2 connections) — `src/core/Shifter.hpp`
+- **Cycle 3 (2026-08-11 nuit) — GPIP convergé, le mécanisme de la file élucidé** (2 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Cycle 7 (2026-11-12) — trames isolées du grand logo : le saut STOP perdait la phase du 68000** (2 connections) — `docs/CLOSURE_CHANTIER.md`
+- **PROCHAINE ÉTAPE (précise)** (2 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Chaîne déductive — ce qui est PROUVÉ (2026-08-11)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Cycle 4 (2026-08-12) — LA CHAÎNE CAUSALE COMPLÈTE, au cycle près** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Cycle 6 — addendum : logo d'intro (kSnapLead)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Cycle 6 — confirmations finales (couleurs décalées)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Cycle 6 — RÉSOLUTION : le port manquant du scroll hardware STF (X-DISTING)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Cycle Timer B, suite (débogage) — état précis** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Diags ajoutés au Cycle 5** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Diags AJOUTÉS pendant l'enquête (commités ou à committer)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Découverte complémentaire : le chronomètre = Timer B** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Recettes de reproduction (30 s)** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Recettes oracle du Cycle 5** (1 connections) — `docs/CLOSURE_CHANTIER.md`
+- **Reste ouvert : hachis du logo (effet 2) — dossier de mesures** (1 connections) — `docs/CLOSURE_CHANTIER.md`
 
 ## Relationships
 
-- [Community 136](Community_136.md) (21 shared connections)
-- [Community 216](Community_216.md) (11 shared connections)
-- [Community 550](Community_550.md) (9 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 189](Community_189.md) (5 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 90](Community_90.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 43](Community_43.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `packaging/raspberry/README.md`
-- `src/audio/Audio.hpp`
-- `src/core/Bus.hpp`
+- `docs/CLOSURE_CHANTIER.md`
 - `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/util/DesktopPointer.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (51%)
-- INFERRED: 73 (49%)
+- EXTRACTED: 24 (75%)
+- INFERRED: 8 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

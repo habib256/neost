@@ -1,19 +1,20 @@
 # Community 17
 
-> 111 nodes
+> 130 nodes
 
 ## Key Concepts
 
-- **GemdosHd** (210 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd** (229 connections) — `src/io/GemdosHd.hpp`
+- **.fileName2HardDriveID()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.findDriveNumber()** (5 connections) — `src/io/GemdosHd.hpp`
 - **.reg()** (5 connections) — `src/io/GemdosHd.hpp`
 - **function** (5 connections)
+- **.isDriveEmulated()** (3 connections) — `src/io/GemdosHd.hpp`
 - **GemdosHd::partitionCount()** (3 connections) — `src/io/GemdosHd.cpp`
 - **.setAutoStartFilter()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setClockProvider()** (3 connections) — `src/io/GemdosHd.hpp`
 - **.setFloppyProvider()** (3 connections) — `src/io/GemdosHd.hpp`
-- **Bus** (2 connections) — `src/io/GemdosHd.hpp`
-- **Cpu68k** (2 connections) — `src/io/GemdosHd.hpp`
-- **.installSystemCart()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.currentDrive()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.setDeskResolution()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.areg()** (2 connections) — `src/io/GemdosHd.hpp`
 - **.dreg()** (2 connections) — `src/io/GemdosHd.hpp`
@@ -23,28 +24,27 @@
 - **.captureConsole()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.clampToSandbox()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.clampToSandboxUnchecked()** (1 connections) — `src/io/GemdosHd.hpp`
+- **.clearAllFileHandles()** (1 connections) — `src/io/GemdosHd.hpp`
+- **.clearAllInternalDTAs()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.clearAutoStart()** (1 connections) — `src/io/GemdosHd.hpp`
 - **.createHostFileName()** (1 connections) — `src/io/GemdosHd.hpp`
-- **.findFreeFileHandle()** (1 connections) — `src/io/GemdosHd.hpp`
-- **.firstMappedDrive()** (1 connections) — `src/io/GemdosHd.hpp`
-- **.flushCache()** (1 connections) — `src/io/GemdosHd.hpp`
-- **.forceAccepted()** (1 connections) — `src/io/GemdosHd.hpp`
-- *... and 86 more nodes in this community*
+- **.currentBasepage()** (1 connections) — `src/io/GemdosHd.hpp`
+- *... and 105 more nodes in this community*
 
 ## Relationships
 
-- [Community 111](Community_111.md) (44 shared connections)
-- [Community 428](Community_428.md) (15 shared connections)
-- [Community 419](Community_419.md) (8 shared connections)
+- [Community 185](Community_185.md) (45 shared connections)
+- [Community 319](Community_319.md) (20 shared connections)
+- [Community 332](Community_332.md) (9 shared connections)
 - [Community 160](Community_160.md) (7 shared connections)
-- [Community 537](Community_537.md) (7 shared connections)
-- [Community 230](Community_230.md) (6 shared connections)
-- [Community 550](Community_550.md) (3 shared connections)
-- [Community 401](Community_401.md) (3 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 296](Community_296.md) (2 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
+- [Community 327](Community_327.md) (5 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 487](Community_487.md) (4 shared connections)
+- [Community 673](Community_673.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 281](Community_281.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 214 (94%)
-- INFERRED: 13 (6%)
+- EXTRACTED: 236 (94%)
+- INFERRED: 15 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,60 +1,59 @@
 # Community 52
 
-> 97 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **HeatMapView.hpp** (50 connections) — `src/core/HeatMapView.hpp`
-- **ComposeParams** (21 connections) — `src/core/HeatMapView.hpp`
-- **ComposeScratch** (15 connections) — `src/core/HeatMapView.hpp`
-- **LevelTable** (15 connections) — `src/core/HeatMapView.hpp`
-- **RegionSpan** (10 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (10 connections) — `src/core/HeatMapView.hpp`
-- **NamedRange** (10 connections) — `src/core/HeatMapView.hpp`
-- **vector** (9 connections)
-- **Axis** (8 connections) — `src/core/HeatMapView.hpp`
-- **AxisLabel** (8 connections) — `src/core/HeatMapView.hpp`
-- **ComposeStats** (8 connections) — `src/core/HeatMapView.hpp`
-- **ExportType** (6 connections) — `src/core/HeatMapView.hpp`
-- **ComposeTap** (4 connections) — `src/core/HeatMapView.hpp`
-- **Rgb** (4 connections) — `src/core/HeatMapView.hpp`
-- **CellSpan** (4 connections) — `src/core/HeatMapView.hpp`
-- **WatchSpan** (4 connections) — `src/core/HeatMapView.hpp`
-- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
-- **string** (3 connections)
-- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
-- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
-- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
-- **registerRegion()** (2 connections) — `src/core/HeatMapView.hpp`
-- **Bus** (1 connections) — `src/core/HeatMapView.hpp`
-- **bounds** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooled** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 72 more nodes in this community*
+- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
+- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
+- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
+- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
+- **.parseWrittenTrack()** (8 connections) — `src/io/Fdc.hpp`
+- **.readSectorStx()** (8 connections) — `src/io/Fdc.hpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 141](Community_141.md) (24 shared connections)
-- [Community 82](Community_82.md) (17 shared connections)
-- [Community 550](Community_550.md) (8 shared connections)
-- [Community 81](Community_81.md) (6 shared connections)
-- [Community 222](Community_222.md) (3 shared connections)
-- [Community 60](Community_60.md) (2 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 413](Community_413.md) (2 shared connections)
-- [Community 398](Community_398.md) (2 shared connections)
+- [Community 12](Community_12.md) (71 shared connections)
+- [Community 9](Community_9.md) (51 shared connections)
+- [Community 67](Community_67.md) (5 shared connections)
+- [Community 264](Community_264.md) (4 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 504](Community_504.md) (1 shared connections)
 - [Community 245](Community_245.md) (1 shared connections)
-- [Community 556](Community_556.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 228](Community_228.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 169 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 224 (75%)
+- INFERRED: 73 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

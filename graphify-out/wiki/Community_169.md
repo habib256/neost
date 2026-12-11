@@ -1,51 +1,63 @@
 # Community 169
 
-> 25 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **Rig** (27 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **live** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **psg** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **sched** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Shifter.cpp** (52 connections) — `src/core/Shifter.cpp`
+- **Shifter::glueSelfTest()** (26 connections) — `src/core/VideoGlue.cpp`
+- **.geometry()** (25 connections) — `src/core/Shifter.hpp`
+- **.renderLine()** (15 connections) — `src/core/Shifter.hpp`
+- **Shifter::endVideoLine()** (14 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::renderGlueFrame()** (13 connections) — `src/core/Shifter.cpp`
+- **Shifter::finishFrame()** (12 connections) — `src/core/Shifter.cpp`
+- **.resizeFor()** (11 connections) — `src/core/Shifter.hpp`
+- **Shifter::beginFrame()** (10 connections) — `src/core/Shifter.cpp`
+- **.decodeLineIndices()** (9 connections) — `src/core/Shifter.hpp`
+- **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
+- **.stColorToArgb()** (9 connections) — `src/core/Shifter.hpp`
+- **Shifter::spec512SelfTest()** (9 connections) — `src/core/Shifter.cpp`
+- **.finishFrame()** (8 connections) — `src/core/Shifter.hpp`
+- **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
+- **.bordered()** (8 connections) — `src/core/Shifter.hpp`
+- **.scrollCounterAdvance()** (7 connections) — `src/core/Shifter.hpp`
+- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
+- **.rasterWidth()** (7 connections) — `src/core/Shifter.hpp`
+- **Shifter::renderFrame()** (7 connections) — `src/core/Shifter.cpp`
+- **2. Le profil de départ (boot TOS 1.62, 300 trames)** (7 connections) — `docs/PERFORMANCE.md`
+- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
+- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
+- **.endVideoLine()** (5 connections) — `src/core/Shifter.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 303](Community_303.md) (6 shared connections)
-- [Community 281](Community_281.md) (3 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 5](Community_5.md) (48 shared connections)
+- [Community 41](Community_41.md) (19 shared connections)
+- [Community 62](Community_62.md) (16 shared connections)
+- [Community 197](Community_197.md) (10 shared connections)
+- [Community 51](Community_51.md) (7 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 504](Community_504.md) (5 shared connections)
+- [Community 460](Community_460.md) (5 shared connections)
+- [Community 120](Community_120.md) (4 shared connections)
+- [Community 196](Community_196.md) (3 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/stx_read_address_crc_logic.cpp`
+- `docs/PERFORMANCE.md`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 201 (76%)
+- INFERRED: 62 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

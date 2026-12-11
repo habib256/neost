@@ -1,75 +1,66 @@
 # Community 39
 
-> 179 nodes
+> 117 nodes
 
 ## Key Concepts
 
-- **tempfile** (180 connections)
-- **re** (123 connections)
-- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
-- **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
-- **zipfile** (29 connections)
-- **render_shaders.py** (25 connections) — `tools/render_shaders.py`
-- **main()** (19 connections) — `tools/check_headless_options.py`
-- **rc_of()** (18 connections) — `tools/check_headless_options.py`
-- **check()** (17 connections) — `tools/check_headless_options.py`
-- **import_floppy_dats.py** (16 connections) — `tools/import_floppy_dats.py`
-- **inspect_badmood.py** (15 connections) — `tools/inspect_badmood.py`
-- **slang_to_glsl.py** (15 connections) — `tools/slang_to_glsl.py`
-- **run_nembench.py** (14 connections) — `tools/run_nembench.py`
-- **check_glsl.py** (13 connections) — `tools/check_glsl.py`
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **run_coremark.py** (12 connections) — `tools/run_coremark.py`
-- **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
-- **main()** (11 connections) — `tools/render_shaders.py`
-- **run_dspbench.py** (11 connections) — `tools/run_dspbench.py`
-- **main()** (10 connections) — `tools/check_glsl.py`
-- **main()** (10 connections) — `tools/import_floppy_dats.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **check_slang.py** (10 connections) — `tools/check_slang.py`
-- **run_determinism.py** (10 connections) — `tools/run_determinism.py`
-- *... and 154 more nodes in this community*
+- **libretro_bench.py** (35 connections) — `tools/libretro_bench.py`
+- **time** (23 connections)
+- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
+- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
+- **libretro_game_bench.py** (19 connections) — `tools/libretro_game_bench.py`
+- **Bench** (17 connections) — `tools/libretro_bench.py`
+- **worker()** (17 connections) — `tools/libretro_bench.py`
+- **libretro_frontend.py** (16 connections) — `tools/libretro_frontend.py`
+- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
+- **main()** (13 connections) — `tools/bench_badmood.py`
+- **light_core_class()** (12 connections) — `tools/libretro_bench.py`
+- **.states()** (10 connections) — `tools/libretro_bench.py`
+- **start_race()** (10 connections) — `tools/libretro_game_bench.py`
+- **host_info()** (10 connections) — `tools/run_perfbench.py`
+- **statistics** (9 connections)
+- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
+- **main()** (8 connections) — `tools/libretro_bench.py`
+- **ctypes** (8 connections)
+- **.run()** (7 connections) — `tools/libretro_bench.py`
+- **sandbox()** (7 connections) — `tools/libretro_bench.py`
+- **run()** (7 connections) — `tools/run_perfbench.py`
+- **platform** (7 connections)
+- **SystemInfo** (6 connections) — `tools/libretro_frontend.py`
+- **launcher()** (6 connections) — `tools/bench_badmood.py`
+- **prepare_hatari()** (6 connections) — `tools/bench_badmood.py`
+- *... and 92 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (127 shared connections)
-- [Community 318](Community_318.md) (71 shared connections)
-- [Community 381](Community_381.md) (24 shared connections)
-- [Community 164](Community_164.md) (21 shared connections)
-- [Community 186](Community_186.md) (18 shared connections)
-- [Community 3](Community_3.md) (15 shared connections)
-- [Community 646](Community_646.md) (13 shared connections)
-- [Community 46](Community_46.md) (12 shared connections)
-- [Community 8](Community_8.md) (11 shared connections)
-- [Community 204](Community_204.md) (8 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 26](Community_26.md) (7 shared connections)
+- [Community 565](Community_565.md) (40 shared connections)
+- [Community 353](Community_353.md) (23 shared connections)
+- [Community 34](Community_34.md) (12 shared connections)
+- [Community 543](Community_543.md) (10 shared connections)
+- [Community 48](Community_48.md) (7 shared connections)
+- [Community 146](Community_146.md) (6 shared connections)
+- [Community 81](Community_81.md) (4 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 192](Community_192.md) (2 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 590](Community_590.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/check_disk_assets.py`
-- `tools/check_glsl.py`
-- `tools/check_headless_options.py`
-- `tools/check_slang.py`
-- `tools/classify_selftests.py`
-- `tools/import_floppy_dats.py`
-- `tools/inspect_badmood.py`
-- `tools/render_shaders.py`
-- `tools/run_coremark.py`
-- `tools/run_determinism.py`
-- `tools/run_dspbench.py`
-- `tools/run_falcon_demos.py`
-- `tools/run_fullscreen_tabs.py`
-- `tools/run_hatari_suite.py`
-- `tools/run_nembench.py`
-- `tools/run_sting_boot.py`
-- `tools/slang_to_glsl.py`
+- `docs/HW_VALIDATION.md`
+- `tools/bench_badmood.py`
+- `tools/bench_badmood_dfb1.py`
+- `tools/check_perfbench.py`
+- `tools/libretro_bench.py`
+- `tools/libretro_frontend.py`
+- `tools/libretro_game_bench.py`
+- `tools/run_perfbench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 775 (99%)
-- INFERRED: 8 (1%)
+- EXTRACTED: 323 (95%)
+- INFERRED: 16 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

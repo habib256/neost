@@ -1,67 +1,61 @@
 # Community 85
 
-> 49 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
-- **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
-- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
-- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
-- **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
-- **.finishFrame()** (8 connections) — `src/core/Shifter.hpp`
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
-- **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
-- **Mesures : coût d'un état face à une trame** (7 connections) — `docs/LIBRETRO.md`
-- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
-- **.setMediaPathResolver()** (6 connections) — `src/io/Fdc.hpp`
-- **.motorOn()** (5 connections) — `src/io/Fdc.hpp`
-- **.setForceWriteProtect()** (5 connections) — `src/io/Fdc.hpp`
-- **bootPhase()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **Synchronisation CPU dans Vector Rally et Obsession** (5 connections) — `docs/LIBRETRO.md`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
-- **Cœur libretro** (5 connections) — `TODO.md`
-- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
-- **.floppyCommandActive()** (4 connections) — `src/io/Fdc.hpp`
-- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
-- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
-- *... and 24 more nodes in this community*
+- **P** (18 connections) — `tools/make_stcpu_rom.py`
+- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **run_stcpu_raster.py** (15 connections) — `tools/run_stcpu_raster.py`
+- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
+- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
+- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
+- **main()** (11 connections) — `tools/audit_vbl_witness.py`
+- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
+- **main()** (9 connections) — `tools/run_stcpu_bench.py`
+- **build_stcpu_bench.py** (9 connections) — `tools/build_stcpu_bench.py`
+- **test_stcpu_driver.py** (9 connections) — `tools/test_stcpu_driver.py`
+- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
+- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
+- **build()** (7 connections) — `tools/make_stcpu_raster.py`
+- **one()** (7 connections) — `tools/run_stcpu_raster.py`
+- **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
+- **check_dma_sound()** (6 connections) — `tools/run_stcpu_bench.py`
+- **main()** (6 connections) — `tools/run_stcpu_raster.py`
+- **main()** (6 connections) — `tools/run_vbl_entry_probe.py`
+- **program()** (6 connections) — `tools/run_vbl_entry_probe.py`
+- **build()** (5 connections) — `tools/build_stcpu_bench.py`
+- **build()** (5 connections) — `tools/make_stcpu_rom.py`
+- **build()** (5 connections) — `tools/make_stcpu_snd.py`
+- **execute()** (4 connections) — `tools/audit_vbl_witness.py`
+- **build_variant()** (4 connections) — `tools/audit_vbl_witness.py`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (18 shared connections)
-- [Community 70](Community_70.md) (9 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
-- [Community 723](Community_723.md) (8 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 212](Community_212.md) (5 shared connections)
-- [Community 67](Community_67.md) (5 shared connections)
-- [Community 130](Community_130.md) (5 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 117](Community_117.md) (3 shared connections)
-- [Community 118](Community_118.md) (3 shared connections)
+- [Community 353](Community_353.md) (23 shared connections)
+- [Community 565](Community_565.md) (22 shared connections)
+- [Community 34](Community_34.md) (10 shared connections)
+- [Community 3](Community_3.md) (9 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 543](Community_543.md) (4 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `docs/LIBRETRO.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tools/audit_vbl_witness.py`
+- `tools/build_stcpu_bench.py`
+- `tools/make_stcpu_raster.py`
+- `tools/make_stcpu_rom.py`
+- `tools/make_stcpu_snd.py`
+- `tools/run_stcpu_bench.py`
+- `tools/run_stcpu_raster.py`
+- `tools/run_vbl_entry_probe.py`
+- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 86 (51%)
-- INFERRED: 83 (49%)
+- EXTRACTED: 170 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

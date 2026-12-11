@@ -1,78 +1,67 @@
 # Community 67
 
-> 162 nodes
+> 104 nodes
 
 ## Key Concepts
 
-- **MachineType** (82 connections) — `src/core/MachineType.hpp`
-- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
-- **MachineType.hpp** (49 connections) — `src/core/MachineType.hpp`
-- **machineHas68030()** (46 connections) — `src/core/MachineType.hpp`
-- **drawConfigWindow()** (44 connections) — `src/gui/ConfigWindow.cpp`
-- **MachinePreset** (28 connections) — `src/core/MachinePresets.hpp`
-- **machineIsSte()** (27 connections) — `src/core/MachineType.hpp`
-- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
-- **drawStatusBar()** (20 connections) — `src/gui/AppLoop.cpp`
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
-- **TosInfo** (17 connections) — `src/core/TosChoice.hpp`
-- **machineName()** (17 connections) — `src/core/MachineType.hpp`
-- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
-- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
-- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
-- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
-- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
-- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
-- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
-- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
-- *... and 137 more nodes in this community*
+- **StxImage** (65 connections) — `src/io/StxImage.hpp`
+- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
+- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
+- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
+- **.parse()** (9 connections) — `src/io/StxImage.hpp`
+- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **string** (7 connections)
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **vector** (6 connections)
+- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
+- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- *... and 79 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (56 shared connections)
-- [Community 10](Community_10.md) (44 shared connections)
-- [Community 550](Community_550.md) (32 shared connections)
-- [Community 175](Community_175.md) (25 shared connections)
-- [Community 18](Community_18.md) (23 shared connections)
-- [Community 91](Community_91.md) (22 shared connections)
-- [Community 14](Community_14.md) (19 shared connections)
-- [Community 58](Community_58.md) (15 shared connections)
-- [Community 723](Community_723.md) (14 shared connections)
-- [Community 6](Community_6.md) (14 shared connections)
-- [Community 27](Community_27.md) (13 shared connections)
-- [Community 70](Community_70.md) (12 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 9](Community_9.md) (7 shared connections)
+- [Community 52](Community_52.md) (5 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
+- [Community 152](Community_152.md) (5 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Community 103](Community_103.md) (3 shared connections)
+- [Community 245](Community_245.md) (3 shared connections)
+- [Community 590](Community_590.md) (3 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 150](Community_150.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_MAPPING.md`
-- `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
-- `extern/moira/Moira/Moira.h`
-- `src/android/AndroidRoms.hpp`
-- `src/android/main_android.cpp`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.cpp`
+- `docs/LIBRETRO.md`
 - `src/core/Machine.hpp`
-- `src/core/MachinePresets.cpp`
-- `src/core/MachinePresets.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
-- `src/core/VideoGlue.cpp`
-- `src/core/YM2149.hpp`
+- `src/io/Acsi.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 396 (50%)
-- INFERRED: 395 (50%)
+- EXTRACTED: 183 (70%)
+- INFERRED: 80 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

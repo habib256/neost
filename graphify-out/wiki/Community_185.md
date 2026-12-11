@@ -1,48 +1,61 @@
 # Community 185
 
-> 22 nodes
+> 58 nodes
 
 ## Key Concepts
 
-- **Tt** (15 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.read()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.command()** (6 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.write()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.finish()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.out()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.in()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **path** (3 connections)
-- **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **initializer_list** (1 connections)
-- **unique_ptr** (1 connections)
-- **Machine** (1 connections)
-- **based** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **m** (1 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **GemdosHd.cpp** (111 connections) — `src/io/GemdosHd.cpp`
+- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
+- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
+- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
+- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
+- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
+- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
+- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
+- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
+- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
+- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
+- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [Community 550](Community_550.md) (7 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 175](Community_175.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 17](Community_17.md) (45 shared connections)
+- [Community 319](Community_319.md) (30 shared connections)
+- [Community 332](Community_332.md) (10 shared connections)
+- [Community 230](Community_230.md) (8 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
+- [Community 590](Community_590.md) (6 shared connections)
+- [Community 504](Community_504.md) (3 shared connections)
+- [Community 487](Community_487.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 460](Community_460.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/tt_scsi_overlay_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 183 (79%)
+- INFERRED: 49 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

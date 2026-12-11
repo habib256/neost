@@ -1,61 +1,78 @@
 # Community 102
 
-> 53 nodes
+> 125 nodes
 
 ## Key Concepts
 
-- **neost_libretro.cpp** (232 connections) — `src/libretro/neost_libretro.cpp`
-- **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
-- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_serialize()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **readRuntimeOptions()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **cheatBanks()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **manualReset()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **put32le()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Principe** (4 connections) — `docs/LIBRETRO.md`
-- **.setStePadAnalog()** (3 connections) — `src/core/Bus.hpp`
-- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **insertNextDisk()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **insertPrevDisk()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **readPad()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **resetAtari()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_memory_data()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 28 more nodes in this community*
+- **main()** (247 connections) — `tests/selftest_logic.cpp`
+- **selftest_logic.cpp** (124 connections) — `tests/selftest_logic.cpp`
+- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
+- **checkBool()** (52 connections) — `tests/selftest_logic.cpp`
+- **.run()** (31 connections) — `src/core/Cpu68k.hpp`
+- **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
+- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
+- **.saveState()** (22 connections) — `src/core/Machine.hpp`
+- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
+- **checkInt()** (21 connections) — `tests/selftest_logic.cpp`
+- **testAndroidRoms()** (20 connections) — `tests/selftest_logic.cpp`
+- **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
+- **.setDateTime()** (18 connections) — `src/io/Rtc.hpp`
+- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
+- **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
+- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
+- **testMfpTimerLiveRead()** (15 connections) — `tests/selftest_logic.cpp`
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
+- **testAciaResetHoldsTx()** (12 connections) — `tests/selftest_logic.cpp`
+- **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
+- **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
+- *... and 100 more nodes in this community*
 
 ## Relationships
 
-- [Community 723](Community_723.md) (67 shared connections)
-- [Community 212](Community_212.md) (39 shared connections)
-- [Community 70](Community_70.md) (32 shared connections)
-- [Community 550](Community_550.md) (27 shared connections)
-- [Community 85](Community_85.md) (18 shared connections)
-- [Community 262](Community_262.md) (11 shared connections)
-- [Community 118](Community_118.md) (11 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 245](Community_245.md) (4 shared connections)
-- [Community 99](Community_99.md) (4 shared connections)
-- [Community 496](Community_496.md) (4 shared connections)
-- [Community 123](Community_123.md) (3 shared connections)
+- [Community 467](Community_467.md) (114 shared connections)
+- [Community 230](Community_230.md) (39 shared connections)
+- [Community 245](Community_245.md) (33 shared connections)
+- [Community 460](Community_460.md) (26 shared connections)
+- [Community 182](Community_182.md) (22 shared connections)
+- [Community 397](Community_397.md) (21 shared connections)
+- [Community 327](Community_327.md) (20 shared connections)
+- [Community 10](Community_10.md) (20 shared connections)
+- [Community 27](Community_27.md) (18 shared connections)
+- [Community 621](Community_621.md) (18 shared connections)
+- [Community 590](Community_590.md) (18 shared connections)
+- [Community 292](Community_292.md) (15 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/core/Bus.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/MOIRA_WINUAE_CONVERGENCE.md`
+- `src/audio/MidiInHost.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Rtc.hpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/falcon_nvram_logic.cpp`
+- `tests/ikbd_clock_rate_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
+- `tests/libretro_frontier_logic.cpp`
+- `tests/machine_mfp_tx_logic.cpp`
+- `tests/machine_midi_logic.cpp`
+- `tests/mfp_mode_change_logic.cpp`
+- `tests/mfp_pulse_logic.cpp`
+- `tests/psg_odd_write_logic.cpp`
+- `tests/rtc_bank_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 319 (95%)
-- INFERRED: 17 (5%)
+- EXTRACTED: 438 (44%)
+- INFERRED: 553 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

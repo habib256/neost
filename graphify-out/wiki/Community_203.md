@@ -1,51 +1,61 @@
 # Community 203
 
-> 25 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/stx_written_track_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_written_track_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_written_track_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_written_track_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_written_track_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_written_track_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **live** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **psg** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_written_track_logic.cpp`
-- **sched** (1 connections) — `tests/stx_written_track_logic.cpp`
+- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
+- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
+- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
+- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
+- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
+- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
+- **ILookInStreamPtr** (6 connections)
+- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
+- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
+- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
+- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
+- **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
+- **7z.h** (4 connections) — `extern/lzma/7z.h`
+- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
+- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
+- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
+- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **CSzFolder** (2 connections)
+- **UInt32** (2 connections)
+- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
+- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
+- **CSzCoderInfo** (1 connections)
+- **CSzAr** (1 connections)
+- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
+- **CBcj2Enc_ip_signed** (1 connections) — `extern/lzma/Bcj2.h`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 303](Community_303.md) (6 shared connections)
-- [Community 281](Community_281.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 349](Community_349.md) (18 shared connections)
+- [Community 538](Community_538.md) (10 shared connections)
+- [Community 409](Community_409.md) (7 shared connections)
+- [Community 305](Community_305.md) (4 shared connections)
+- [Community 285](Community_285.md) (3 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_written_track_logic.cpp`
+- `extern/lzma/7z.h`
+- `extern/lzma/7zDec.c`
+- `extern/lzma/7zTypes.h`
+- `extern/lzma/Bcj2.c`
+- `extern/lzma/Bcj2.h`
+- `extern/lzma/Lzma2Dec.h`
+- `extern/lzma/LzmaDec.h`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 85 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

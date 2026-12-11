@@ -1,6 +1,6 @@
 # Community 73
 
-> 38 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,9 @@
 - **wait_busy()** (15 connections) — `tools/make_blitter_programs.py`
 - **P** (10 connections) — `tools/make_blitter_programs.py`
 - **gen()** (8 connections) — `tools/make_blitter_programs.py`
+- **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
+- **flicker()** (7 connections) — `tools/ppm_flicker.py`
+- **PpmCases** (6 connections) — `tools/check_shell_tools.py`
 - **.w()** (6 connections) — `tools/make_blitter_programs.py`
 - **edit_during_pause()** (5 connections) — `tools/make_blitter_programs.py`
 - **gen()** (5 connections) — `tools/make_blitter_programs.py`
@@ -25,29 +28,27 @@
 - **gen()** (5 connections) — `tools/make_blitter_programs.py`
 - **two_blits()** (5 connections) — `tools/make_blitter_programs.py`
 - **write_hop_byte()** (5 connections) — `tools/make_blitter_programs.py`
-- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
-- **gap()** (4 connections) — `tools/make_blitter_programs.py`
-- **start_then()** (4 connections) — `tools/make_blitter_programs.py`
-- **pause_at()** (3 connections) — `tools/make_blitter_programs.py`
-- *... and 13 more nodes in this community*
+- **ppm()** (4 connections) — `tools/check_shell_tools.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 318](Community_318.md) (2 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
+- [Community 353](Community_353.md) (7 shared connections)
+- [Community 543](Community_543.md) (3 shared connections)
+- [Community 690](Community_690.md) (1 shared connections)
 - [Community 3](Community_3.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
 
 ## Source Files
 
+- `tools/check_shell_tools.py`
 - `tools/make_blitter_programs.py`
-- `tools/run_libretro.py`
+- `tools/ppm_flicker.py`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (86%)
-- INFERRED: 15 (14%)
+- EXTRACTED: 119 (89%)
+- INFERRED: 15 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

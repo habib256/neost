@@ -1,12 +1,13 @@
 # Machine
 
-> God node · 341 connections · `src/core/Machine.hpp`
+> God node · 373 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
 ## Connections by Relation
 
 ### contains
+- Machine.hpp `EXTRACTED`
 - Machine.hpp `EXTRACTED`
 - SessionConfig `EXTRACTED`
 - StateBases `EXTRACTED`
@@ -52,10 +53,10 @@
 - .loadState() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
-- .runFrame() `EXTRACTED`
 - .parkedInInstruction() `EXTRACTED`
 - .retargetTimerB() `EXTRACTED`
-- *…and 157 more `method` connection(s) not listed (lowest-degree first to go)*
+- .saveStateWithMedia() `EXTRACTED`
+- *…and 187 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - FalconIde `EXTRACTED`
@@ -73,12 +74,12 @@
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
 - adoptStateMachine() `INFERRED`
+- FalconAudio `EXTRACTED`
 - stepTimes() `INFERRED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
-- string `EXTRACTED`
-- *…and 58 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 59 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

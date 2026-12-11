@@ -1,60 +1,56 @@
 # Community 131
 
-> 69 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **CdImage** (42 connections) — `src/io/CdImage.hpp`
-- **CdImage.cpp** (31 connections) — `src/io/CdImage.cpp`
-- **Track** (21 connections) — `src/io/CdImage.hpp`
-- **.insert()** (16 connections) — `src/io/CdRom.hpp`
-- **.openCue()** (10 connections) — `src/io/CdImage.hpp`
-- **string** (9 connections)
-- **.open()** (8 connections) — `src/io/CdImage.hpp`
-- **File** (6 connections) — `src/io/CdImage.hpp`
-- **Session** (6 connections) — `src/io/CdImage.hpp`
-- **string** (6 connections)
-- **Mode** (5 connections) — `src/io/CdImage.hpp`
-- **.path()** (5 connections) — `src/io/CdImage.hpp`
-- **.sessions()** (5 connections) — `src/io/CdImage.hpp`
-- **.path()** (5 connections) — `src/io/CdRom.hpp`
-- **.close()** (4 connections) — `src/io/CdImage.hpp`
-- **.fail()** (4 connections) — `src/io/CdImage.hpp`
-- **.openIso()** (4 connections) — `src/io/CdImage.hpp`
-- **.swap()** (4 connections) — `src/io/CdImage.hpp`
-- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
-- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
-- **words()** (4 connections) — `src/io/CdImage.cpp`
-- **vector** (4 connections)
-- **.catalog()** (3 connections) — `src/io/CdImage.hpp`
-- **.error()** (3 connections) — `src/io/CdImage.hpp`
-- **.rawStored()** (3 connections) — `src/io/CdImage.hpp`
-- *... and 44 more nodes in this community*
+- **run_etalons.py** (35 connections) — `tools/run_etalons.py`
+- **main()** (15 connections) — `tools/run_etalons.py`
+- **run_one()** (14 connections) — `tools/run_etalons.py`
+- **run_timed()** (10 connections) — `tools/run_etalons.py`
+- **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
+- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
+- **Path** (7 connections)
+- **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
+- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
+- **compare_shots()** (5 connections) — `tools/run_etalons.py`
+- **headless_cmd()** (5 connections) — `tools/run_etalons.py`
+- **missing_disk()** (5 connections) — `tools/run_etalons.py`
+- **oracle_blocker()** (5 connections) — `tools/run_etalons.py`
+- **run_hatari_oracle()** (5 connections) — `tools/run_etalons.py`
+- **verify_refs()** (5 connections) — `tools/run_etalons.py`
+- **oracle_env()** (4 connections) — `tools/run_etalons.py`
+- **_ref_content()** (4 connections) — `tools/run_etalons.py`
+- **resolve_ref()** (4 connections) — `tools/run_etalons.py`
+- **uses_media()** (4 connections) — `tools/run_etalons.py`
+- **ensure_disk()** (3 connections) — `tools/run_etalons.py`
+- **ladder_errors()** (3 connections) — `tools/run_etalons.py`
+- **load_manifest()** (3 connections) — `tools/run_etalons.py`
+- **_png_dims()** (3 connections) — `tools/run_etalons.py`
+- **rom_is_free()** (3 connections) — `tools/run_etalons.py`
+- **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (38 shared connections)
-- [Community 550](Community_550.md) (4 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 548](Community_548.md) (2 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 175](Community_175.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 460](Community_460.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
+- [Community 353](Community_353.md) (11 shared connections)
+- [Community 34](Community_34.md) (5 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
+- [Community 253](Community_253.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.cpp`
-- `src/io/CdImage.hpp`
-- `src/io/CdRom.hpp`
+- `CHANGELOG.md`
+- `tools/check_suite_result.py`
+- `tools/run_etalons.py`
 
 ## Audit Trail
 
-- EXTRACTED: 137 (85%)
-- INFERRED: 25 (15%)
+- EXTRACTED: 105 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

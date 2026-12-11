@@ -4,31 +4,28 @@
 
 ## Key Concepts
 
-- **Bind** (13 connections) — `src/libretro/InputMap.hpp`
-- **defaultBind()** (7 connections) — `src/libretro/InputMap.cpp`
-- **bindOf()** (4 connections) — `src/libretro/InputMap.cpp`
-- **keyBind()** (3 connections) — `src/libretro/InputMap.cpp`
-- **act** (1 connections) — `src/libretro/InputMap.hpp`
-- **arg** (1 connections) — `src/libretro/InputMap.hpp`
+- **.findModel()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.initialize()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.setModel()** (4 connections) — `src/io/EscpPrinter.hpp`
+- **.defaultTabs()** (2 connections) — `src/io/EscpPrinter.hpp`
+- **EscpPrinter::initialize()** (2 connections) — `src/io/EscpPrinter.cpp`
+- **EscpPrinter::powerOn()** (2 connections) — `src/io/EscpPrinter.cpp`
 
 ## Relationships
 
-- [Community 294](Community_294.md) (6 shared connections)
-- [Community 425](Community_425.md) (4 shared connections)
-- [Community 529](Community_529.md) (2 shared connections)
-- [Community 616](Community_616.md) (1 shared connections)
-- [Community 482](Community_482.md) (1 shared connections)
-- [Community 550](Community_550.md) (1 shared connections)
+- [Community 149](Community_149.md) (5 shared connections)
+- [Community 115](Community_115.md) (4 shared connections)
+- [Community 433](Community_433.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/InputMap.cpp`
-- `src/libretro/InputMap.hpp`
+- `src/io/EscpPrinter.cpp`
+- `src/io/EscpPrinter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (64%)
+- INFERRED: 5 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

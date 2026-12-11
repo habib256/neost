@@ -1,6 +1,6 @@
 # Changelog — NeoST
 
-> God node · 494 connections · `CHANGELOG.md`
+> God node · 497 connections · `CHANGELOG.md`
 
 **Community:** [Community 130](Community_130.md)
 
@@ -27,7 +27,7 @@
 - A9 — `main.cpp` passe de 5 100 lignes à 28 (2026-08-30) `EXTRACTED`
 - Profils de réglages nommés (2026-08-10) `EXTRACTED`
 - Performance du cœur : ~2,4× sur la même machine, à sortie octet-identique (2026-08-02) `EXTRACTED`
-- *…and 474 more `contains` connection(s) not listed (lowest-degree first to go)*
+- *…and 477 more `contains` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

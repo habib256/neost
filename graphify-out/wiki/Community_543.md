@@ -1,39 +1,67 @@
 # Community 543
 
-> 8 nodes
+> 91 nodes
 
 ## Key Concepts
 
-- **.dacTable()** (12 connections) — `src/core/YM2149.hpp`
-- **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/HARDWARE_SOURCES.md`
-- **Prochaines étapes pour NeoST, par priorité** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Tableau de décision des candidats nouveaux** (2 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **Le son : loi de volume YM et fréquence DMA** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **Tableau de décision des candidats nouveaux** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **Le hardscroll de 4 px de Paulo Simoes, relevé sur deux STF** (1 connections) — `docs/HARDWARE_SOURCES.md`
-- **Les captures OSSC des bordures d'overscan** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **os** (97 connections)
+- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
+- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
+- **HdImageCases** (14 connections) — `tools/check_hd_image.py`
+- **root_sector()** (12 connections) — `tools/make_hd_image.py`
+- **.generate()** (10 connections) — `tools/check_hd_image.py`
+- **main()** (10 connections) — `tools/run_falcon_ide.py`
+- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
+- **generate()** (9 connections) — `tools/make_hd_image.py`
+- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
+- **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **random** (9 connections)
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **.fake_tools()** (8 connections) — `tools/check_hd_image.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **part_type()** (8 connections) — `tools/make_hd_image.py`
+- **write_image()** (8 connections) — `tools/make_hd_image.py`
+- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **run()** (7 connections) — `tools/make_hd_image.py`
+- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **find_donor()** (6 connections) — `tools/make_hd_image.py`
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 416](Community_416.md) (2 shared connections)
-- [Community 181](Community_181.md) (2 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 607](Community_607.md) (1 shared connections)
-- [Community 592](Community_592.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
-- [Community 647](Community_647.md) (1 shared connections)
+- [Community 565](Community_565.md) (54 shared connections)
+- [Community 353](Community_353.md) (23 shared connections)
+- [Community 3](Community_3.md) (19 shared connections)
+- [Community 204](Community_204.md) (14 shared connections)
+- [Community 34](Community_34.md) (11 shared connections)
+- [Community 39](Community_39.md) (10 shared connections)
+- [Community 79](Community_79.md) (8 shared connections)
+- [Community 61](Community_61.md) (7 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 48](Community_48.md) (5 shared connections)
+- [Community 151](Community_151.md) (4 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
 
 ## Source Files
 
-- `docs/HARDWARE_SOURCES.md`
-- `docs/archive/recherche-2026-12-10/rapport.md`
-- `src/core/YM2149.hpp`
+- `tools/check_hd_image.py`
+- `tools/drive_explore.py`
+- `tools/dsp_lockstep/patch_hatari.py`
+- `tools/make_blitter_programs.py`
+- `tools/make_hd_image.py`
+- `tools/run_falcon_ide.py`
+- `tools/run_falcon_scsi.py`
+- `tools/run_falcon_state.py`
+- `tools/run_tt_scsi.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (42%)
-- INFERRED: 11 (58%)
+- EXTRACTED: 363 (99%)
+- INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

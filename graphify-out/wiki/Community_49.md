@@ -1,55 +1,51 @@
 # Community 49
 
-> 40 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **run_etalons.py** (35 connections) — `tools/run_etalons.py`
-- **main()** (15 connections) — `tools/run_etalons.py`
-- **run_one()** (14 connections) — `tools/run_etalons.py`
-- **run_timed()** (10 connections) — `tools/run_etalons.py`
-- **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
-- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
-- **Path** (7 connections)
-- **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
-- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
-- **compare_shots()** (5 connections) — `tools/run_etalons.py`
-- **headless_cmd()** (5 connections) — `tools/run_etalons.py`
-- **missing_disk()** (5 connections) — `tools/run_etalons.py`
-- **oracle_blocker()** (5 connections) — `tools/run_etalons.py`
-- **run_hatari_oracle()** (5 connections) — `tools/run_etalons.py`
-- **verify_refs()** (5 connections) — `tools/run_etalons.py`
-- **oracle_env()** (4 connections) — `tools/run_etalons.py`
-- **_ref_content()** (4 connections) — `tools/run_etalons.py`
-- **resolve_ref()** (4 connections) — `tools/run_etalons.py`
-- **uses_media()** (4 connections) — `tools/run_etalons.py`
-- **ensure_disk()** (3 connections) — `tools/run_etalons.py`
-- **ladder_errors()** (3 connections) — `tools/run_etalons.py`
-- **load_manifest()** (3 connections) — `tools/run_etalons.py`
-- **_png_dims()** (3 connections) — `tools/run_etalons.py`
-- **rom_is_free()** (3 connections) — `tools/run_etalons.py`
-- **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
-- *... and 15 more nodes in this community*
+- **Rig** (26 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.advance()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.next()** (3 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **live** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_force_interrupt_logic.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (9 shared connections)
-- [Community 318](Community_318.md) (7 shared connections)
-- [Community 381](Community_381.md) (6 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 264](Community_264.md) (5 shared connections)
+- [Community 467](Community_467.md) (5 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 621](Community_621.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/check_suite_result.py`
-- `tools/run_etalons.py`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 35 (76%)
+- INFERRED: 11 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---
