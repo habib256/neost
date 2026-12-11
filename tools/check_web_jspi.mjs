@@ -1202,6 +1202,7 @@ async function main() {
         document.getElementById('machineBadge').textContent,
         document.getElementById('ttRamSel').hidden,
         document.getElementById('ttRamSel').value]`);
+      check(await cdp.ev("!document.getElementById('btnReset')"), 'model selector starts the machine without a Reset button');
       let logs = cdp.logs.join('\n');
       console.log(`[web-jspi] profiles: ?profile=falcon040 -> ${st[0]}  [${st[3]}]`);
       console.log(`[web-jspi] profiles: list ${st[1]}`);
@@ -1242,6 +1243,17 @@ async function main() {
             'picking 520 ST reloads with its parameters only');
       check(logs.includes('machine: st | RAM: 512k'), '520 ST built: ST, 512 KB');
       check(/520 ST/.test(badge), 'badge names the 520 ST');
+      await cdp.ev(`(() => { const s = document.getElementById('machineSel');
+        s.value = 'ste'; s.dispatchEvent(new Event('change')); return 1; })()`);
+      let steUrl = '';
+      for (let i = 0; i < 300 && !steUrl; i++) {
+        await sleep(100);
+        try {
+          steUrl = await cdp.ev("typeof ready !== 'undefined' && ready && machineParam === 'ste' ? location.search : ''");
+        } catch {}
+      }
+      check(steUrl && !new URLSearchParams(steUrl).has('profile'),
+            'changing from the 520 ST preset to STE clears the old ROM profile');
     }
     if (want('drives')) {
       // Disque dur, CD-ROM et TT-RAM du TT et du Falcon (bloc « Hard disk and CD-ROM »,
@@ -1606,7 +1618,7 @@ async function main() {
     if (want('exception')) {
       // Une exception pendant la livraison d'une trame garée remonte jusqu'à la page.
       // Attendu : la page le dit et reste vivante (rAF, boutons), la machine s'arrête,
-      // et le bouton Reset la relance sur-le-champ — parked_ a été remis (garde RAII
+      // et un redémarrage à froid la relance sur-le-champ — parked_ a été remis (garde RAII
       // d'EmuFiber::yield), le reset n'est donc pas différé à jamais.
       await loadPage(cdp, base, '?machine=ste', { throwAt: 30 });
       const idle0 = await cdp.ev('__jt.ticks.length');   // témoin, cf. blit()
@@ -1628,7 +1640,7 @@ async function main() {
       check(ticks1 - ticks0 > 10, 'exception: the page stays alive (rAF keeps turning)');
       check(n0 === 30, 'exception: the machine stops (nothing runs on a cut instruction)');
       cdp.logs.length = 0;
-      await cdp.ev("document.getElementById('btnReset').click()");
+      await cdp.ev("callReset()");
       const s = await waitBlit(cdp, n0, { startMs: 20000 });
       const st2 = await cdp.ev("document.getElementById('status').textContent");
       console.log(`[web-jspi] after Reset: status "${st2}", ${fmt(s)}`);

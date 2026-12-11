@@ -268,7 +268,6 @@
         <select id="profileSel" title="Atari model as sold: machine, RAM, fast RAM, processor and monitor (reloads the page)">
         <option value="">Model…</option>
         </select>
-        <button id="btnReset" title="Cold reset: wipes ST-RAM, so TOS boots from scratch (power-cycle)">Reset</button>
       </div>
       <div class="row">
         <select id="diskSel" title="Floppy image"></select>
@@ -672,7 +671,7 @@
       // instruction. Reset, ROM ou moniteur la relancent : la page reste utilisable.
       onFrameFailed: function (what) {
         if (statusEl) {
-          statusEl.textContent = 'Emulation stopped (' + what + ') — press Reset to restart.';
+          statusEl.textContent = 'Emulation stopped (' + what + ') — reload the page to restart.';
           statusEl.className = '';
         }
       },
@@ -1153,10 +1152,7 @@
       } catch (e) { console.warn('FS.readdir ' + dir + ':', e); }
     }
 
-    // Le bouton RESET de la page est un COLD reset (power-cycle) : c'est ce que son
-    // libellé a toujours annoncé, mais il appelait neost_reset (à chaud, RAM
-    // conservée) — le TOS sautait alors le boot complet. « Hard Reset » du GUI
-    // bureau et « Redémarrer » du menu Android font bien un boot à froid.
+    // Redémarrage à froid lors d’un boot sur disquette.
     function callReset()    { if (ready) Module.ccall('neost_hard_reset'); }
     function callMono(m)    { if (ready) Module.ccall('neost_set_mono', null, ['number'], [m]); }
     // neost_mount_disk(path, reset) : reset = 1 → montage + boot à froid, 0 →
@@ -1190,6 +1186,7 @@
         if (!confirmReload('machine')) { sel.value = machineParam; focusScreen(); return; }
         var p = new URLSearchParams(location.search);
         p.delete('demo');                 // un choix à la main quitte la config de la démo
+        p.delete('profile');              // le choix de ROM doit suivre la nouvelle machine
         p.set('machine', sel.value);
         // Passage vers ou depuis un 68030 : la RAM courante n'a plus de sens (1 Mo
         // d'un ST sur un Falcon, 14 Mo d'un Falcon sur un ST) → la taille usuelle.
@@ -1260,11 +1257,6 @@
         location.search = p.toString();
       });
     })();
-
-    document.getElementById('btnReset').addEventListener('click', function () {
-      callReset();
-      focusScreen();
-    });
 
     // Plein écran sur le bezel. Quand l'API est indisponible (Safari sur iPhone),
     // le repli CSS immersif applique le même cadrage et couvre la fenêtre.
