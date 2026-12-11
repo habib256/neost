@@ -1083,7 +1083,7 @@ async function main() {
       // Secondes avant la capture : le premier écran parlant de chaque démo (relevé au headless).
       // Démos Falcon (champ hd, 2026-12-10) : archive téléchargée, C: monté par un démarrage
       // à froid, bureau d'EmuTOS 512 Ko puis programme (autostart) : bien plus long.
-      const wait = { doom: 3, suretrip: 35, sono: 60, lockup: 90, beams: 60, electric: 60 };
+      const wait = { doom: 3, suretrip: 35, sono: 60, lockup: 90, electric: 60 };
       for (const d of demos) {
         const mon = d.monitor ? `&monitor=${d.monitor}` : '';
         await loadPage(cdp, base, `?machine=${d.machine}&mem=${d.mem}${mon}&demo=${d.id}`, {});
