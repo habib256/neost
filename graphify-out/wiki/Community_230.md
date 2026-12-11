@@ -1,6 +1,6 @@
 # Community 230
 
-> 95 nodes
+> 107 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,9 @@
 - **.handleOpcode()** (15 connections) — `src/io/GemdosHd.hpp`
 - **.trap()** (14 connections) — `tests/gemdos_snapshot_logic.cpp`
 - **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.MegaSteRig()** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
 - **.Rig()** (9 connections) — `tests/gemdos_snapshot_logic.cpp`
 - **.trap()** (9 connections) — `tests/gemdos_dta_reuse_logic.cpp`
 - **.trap()** (9 connections) — `tests/gemdos_drive_mapping_logic.cpp`
@@ -26,32 +29,32 @@
 - **.list()** (8 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **.Rig()** (7 connections) — `tests/gemdos_dta_reuse_logic.cpp`
 - **.string()** (7 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.Rig()** (7 connections) — `tests/gemdos_names_logic.cpp`
-- **.Rig()** (7 connections) — `tests/gemdos_content_logic.cpp`
-- **.first()** (7 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- *... and 70 more nodes in this community*
+- *... and 82 more nodes in this community*
 
 ## Relationships
 
-- [Community 102](Community_102.md) (44 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 41](Community_41.md) (11 shared connections)
-- [Community 487](Community_487.md) (9 shared connections)
-- [Community 430](Community_430.md) (8 shared connections)
+- [Community 41](Community_41.md) (50 shared connections)
+- [Community 27](Community_27.md) (15 shared connections)
+- [Community 71](Community_71.md) (8 shared connections)
 - [Community 380](Community_380.md) (8 shared connections)
+- [Community 430](Community_430.md) (7 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 102](Community_102.md) (6 shared connections)
 - [Community 17](Community_17.md) (6 shared connections)
-- [Community 71](Community_71.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
-- [Community 327](Community_327.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
+- [Community 487](Community_487.md) (6 shared connections)
+- [Community 467](Community_467.md) (5 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
 - `src/core/Cpu68k.hpp`
+- `src/core/MachineType.hpp`
 - `src/io/GemdosHd.hpp`
 - `tests/blitter_reset_retention_logic.cpp`
+- `tests/blitter_rmw_logic.cpp`
 - `tests/fdc_timing_logic.cpp`
 - `tests/gemdos_content_logic.cpp`
 - `tests/gemdos_directory_entries_logic.cpp`
@@ -63,8 +66,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 151 (40%)
-- INFERRED: 222 (60%)
+- EXTRACTED: 164 (41%)
+- INFERRED: 240 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

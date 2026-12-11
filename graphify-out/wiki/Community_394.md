@@ -1,35 +1,51 @@
 # Community 394
 
-> 12 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
-- **main()** (7 connections) — `tools/drive_memdiff.py`
-- **Server** (6 connections) — `tools/drive_memdiff.py`
-- **runs()** (3 connections) — `tools/drive_memdiff.py`
-- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
-- **.dump()** (3 connections) — `tools/drive_memdiff.py`
-- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
-- **read_word()** (2 connections) — `tools/drive_memdiff.py`
-- **.close()** (2 connections) — `tools/drive_memdiff.py`
-- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
-- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
-- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
+- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setRs232LineSink()** (5 connections) — `src/core/Machine.hpp`
+- **.setPortALineSink()** (4 connections) — `src/core/YM2149.hpp`
+- **Mfp** (3 connections)
+- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
+- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (2 connections) — `src/net/HayesModem.cpp`
+- **function** (2 connections)
+- **unique_ptr** (2 connections)
+- **lines_** (1 connections) — `src/net/HayesModem.cpp`
 
 ## Relationships
 
-- [Community 353](Community_353.md) (5 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
+- [Community 154](Community_154.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 412](Community_412.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 400](Community_400.md) (2 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 413](Community_413.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_memdiff.py`
+- `src/core/Machine.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (56%)
+- INFERRED: 20 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

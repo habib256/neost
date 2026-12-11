@@ -1,43 +1,40 @@
 # Community 377
 
-> 16 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.EchoClockRig()** (6 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **Options** (19 connections) — `src/core/HeatMapView.hpp`
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
+- **fill** (1 connections) — `src/core/HeatMapView.hpp`
+- **glow** (1 connections) — `src/core/HeatMapView.hpp`
+- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
+- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
+- **regions** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
+- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
+- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
+- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
+- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
+- **trail** (1 connections) — `src/core/HeatMapView.hpp`
+- **video** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 726](Community_726.md) (2 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/scc_echo_tx_clock_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (75%)
-- INFERRED: 8 (25%)
+- EXTRACTED: 19 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

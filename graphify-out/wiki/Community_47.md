@@ -1,54 +1,60 @@
 # Community 47
 
-> 32 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **BareMoira** (28 connections) — `tools/moira_bare_bench.cpp`
-- **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
-- **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
-- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
-- **vector** (1 connections)
-- **AUTO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **SPURIOUS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UNINITIALIZED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **USER** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **done** (1 connections) — `tools/moira_bare_bench.cpp`
-- **level** (1 connections) — `tools/moira_bare_bench.cpp`
-- **t** (1 connections) — `tools/moira_bare_bench.cpp`
-- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
-- *... and 7 more nodes in this community*
+- **loadContent()** (96 connections) — `src/libretro/neost_libretro.cpp`
+- **string** (50 connections)
+- **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
+- **notify()** (26 connections) — `src/libretro/neost_libretro.cpp`
+- **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
+- **unpackArchive()** (21 connections) — `src/libretro/neost_libretro.cpp`
+- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
+- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **logf()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **mountInstalledDisks()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **vector** (12 connections)
+- **lower()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (14 shared connections)
-- [Community 284](Community_284.md) (5 shared connections)
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 158](Community_158.md) (95 shared connections)
+- [Community 718](Community_718.md) (24 shared connections)
+- [Community 327](Community_327.md) (17 shared connections)
+- [Community 8](Community_8.md) (16 shared connections)
+- [Community 123](Community_123.md) (16 shared connections)
+- [Community 10](Community_10.md) (12 shared connections)
+- [Community 389](Community_389.md) (7 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 38](Community_38.md) (6 shared connections)
+- [Community 12](Community_12.md) (5 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 94](Community_94.md) (5 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
-- `tools/moira_bare_bench.cpp`
+- `src/io/Fdc.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 398 (81%)
+- INFERRED: 92 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

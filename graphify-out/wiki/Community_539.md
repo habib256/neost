@@ -1,29 +1,31 @@
 # Community 539
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Snap** (8 connections) — `src/core/Rewind.hpp`
-- **shared_ptr** (1 connections)
-- **vector** (1 connections)
-- **MediaCopy** (1 connections)
-- **MediaCopy** (1 connections)
-- **disk** (1 connections) — `src/core/Rewind.hpp`
-- **state** (1 connections) — `src/core/Rewind.hpp`
-- **stxWrites** (1 connections) — `src/core/Rewind.hpp`
+- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
+- **.operator[]()** (2 connections) — `src/core/HeatMapView.hpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **base2** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **data** (1 connections) — `src/core/HeatMapView.hpp`
+- **dataBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **half** (1 connections) — `src/core/HeatMapView.hpp`
+- **window** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Rewind.hpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

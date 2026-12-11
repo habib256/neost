@@ -1,51 +1,61 @@
 # Community 158
 
-> 25 nodes
+> 71 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_selection_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_selection_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_selection_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_selection_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **live** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_selection_logic.cpp`
+- **neost_libretro.cpp** (232 connections) — `src/libretro/neost_libretro.cpp`
+- **applyLiveOptions()** (21 connections) — `src/libretro/neost_libretro.cpp`
+- **mountDisk()** (19 connections) — `src/libretro/neost_libretro.cpp`
+- **emptyTrayIndex()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **setupDriveB()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **insertCompanionDisk()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **diskControlDrive()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskReplace()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **trayIndex()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **diskLabel()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **mediaMenuAction()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **restoreTray()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskSetEject()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **trayOpen()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **.driveEnabled()** (9 connections) — `src/io/Fdc.hpp`
+- **.inserted()** (9 connections) — `src/io/Fdc.hpp`
+- **diskControlAvailable()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **skipDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **diskFits()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **mediaMenu()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **readRuntimeOptions()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyBadges()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV diskSetIndex()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 264](Community_264.md) (5 shared connections)
-- [Community 467](Community_467.md) (5 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 621](Community_621.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 47](Community_47.md) (95 shared connections)
+- [Community 718](Community_718.md) (30 shared connections)
+- [Community 8](Community_8.md) (14 shared connections)
+- [Community 38](Community_38.md) (14 shared connections)
+- [Community 673](Community_673.md) (13 shared connections)
+- [Community 86](Community_86.md) (13 shared connections)
+- [Community 397](Community_397.md) (13 shared connections)
+- [Community 123](Community_123.md) (12 shared connections)
+- [Community 32](Community_32.md) (9 shared connections)
+- [Community 12](Community_12.md) (8 shared connections)
+- [Community 9](Community_9.md) (7 shared connections)
+- [Community 245](Community_245.md) (7 shared connections)
 
 ## Source Files
 
-- `tests/fdc_selection_logic.cpp`
+- `CHANGELOG.md`
+- `src/io/Fdc.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 408 (90%)
+- INFERRED: 46 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

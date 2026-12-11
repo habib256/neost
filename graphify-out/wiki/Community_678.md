@@ -1,26 +1,31 @@
 # Community 678
 
-> 2 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (2 connections) — `CHANGELOG.md`
+- **DebugWindows.hpp** (10 connections) — `src/gui/DebugWindows.hpp`
+- **DebugWindows.hpp** (8 connections) — `src/gui/DebugWindows.hpp`
+- **App** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
+- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
 
 ## Relationships
 
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/headless/Observe.hpp`
+- `src/gui/DebugWindows.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

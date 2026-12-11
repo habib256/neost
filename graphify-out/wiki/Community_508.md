@@ -1,36 +1,26 @@
 # Community 508
 
-> 13 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **undocumented()** (9 connections) — `tools/check_release.py`
-- **check_release.py** (7 connections) — `tools/check_release.py`
-- **HoleCases** (6 connections) — `tools/check_release_cases.py`
-- **main()** (4 connections) — `tools/check_release.py`
-- **check_release_cases.py** (4 connections) — `tools/check_release_cases.py`
-- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
-- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
-- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
-- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
-- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
-- **parts()** (2 connections) — `tools/check_release.py`
-- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
-- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
+- **2. TOS et ROM** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **2.1 Firmware des cartes** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **2.2 EmuTOS @ `05285e510226c5ca4258376b8aed120cd02278a4` (2026-11-27), grade [C] (source de ROM)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **2.3 FreeMiNT @ `428c9f2f` (2026-12-03), grade [C]** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **2.4 Licences des paquets Motorola, grade [B] (notice d'origine reproduite)** (1 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 
 ## Relationships
 
-- [Community 565](Community_565.md) (3 shared connections)
-- [Community 353](Community_353.md) (3 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_release.py`
-- `tools/check_release_cases.py`
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

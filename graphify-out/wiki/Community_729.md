@@ -1,21 +1,23 @@
 # Community 729
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
-- **drive()** (2 connections) — `tools/run_libretro.py`
-- **swap_in_a()** (2 connections) — `tools/run_libretro.py`
-- **La disquette sœur va dans B lors de l'insertion en A et se restaure avec l'état.** (1 connections) — `tools/run_libretro.py`
+- **Link** (6 connections) — `tests/dsp56001_logic.cpp`
+- **.dspSsiPlayRequest()** (1 connections) — `tests/dsp56001_logic.cpp`
+- **.dspSsiRecordFrame()** (1 connections) — `tests/dsp56001_logic.cpp`
+- **frames** (1 connections) — `tests/dsp56001_logic.cpp`
+- **play** (1 connections) — `tests/dsp56001_logic.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 163](Community_163.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 

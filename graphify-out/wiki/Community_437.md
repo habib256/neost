@@ -1,36 +1,39 @@
 # Community 437
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **fdc_written_marks_logic.cpp** (15 connections) — `tests/fdc_written_marks_logic.cpp`
-- **testFdcWrittenMarks()** (6 connections) — `tests/fdc_written_marks_logic.cpp`
-- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **crc16()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **field()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **main()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
-- **vector** (2 connections)
-- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **7zCrc.c** (12 connections) — `extern/lzma/7zCrc.c`
+- **Z7_FASTCALL()** (6 connections) — `extern/lzma/7zCrc.c`
+- **7zCrc.h** (5 connections) — `extern/lzma/7zCrc.h`
+- **CrcCalc()** (4 connections) — `extern/lzma/7zCrc.c`
+- **CrcUpdate()** (4 connections) — `extern/lzma/7zCrc.c`
+- **UInt32** (4 connections)
+- **Z7_CRC_UPDATE_T1_FUNC_NAME()** (3 connections) — `extern/lzma/7zCrc.c`
+- **z7_GetFunc_CrcUpdate()** (2 connections) — `extern/lzma/7zCrc.c`
+- **Z7_CRC_UPDATE_FUNC** (1 connections)
+- **7zcrcemu** (1 connections)
+- **intrin** (1 connections)
 
 ## Relationships
 
-- [Community 245](Community_245.md) (6 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 159](Community_159.md) (1 shared connections)
+- [Community 263](Community_263.md) (3 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 409](Community_409.md) (2 shared connections)
+- [Community 398](Community_398.md) (1 shared connections)
+- [Community 285](Community_285.md) (1 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `extern/lzma/7zCrc.c`
+- `extern/lzma/7zCrc.h`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
+- EXTRACTED: 26 (96%)
 - INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 

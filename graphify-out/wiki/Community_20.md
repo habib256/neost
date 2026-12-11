@@ -1,64 +1,67 @@
 # Community 20
 
-> 53 nodes
+> 87 nodes
 
 ## Key Concepts
 
-- **time** (23 connections)
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
-- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
-- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
-- **libretro_corpus.py** (15 connections) — `tools/libretro_corpus.py`
-- **main()** (13 connections) — `tools/bench_badmood.py`
-- **default_module()** (10 connections) — `tools/run_libretro.py`
-- **host_info()** (10 connections) — `tools/run_perfbench.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
-- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- **main()** (7 connections) — `tools/libretro_corpus.py`
-- **worker()** (7 connections) — `tools/libretro_sync_campaign.py`
-- **run()** (7 connections) — `tools/run_perfbench.py`
-- **multiprocessing** (7 connections)
-- **platform** (7 connections)
-- **launcher()** (6 connections) — `tools/bench_badmood.py`
-- **prepare_hatari()** (6 connections) — `tools/bench_badmood.py`
-- **budget()** (6 connections) — `tools/run_perfbench.py`
-- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
-- **measure_load()** (6 connections) — `tools/run_perfbench.py`
-- **apply()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **h()** (5 connections) — `tools/libretro_sync_campaign.py`
-- **run_runahead()** (5 connections) — `tools/libretro_sync_campaign.py`
-- *... and 28 more nodes in this community*
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_usatan_test.py** (18 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (17 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
+- **main()** (9 connections) — `tools/run_nat_sting.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **build()** (7 connections) — `tools/make_netusbee_test.py`
+- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **build_prg()** (6 connections) — `tools/make_sting_test.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 353](Community_353.md) (55 shared connections)
-- [Community 49](Community_49.md) (12 shared connections)
-- [Community 39](Community_39.md) (8 shared connections)
-- [Community 48](Community_48.md) (7 shared connections)
-- [Community 565](Community_565.md) (7 shared connections)
-- [Community 543](Community_543.md) (7 shared connections)
-- [Community 146](Community_146.md) (6 shared connections)
-- [Community 80](Community_80.md) (3 shared connections)
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 192](Community_192.md) (2 shared connections)
-- [Community 352](Community_352.md) (2 shared connections)
+- [Community 576](Community_576.md) (29 shared connections)
+- [Community 3](Community_3.md) (23 shared connections)
+- [Community 49](Community_49.md) (6 shared connections)
+- [Community 204](Community_204.md) (5 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 415](Community_415.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/bench_badmood.py`
-- `tools/bench_badmood_dfb1.py`
-- `tools/libretro_corpus.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/run_libretro.py`
-- `tools/run_perfbench.py`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_netusbee_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_sting_test.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
+- `tools/run_nat_sting.py`
 
 ## Audit Trail
 
-- EXTRACTED: 216 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 245 (95%)
+- INFERRED: 12 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

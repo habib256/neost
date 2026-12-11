@@ -1,33 +1,30 @@
 # Community 552
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **run()** (10 connections) — `tests/blitter_share_gap_logic.cpp`
-- **Slice** (5 connections) — `tests/blitter_share_gap_logic.cpp`
-- **testBlitterShareGap()** (3 connections) — `tests/blitter_share_gap_logic.cpp`
-- **vector** (1 connections)
-- **accesses** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **last** (1 connections) — `tests/blitter_share_gap_logic.cpp`
-- **start** (1 connections) — `tests/blitter_share_gap_logic.cpp`
+- **FloppyActivity** (10 connections) — `src/io/Fdc.hpp`
+- **Idle** (1 connections) — `src/io/Fdc.hpp`
+- **Motor** (1 connections) — `src/io/Fdc.hpp`
+- **Read** (1 connections) — `src/io/Fdc.hpp`
+- **Write** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (3 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 158](Community_158.md) (1 shared connections)
+- [Community 718](Community_718.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/blitter_share_gap_logic.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (67%)
-- INFERRED: 5 (33%)
+- EXTRACTED: 7 (78%)
+- INFERRED: 2 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,50 +1,66 @@
 # Community 293
 
-> 24 nodes
+> 73 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
-- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
-- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
-- **Blitter** (2 connections)
-- **Bus** (2 connections)
-- **Cpu68k** (2 connections)
-- **Scheduler** (2 connections)
-- **Mfp** (1 connections)
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **Moira — copie vendorisée (fork NeoST)** (42 connections) — `extern/moira/NEOST_VENDOR.md`
+- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
+- **WriteBacks** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.coreChecksum()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **size_t** (4 connections)
+- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
+- **Questions du 68000** (4 connections) — `TODO.md`
+- **.checkForIrq()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **vector** (3 connections)
+- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **MC68030 : numéro du transfert d'opérande pour l'hôte (2026-12-05)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 16](Community_16.md) (8 shared connections)
+- [Community 464](Community_464.md) (7 shared connections)
+- [Community 284](Community_284.md) (6 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 125](Community_125.md) (5 shared connections)
+- [Community 97](Community_97.md) (3 shared connections)
+- [Community 217](Community_217.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `CHANGELOG.md`
+- `TODO.md`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 110 (76%)
+- INFERRED: 34 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

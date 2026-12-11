@@ -38,9 +38,9 @@
 - [Community 548](Community_548.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 589](Community_589.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 718](Community_718.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 

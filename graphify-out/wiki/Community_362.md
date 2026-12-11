@@ -1,53 +1,49 @@
 # Community 362
 
-> 18 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Parser** (16 connections) — `src/audio/MidiMessageParser.hpp`
-- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
-- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
-- **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (4 connections) — `CHANGELOG.md`
-- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **GmSynth::close()** (3 connections) — `src/audio/GmSynth.cpp`
-- **dataBytesFor()** (3 connections) — `src/audio/MidiMessageParser.hpp`
-- **.reset()** (2 connections) — `src/audio/MidiMessageParser.hpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
-- **data_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **got_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **inSysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **kMaxSysex** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **needed_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **status_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysex_** (1 connections) — `src/audio/MidiMessageParser.hpp`
-- **sysexTooLong_** (1 connections) — `src/audio/MidiMessageParser.hpp`
+- **Png.cpp** (21 connections) — `src/util/Png.cpp`
+- **BitWriter** (9 connections) — `src/util/Png.cpp`
+- **encode()** (8 connections) — `src/util/Png.cpp`
+- **deflateFixed()** (7 connections) — `src/util/Png.cpp`
+- **vector** (7 connections)
+- **chunk()** (6 connections) — `src/util/Png.cpp`
+- **deflate()** (6 connections) — `src/util/Png.cpp`
+- **size_t** (5 connections)
+- **deflateStored()** (4 connections) — `src/util/Png.cpp`
+- **literal()** (4 connections) — `src/util/Png.cpp`
+- **match()** (4 connections) — `src/util/Png.cpp`
+- **put32()** (4 connections) — `src/util/Png.cpp`
+- **adler32()** (3 connections) — `src/util/Png.cpp`
+- **.bits()** (2 connections) — `src/util/Png.cpp`
+- **.huff()** (2 connections) — `src/util/Png.cpp`
+- **hash3()** (2 connections) — `src/util/Png.cpp`
+- **paeth()** (2 connections) — `src/util/Png.cpp`
+- **write()** (2 connections) — `src/util/Png.cpp`
+- **.flush()** (1 connections) — `src/util/Png.cpp`
+- **hasPngExtension()** (1 connections) — `src/util/Png.cpp`
+- **acc** (1 connections) — `src/util/Png.cpp`
+- **n** (1 connections) — `src/util/Png.cpp`
 
 ## Relationships
 
-- [Community 118](Community_118.md) (3 shared connections)
-- [Community 397](Community_397.md) (3 shared connections)
-- [Community 220](Community_220.md) (3 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 398](Community_398.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 397](Community_397.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/GmSynth.cpp`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiMessageParser.hpp`
+- `src/util/Png.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (72%)
-- INFERRED: 10 (28%)
+- EXTRACTED: 54 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

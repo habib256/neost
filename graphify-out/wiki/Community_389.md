@@ -1,61 +1,75 @@
 # Community 389
 
-> 62 nodes
+> 82 nodes
 
 ## Key Concepts
 
-- **runSeed()** (31 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **.core()** (11 connections) — `src/io/Dsp56001.hpp`
-- **Dsp56001::Core::ssiIntRun()** (8 connections) — `src/io/Dsp56001.cpp`
-- **dsp_lockstep_neost.cpp** (8 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **Mem** (7 connections) — `tools/dsp_lockstep/snap.hpp`
-- **Diff** (7 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Options** (7 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **neostRead()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostReadMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostWrite()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **neostWriteMem()** (5 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **Dsp56001** (5 connections)
-- **compare()** (4 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **compareMem()** (4 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **neostBootRomPending()** (4 connections) — `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- **.dsp_core_ssi_Receive_SC0()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_Receive_SC1()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_Receive_SC2()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **.dsp_core_ssi_Receive_SCK()** (3 connections) — `src/io/Dsp56001Core.hpp`
-- **alu_defined()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hatariRead()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hatariReadMem()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hatariWrite()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **main()** (3 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- *... and 37 more nodes in this community*
+- **consumeMediaRequests()** (53 connections) — `src/gui/AppLoop.cpp`
+- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
+- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
+- **string** (18 connections)
+- **machineName()** (17 connections) — `src/core/MachineType.hpp`
+- **resolveData()** (16 connections) — `src/gui/App.cpp`
+- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
+- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
+- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
+- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
+- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- **.unmount()** (9 connections) — `src/io/FalconIde.hpp`
+- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
+- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
+- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
+- **romLoadable()** (9 connections) — `src/gui/App.cpp`
+- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
+- **.changeScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 177](Community_177.md) (14 shared connections)
-- [Community 163](Community_163.md) (13 shared connections)
-- [Community 31](Community_31.md) (7 shared connections)
-- [Community 77](Community_77.md) (4 shared connections)
-- [Community 422](Community_422.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 10](Community_10.md) (37 shared connections)
+- [Community 136](Community_136.md) (36 shared connections)
+- [Community 327](Community_327.md) (21 shared connections)
+- [Community 397](Community_397.md) (20 shared connections)
+- [Community 94](Community_94.md) (20 shared connections)
+- [Community 42](Community_42.md) (18 shared connections)
+- [Community 64](Community_64.md) (15 shared connections)
+- [Community 548](Community_548.md) (13 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
+- [Community 1](Community_1.md) (9 shared connections)
+- [Community 12](Community_12.md) (8 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.cpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Dsp56001Core.hpp`
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/dsp_lockstep_neost.cpp`
-- `tools/dsp_lockstep/snap.hpp`
+- `CHANGELOG.md`
+- `src/android/main_android.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/io/Acsi.hpp`
+- `src/io/CdRom.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (76%)
-- INFERRED: 30 (24%)
+- EXTRACTED: 190 (41%)
+- INFERRED: 273 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

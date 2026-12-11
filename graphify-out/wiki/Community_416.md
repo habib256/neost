@@ -1,37 +1,42 @@
 # Community 416
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **.selectMouseMode()** (6 connections) — `src/io/Ikbd.hpp`
-- **.syncMouseMode()** (4 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **.stopJoystickSampling()** (3 connections) — `src/io/Ikbd.hpp`
-- **.port0ToJoystick()** (3 connections) — `src/io/Ikbd.hpp`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **testStKeysCountries()** (6 connections) — `tests/selftest_logic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **setCountryFromTos()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 111](Community_111.md) (5 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 102](Community_102.md) (3 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.hpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (77%)
-- INFERRED: 5 (23%)
+- EXTRACTED: 22 (79%)
+- INFERRED: 6 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

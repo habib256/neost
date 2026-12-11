@@ -1,53 +1,52 @@
 # Community 186
 
-> 29 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
-- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
-- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
-- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
-- **string** (3 connections)
-- **vector** (3 connections)
-- **vector** (3 connections)
-- **string** (2 connections)
-- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
-- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
-- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
-- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
-- **src** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- *... and 4 more nodes in this community*
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.startLine()** (9 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **.lineIsFrame()** (6 connections) — `src/core/Videl.hpp`
+- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
+- **VIDEL** (5 connections) — `docs/FALCON_BRINGUP.md`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 220](Community_220.md) (8 shared connections)
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
+- [Community 183](Community_183.md) (12 shared connections)
+- [Community 162](Community_162.md) (8 shared connections)
+- [Community 270](Community_270.md) (3 shared connections)
+- [Community 155](Community_155.md) (3 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 464](Community_464.md) (1 shared connections)
+- [Community 640](Community_640.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiZones.hpp`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 38 (69%)
+- INFERRED: 17 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

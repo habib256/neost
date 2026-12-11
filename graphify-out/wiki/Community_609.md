@@ -1,28 +1,28 @@
 # Community 609
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ColorWrite** (6 connections) — `src/core/Shifter.hpp`
-- **colour** (1 connections) — `src/core/Shifter.hpp`
-- **frameCycle** (1 connections) — `src/core/Shifter.hpp`
-- **index** (1 connections) — `src/core/Shifter.hpp`
-- **pc** (1 connections) — `src/core/Shifter.hpp`
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **delay()** (3 connections) — `tools/make_rtl_screen.py`
+- **w()** (3 connections) — `tools/make_rtl_screen.py`
+- **trick()** (2 connections) — `tools/make_rtl_screen.py`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `tools/make_rtl_screen.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 7 (88%)
+- INFERRED: 1 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

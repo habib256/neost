@@ -4,18 +4,19 @@
 
 ## Key Concepts
 
-- **case_ctr_floppy()** (5 connections) — `tools/run_libretro.py`
-- **pack()** (1 connections) — `tools/run_libretro.py`
-- **record()** (1 connections) — `tools/run_libretro.py`
-- **La disquette CT Raw passe par le chargement, Disc Control et les états.** (1 connections) — `tools/run_libretro.py`
+- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
+- **Les écarts restants, inscrits en référence** (1 connections) — `docs/GLUE_SWEEP.md`
+- **Résultat (2026-11-04)** (1 connections) — `docs/GLUE_SWEEP.md`
+- **Sur un écran entier à 60 Hz** (1 connections) — `docs/GLUE_SWEEP.md`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 396](Community_396.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `docs/GLUE_SWEEP.md`
 
 ## Audit Trail
 

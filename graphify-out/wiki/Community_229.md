@@ -1,48 +1,55 @@
 # Community 229
 
-> 22 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Png.cpp** (21 connections) — `src/util/Png.cpp`
-- **BitWriter** (9 connections) — `src/util/Png.cpp`
-- **encode()** (8 connections) — `src/util/Png.cpp`
-- **deflateFixed()** (7 connections) — `src/util/Png.cpp`
-- **vector** (7 connections)
-- **chunk()** (6 connections) — `src/util/Png.cpp`
-- **deflate()** (6 connections) — `src/util/Png.cpp`
-- **size_t** (5 connections)
-- **deflateStored()** (4 connections) — `src/util/Png.cpp`
-- **literal()** (4 connections) — `src/util/Png.cpp`
-- **match()** (4 connections) — `src/util/Png.cpp`
-- **put32()** (4 connections) — `src/util/Png.cpp`
-- **adler32()** (3 connections) — `src/util/Png.cpp`
-- **.bits()** (2 connections) — `src/util/Png.cpp`
-- **.huff()** (2 connections) — `src/util/Png.cpp`
-- **hash3()** (2 connections) — `src/util/Png.cpp`
-- **paeth()** (2 connections) — `src/util/Png.cpp`
-- **write()** (2 connections) — `src/util/Png.cpp`
-- **.flush()** (1 connections) — `src/util/Png.cpp`
-- **hasPngExtension()** (1 connections) — `src/util/Png.cpp`
-- **acc** (1 connections) — `src/util/Png.cpp`
-- **n** (1 connections) — `src/util/Png.cpp`
+- **.initDrives()** (12 connections) — `src/io/GemdosHd.hpp`
+- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (9 connections) — `CHANGELOG.md`
+- **GemdosHd::reset()** (7 connections) — `src/io/GemdosHd.cpp`
+- **GemdosHd::unmount()** (7 connections) — `src/io/GemdosHd.cpp`
+- **makeAbsoluteName()** (6 connections) — `src/io/GemdosHd.cpp`
+- **physicalCanon()** (6 connections) — `src/io/GemdosHd.cpp`
+- **.clearAllFileHandles()** (5 connections) — `src/io/GemdosHd.hpp`
+- **GemdosHd::GemdosHd()** (5 connections) — `src/io/GemdosHd.cpp`
+- **.clear()** (4 connections) — `src/io/GemdosContent.hpp`
+- **cleanFileName()** (4 connections) — `src/io/GemdosHd.cpp`
+- **A39 — le disque dur GEMDOS passe son premier audit, et reçoit son premier test (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **Retours 0.5.2 : HD GEMDOS sous Windows, disquette livrée (2026-08-16)** (4 connections) — `CHANGELOG.md`
+- **.clearAllInternalDTAs()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.clearInfOverride()** (3 connections) — `src/io/GemdosHd.hpp`
+- **.initCurPaths()** (3 connections) — `src/io/GemdosHd.hpp`
+- **setD0()** (3 connections) — `src/io/GemdosHd.cpp`
+- **.driveMask()** (2 connections) — `src/io/GemdosHd.hpp`
+- **Cpu68k** (2 connections)
+- **Bus** (1 connections)
 
 ## Relationships
 
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 487](Community_487.md) (14 shared connections)
+- [Community 17](Community_17.md) (8 shared connections)
+- [Community 230](Community_230.md) (3 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
+- [Community 136](Community_136.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 255](Community_255.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Png.cpp`
+- `CHANGELOG.md`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 40 (62%)
+- INFERRED: 24 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

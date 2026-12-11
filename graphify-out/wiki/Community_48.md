@@ -1,10 +1,10 @@
 # Community 48
 
-> 102 nodes
+> 112 nodes
 
 ## Key Concepts
 
-- **hashlib** (62 connections)
+- **hashlib** (64 connections)
 - **run_timing_oracle.py** (33 connections) — `tools/run_timing_oracle.py`
 - **trace_diff.py** (18 connections) — `tools/trace_diff.py`
 - **run_megaste_blitter_checks.py** (17 connections) — `tools/run_megaste_blitter_checks.py`
@@ -12,6 +12,7 @@
 - **run_megaste_bus_oracle.py** (16 connections) — `tools/run_megaste_bus_oracle.py`
 - **parse()** (12 connections) — `tools/trace_diff.py`
 - **analyze_megaste_blitter_gap.py** (12 connections) — `tools/analyze_megaste_blitter_gap.py`
+- **MegaSteTransferChecks** (11 connections) — `tools/test_timing_oracle.py`
 - **TraceRegisters** (11 connections) — `tools/test_timing_oracle.py`
 - **read_transfer_trace()** (11 connections) — `tools/run_timing_oracle.py`
 - **Insn** (10 connections) — `tools/trace_diff.py`
@@ -28,23 +29,22 @@
 - **main()** (7 connections) — `tools/run_megaste_bus_oracle.py`
 - **main()** (7 connections) — `tools/run_timing_oracle.py`
 - **sha()** (7 connections) — `tools/run_timing_oracle.py`
-- **make_timing_probe.py** (7 connections) — `tools/make_timing_probe.py`
-- *... and 77 more nodes in this community*
+- *... and 87 more nodes in this community*
 
 ## Relationships
 
-- [Community 353](Community_353.md) (66 shared connections)
+- [Community 576](Community_576.md) (43 shared connections)
 - [Community 204](Community_204.md) (21 shared connections)
-- [Community 565](Community_565.md) (11 shared connections)
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 49](Community_49.md) (7 shared connections)
+- [Community 101](Community_101.md) (20 shared connections)
+- [Community 565](Community_565.md) (13 shared connections)
+- [Community 415](Community_415.md) (12 shared connections)
+- [Community 49](Community_49.md) (10 shared connections)
 - [Community 3](Community_3.md) (6 shared connections)
-- [Community 543](Community_543.md) (5 shared connections)
+- [Community 401](Community_401.md) (6 shared connections)
 - [Community 85](Community_85.md) (4 shared connections)
-- [Community 101](Community_101.md) (4 shared connections)
-- [Community 164](Community_164.md) (4 shared connections)
 - [Community 170](Community_170.md) (3 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
 
 ## Source Files
 
@@ -60,7 +60,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 337 (99%)
+- EXTRACTED: 355 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

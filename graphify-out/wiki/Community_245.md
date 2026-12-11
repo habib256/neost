@@ -1,78 +1,78 @@
 # Community 245
 
-> 195 nodes
+> 154 nodes
 
 ## Key Concepts
 
 - **cstdio** (289 connections)
 - **vector** (271 connections)
 - **cstring** (103 connections)
-- **Mfp.hpp** (96 connections) — `src/io/Mfp.hpp`
-- **Pacing.hpp** (75 connections) — `src/core/Pacing.hpp`
-- **Scheduler.hpp** (67 connections) — `src/core/Scheduler.hpp`
-- **StateArchive.hpp** (66 connections) — `src/core/StateArchive.hpp`
-- **Fdc.hpp** (47 connections) — `src/io/Fdc.hpp`
+- **Machine.hpp** (97 connections) — `src/core/Machine.hpp`
+- **filesystem** (86 connections)
+- **memory** (64 connections)
+- **fstream** (52 connections)
 - **Scc.hpp** (47 connections) — `src/io/Scc.hpp`
-- **YM2149.hpp** (41 connections) — `src/core/YM2149.hpp`
 - **Cpu68k.hpp** (35 connections) — `src/core/Cpu68k.hpp`
-- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
+- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
 - **utility** (30 connections)
-- **Ikbd.hpp** (28 connections) — `src/io/Ikbd.hpp`
-- **Isp1160.cpp** (24 connections) — `src/io/Isp1160.cpp`
+- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
+- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
 - **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
-- **DmaSound.hpp** (18 connections) — `src/core/DmaSound.hpp`
-- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
-- **fdc_timing_logic.cpp** (17 connections) — `tests/fdc_timing_logic.cpp`
+- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
 - **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
 - **MidiAcia.hpp** (17 connections) — `src/io/MidiAcia.hpp`
-- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **initializer_list** (16 connections)
-- **acsi_write_destination_logic.cpp** (15 connections) — `tests/acsi_write_destination_logic.cpp`
-- **stx_data_crc_write_logic.cpp** (15 connections) — `tests/stx_data_crc_write_logic.cpp`
-- *... and 170 more nodes in this community*
+- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
+- **fuzz_devices.cpp** (14 connections) — `tests/fuzz_devices.cpp`
+- **falcon_scsi_logic.cpp** (13 connections) — `tests/falcon_scsi_logic.cpp`
+- **Rewind.hpp** (13 connections) — `src/core/Rewind.hpp`
+- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
+- **unistd** (13 connections)
+- **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
+- *... and 129 more nodes in this community*
 
 ## Relationships
 
-- [Community 557](Community_557.md) (157 shared connections)
-- [Community 467](Community_467.md) (133 shared connections)
-- [Community 397](Community_397.md) (133 shared connections)
-- [Community 32](Community_32.md) (124 shared connections)
-- [Community 102](Community_102.md) (47 shared connections)
-- [Community 167](Community_167.md) (30 shared connections)
-- [Community 71](Community_71.md) (23 shared connections)
-- [Community 452](Community_452.md) (23 shared connections)
-- [Community 177](Community_177.md) (19 shared connections)
-- [Community 18](Community_18.md) (16 shared connections)
-- [Community 45](Community_45.md) (13 shared connections)
-- [Community 352](Community_352.md) (13 shared connections)
+- [Community 397](Community_397.md) (170 shared connections)
+- [Community 475](Community_475.md) (160 shared connections)
+- [Community 32](Community_32.md) (154 shared connections)
+- [Community 18](Community_18.md) (78 shared connections)
+- [Community 466](Community_466.md) (49 shared connections)
+- [Community 408](Community_408.md) (33 shared connections)
+- [Community 102](Community_102.md) (29 shared connections)
+- [Community 76](Community_76.md) (16 shared connections)
+- [Community 65](Community_65.md) (14 shared connections)
+- [Community 103](Community_103.md) (13 shared connections)
+- [Community 41](Community_41.md) (11 shared connections)
+- [Community 174](Community_174.md) (10 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/AudioMix.cpp`
-- `src/core/Blitter.cpp`
-- `src/core/Blitter.hpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Pacing.hpp`
-- `src/core/Scheduler.hpp`
-- `src/core/StateArchive.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Isp1160.cpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Mfp.hpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatSession.hpp`
+- `src/core/Machine.hpp`
+- `src/core/Rewind.hpp`
+- `src/gui/HeatMapWindowState.hpp`
+- `src/io/Dsp56001Disasm.cpp`
 - `src/io/MidiAcia.hpp`
-- `src/io/Ne2000.hpp`
 - `src/io/Scc.hpp`
-- `src/io/UsbDevice.hpp`
-- `src/util/Log.cpp`
+- `src/util/ImageKey.hpp`
+- `tests/acia_odd_byte_logic.cpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/acsi_partitions_logic.cpp`
+- `tests/blitter_reset_instruction_logic.cpp`
+- `tests/blitter_share_gap_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/cpu_glue_logic.cpp`
+- `tests/desktop_mouse_logic.cpp`
+- `tests/dmasound_mmio_state_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1792 (99%)
-- INFERRED: 14 (1%)
+- EXTRACTED: 1562 (99%)
+- INFERRED: 8 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,62 +1,57 @@
 # Community 165
 
-> 33 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
-- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
-- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
-- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
-- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
-- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
-- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
-- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
-- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
-- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
-- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **Source** (6 connections)
-- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
-- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
-- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
-- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
-- **Crossbar::dspSlots()** (5 connections) — `src/core/Crossbar.cpp`
-- **.dspXmitConnected()** (4 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::codecReset()** (3 connections) — `src/core/Crossbar.cpp`
-- *... and 8 more nodes in this community*
+- **run_spec512_truth.py** (18 connections) — `tools/run_spec512_truth.py`
+- **run_selftests.py** (16 connections) — `tools/run_selftests.py`
+- **main()** (14 connections) — `tools/run_spec512_truth.py`
+- **report_cases()** (11 connections) — `tools/suite_result.py`
+- **run_one()** (7 connections) — `tools/run_selftests.py`
+- **Fat** (6 connections) — `tools/run_spec512_truth.py`
+- **finish_results()** (6 connections) — `tools/run_spec512_truth.py`
+- **ensure_rom_asset()** (5 connections) — `tools/run_selftests.py`
+- **main()** (5 connections) — `tools/run_selftests.py`
+- **run_timed()** (5 connections) — `tools/run_selftests.py`
+- **.walk()** (5 connections) — `tools/run_spec512_truth.py`
+- **is_untracked()** (4 connections) — `tools/run_selftests.py`
+- **screen_area()** (4 connections) — `tools/run_spec512_truth.py`
+- **rom_is_free()** (3 connections) — `tools/run_selftests.py`
+- **decode_spc()** (3 connections) — `tools/run_spec512_truth.py`
+- **decode_spu()** (3 connections) — `tools/run_spec512_truth.py`
+- **.read()** (3 connections) — `tools/run_spec512_truth.py`
+- **read_ppm()** (3 connections) — `tools/run_spec512_truth.py`
+- **render()** (3 connections) — `tools/run_spec512_truth.py`
+- **load_manifest()** (2 connections) — `tools/run_selftests.py`
+- **parse_verdicts()** (2 connections) — `tools/run_selftests.py`
+- **Path** (2 connections)
+- **.__init__()** (1 connections) — `tools/run_spec512_truth.py`
+- **Vrai si git ne versionne PAS `path` (étalon gitignoré). Sans git (archive…** (1 connections) — `tools/run_selftests.py`
+- **EmuTOS (`roms/etos*.img`) est livré avec le dépôt : son absence est une casse.…** (1 connections) — `tools/run_selftests.py`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 189](Community_189.md) (30 shared connections)
-- [Community 133](Community_133.md) (29 shared connections)
-- [Community 163](Community_163.md) (9 shared connections)
-- [Community 179](Community_179.md) (2 shared connections)
-- [Community 350](Community_350.md) (2 shared connections)
-- [Community 630](Community_630.md) (1 shared connections)
-- [Community 298](Community_298.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 635](Community_635.md) (1 shared connections)
-- [Community 580](Community_580.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 576](Community_576.md) (17 shared connections)
+- [Community 415](Community_415.md) (6 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 143](Community_143.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `tools/run_selftests.py`
+- `tools/run_spec512_truth.py`
+- `tools/suite_result.py`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (52%)
-- INFERRED: 69 (48%)
+- EXTRACTED: 83 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,68 +1,60 @@
 # Community 255
 
-> 45 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
 - **Scu** (17 connections) — `src/io/Scu.hpp`
 - **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
 - **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
 - **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **Cœur & boot** (7 connections) — `docs/IMPLEMENTED.md`
 - **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **Le CPU (Moira, cycle-exact)** (5 connections) — `DEV.md`
-- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
 - **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.disassemble()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **.runFrame()** (4 connections) — `src/core/Machine.hpp`
 - **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
-- **Bus, bus error & cartouches de diagnostic** (4 connections) — `docs/IMPLEMENTED.md`
-- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
-- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
-- **.endTimeslice()** (3 connections) — `src/core/Cpu68k.hpp`
-- **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
-- **.supervisor()** (2 connections) — `src/core/Cpu68k.hpp`
-- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/io/Scu.hpp`
-- *... and 20 more nodes in this community*
+- **tag** (1 connections) — `src/core/Bus.hpp`
+- **valid** (1 connections) — `src/core/Bus.hpp`
+- **value** (1 connections) — `src/core/Bus.hpp`
+- **gpr1** (1 connections) — `src/io/Scu.hpp`
+- **gpr2** (1 connections) — `src/io/Scu.hpp`
+- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
+- **sysIntState** (1 connections) — `src/io/Scu.hpp`
+- **vmeInterrupter** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntMask** (1 connections) — `src/io/Scu.hpp`
+- **vmeIntState** (1 connections) — `src/io/Scu.hpp`
+- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
+- **Bisect** (1 connections) — `DEV.md`
+- **Builds spécialisés** (1 connections) — `DEV.md`
+- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
+- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
 
 ## Relationships
 
 - [Community 14](Community_14.md) (5 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 41](Community_41.md) (5 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 275](Community_275.md) (3 shared connections)
-- [Community 143](Community_143.md) (3 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 721](Community_721.md) (2 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 123](Community_123.md) (2 shared connections)
+- [Community 461](Community_461.md) (2 shared connections)
+- [Community 143](Community_143.md) (2 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 229](Community_229.md) (1 shared connections)
+- [Community 562](Community_562.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 258](Community_258.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `DEV.md`
-- `docs/IMPLEMENTED.md`
-- `extern/moira/Moira/Moira.h`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
 - `src/io/GemdosHd.hpp`
 - `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (56%)
-- INFERRED: 54 (44%)
+- EXTRACTED: 36 (64%)
+- INFERRED: 20 (36%)
 - AMBIGUOUS: 0 (0%)
 
 ---

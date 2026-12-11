@@ -1,68 +1,53 @@
 # Community 87
 
-> 50 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **run()** (26 connections) — `src/headless/Server.cpp`
-- **.width()** (15 connections) — `src/core/Shifter.hpp`
-- **.height()** (13 connections) — `src/core/Shifter.hpp`
-- **.pixels()** (12 connections) — `src/core/Shifter.hpp`
-- **frameRect()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **Rect** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **Slot** (8 connections) — `src/headless/Server.cpp`
-- **beginDraw()** (8 connections) — `src/gui/AppLoop.cpp`
-- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.setJoystick()** (7 connections) — `src/io/Ikbd.hpp`
-- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
-- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
-- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
-- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
-- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
-- **displayScale()** (5 connections) — `src/core/Framing.cpp`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **string** (5 connections)
-- *... and 25 more nodes in this community*
+- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
+- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
+- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
+- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
+- **string** (3 connections)
+- **vector** (3 connections)
+- **vector** (3 connections)
+- **string** (2 connections)
+- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
+- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
+- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
+- **src** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 673](Community_673.md) (20 shared connections)
-- [Community 352](Community_352.md) (12 shared connections)
-- [Community 86](Community_86.md) (10 shared connections)
-- [Community 136](Community_136.md) (7 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 118](Community_118.md) (5 shared connections)
-- [Community 157](Community_157.md) (5 shared connections)
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 451](Community_451.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 220](Community_220.md) (8 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Framing.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/Observe.hpp`
-- `src/headless/Server.cpp`
-- `src/io/Ikbd.hpp`
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (58%)
-- INFERRED: 74 (42%)
+- EXTRACTED: 47 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

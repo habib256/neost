@@ -1,52 +1,56 @@
 # Community 172
 
-> 21 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **TtLan** (18 connections) — `src/headless/TtLan.hpp`
-- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
-- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
-- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
-- **.open()** (6 connections) — `src/headless/TtLan.hpp`
-- **Scc** (5 connections) — `src/headless/TtLan.hpp`
-- **YM2149** (5 connections) — `src/headless/TtLan.hpp`
-- **.send()** (5 connections) — `src/headless/TtLan.hpp`
-- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
-- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
-- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
-- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
-- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
-- **.lanSelected()** (1 connections) — `src/headless/TtLan.hpp`
-- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
-- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
-- **.operator=()** (1 connections) — `src/headless/TtLan.hpp`
-- **TtLan::~TtLan()** (1 connections) — `src/headless/TtLan.cpp`
-- **vector** (1 connections)
-- **sockaddr_in** (1 connections)
-- **socket_** (1 connections) — `src/headless/TtLan.hpp`
+- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
+- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
+- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
+- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
+- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
+- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
+- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
+- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
+- **check()** (4 connections) — `tests/heatmap_logic.cpp`
+- **program()** (3 connections) — `tests/heatmap_logic.cpp`
+- **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
+- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
+- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
+- **size_t** (2 connections)
+- **unique_ptr** (2 connections)
+- **HeatMap** (2 connections)
+- **Kind** (2 connections)
+- **Machine** (2 connections)
+- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
+- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (8 shared connections)
-- [Community 245](Community_245.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 726](Community_726.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
+- [Community 41](Community_41.md) (7 shared connections)
+- [Community 221](Community_221.md) (6 shared connections)
+- [Community 245](Community_245.md) (5 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/TtLan.cpp`
-- `src/headless/TtLan.hpp`
+- `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (89%)
-- INFERRED: 6 (11%)
+- EXTRACTED: 67 (81%)
+- INFERRED: 16 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

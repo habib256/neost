@@ -32,7 +32,7 @@
 
 - [Community 692](Community_692.md) (2 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
-- [Community 721](Community_721.md) (1 shared connections)
+- [Community 298](Community_298.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files

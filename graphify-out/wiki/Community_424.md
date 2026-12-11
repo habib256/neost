@@ -1,37 +1,36 @@
 # Community 424
 
-> 10 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **.geometryFor()** (8 connections) — `src/core/Shifter.hpp`
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
-- **Geometry** (2 connections)
-- **Geometry** (2 connections)
-- **Geometry** (1 connections)
-- **High** (1 connections) — `src/core/Shifter.hpp`
-- **Low** (1 connections) — `src/core/Shifter.hpp`
-- **Medium** (1 connections) — `src/core/Shifter.hpp`
+- **undocumented()** (9 connections) — `tools/check_release.py`
+- **check_release.py** (7 connections) — `tools/check_release.py`
+- **HoleCases** (6 connections) — `tools/check_release_cases.py`
+- **main()** (4 connections) — `tools/check_release.py`
+- **check_release_cases.py** (4 connections) — `tools/check_release_cases.py`
+- **.test_longer_number_is_not_a_mention()** (2 connections) — `tools/check_release_cases.py`
+- **.test_mention_outside_the_section_does_not_count()** (2 connections) — `tools/check_release_cases.py`
+- **.test_named_hole_is_documented()** (2 connections) — `tools/check_release_cases.py`
+- **.test_other_hole_is_not_excused_by_the_section()** (2 connections) — `tools/check_release_cases.py`
+- **.test_without_section_every_hole_is_missing()** (2 connections) — `tools/check_release_cases.py`
+- **parts()** (2 connections) — `tools/check_release.py`
+- **Régressions de check_release.py : un numéro de version sauté doit être NOMMÉ…** (1 connections) — `tools/check_release_cases.py`
+- **Trous de numérotation que la section « Numéros de version sautés » ne nomme…** (1 connections) — `tools/check_release.py`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (6 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
+- [Community 565](Community_565.md) (3 shared connections)
+- [Community 576](Community_576.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `tools/check_release.py`
+- `tools/check_release_cases.py`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

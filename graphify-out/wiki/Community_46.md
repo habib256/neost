@@ -1,6 +1,6 @@
 # Community 46
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -14,16 +14,17 @@
 - **main()** (3 connections) — `tests/fuzz_devices.cpp`
 - **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
 - **function** (2 connections)
-- **path** (2 connections)
 - **string** (1 connections)
 - **Kind** (1 connections)
 
 ## Relationships
 
 - [Community 45](Community_45.md) (10 shared connections)
-- [Community 275](Community_275.md) (7 shared connections)
-- [Community 245](Community_245.md) (6 shared connections)
+- [Community 466](Community_466.md) (4 shared connections)
+- [Community 275](Community_275.md) (4 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
 - [Community 53](Community_53.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
@@ -33,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (54%)
-- INFERRED: 18 (46%)
+- EXTRACTED: 20 (53%)
+- INFERRED: 18 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,27 @@
 # Community 699
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/selftest_scc.cpp`
-- **.equal()** (1 connections) — `tests/selftest_scc.cpp`
-- **failed** (1 connections) — `tests/selftest_scc.cpp`
-- **passed** (1 connections) — `tests/selftest_scc.cpp`
+- **Options** (6 connections) — `src/net/NatBackend.hpp`
+- **allowDomains** (1 connections) — `src/net/NatBackend.hpp`
+- **allowHostLoopback** (1 connections) — `src/net/NatBackend.hpp`
+- **forwards** (1 connections) — `src/net/NatBackend.hpp`
+- **restricted** (1 connections) — `src/net/NatBackend.hpp`
 
 ## Relationships
 
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 40](Community_40.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_scc.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

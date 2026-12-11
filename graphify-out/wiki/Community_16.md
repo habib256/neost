@@ -1,6 +1,6 @@
 # Community 16
 
-> 192 nodes
+> 187 nodes
 
 ## Key Concepts
 
@@ -27,24 +27,24 @@
 - **.peekInstrLength()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **.setDasmStyle()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **.setIplDelay()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **.didHaltCPU()** (5 connections) — `src/core/Cpu68k.cpp`
-- **stdexcept** (5 connections)
-- *... and 167 more nodes in this community*
+- **.getInstrInfo()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **.setDataStyle()** (4 connections) — `extern/moira/Moira/Moira.h`
+- *... and 162 more nodes in this community*
 
 ## Relationships
 
 - [Community 2](Community_2.md) (35 shared connections)
-- [Community 81](Community_81.md) (25 shared connections)
-- [Community 112](Community_112.md) (22 shared connections)
+- [Community 81](Community_81.md) (24 shared connections)
 - [Community 370](Community_370.md) (21 shared connections)
 - [Community 284](Community_284.md) (20 shared connections)
+- [Community 112](Community_112.md) (20 shared connections)
 - [Community 391](Community_391.md) (13 shared connections)
-- [Community 589](Community_589.md) (12 shared connections)
-- [Community 134](Community_134.md) (9 shared connections)
+- [Community 125](Community_125.md) (9 shared connections)
+- [Community 134](Community_134.md) (8 shared connections)
+- [Community 293](Community_293.md) (8 shared connections)
 - [Community 4](Community_4.md) (8 shared connections)
-- [Community 557](Community_557.md) (7 shared connections)
 - [Community 74](Community_74.md) (6 shared connections)
-- [Community 125](Community_125.md) (6 shared connections)
+- [Community 97](Community_97.md) (5 shared connections)
 
 ## Source Files
 
@@ -62,8 +62,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 405 (87%)
-- INFERRED: 62 (13%)
+- EXTRACTED: 396 (87%)
+- INFERRED: 60 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

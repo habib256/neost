@@ -1,43 +1,31 @@
 # Community 478
 
-> 17 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
-- **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
-- **string** (4 connections)
-- **vector** (2 connections)
-- **channel** (1 connections) — `src/gui/AppConfig.hpp`
-- **name** (1 connections) — `src/gui/AppConfig.hpp`
-- **uid** (1 connections) — `src/gui/AppConfig.hpp`
-- **zones** (1 connections) — `src/gui/AppConfig.hpp`
-- **channels** (1 connections) — `src/gui/AppConfig.hpp`
-- **name** (1 connections) — `src/gui/AppConfig.hpp`
-- **uid** (1 connections) — `src/gui/AppConfig.hpp`
-- **acsi** (1 connections) — `src/gui/AppConfig.hpp`
-- **gemdos** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedAcsi** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedCart** (1 connections) — `src/gui/AppConfig.hpp`
-- **savedGemdos** (1 connections) — `src/gui/AppConfig.hpp`
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
+- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
+- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
+- **dev** (1 connections) — `src/io/GemdosContent.hpp`
+- **ino** (1 connections) — `src/io/GemdosContent.hpp`
+- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
+- **ok** (1 connections) — `src/io/GemdosContent.hpp`
+- **size** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 21](Community_21.md) (4 shared connections)
-- [Community 11](Community_11.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 332](Community_332.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/AppConfig.hpp`
+- `src/io/GemdosContent.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

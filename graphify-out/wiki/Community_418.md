@@ -1,56 +1,44 @@
 # Community 418
 
-> 26 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
-- **PsgBusRig** (10 connections) — `tests/psg_odd_write_logic.cpp`
-- **function** (8 connections)
-- **.PsgBusRig()** (5 connections) — `tests/psg_odd_write_logic.cpp`
-- **.PsgResetRig()** (5 connections) — `tests/psg_reset_logic.cpp`
-- **.setPortBSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setPrinterSink()** (4 connections) — `src/core/YM2149.hpp`
-- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
-- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
-- **.setPortReadHook()** (2 connections) — `src/core/YM2149.hpp`
-- **vector** (1 connections)
-- **vector** (1 connections)
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portA** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **portB** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **printed** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **psg** (1 connections) — `tests/psg_odd_write_logic.cpp`
-- **Bus** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
-- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
-- *... and 1 more nodes in this community*
+- **otherPaths()** (19 connections) — `tests/gemdos_content_logic.cpp`
+- **sessions()** (13 connections) — `tests/gemdos_content_logic.cpp`
+- **runAhead()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
+- **put()** (8 connections) — `tests/gemdos_content_logic.cpp`
+- **path** (8 connections)
+- **.load()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.save()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **rewriteKeepingDate()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **testGemdosContent()** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **eq()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **get()** (5 connections) — `tests/gemdos_content_logic.cpp`
+- **Bytes** (3 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 621](Community_621.md) (5 shared connections)
-- [Community 28](Community_28.md) (5 shared connections)
-- [Community 245](Community_245.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 430](Community_430.md) (20 shared connections)
+- [Community 245](Community_245.md) (10 shared connections)
+- [Community 332](Community_332.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 333](Community_333.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.hpp`
-- `tests/psg_odd_write_logic.cpp`
-- `tests/psg_reset_logic.cpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (77%)
-- INFERRED: 10 (23%)
+- EXTRACTED: 64 (86%)
+- INFERRED: 10 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

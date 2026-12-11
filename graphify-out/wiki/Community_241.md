@@ -1,39 +1,51 @@
 # Community 241
 
-> 7 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **Disque dur GEMDOS (émulation HD façon Hatari)** (6 connections) — `docs/IMPLEMENTED.md`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **coldBoot()** (3 connections) — `src/web/main_web.cpp`
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **function** (2 connections)
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **function** (1 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (9 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 211](Community_211.md) (1 shared connections)
+- [Community 59](Community_59.md) (9 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 571](Community_571.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/web/main_web.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (67%)
-- INFERRED: 8 (33%)
+- EXTRACTED: 41 (89%)
+- INFERRED: 5 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

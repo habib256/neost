@@ -1,75 +1,67 @@
 # Community 38
 
-> 61 nodes
+> 69 nodes
 
 ## Key Concepts
 
 - **La carte, point par point** (23 connections) — `docs/LIBRETRO.md`
-- **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
+- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
+- **FramingLatch** (15 connections) — `src/core/Framing.hpp`
 - **retro_serialize()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
 - **Règles de l'adaptateur** (10 connections) — `docs/LIBRETRO.md`
-- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
 - **.armAudioClocks()** (9 connections) — `src/core/Machine.hpp`
-- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
+- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **Libretro — carte de la frontière** (9 connections) — `docs/LIBRETRO.md`
-- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **testTtAudioLevel()** (7 connections) — `tests/tt_audio_level_logic.cpp`
+- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
 - **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
 - **Mesures : coût d'un état face à une trame** (7 connections) — `docs/LIBRETRO.md`
-- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
-- **.setCycleClock()** (6 connections) — `src/core/YM2149.hpp`
+- **Av** (6 connections) — `src/core/Pacing.hpp`
 - **setSink()** (6 connections) — `src/util/Log.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
 - **L'image : zoom adaptatif et shaders** (5 connections) — `docs/LIBRETRO.md`
-- **Synchronisation CPU dans Vector Rally et Obsession** (5 connections) — `docs/LIBRETRO.md`
-- **.onSlice()** (4 connections) — `src/core/Blitter.hpp`
+- **Change** (4 connections) — `src/core/Pacing.hpp`
 - **.runFrame()** (4 connections) — `src/core/Machine.hpp`
-- **.floppyCommandActive()** (4 connections) — `src/io/Fdc.hpp`
-- *... and 36 more nodes in this community*
+- **put32le()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **Principe** (4 connections) — `docs/LIBRETRO.md`
+- **Zoom adaptatif : ce que libretro permet** (4 connections) — `docs/LIBRETRO.md`
+- **.freezeHostClocks()** (3 connections) — `src/core/Machine.hpp`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 673](Community_673.md) (31 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 103](Community_103.md) (7 shared connections)
-- [Community 102](Community_102.md) (7 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 557](Community_557.md) (6 shared connections)
-- [Community 327](Community_327.md) (5 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 233](Community_233.md) (3 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
+- [Community 158](Community_158.md) (14 shared connections)
+- [Community 718](Community_718.md) (10 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 47](Community_47.md) (6 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
+- [Community 106](Community_106.md) (3 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 111](Community_111.md) (2 shared connections)
+- [Community 155](Community_155.md) (2 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/LIBRETRO.md`
-- `src/android/AndroidMenu.cpp`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
+- `src/core/Framing.hpp`
 - `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/MediaScan.cpp`
-- `src/io/Ncr5380.hpp`
+- `src/core/Pacing.hpp`
+- `src/libretro/libretro.h`
 - `src/libretro/neost_libretro.cpp`
 - `src/util/Log.cpp`
 - `src/util/Log.hpp`
-- `tests/tt_audio_level_logic.cpp`
-- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (43%)
-- INFERRED: 119 (57%)
+- EXTRACTED: 100 (59%)
+- INFERRED: 69 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

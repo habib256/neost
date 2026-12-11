@@ -1,32 +1,26 @@
 # Community 583
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **FalconMonitor** (7 connections) — `src/core/Bus.hpp`
-- **Bus::falconMonitorType()** (4 connections) — `src/core/Bus.cpp`
-- **Mono** (1 connections) — `src/core/Bus.hpp`
-- **Rgb** (1 connections) — `src/core/Bus.hpp`
-- **Tv** (1 connections) — `src/core/Bus.hpp`
-- **Vga** (1 connections) — `src/core/Bus.hpp`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

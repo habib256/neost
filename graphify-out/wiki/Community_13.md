@@ -1,13 +1,12 @@
 # Community 13
 
-> 99 nodes
+> 98 nodes
 
 ## Key Concepts
 
 - **DmaSound** (179 connections) — `src/core/DmaSound.hpp`
 - **.setCycleClock()** (5 connections) — `src/core/DmaSound.hpp`
 - **Bus** (4 connections) — `src/core/DmaSound.hpp`
-- **.setTaiDelay()** (3 connections) — `src/core/DmaSound.hpp`
 - **.DmaSound()** (2 connections) — `src/core/DmaSound.hpp`
 - **function** (2 connections)
 - **.catchUpMicrowire()** (1 connections) — `src/core/DmaSound.hpp`
@@ -29,22 +28,23 @@
 - **.syncAudioFromCpu()** (1 connections) — `src/core/DmaSound.hpp`
 - **.lmcBass()** (1 connections) — `src/core/DmaSound.hpp`
 - **.lmcTreble()** (1 connections) — `src/core/DmaSound.hpp`
-- *... and 74 more nodes in this community*
+- **.playing()** (1 connections) — `src/core/DmaSound.hpp`
+- *... and 73 more nodes in this community*
 
 ## Relationships
 
-- [Community 128](Community_128.md) (28 shared connections)
-- [Community 114](Community_114.md) (22 shared connections)
-- [Community 721](Community_721.md) (8 shared connections)
-- [Community 245](Community_245.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 225](Community_225.md) (5 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
+- [Community 189](Community_189.md) (24 shared connections)
+- [Community 164](Community_164.md) (13 shared connections)
+- [Community 298](Community_298.md) (13 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 640](Community_640.md) (4 shared connections)
+- [Community 467](Community_467.md) (4 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 173 (92%)
-- INFERRED: 15 (8%)
+- EXTRACTED: 173 (93%)
+- INFERRED: 13 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

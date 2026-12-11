@@ -1,45 +1,65 @@
 # Community 120
 
-> 22 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **Timing** (23 connections) — `src/core/VideoGlue.hpp`
-- **stTiming()** (2 connections) — `src/core/VideoGlue.hpp`
-- **Hbl_Pos_Hi** (1 connections) — `src/core/VideoGlue.hpp`
-- **Hbl_Pos_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
-- **Hbl_Pos_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- **HBlank_Off_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
-- **HBlank_Off_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_Off_Hi** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_Off_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_Off_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_On_Hi** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_On_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
-- **HDE_On_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- **HSync_Off_Off_Low** (1 connections) — `src/core/VideoGlue.hpp`
-- **HSync_On_Off_Low** (1 connections) — `src/core/VideoGlue.hpp`
-- **inc** (1 connections) — `src/core/VideoGlue.hpp`
-- **Line_Set_Pal** (1 connections) — `src/core/VideoGlue.hpp`
-- **Preload_Start_Hi** (1 connections) — `src/core/VideoGlue.hpp`
-- **Preload_Start_Low_50** (1 connections) — `src/core/VideoGlue.hpp`
-- **Preload_Start_Low_60** (1 connections) — `src/core/VideoGlue.hpp`
-- **RemoveBottomBorder_Pos** (1 connections) — `src/core/VideoGlue.hpp`
-- **RemoveTopBorder_Pos** (1 connections) — `src/core/VideoGlue.hpp`
+- **VideoCounter** (30 connections) — `src/core/Shifter.hpp`
+- **.geometry()** (25 connections) — `src/core/Shifter.hpp`
+- **.write8()** (19 connections) — `src/core/Shifter.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **Shifter::endVideoLine()** (14 connections) — `src/core/VideoCounter.cpp`
+- **lineLenAttrEnv()** (12 connections) — `src/core/ShifterInternal.hpp`
+- **.videoCounter()** (10 connections) — `src/core/Shifter.hpp`
+- **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
+- **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
+- **Shifter::videoCounter()** (7 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::writeVideoCounterByte()** (7 connections) — `src/core/VideoCounter.cpp`
+- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
+- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
+- **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
+- **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
+- **.beamPos()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::beamPos()** (4 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::beforeTtPaletteChange()** (4 connections) — `src/core/Shifter.cpp`
+- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
+- **Shifter::lineStoppedOver()** (4 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::realLinePos()** (4 connections) — `src/core/VideoGlue.cpp`
+- **beamClock_** (4 connections) — `src/core/Shifter.hpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 5](Community_5.md) (26 shared connections)
+- [Community 169](Community_169.md) (18 shared connections)
+- [Community 466](Community_466.md) (14 shared connections)
+- [Community 215](Community_215.md) (9 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 396](Community_396.md) (5 shared connections)
+- [Community 114](Community_114.md) (5 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
+- [Community 130](Community_130.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/VideoGlue.hpp`
+- `CHANGELOG.md`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 119 (59%)
+- INFERRED: 84 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 43
 
-> 55 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
 - **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
 - **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
 - **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
 - **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
 - **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
@@ -24,27 +23,26 @@
 - **.operator=()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.outputHeight()** (1 connections) — `src/gui/CrtEffectStack.h`
 - **.outputWidth()** (1 connections) — `src/gui/CrtEffectStack.h`
-- **string** (1 connections)
 - **errorMsg** (1 connections) — `src/gui/CrtEffectStack.h`
 - **failedH** (1 connections) — `src/gui/CrtEffectStack.h`
 - **failedW** (1 connections) — `src/gui/CrtEffectStack.h`
 - **fbo** (1 connections) — `src/gui/CrtEffectStack.h`
-- *... and 30 more nodes in this community*
+- **firstFrame** (1 connections) — `src/gui/CrtEffectStack.h`
+- **initialized** (1 connections) — `src/gui/CrtEffectStack.h`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 557](Community_557.md) (5 shared connections)
-- [Community 689](Community_689.md) (4 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
+- [Community 750](Community_750.md) (5 shared connections)
+- [Community 397](Community_397.md) (5 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
 - [Community 177](Community_177.md) (3 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
 - [Community 327](Community_327.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 - [Community 556](Community_556.md) (1 shared connections)
-- [Community 451](Community_451.md) (1 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 74 (82%)
-- INFERRED: 16 (18%)
+- EXTRACTED: 71 (83%)
+- INFERRED: 15 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,66 @@
 # Community 101
 
-> 71 nodes
+> 122 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **make_usatan_test.py** (18 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (17 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
-- **run_netusbee_boot.py** (11 connections) — `tools/run_netusbee_boot.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **main()** (8 connections) — `tools/run_netusbee_boot.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- **build_prg()** (5 connections) — `tools/make_net_test.py`
-- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
-- *... and 46 more nodes in this community*
+- **argparse** (180 connections)
+- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
+- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
+- **check_compare_titles.py** (30 connections) — `tools/check_compare_titles.py`
+- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
+- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
+- **run_game_replay.py** (15 connections) — `tools/run_game_replay.py`
+- **compare()** (13 connections) — `tools/compare_sound.py`
+- **main()** (12 connections) — `tools/check_compare_titles.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
+- **build_parser()** (11 connections) — `tools/title_cmd.py`
+- **one()** (11 connections) — `tools/compare_titles.py`
+- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
+- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **main()** (9 connections) — `tools/compare_titles.py`
+- **finish_args()** (8 connections) — `tools/title_cmd.py`
+- **best_match()** (8 connections) — `tools/compare_titles.py`
+- **neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
+- **play()** (8 connections) — `tools/run_game_replay.py`
+- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
+- **main()** (8 connections) — `tools/trace_tos206_boot.py`
+- **Path** (8 connections)
+- **main()** (7 connections) — `tools/run_game_replay.py`
+- *... and 97 more nodes in this community*
 
 ## Relationships
 
-- [Community 353](Community_353.md) (28 shared connections)
-- [Community 3](Community_3.md) (20 shared connections)
-- [Community 543](Community_543.md) (5 shared connections)
-- [Community 193](Community_193.md) (4 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 204](Community_204.md) (3 shared connections)
-- [Community 49](Community_49.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 576](Community_576.md) (94 shared connections)
+- [Community 415](Community_415.md) (27 shared connections)
+- [Community 3](Community_3.md) (26 shared connections)
+- [Community 48](Community_48.md) (20 shared connections)
+- [Community 49](Community_49.md) (18 shared connections)
+- [Community 565](Community_565.md) (16 shared connections)
+- [Community 61](Community_61.md) (12 shared connections)
+- [Community 204](Community_204.md) (12 shared connections)
+- [Community 543](Community_543.md) (8 shared connections)
+- [Community 401](Community_401.md) (7 shared connections)
+- [Community 85](Community_85.md) (6 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_netusbee_boot.py`
+- `docs/CASE_STUDIES.md`
+- `tools/check_compare_titles.py`
+- `tools/classify_selftests.py`
+- `tools/compare_sound.py`
+- `tools/compare_titles.py`
+- `tools/run_game_replay.py`
+- `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 213 (95%)
-- INFERRED: 11 (5%)
+- EXTRACTED: 525 (98%)
+- INFERRED: 13 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

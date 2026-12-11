@@ -4,32 +4,31 @@
 
 ## Key Concepts
 
-- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
-- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
-- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
-- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
-- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
-- **path** (2 connections)
-- **tsf** (2 connections)
-- **GmSynth::GmSynth()** (1 connections) — `src/audio/GmSynth.cpp`
+- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **size_t** (1 connections)
+- **string** (1 connections)
 - **vector** (1 connections)
 
 ## Relationships
 
-- [Community 118](Community_118.md) (9 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
+- [Community 245](Community_245.md) (4 shared connections)
+- [Community 397](Community_397.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/GmSynth.cpp`
+- `tests/archive_total_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

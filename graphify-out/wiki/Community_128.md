@@ -1,60 +1,64 @@
 # Community 128
 
-> 34 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **DmaSound.cpp** (50 connections) — `src/core/DmaSound.cpp`
-- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
-- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
-- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
-- **.advanceMicrowire()** (7 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::catchUpMicrowire()** (6 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
-- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
-- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
-- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
-- **.decodeMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
-- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::onTaiRise()** (3 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::startNewFrame()** (3 connections) — `src/core/DmaSound.cpp`
-- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
-- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
-- **.syncAudioFromCpu()** (2 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::decodeMicrowire()** (2 connections) — `src/core/DmaSound.cpp`
-- *... and 9 more nodes in this community*
+- **crossbar_logic.cpp** (41 connections) — `tests/crossbar_logic.cpp`
+- **.runUntil()** (27 connections) — `src/io/Dsp56001.hpp`
+- **.poke()** (21 connections) — `src/io/Dsp56001.hpp`
+- **testCrossbar()** (21 connections) — `tests/crossbar_logic.cpp`
+- **check()** (20 connections) — `tests/crossbar_logic.cpp`
+- **.skipBootstrap()** (15 connections) — `src/io/Dsp56001.hpp`
+- **testSsiStereoOrder()** (13 connections) — `tests/crossbar_logic.cpp`
+- **testDspHandshakeFirstWord()** (12 connections) — `tests/crossbar_logic.cpp`
+- **testSsiTightSlot()** (12 connections) — `tests/crossbar_logic.cpp`
+- **testDspHandshakeHeld()** (11 connections) — `tests/crossbar_logic.cpp`
+- **testAdcPsgRecord()** (10 connections) — `tests/crossbar_logic.cpp`
+- **testDspHandshakeLazy()** (10 connections) — `tests/crossbar_logic.cpp`
+- **testSsiEightSlots()** (10 connections) — `tests/crossbar_logic.cpp`
+- **jmp()** (9 connections) — `tests/crossbar_logic.cpp`
+- **movepImm()** (9 connections) — `tests/crossbar_logic.cpp`
+- **testDspLink()** (9 connections) — `tests/crossbar_logic.cpp`
+- **testSsiDisabledSlot()** (9 connections) — `tests/crossbar_logic.cpp`
+- **DSP56001 dans la machine** (9 connections) — `docs/FALCON_BRINGUP.md`
+- **loadCopyProgram()** (8 connections) — `tests/crossbar_logic.cpp`
+- **movepReg()** (8 connections) — `tests/crossbar_logic.cpp`
+- **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
+- **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
+- **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (6 connections) — `docs/PERFORMANCE.md`
+- **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
+- **Rattrapage du DSP : ce qui coûtait, ce qui a été allégé (2026-12-10)** (5 connections) — `docs/PERFORMANCE.md`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (28 shared connections)
-- [Community 6](Community_6.md) (9 shared connections)
-- [Community 114](Community_114.md) (8 shared connections)
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 245](Community_245.md) (4 shared connections)
-- [Community 225](Community_225.md) (3 shared connections)
-- [Community 721](Community_721.md) (3 shared connections)
-- [Community 118](Community_118.md) (2 shared connections)
-- [Community 167](Community_167.md) (2 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 397](Community_397.md) (1 shared connections)
+- [Community 163](Community_163.md) (34 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 245](Community_245.md) (5 shared connections)
+- [Community 179](Community_179.md) (4 shared connections)
+- [Community 621](Community_621.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 448](Community_448.md) (3 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 77](Community_77.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/PERFORMANCE.md`
+- `src/io/Dsp56001.hpp`
+- `tests/crossbar_logic.cpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (78%)
-- INFERRED: 27 (22%)
+- EXTRACTED: 130 (58%)
+- INFERRED: 94 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

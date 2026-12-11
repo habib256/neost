@@ -1,62 +1,65 @@
 # Community 298
 
-> 33 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **crossbar_logic.cpp** (41 connections) — `tests/crossbar_logic.cpp`
-- **testCrossbar()** (21 connections) — `tests/crossbar_logic.cpp`
-- **check()** (20 connections) — `tests/crossbar_logic.cpp`
-- **2026-12-04 — TT030 et Falcon030 : restes des lots** (16 connections) — `CHANGELOG.md`
-- **.skipBootstrap()** (15 connections) — `src/io/Dsp56001.hpp`
-- **testSsiStereoOrder()** (13 connections) — `tests/crossbar_logic.cpp`
-- **testDspHandshakeFirstWord()** (12 connections) — `tests/crossbar_logic.cpp`
-- **testSsiTightSlot()** (12 connections) — `tests/crossbar_logic.cpp`
-- **testDspHandshakeHeld()** (11 connections) — `tests/crossbar_logic.cpp`
-- **testAdcPsgRecord()** (10 connections) — `tests/crossbar_logic.cpp`
-- **testDspHandshakeLazy()** (10 connections) — `tests/crossbar_logic.cpp`
-- **testSsiEightSlots()** (10 connections) — `tests/crossbar_logic.cpp`
-- **jmp()** (9 connections) — `tests/crossbar_logic.cpp`
-- **movepImm()** (9 connections) — `tests/crossbar_logic.cpp`
-- **testDspLink()** (9 connections) — `tests/crossbar_logic.cpp`
-- **testSsiDisabledSlot()** (9 connections) — `tests/crossbar_logic.cpp`
-- **DSP56001 dans la machine** (9 connections) — `docs/FALCON_BRINGUP.md`
-- **loadCopyProgram()** (8 connections) — `tests/crossbar_logic.cpp`
-- **movepReg()** (8 connections) — `tests/crossbar_logic.cpp`
-- **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
-- **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
-- **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
-- **checkNear()** (4 connections) — `tests/crossbar_logic.cpp`
-- **testEvenBytes()** (4 connections) — `tests/crossbar_logic.cpp`
-- **testRegisters()** (4 connections) — `tests/crossbar_logic.cpp`
-- *... and 8 more nodes in this community*
+- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.reset()** (4 connections) — `src/io/Mfp.hpp`
+- **.setStfLowPass()** (4 connections) — `src/core/YM2149.hpp`
+- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
+- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
+- **.fifoRefill()** (3 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
+- **.onHbl()** (3 connections) — `src/core/DmaSound.hpp`
+- **.resbReset()** (3 connections) — `src/core/DmaSound.hpp`
+- **.startNewFrame()** (3 connections) — `src/core/DmaSound.hpp`
+- **.setOutputScale()** (3 connections) — `src/core/YM2149.hpp`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.armFrameEnd()** (2 connections) — `src/core/DmaSound.hpp`
+- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
+- **.mwMaskRead()** (2 connections) — `src/core/DmaSound.hpp`
+- **.updateDac()** (2 connections) — `src/core/DmaSound.hpp`
+- **.counter()** (2 connections) — `tests/selftest_logic.cpp`
+- **P2 — Son DMA STE (`dmaSnd.c:737`)** (2 connections) — `docs/CYCLE_ACCURACY.md`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 163](Community_163.md) (36 shared connections)
-- [Community 245](Community_245.md) (6 shared connections)
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 189](Community_189.md) (3 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
-- [Community 225](Community_225.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
+- [Community 13](Community_13.md) (13 shared connections)
+- [Community 28](Community_28.md) (6 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 164](Community_164.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 640](Community_640.md) (2 shared connections)
+- [Community 553](Community_553.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 88](Community_88.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `src/io/Dsp56001.hpp`
-- `tests/crossbar_logic.cpp`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 118 (60%)
-- INFERRED: 78 (40%)
+- EXTRACTED: 27 (33%)
+- INFERRED: 54 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

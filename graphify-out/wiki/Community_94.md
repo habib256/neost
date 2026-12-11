@@ -1,61 +1,78 @@
 # Community 94
 
-> 76 nodes
+> 127 nodes
 
 ## Key Concepts
 
+- **appInit()** (85 connections) — `src/gui/AppInit.cpp`
 - **Audio** (62 connections) — `src/audio/Audio.hpp`
+- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (17 connections) — `DEV.md`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
 - **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
 - **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
-- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
+- **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
+- **.falconFastRam()** (12 connections) — `src/core/Bus.hpp`
+- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **CpuCore** (10 connections) — `src/core/Cpu68k.hpp`
+- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
+- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
+- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
+- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
+- **.falconDfb1()** (8 connections) — `src/core/Bus.hpp`
+- **.setFastFdc()** (8 connections) — `src/io/Fdc.hpp`
+- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
+- **falconCpuIs040()** (7 connections) — `src/core/MachineType.hpp`
+- **A9 — `main.cpp` passe de 5 100 lignes à 28 (2026-08-30)** (7 connections) — `CHANGELOG.md`
+- **Cœur & boot** (7 connections) — `docs/IMPLEMENTED.md`
 - **.render()** (6 connections) — `src/audio/Audio.hpp`
-- **Audio::Audio()** (5 connections) — `src/audio/Audio.cpp`
-- **GmSynth** (4 connections) — `src/audio/Audio.hpp`
-- **Mt32Synth** (4 connections) — `src/audio/Audio.hpp`
-- **.setDmaGate()** (4 connections) — `src/audio/Audio.hpp`
-- **.setFalconSource()** (4 connections) — `src/audio/Audio.hpp`
-- **.setGm()** (4 connections) — `src/audio/Audio.hpp`
-- **.setMt32()** (4 connections) — `src/audio/Audio.hpp`
-- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **function** (3 connections)
-- **.stop()** (2 connections) — `src/audio/Audio.hpp`
-- **.ok()** (2 connections) — `src/audio/Audio.hpp`
-- **.rate()** (2 connections) — `src/audio/Audio.hpp`
-- **Audio::stop()** (2 connections) — `src/audio/Audio.cpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.reset()** (2 connections) — `src/core/Pacing.hpp`
-- *... and 51 more nodes in this community*
+- **.coreName()** (6 connections) — `src/core/Cpu68k.hpp`
+- **.setClock()** (6 connections) — `src/io/Mfp.hpp`
+- *... and 102 more nodes in this community*
 
 ## Relationships
 
-- [Community 397](Community_397.md) (19 shared connections)
-- [Community 136](Community_136.md) (12 shared connections)
-- [Community 118](Community_118.md) (7 shared connections)
-- [Community 405](Community_405.md) (2 shared connections)
-- [Community 428](Community_428.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 157](Community_157.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 721](Community_721.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 10](Community_10.md) (37 shared connections)
+- [Community 136](Community_136.md) (24 shared connections)
+- [Community 27](Community_27.md) (20 shared connections)
+- [Community 389](Community_389.md) (20 shared connections)
+- [Community 65](Community_65.md) (14 shared connections)
+- [Community 41](Community_41.md) (13 shared connections)
+- [Community 397](Community_397.md) (12 shared connections)
+- [Community 327](Community_327.md) (11 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 118](Community_118.md) (9 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/IMPLEMENTED.md`
+- `extern/moira/Moira/Moira.h`
 - `src/audio/Audio.cpp`
 - `src/audio/Audio.hpp`
 - `src/audio/SampleRing.hpp`
 - `src/core/AudioMix.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Pacing.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/HeatMapHarness.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 113 (86%)
-- INFERRED: 19 (14%)
+- EXTRACTED: 214 (47%)
+- INFERRED: 239 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

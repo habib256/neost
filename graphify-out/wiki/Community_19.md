@@ -1,78 +1,66 @@
 # Community 19
 
-> 114 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **consumeMediaRequests()** (53 connections) — `src/gui/AppLoop.cpp`
-- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
 - **FloppyCompatibility** (30 connections) — `src/gui/MediaPages.hpp`
-- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
-- **string** (14 connections)
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **.changeCdRom()** (12 connections) — `src/io/Ncr5380.hpp`
-- **.mount()** (12 connections) — `src/io/TtScsi.hpp`
-- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **drawOverlays()** (13 connections) — `src/gui/AppLoop.cpp`
 - **drawFloppyPage()** (12 connections) — `src/gui/MediaPages.cpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
+- **mmioNeedsBetterMachine()** (11 connections) — `src/core/MachineType.hpp`
 - **drawHardDiskPage()** (9 connections) — `src/gui/MediaPages.cpp`
-- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
-- **.mountedPath()** (8 connections) — `src/io/Ncr5380.hpp`
-- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
-- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
+- **floppyProfileAffected()** (9 connections) — `src/gui/MediaPages.cpp`
 - **string** (8 connections)
-- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- *... and 89 more nodes in this community*
+- **findFloppyCompatibility()** (7 connections) — `src/gui/MediaPages.cpp`
+- **drawFloppyCompatibility()** (6 connections) — `src/gui/MediaPages.cpp`
+- **floppyProfileRom()** (6 connections) — `src/gui/MediaPages.cpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
+- **drawNetworkPage()** (5 connections) — `src/gui/MediaPages.cpp`
+- **floppySearchKey()** (5 connections) — `src/gui/MediaPages.cpp`
+- **IconButton()** (5 connections) — `src/gui/UiCommon.cpp`
+- **MissingHw** (4 connections) — `src/core/MachineType.hpp`
+- **drawCartPage()** (4 connections) — `src/gui/MediaPages.cpp`
+- **hardDiskDriveLetters()** (4 connections) — `src/gui/MediaPages.cpp`
+- **matchingFloppyGames()** (4 connections) — `src/gui/MediaPages.cpp`
+- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **pathEntryRow()** (3 connections) — `src/gui/MediaPages.cpp`
+- **ConfigUi** (3 connections)
+- **.claimsDmaSnd()** (2 connections) — `src/core/Bus.hpp`
+- **size_t** (1 connections)
+- **optional** (1 connections)
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (36 shared connections)
-- [Community 10](Community_10.md) (30 shared connections)
-- [Community 327](Community_327.md) (18 shared connections)
-- [Community 548](Community_548.md) (14 shared connections)
-- [Community 557](Community_557.md) (14 shared connections)
-- [Community 673](Community_673.md) (13 shared connections)
-- [Community 157](Community_157.md) (12 shared connections)
-- [Community 64](Community_64.md) (12 shared connections)
-- [Community 53](Community_53.md) (8 shared connections)
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 42](Community_42.md) (5 shared connections)
+- [Community 397](Community_397.md) (19 shared connections)
+- [Community 327](Community_327.md) (10 shared connections)
+- [Community 136](Community_136.md) (6 shared connections)
+- [Community 718](Community_718.md) (4 shared connections)
+- [Community 389](Community_389.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 42](Community_42.md) (3 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 300](Community_300.md) (2 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `src/core/Bus.cpp`
+- `docs/HYPOTHESES_ST.md`
+- `src/android/main_android.cpp`
 - `src/core/Bus.hpp`
-- `src/core/DebugReport.cpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
-- `src/gui/App.cpp`
+- `src/core/MachineType.hpp`
 - `src/gui/AppLoop.cpp`
 - `src/gui/MediaPages.cpp`
 - `src/gui/MediaPages.hpp`
-- `src/gui/PrinterWindow.cpp`
 - `src/gui/UiCommon.cpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Ncr5380.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
-- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 218 (53%)
-- INFERRED: 192 (47%)
+- EXTRACTED: 84 (62%)
+- INFERRED: 52 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

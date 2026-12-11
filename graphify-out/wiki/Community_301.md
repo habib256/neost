@@ -29,9 +29,9 @@
 
 ## Relationships
 
-- [Community 557](Community_557.md) (7 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
+- [Community 245](Community_245.md) (7 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 102](Community_102.md) (1 shared connections)
 

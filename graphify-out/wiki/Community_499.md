@@ -1,39 +1,39 @@
 # Community 499
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
-- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.bootRom()** (2 connections) — `src/io/Ikbd.hpp`
-- **.resetHw()** (2 connections) — `src/io/Ikbd.hpp`
-- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **testMfpGpipComposite()** (10 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
+- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
+- **mfp_gpip_composite_logic.cpp** (4 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **main()** (2 connections) — `tests/mfp_gpip_composite_logic.cpp`
+- **Mfp** (1 connections)
 
 ## Relationships
 
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 111](Community_111.md) (2 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 102](Community_102.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/io/Ikbd.hpp`
+- `src/core/DmaSound.hpp`
+- `src/io/Mfp.hpp`
+- `tests/mfp_gpip_composite_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (38%)
-- INFERRED: 13 (62%)
+- EXTRACTED: 9 (45%)
+- INFERRED: 11 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

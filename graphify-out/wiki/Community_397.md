@@ -4,57 +4,56 @@
 
 ## Key Concepts
 
-- **cstdint** (190 connections)
 - **string** (172 connections)
 - **AppLoop.cpp** (108 connections) — `src/gui/AppLoop.cpp`
 - **App.cpp** (71 connections) — `src/gui/App.cpp`
 - **main_headless.cpp** (69 connections) — `src/headless/main_headless.cpp`
 - **AppInit.cpp** (64 connections) — `src/gui/AppInit.cpp`
+- **MachineType.hpp** (53 connections) — `src/core/MachineType.hpp`
 - **App.hpp** (53 connections) — `src/gui/App.hpp`
+- **cmath** (42 connections)
 - **ConfigWindow.cpp** (35 connections) — `src/gui/ConfigWindow.cpp`
 - **App.hpp** (35 connections) — `src/gui/App.hpp`
+- **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
+- **DebugWindows.cpp** (31 connections) — `src/gui/DebugWindows.cpp`
 - **chrono** (30 connections)
 - **MidiEndpoint.hpp** (28 connections) — `src/audio/MidiEndpoint.hpp`
-- **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
-- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
+- **cctype** (27 connections)
 - **AppConfig.hpp** (23 connections) — `src/gui/AppConfig.hpp`
 - **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
 - **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
-- **Mfp.hpp** (20 connections) — `src/io/Mfp.hpp`
+- **iterator** (21 connections)
+- **imgui** (20 connections)
 - **ConfigWindow.hpp** (19 connections) — `src/gui/ConfigWindow.hpp`
+- **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
 - **MidiOutHost.hpp** (19 connections) — `src/audio/MidiOutHost.hpp`
-- **Audio.cpp** (17 connections) — `src/audio/Audio.cpp`
-- **GemdosHd.hpp** (17 connections) — `src/io/GemdosHd.hpp`
-- **midi_ring_logic.cpp** (17 connections) — `tests/midi_ring_logic.cpp`
-- **AudioMix.hpp** (17 connections) — `src/core/AudioMix.hpp`
-- **deque** (17 connections)
-- **map** (17 connections)
+- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - *... and 152 more nodes in this community*
 
 ## Relationships
 
-- [Community 557](Community_557.md) (158 shared connections)
-- [Community 245](Community_245.md) (133 shared connections)
-- [Community 32](Community_32.md) (98 shared connections)
-- [Community 136](Community_136.md) (64 shared connections)
-- [Community 327](Community_327.md) (41 shared connections)
-- [Community 452](Community_452.md) (36 shared connections)
-- [Community 177](Community_177.md) (24 shared connections)
-- [Community 102](Community_102.md) (23 shared connections)
-- [Community 94](Community_94.md) (19 shared connections)
-- [Community 167](Community_167.md) (19 shared connections)
-- [Community 93](Community_93.md) (18 shared connections)
+- [Community 245](Community_245.md) (170 shared connections)
+- [Community 32](Community_32.md) (139 shared connections)
+- [Community 136](Community_136.md) (65 shared connections)
+- [Community 475](Community_475.md) (39 shared connections)
+- [Community 327](Community_327.md) (32 shared connections)
+- [Community 466](Community_466.md) (28 shared connections)
+- [Community 102](Community_102.md) (25 shared connections)
+- [Community 389](Community_389.md) (20 shared connections)
+- [Community 19](Community_19.md) (19 shared connections)
+- [Community 65](Community_65.md) (18 shared connections)
+- [Community 76](Community_76.md) (18 shared connections)
 - [Community 1](Community_1.md) (17 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `extern/moira/Moira/MoiraDebugger.h`
 - `src/BuildInfo.hpp`
+- `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
 - `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
 - `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
 - `src/audio/GmSynth.hpp`
 - `src/audio/MidiAlsa.hpp`
 - `src/audio/MidiDeviceProfiles.hpp`
@@ -62,17 +61,18 @@
 - `src/audio/MidiInHost.hpp`
 - `src/audio/MidiMessageParser.hpp`
 - `src/audio/MidiOutHost.hpp`
+- `src/audio/MidiTimecode.hpp`
 - `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/AudioMix.hpp`
-- `src/core/DebugReport.hpp`
 - `src/core/MachinePresets.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Rewind.hpp`
+- `src/core/Symbols.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1556 (100%)
-- INFERRED: 5 (0%)
+- EXTRACTED: 1526 (100%)
+- INFERRED: 7 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 2
 
-> 183 nodes
+> 184 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **Mode** (129 connections)
 - **MoiraDasmFPU_cpp.h** (15 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Mode** (14 connections)
+- **.isValidExtFPU()** (13 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::dasmFDbcc()** (9 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Moira::dasmFMove()** (9 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Moira::dasmFMovem()** (9 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
@@ -28,23 +29,22 @@
 - **Moira::dasmFBcc()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Moira::dasmFMovecr()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
 - **Moira::dasmFScc()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
-- **Moira::dasmFTrapcc()** (8 connections) — `extern/moira/Moira/MoiraDasmFPU_cpp.h`
-- *... and 158 more nodes in this community*
+- *... and 159 more nodes in this community*
 
 ## Relationships
 
 - [Community 0](Community_0.md) (150 shared connections)
-- [Community 112](Community_112.md) (111 shared connections)
-- [Community 284](Community_284.md) (52 shared connections)
-- [Community 125](Community_125.md) (51 shared connections)
-- [Community 4](Community_4.md) (48 shared connections)
-- [Community 370](Community_370.md) (37 shared connections)
+- [Community 112](Community_112.md) (98 shared connections)
+- [Community 284](Community_284.md) (54 shared connections)
+- [Community 125](Community_125.md) (48 shared connections)
+- [Community 4](Community_4.md) (47 shared connections)
 - [Community 109](Community_109.md) (36 shared connections)
 - [Community 134](Community_134.md) (36 shared connections)
 - [Community 16](Community_16.md) (35 shared connections)
+- [Community 370](Community_370.md) (33 shared connections)
 - [Community 391](Community_391.md) (33 shared connections)
-- [Community 74](Community_74.md) (23 shared connections)
-- [Community 63](Community_63.md) (22 shared connections)
+- [Community 74](Community_74.md) (24 shared connections)
+- [Community 81](Community_81.md) (20 shared connections)
 
 ## Source Files
 
@@ -60,8 +60,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 1605 (97%)
-- INFERRED: 43 (3%)
+- EXTRACTED: 1606 (97%)
+- INFERRED: 49 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

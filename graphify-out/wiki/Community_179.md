@@ -1,63 +1,63 @@
 # Community 179
 
-> 23 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
-- **.runTo()** (13 connections) — `src/core/Crossbar.hpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
-- **.setUnitsPerSecond()** (6 connections) — `src/core/Crossbar.hpp`
-- **.dspCycleAt()** (6 connections) — `src/core/Machine.hpp`
-- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
-- **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (6 connections) — `docs/PERFORMANCE.md`
-- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
-- **Rattrapage du DSP : ce qui coûtait, ce qui a été allégé (2026-12-10)** (5 connections) — `docs/PERFORMANCE.md`
-- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::notifyNext()** (4 connections) — `src/core/Crossbar.cpp`
-- **.setSndintLevel()** (4 connections) — `src/io/Mfp.hpp`
-- **.nextEvent()** (3 connections) — `src/core/Crossbar.hpp`
-- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
-- **onSndint** (3 connections) — `src/core/Crossbar.hpp`
-- **onSoundint** (3 connections) — `src/core/Crossbar.hpp`
-- **.reconfigure()** (2 connections) — `src/core/Crossbar.hpp`
-- **.run()** (2 connections) — `tests/crossbar_logic.cpp`
-- **onNextEvent** (2 connections) — `src/core/Crossbar.hpp`
-- **Interpréteur du DSP et compilation guidée par profil (2026-12-10)** (2 connections) — `docs/PERFORMANCE.md`
-- **function** (1 connections)
-- **Dsp56001** (1 connections)
+- **Dsp56001** (74 connections) — `src/io/Dsp56001.hpp`
+- **dspTab()** (19 connections) — `src/gui/ChipWindows.cpp`
+- **dspView()** (16 connections) — `src/core/DebugReport.cpp`
+- **drawChipsWindow()** (9 connections) — `src/gui/ChipWindows.cpp`
+- **Run** (6 connections) — `src/io/Dsp56001.hpp`
+- **Space** (6 connections) — `src/io/Dsp56001.hpp`
+- **nvramTab()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **reportText()** (6 connections) — `src/gui/ChipWindows.cpp`
+- **.disassemble()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.breakHit()** (4 connections) — `src/io/Dsp56001.hpp`
+- **hexField()** (4 connections) — `src/gui/ChipWindows.cpp`
+- **Machine** (4 connections)
+- **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.breakpoints()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.cycles()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.hasBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.resumeFromBreak()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.runState()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
+- **viewLabel()** (3 connections) — `src/gui/ChipWindows.cpp`
+- **DSP56001 — écarts de `dsp_cpu.c`/`dsp_core.c` corrigés d'après le manuel** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.clearBreakpoints()** (2 connections) — `src/io/Dsp56001.hpp`
+- **.interruptVector()** (2 connections) — `src/io/Dsp56001.hpp`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (13 shared connections)
-- [Community 189](Community_189.md) (10 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 163](Community_163.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 617](Community_617.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
+- [Community 163](Community_163.md) (31 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 397](Community_397.md) (6 shared connections)
+- [Community 621](Community_621.md) (5 shared connections)
+- [Community 174](Community_174.md) (5 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 128](Community_128.md) (4 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/DebugReport.cpp`
+- `src/gui/ChipWindows.cpp`
+- `src/io/Dsp56001.cpp`
 - `src/io/Dsp56001.hpp`
-- `src/io/Mfp.hpp`
-- `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (46%)
-- INFERRED: 50 (54%)
+- EXTRACTED: 117 (72%)
+- INFERRED: 45 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

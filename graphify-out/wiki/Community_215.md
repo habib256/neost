@@ -1,42 +1,54 @@
 # Community 215
 
-> 15 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
-- **produceAudioFrame()** (6 connections) — `src/web/main_web.cpp`
-- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
-- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
-- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
-- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
+- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
+- **liveFrameClock_** (9 connections) — `src/core/Shifter.hpp`
+- **Shifter::fetchWindowFrom()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.realLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::outsideHorizontalDe()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::recordSyncWrite()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::writeShifterRes()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::syncCpuBus()** (4 connections) — `src/core/Shifter.cpp`
+- **.datedResWriteCycle()** (3 connections) — `src/core/Shifter.hpp`
+- **Shifter::datedResWriteCycle()** (3 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::glueLineBytes()** (3 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::lineBorder336()** (2 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::setWakeState()** (2 connections) — `src/core/VideoGlue.cpp`
+- **.setStopInc()** (2 connections) — `src/core/Shifter.hpp`
+- **Cpu68k** (2 connections)
+- **VideoGlue::detectPhaseScroll()** (1 connections) — `src/core/VideoGlue.cpp`
+- **VideoGlue::startHBL()** (1 connections) — `src/core/VideoGlue.cpp`
+- **VideoGlue::updateLiveStartHBL()** (1 connections) — `src/core/VideoGlue.cpp`
+- **bus** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (21 shared connections)
-- [Community 451](Community_451.md) (2 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 5](Community_5.md) (13 shared connections)
+- [Community 120](Community_120.md) (9 shared connections)
+- [Community 466](Community_466.md) (6 shared connections)
+- [Community 396](Community_396.md) (4 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
+- [Community 245](Community_245.md) (2 shared connections)
+- [Community 169](Community_169.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (91%)
-- INFERRED: 4 (9%)
+- EXTRACTED: 62 (85%)
+- INFERRED: 11 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

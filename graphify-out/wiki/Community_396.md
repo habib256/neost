@@ -1,6 +1,6 @@
 # Community 396
 
-> 82 nodes
+> 74 nodes
 
 ## Key Concepts
 
@@ -10,8 +10,6 @@
 - **VideoGlue::replayGlue()** (7 connections) — `src/core/VideoGlue.cpp`
 - **.updateGlueState()** (6 connections) — `src/core/Shifter.hpp`
 - **VideoGlue::liveGlueCatchUp()** (6 connections) — `src/core/VideoGlue.cpp`
-- **SyncWrite** (5 connections) — `src/core/Shifter.hpp`
-- **Balayage GLUE — la machine de NeoST contre le modèle GSTMCU** (5 connections) — `docs/GLUE_SWEEP.md`
 - **2. Vidéo / Shifter / Glue (video.c, spec512.c, conv_st.c)** (5 connections) — `docs/HATARI_MAPPING.md`
 - **PhaseEvent** (4 connections) — `src/core/Shifter.hpp`
 - **.liveGlueCatchUp()** (4 connections) — `src/core/Shifter.hpp`
@@ -29,22 +27,24 @@
 - **V3 est CLOS : l'attribution de ligne à la grille réelle devient le défaut — et le verrou ne faisait rien (2026-09-01)** (2 connections) — `CHANGELOG.md`
 - **Comment** (2 connections) — `docs/GLUE_SWEEP.md`
 - **Chiffrage** (2 connections) — `docs/HYPOTHESES_ST.md`
-- *... and 57 more nodes in this community*
+- **.liveLineDisplayed()** (1 connections) — `src/core/Shifter.hpp`
+- **size_t** (1 connections)
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 62](Community_62.md) (6 shared connections)
-- [Community 327](Community_327.md) (5 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 120](Community_120.md) (5 shared connections)
 - [Community 5](Community_5.md) (4 shared connections)
-- [Community 197](Community_197.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
+- [Community 215](Community_215.md) (4 shared connections)
+- [Community 327](Community_327.md) (3 shared connections)
+- [Community 471](Community_471.md) (3 shared connections)
 - [Community 32](Community_32.md) (2 shared connections)
 - [Community 354](Community_354.md) (2 shared connections)
-- [Community 471](Community_471.md) (2 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
 - [Community 219](Community_219.md) (2 shared connections)
-- [Community 232](Community_232.md) (2 shared connections)
+- [Community 169](Community_169.md) (2 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 98 (72%)
-- INFERRED: 39 (28%)
+- EXTRACTED: 91 (71%)
+- INFERRED: 38 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 37
 
-> 100 nodes
+> 88 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
 - **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
-- **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
 - **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
 - **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
 - **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
@@ -29,34 +28,33 @@
 - **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
 - **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- *... and 75 more nodes in this community*
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (113 shared connections)
-- [Community 9](Community_9.md) (50 shared connections)
-- [Community 185](Community_185.md) (14 shared connections)
-- [Community 264](Community_264.md) (12 shared connections)
-- [Community 57](Community_57.md) (10 shared connections)
-- [Community 88](Community_88.md) (6 shared connections)
+- [Community 12](Community_12.md) (121 shared connections)
+- [Community 9](Community_9.md) (47 shared connections)
+- [Community 100](Community_100.md) (13 shared connections)
+- [Community 264](Community_264.md) (11 shared connections)
+- [Community 88](Community_88.md) (7 shared connections)
+- [Community 57](Community_57.md) (7 shared connections)
 - [Community 292](Community_292.md) (6 shared connections)
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 557](Community_557.md) (5 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
 - [Community 245](Community_245.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 397](Community_397.md) (4 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 433 (77%)
-- INFERRED: 129 (23%)
+- EXTRACTED: 418 (78%)
+- INFERRED: 120 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---
