@@ -273,10 +273,6 @@
         <select id="demoSel" title="Games and demos with their machine settings"></select>
         <button id="btnDemo" class="primary" title="Rebuild the machine for this demo (reloads the page) and boot it">Run</button>
       </div>
-      <div id="demoRomPrompt" hidden>
-        <label class="file" for="demoRomFile">Load Atari TOS 1.04 for Cubase Lite…</label>
-        <input id="demoRomFile" type="file" accept=".img,.rom,.tos,.bin">
-      </div>
       <div id="demoInfo" class="keyhint"></div>
       <div class="row">
         <button id="btnJoy" class="toggle" title="Arrows + right Alt = joystick (USB pads work too, and are always detected)">Keyboard joystick: off</button>
@@ -596,9 +592,9 @@
       // Falcon030 (2026-12-10, disks/etalons/falcon/README.txt) : l'archive d'origine,
       // servie à côté de la page (wasm/demos/), devient C: au lancement et le bureau
       // d'EmuTOS 512 Ko démarre le programme ; moniteur RGB. Validées à l'œil par l'auteur.
-      { id: 'cubase', title: 'Cubase Lite — Steinberg', file: '/disks/cubase_lite.st',
+      { id: 'cubase', title: 'Cubase Lite — Steinberg', file: '/cubase-lite-emutos.st',
         machine: 'megast', mem: '1m', params: { mono: '1' }, rom: '/roms/etos192us.img',
-        requiredRom: '/roms/tos104fr.img', hint: 'Requires Atari TOS 1.04 and a monochrome monitor.' },
+        hint: 'Press numeric keypad Enter or click Play to start playback.' },
       { id: 'freemint', title: 'FreeMiNT 1.19 — Falcon 68040', ide: 'demos/freemint-040.ide.gz',
         machine: 'falcon', mem: '14m', monitor: 'vga', rom: '/roms/etos512us.img',
         params: { profile: 'falcon040', falconcpu: '68040', mhz: '32', ttram: '64m' },
@@ -638,7 +634,7 @@
       demo = null;
     } else if (demo) {
       // Démo sur disque dur (Falcon) : la disquette par défaut en A:, C: monté à « prêt ».
-      demoArgs = [demo.rom, (!demo.requiredRom && demo.file) || '/disks/diskA.st'];
+      demoArgs = [demo.rom, demo.file || '/disks/diskA.st'];
     }
     var isSteFamily = (machineParam === 'ste' || machineParam === 'megaste');
 
@@ -723,6 +719,34 @@
     // Démo demandée : ROM et disquette en argv (main de main_web.cpp), lus au boot.
     if (demoArgs) Module.arguments = demoArgs;
 
+    // La disquette distribuée reste intacte. Avant main(), adapter sa copie en RAM
+    // pour ce seul lancement. Les adresses sont des offsets de texte de MROS 2.15.
+    if (demo && demo.id === 'cubase') Module.onRuntimeInitialized = function () {
+      var disk = Module.FS.readFile('/disks/cubase_lite.st');
+      if (zipCrc32(disk) !== 0x873ddef8) {
+        Module.setStatus('Unrecognized Cubase Lite disk image.');
+        throw new Error('Cubase Lite disk checksum mismatch');
+      }
+      var text = 359424 + 28; // MROS2_15 contigu, après son en-tête PRG
+      disk.set(new TextEncoder().encode('EMUDESK INF'), 3840); // entrée FAT de DESKTOP.INF
+      // Ne pas rechercher de signatures de code dans les routines privées du TOS.
+      disk.set([0x60, 0x22], text + 0x1866); // clavier : passer à Iorec()
+      disk.set([0x60, 0x6a], text + 0x192a); // timer : conserver et chaîner le vecteur d’origine
+      disk.set([0x4e, 0x75], text + 0x1ab0); // souris et VDI : garder les deux
+      disk.set([0x4e, 0x75], text + 0x1c40); // vecteurs sauvegardés, sans recopier la ROM
+      // Dans l’IRQ ACIA, MROS conserve le MIDI. Confier l’octet IKBD au
+      // gestionnaire clavier/souris public Kbdvbase()->ikbdsys d’EmuTOS.
+      disk.set([
+        0x48, 0xe7, 0x10, 0x14, // movem.l d3/a3/a5,-(sp)
+        0x20, 0x6d, 0x00, 0x44, // movea.l kbdvecs(a5),a0
+        0x20, 0x68, 0x00, 0x20, // movea.l ikbdsys(a0),a0
+        0x4e, 0x90,             // jsr (a0)
+        0x4c, 0xdf, 0x28, 0x08, // movem.l (sp)+,d3/a3/a5
+        0x60, 0x04              // bra.s : reprendre la boucle ACIA
+      ], text + 0x204a);
+      Module.FS.writeFile(demo.file, disk);
+    };
+
     function setStatusOk(text) {
       if (statusEl) { statusEl.textContent = text; statusEl.className = 'ok'; }
     }
@@ -797,15 +821,6 @@
       initDongles();     // page Dongles : peuple les listes, rebranche le choix gardé
       if (window.neostKbdRelabel) neostKbdRelabel();   // clavier à l'écran : pays du TOS
       hdFromUrl();       // lien de cours : ?hd= ?boot= ?mono=
-      if (demo && demo.requiredRom) {
-        if (fsExists(demo.requiredRom) && callLoadTos(demo.requiredRom)) {
-          document.getElementById('romSel').value = romPrev = demo.requiredRom;
-          mountWithAutoTos(demo.file, demo.title);
-        } else {
-          document.getElementById('demoRomPrompt').hidden = false;
-          Module.setStatus('Choose your Atari TOS 1.04 ROM to start Cubase Lite.');
-        }
-      }
       neostReadyResolve();
       window.dispatchEvent(new Event('neost-ready'));
     };
@@ -1664,7 +1679,7 @@
         var d = findDemo(sel.value);
         if (!d) { info.textContent = ''; return; }
         info.textContent = 'Atari ' + (MACHINE_LABELS[d.machine] || d.machine) + ' · ' +
-          (MEM_LABELS[d.mem] || d.mem) + (d.requiredRom ? ' · Monochrome · Atari TOS 1.04' : d.monitor ? ' · ' + d.monitor.toUpperCase() + ' · EmuTOS'
+          (MEM_LABELS[d.mem] || d.mem) + (d.params && d.params.mono ? ' · Monochrome · EmuTOS' : d.monitor ? ' · ' + d.monitor.toUpperCase() + ' · EmuTOS'
                                                    : ' · EmuTOS 50 Hz') + (d.hint ? ' — ' + d.hint : '');
       }
       sel.addEventListener('change', function () { describe(); focusScreen(); });
@@ -1725,11 +1740,6 @@
           Module.setStatus('Not a TOS image: ' + file.name + ' (no TOS header) — machine untouched.');
           return;
         }
-        var romPrompt = document.getElementById('demoRomPrompt');
-        if (!romPrompt.hidden && (data[2] !== 1 || data[3] !== 4)) {
-          Module.setStatus('Cubase Lite requires Atari TOS 1.04.');
-          return;
-        }
         var path = '/userroms/' + safeBase(file.name, m[0].length, 'tos') + '.' + m[1].toLowerCase();
         // Un dépôt homonyme ne remplace le fichier associé au menu qu'après
         // acceptation par le cœur. Le chargement et le renommage sont synchrones.
@@ -1759,7 +1769,6 @@
         romUserChosen = true;
         session.userRom = true;
         setStatusOk('ROM: ' + file.name + ' — cold boot. It stays in this page only.');
-        if (!romPrompt.hidden && mountWithAutoTos(demo.file, demo.title)) romPrompt.hidden = true;
         focusScreen();
       });
     }
@@ -2307,8 +2316,7 @@
 
     var isTouchDevice = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     if (isTouchDevice) document.documentElement.classList.add('touch');
-    [['demoRomFile', loadLocalRom],
-     ['fileInsertB', function (f) { mountLocalFile(f, false, true); }],
+    [['fileInsertB', function (f) { mountLocalFile(f, false, true); }],
      ['fileInsert', function (f) { mountLocalFile(f, false); }],
      ['fileOpen', function (f) { dropLocalFile(f, false); }]].forEach(function (p) {
       document.getElementById(p[0]).addEventListener('change', function () {

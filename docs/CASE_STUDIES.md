@@ -980,6 +980,22 @@ Empreintes SHA-256 de la recette :
 - disque : `1492a39ac6a8cf9b27461e818ffaffebb109bb064187a8050d715078d87a7a72` ;
 - ROM : `c005b0ae8ccd5bf2569add2a0d0a42583b2fb70eec3e1202d82311e96664a88e`.
 
+## Cubase Lite sur le web avec EmuTOS
+
+Le lanceur `?demo=cubase` démarre un Mega ST monochrome avec EmuTOS 192 Ko.
+Le MROS 2.15 de la disquette freeware cherche du code privé du TOS dans le
+gestionnaire ACIA et dans les vecteurs du timer et de la souris. Avec la ROM
+EmuTOS 192 FR, le programme d'origine affiche « Panic: Bus Error ».
+
+Le lanceur adapte en mémoire une copie de la disquette reconnue par son CRC.
+Il nomme le fichier de démarrage `EMUDESK.INF`, laisse les vecteurs graphiques
+et du timer à EmuTOS et appelle `Kbdvbase()->ikbdsys` pour le clavier et la
+souris. MROS garde le traitement de l'ACIA MIDI. Le code est dans
+`web/shell.html`. La disquette source garde son MROS 2.15 d'origine.
+Le banc web vérifie le titre de la fenêtre Arrange. En headless, la lecture de
+`ALBERTAM.ALL` avec le MROS adapté sous EmuTOS a passé la comparaison des
+200 premières notes avec le fichier MIDI de référence.
+
 ## Cubase Lite « figé » au chargement d'un morceau : le câble MIDI de bouclage (2026-08-21)
 
 Cubase Lite (CB_LITE.PRG 1996, MROS) démarre et fonctionne sous TOS 1.04 (sous EmuTOS il

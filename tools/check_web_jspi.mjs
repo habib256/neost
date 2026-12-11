@@ -1092,11 +1092,6 @@ async function main() {
         await loadPage(cdp, base, `?machine=${d.machine}&mem=${d.mem}${mon}&demo=${d.id}`, {});
         const page = await cdp.ev(`[document.getElementById('romSel').value, driveA,
           document.getElementById('status').textContent]`);
-        if (d.requiredRom && await cdp.ev("!document.getElementById('demoRomPrompt').hidden")) {
-          check(page[1] === '/disks/diskA.st' && page[2].includes('TOS 1.04'),
-                'Cubase Lite requests an Atari ROM in a free-only build');
-          continue;
-        }
         const logs = cdp.logs.join('\n');
         await sleep((wait[d.id] || 20) * 1000);
         const shot = await cdp.ev(`new Promise((res) => {
@@ -1112,12 +1107,33 @@ async function main() {
           };
           Module.ccall('neost_screenshot', null, [], []);
         })`);
+        if (d.id === 'cubase') {
+          // Empreinte du titre « ARRANGE - CUBASE-LITE » en 640×400 mono,
+          // indépendante du pointeur et des compteurs de transport.
+          let arrange = false;
+          for (let i = 0; i < 60 && !arrange; i++) {
+            arrange = await cdp.ev(`new Promise(resolve => {
+              const previous = window.neostOnScreenshot;
+              window.neostOnScreenshot = (px, w, h) => {
+                window.neostOnScreenshot = previous;
+                let hash = 2166136261;
+                for (let y = 20; y < 33; y++)
+                  for (let x = 220; x < 420; x++)
+                    hash = Math.imul(hash ^ Number(px[4 * (y * w + x)] > 127), 16777619);
+                resolve(w === 640 && h === 400 && (hash >>> 0) === 0x28820c17);
+              };
+              Module.ccall('neost_screenshot', null, [], []);
+            })`);
+            if (!arrange) await sleep(1000);
+          }
+          check(arrange, 'Cubase Lite opens Arrange under the bundled EmuTOS ROM');
+        }
         const machTxt = `machine: ${d.machine} | RAM: ${d.mem}`;
         const file = d.file || '/disks/diskA.st';
         const logsAfter = cdp.logs.join('\n');
         const hdOk = !d.hd || (/gemdos/i.test(logsAfter) &&
           logsAfter.includes(d.resume ? '[state] load OK' : 'autostart'));
-        const ok = page[0] === (d.requiredRom || d.rom) && page[1] === file && (/^Demo: /.test(page[2]) || !!d.hd || !!d.ide || !!d.requiredRom)
+        const ok = page[0] === d.rom && page[1] === file && (/^Demo: /.test(page[2]) || !!d.hd || !!d.ide)
           && logs.includes(`TOS loaded: ${d.rom}`) && logs.includes(`drive A: ${file}`)
           && logs.includes(machTxt) && hdOk;
         console.log(`[web-jspi] demos: ${d.id.padEnd(10)} ${d.machine}/${d.mem} ` +
