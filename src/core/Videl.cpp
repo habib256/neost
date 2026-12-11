@@ -114,6 +114,36 @@ Videl::LineMode Videl::currentMode() const {
     return m;
 }
 
+// [B] Falcon Service Guide § 2.1.8 : la vidéo retarde DTACK en ST-RAM.
+// [E] Czuba, RAM_DEBI.TXT : rafales de 17 longs, 3 horloges puis 1 par long.
+// [F] Phase des demandes : réparties selon les octets lus pendant le DE.
+// En mode doublé la grille du VIDEL regroupe deux balayages dans une ligne.
+int Videl::ramWait16(int halfBusCycle) const {
+    if (!beam_ || !frame_.timing.valid) return 0;
+    int line;
+    int64_t pos;
+    LineTiming lt;
+    if (!locate(beam_(), line, pos, lt) || !lineDisplayed(line)) return 0;
+    const int copies = frame_.timing.dbl;
+    const int period = 2 * lt.cycles / copies;
+    const int span = std::min(period, 2 * (lt.deEnd - lt.deStart));
+    // Le DE est centré dans la ligne source pour les lignes doublées.
+    const int start = 2 * lt.deStart - (copies - 1) * period / 2;
+    int phase = int(2 * pos + halfBusCycle) - start;
+    if (phase < 0) phase += 2 * lt.cycles;
+    if (phase >= period) phase %= period;
+    if (phase >= span) return 0;
+    const int y = line - frame_.timing.dispStartLine;
+    const LineMode mode = latched_ && latchLine_ == y ? latch_ : currentMode();
+    const int bytes = int(lineFetch(mode));
+    if (!bytes) return 0;
+    constexpr int burst = 17 * 4;
+    const int offset = (phase * bytes / span / burst) * burst;
+    const int begin = (offset * span + bytes - 1) / bytes;
+    const int clocks = 2 + (std::min(burst, bytes - offset) + 3) / 4;
+    return std::max(0, std::min(span, begin + clocks) - phase);
+}
+
 // Octets lus pendant le DE et pas d'une ligne affichée à la suivante. [D] Hatari
 // ConvGen_ConvertWithoutZoom @ a03cd7c3 : LWD + LOF mots, plus un groupe de bpp mots si le
 // défilement fin est actif (lecture anticipée, comme le STE). [D] Hatari VIDEL_VideoRasterHBL

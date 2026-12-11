@@ -293,6 +293,82 @@ void testFalconMoveCache() {
     expect(d[4] + d[5] == 4, "Falcon caches : 2 x MOVE.L (A0),D3 = 8 horloges (tableau 68030)", d[4] + d[5]);
 }
 
+// DSPBench RX 16 bits : même boucle de MOVE.W port → RAM, sans le coût de DBF.
+// En cache d'instructions, 7 + (2 × 3 − 2) + (4 − 2) − 2 = 11 horloges
+// par mot hors contention. Une paire entière évite l'arrondi du bus à 8 MHz.
+void testFalconDspWordRead() {
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // move #$2700,sr
+        0x11FC, 0x0021, 0x8007,             // Falcon 16 MHz
+        0x7001, 0x4E7B, 0x0002,             // cache d'instructions seul
+        0x41F8, 0xA206, 0x43F8, 0x2000,     // lea $ffffa206.w,a0 ; lea $2000.w,a1
+        0x7201,                             // deux tours
+        0x32D0, 0x32D0,                     // move.w (a0),(a1)+ deux fois
+        0x51C9, 0xFFFA, 0x60FE,             // dbf d1,boucle ; bra *
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 7 + 3);
+    const auto d = stepTimes(m, 2);
+    expect(d[0] + d[1] == 11, "Falcon 16 MHz : deux mots du DSP vers la RAM en 22 horloges", d[0] + d[1]);
+}
+
+// En cache d’instructions, deux MOVE.W D0,(A0) vers TXM/TXL coûtent chacun
+// 3 horloges de table + 3 + 3 sur le port − 2 déjà comptées, soit 7 horloges.
+void testFalconDspWordWrite() {
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700,                     // move #$2700,sr
+        0x11FC, 0x0021, 0x8007,             // Falcon 16 MHz
+        0x7001, 0x4E7B, 0x0002,             // cache d’instructions seul
+        0x41F8, 0xA206, 0x7201,             // lea $ffffa206.w,a0 ; moveq #1,d1
+        0x3080, 0x3080,                     // move.w d0,(a0) deux fois
+        0x51C9, 0xFFFA, 0x60FE,             // dbf d1,boucle ; bra *
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 6 + 3);
+    const auto d = stepTimes(m, 2);
+    expect(d[0] + d[1] == 7, "Falcon 16 MHz : deux écritures de mot depuis D0 vers le DSP en 14 horloges", d[0] + d[1]);
+}
+
+// Après le premier tour le code est en cache. Chaque tour lit ensuite les deux
+// moitiés d'une nouvelle entrée du cache D. Sauver entre les MOVE doit garder
+// le crédit du second mot, y compris si l'on exécute la suite avant de restaurer.
+void testFalconDspStreamResume() {
+    Machine m(1u << 20, CpuCore::Moira, MachineType::Falcon);
+    m.bus.rom = romWith({
+        0x46FC, 0x2700, 0x11FC, 0x0021, 0x8007,
+        0x203C, 0, 0x0101, 0x4E7B, 0x0002, // caches I et D actifs
+        0x41F8, 0x2000, 0x43F8, 0xA206,
+        0x7202, 0x3298, 0x3298,            // deux MOVE.W (A0)+,(A1)
+        0x51C9, 0xFFFA, 0x60FE,
+    });
+    m.bus.romBase = 0xE00000;
+    m.freezeHostClocks();
+    m.reset();
+    stepTimes(m, 7 + 3 + 1);
+    std::vector<uint8_t> saved;
+    expect(m.saveState(saved), "Falcon DSP : sauver entre les deux mots", 0);
+    std::vector<uint8_t> oldCpu;
+    auto oldWriter = StateArchive::saver(oldCpu);
+    m.cpu.serialize(oldWriter, false);
+    const auto direct = stepTimes(m, 3);
+    expect(m.loadState(saved.data(), saved.size()), "Falcon DSP : restaurer le demi-transfert", 0);
+    const auto resumed = stepTimes(m, 3);
+    expect(direct == resumed, "Falcon DSP : mêmes dates après la reprise du flux", resumed[0]);
+    // Une image CPU v91 n'a pas le mot attendu. Comparer les dates prouve que
+    // le point de sauvegarde exerce effectivement le crédit de deux horloges.
+    expect(m.loadState(saved.data(), saved.size()), "Falcon DSP : recharger le point témoin", 0);
+    auto oldReader = StateArchive::loader(oldCpu.data(), oldCpu.size());
+    m.cpu.serialize(oldReader, false);
+    const auto old = stepTimes(m, 3);
+    expect(oldReader.ok() && oldReader.consumed() && old[0] == resumed[0] + 1,
+           "Falcon DSP : le second mot gagne deux horloges CPU", old[0] - resumed[0]);
+}
 int testBus030Cycles() {
     g_fail = 0;
     testFalcon();
@@ -301,6 +377,9 @@ int testBus030Cycles() {
     testFalconFullFormatCache();
     testFalconFieaCache();
     testFalconMoveCache();
+    testFalconDspWordRead();
+    testFalconDspWordWrite();
+    testFalconDspStreamResume();
     testTt();
     return g_fail;
 }

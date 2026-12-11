@@ -214,6 +214,11 @@ struct Dsp56001::Core {
     // Trace de mise au point (NEOST_DSP_TRACE=début[:nombre], en cycles DSP) : une ligne par
     // instruction sur stderr. Hors état.
     uint64_t traceFrom = ~uint64_t(0), traceLeft = 0;
+    // Trace bornée TX/HRX, déclenchée par le PC du DSP. Hors état invité.
+    unsigned hostTracePc = 0;
+    uint64_t hostTraceLeft = 0, hostSyncCycle = 0;
+    bool hostTraceStarted = false;
+    void traceHostWord(const char* event, uint32_t value, uint64_t cycle);
     unsigned warnings = 0;
     static constexpr bool isDsp_in_disasm_mode = false;
 

@@ -484,6 +484,12 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
             // [B] Atari Falcon030 Service Guide C303062-001, § 1.0-1.1 : 1, 4 ou 14 Mo
             // (machineRamBytes) ; pas de TT-RAM. L'aide « 512 KB = the 1985 machine » ne le
             // concernait pas. 640 × 480 × 2 octets = 600 Kio : calcul, pas une mesure.
+            if (cfg.falconCpu == "dfb1") {
+                ImGui::TextDisabled("DFB1 local SDRAM");
+                ImGui::RadioButton("64 MB##dfb1", &ui.pendTtRamMiB, 64);
+                ImGui::RadioButton("128 MB##dfb1", &ui.pendTtRamMiB, 128);
+                break;
+            }
             ImGui::TextWrapped("Falcon030: 1, 4 or 14 MB of ST-RAM on the motherboard, "
                                "no TT-RAM. A 640x480 true colour screen alone takes 600 KB "
                                "of it.");

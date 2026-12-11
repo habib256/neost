@@ -132,7 +132,7 @@ MemoryMap describeBus(const Bus& bus) {
         m[Region::Ide].base = 0xF00000u;
         m[Region::Ide].bytes = HeatMap::regionLimit(Region::Ide);
     }
-    m.falconFastRam = bus.falcon040();
+    m.falconFastRam = bus.falconFastRam();
     m.addressDigits = bus.addressMask() > 0xFFFFFFu ? 8 : 6;
     return m;
 }
@@ -1170,7 +1170,7 @@ std::vector<NamedRange> namedRanges(const Bus& bus) {
     stRam(0x800, 0xFFFFFFFFu, "RAM", "User RAM");
     if (bus.wide32() && !bus.ttRam.empty()) {
         const uint32_t n = uint32_t(std::min<std::size_t>(bus.ttRam.size(), HeatMap::regionLimit(Region::TtRam)));
-        if (bus.falcon040()) v.push_back({Region::TtRam, 0, n - 1, "FAST", "Falcon Fast RAM"});
+        if (bus.falconFastRam()) v.push_back({Region::TtRam, 0, n - 1, "FAST", "Falcon Fast RAM"});
         else v.push_back({Region::TtRam, 0, n - 1, "TTRAM", "TT-RAM (Fast RAM)"});
     }
     if (!bus.rom.empty()) {

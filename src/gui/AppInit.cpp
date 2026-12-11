@@ -563,9 +563,9 @@ int appInit(App& A, int argc, char** argv) {
     if (machType0 == MachineType::Falcon) {
         FalconCpu fcpu = FalconCpu::Mc68030;
         parseFalconCpu(cfg.falconCpu, fcpu);
-        machine.setFalconCpu(fcpu, cfg.falconCpuMhz);
+        machine.setFalconCpu(fcpu, fcpu == FalconCpu::Dfb1 ? 50 : cfg.falconCpuMhz);
     }
-    if (machType0 == MachineType::Tt || machine.bus.falcon040())
+    if (machType0 == MachineType::Tt || machine.bus.falconFastRam())
         machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
     machine.bus.setTtHdFloppy(!cfg.ttFloppyDd);
     A.hardwareOptionsApply();   // coprocesseur et moniteur du Falcon, avant le résumé ci-dessous

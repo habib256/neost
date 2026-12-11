@@ -95,6 +95,7 @@ public:
     // sched.now() + cyclesRunInQuantum() (le delta intra-quantum est désormais
     // intégré au cœur, dispatché par sync()).
     int64_t busClockNow() const;
+    void rebaseDfbClock(int64_t busDate); // changement du quartz de la carte mère
     int64_t busClockOfInstance() const;   // idem, sans passer par la machine active
     void    skipBreakpointOnce();         // pas-à-pas : exécuter l'instruction courante
 
@@ -344,7 +345,7 @@ public:
 
     // Save-state : état interne du cœur Moira (registres, prefetch, horloge, IPL, flags)
     // + les compteurs de timing du wrapper. Symétrique save/load (cf. StateArchive).
-    void serialize(StateArchive& ar);
+    void serialize(StateArchive& ar, bool hasDspStreamWord = true);
 
     // --- Débogueur : breakpoints PC (réutilise le conteneur Guards de Moira) --------
     // Sémantique « break-before » : l'exécution s'arrête AVANT d'exécuter l'instruction

@@ -660,7 +660,7 @@ static void testMachinePresets() {
     std::printf("Modèles de la barre d'outils\n");
     std::size_t n = 0;
     const neost::MachinePreset* all = neost::machinePresets(n);
-    checkBool("neuf modèles", n == 9, true);
+    checkBool("dix modèles", n == 10, true);
     bool idsOk = true, memOk = true, matchOk = true, monOk = true, falconOk = true;
     for (std::size_t i = 0; i < n; ++i) {
         const auto& p = all[i];
@@ -671,7 +671,7 @@ static void testMachinePresets() {
         const auto* m = neost::matchMachinePreset(p.machine, ram, p.fastRamMiB, p.falconCpu, p.falconMhz, p.fpu);
         if (m != &p) { matchOk = false; std::printf("  %s reconnu comme %s\n", p.id, m ? m->id : "aucun"); }
         if (p.machine == MachineType::Falcon) monOk &= neost::presetFalconMonitorId(p.monitor) != nullptr;
-        if (p.falconCpu != FalconCpu::Mc68030) falconOk &= p.machine == MachineType::Falcon && p.emuTosOnly;
+        if (falconCpuIs040(p.falconCpu)) falconOk &= p.machine == MachineType::Falcon && p.emuTosOnly;
     }
     checkBool("identifiants uniques et retrouvés", idsOk, true);
     checkBool("ST-RAM acceptée telle quelle par chaque machine", memOk, true);
@@ -717,6 +717,7 @@ static void testMachinePresets() {
     checkInt("Mega STE : TOS 2.06 (pas 2.05)", pick("megaste", &etosFr, roms), 15);
     checkInt("TT030 sous EmuTOS FR : TOS 3.06 (DE avant UK, ordre des fichiers)", pick("tt", &etosFr, roms), 16);
     checkInt("Falcon 030 : TOS 4.04 (pas 4.00)", pick("falcon", &etosFr, roms), 20);
+    checkInt("DFB1 : EmuTOS 512 Ko installe son Alt-RAM", pick("dfb1", &etosFr, roms), 4);
     checkInt("Falcon 040 : EmuTOS 512 Ko seulement", pick("falcon040", &etosFr, roms), 4);
     const std::vector<TosInfo> onlyEmu = { roms[0], roms[1], roms[2], roms[3], roms[4], roms[5] };
     checkInt("520 ST sans TOS Atari : EmuTOS 192 Ko US (pays de la ROM courante)", pick("520st", &etosUs, onlyEmu), 1);
@@ -6809,6 +6810,24 @@ static void testFalcon040Profile() {
               [] { Machine f(4u << 20, CpuCore::Moira, MachineType::Falcon);
                    return f.setTtRamSize(16u << 20); }(), false);
     Machine f(4u << 20, CpuCore::Moira, MachineType::Falcon);
+    Config dfb;
+    parseConfigLine(dfb, "falcon_cpu=dfb1");
+    parseConfigLine(dfb, "falcon_cpu_mhz=50");
+    std::ostringstream savedDfb;
+    writeConfigKeys(savedDfb, dfb, true);
+    checkBool("Configuration DFB1 persistée", savedDfb.str().find("falcon_cpu=dfb1\nfalcon_cpu_mhz=50") != std::string::npos, true);
+    checkBool("DFB1 décodée et installée à 50 MHz", parseFalconCpu("dfb1", c) && f.setFalconCpu(c, 50)
+              && !f.cpu.is040() && f.cpu.falconCpuMhz() == 50 && f.bus.ttRam.size() == (64u << 20), true);
+    checkBool("DFB1 : les barrettes de 16 Mio sont refusées", f.setTtRamSize(16u << 20), false);
+    checkBool("DFB1 : bord supérieur des 64 Mio", !f.bus.busFault(0x04ffffffu) && f.bus.busFault(0x05000000u), true);
+    f.bus.write32(0x01ffa204u, 0xabcdef98);
+    checkHex("DFB1 : l'Alt-RAM ne replie pas le port hôte DSP", f.bus.read32(0x01ffa204u), 0xabcdef98);
+    checkHex("DFB1 : A31..28 hors décodage de la SDRAM", f.bus.read32(0x11ffa204u), 0xabcdef98);
+    checkBool("DFB1 : la copie $FF du registre reste sur la carte mère",
+              f.bus.busFault(0xfff1dfb0u), true);
+    checkHex("DFB1 : version du CPLD sur D7..0", f.bus.read16(0xf1dfb0) & 255, 1);
+    f.bus.write16(0xf1dfb2, 0x1234);
+    checkHex("DFB1 : registre de contrôle", f.bus.read16(0xf1dfb2) & 255, 0x34);
     checkBool("Falcon : 68040 accepté", f.setFalconCpu(FalconCpu::Mc68040), true);
     checkBool("Falcon à 68040 : RAM rapide de 16 Mio", f.setTtRamSize(16u << 20), true);
     checkHex("Falcon à 68040 : masque de 32 bits", f.bus.addressMask(), 0xFFFFFFFFu);

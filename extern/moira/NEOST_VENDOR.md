@@ -1080,6 +1080,17 @@ inchangé (16 793 tours, dans sa fenêtre). CoreMark Falcon 16 MHz ST haute 5,99
 Warum, Autowaschen Verboten, Sonolumineszenz et Lockup : aucun écrasement. Garde :
 `neost-selftest`, `testFalconMoveCache` (`tests/bus030_logic.cpp`).
 
+## MC68030, recouvrement interne de MOVE.W (2026-12-10)
+
+Pour une source et une destination (An) ou (An)+, avec le cache d’instructions actif,
+`readMoveSourceForIndirectDst` compte le recouvrement entre la fin de la lecture et le début
+de l’écriture selon MC68030 UM § 11.3.4 (équation 11-2), § 11.5 et § 11.6.
+La tête de deux horloges recouvre une horloge de lecture, ou deux avec attente.
+Une lecture servie par le cache de données bénéficie déjà de sa remise. La reprise
+d’un cycle de donnée terminé suit le chemin habituel. Le test `testFalconDspWordRead`
+vérifie deux transferts par mot entre port DSP et RAM. La copie longue fait l’objet
+d’un contrôle indépendant avec NemBench.
+
 ## ~~MC68040 : écriture fautive terminée, pas relancée~~ et ~~MMU : accès à cheval sur deux pages~~ (2026-12-09)
 
 Deux patches locaux du 2026-12-09 (`2d238cee`), intégrés par l'amont le même jour sous une
@@ -1087,3 +1098,11 @@ forme réécrite (PR #61 et #62, épingle `8668f3d8`) : ce ne sont plus des patc
 « Mise à jour amont du 2026-12-09 » en tête de fichier pour ce qui a changé entre la copie
 locale et la version fusionnée. Le récit de la panne de `ld.so` qui les a motivés (relogement
 appliqué deux fois, `nonzero padding in e_ident`) reste dans `CHANGELOG.md` au 2026-12-09.
+
+## MC68030, registres de traduction transparente avec TC.E à zéro
+
+[B] MC68030UM § 9.7.3. `Moira::translate` laisse le 68030 évaluer TT0 et TT1
+lorsque la traduction de pages est coupée. `MMU030::translate` renvoie alors
+l’adresse directement en cas d’absence de correspondance. DSPBench 3.0b sur
+Falcon termine avec TC à zéro et TT1.CI couvrant le port hôte du DSP.
+Le test de régression est dans `tests/tt_ciin_logic.cpp`.

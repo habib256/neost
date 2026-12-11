@@ -32,7 +32,7 @@ struct MachinePreset {
     const char*   label;       // libellé de l'interface (anglais)
     MachineType   machine;
     const char*   mem;         // ST-RAM, au format de parseRamBytes (« 512k », « 4m »)
-    int           fastRamMiB;  // TT-RAM du TT, RAM rapide du Falcon à 68040 ; 0 = aucune
+    int           fastRamMiB;  // TT-RAM du TT, RAM rapide du Falcon accéléré ; 0 = aucune
     FalconCpu     falconCpu;   // Falcon seulement
     int           falconMhz;   // Falcon seulement : 16 ou 32
     // Coprocesseur flottant tel que livré : support du Mega STE et du Falcon030 peuplé ou

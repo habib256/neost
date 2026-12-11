@@ -795,7 +795,7 @@ def check_misc(dump):
 #      (l'émetteur d'échantillons de Warum), vers une boucle DSP de 26 Tc par mot, la cadence de
 #      Warum en P:$25A8-$25B0 : jclr 6 + move 4 + 7 nop 14 + add 2. La seconde passe tourne en
 #      cache ;
-#   4. le DSP rend la somme des 2 × NB mots ; le 68030 la pose en RES5 + 4, puis « DSPB ».
+#   4. le DSP renvoie les 200 mots depuis sa RAM X interne ; le banc vérifie leur ordre.
 # Un mot écrasé dans TX bloque la ROM de bootstrap ou la boucle DO : pas de réponse, pas de
 # témoin. Avant le coût des cycles du port (Cpu68k, kDspHostBusCycle), la ROM perdait 34 mots
 # sur 512 ; à 3 horloges par octet, la rafale de mots allait à 24 Tc contre 26.
@@ -805,12 +805,16 @@ DATA5 = [(k * 0x01F3 + 0x41) & 0x7FFF for k in range(NB5)]
 
 def dsp_burst():
     d = D56(org=0)
-    d.alu(d.CLR_A)
+    d.movei(0x10, 0)                                      # R0 = X:$0000
     d.do(NPASS5 * NB5, "last")
     d.wait(0); d.from_hrx(d.X0)
-    d.w += [0x000000] * 7                                 # nop × 7
-    d.label("last"); d.alu(d.ADD_X0_A)
-    d.wait(1); d.to_htx(d.A1)
+    d.w += [0x000000] * 7
+    d.label("last"); d.w.append(0x445800)                  # move x0,x:(r0)+, 2 Tc comme ADD
+    d.movei(0x10, 0)
+    d.do(NPASS5 * NB5, "reply")
+    d.w.append(0x44D800)                                  # move x:(r0)+,x0
+    d.wait(1)
+    d.label("reply"); d.movep_to(d.X0, 0x2B)              # movep x0,x:$ffeb
     d.label("end"); d.jmp("end")
     code = d.code()
     return (code + [0] * 512)[:512]
@@ -835,11 +839,14 @@ def program_burst():
     m.label("pass"); m.rel(0x45FA, "data")                # lea data(pc),a2
     m.emit(*([0x369A] * NB5))                             # move.w (a2)+,(a3)
     m.rel(0x51C9, "pass")                                 # dbra d1,pass
+    m.emit(0x43F9); m.l(RES5 + 4)                        # lea result,a1
+    m.emit(0x303C, NPASS5 * NB5 - 1)                      # move.w #count-1,d0
     m.label("rx"); m.emit(0x0838, 0x0000, 0xA202)         # btst #0,$ffffa202.w (RXDF)
     m.rel(0x6700, "rx")                                   # beq.w rx
     m.emit(0x2438, 0xA204)                                # move.l $ffffa204.w,d2
     m.emit(0x0282); m.l(0xFFFFFF)                         # andi.l #$ffffff,d2
-    m.emit(0x23C2); m.l(RES5 + 4)                         # move.l d2,RES5+4
+    m.emit(0x22C2)                                        # move.l d2,(a1)+
+    m.rel(0x51C8, "rx")                                   # dbra d0,rx
     m.emit(0x23FC); m.l(0x44535042); m.l(RES5)            # move.l #'DSPB',RES5
     m.label("end"); m.rel(0x6000, "end")
     m.label("data"); m.emit(*DATA5)
@@ -855,11 +862,11 @@ def write_prg(path, words):
     path.write_bytes(head + text + bytes(4))
 
 
-def run_case(rom, files, frames, dump_at, dump_len, work):
+def run_case(rom, files, frames, dump_at, dump_len, work, falcon_cpu):
     disk = work / "dsp.st"
     write_floppy(disk, files)
     dump = work / "dump.bin"
-    run = subprocess.run([str(HEADLESS), str(rom), "--machine", "falcon", "--mem", "4m",
+    run = subprocess.run([str(HEADLESS), str(rom), "--machine", "falcon", "--falcon-cpu", falcon_cpu, "--mem", "4m",
                           "--disk", str(disk), "--disk-ro", "--frames", str(frames),
                           "--dump-at", str(frames - 1), f"{dump_at:x}", str(dump_len), str(dump)],
                          capture_output=True, text=True, timeout=600)
@@ -874,6 +881,7 @@ def main() -> int:
     parser.add_argument("--frames", type=int, default=1500)
     parser.add_argument("--case", type=int, action="append", choices=(1, 2, 3, 4, 5),
                         help="run only these cases (default: all)")
+    parser.add_argument("--falcon-cpu", choices=("68030", "dfb1"), default="68030")
     args = parser.parse_args()
     rom = ROOT / "roms" / "tos404.img"
     cases = set(args.case or (1, 2, 3, 4, 5))
@@ -897,7 +905,7 @@ def main() -> int:
             # Le programme finit vers la trame 1550 depuis les cycles de bus du 68030
             # (2026-12-04 : ST-RAM et ROM à 4 horloges, le démarrage de TOS s'allonge).
             data = run_case(rom, {"AUTO/DSPTEST.PRG": prg.read_bytes()}, max(args.frames, 2000),
-                            MARKER, 20, d)
+                            MARKER, 20, d, args.falcon_cpu)
             if data is None:
                 return 1
             magic, lock, *out = struct.unpack(">4sI3I", data)
@@ -924,7 +932,7 @@ def main() -> int:
             for i, gen in enumerate((dsp_p1, dsp_p2, dsp_p3, dsp_p4, dsp_p5), 1):
                 files[f"P{i}.LOD"] = lod(f"P{i}", gen())
             # Témoin posé vers la trame 1580 (2026-12-04) : 2200 laissent de la marge.
-            data = run_case(rom, files, max(args.frames, 2200), RES, BUF5 - RES + 3 * N5, d)
+            data = run_case(rom, files, max(args.frames, 2200), RES, BUF5 - RES + 3 * N5, d, args.falcon_cpu)
             errs = ["headless run failed"] if data is None else check_load(data)
             if errs:
                 for e in errs:
@@ -942,7 +950,7 @@ def main() -> int:
             files = {"AUTO/DSPSTRM.PRG": prg.read_bytes(), "P6.LOD": lod("P6", dsp_sum(BI * NBI)),
                      "P7.LOD": lod("P7", dsp_emit(BO * NBO, OUT_START, OUT_INC))}
             # Témoin posé entre les trames 1500 et 1700 (2026-12-04) : 2200 laissent de la marge.
-            data = run_case(rom, files, max(args.frames, 2200), RES, BUFO - RES + 3 * BO * NBO, d)
+            data = run_case(rom, files, max(args.frames, 2200), RES, BUFO - RES + 3 * BO * NBO, d, args.falcon_cpu)
             errs, info = (["headless run failed"], "") if data is None else check_streams(data)
             if errs:
                 for e in errs:
@@ -958,7 +966,7 @@ def main() -> int:
             write_prg(prg, program_misc())
             files = {"AUTO/DSPMISC.PRG": prg.read_bytes(),
                      "P8.LOD": lod("P8", dsp_misc(), {0x26: [0x200058, 0x000000]})}   # add y0,b ; nop
-            data = run_case(rom, files, max(args.frames, 2200), RES, 0x160, d)
+            data = run_case(rom, files, max(args.frames, 2200), RES, 0x160, d, args.falcon_cpu)
             errs, info = (["headless run failed"], "") if data is None else check_misc(data)
             if errs:
                 for e in errs:
@@ -972,23 +980,25 @@ def main() -> int:
             prg = d / "DSPBURST.PRG"
             write_prg(prg, program_burst())
             data = run_case(rom, {"AUTO/DSPBURST.PRG": prg.read_bytes()}, max(args.frames, 2200),
-                            RES5, 8, d)
-            want = NPASS5 * sum(DATA5) & 0xFFFFFF
+                            RES5, 4 + 4 * NPASS5 * NB5, d, args.falcon_cpu)
+            expected = DATA5 * NPASS5
             if data is None:
                 print("FAIL: host burst: headless run failed", file=sys.stderr)
                 fails += 1
             else:
-                magic, got = struct.unpack(">4sI", data)
+                magic, *got = struct.unpack(f">4s{len(expected)}I", data)
                 if magic != b"DSPB":
                     print("FAIL: host burst: no reply from the DSP (a word was overwritten in TX, "
                           f"marker {magic!r})", file=sys.stderr)
                     fails += 1
-                elif got != want:
-                    print(f"FAIL: host burst: DSP sum ${got:06x}, expected ${want:06x}", file=sys.stderr)
+                elif got != expected:
+                    i = next(i for i, word in enumerate(got) if word != expected[i])
+                    print(f"FAIL: host burst word {i + 1}: DSP ${got[i]:06x}, expected ${expected[i]:06x}",
+                          file=sys.stderr)
                     fails += 1
                 else:
                     print(f"PASS: {rom.name}: 512 words to the bootstrap ROM and {NPASS5 * NB5} "
-                          "unrolled move.w to a 26 Tc DSP loop, no handshake, none lost")
+                          "unrolled move.w to a 26 Tc DSP loop, no handshake, every word returned in order")
     return 1 if fails else 0
 
 

@@ -2661,9 +2661,13 @@ int GemdosHd::loadAndReloc(const std::string& prgName, uint32_t baseaddr, bool f
     // peuvent approcher 2^32 et la somme déborderait en 32 bits.
     if ((uint64_t)28 + nText + nData > prg.size()) return GEMDOS_EPLFMT;
 
-    const bool fastRam = bus_.machine == MachineType::Tt && baseaddr >= Bus::kTtRamBase;
+    const bool fastRam = bus_.wide32() && baseaddr >= Bus::kTtRamBase;
     const uint32_t bankEnd = fastRam ? Bus::kTtRamBase + uint32_t(bus_.ttRam.size()) : uint32_t(bus_.ram.size());
-    const uint32_t memtop = std::min(bankEnd, readLong(fastRam ? 0x5a4 : 0x436));
+    // Pexec(7) a déjà alloué la basepage et son bloc. Maddalt peut
+    // déclarer une banque sans que TOS 4 renseigne la variable _ramtop.
+    const uint32_t osLimit = fastRam && !fullBpSetup ? readLong(baseaddr + 4)
+                                                    : readLong(fastRam ? 0x5a4 : 0x436);
+    const uint32_t memtop = std::min(bankEnd, osLimit);
     // Même précaution : la somme peut déborder en uint32_t et passer le test à tort.
     if ((uint64_t)baseaddr + 0x100 + nText + nData + nBss > memtop) return GEMDOS_ENSMEM;
 

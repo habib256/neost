@@ -2925,6 +2925,24 @@ Moira::execMove0(u16 opcode)
     FINALIZE
 }
 
+template <Core C, Mode M, Size S> void
+Moira::readMoveSourceForIndirectDst(int n, u32 *ea, u32 *result)
+{
+    // Cas mesuré sur Falcon : un mot. Le transfert long en ST-RAM utilise deux cycles.
+    if constexpr (C == Core::C68020 && S == Word && (M == Mode::AI || M == Mode::PI)) {
+        if (is030() && iCache.active && !dataCycle.completed) {
+            // MC68030 UM §11.3.4, équation 11-2 : dans le MOVE lui-même, la tête
+            // de l'écriture (2) recouvre la queue de la lecture (1 + attentes).
+            // Sur un hit du cache de données, cette queue tombe à zéro (§11.4).
+            const auto start = getClock();
+            readOp<C, M, S, STD_AE_FRAME>(n, ea, result);
+            if (!dataCacheHit) budget.penalty -= (getClock() > start ? 2 : 1);
+            return;
+        }
+    }
+    readOp<C, M, S, STD_AE_FRAME>(n, ea, result);
+}
+
 template <Core C, Instr I, Mode M, Size S> void
 Moira::execMove2(u16 opcode)
 {
@@ -2935,7 +2953,7 @@ Moira::execMove2(u16 opcode)
     int src = _____________xxx(opcode);
     int dst = ____xxx_________(opcode);
 
-    readOp<C, M, S, STD_AE_FRAME>(src, &ea, &data);
+    readMoveSourceForIndirectDst<C, M, S>(src, &ea, &data);
 
     if constexpr (C == Core::C68000) {
 
@@ -3026,7 +3044,7 @@ Moira::execMove3(u16 opcode)
     int src = _____________xxx(opcode);
     int dst = ____xxx_________(opcode);
 
-    readOp<C, M, S, STD_AE_FRAME>(src, &ea, &data);
+    readMoveSourceForIndirectDst<C, M, S>(src, &ea, &data);
 
     if constexpr (C == Core::C68000) {
 

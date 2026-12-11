@@ -848,6 +848,7 @@ uint32_t Dsp56001::Core::read_memory(int space, uint16_t address)
 			if (address == 0xffc0+DSP_HOST_HRX) {
 				++effects;
 				value = S.dsp_host_rtx;
+				if (hostTraceLeft) traceHostWord("HRX", value, S.cycles);
 				dsp_core_hostport_dspread();
 			}
 			else if (address == 0xffc0+DSP_SSI_RX) {
@@ -1304,6 +1305,21 @@ void Dsp56001::Core::dsp_core_dsp2host()
 	dsp_core_hostport_update_hreq();
 }
 
+// Une lecture HRX est datée au début de l’instruction DSP. Un accès du 68030
+// porte la date demandée à runUntil : le DSP peut déjà avoir fini l’instruction
+// qui chevauche cette date. Les deux horloges sont exprimées en Tc du DSP.
+void Dsp56001::Core::traceHostWord(const char* event, uint32_t value, uint64_t cycle)
+{
+    if (!hostTraceStarted && S.pc != hostTracePc) return;
+    hostTraceStarted = true;
+    --hostTraceLeft;
+    std::fprintf(stderr, "DSP-HOST %llu %s %06X pc=%04X cursor=%llu TXDE=%u HRDF=%u\n",
+                 (unsigned long long)cycle, event, unsigned(value), unsigned(S.pc),
+                 (unsigned long long)S.cycles,
+                 unsigned((S.hostport[CPU_HOST_ISR] >> CPU_HOST_ISR_TXDE) & 1),
+                 unsigned((S.periph[DSP_SPACE_X][DSP_HOST_HSR] >> DSP_HOST_HSR_HRDF) & 1));
+}
+
 /* Host port transfer ? (host->dsp) */
 void Dsp56001::Core::dsp_core_host2dsp()
 {
@@ -1414,9 +1430,11 @@ void Dsp56001::Core::dsp_core_write_host(int addr, uint8_t value)
 			S.hostport[CPU_HOST_IVR]=value;
 			break;
 		case CPU_HOST_TRXH:
+			if (hostTraceLeft) traceHostWord("TXH", value, hostSyncCycle);
 			S.hostport[CPU_HOST_TXH]=value;
 			break;
 		case CPU_HOST_TRXM:
+			if (hostTraceLeft) traceHostWord("TXM", value, hostSyncCycle);
 			S.hostport[CPU_HOST_TXM]=value;
 			break;
 		case CPU_HOST_TRXL:
@@ -1425,6 +1443,11 @@ void Dsp56001::Core::dsp_core_write_host(int addr, uint8_t value)
 			if (traceFrom != ~uint64_t(0) && !(S.hostport[CPU_HOST_ISR] & (1<<CPU_HOST_ISR_TXDE))
 			    && (S.periph[DSP_SPACE_X][DSP_HOST_HSR] & (1<<DSP_HOST_HSR_HRDF)))
 				std::fprintf(stderr, "DSP %llu host TX overrun at P:%04X\n", (unsigned long long)S.cycles, S.pc);
+			if (hostTraceLeft) {
+                const uint32_t word = (uint32_t(S.hostport[CPU_HOST_TXH]) << 16)
+                                    | (uint32_t(S.hostport[CPU_HOST_TXM]) << 8) | value;
+                traceHostWord("TXL", word, hostSyncCycle);
+            }
 			S.hostport[CPU_HOST_TXL]=value;
 
 			/* If TRDY is set, the tranfert is direct to DSP (Burst mode) */
@@ -2005,6 +2028,18 @@ Dsp56001::Dsp56001() : core_(std::make_unique<Core>()) {
         core_->traceFrom = std::strtoull(e, &end, 10);
         core_->traceLeft = (end && *end == ':') ? std::strtoull(end + 1, nullptr, 10) : 100000;
     }
+    if (const char* e = std::getenv("NEOST_DSP_HOST_TRACE")) {
+        char* end = nullptr;
+        const auto pc = std::strtoul(e, &end, 16);
+        if (end != e && pc <= 0xffff && *end == ':') {
+            const char* count = end + 1;
+            const auto limit = std::strtoull(count, &end, 10);
+            if (*count >= '0' && *count <= '9' && *end == '\0') {
+                core_->hostTracePc = unsigned(pc);
+                core_->hostTraceLeft = limit;
+            }
+        }
+    }
     powerOn();
 }
 
@@ -2061,6 +2096,7 @@ void Dsp56001::Core::spinKey(SpinKey& k) const {
 // gratuite l'attente de la ROM de bootstrap ou d'un `jclr #0,x:HSR,*`.
 void Dsp56001::runUntil(uint64_t dspCycle) {
     Core& c = *core_;
+    c.hostSyncCycle = dspCycle;
     // Instructions entre deux instantanés : grand devant une boucle d'attente (2 à 6
     // instructions), petit devant le coût d'un instantané (~900 octets copiés).
     constexpr unsigned kProbeEvery = 64;

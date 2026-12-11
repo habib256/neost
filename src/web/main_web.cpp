@@ -1272,7 +1272,7 @@ EMSCRIPTEN_KEEPALIVE int neost_preset_current() {
     if (!g_machine) return -1;
     Machine& m = *g_machine;
     const MachineType t = m.machineType();
-    const int fast = (t == MachineType::Tt || m.bus.falcon040()) ? int(m.bus.ttRam.size() >> 20) : 0;
+    const int fast = (t == MachineType::Tt || m.bus.falconFastRam()) ? int(m.bus.ttRam.size() >> 20) : 0;
     const auto* cur = neost::matchMachinePreset(t, m.bus.ram.size(), fast, m.cpu.falconCpu(), m.cpu.falconCpuMhz(),
                                                 m.bus.fpu.present);
     std::size_t n = 0;
@@ -1473,7 +1473,7 @@ int main(int argc, char** argv) {
         }, fcBuf, mhzBuf);
         FalconCpu fc = FalconCpu::Mc68030;
         if (fcBuf[0] && parseFalconCpu(fcBuf, fc) && fc != FalconCpu::Mc68030) {
-            const int mhz = std::strcmp(mhzBuf, "32") == 0 ? 32 : 16;
+            const int mhz = fc == FalconCpu::Dfb1 ? 50 : std::strcmp(mhzBuf, "32") == 0 ? 32 : 16;
             if (machine.setFalconCpu(fc, mhz))
                 std::fprintf(stderr, "[web] Falcon030 processor: generic %s at %d MHz\n", falconCpuName(fc), mhz);
         }
@@ -1500,7 +1500,7 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "[web] FPU socket populated\n");
         }
     }
-    if (ttRamBytes && (machTypeAdj == MachineType::Tt || machine.bus.falcon040())
+    if (ttRamBytes && (machTypeAdj == MachineType::Tt || machine.bus.falconFastRam())
         && machine.setTtRamSize(ttRamBytes))
         std::fprintf(stderr, "[web] %s: %zu MB\n", machTypeAdj == MachineType::Tt ? "TT-RAM" : "fast RAM",
                      ttRamBytes >> 20);

@@ -20,7 +20,7 @@ namespace neost {
 inline std::string machineSummary(const Machine& m, const std::string& romPath) {
     const char* model = "ST";
     switch (m.machineType()) {
-    case MachineType::Falcon:  model = "Falcon030"; break;
+    case MachineType::Falcon:  model = m.bus.falconDfb1() ? "Falcon030 + DFB1 50 MHz" : "Falcon030"; break;
     case MachineType::Tt:      model = "TT030"; break;
     case MachineType::St:      model = "ST"; break;
     case MachineType::MegaSt:  model = "Mega ST"; break;
@@ -31,6 +31,8 @@ inline std::string machineSummary(const Machine& m, const std::string& romPath) 
     char ram[32];
     if (m.machineType() == MachineType::Tt)
         std::snprintf(ram, sizeof ram, "%zu MB ST + %zu MB TT", kb / 1024, m.bus.ttRam.size() >> 20);
+    else if (m.bus.falconDfb1())
+        std::snprintf(ram, sizeof ram, "%zu MB ST + %zu MB local", kb / 1024, m.bus.ttRam.size() >> 20);
     else if (kb % 1024 == 0) std::snprintf(ram, sizeof ram, "%zu MB", kb / 1024);
     else                std::snprintf(ram, sizeof ram, "%zu KB", kb);
     std::string tos = "no TOS";

@@ -73,6 +73,29 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-11 — Falcon030 de série, flux de mots vers le DSP
+
+Le transfert ST-RAM → DSP atteint 2,337 Mo/s sous DSPBench 3.0b (2,343 sur Falcon).
+Les états v92 conservent le second mot attendu après un remplissage du cache D.
+Les états v91 restent lisibles. [Protocole et intégrité](docs/PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp)
+
+## 2026-12-11 — Falcon030 avec DFB1 à 50 MHz
+
+Le menu des modèles et le headless proposent la DFB1. L'oscillateur du 68030, le décodage de l'Alt-RAM et le pont vers la carte mère permettent de jouer aux deux éditions DFB1 de BadMooD 2.01. [Profil matériel](docs/FALCON_BRINGUP.md#falcon030-avec-dfb1-à-50-mhz) · [Mesures reproductibles](docs/PERFORMANCE.md#badmood-201-sur-dfb1-à-50-mhz)
+
+## 2026-12-11 — Falcon030, écritures du 68030 vers le DSP
+
+Le cœur distingue la source du MOVE vers les registres de données du port hôte.
+Le transfert de mots depuis la ST-RAM passe de 1,969 à 2,175 Mo/s. Les 80 mots
+de Warum et les 200 mots du banc de rafale arrivent dans l’ordre.
+[Mesures avant et après](docs/PERFORMANCE.md#correction-des-écritures-vers-le-dsp-du-falcon-de-série)
+
+## 2026-12-10 — Falcon030, débits du port DSP à 16 MHz
+
+DSPBench 3.0a mesure 2,748 Mo/s en lecture de mots vers la ST-RAM et 1,969 Mo/s
+en écriture vers le DSP. Le banc de rafales vérifie les échanges sans poignée de main.
+[Mesures et protocole](docs/PERFORMANCE.md#écriture-st-ram--dsp-sur-falcon030-à-16-mhz)
+
 ## 2026-12-10 — Bilan du harnais : rejeu par étape, décompte par cas
 
 - **Rejeu** : chaque étape de `run_all.py` porte un identifiant ; en cas d'échec, le bilan

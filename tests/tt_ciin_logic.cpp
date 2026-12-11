@@ -9,10 +9,11 @@
 #include <cstdio>
 #include <vector>
 
-int testTtCiin() {
+static int testCiin(MachineType type) {
     int failures = 0;
     auto check = [&](bool ok, const char* label, unsigned got) {
-        if (!ok) { ++failures; std::fprintf(stderr, "[tt-ciin] FAIL: %s (got $%X)\n", label, got); }
+        if (!ok) { ++failures; std::fprintf(stderr, "[%s-ciin] FAIL: %s (got $%X)\n",
+            type == MachineType::Tt ? "tt" : "falcon", label, got); }
     };
     std::vector<uint8_t> rom(512 * 1024, 0xFF);
     auto put = [&](std::size_t o, std::initializer_list<uint16_t> ws) {
@@ -37,29 +38,42 @@ int testTtCiin() {
         0x23C5, 0x0000, 0x0904,                 // E0007C MOVE.L D5,$904
         0x60FE,                                 // E00082 BRA.S *
     });
-    Machine tt(2u << 20, CpuCore::Moira, MachineType::Tt);
-    tt.bus.rom = rom; tt.bus.romBase = 0xE00000;
-    tt.freezeHostClocks();
-    tt.reset();
-    tt.bus.write32(0x800, 0x11223344u);
+    if (type == MachineType::Falcon) {
+        // [B] MC68030UM § 9.7.3 : TT1.CI agit aussi avec TC.E à zéro.
+        // Le Falcon ne câble pas CIIN. Le préambule couvre $FFxxxxxx et
+        // rejoint le programme commun, qui vérifie aussi le cache en RAM basse.
+        put(4, {0x00e0, 0x0100});  // PC initial
+        put(0x100, {0xf039, 0x0c00, 0x00e0, 0x0110,  // pmove $E00110,tt1
+                    0x4ef9, 0x00e0, 0x0030});
+        put(0x110, {0xff00, 0x8507});
+    }
+    Machine machine(2u << 20, CpuCore::Moira, type);
+    machine.bus.rom = rom; machine.bus.romBase = 0xE00000;
+    machine.freezeHostClocks();
+    machine.reset();
+    machine.bus.write32(0x800, 0x11223344u);
     auto runTo = [&](uint32_t pc) {
-        tt.cpu.setBreakpoint(pc);
+        machine.cpu.setBreakpoint(pc);
         // Un seul quantum : cpu.run n'avance pas l'ordonnanceur, et une lecture du MFP dans
         // un quantum suivant verrait un compteur daté de travers (artefact du banc).
-        for (int i = 0; i < 4 && !tt.cpu.breakpointHit(); ++i) tt.cpu.run(4000);
-        const bool hit = tt.cpu.breakpointHit();
-        tt.cpu.clearAllBreakpoints();
-        tt.cpu.clearBreakpointHit();
+        for (int i = 0; i < 4 && !machine.cpu.breakpointHit(); ++i) machine.cpu.run(4000);
+        const bool hit = machine.cpu.breakpointHit();
+        machine.cpu.clearAllBreakpoints();
+        machine.cpu.clearBreakpointHit();
         return hit;
     };
     check(runTo(0xE00074), "program reaches the host write point", 0);
-    tt.bus.write32(0x800, 0x55667788u);         // derrière le dos du CPU, sans cycle snoopé
-    tt.cpu.run(2000);
-    const unsigned first = tt.bus.read8(0x900), second = tt.bus.read8(0x901);
+    machine.bus.write32(0x800, 0x55667788u);         // derrière le dos du CPU, sans cycle snoopé
+    machine.cpu.run(2000);
+    const unsigned first = machine.bus.read8(0x900), second = machine.bus.read8(0x901);
     check(first != second, "two cached-enabled reads of MFP TADR differ (CIIN)", second);
-    check(tt.bus.read32(0x904) == 0x11223344u, "ST-RAM read is served by the data cache",
-          tt.bus.read32(0x904));
+    check(machine.bus.read32(0x904) == 0x11223344u, "ST-RAM read is served by the data cache",
+          machine.bus.read32(0x904));
     return failures;
+}
+
+int testTtCiin() {
+    return testCiin(MachineType::Tt) + testCiin(MachineType::Falcon);
 }
 
 // Entrée CBACK du 68030 sur TT : seule la TT-RAM remplit une ligne du cache en rafale.

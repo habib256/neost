@@ -161,6 +161,8 @@ public:
     int activeLeft() const { return frame_.layout.left; }
     int activeTop() const { return frame_.layout.top; }
 
+    // Attente due à la lecture vidéo en ST-RAM, en horloges de 16 MHz.
+    int ramWait16(int halfBusCycle) const;
     uint32_t counter() const;                           // $FF8205/07/09 au faisceau courant
 
     void serialize(StateArchive& ar);

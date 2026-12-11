@@ -137,10 +137,10 @@ void usage() {
         "                    emulation — absent by default: Hatari-faithful \"not found\")\n"
         "                    or the Falcon030 coprocessor socket. MODEL 68881 or 68882\n"
         "                    (default) picks the TT or Falcon030 coprocessor\n"
-        "  --falcon-cpu CPU  Falcon030 processor: 68030 (default), or a generic 68040 or\n"
+        "  --falcon-cpu CPU  Falcon030 processor: 68030 (default), dfb1 (50 MHz), or a generic 68040 or\n"
         "                    68lc040 (not an Afterburner040 or CT60 model:\n"
         "                    bare CPU, 32-bit address space, fast RAM with --tt-ram)\n"
-        "  --falcon-cpu-mhz N  clock of the generic 68040: 16 (default) or 32\n"
+        "  --falcon-cpu-mhz N  CPU clock: generic 040 16/32 MHz, DFB1 50 MHz\n"
         "  --tt-ram SIZE     TT fast RAM: 0 (default), 4m or 16m (Atari boards), or any\n"
         "                    multiple of 4m up to 1024m (third-party boards); also the\n"
         "                    fast RAM at $01000000 of a Falcon030 with --falcon-cpu 68040\n"
@@ -1898,10 +1898,12 @@ int main(int argc, char** argv) {
     bool ttFloppySpecified = false;
     bool ttHdFloppy = true;
     bool ttRamFromCfg = false;
+    bool ttRamExplicit = false;
     bool        fpuPresent = false;     // --fpu : MC68881 Mega STE (cf. Fpu.hpp)
     std::string fpuModel;               // --fpu 68881|68882 : coprocesseur TT/Falcon
     FalconCpu   falconCpu = FalconCpu::Mc68030;   // --falcon-cpu / falcon_cpu=
     bool        falconCpuFromCfg = false;
+    bool falconMhzExplicit = false;
     int         falconCpuMhz = 16;                // --falcon-cpu-mhz / falcon_cpu_mhz=
 
     for (int i = 1; i < argc; ++i) {
@@ -2591,6 +2593,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(a, "--tt-ram")) {
             const char* v = next(a);
             ttRamFromCfg = false;
+            ttRamExplicit = true;
             // Atari : 4m ou 16m ; cartes tierces : tout multiple de 4 Mio jusqu'à 1024m
             // (cf. Machine::setTtRamSize) ; grammaire commune avec neost.cfg (parseTtRamMiB).
             const int mb = parseTtRamMiB(v);
@@ -2599,12 +2602,16 @@ int main(int argc, char** argv) {
         }
         else if (!std::strcmp(a, "--falcon-cpu")) {
             const char* v = next(a);
-            if (!parseFalconCpu(v, falconCpu)) badArg(a, v, "68030, 68040 or 68lc040");
+            const FalconCpu previousCpu = falconCpu;
+            if (!parseFalconCpu(v, falconCpu)) badArg(a, v, "68030, dfb1, 68040 or 68lc040");
+            if (!falconMhzExplicit && previousCpu != falconCpu)
+                falconCpuMhz = falconCpu == FalconCpu::Dfb1 ? 50 : 16;
             falconCpuFromCfg = false;
         }
         else if (!std::strcmp(a, "--falcon-cpu-mhz")) {
             const char* v = next(a);
-            if (std::strcmp(v, "16") && std::strcmp(v, "32")) badArg(a, v, "16 or 32");
+            if (std::strcmp(v, "16") && std::strcmp(v, "32") && std::strcmp(v, "50")) badArg(a, v, "16, 32 or 50");
+            falconMhzExplicit = true;
             falconCpuMhz = std::atoi(v);
         }
         else if (!std::strcmp(a, "--tt-floppy")) {
@@ -2969,7 +2976,13 @@ int main(int argc, char** argv) {
 #endif
     // Falcon à 68040 générique (expérimental) : même RAM rapide que le TT, en $01000000.
     const bool falcon040 = machType == MachineType::Falcon && falconCpuIs040(falconCpu);
-    if (falconCpuIs040(falconCpu) && machType != MachineType::Falcon) {
+    const bool dfb1 = machType == MachineType::Falcon && falconCpu == FalconCpu::Dfb1;
+    if (dfb1 && ttRamExplicit && ttRamBytes != (64u << 20) && ttRamBytes != (128u << 20)) {
+        std::fprintf(stderr, "[headless] DFB1 requires 64m or 128m of local SDRAM\n");
+        return 2;
+    }
+    if (dfb1 && !falconMhzExplicit) falconCpuMhz = 50;
+    if (falconCpu != FalconCpu::Mc68030 && machType != MachineType::Falcon) {
         if (falconCpuFromCfg) falconCpu = FalconCpu::Mc68030;   // clé de neost.cfg : tolérée
         else {
             std::fprintf(stderr, "[headless] --falcon-cpu %s requires --machine falcon\n",
@@ -2977,8 +2990,8 @@ int main(int argc, char** argv) {
             return 2;
         }
     }
-    if (ttRamFromCfg && machType != MachineType::Tt && !falcon040) ttRamBytes = 0;
-    if (ttRamBytes && machType != MachineType::Tt && !falcon040) {
+    if (ttRamFromCfg && machType != MachineType::Tt && !falcon040 && !dfb1) ttRamBytes = 0;
+    if (ttRamBytes && machType != MachineType::Tt && !falcon040 && !dfb1) {
         std::fprintf(stderr, "[headless] --tt-ram requires --machine tt (or falcon with --falcon-cpu 68040)\n");
         return 2;
     }
@@ -3007,7 +3020,10 @@ int main(int argc, char** argv) {
         machine.bus.falconNvram().setBootVideoMode(uint16_t(deskMode));
         machine.gemdos.setDeskModeOverride(deskMode);
     }
-    if (machType == MachineType::Falcon && !machine.setFalconCpu(falconCpu, falconCpuMhz)) return 2;
+    if (machType == MachineType::Falcon && !machine.setFalconCpu(falconCpu, falconCpuMhz)) {
+        std::fprintf(stderr, "[headless] unsupported frequency %d MHz for %s\n", falconCpuMhz, falconCpuName(falconCpu));
+        return 2;
+    }
     if (ttRamBytes && !machine.setTtRamSize(ttRamBytes)) return 2;
     const int mfpPhase = Machine::mfpPhaseForSeed(mfpPhaseSeed);
     machine.setClocks(quartz, mfpPhase);
@@ -3153,6 +3169,9 @@ int main(int argc, char** argv) {
                      "%zu MiB fast RAM\n",
                      falconCpu == FalconCpu::Mc68LC040 ? "68LC040" : "68040", falconCpuMhz,
                      falconCpu == FalconCpu::Mc68LC040 ? "no FPU" : "on-chip FPU", ttRamBytes >> 20);
+    else if (dfb1)
+        std::fprintf(stderr, "[headless] Falcon030 + DFB1: MC68030 at 50 MHz, %zu MiB local SDRAM\n",
+                     machine.bus.ttRam.size() >> 20);
     else if (machType == MachineType::Falcon)
         std::fprintf(stderr, "[headless] Falcon030: MC68030, 16-bit data bus, %s\n",
                      !fpuPresent ? "no FPU" : machine.cpu.fpu68881() ? "MC68881" : "MC68882");
@@ -4158,7 +4177,7 @@ int main(int argc, char** argv) {
                       + " fpu_model=" + fpuModelName
                       + " cpu=" + machine.cpu.modelName()
                       + " fast_ram_mib=" + std::to_string(machine.bus.ttRam.size() >> 20)
-                      + (cpu040 ? " cpu_mhz=" + std::to_string(machine.cpu.falconCpuMhz()) : std::string())
+                      + ((cpu040 || dfb1) ? " cpu_mhz=" + std::to_string(machine.cpu.falconCpuMhz()) : std::string())
                       + (machType == MachineType::Falcon
                              ? std::string(" monitor=") + (machineMono ? "mono" : falconMonitorArg == 1 ? "rgb"
                                                            : falconMonitorArg == 3 ? "tv" : "vga")

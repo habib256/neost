@@ -56,6 +56,8 @@ constexpr MachinePreset kPresets[] = {
      PresetMonitor::Color, 0, false, "68030 32 MHz, 68882 FPU, 4 MB + 16 MB TT-RAM, VGA"},
     {"falcon", "Falcon 030", MachineType::Falcon, "4m", 0, FalconCpu::Mc68030, 16, false, "68882",
      PresetMonitor::Vga, 0x001A, false, "68030 16 MHz, DSP56001, FPU socket empty, 4 MB, VGA 640 x 480"},
+    {"dfb1", "Falcon030 + DFB1 50 MHz", MachineType::Falcon, "14m", 64, FalconCpu::Dfb1, 50, false, "68882",
+     PresetMonitor::Vga, 0x001A, false, "68030 50 MHz, 14 MB + 64 MB local SDRAM, DSP56001, VGA"},
     {"falcon040", "Falcon 040", MachineType::Falcon, "14m", 64, FalconCpu::Mc68040, 32, false, "68882",
      PresetMonitor::Vga, 0x001A, true, "68040 32 MHz with its FPU, DSP56001, 14 MB + 64 MB fast RAM, VGA 640 x 480, EmuTOS"},
 };
@@ -122,7 +124,7 @@ int pickTosForPreset(const MachinePreset& p, const TosInfo* cur, const std::vect
     auto key = [&](const TosInfo& t, int& fam, int& rank) {
         const int a = atariRank(p, t);
         if (a >= 0) { fam = 0; rank = a; return true; }
-        if (nativeEmuTos(p, t)) { fam = 1; rank = 0; return true; }
+        if (nativeEmuTos(p, t)) { fam = p.falconCpu == FalconCpu::Dfb1 ? -1 : 1; rank = 0; return true; }
         return false;
     };
     int best = -1, bf = 0, br = 0, bc = 0, bn = 0;
@@ -140,7 +142,7 @@ int pickTosForPreset(const MachinePreset& p, const TosInfo* cur, const std::vect
 
 bool presetHasFpuSocket(const MachinePreset& p) {
     return p.machine == MachineType::MegaSte
-        || (p.machine == MachineType::Falcon && p.falconCpu == FalconCpu::Mc68030);
+        || (p.machine == MachineType::Falcon && !falconCpuIs040(p.falconCpu));
 }
 
 const char* presetFalconMonitorId(PresetMonitor m) {

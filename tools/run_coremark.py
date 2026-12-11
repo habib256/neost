@@ -76,7 +76,7 @@ CASES = [
 ]
 
 
-def launcher(setup: list[int]) -> bytes:
+def launcher(setup: list[int], executable: bytes = b"C:\\COREMARK.TOS") -> bytes:
     """PRG : Mshrink, Super, réglage, Super, Pexec(0, "C:\\COREMARK.TOS", "", NULL), Pterm0."""
     w = [0x2A6F, 0x0004, 0x4FFA, 0]                       # movea.l 4(sp),a5 ; lea pile(pc),sp
     fix = [(len(w) - 1, "stk")]
@@ -90,7 +90,7 @@ def launcher(setup: list[int]) -> bytes:
     fix.append((len(w) - 1, "name"))
     w += [0x4267, 0x3F3C, 0x004B, 0x4E41, 0x4FEF, 0x0010, 0x4267, 0x4E41]
     at = {}
-    name = b"C:\\COREMARK.TOS\0"
+    name = executable + bytes(1)
     if len(name) & 1:
         name += b"\0"
     at["name"] = len(w)

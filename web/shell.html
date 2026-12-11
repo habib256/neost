@@ -1213,10 +1213,14 @@
       var cur = (urlParams.get('ttram') || '0').toLowerCase();
       // TT-RAM du TT, ou RAM rapide du Falcon à 68040 (modèle « Falcon 040 »).
       sel.hidden = !(machineParam === 'tt' ||
-                     (machineParam === 'falcon' && /040/.test(urlParams.get('falconcpu') || '')));
+                     (machineParam === 'falcon' && /040|dfb1/.test(urlParams.get('falconcpu') || '')));
       // Même grammaire que neost.cfg (parseTtRamMiB) : une taille hors liste valide garde
       // son entrée, pour ne pas être remplacée en silence. Plafond de la page : 256 Mio
       // (kWebTtRamMaxMiB de main_web.cpp).
+      if (machineParam === 'falcon' && urlParams.get('falconcpu') === 'dfb1') {
+        if (cur !== '128m') cur = '64m';
+        Array.from(sel.options).forEach(function (o) { o.disabled = !['64m', '128m'].includes(o.value); });
+      }
       var mib = /^[0-9]+m$/.test(cur) ? parseInt(cur, 10) : -1;
       var listed = Array.prototype.some.call(sel.options, function (o) { return o.value === cur; });
       if (!listed && mib > 0 && mib <= 256 && mib % 4 === 0) {

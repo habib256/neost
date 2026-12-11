@@ -346,22 +346,10 @@ Le port est de 8 bits et chaque octet est un cycle de bus du 68030 (`Cpu68k.cpp`
   feuille 11 tire STERM au +5 V (R199), il n'y a pas de cycle synchrone de deux horloges.
   Les tables du § 11.6, que suit Moira, comptent deux horloges par opérande ; le § 11.5 fait
   ajouter les attentes au temps de l'instruction.
-- [F] Deux attentes par octet depuis le 2026-12-10 : cinq horloges au lieu de trois. C'est
-  la plus petite valeur qui laisse passer Warum et Autowaschen Verboten : leurs
-  `move.w (a2)+,(a3)` déroulés vont à une boucle DSP de 26 Tc par mot. Le UM donne 11
-  horloges (22 Tc) pour cette instruction sans attente, lecture asynchrone de la ST-RAM
-  comprise : il manque au moins deux attentes par mot, en DRAM ou au port. NeoST les met au
-  port, où elles ne touchent rien d'autre. Une seule attente suffisait tant que Moira
-  comptait MOVE avec la colonne du 68020 (une horloge de trop par accès) ; depuis que MOVE
-  suit le tableau du 68030 (`Moira::moveCache030`), une attente donne 12 horloges (24 Tc)
-  et écrase un mot au cas 5, deux en donnent 14 (28 Tc). Aucun écrasement sur Warum,
-  Autowaschen Verboten, Sonolumineszenz et Lockup. Tranché par les équations de
-  U44/U67/U68 ou par une boucle chronométrée sur un Falcon.
-- Le DSP est rattrapé à la fin du cycle de chaque octet. TXL d'un `move.l` arrive 18
-  horloges après le début de l'instruction, et non plus à son début. Le reste de
-  l'instruction (adresse, lecture de la source) est compté par Moira à la fin ; la date
-  garde ce retard ([F], au plus le temps de table de l'instruction).
-- Rapports mesurés, en Tc (32 MHz) par mot :
+- Sur Falcon030 à 16 MHz, la lecture utilise trois horloges par octet [F]. DSPBench retrouve le débit brut mesuré sur mots de 16 et 24 bits. La répartition exacte des horloges attend une trace électrique.
+- À 16 MHz, les écritures MOVE.B/W/L Dn,(An) vers les données du DSP utilisent trois horloges par octet. Pour les MOVE.W indirects vers TXM/TXL, une lecture physique de ST-RAM juste avant l’écriture permet aussi ce coût. Les autres écritures conservent cinq horloges au premier octet puis quatre aux suivants. Cette répartition reste estimée [F]. Dans un flux de MOVE.W (An)+,(Am), la lecture du second mot de la même entrée du cache D peut recouvrir deux horloges de préparation au niveau du 68030 [F]. DSPBench atteint 2,337 Mo/s et le cas 5 restitue les 200 mots dans l’ordre. À 8 MHz et sur la carte 040, le port compte toujours cinq horloges par octet.
+- Le DSP est rattrapé à chaque octet. Les deux horloges déjà comptées dans la table 68030 sont retranchées une fois par opérande. L’emplacement des fronts HEN et DSACK0 reste à mesurer. [Comparaison des débits et des rafales](PERFORMANCE.md#correction-des-écritures-vers-le-dsp-du-falcon-de-série)
+- Relevés historiques avec le modèle précédent à cinq horloges par octet, en Tc du DSP (32 MHz) par mot :
 
   | Rafale | 68030 avant | 68030 après | DSP | Hatari a03cd7c3 |
   | --- | ---: | ---: | ---: | ---: |
@@ -400,11 +388,18 @@ pour un port étroit). Le paiement a lieu avant l'accès.
 | ST-RAM | 4 horloges | [B] Service Guide § 2.1.4 « usually four clock cycles », § 2.1.9 (U56-1 : 0 ou 1 attente) |
 | ROM | 4 horloges | [F] ROM de 125 ns ([B] § 2.1.3) : sans attente, 156 − 25 − 4 = 127 ns ne suffisent pas ([B] Data Sheet spécs 6 et 27, UM § 7.3.1) ; U56-3/4 non relevés |
 | E/S (COMBEL, VIDEL, MFP, PSG, IDE, cartouche) | 4 horloges, plus les attentes propres au MFP, au PSG et à l'ACIA | [D] listings des GAL U63/U68 reconstruits par R. Czuba, 1997 (`F030_GALs_Czuba.zip`, SHA-256 `bead7487…`) : DSACK1 = DTACK du COMBEL ou du MFP · DLYAS (AS retardé de deux fronts), combinatoire → 4 horloges au moins ([B] MC68030 UM 3e éd. § 7.3.1-7.3.2 : DSACK échantillonné fin S2 puis aux fronts descendants) ; [F] phase de CPUCLKB. Pour le MFP ([B] schéma rév. A f. 2 : U31 sur CLK4 ; MC68901 § 7.7 : DTACK ≤ 220 ns après le front descendant qui reconnaît CS) l'attente ne s'ajoute pas : max(4 horloges, DTACK), ~5 à 12 horloges selon la phase de CLK4 ; le modèle (4 horloges + 500 ns reprises du ST, [D] Hatari) en est une borne haute, non corrigée (chiffrage dans `Cpu68k.cpp`, 2026-12-05) |
-| Port hôte du DSP | 5 horloges par octet | [B] minimum 3 + [F] deux attentes ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
-| Toute zone, processeur à 8 MHz | 3 horloges | [F] minimum du cycle asynchrone |
+| Port hôte du DSP | lecture 3, écriture 3 ou 5 puis 4 horloges selon le transfert | [B] minimum 3, répartition [F] ([Port hôte vu du 68030](#port-hôte-vu-du-68030)) |
+| Hors port DSP, processeur à 8 MHz | 3 horloges | [F] minimum du cycle asynchrone |
 
-Restent [F] : la contention vidéo de la ST-RAM ([B] § 2.1.8 : le VIDEL insère des attentes
-en retenant DTACK, sans chiffre), le recouvrement d'une écriture par l'instruction suivante
+[B] Le VIDEL retient DTACK pendant ses accès à la ST-RAM (§ 2.1.8). [A] Sur le Falcon
+de Xerus, NemBench mesure en True Color environ 75 % du débit monochrome en lecture,
+écriture et copie (640 × 400 RGB dans les deux modes). NeoST réserve le bus pendant
+les lectures du VIDEL, en fonction de la largeur lue et de la fenêtre horizontale
+de chaque ligne. [E] La longueur et le coût des rafales viennent de Czuba (17 longs,
+3 puis 1 horloge par long). [F] Leur phase est estimée. Le rapport mesuré passe
+de 1,000 à 0,835 en lecture, 0,792 en écriture et 0,803 en copie. Mesures et configurations dans [les sources matérielles](HARDWARE_SOURCES.md#nembench-21-le-plus-riche).
+
+Reste également [F] le recouvrement d'une écriture par l'instruction suivante
 ([B] UM § 11.5 règle 3a, compté en entier). Deux opérandes consécutifs en mémoire (MOVEM,
 CMPM `(An)+,(An)+`) comptent chacun leurs deux horloges de table depuis le 2026-12-05 : le
 cœur numérote ses transferts d'opérande (`Moira::operandSeq`) ; avant, le second passait pour
@@ -426,7 +421,7 @@ correction (horloges par tour, même convention que le tableau ci-dessous) : 4 �
 servi par le cache de données 34,18 → 30,16 (4 horloges par lecture, nouveaux cas `dc_rw4`,
 `dc_rl4`) ; cache de données coupé, `move.w` 52,29 → 48,27 et `move.l` 68,37 → 64,34 ;
 4 × `move.l d2,(a1)` 54,28 → 50,26 ; 4 × `move.w d2,(a1)` 38,20 → 34,18. Entracte : 16 793 tours,
-dans sa fenêtre. Le port hôte du DSP passe à deux attentes par octet ([Port hôte vu du
+dans sa fenêtre. Le calage initial du port DSP a ensuite été affiné ([Port hôte vu du
 68030](#port-hôte-vu-du-68030)). Les autres familles d'instructions gardent la colonne du 68020
 (`TODO.md`, « Autres familles d'instructions du 68030 au tableau du manuel »).
 
@@ -1136,6 +1131,16 @@ Essai d’un pilote réel (2026-12-04, médias freeware d’atarimania) : le paq
 `ISO9660F.DOS`) monte le lecteur SCSI ID 6 en R:. Sous TOS 4.04 et EmuTOS 512k,
 `Fopen` et `Fread` de `R:\WITNESS.TXT` rendent le fichier témoin à l’octet. Aucun
 pilote ATAPI libre pour l’IDE du Falcon n’a été trouvé : ExtenDOS est commercial.
+
+## Falcon030 avec DFB1 à 50 MHz
+
+Le modèle **Falcon030 + DFB1 50 MHz** installe un MC68030, 14 Mio de ST-RAM et 64 Mio de SDRAM locale. La page Memory propose aussi les barrettes de 128 Mio. En headless, ajouter `--machine falcon --mem 14m --falcon-cpu dfb1`. Le profil garde le DSP à 32 MHz, la vidéo du Falcon et le support de FPU vide. Le menu privilégie EmuTOS 512 Kio, qui inscrit les 64 Mio dans GEMDOS dès le démarrage (`_ramtop = $05000000`). TOS 4.04 Atari démarre également, mais requiert un pilote pour déclarer cette mémoire. [Configuration matérielle du constructeur](https://github.com/dh219/DFB) · [Démarrage sous TOS 4.04](https://www.exxosforum.co.uk/forum/viewtopic.php?t=6366)
+
+Le profil représente la DFB1 révision 5, firmware `5db49bbc`, carte mère standard, cavalier FLASH désactivant la ROM locale et accélération autorisée. Les conversions d'horloge utilisent le quartz de la carte mère et un oscillateur local indépendant de 50 000 000 Hz. Le compteur de démarrage autorise l'accélération après 2²¹ périodes de 500 kHz. Un accès carte mère repasse sur XCPUCLK. Le multiplexeur utilise les fronts descendants des deux sources et conserve l'horloge lente après XDTACK. Le DSP présente un port de 8 bits, la ST-RAM un port de 16 bits et la SDRAM à partir de `$01000000` un port de 32 bits. Seule la SDRAM accepte la rafale alignée du 68030. [Décodage et signaux du CPLD](https://github.com/dh219/DFB/blob/5db49bbc1469ebcb8d94ff5feaa1dc676c0ef158/DFB1/ise/dfb1r5.v) · [Multiplexeur](https://github.com/dh219/DFB/blob/5db49bbc1469ebcb8d94ff5feaa1dc676c0ef158/DFB1/ise/clockmux.v) · [Contrôleur SDRAM](https://github.com/dh219/DFB/blob/5db49bbc1469ebcb8d94ff5feaa1dc676c0ef158/DFB1/ise/sdram.v)
+
+Le registre de version se lit par mot à `$00F1DFB0` sur D7..0. La configuration et le port SPI sans périphérique répondent aux décalages 2, 4 et 6. Les sauvegardes identifient la carte et la taille de sa RAM. Dans Hangar, avec DSP et DMA son actifs, le test de reprise retrouve le même écran et le même état sérialisé.
+
+**Précision du minutage [F].** NeoST compte les transactions, avec une estimation du front d'acquittement et du crédit de cycles déjà compté par Moira. La phase de rafraîchissement SDRAM, les délais de propagation électriques et l'arbitrage complet des broches du connecteur restent à confronter à une capture sur cette révision. Les options de flashage de la ROM et le branchement d'un périphérique SPI sortent de la configuration décrite ici. [Mesures dans Hangar et sur le port DSP](PERFORMANCE.md#badmood-201-sur-dfb1-à-50-mhz)
 
 ## Falcon à 68040 générique
 

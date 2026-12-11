@@ -10,6 +10,7 @@
 // =============================================================================
 #include <algorithm>
 #include "core/Cpu68k.hpp"
+#include "core/Pacing.hpp"
 #include "util/Unknowns.hpp"
 #include "util/Log.hpp"
 #include "core/Blitter.hpp"
@@ -23,6 +24,7 @@
 #include "io/Dsp56001.hpp"
 
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>      // getenv/strtol (diags sous variable d'environnement)
 #include <stdexcept>
 
@@ -124,6 +126,7 @@ struct CpuState {
     uint8_t     bpRangeAccess = 0;        // type de l'accès qui a déclenché (WatchRead/WatchWrite)
     uint32_t    bpSkipPc     = 0xFFFFFFFFu;  // adresse à ignorer UNE fois (reprise propre)
     int         cpuMul       = 1;         // 68000 8/16 MHz, 68030 32 MHz
+    int64_t dfbSlowUntil = 0; // horloges équivalentes de 50 MHz, resetblock et clockholdoff
     int64_t     cpuBias      = 0;         // biais de conversion (0 tant qu'on reste à 8 MHz)
     int         desiredIpl   = 0;         // niveau IPL calculé (immédiat, broche « réelle »)
     int         appliedIpl   = 0;         // niveau dernier PROPAGÉ à la broche Moira (POLL_IPL)
@@ -137,7 +140,12 @@ struct CpuState {
     // suivant prolonge le même opérande, et horloge du cœur à la fin du dernier cycle.
     // Transitoire à l'intérieur d'une instruction, hors état (remis à zéro au chargement).
     uint32_t    dspNextAddr  = 0;
+    uint32_t    dspOperand   = 0;         // numéro du transfert Moira, commun aux octets
     moira::i64  dspStamp     = -1;
+    // Second mot de l'entrée du cache D remplie par le MOVE précédent.
+    uint32_t    dspStreamWord = 0;
+    uint64_t    dspStreamSeq = 0;
+    bool        b030SecondRead = false;
     // Cycles de bus du 68030 (NeostMoira::bus030Cycle) : vrai sur TT et Falcon. Le reste
     // décrit le dernier cycle physique, pour reconnaître la suite d'un même opérande (second
     // mot d'un mot long sur port de 16 bits, battement de rafale). Transitoire à l'intérieur
@@ -273,10 +281,16 @@ CpuState* g_cur = nullptr;
     int     g_iplFetch2   = []{ const char* s = std::getenv("NEOST_IPLFETCH2"); return s ? std::atoi(s) : 2; }();
     // DIAG handler-trace (cf. site d'appel Cpu68k::run) : dump cycle-exact d'une itération
     // du handler HBL d'EL en jeu, pour le diff Moira↔WinUAE.
-    bool     g_htraceOn = []{ const char* s = std::getenv("NEOST_HTRACE"); return s != nullptr; }();
+    const char* const g_htMode = std::getenv("NEOST_HTRACE");
+    const bool g_htraceOn = g_htMode != nullptr;
+    // NEOST_HTRACE=bus030 ajoute les cycles physiques aux instructions sélectionnées.
+    const bool g_htBus030 = g_htMode && std::strcmp(g_htMode, "bus030") == 0;
     uint32_t g_htPc     = []{ const char* s = std::getenv("NEOST_HTRACE_PC");   return s ? (uint32_t)std::strtoul(s, nullptr, 16) : 0x3862u; }();
     int      g_htSkip   = []{ const char* s = std::getenv("NEOST_HTRACE_SKIP"); return s ? std::atoi(s) : 2000; }();
     int      g_htN      = []{ const char* s = std::getenv("NEOST_HTRACE_N");    return s ? std::atoi(s) : 400; }();
+    bool trace030Access() {
+        return g_htBus030 && g_cur->htArmed && g_htN > 0 && g_cur->inExecute;
+    }
     // DEEP convergence WinUAE (opt-in NEOST_RAM_SLOT) : alignement créneau bus 4 cyc à
     // 8 MHz pour la RAM ST (CHIP16 < $400000), port FIDÈLE de wait_cpu_cycle_read/write
     // ([D] custom.c:148-153 @ f0736b24). Avant un accès RAM, si l'horloge bus n'est pas sur la grille
@@ -316,13 +330,28 @@ CpuState* g_cur = nullptr;
         if (s.vblPinDue >= 0 && (s.pinNextDue < 0 || s.vblPinDue < s.pinNextDue))
             s.pinNextDue = s.vblPinDue;
     }
+    // Valeur du profil dans l'état CPU. Son oscillateur est indépendant du
+    // quartz choisi pour la carte mère, y compris en NTSC.
+    static constexpr int kDfbClock = 50;
+    static constexpr int64_t kDfbHz = 50000000;
+    inline int64_t cpuTicks(int mul, int64_t bus) {
+        if (mul != kDfbClock) return bus * mul;
+        const int64_t hz = neost::pacing::cpuHzInt();
+        const int64_t rem = bus % hz;
+        return (bus / hz) * kDfbHz + (rem * kDfbHz + (rem > 0 ? hz - 1 : 0)) / hz;
+    }
     inline int64_t busOfClock(const CpuState& s, int64_t c) {
         const int64_t biased = c + s.cpuBias;
+        if (s.cpuMul == kDfbClock) {
+            const int64_t hz = neost::pacing::cpuHzInt();
+            const int64_t rem = biased % kDfbHz;
+            return (biased / kDfbHz) * hz + (rem * hz - (rem < 0 ? kDfbHz - 1 : 0)) / kDfbHz;
+        }
         return s.cpuMul == 1 ? biased : biased >> (s.cpuMul == 4 ? 2 : 1);
     }
     inline int64_t busOfClock(int64_t c) { return busOfClock(*g_cur, c); }
     inline int64_t cpuClockForBus(int64_t b) {
-        return b * g_cur->cpuMul - g_cur->cpuBias;
+        return cpuTicks(g_cur->cpuMul, b) - g_cur->cpuBias;
     }
     void    neostUpdateIpl(bool commit = false);   // recalcule l'IPL présenté au cœur
     void    noteBlitterPreStart();
@@ -391,7 +420,7 @@ public:
         // [B] Atari Falcon030 Service Guide C303062-001, §1.1 : 68030 à
         // 16 MHz, FPU optionnelle. [D] Bit 0 du sélecteur 8/16 MHz :
         // Hatari src/ioMemTabFalcon.c:104-135 @ 36a8acf0.
-        int mul = g_cur->cpuMul == 4 ? 1 : g_cur->cpuMul;
+        int mul = g_cur->cpuMul >= 4 ? 1 : g_cur->cpuMul;
         if (tt) mul = 4;
         if (g_cur->bus->machine == MachineType::Falcon)
             mul = (g_cur->bus->falconBusControl() & 1) ? 2 : 1;
@@ -401,11 +430,12 @@ public:
         // [F] Fréquence d'une carte « générique » : aucune ; 16 MHz garde le rapport du
         // Falcon. Tranché par : rien, c'est un choix de profil (les cartes réelles, AB040
         // à 32/64 MHz [E], ne sont pas modélisées).
+        if (g_cur->bus->falconDfb1()) mul = kDfbClock;
         if (cpu040) mul = g_cur->falcon040Mul;
         if (mul != g_cur->cpuMul) {
             const auto busClock = busOfClock(getClock());
             g_cur->cpuMul = mul;
-            g_cur->cpuBias = busClock * mul - getClock();
+            g_cur->cpuBias = cpuTicks(mul, busClock) - getClock();
         }
     }
 
@@ -445,7 +475,9 @@ public:
     // On ne touche NI au CPU NI à l'ordonnanceur : seule la ligne /RESET est assertée.
     // Un SEUL test par instruction pour le Tracer et la carte de chaleur réunis
     // (CpuState::execHooks) ; tout le reste est hors ligne.
+    moira::u16 executingOpcode_ = 0;
     void willExecute(const char*, moira::Instr, moira::Mode, moira::Size, moira::u16 opcode) override {
+        executingOpcode_ = opcode;
         if (g_cur->execHooks) announceInstruction(opcode);
     }
     void announceInstruction(moira::u16 opcode) {
@@ -690,7 +722,7 @@ public:
         // La PMMU lève ses propres exceptions avant l'appel du cycle physique.
         if (!external && g_cur->bus->machine == MachineType::Tt &&
             !g_cur->bus->protectedBusCycle(a, write))
-            const_cast<NeostMoira*>(this)->sync(128 * g_cur->cpuMul);
+            const_cast<NeostMoira*>(this)->sync(cpuTicks(g_cur->cpuMul, 128));
         if (g_cur->inBusError) {
             g_cur->faultAddr = a;
             g_cur->faultPc = getPC0();
@@ -823,25 +855,13 @@ public:
     //   f. 12 (p. PDF 166) : STERM (br. 131) est tirée au +5 V par R199 4,7 k sans autre
     //   liaison, aucun cycle synchrone de deux horloges n'existe sur le Falcon. [B] UM § 11.6 : les tables
     //   d'instructions supposent un cycle de deux horloges par opérande, et § 11.5 : les
-    //   attentes s'ajoutent au temps de l'instruction. Chaque octet coûte donc
-    //   kDspHostBusCycle horloges, moins les deux que la table compte déjà pour l'opérande.
-    // [F] Deux attentes par octet : cinq horloges au lieu des trois du minimum. Les équations
-    //   de U44 manquent et le DSP n'impose rien ([B] DSP56001 Data Sheet 1991, Host I/O
-    //   Timing, lignes 31-32 : HEN actif ou inactif ≥ 19 ns à 27 MHz). La valeur est la plus
-    //   petite que tolère le logiciel réel. Warum et Autowaschen Verboten (Lazer, 1993)
-    //   poussent leurs échantillons par des `move.w (a2)+,(a3)` déroulés, sans poignée de
-    //   main, vers une boucle DSP de 26 Tc par mot (P:$25A8-$25B0). Selon [B] UM § 11.6.1 et
-    //   11.6.6, cette instruction prend 6 horloges en cache (fea (An)+ 3, MOVE 4, recouvrement
-    //   1). La lecture de ST-RAM, asynchrone, ajoute au moins 1 horloge, et les deux octets du
-    //   port à trois horloges en ajoutent 4. Total : 11 horloges, soit 22 Tc, trop peu pour
-    //   la boucle DSP. Il manque au moins deux attentes par mot, en DRAM ou au port. NeoST
-    //   les met au port, seul endroit qui ne touche pas le reste du Falcon. Depuis le
-    //   2026-12-10, Moira compte MOVE au tableau du 68030 (Moira::moveCache030) : 7 horloges,
-    //   6 quand la source vient du cache de données, comme le manuel ; avec deux attentes par
-    //   octet, 6 + 2 × 5 − 2 = 14 horloges, soit 28 Tc, la marge d'avant. Une seule attente
-    //   (12 horloges, 24 Tc) écrase un mot au cas 5 de run_falcon_dsp.py ; elle ne passait que
-    //   parce que Moira comptait alors 8 horloges, colonne 68020. Tranché par : les équations
-    //   de U44/U67/U68, ou une boucle `move.l (a0)+,$ffffa204.w` chronométrée sur un Falcon.
+    //   attentes s'ajoutent au temps de l'instruction. On ajoute la durée des cycles de lecture ou d’écriture,
+    //   moins les deux horloges que la table compte déjà pour l'opérande.
+    // Écriture à 16 MHz [A/F]. Nimbench donne 4/7/13 horloges par accès en rafale
+    // de 8/16/32 bits. Le partage entre occupation du bus et temps interne reste
+    // estimé. Pour le MOVE.W mémoire → TXM/TXL, DSPBench contraint le flux depuis
+    // la ST-RAM ; le cas 5 et Warum contraignent aussi les mots servis par le cache.
+    // Les coûts ci-dessous sont effectifs, voir docs/PERFORMANCE.md.
     //   [D] Hatari falcon/dsp.c:871,897 @ a03cd7c3 ajoute M68000_WaitState(4) par octet après
     //   le premier ; son profileur y mesure 11,6 horloges par `move.w (a1)+,(a3)` en cache
     //   (Hmmm) et 21 par `move.l d0,$ffffa204.w` (Warum).
@@ -851,20 +871,80 @@ public:
     //   en bloc à la fin par Moira : la date garde ce retard-là ([F], au plus le temps de
     //   table de l'instruction ; Hatari, qui fait tourner son DSP après l'instruction, le
     //   garde entier).
-    static constexpr int kDspHostBusCycle = 5;   // horloges du 68030 par octet : 3 [B] + 2 [F]
+    // Lecture sur le 030 de série : le minimum DSACK de trois horloges reproduit les
+    // lectures brutes 16 et 24 bits de DSPBench (3,326 et 3,049 Mo/s sur le fer).
+    // Cette validation porte sur le débit de la boucle, pas sur le front de DSACK.
+    enum class DspAccess { Read, Write };
+    static constexpr int kDspMinClocks = 3;
+    static constexpr int kDspBaseClocks = 5;
+    static constexpr int kDspWriteContinuationClocks = 4;
     static bool falconDspHost(moira::u32 a) {
-        return (a & 0xFFFFF8u) == 0xFFA200u && g_cur->bus->machine == MachineType::Falcon;
+        return (g_cur->bus->normalizeAddress(a) & ~7u) == 0xFFA200u && g_cur->bus->machine == MachineType::Falcon;
     }
-    void dspHostCycles(moira::u32 a, int bytes) const {
+    bool calibratedDspWrite(moira::u32 a) const {
+        if (!(a & 4u)) return false; // registres de contrôle, hors des mesures
+        const unsigned sizeCode = executingOpcode_ >> 12;
+        if (sizeCode >= 1 && sizeCode <= 3 && (executingOpcode_ & 0x01F8) == 0x0080)
+            return true; // MOVE.B/W/L Dn,(An)
+        // MOVE.W (An) ou (An)+ vers (Am), aux deux octets TXM/TXL. La lecture
+        // physique de ST-RAM a déjà payé ses cycles. Sur un hit du cache D, aucun
+        // cycle de lecture du même opérande ne figure dans la trace du bus.
+        const CpuState& s = *g_cur;
+        return (a & 6u) == 6u && (executingOpcode_ & 0xF1F0) == 0x3090 &&
+               s.b030Seq == s.instrSeq && s.b030Kind == 1 && s.b030Op + 1 == operandSeq &&
+               bus030Region(s.b030Next - 1) == Bus030Region::StRam;
+    }
+    // Flux séquentiel : le bus lit deux mots pour remplir l'entrée du cache D.
+    // Sur le second MOVE, la source est déjà sur le processeur. [F] Deux horloges
+    // de préparation recouvrent l'écriture précédente (UM §11.1 et §11.2.5.2).
+    // Calage de la paire sur DSPBench, pas une réduction du temps de DSACK.
+    void dspStreamWriteComplete(moira::u32 a) {
+        auto& s = *g_cur;
+        if ((executingOpcode_ & 0xF1F8) != 0x3098 || !iCache.active || !dCache.active) return;
+        const uint32_t after = getA(executingOpcode_ & 7); // (An)+ déjà incrémenté
+        if (s.dspStreamWord && s.dspStreamSeq == s.instrSeq && dataCacheHit &&
+            s.dspStreamWord == after - 2) {
+            budget.penalty -= 2;
+        }
+        if (s.b030SecondRead && (after & 3) == 2 && calibratedDspWrite(a)) {
+            s.dspStreamWord = after;
+            s.dspStreamSeq = s.instrSeq + 1;
+        }
+    }
+    void dspHostCycles(moira::u32 a, int bytes, DspAccess access) const {
         // Un octet prolonge l'opérande précédent s'il suit l'octet précédent sans que
         // l'horloge ait bougé : entre deux instructions, Moira compte toujours la table.
-        const bool more = a == g_cur->dspNextAddr && getClock() == g_cur->dspStamp;
+        const bool more = operandSeq == g_cur->dspOperand && a == g_cur->dspNextAddr
+                       && getClock() == g_cur->dspStamp;
         auto* self = const_cast<NeostMoira*>(this);
         self->blitterAccessBegin();          // cycle sur le bus, vu du blitter : cf. bus030Cycle
-        self->sync(kDspHostBusCycle * bytes - (more ? 0 : 2));
+        int duration = kDspBaseClocks * bytes;
+        if (!g_cur->card040 && g_cur->cpuMul == 2) {
+            if (access == DspAccess::Read || calibratedDspWrite(a)) {
+                duration = kDspMinClocks * bytes;
+            } else {
+                duration = kDspWriteContinuationClocks * bytes;
+                if (!more) duration += kDspBaseClocks - kDspWriteContinuationClocks;
+            }
+        }
+        if (g_cur->bus->falconDfb1()) {
+            self->dfbBridgeWait(duration, more ? 0 : 2);
+            self->blitterAccessEnd();
+            return;
+        }
+        if (trace030Access()) {
+            std::fprintf(stderr, "HT030 DSP clk=%lld addr=%08X %c bytes=%d duration=%d tableCredit=%d lastReadHit=%d carry=%d\n",
+                         static_cast<long long>(getClock()), unsigned(a), access == DspAccess::Write ? 'W' : 'R',
+                         bytes, duration, more ? 0 : 2, int(dataCacheHit), int(budget.accumulated));
+        }
+        if (more && access == DspAccess::Write && (a & 7) == 7 &&
+            g_cur->cpuMul == 2 && !g_cur->card040)
+            self->dspStreamWriteComplete(a);
+        self->sync(duration - (more ? 0 : 2));
         self->blitterAccessEnd();
     }
     void dspHostDone(moira::u32 a, int bytes) const {
+        g_cur->dspOperand = operandSeq;
         g_cur->dspNextAddr = a + moira::u32(bytes);
         g_cur->dspStamp = getClock();
     }
@@ -903,8 +983,8 @@ public:
     // Paiement AVANT l'accès, comme le port hôte du DSP : le périphérique voit l'accès à la
     //   fin de son cycle. Le reste de l'instruction reste compté en bloc à la fin.
     // Les attentes propres à une puce (MFP, PSG, ACIA, port hôte du DSP) s'ajoutent à part
-    //   (addMfpWaitCycles…, dspHostCycles) ; la contention vidéo de la ST-RAM du Falcon n'est
-    //   pas modélisée ([B] Service Guide § 2.1.8 : la vidéo insère des attentes en tenant
+    //   (addMfpWaitCycles…, dspHostCycles) ; la contention vidéo de la ST-RAM du Falcon est calculée
+    //   par Videl::ramWait16 ([B] Service Guide § 2.1.8 : la vidéo insère des attentes en tenant
     //   DTACK ; leur nombre dépend du débit du VIDEL, [F]).
     // Qui termine le cycle d'une puce 68000 sur TT et Falcon (2026-12-05) :
     //   [B] Falcon030 Service Guide C303062-001 § 2.1.5.5 : le COMBO décode les sélections des
@@ -955,7 +1035,7 @@ public:
         return Bus030Region::Io;
     }
     // Durée en horloges du 68030 d'un cycle physique, attente du créneau comprise.
-    int bus030Clocks(Bus030Region r, bool burstBeat) const {
+    int bus030Clocks(Bus030Region r, bool burstBeat, bool write) const {
         if (g_cur->bus->machine == MachineType::Falcon) {
             // [B] Atari Falcon030 Service Guide C303062-001 (oct. 1992), § 2.1.4 : « On-board
             //   accesses to RAM are usually four clock cycles long » ; § 2.1.9 : l'interrupteur
@@ -975,6 +1055,12 @@ public:
             //   par : les équations des GAL U44/U63 ou une boucle d'accès chronométrée.
             // [F] Processeur à 8 MHz ($FF8007 bit 0 à 0) : 3 horloges, le minimum du cycle
             //   asynchrone ; les 250 ns de la DRAM y tiennent en deux horloges.
+            if (g_cur->bus->falconDfb1()) {
+                // [F] SDRAM : latence du premier STERM et intervalle entre
+                // battements (sdram.v, CYCLE_ACCESS_RW/BW1/BW2).
+                if (r == Bus030Region::TtRam) return (write || burstBeat) ? 4 : 5;
+                return (g_cur->bus->falconBusControl() & 1) ? 4 : 3; // unités XCPUCLK
+            }
             return g_cur->cpuMul == 1 ? 3 : 4;
         }
         // TT030, processeur à 32 MHz : une horloge = 31,25 ns.
@@ -1052,6 +1138,10 @@ public:
     void bus030Cycle(moira::u32 a, int bytes, bool write) const {
         if (g_cur->card040) { card040Cycle(a, bytes); return; }
         auto* self = const_cast<NeostMoira*>(this);
+        if (g_cur->bus->falconDfb1() && bus030Region(a) == Bus030Region::TtRam) {
+            bus030Wait(a, bytes, write);
+            return;
+        }
         self->blitterAccessBegin();
         bus030Wait(a, bytes, write);
         self->blitterAccessEnd();
@@ -1068,13 +1158,28 @@ public:
         // Battement de rafale (TT-RAM seule, cf. cback) : même ligne de 16 octets, mot long.
         const bool beat = cont && bytes == 4 && r == Bus030Region::TtRam
                        && (a & ~15u) == ((s.b030Next - 4) & ~15u);
-        const int clocks = bus030Clocks(r, beat);
+        int clocks = bus030Clocks(r, beat, write);
+        if (r == Bus030Region::StRam && s.bus->machine == MachineType::Falcon) {
+            const int half = s.cpuMul == kDfbClock ? int(((getClock() % kDfbHz) * (2 * neost::pacing::cpuHzInt()) / kDfbHz) & 1)
+                           : s.cpuMul == 2 ? int((getClock() + s.cpuBias) & 1) : 0;
+            const int wait = s.bus->videl().ramWait16(half);
+            clocks += s.cpuMul == kDfbClock ? ((s.bus->falconBusControl() & 1) ? wait : (wait + 1) / 2) : (wait * s.cpuMul + 1) / 2;
+        }
         int counted;                       // horloges déjà comptées par Moira pour ce cycle
         if (beat) counted = 0;
         else if (fetch) counted = bytes == 4 ? 2 : 3;
         else counted = next ? 0 : 2;
+        if (trace030Access()) {
+            std::fprintf(stderr, "HT030 BUS clk=%lld addr=%08X %c bytes=%d duration=%d tableCredit=%d\n",
+                         static_cast<long long>(getClock()), unsigned(a), write ? 'W' : fetch ? 'I' : 'R',
+                         bytes, clocks, counted);
+        }
         const int extra = clocks - counted;
-        if (extra > 0) const_cast<NeostMoira*>(this)->sync(extra);
+        if (s.cpuMul == kDfbClock && r != Bus030Region::TtRam)
+            const_cast<NeostMoira*>(this)->dfbBridgeWait(clocks, counted);
+        else if (extra > 0) const_cast<NeostMoira*>(this)->sync(extra);
+        s.b030SecondRead = next && bytes == 2 && kind == 1;
+        s.dspStreamWord = 0; // accès physique intervenu, même une prélecture
         s.b030Seq = s.instrSeq; s.b030Kind = kind; s.b030Op = operandSeq;
         s.b030Next = a + moira::u32(bytes);
         s.b030Stamp = getClock();
@@ -1128,7 +1233,7 @@ public:
         if (falconDspHost(addr)) {
             for (int i = 0; i < 4; ++i) {
                 const moira::u32 a = addr + moira::u32(i);
-                dspHostCycles(a, 1); g_cur->bus->write8(a, moira::u8(value >> (24 - 8 * i))); dspHostDone(a, 1);
+                dspHostCycles(a, 1, DspAccess::Write); g_cur->bus->write8(a, moira::u8(value >> (24 - 8 * i))); dspHostDone(a, 1);
             }
             return;
         }
@@ -1137,8 +1242,8 @@ public:
         udsDone(addr, 2); udsDone(addr + 2, 2);
     }
 
-    moira::u8 readDspHost8(moira::u32 a) const { dspHostCycles(a, 1); const moira::u8 v = g_cur->bus->read8(a); dspHostDone(a, 1); return v; }
-    moira::u16 readDspHost16(moira::u32 a) const { dspHostCycles(a, 2); const moira::u16 v = g_cur->bus->read16(a); dspHostDone(a, 2); return v; }
+    moira::u8 readDspHost8(moira::u32 a) const { dspHostCycles(a, 1, DspAccess::Read); const moira::u8 v = g_cur->bus->read8(a); dspHostDone(a, 1); return v; }
+    moira::u16 readDspHost16(moira::u32 a) const { dspHostCycles(a, 2, DspAccess::Read); const moira::u16 v = g_cur->bus->read16(a); dspHostDone(a, 2); return v; }
 
     moira::u8  read8 (moira::u32 a) const override { if (g_cur->bus->busFaultN(a, 1, false) && faultOrHalt(a, false, false, 1)) return 0; moira::u8 v; if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) v = moira::u8(readMste16Mhz(a, 1)); else if (falconDspHost(a)) v = readDspHost8(a); else { if (g_busDiagPage >= 0) busDiag('r', a, getClock()); if (g_cur->bus030) bus030Cycle(a, 1, false); v = g_cur->bus->read8(a); } latchDb8(v); udsDone(a, 1); return v; }
     moira::u16 read16(moira::u32 a) const override {
@@ -1167,8 +1272,8 @@ public:
         udsDone(a, 2);
         return value;
     }
-    void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true, false, 1)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } if (falconDspHost(a)) { dspHostCycles(a, 1); g_cur->bus->write8(a, v); dspHostDone(a, 1); } else { if (g_cur->bus030) bus030Cycle(a, 1, true); g_cur->bus->write8(a, v); } udsDone(a, 1); }
-    void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true, false, 2)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } if (falconDspHost(a)) { dspHostCycles(a, 2); g_cur->bus->write16(a, v); dspHostDone(a, 2); } else { if (g_cur->bus030) bus030Cycle(a, 2, true); g_cur->bus->write16(a, v); } udsDone(a, 2); }
+    void write8 (moira::u32 a, moira::u8  v) const override { if (g_cur->bus->busFaultN(a, 1, true)) { if (faultOrHalt(a, true, false, 1)) return; } latchDb8(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 1, v); udsDone(a, 1); return; } if (falconDspHost(a)) { dspHostCycles(a, 1, DspAccess::Write); g_cur->bus->write8(a, v); dspHostDone(a, 1); } else { if (g_cur->bus030) bus030Cycle(a, 1, true); g_cur->bus->write8(a, v); } udsDone(a, 1); }
+    void write16(moira::u32 a, moira::u16 v) const override { if (g_cur->bus->busFaultN(a, 2, true)) { if (faultOrHalt(a, true, false, 2)) return; } latchDb(v); if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSte) { writeMste16Mhz(a, 2, v); udsDone(a, 2); return; } if (falconDspHost(a)) { dspHostCycles(a, 2, DspAccess::Write); g_cur->bus->write16(a, v); dspHostDone(a, 2); } else { if (g_cur->bus030) bus030Cycle(a, 2, true); g_cur->bus->write16(a, v); } udsDone(a, 2); }
     moira::u32 read32(moira::u32 addr) const override {
         if (g_cur->card040) return read32Card040(addr);
         if (getModel() == moira::CPUModel::M68030) {
@@ -1202,6 +1307,7 @@ public:
         //     le bus de 16 bits de la carte mère (read32Card040, card040Cycle).
         if (g_cur->card040) return moira::DSACK_32;
         const auto& bus = *g_cur->bus;
+        if (bus.falconDfb1() && bus.normalizeAddress(addr) - Bus::kTtRamBase < bus.ttRam.size()) return moira::DSACK_32;
         if (bus.machine == MachineType::Tt) {
             addr = bus.normalizeAddress(addr);
             // [B] Atari TT030 Field Service Manual, §2.2.3–2.2.4 :
@@ -1232,9 +1338,9 @@ public:
     // Falcon : aucun inhibit matériel. [B] Schéma Falcon030 rév. A (Atari Microsystems,
     // 1992), feuille 11, lue sur image : la broche 122 (CIIN) du MC68LC030 est tirée au VCC
     // par R200 (4,7 kΩ) ; rien ne la pilote. Seuls TT0/TT1 et la PMMU rendent une zone non
-    // cachable. Selon la relecture du 2026-12-04 (non retracé ici), TOS 4.04 pose un TT1
-    // avec CI sur $80000000-$FFFFFFFF : les E/S adressées en $FFFF8xxx échappent au cache,
-    // celles adressées en $00FF8xxx non, sur la machine comme ici.
+    // cachable. Sous TOS 4.04 dans Warum, TT1=$807E8507 : le masque $7E sur
+    // A31..24 exclut $FF. La MMU traduit $FFFF8000 en $00FF8000 avec CI (ATC),
+    // tandis que les mots de la rafale en $FF0B5FD0 peuvent rester en cache.
     bool ciin(moira::u32 addr) const override {
         if (g_cur->bus->machine != MachineType::Tt) return false;
         const moira::u32 top = addr >> 24;
@@ -1261,6 +1367,7 @@ public:
     // Falcon : port de 16 bits (dsack), jamais de rafale ; le délégué n'y est pas consulté.
     bool cback(moira::u32 addr) const override {
         const auto& bus = *g_cur->bus;
+        if (bus.falconDfb1()) return !(addr & 15u) && bus.normalizeAddress(addr) - Bus::kTtRamBase < bus.ttRam.size();
         if (bus.machine != MachineType::Tt) return true;
         return addr - Bus::kTtRamBase < bus.ttRam.size();
     }
@@ -1577,7 +1684,40 @@ public:
         }
     }
 
+    // Durée jusqu'au n-ième front de XCPUCLK. Le calcul à partir de la phase
+    // courante évite de payer 13 horloges à chaque cycle de 250 ns (12,5).
+    int dfbMotherboardClocks(int edges) const {
+        const int64_t mb = neost::pacing::cpuHzInt() * ((g_cur->bus->falconBusControl() & 1) ? 2 : 1);
+        const int64_t phase = (getClock() % kDfbHz) * mb % kDfbHz;
+        return int((edges * kDfbHz - phase + mb - 1) / mb);
+    }
+    void dfbBridgeWait(int motherboardEdges, int tableCredit) {
+        // clockmux.v : le CPLD désactive CLKOSC sur son front descendant,
+        // puis autorise XCPUCLK sur le front descendant de celui-ci. Une
+        // adresse émise par le domaine rapide ne peut utiliser le front de
+        // carte mère qui précède cette bascule. Entre deux cycles lents
+        // consécutifs le multiplexeur est déjà sur XCPUCLK.
+        const bool switching = getClock() >= g_cur->dfbSlowUntil;
+        const int64_t mbHz = neost::pacing::cpuHzInt() * ((g_cur->bus->falconBusControl() & 1) ? 2 : 1);
+        const int64_t phase = (getClock() % kDfbHz) * mbHz % kDfbHz;
+        const int64_t remaining = switching
+            ? ((kDfbHz + kDfbHz / 2 - phase) % kDfbHz) + kDfbHz / 2
+            : 0;
+        const int duration = int((remaining + motherboardEdges * kDfbHz + mbHz - 1) / mbHz);
+        syncElapsed(std::max(0, duration - tableCredit));
+        g_cur->dfbSlowUntil = std::max<int64_t>(g_cur->dfbSlowUntil,
+                                              getClock() + dfbMotherboardClocks(2));
+    }
     void sync(int n) override {
+        if (g_cur->cpuMul == kDfbClock && getClock() < g_cur->dfbSlowUntil && n > 0) {
+            const int64_t mb = neost::pacing::cpuHzInt() * ((g_cur->bus->falconBusControl() & 1) ? 2 : 1);
+            const auto left = g_cur->dfbSlowUntil - getClock();
+            const int slow = int(std::min<int64_t>(n, ((std::min<int64_t>(left, kDfbHz) * mb + kDfbHz - 1) / kDfbHz)));
+            n += dfbMotherboardClocks(slow) - slow;
+        }
+        syncElapsed(n);
+    }
+    void syncElapsed(int n) {
         if (g_cur->bus->blitterWinEnd < 0 && g_cur->blitterOverlap == 0) {
             setClock(getClock() + n); // chemin chaud sans arbitrage blitter
         } else {
@@ -1658,9 +1798,9 @@ public:
                 int wait = 10 - static_cast<int>(((busClk % 10) + 10) % 10);
                 if (wait == 10) wait = 0;
                 const int add = wait + g_iackVideo;
-                if (add) setClock(getClock() + static_cast<int64_t>(add) * g_cur->cpuMul);
+                if (add) setClock(getClock() + cpuTicks(g_cur->cpuMul, add));
             } else if (level == 6) {                             // MFP vectorisé : bloc MFP, pas d'E-clock
-                if (g_iackMfp) setClock(getClock() + static_cast<int64_t>(g_iackMfp) * g_cur->cpuMul);
+                if (g_iackMfp) setClock(getClock() + cpuTicks(g_cur->cpuMul, g_iackMfp));
             }
             return;
         }
@@ -1668,7 +1808,7 @@ public:
         const int64_t busClk = busOfClock(static_cast<int64_t>(getClock())) + g_eclockPhase;
         int wait = 10 - static_cast<int>(busClk % 10);           // cycles BUS jusqu'au prochain front E
         if (wait == 10) wait = 0;                                // déjà aligné
-        if (wait) setClock(getClock() + static_cast<int64_t>(wait) * g_cur->cpuMul);
+        if (wait) setClock(getClock() + cpuTicks(g_cur->cpuMul, wait));
     }
 
     // Port FIDÈLE de Hatari `iack_cycle` ([D] newcpu.c:2958-3019 @ f0736b24) AU point d'IACK du 68000
@@ -1691,7 +1831,7 @@ public:
             const int64_t busClk = busOfClock(static_cast<int64_t>(getClock())) + g_eclockPhase;
             int wait = 10 - static_cast<int>(((busClk % 10) + 10) % 10);
             if (wait == 10) wait = 0;
-            return wait * g_cur->cpuMul;
+            return cpuTicks(g_cur->cpuMul, wait);
         }
         if (level == 6) return 0;                                // MFP : vecteur immédiat
         return 4;
@@ -1704,9 +1844,9 @@ public:
         // g_iackVideo inclut historiquement ces quatre cycles à 8 MHz.
         if (level == 2 || level == 4) {
             const int idle = std::min(g_iackVideo, 4); // permet aussi le diagnostic _VIDEO=0
-            return (g_iackVideo - idle) * g_cur->cpuMul + idle;
+            return cpuTicks(g_cur->cpuMul, g_iackVideo - idle) + idle;
         }
-        if (level == 6) return g_iackMfp * g_cur->cpuMul + 4;
+        if (level == 6) return cpuTicks(g_cur->cpuMul, g_iackMfp) + 4;
         return 4;
     }
 
@@ -2032,6 +2172,10 @@ void Cpu68k::setScheduler(Scheduler* s) {
 int64_t Cpu68k::busClockNow() const {
     return busOfClock(*state_, static_cast<int64_t>(state_->moira->getClock()));
 }
+void Cpu68k::rebaseDfbClock(int64_t busDate) {
+    if (state_->cpuMul == kDfbClock)
+        state_->cpuBias = cpuTicks(kDfbClock, busDate) - state_->moira->getClock();
+}
 int64_t Cpu68k::busClockOfInstance() const { return busClockNow(); }
 
 // Pas-à-pas : l'instruction COURANTE doit s'exécuter même si un point d'arrêt est posé
@@ -2047,6 +2191,7 @@ int64_t Cpu68k::traceClockNow() const {
 void Cpu68k::reset() {
     activate();   // A33 : cf. run()
     state_->moira->selectMachineModel();
+    state_->dspStreamWord = 0;
     state_->faultValid = false;
     state_->grp0Vector = 0;
     state_->inBusError = false;
@@ -2063,6 +2208,8 @@ void Cpu68k::reset() {
     state_->megaSteAccessHit = false;
     state_->blitterRmw = state_->blitterBusAccess = state_->blitterStartedInAccess
                        = state_->blitterAccessCounted = false;
+    // dfb1r5.v : premier front descendant de resetcounter[20] à 500 kHz.
+    state_->dfbSlowUntil = state_->bus->falconDfb1() ? state_->moira->getClock() + (1LL << 21) * 100 : 0;
     state_->moira->resetMachineCpu();          // lit SSP/PC via read16OnReset (overlay ROM)
     state_->inReset = false;
     state_->bus->bootOverlay = false;
@@ -2151,6 +2298,10 @@ int Cpu68k::run(int cycles) {
             state_->moira->execute();                      // instruction, IRQ ou attente STOP
         }
         if (htEmit) {
+            if (g_htBus030) {
+                std::fprintf(stderr, "HT030 CPU pc=%08X begin=%lld end=%lld\n", unsigned(htPc),
+                             static_cast<long long>(instrStartClock_), static_cast<long long>(state_->moira->getClock()));
+            }
             const int64_t now = busClockNow();
             neost::log::err("HT %06X d=%-3lld %s\n", htPc, static_cast<long long>(now - state_->htPrev), htDis);
             state_->htPrev = now; --g_htN;
@@ -2232,7 +2383,7 @@ void Cpu68k::addBusWaitCycles(int n) {
     if (n <= 0) return;
     // `n` est en cycles BUS (8 MHz) : à 16 MHz l'horloge du cœur compte des cycles
     // CPU, deux fois plus fins → ×state_->cpuMul.
-    state_->moira->setClock(state_->moira->getClock() + n * state_->cpuMul);
+    state_->moira->setClock(state_->moira->getClock() + cpuTicks(state_->cpuMul, n));
 }
 
 // Wait states YM2149 PSG (port Hatari psg.c:PSG_WaitState). 4 cycles au PREMIER accès
@@ -2392,7 +2543,7 @@ bool Cpu68k::watchRangeHit(uint32_t& lo, uint32_t& hi, uint8_t& kind, uint8_t* a
 }
 
 // Save-state : état du cœur Moira + timing du wrapper + vitesse Mega STE (g_cur->cpuMul).
-void Cpu68k::serialize(StateArchive& ar) {
+void Cpu68k::serialize(StateArchive& ar, bool hasDspStreamWord) {
     state_->moira->serializeState(ar);
     ar(state_->cpuMul);
     // state_->cpuMul convertit entre les horloges bus et CPU (busOfClock/cpuClockForBus)
@@ -2401,7 +2552,8 @@ void Cpu68k::serialize(StateArchive& ar) {
     // bond d'horloge Moira. On rejette toute autre valeur (rejoue le backup), comme
     // cpl_/lpf_/now_.
     const bool tt = state_->bus->machine == MachineType::Tt;
-    const bool mulOk = state_->card040 ? state_->cpuMul == state_->falcon040Mul
+    const bool mulOk = state_->bus->falconDfb1() ? state_->cpuMul == kDfbClock
+                   : state_->card040 ? state_->cpuMul == state_->falcon040Mul
                    : tt              ? state_->cpuMul == 4
                                      : state_->cpuMul == 1 || state_->cpuMul == 2;
     ar.check(mulOk, "CPU multiplier disagrees with machine");
@@ -2413,6 +2565,24 @@ void Cpu68k::serialize(StateArchive& ar) {
     // même après retour à 8 MHz — sans lui, busOfClock() rendrait des valeurs d'un
     // autre domaine que sched.now_ après load (fenêtres blitter, dispatch faux).
     ar(state_->cpuBias);
+    if (state_->bus->falconDfb1()) {
+        ar(state_->dfbSlowUntil);
+        ar.check(state_->dfbSlowUntil >= 0 && state_->dfbSlowUntil < (1LL << 56),
+                 "DFB1 clock hold outside range");
+    }
+    if (state_->bus->machine == MachineType::Falcon && state_->falconCpu == FalconCpu::Mc68030) {
+        uint32_t next = state_->dspStreamSeq == state_->instrSeq + 1 ? state_->dspStreamWord : 0;
+        if (hasDspStreamWord) {
+            ar(next);
+            ar.check(!next || (next & 3) == 2, "unaligned DSP stream word");
+        } else {
+            next = 0;
+        }
+        if (ar.loading()) {
+            state_->dspStreamWord = next;
+            state_->dspStreamSeq = state_->instrSeq + 1;
+        }
+    }
     ar(state_->blitterOverlap);
     ar.check(state_->blitterOverlap >= 0 && state_->blitterOverlap <= (1LL << 40),
              "Cpu68k::blitterOverlap hors plage");
@@ -2445,7 +2615,10 @@ void Cpu68k::setFalconCpu(FalconCpu c, int mhz) {
     state_->falcon040Mul = mhz == 32 ? 4 : 2;
 }
 FalconCpu Cpu68k::falconCpu() const { return state_->falconCpu; }
-int Cpu68k::falconCpuMhz() const { return state_->falcon040Mul == 4 ? 32 : 16; }
+int Cpu68k::falconCpuMhz() const {
+    if (state_->falconCpu == FalconCpu::Dfb1) return 50;
+    return state_->falcon040Mul == 4 ? 32 : 16;
+}
 bool Cpu68k::is040() const { return state_->moira->is040(); }
 const char* Cpu68k::modelName() const { return state_->moira->modelName(); }
 bool Cpu68k::fpu68881() const { return state_->fpu68881; }
@@ -2458,7 +2631,7 @@ void Cpu68k::setMegaSteSpeed(bool sixteenMhz) {
 void Cpu68k::setBusSpeed(bool sixteenMhz) {
     // Le 68040 générique a son horloge propre : $FF8007 bit 0 ne le touche pas (cf.
     // selectMachineModel). Le registre reste lu et écrit comme sur le Falcon.
-    if (state_->card040) return;
+    if (state_->card040 || state_->bus->falconDfb1()) return;
     const int mul = sixteenMhz ? 2 : 1;
     if (mul == state_->cpuMul) return;
     const int64_t c = static_cast<int64_t>(state_->moira->getClock());

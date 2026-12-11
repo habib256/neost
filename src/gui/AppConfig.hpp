@@ -144,7 +144,7 @@ struct Config { std::string rom; std::string disk; std::string diskb; std::strin
                 std::string mem = "512k"; bool fpu = false;   // MC68881 Mega STE, coprocesseur du Falcon
                 // Modèle du coprocesseur du TT et du Falcon : "68882" (défaut) ou "68881".
                 std::string fpuModel = "68882";
-                // Processeur du Falcon : "68030" (défaut), "68040" ou "68lc040" (générique,
+                // Falcon : "68030" de série, "dfb1" à 50 MHz, "68040" ou "68lc040" (générique,
                 // expérimental, MachineType.hpp § FalconCpu), et horloge du 68040 (16 ou 32).
                 std::string falconCpu = "68030";
                 int falconCpuMhz = 16;

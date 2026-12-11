@@ -347,6 +347,15 @@ void testCounter() {
     v.setBeamClock([&] { return beam; });
     v.beginFrame(kBusPal);
     const auto& t = v.frameTiming();
+    check("bus libre pendant la bordure verticale", v.ramWait16(0), 0);
+    beam = int64_t(t.dispStartLine + 3) * t.cyclesPerLine;
+    check("bus libre avant la lecture vidéo", v.ramWait16(0), 0);
+    beam += t.lineStartCycle;
+    check("rafale vidéo en cours", v.ramWait16(0) > 0, 1);
+    check("attente décrémentée à 16 MHz", v.ramWait16(1), v.ramWait16(0) - 1);
+    beam += t.lineEndCycle - t.lineStartCycle;
+    check("bus libre en fin de lecture vidéo", v.ramWait16(0), 0);
+    beam = 0;
     check("compteur avant l'affichage", v.counter(), 0x010000);
     beam = int64_t(t.dispStartLine + 3) * t.cyclesPerLine + t.lineStartCycle - 1;
     check("compteur au début de la ligne 3", v.counter(), 0x010000 + 3 * 160);
@@ -372,6 +381,21 @@ void testCounter() {
     // Nouvelle trame : retour à la base.
     v.beginFrame(kBusPal);
     check("compteur rechargé au début de trame", v.counter(), 0x010000);
+
+    // En VGA doublé, les deux balayages d'une ligne source demandent de la RAM.
+    Entry doubled = kVga[4];                       // 320 pixels True Color
+    doubled.mode |= VERTICAL;
+    program(v, doubled, Videl::Monitor::Vga);
+    v.beginFrame(kBusPal);
+    const auto& dt = v.frameTiming();
+    int occupied[2] = {};
+    const int64_t first = int64_t(dt.dispStartLine + 1) * dt.cyclesPerLine;
+    for (int tick = 0; tick < 2 * dt.cyclesPerLine; ++tick) {
+        beam = first + tick / 2;
+        occupied[tick / dt.cyclesPerLine] += v.ramWait16(tick & 1) > 0;
+    }
+    check("rafales du premier balayage VGA doublé", occupied[0] > 0, 1);
+    check("rafales du second balayage VGA doublé", occupied[1], occupied[0]);
 }
 
 uint32_t falconArgb(int r, int g, int b);

@@ -4,7 +4,7 @@
 Rejoue les tableaux de docs/FALCON_BRINGUP.md et docs/TT_BRINGUP.md § « Cycles de bus du
 68030 ». Deux programmes forgés ici, lancés par le disque GEMDOS hôte (--gemdos/--auto) :
 
-  BUS030.PRG    17 boucles (16 sur TT) ; chacune compte ses tours pendant 8 VBL, CACR posé
+  BUS030.PRG    boucles de mesure ; chacune compte ses tours pendant 8 VBL, CACR posé
                 explicitement ($3919 caches, $0019 sans cache de données, $0808 sans cache),
                 résultat en $600 + 4 × i, « DONE » en $67C.
   ENTRACTE.PRG  la boucle de calibrage de la démo Entracte (EXA, 1996), copiée mot pour mot
@@ -21,6 +21,7 @@ length » de neost-headless) × horloges du 68030 par cycle (2 au Falcon à 16 M
 
   python3 tools/run_bus030_bench.py                    # Falcon (TOS 4.04) et TT (TOS 3.06)
   python3 tools/run_bus030_bench.py --only entracte    # le seul juge chiffré venu du fer
+  python3 tools/run_bus030_bench.py --only dsp-widths  # registre ↔ port, 8/16/32 bits, EmuTOS
   python3 tools/run_bus030_bench.py --machine tt
 
 Code 0 si Entracte tombe dans sa fenêtre et que chaque banc a fini ; 1 sinon ; 77 sans
@@ -28,6 +29,7 @@ aucune ROM utilisable. Les TOS Atari sont privés : sans tos404.img, le Falcon p
 EmuTOS 512 Kio (versionné), en RGB 50 Hz par la NVRAM.
 """
 import argparse
+import os
 import re
 import struct
 import subprocess
@@ -72,6 +74,30 @@ CASES = [
     ("fram_rl4", w(*[0x2413] * 4),       "nodc", "4 x move.l (a3),d2, tampon, sans cache D"),
     ("dsp_isr",  w(0x1438, 0xA202),      "on",   "move.b $ffffa202.w,d2 (port hôte du DSP)"),
 ]
+# Comparer les sources à destination et déroulage identiques. Repartir de la même adresse alignée sur 256
+# à chaque tour : 32 octets tiennent dans le cache D, hors de la ligne du compteur VBL.
+# Même MOVEA de préparation dans les témoins et dans le cas registre.
+for name, opcode, cache, source in (
+    ("dsp_ctl_i", None, "nodc", "témoin, cache I"),
+    ("dsp_ctl_d", None, "on",   "témoin, caches I+D"),
+    ("dsp_reg_i", 0x3A82, "nodc", "D2, cache I"),
+    ("dsp_reg_d", 0x3A82, "on",   "D2, caches I+D"),
+    ("dsp_ram",   0x3A9E, "nodc", "(A6)+ en ST-RAM, cache I"),
+    ("dsp_cache", 0x3A9E, "on",   "(A6)+ dans le cache D chaud"),
+):
+    body = w(0x2C48)  # movea.l a0,a6
+    if opcode is not None:
+        body += w(*[opcode] * 16)
+    CASES.append((name, body, cache, source))
+# Flux séquentiel : 32 octets par tour dans un tampon de 1 Kio (> cache D du 030).
+# LEA (A0,D3.W),A6 ; ADDI.W #32,D3 ; ANDI.W #$3E0,D3. Même coût dans le témoin.
+stream_pointer = w(0x4DF0, 0x3000, 0x0643, 32, 0x0243, 0x03E0)
+CASES.extend([
+    ("dsp_ctl_s", stream_pointer, "on", "témoin du tampon circulaire, caches I+D"),
+    ("dsp_ctl_n", stream_pointer, "nodc", "témoin du tampon circulaire, cache I"),
+    ("dsp_flux_i", stream_pointer + w(*[0x3A9E] * 16), "nodc", "(A6)+ en flux, cache I"),
+    ("dsp_stream", stream_pointer + w(*[0x3A9E] * 16), "on", "(A6)+ en flux, caches I+D"),
+])
 CACR = {"on": 0x3919, "nodc": 0x0019, "off": 0x0808}
 
 
@@ -83,10 +109,30 @@ def prg(text, ttram=False):
     return head + bytes(text) + b"\0\0\0\0"
 
 
-def bus030_prg(tt):
+def dsp_width_cases():
+    # Même adresse de fin (TXL/RXL). L'adresse de début et le compteur de VBL
+    # sont aussi préparés dans le témoin. Seul le cache d'instructions est actif.
+    cases = []
+    for width, start, read, write in [(8, 0xA207, 0x1415, 0x1A82),
+                                      (16, 0xA206, 0x3415, 0x3A82),
+                                      (32, 0xA204, 0x2415, 0x2A82)]:
+        pointer = w(0x4BF8, start)
+        for label, opcode in [('ctl', None), ('read', read), ('write', write)]:
+            body = pointer if opcode is None else pointer + w(*[opcode] * 16)
+            cases.append((f'{label}{width}', body, 'nodc', f'{label} {width} bits'))
+    return cases
+
+
+def bus030_prg(tt, widths=False):
     cases = [c for c in CASES if not (tt and c[0].startswith("dsp"))]
+    if widths:
+        cases = dsp_width_cases()
+    assert len(cases) * 4 <= 0x7C  # réserver $67C au témoin DONE
     code = bytearray(SUPER)
     code += w(0x4238, 0xFA07, 0x4238, 0xFA09)            # MFP : IERA = IERB = 0
+    if widths:
+        # PMMU coupée dans les deux émulateurs ; le cache D reste coupé durant les accès au port.
+        code += w(0x42A7, 0xF017, 0x4000, 0x588F)        # clr.l -(sp) ; pmove (sp),tc ; addq.l #4,sp
     code += w(0x4E7A, 0x7002)                            # movec cacr,d7
     code += w(0x41F8, 0x0700, 0x43F8, 0x0710)            # lea $700.w,a0 ; lea $710.w,a1
     code += w(0x45F9, 0x00E0, 0x0000)                    # lea $e00000,a2
@@ -94,7 +140,11 @@ def bus030_prg(tt):
     code += w(0x47FA, 0)                                 # lea buf(pc),a3 (corrigé plus bas)
     code += w(0x200B, 0x5680, 0x0240, 0xFFFC, 0x2640)    # a3 aligné sur 4
     code += w(0x49EB, 0x0010)                            # lea 16(a3),a4
-    for i, (_, body, cache, _) in enumerate(cases):
+    for i, (name, body, cache, _) in enumerate(cases):
+        if name == "dsp_ctl_i":
+            code += w(0x200B, 0x0680, 0, 255, 0x0280, 0xFFFF, 0xFF00, 0x2040)  # a0 = tampon aligné sur 256
+            code += w(0x7600)                            # moveq #0,d3 (position du flux)
+            code += w(0x4BF8, 0xA206)                    # lea $ffffa206.w,a5 (TXM/TXL)
         code += w(0x203C, 0, CACR[cache], 0x4E7B, 0x0002)  # move.l #cacr,d0 ; movec d0,cacr
         code += w(0x2238, 0x0466)                        # move.l $466.w,d1
         code += w(0xB2B8, 0x0466, 0x67FA)                # w: cmp.l $466.w,d1 ; beq w
@@ -112,7 +162,7 @@ def bus030_prg(tt):
     while len(code) % 4:
         code += b"\0"
     struct.pack_into(">h", code, buf_fix, len(code) - buf_fix)
-    code += bytes(64)
+    code += bytes(64 if tt else 1024 + 255)
     return prg(code, ttram=tt), cases
 
 
@@ -222,21 +272,60 @@ def run(machine, rom, tmp, prog_name, frames, dump_len):
     return data, int(m.group(1)) if m else 0, int(hz.group(1)) if hz else 0, log
 
 
+def run_hatari_widths(executable, rom, tmp, program):
+    drive = tmp / "hatari"
+    auto = drive / "AUTO"
+    auto.mkdir(parents=True)
+    (auto / "WIDTH.PRG").write_bytes(program)
+    # CycleCounter compte les horloges du CPU. Mesurer huit VBL dans la
+    # boucle terminale : même unité et même fenêtre que le compteur invité.
+    setup = tmp / "start.ini"
+    setup.write_text("b VBL = #2400 :once :trace :file first.ini\n"
+                     "b VBL = #2408 :once :trace :file last.ini\n")
+    (tmp / "first.ini").write_text("e CycleCounter\n")
+    (tmp / "last.ini").write_text("e CycleCounter\nsavebin result.bin $600 $80\n")
+    cmd = [executable, "--machine", "falcon", "--cpulevel", "3", "--cpuclock", "16",
+           "--cpu-exact", "on", "--compatible", "on", "--mmu", "on", "--dsp", "emu",
+           "--fpu", "none", "--tos", rom.resolve(), "--memsize", "4", "--monitor", "rgb",
+           "--harddrive", drive, "--protect-hd", "on", "--fast-forward", "on",
+           "--confirm-quit", "off", "--alert-level", "fatal", "--parse", setup,
+           "--run-vbls", "2410"]
+    result = subprocess.run(cmd, cwd=tmp, capture_output=True, timeout=180,
+                            env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"))
+    log = (result.stdout + result.stderr).decode("latin-1")
+    counts = re.findall(r"> e CycleCounter\s+= [^\n]*?#(\d+) \(dec\)", log)
+    data = tmp / "result.bin"
+    if result.returncode or len(counts) != 2 or not data.exists():
+        raise ValueError(f"Hatari width benchmark did not complete: {log[-1200:]}")
+    elapsed = (int(counts[1]) - int(counts[0])) & 0xFFFFFFFF
+    return data.read_bytes(), elapsed
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--machine", choices=("falcon", "tt", "both"), default="both")
-    ap.add_argument("--only", choices=("bench", "entracte"), help="un seul des deux programmes")
+    ap.add_argument("--only", choices=("bench", "entracte", "dsp-widths"), help="sélection du banc invité")
     ap.add_argument("--frames", type=int, default=0, help="trames de la course (défaut : selon la ROM)")
     ap.add_argument("--headless", type=Path, help="autre binaire neost-headless (A/B)")
     ap.add_argument("--falcon-rom", type=Path, help="ROM du Falcon (défaut : tos404.img, sinon EmuTOS 512)")
+    ap.add_argument("--hatari", type=Path, help="rejouer dsp-widths avec le binaire Hatari indiqué")
     a = ap.parse_args()
+    if a.hatari and a.only != "dsp-widths":
+        ap.error("--hatari requires --only dsp-widths")
+    if a.only == "dsp-widths":
+        if a.machine == "tt":
+            ap.error("dsp-widths requires a Falcon")
+        a.machine = "falcon"
     global HEADLESS
     if a.headless:
         HEADLESS = a.headless.resolve()
-    if not HEADLESS.exists():
+    if not a.hatari and not HEADLESS.exists():
         print(f"neost-headless absent : {HEADLESS}")
         return 1
-    todo = machines(a.machine, a.falcon_rom)
+    falcon_rom = a.falcon_rom
+    if a.only == "dsp-widths" and falcon_rom is None:
+        falcon_rom = ROMS / "etos512us.img"
+    todo = machines(a.machine, falcon_rom)
     if not todo:
         print("SKIP : aucune ROM (tos404.img, etos512us.img, tos306uk.img)")
         return 77
@@ -245,12 +334,12 @@ def main():
         tmp = Path(t)
         for machine, rom, clk in todo:
             (tmp / machine).mkdir()
-            bench, cases = bus030_prg(machine == "tt")
+            bench, cases = bus030_prg(machine == "tt", widths=a.only == "dsp-widths")
             (tmp / machine / "BUS030.PRG").write_bytes(bench)
             (tmp / machine / "ENTRACTE.PRG").write_bytes(entracte_prg())
             emutos = rom.name.startswith("etos")
             print(f"== {machine} ({rom.name}), {clk} horloges du 68030 par cycle de 8 MHz")
-            if a.only != "bench" and machine == "falcon":
+            if a.only in (None, "entracte") and machine == "falcon":
                 frames = a.frames or (1200 if emutos else 1600)
                 data, fc, hz, log = run(machine, rom, tmp, "ENTRACTE.PRG", frames, 8)
                 if len(data) < 8 or data[4:8] != b"DONE":
@@ -266,17 +355,38 @@ def main():
                     ok &= inside
             if a.only != "entracte":
                 frames = a.frames or (2600 if machine == "falcon" else 3000)
-                data, fc, hz, log = run(machine, rom, tmp, "BUS030.PRG", frames, 128)
+                if a.hatari:
+                    data, window = run_hatari_widths(a.hatari.resolve(), rom, tmp, bench)
+                    print(f"Hatari : {window} horloges CPU en huit VBL")
+                else:
+                    data, fc, hz, log = run(machine, rom, tmp, "BUS030.PRG", frames, 128)
+                    window = fc * clk * 8
+                    print(f"BUS030 : trame de {fc} cycles à {hz} Hz")
                 if len(data) < 128 or data[0x7C:0x80] != b"DONE":
-                    print(f"BUS030 : pas fini en {frames} trames ({hz} Hz)")
+                    print("BUS030 : témoin DONE absent")
                     ok = False
                     continue
-                print(f"BUS030 : trame de {fc} cycles à {hz} Hz")
                 print(f"  {'cas':9s} {'tours/trame':>11s} {'horl./tour':>10s}  boucle (+ addq.l/cmp.l $466.w/bne)")
+                clocks = {}
                 for i, (name, _, _, label) in enumerate(cases):
                     v = struct.unpack(">I", data[4 * i:4 * i + 4])[0]
-                    per = fc * clk * 8 / v if v else 0
+                    if not v or not window:
+                        raise ValueError(f"{name}: missing iteration count or frame timing")
+                    per = window / v
+                    clocks[name] = per
                     print(f"  {name:9s} {v // 8:11d} {per:10.2f}  {label}")
+                if a.only == "dsp-widths":
+                    print("  Horloges CPU par accès, après soustraction du témoin :")
+                    for width in (8, 16, 32):
+                        for op in ("read", "write"):
+                            delta = clocks[f"{op}{width}"] - clocks[f"ctl{width}"]
+                            print(f"  {op}{width}: {delta / 16:.2f}")
+                elif machine == "falcon":
+                    print("  TX DSP, horloges par mot après soustraction du témoin de même cache :")
+                    for name, control in (("dsp_reg_i", "dsp_ctl_i"), ("dsp_reg_d", "dsp_ctl_d"),
+                                          ("dsp_ram", "dsp_ctl_i"), ("dsp_cache", "dsp_ctl_d"),
+                                          ("dsp_flux_i", "dsp_ctl_n"), ("dsp_stream", "dsp_ctl_s")):
+                        print(f"  {name:9s} {(clocks[name] - clocks[control]) / 16:.2f}")
     print("BANC BUS030 OK" if ok else "BANC BUS030 : ÉCHEC")
     return 0 if ok else 1
 

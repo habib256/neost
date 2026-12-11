@@ -935,9 +935,9 @@ void App::applyConfig() {
     if (machTypeR == MachineType::Falcon) {
         FalconCpu fcpu = FalconCpu::Mc68030;
         parseFalconCpu(cfg.falconCpu, fcpu);
-        machine.setFalconCpu(fcpu, cfg.falconCpuMhz);
+        machine.setFalconCpu(fcpu, fcpu == FalconCpu::Dfb1 ? 50 : cfg.falconCpuMhz);
     }
-    if (machTypeR == MachineType::Tt || machine.bus.falcon040())
+    if (machTypeR == MachineType::Tt || machine.bus.falconFastRam())
         machine.setTtRamSize(std::size_t(cfg.ttRamMiB) << 20);
     machine.bus.setTtHdFloppy(!cfg.ttFloppyDd);
     if (romOk) {

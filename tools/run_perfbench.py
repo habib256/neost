@@ -339,6 +339,8 @@ def budget(as_json: bool) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Banc de débit NeoST")
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--badmood", nargs=2, metavar=("GAME", "OUT"),
+                       help="comparaison locale avec Hatari dans Hangar (Falcon030, POSIX)")
     modes.add_argument("--budget", action="store_true")
     modes.add_argument("--update-ratios", action="store_true")
     parser.add_argument("--json", action="store_true")
@@ -356,6 +358,8 @@ def run(args) -> int:
     if not HEADLESS.exists():
         print(f"neost-headless absent ({HEADLESS}) — bâtir d'abord.")
         return 1
+    if getattr(args, "badmood", None):
+        return subprocess.call([sys.executable, str(ROOT / "tools/bench_badmood.py"), *args.badmood])
     if args.budget:
         return budget(args.json)
     if args.update_ratios:

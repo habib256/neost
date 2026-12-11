@@ -1496,7 +1496,10 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 91;
+static constexpr uint16_t kStateVersion = 92; // second mot en cache du flux ST-RAM → DSP
+static bool supportedStateVersion(uint16_t version) {
+    return version == 91 || version == kStateVersion;
+}
 // Deux bits libres dans les flags de configuration. L'ancien état par défaut
 // (WS3 = 0) garde le même format et la même empreinte.
 constexpr uint8_t kWakeStateMask = 0xC0;
@@ -1529,7 +1532,8 @@ bool Machine::setTtRamSize(std::size_t bytes) {
     // d'une carte « générique » : la grammaire du TT (pas de 4 Mio, ≤ 1 024 Mio) ; [B] CT60
     // Hardware Guide Rév. 5.2 : 64 à 512 Mio de SDRAM sur une CT60 réelle.
     constexpr std::size_t kMiB = 1024u * 1024u;
-    const bool fastRamOk = machineType_ == MachineType::Tt || bus.falcon040();
+    const bool fastRamOk = machineType_ == MachineType::Tt || bus.falconFastRam();
+    if (bus.falconDfb1() && bytes != 64 * kMiB && bytes != 128 * kMiB) return false;
     if (!fastRamOk || bytes % (4 * kMiB) != 0 || bytes > 1024 * kMiB)
         return false;
     abortParked_();
@@ -1538,12 +1542,15 @@ bool Machine::setTtRamSize(std::size_t bytes) {
 }
 
 bool Machine::setFalconCpu(FalconCpu c, int mhz) {
-    if (falconCpuIs040(c) && machineType_ != MachineType::Falcon) return false;
-    if (mhz != 16 && mhz != 32) return false;
+    if (c != FalconCpu::Mc68030 && machineType_ != MachineType::Falcon) return false;
+    const bool supportedClock = c == FalconCpu::Dfb1 ? mhz == 50 : (mhz == 16 || mhz == 32);
+    if (!supportedClock) return false;
     abortParked_();
     cpu.setFalconCpu(c, mhz);
-    bus.setFalcon040(falconCpuIs040(c));
-    if (!falconCpuIs040(c) && machineType_ != MachineType::Tt) bus.ttRam.clear();
+    bus.setFalconCpu(c);
+    if (bus.falconDfb1() && bus.ttRam.size() != (128u << 20) && bus.ttRam.size() != (64u << 20))
+        bus.ttRam.assign(64u << 20, 0);
+    if (c == FalconCpu::Mc68030 && machineType_ != MachineType::Tt) bus.ttRam.clear();
     return true;
 }
 
@@ -1687,7 +1694,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         ar(cpuConfig);
         ar.check(cpuConfig == cpuNow, "Falcon processor configuration mismatch");
         // Falcon à 68040 générique : taille de la RAM rapide (absente du format du 68030).
-        if (bus.falcon040()) {
+        if (bus.falconFastRam()) {
             uint32_t fastRam = static_cast<uint32_t>(bus.ttRam.size());
             ar(fastRam);
             ar.check(fastRam == bus.ttRam.size(), "Falcon fast RAM size mismatch");
@@ -1776,7 +1783,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
     };
     bus.serialize(ar);      mapAt("cpu",     ar.saveSize());
     if (!ar.loading()) cpuSectionBegin_ = ar.saveSize();
-    cpu.serialize(ar);      mapAt("sched",   ar.saveSize());
+    cpu.serialize(ar, version >= 92); mapAt("sched",   ar.saveSize());
     if (!ar.loading()) cpuSectionEnd_ = ar.saveSize();
     sched.serialize(ar, machineType_ == MachineType::Falcon ? Scheduler::StateSources::Falcon
                         : machineType_ == MachineType::Tt ? Scheduler::StateSources::Tt
@@ -2127,7 +2134,10 @@ void Machine::sessionConfig(uint8_t out[kSessionCfgSize]) const {
 }
 
 void Machine::setClocks(neost::pacing::Quartz quartz, int mfpPhase64) {
+    const int64_t busDate = cpu.busClockNow();
+    const bool changed = quartz != neost::pacing::quartz();
     neost::pacing::setQuartzGlobal(quartz);
+    if (changed) cpu.rebaseDfbClock(busDate);
     // [B] Schéma TT C301762-001 f. 6 et f. 3 : BCLK (quartz Y600 du MFP-TT) cadence aussi
     // XTAL1 du MFP-ST ; une seule grille, une seule phase pour les deux MFP (cf. Mfp.cpp).
     mfp.setClock(neost::pacing::cpuHzInt(), mfpPhase64);
@@ -2168,9 +2178,9 @@ bool Machine::stateFormatOk_(const uint8_t* data, std::size_t n) {
     uint32_t magic;   std::memcpy(&magic, data, 4);
     uint16_t version; std::memcpy(&version, data + 4, 2);
     if (magic != 0x4E535453u) { lastStateError_ = "Not a NeoST state file"; return false; }
-    if (version != kStateVersion) {
+    if (!supportedStateVersion(version)) {
         neost::log::err("[state] rejected: unsupported format v%u (this build of "
-                        "NeoST writes v%u) — older states are not compatible\n",
+                        "NeoST writes v%u) — supported versions: 91 and 92\n",
                         version, static_cast<unsigned>(kStateVersion));
         lastStateError_ = "State from another NeoST version";
         return false;
@@ -2228,7 +2238,7 @@ bool Machine::stateMatchesSession_(const uint8_t* data, std::size_t n) {
             return false;
         }
         std::size_t mediaOff = cfgOff + 2;
-        if (bus.falcon040()) {
+        if (bus.falconFastRam()) {
             uint32_t fastRam;
             if (n < mediaOff + sizeof(fastRam)) { lastStateError_ = "Truncated Falcon state"; return false; }
             std::memcpy(&fastRam, data + mediaOff, sizeof(fastRam));
@@ -2726,7 +2736,7 @@ bool Machine::stateWithMediaConfig(const uint8_t* data, std::size_t n, uint8_t& 
     if (!splitMediaState(data, n, st, len, media, mediaLen, why) || len < kStateHeaderSize) return false;
     uint32_t magic; std::memcpy(&magic, st, 4);
     uint16_t version; std::memcpy(&version, st + 4, 2);
-    if (magic != 0x4E535453u || version != kStateVersion) return false;
+    if (magic != 0x4E535453u || !supportedStateVersion(version)) return false;
     // L'appelant reconstruit une machine sur ces champs : pas pour un état abîmé.
     uint32_t stCrc, mediaCrc;
     std::memcpy(&stCrc, st + kStateCrcOffset, 4);

@@ -163,8 +163,8 @@ Moira::translate(u32 addr, u8 fc, bool *ci)
         return addr;
     } else {
 
-        // Only proceed if the MMU is present and enabled
-        if (!mmu.isEnabled()) return addr;
+        // MC68030UM 9.7.3: TT0/TT1 still control cache inhibition with TC.E clear.
+        if (!mmu.isEnabled() && mmu.getModel() != MMUModel::M68030) return addr;
 
         // Only the operand cycles are read-modify-write cycles. CAS, CAS2, and TAS
         // access data space, so everything in program space is a prefetch.

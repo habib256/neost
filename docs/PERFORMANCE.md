@@ -461,3 +461,582 @@ quand il est là. Essai local (clang, M1) : Falcon TOS 4.04, 900 trames, 7,58 G 
 cycles (−27 %), empreintes identiques. Le parcours gagne deux charges de mixage du son
 (`--sound-dump`), chemin que le GUI parcourt à chaque trame. Restent en `-O3` simple : la
 page web et l'APK, dont l'entraînement demanderait un navigateur ou un appareil.
+
+## 9. BadMooD 2.01 dans Hangar, NeoST face à Hatari (2026-12-10)
+
+Le banc POSIX démarre le même exécutable Falcon030 dans E1M1, sur TOS 4.04,
+14 Mio de ST-RAM, en VGA 16 bits. Le départ est la salle du bassin, face au pilier.
+Le scancode droit reste enfoncé pour faire tourner la caméra sur place. L'installation
+utilisée avait la vue 9, les deux niveaux de détail à 0, les ajustements VGA à 0
+et la musique logicielle active. Le DSP est émulé dans les deux cas. BadMooD active
+la PMMU dans NeoST (TC = 80F04445). Dans Hatari, la MMU est coupée pour obtenir
+la scène, le rendu étant resté noir avec elle. Le cas documenté par Hatari pour
+les versions antérieures figure dans son catalogue de compatibilité, entrée Bad Mood.
+
+Depuis la racine, fournir l'installation privée complète du jeu, le WAD du joueur
+et le cache BMC de la distribution. Le dossier de sortie doit être neuf.
+
+```sh
+python3 tools/run_perfbench.py --badmood disks/st/BADMOOD build/mesure-hangar
+python3 tools/inspect_badmood.py build/mesure-hangar --cpu
+```
+
+La première commande prépare des copies locales et deux états en jeu. Vérifier la
+salle de départ dans les deux captures. Chaque exécution chronométrée comprend le
+lancement du processus, la restauration de son état, 3 600 VBL et sa sortie. Le boot
+du TOS et le chargement du niveau ont lieu avant les mesures. NeoST mélange le son à
+48 kHz vers le périphérique nul. Hatari utilise les pilotes SDL vidéo et audio factices,
+sans saut de trame. Les chemins de sortie des deux moteurs diffèrent. `times.json`
+conserve les commandes, les versions, les empreintes des fichiers, le temps monotone,
+le temps CPU utilisateur + système et la charge moyenne à une minute avant chaque passe.
+La seconde commande nécessite Pillow et FFmpeg. Elle conserve les CSV par trame et les
+compteurs dans `observations/`, puis libère les captures et traces temporaires.
+
+### Débit sur le Mac
+
+Apple M1, macOS 15 (Darwin 24), binaires Release locaux. NeoST 0.7.5,
+identité de build `30fdd1affe4e+1c3f0c53`, SHA-256 commençant par `89a3750a149a29`.
+Hatari 2.6.1-devel, révision `36a8acf0`, SHA-256 commençant par `7e58cbd48c629a`.
+Exécutable du jeu `a6b25c562ddf1b`, configuration `a284e30c7d5d5f` (préfixes SHA-256).
+Les autres travaux du Mac sont restés actifs. L'ordre des deux processus s'inverse
+à chaque paire.
+
+| Paire | NeoST, s écoulées | Hatari, s écoulées | NeoST, s CPU | Hatari, s CPU |
+|---|---:|---:|---:|---:|
+| 1 | 17,66 | 20,36 | 17,43 | 20,32 |
+| 2 | 17,62 | 20,31 | 17,38 | 20,25 |
+| 3 | 17,43 | 20,13 | 17,40 | 20,07 |
+| 4 | 44,63 | 33,78 | 30,15 | 26,42 |
+| 5 | 27,41 | 23,70 | 23,75 | 23,64 |
+| **Médiane** | **17,66** | **20,36** | **17,43** | **20,32** |
+
+Rapport des débits médians pour 3 600 VBL, **1,153 en faveur de NeoST**.
+Le classement s'inverse sur les deux dernières paires. La charge moyenne au
+départ des processus allait de 2,1 à 10,9. La cible de 1,20 reste ouverte.
+Ce résultat concerne les binaires cités et le temps Falcon simulé sur ce parcours.
+
+En lecture cadencée, une passe GUI NeoST antérieure a présenté 720 rafraîchissements
+environ en 11,97 s entre deux captures. Le journal signale un manque de données audio
+sur l'ensemble du lancement. Une passe cadencée Hatari de 720 VBL a pris 12,13 s,
+démarrage du processus inclus, avec un avertissement audio. Ces fenêtres de mesure
+différentes ne classent pas la régularité des deux interfaces.
+
+### Cadence produite par le Falcon invité
+
+[D] 241 captures consécutives, soit 240 intervalles d'environ 1/60 s. Une image
+est comptée lorsque la variation absolue moyenne des canaux RGB dépasse un niveau
+dans le tiers horizontal central, entre 1/3 et 3/5 de la hauteur. Cette zone suit le
+décor pendant la rotation. Les deux états commencent dans la même salle avec une
+phase d'animation propre à chaque émulateur.
+
+| Observation | NeoST | Hatari |
+|---|---:|---:|
+| Changements de base vidéo entre les deux tampons | 30 | 45 |
+| Changements du décor | 29 | 44 |
+| Changements du décor précédés d'un changement de base à l'indice précédent du relevé | 29/29 | 44/44 |
+| Intervalle médian entre changements de base | 8 VBL | 5 VBL |
+| Intervalle moyen, en horloges 68030 nominales (16,04 MHz, VGA ~60 Hz) | ~2,09 M | ~1,44 M |
+
+NeoST échantillonne la base en fin de trame. Le relevé Hatari date la dernière
+écriture ($FF820D) des trois octets de base par rapport à la trace VBL. Les
+indices de capture ont leurs propres conventions. Les compteurs localisent
+l'écart en amont de la présentation hôte. Ils ne datent pas la dernière
+instruction de dessin de chaque tampon.
+
+[D] Sur une trace séparée de 36 VBL, les retours immédiats à une instruction
+qui teste le registre d'état DSP $FFFFA202, après un branchement, occupent
+671 468 / 9 638 998 horloges 68030 dans NeoST (7,0 %) et 429 126 / 9 522 504
+dans Hatari (4,5 %). Le nombre de retours est respectivement 33 545 et 45 232.
+Le temps entre l'AND.B D7,(A5) visant ce registre et l'instruction suivante
+vaut le plus souvent 14 horloges dans NeoST et 6 dans Hatari. Il s'agit de
+temps observés dans les modèles, avec caches et interruptions. Ces boucles
+courtes n'englobent ni le travail interne du DSP ni tous les transferts.
+
+[A] Sur le Falcon de Xerus, NemBench RGB conserve environ 75 % du débit
+ST-RAM monochrome en True Color. Avec la contention du VIDEL, NeoST passe de
+100 % à 83,5 % en lecture, 79,2 % en écriture et 80,3 % en copie sur les mêmes
+modes 640 × 400 RGB. Sur les 241 captures du parcours VGA ci-dessus, rejoué depuis
+le même état avec les attentes vidéo, les changements de base passent de 30 à 25,
+les changements du décor de 29 à 24 et l’intervalle médian de 8 à 9,5 VBL.
+C'est un indice
+indépendant sur l'arbitrage vidéo. Appliquer ce facteur au débit global de
+Hangar en VGA serait injustifié. Le partage de l'écart de Hangar entre les
+cycles 68030, les accès DSP et la mémoire reste ouvert. Pour le trancher,
+mesurer sur le fer le port hôte puis le parcours VGA dans la même version
+du jeu. [Mesures NemBench](HARDWARE_SOURCES.md#nembench-21-le-plus-riche) ·
+[Hypothèses de timing du port DSP](FALCON_BRINGUP.md#port-hôte-vu-du-68030)
+
+### Contre-épreuve sans MMU dans les deux émulateurs (2026-12-10)
+
+[D] Même salle, rotation, TOS, WAD, son et protocole. NeoST a été reconstruit entre
+les séries (binaire `6777d90780be+a90b4260`, SHA-256 `a5f0d7c126f1fe87…`).
+Avec TC, TT0 et TT1 désactivés et le cache de données actif, NeoST reste sur une
+image uniforme jusqu'à 12 100 VBL depuis le démarrage. Hatari entre dans Hangar.
+Le temps passé sur l'image uniforme est exclu de la comparaison.
+
+Pour mesurer une scène animée dans les deux moteurs, une même copie privée de
+BADMOOD.TOS désactive aussi le cache de données. Le cache d'instructions reste
+actif. Les deux débogueurs donnent CACR = 00002001 en jeu. NeoST donne
+TC = 00F04445, TT0 et TT1 désactivés, Hatari est lancé avec `--mmu off`.
+Pour reproduire la copie à partir du binaire `a6b25c562ddf1bd4…`, effacer le
+bit 7 des octets aux offsets hexadécimaux 59278, 592AC, 592BA, 592C6 et 59306,
+et le bit 0 aux offsets 4858, 59200 et 72CAE. Le SHA-256 de la copie commence
+par `de399b99350ff319`. Aucun changement du WAD ni du cœur émulateur.
+
+| Paire, dans l'ordre de mesure alterné | NeoST, s | Hatari, s |
+|---|---:|---:|
+| 1 | 33,83 | 41,78 |
+| 2 | 19,10 | 26,52 |
+| 3 | 18,18 | 22,29 |
+| 4 | 17,97 | 22,20 |
+| 5 | 17,21 | 21,50 |
+
+Pour 3 600 VBL, le rapport des débits médians vaut 1,226 en faveur de NeoST.
+Les médianes de temps CPU sont de 18,17 et 22,22 s. La charge hôte à une minute
+a varié de 4,3 à 14,5. Sur 240 intervalles VGA, le décor change 22 fois dans
+NeoST et 44 fois dans Hatari, les bases vidéo 23 et 45 fois. Sur le même binaire
+NeoST avec la MMU active, on compte 23 changements du décor avec cache de données
+coupé et 24 avec le jeu d'origine. Ces fenêtres d'environ quatre secondes partent
+de la même salle avec des phases d'animation qui peuvent différer.
+
+### Attribution de l'écart de cadence de Hangar
+
+Sur le banc sans MMU ni cache de données ci-dessus, 36 VBL de trace couvrent
+9,639 millions d'horloges 68030 dans NeoST et 9,644 dans Hatari. Le jeu y
+exécute respectivement 0,766 et 1,266 million d'instructions. La copie
+du port DSP vers la RAM ressort dans les deux traces. De $08502A à $085048,
+BadMooD enchaîne seize `move.w (a4),(a6)+` depuis $FFFFA206, puis un DBRA.
+En comptant d'une entrée de boucle à la suivante, pour la même suite de
+17 instructions sans interruption, la médiane vaut **362 horloges dans NeoST
+(4 306 tours) et 192 dans Hatari (9 807 tours)**. Sur tout l'échantillon,
+les seize MOVE occupent respectivement 17,8 % et 21,9 % du temps invité.
+
+Une copie expérimentale du headless a repris le même état NeoST pour
+720 rafraîchissements observés (environ 12 s). Avec ses réglages normaux,
+les 71 changements de base vidéo ont exactement les mêmes indices que dans le
+binaire de production. Une variante réduit le coût d'un octet du port DSP de
+5 à 3 horloges (minimum du protocole asynchrone). L'autre supprime les attentes
+de RAM induites par la vidéo ; les cycles de RAM de base restent actifs.
+
+| Variante | Changements de base vidéo |
+|---|---:|
+| NeoST de production | 71 |
+| NeoST, port DSP à 3 horloges | 76 |
+| NeoST, attentes vidéo supprimées | 87 |
+| NeoST, les deux modifications | 92 |
+| Hatari de référence | 137 |
+
+Les deux hypothèses changent la cadence. Même ensemble, ces modifications
+expérimentales ne réduisent l'écart que de 21 changements sur 66 dans cette
+fenêtre. La phase d'animation peut diverger à mesure que le jeu progresse.
+Ces variantes n'ont pas été intégrées au cœur.
+
+Le test indépendant NemBench 2.1 permet de départager les modèles pour la
+bande passante. Même programme, même lanceur de mode RGB 640 × 400, même
+EmuTOS 512 et mêmes 4 Mio sur les deux émulateurs. Les témoins en RAM donnent
+01A8 et 40 mots/ligne en monochrome, 012C et 640 mots/ligne en True Color.
+Les valeurs sur le fer sont celles de Xerus.
+
+| Lecture / écriture / copie linéaires, Mio/s | Monochrome | True Color |
+|---|---|---|
+| Falcon réel | 5,475 / 6,660 / 3,336 | 4,113 / 4,983 / 2,501 |
+| NeoST | 5,679 / 6,898 / 3,280 | 4,742 / 5,461 / 2,634 |
+| Hatari, MMU coupée | 7,185 / 7,972 / 3,991 | 7,193 / 7,972 / 3,996 |
+| Hatari, MMU active | 7,905 / 7,914 / 3,947 | 7,905 / 7,914 / 3,947 |
+
+Sur le fer, le passage en True Color coûte environ 25 % de débit. Hatari
+reproduit moins de 0,2 % de variation. NeoST reproduit une perte de 16,5 à
+20,8 % selon l'opération. Le guide de maintenance Atari § 2.1.8 décrit
+l'insertion d'attentes pendant les accès vidéo à la DRAM. Hatari rend donc
+trop de bande passante au CPU sur ce test ; NeoST en rend également un peu
+trop. Le banc RGB ne fixe pas une cadence cible pour Hangar en VGA. Le coût
+exact du port DSP et le recouvrement des écritures 68030 restent ouverts.
+[Mesures publiées sur Falcon](HARDWARE_SOURCES.md#nembench-21-le-plus-riche) ·
+[Port DSP et bus du Falcon](FALCON_BRINGUP.md#port-hôte-vu-du-68030)
+
+### DSPBench sur le port hôte et accélérateurs 68030
+
+Relevé publié sur Falcon de série avec DSPBench 3.0b (dml, octobre 2026).
+Le transfert de mots de 16 bits du DSP vers la ST-RAM atteint 2,758 Mo/s.
+Sur la même machine équipée d'une DFB1X, le relevé varie avec sa logique de
+bus : 1,790 Mo/s avec la carte active dans le premier essai, puis 2,767 Mo/s
+avec le nouveau micrologiciel et U68turbo. Le MAC interne vaut 16,000 Mips
+sur le Falcon de série.
+[Relevés de la carte et de la machine d'origine](https://www.exxosforum.co.uk/forum/viewtopic.php?f=112&start=90&t=8042)
+
+Rejeu local du binaire publié 3.0a (novembre 2025, version différente de la
+capture 3.0b), EmuTOS 512, Falcon 4 Mio, RGB monochrome, lanceur de NemBench.
+Sur le transfert RX 16 bits, NeoST donne 1,800 Mo/s (65 % de la référence
+intégrée à 3.0a), Hatari 2,608 (95 %, MMU active ou coupée). La variante NeoST
+à trois horloges par octet du port remonte à 2,340 (85 %). Sur le MAC avec
+programme et opérandes en mémoire interne, le banc affiche 16,000 Mips dans
+NeoST et environ 32,1 dans Hatari. Ces deux tests distinguent le débit du port
+et celui du calcul interne. Les résultats justifient de revoir les attentes
+du port dans NeoST ; les autres chemins matériels et les tests de perte de
+mots gardent leur rôle de contrôle. [Binaire 3.0a de dml](https://www.exxosforum.co.uk/forum/download/file.php?id=44094)
+
+Dans Hatari, BadMooD 2.01 pour Falcon de série, MMU coupée, même installation
+et rotation que la première mesure, 3 600 rafraîchissements observés depuis
+deux démarrages indépendants. Les cinq fenêtres successives de 720 VBL donnent
+137/137/138/136/136 changements de tampon avec le réglage CPU 16 MHz, et
+145/145/145/145/146 à 32 MHz. Gain de 6,1 % sur ce parcours. L'option de
+fréquence générique ne reproduit aucune carte d'extension particulière.
+
+La cible accélérée directement prise en charge par l'auteur du jeu est le
+Falcon à DFB1/X à 40 ou 50 MHz avec Alt-RAM. Le complément officiel inclut
+deux exécutables dans `platforms/dfb1_50/`, l'un avec ombrage CPU, l'autre
+avec traitement DSP. Le firmware et les schémas de la carte sont publics.
+[BadMooD 2.01](https://www.leonik.net/dml/sec_bm.py) ·
+[DFB1](https://github.com/dh219/DFB)
+
+### Correction de la lecture DSP → ST-RAM sur Falcon030 à 16 MHz
+
+| Transfert DSPBench | Falcon de série (3.0b) | NeoST avant (3.0a) | NeoST après (3.0a) | Hatari (3.0a) |
+|---|---:|---:|---:|---:|
+| DSP → ST-RAM, mots de 16 bits | 2,758 Mo/s | 1,800 Mo/s | 2,748 Mo/s | 2,608 Mo/s |
+
+La lecture brute du port atteint 3,326 Mo/s sur 16 bits et 3,049 Mo/s sur 24 bits.
+Le modèle associe un cycle de trois horloges par octet en lecture et le recouvrement
+de la lecture avec l’écriture dans le MOVE.W du 68030. Les timings internes de la GAL
+restent à mesurer directement. Dans le sens ST-RAM → DSP, il reste un écart de 21 %
+(1,853 contre 2,343 Mo/s). Les cinq cas de `tools/run_falcon_dsp.py` passent,
+y compris la rafale de 200 mots sans poignée de main.
+
+Dans Hangar (BadMooD 2.01, 14 Mio), reprise du même état et rotation à droite pendant
+720 intervalles VGA à 59,94 Hz. Sur 721 captures, le centre de la scène change
+71 fois avant correction et 76 fois après (5,91 → 6,33 images/s en temps émulé).
+Le VIDEL change de tampon 72 puis 77 fois. La fourchette historique de 9 à 13 images/s
+en fenêtre réduite n’a pas de protocole publié permettant de comparer ce parcours.
+
+### Écriture ST-RAM → DSP sur Falcon030 à 16 MHz
+
+DSPBench 3.0a enchaîne seize `move.w (a0)+,(a4)` avant le `dbf` (offset $1256
+dans le fichier). Le test brut utilise seize `move.w d1,(a4)` (offset $E58).
+Dans les deux cas, A4 pointe sur TXM/TXL. Référence publiée sur Falcon avec
+la 3.0b pour ST-RAM → DSP, 2,343 Mo/s.
+
+| Horloges d’écriture du premier octet puis des suivants | ST-RAM → DSP, mots 16 bits | Rafale de 200 mots sans poignée de main |
+|---|---:|---|
+| 5 puis 5, avant | 1,853 Mo/s | Réussie |
+| 5 puis 4, retenu | 1,969 Mo/s | Réussie |
+| 4 puis 4 | 2,100 Mo/s | Aucune réponse du DSP |
+| 3 puis 3 | 2,427 Mo/s | Aucune réponse du DSP et écrasements TX dans Warum et Autowaschen Verboten |
+
+Le nouveau modèle réduit de 21 à 16 % l’écart de débit en écriture. La lecture
+des mots vers la RAM reste à 2,748 Mo/s. Sur le même parcours dans Hangar,
+BadMooD 2.01 donne encore 76 changements visibles et 77 changements de tampon
+en 721 captures. Cette deuxième correction n’apporte aucun gain mesurable sur ce parcours.
+
+Pour reproduire, exécuter `python3 tools/run_dspbench.py /chemin/dspb300a.zip`
+et `python3 tools/run_falcon_dsp.py`. Le premier vérifie l’archive, le mode
+RGB monochrome 640 × 400 et la fin du programme. Avec `--strict`, son seuil
+de 2 % autour du matériel signale encore l’écart en écriture.
+[Archive de DSPBench 3.0a](https://www.exxosforum.co.uk/forum/download/file.php?id=44094)
+
+### Coût d’une écriture DSP selon la source du mot
+
+Sur le Falcon030 émulé à 16 MHz, `BUS030.PRG` écrit seize mots consécutifs vers TXM/TXL
+($FFFFA206) à chaque tour. Le cache d’instructions reste actif. Chaque mesure dure huit
+VBL en RGB PAL sous TOS 4.04. Du temps par tour, on retranche celui d’une boucle témoin
+avec le même calcul de pointeur et le même CACR, puis on divise par seize. Ces durées
+mesurent le côté émetteur. Le contrôle des données reçues est assuré séparément par le
+cas 5 de `run_falcon_dsp.py`.
+
+| Source pour seize MOVE.W | Cache D | Horloges CPU par mot, port actuel (5 + 4) | Contre-épreuve (3 + 3) |
+|---|---|---:|---:|
+| Registre D2 | coupé | 10,06 | 7,04 |
+| Registre D2 | actif | 10,05 | 7,04 |
+| Mêmes 32 octets de ST-RAM | coupé | 14,32 | 11,33 |
+| Mêmes 32 octets de ST-RAM | actif | 13,06 | 10,05 |
+| Lecture séquentielle dans un tampon circulaire de 1 Kio | coupé | 14,26 | 11,28 |
+| Même flux de 1 Kio | actif | 15,79 | 12,84 |
+
+Trois démarrages de NeoST donnent les mêmes valeurs au centième. Pour reproduire la
+colonne du modèle actuel, lancer `python3 tools/run_bus030_bench.py --machine falcon --only bench`.
+Le tampon est aligné sur 256 octets. Les 32 octets réutilisés tiennent dans le cache D,
+le flux de 1 Kio dépasse sa capacité. Sur le même flux, activer ce cache coûte 1,53 horloge
+par mot dans NeoST. Il manque un relevé matériel de cette boucle pour juger ce surcoût.
+
+Dans DSPBench 3.0a, l’écriture brute depuis D1 atteint **3,003 Mo/s**, pour une référence
+de **4,410 Mo/s** inscrite dans le binaire (immédiat à l’offset $EC4 du fichier). Le modèle
+est donc déjà trop lent sur une boucle qui ne lit aucun opérande en ST-RAM. À 16 MHz,
+neuf horloges de bus par mot imposent à elles seules un plafond théorique de 3,56 Mo/s
+avant même de compter les instructions de boucle. À trois horloges par octet, DSPBench
+remonte à 4,222 Mo/s depuis D1, mais les écritures depuis le cache chaud arrivent alors
+toutes les 10,05 horloges CPU environ, contre 13 nécessaires au consommateur DSP du cas 5
+(26 cycles à 32 MHz). Les pertes observées dans les rafales contraignent donc aussi le
+modèle d’exécution du MOVE.W mémoire → port. Les mesures de débit seules ne permettent
+pas de dater les fronts HEN et DSACK0.
+
+### Warum, mot par mot du 68030 au DSP
+
+Même TOS 4.04, Falcon 4 Mio RGB, même exécutable WARUM.PRG, 6 000 trames.
+Le bloc audio comparé commence par $8080, $7779, $7573 et se termine à l’écriture
+de TXH de la commande suivante. Les deux 68030 envoient les 80 mêmes mots dans
+le même ordre. Le DSP les lit en P:$25AA.
+
+| Première rafale de 80 mots | Écrits par le 68030 | Lus par le DSP avant la commande suivante | Premier écart |
+|---|---:|---:|---|
+| Modèle actuel, 5 puis 4 horloges par octet | 80 | 80 | Aucun |
+| Contre-épreuve, 3 puis 3 | 80 | 79 | Mot 49, $7D7D écrit, $7A7D lu |
+
+Dans la contre-épreuve, le 68030 termine le mot 49 au cycle DSP 1 097 624 458.
+Douze cycles plus tard, il écrit déjà $7A dans TXM pour préparer le mot 50, alors que
+TXDE vaut 0 et HRDF vaut 1. Au cycle suivant, la lecture de HRX libère la place et
+déclenche la copie des octets en attente. Le DSP reçoit donc $7A7D pour le mot 49
+au cycle 1 097 624 497. Le mot 51 subit la même altération. Le mot 53 ($7D7F)
+est entièrement écrasé par le 54 ($8087) au cycle 1 097 624 574, un cycle avant
+la lecture suivante. Le compteur d’écrasements à l’écriture de TXL voit ce dernier
+événement. Il ne voit pas les deux remplacements partiels de TXM. Le manuel du
+DSP56001 (§ 10.2.3.7) décrit les trois registres d’octet et leur transfert vers HRX.
+Leur chronologie sur ce parcours est une mesure de NeoST.
+
+Pour reproduire, activer `NEOST_DSP_HOST_TRACE=25aa:160000` sur la recette Warum,
+rediriger stderr dans un fichier et exécuter `python3 tools/check_warum_dsp_trace.py fichier.log`.
+Le déclencheur est le PC du DSP en hexadécimal, suivi du nombre maximal d’événements.
+Les lignes donnent les valeurs et les drapeaux **avant** l’accès. Pour TXH/TXM/TXL, la
+date est celle demandée par le bus lors du rattrapage du DSP. Pour HRX, c’est le
+début de l’instruction de lecture dans le modèle. Le champ `cursor` indique où
+l’interpréteur est arrivé et peut dépasser la date du bus. Les captures finales
+sont identiques octet pour octet à celles des deux réglages relevées sans cette sonde.
+
+### Warum, intervalles entre deux écritures du 68030
+
+Même première rafale de 80 mots que ci-dessus. Les mots 49 à 54 proviennent de six
+`move.w (a2)+,(a3)` consécutifs, aux PC $01F74C à $01F756. A2 parcourt
+$FF0B5FD0 à $FF0B5FDA. Le cache D est actif (CACR $3111). Chaque mot à une adresse
+multiple de quatre remplit une entrée de cache de quatre octets par deux lectures de
+ST-RAM de quatre horloges chacune. L’instruction suivante y trouve le second mot.
+La trace ne relève aucune attente vidéo supplémentaire sur ces six lectures physiques.
+
+| Mot | Source | Durée du MOVE, horloges CPU (5+4 / 3+3) | Intervalle depuis le TXL précédent, cycles DSP (5+4 / 3+3) |
+|---:|---|---:|---:|
+| 49 | Remplissage | 19 / 14 | 36 / 32 |
+| 50 | Cache | 13 / 10 | 28 / 16 |
+| 51 | Remplissage | 17 / 16 | 36 / 32 |
+| 52 | Cache | 13 / 10 | 24 / 20 |
+| 53 | Remplissage | 19 / 14 | 36 / 32 |
+| 54 | Cache | 13 / 10 | 28 / 16 |
+
+Pourquoi 16 cycles DSP entre les TXL 53 et 54 alors que le MOVE du mot 54 prend
+10 horloges CPU ? Dans le modèle 3+3, le mot 53 écrit TXL dix horloges CPU après le
+début de son instruction. Il reste quatre horloges avant la suivante. Celle-ci trouve
+sa source en cache et écrit TXL après quatre horloges supplémentaires. Cela fait huit
+horloges du 68030 entre les deux écritures. Le modèle compte la suite de l’instruction
+après TXL. Moira reporte aussi les horloges impaires du temps de table au prochain
+paiement (`syncCyclePenalty`), expliquant l’alternance sur les remplissages.
+
+Deux contre-épreuves ont été limitées aux MOVE.W de la sonde, avec le port à 3+3.
+Facturer au premier octet les deux horloges normalement comptées en fin d’instruction
+décale le premier mot incorrect de 49 à 53. Régler à chaque fin de MOVE l’horloge impaire
+encore due donne aussi 53. En combinant les deux variations, la première erreur
+revient au mot 49. Dans les trois cas, 79 mots sont lus pour 80 envoyés. Ces essais
+ne justifient pas de changer le timing livré. L’écart de débit brut demeure ouvert.
+
+Pour reproduire la fenêtre sur le profil et l’installation de la recette Warum, ajouter
+`NEOST_HTRACE=bus030 NEOST_HTRACE_PC=1f74c NEOST_HTRACE_SKIP=1 NEOST_HTRACE_N=6`
+et `NEOST_DSP_HOST_TRACE=25aa:2500`. Dans le journal, `HT030 CPU` donne les bornes de
+l’instruction, `BUS` les cycles physiques et `DSP` les accès au port. `clk` est l’horloge
+du 68030 avant attribution du coût, `duration` la durée modélisée du cycle et
+`tableCredit` la part déjà prévue au tableau. `carry` est le reliquat de Moira. Les
+dates d’écriture vues par le DSP restent celles des lignes `DSP-HOST`.
+
+### DSPBench 3.0b sans traduction de pages
+
+Même exécutable officiel sur les deux émulateurs, Falcon030 à 16 MHz, DSP à 32 MHz,
+4 Mio, EmuTOS 512 US, sans FPU, RGB 640 × 400 monochrome. Hatari 2.6.1-devel
+utilise `--cpu-exact on --mmu off --dsp emu`. Dans NeoST, le lanceur coupe TC
+et réserve TT1 à la plage $FF000000–$FFFFFFFF, non cachable, où DSPBench lit ses E/S.
+La ST-RAM du banc est en mémoire basse. Le contrôle relit TC à la trame 3000.
+Les débits sont ceux de l’horloge invitée. Le mode vidéo du Falcon physique
+n’est pas établi par le relevé publié. [DSPBench officiel](https://www.leonik.net/dml/sec_nemb.py)
+· [Relevé de dml sur Falcon de série](https://www.exxosforum.co.uk/forum/viewtopic.php?f=112&start=90&t=8042)
+
+| DSPBench 3.0b | Falcon de série publié | NeoST | Hatari |
+|---|---:|---:|---:|
+| DSP → ST-RAM, mots de 16 bits (Mo/s) | 2,758 | 2,748 | 2,608 |
+| ST-RAM → DSP, mots de 16 bits (Mo/s) | 2,343 | 1,969 | 2,360 |
+| MAC, code et deux opérandes internes (Mips) | 16,000 | 16,000 | 32,100 |
+
+Les trois démarrages de NeoST sans traduction de pages donnent des sorties identiques
+au millième. Dans NeoST, l’écriture brute depuis registre donne 3,003 Mo/s. Les mêmes débits
+sur 16 bits apparaissent avec les tables de pages d’EmuTOS actives. Le cas 5 du
+banc DSP termine aussi sa rafale de 200 mots sans poignée de main.
+Dans Hangar, reprise de l’état de référence avec les tables actives et rotation sur
+720 intervalles VGA : 76 changements visibles, 77 changements de tampon, soit
+6,33 images visibles par seconde émulée, comme avant cette correction.
+Commande de reproduction après compilation de `neost-headless` :
+`python3 tools/run_dspbench.py /chemin/dspb300b.zip --no-mmu`.
+
+**Blocage reproduit et corrigé dans NeoST.** Avec TC.E à zéro, le cœur court-circuitait
+la vérification de TT1.CI. Le 68030 attendait RXDF en relisant $FFFFA202, alors
+que le registre physique valait $07 et que le DSP attendait la consommation du mot.
+Le manuel spécifie que TT0 et TT1 restent actifs lorsque TC.E est à zéro. Le cœur
+consulte désormais ces registres avant de rendre l’adresse sans parcourir les
+tables. DSPBench termine ses contrôles de mémoire et d’interruption. Le test Falcon
+de `tt_ciin_logic.cpp` vérifie simultanément la lecture d’un compteur MFP qui évolue
+et la conservation en cache d’un mot de ST-RAM hors de la plage de TT1.
+[MC68030 User’s Manual, § 9.7.3](https://www.nxp.com/docs/en/reference-manual/MC68030UM-P2.pdf#page=81)
+
+**Deux contrôles pour localiser les 16 % manquants en écriture.** En RGB monochrome,
+NemBench 2.1 donne 7,902 Mio/s sur les lectures 16 bits en cache chaud, contre
+7,898 chez Xerus. Les écritures 16 bits en RAM donnent 6,410 contre 6,211.
+En True Color, les lectures restent à 7,902 contre 7,898, les écritures à 5,246
+contre 4,672. Ces lectures testent le cache seul. Elles ne chronomètrent pas le
+recouvrement du MOVE.W mémoire → périphérique. [Relevé de Xerus](https://www.atari-forum.com/viewtopic.php?p=212023)
+
+Nicolas Pomarède publie aussi les mesures Nimbench de Doug Little sur son Falcon.
+Avec le seul cache d’instructions actif, la ligne `DSP Host W:16` donne
+**7,00 horloges par opération** sur le matériel et la ligne `R:16` en donne 9,00.
+Les neuf horloges facturées au seul bus par NeoST pour chaque écriture de mot
+dépassent déjà les sept horloges observées en régime soutenu. La boucle assembleur
+exacte de Nimbench reste à confronter à BUS030 avant de déduire une durée par octet.
+Le débit et les 80 mots de Warum doivent être validés ensemble.
+[Comparaison Nimbench sur Falcon, février 2017](https://listengine.tuxfamily.org/lists.tuxfamily.org/hatari-devel/2017/02/msg00081.html)
+
+### Port DSP depuis registre selon la largeur du MOVE
+
+BUS030 exécute seize MOVE consécutifs entre D2 et (A5). Pour 8, 16 et 32 bits,
+A5 vaut respectivement $FFFFA207, $FFFFA206 et $FFFFA204. Dans les trois cas,
+le dernier octet atteint RXL ou TXL. Le temps par accès est la différence entre
+la boucle complète et le témoin qui exécute le même LEA et le même comptage,
+divisée par seize. Chaque boucle dure huit VBL. Le banc mesure la cadence du
+68030, y compris si le DSP n’a pas consommé le mot précédent.
+
+Falcon030 de série émulé, 16 MHz, 4 Mio, EmuTOS 512 US, RGB 50 Hz,
+traduction de pages coupée par le programme, cache I actif et cache D coupé.
+Même PRG dans NeoST et Hatari 2.6.1-devel en mode CPU exact.
+Le matériel est documenté par les lignes R et W de Nimbench, cache I actif.
+Le message publié fournit les résultats de Doug Little. L’exécutable original
+et ses boucles n’ont pas été retrouvés. La correspondance avec BUS030 est
+donc vérifiable par largeur et par sens, avec une incertitude sur le protocole.
+[Relevé matériel de Nimbench](https://listengine.tuxfamily.org/lists.tuxfamily.org/hatari-devel/2017/02/msg00081.html)
+
+| Horloges CPU par MOVE | Falcon publié (Nimbench) | NeoST (BUS030) | Hatari (BUS030) | NeoST expérimental, écriture à 3 horloges par octet |
+|---|---:|---:|---:|---:|
+| Lecture 8 bits | 6 | 6,06 | 3,01 | 6,06 |
+| Lecture 16 bits | 9 | 9,07 | 7,03 | 9,07 |
+| Lecture 32 bits | 15 | 15,12 | 18,07 | 15,12 |
+| Écriture 8 bits | 4 | 6,06 | 3,01 | 4,03 |
+| Écriture 16 bits | 7 | 10,06 | 7,02 | 7,10 |
+| Écriture 32 bits | 13 | 18,14 | 18,07 | 13,16 |
+
+Sur le matériel, passer de un à deux octets coûte trois horloges supplémentaires
+en écriture. Passer de deux à quatre en coûte six. Dans NeoST livré, les mêmes
+différences valent 4,00 et 8,08. La variante expérimentale reproduit la pente
+sur les trois largeurs. Le contrôle de la première rafale de Warum donne 80 mots
+reçus sur 80 avec le modèle livré, contre 79 avec la variante, dont un mot
+mélangé en position 49. La prochaine mesure doit contraindre le MOVE à source
+mémoire et la cadence de lecture du DSP pendant cette rafale.
+
+Pour rejouer les deux colonnes depuis la racine du dépôt :
+
+```sh
+python3 tools/run_bus030_bench.py --only dsp-widths
+python3 tools/run_bus030_bench.py --only dsp-widths --hatari extern/hatari/build/src/hatari
+```
+
+### Correction des écritures vers le DSP du Falcon de série
+
+Le cœur 68030 distingue les écritures vers les registres de données du DSP selon
+l’opérande du MOVE. Pour MOVE.B/W/L Dn,(An), BUS030 mesure 4,03 / 7,10 / 13,16
+horloges par accès. Le relevé Nimbench sur Falcon donne 4 / 7 / 13. Pour les
+MOVE.W (An),(Am) et (An)+,(Am) vers TXM/TXL, NeoST identifie la lecture physique
+de ST-RAM du même MOVE grâce au numéro de l’instruction et à celui de l’opérande.
+Il applique alors trois horloges par octet du port. Une source servie par le cache
+D conserve le coût effectif de cinq puis quatre horloges. Ce partage est une
+approximation [F] du recouvrement entre CPU et bus. Les références disponibles
+mesurent des boucles entières et la chronologie de HEN et DSACK0 reste à confirmer.
+[Relevé de Nimbench](https://listengine.tuxfamily.org/lists.tuxfamily.org/hatari-devel/2017/02/msg00081.html)
+
+| DSPBench 3.0b, mots de 16 bits | Avant | Après | Référence |
+|---|---:|---:|---:|
+| Registre → DSP | 3,003 Mo/s | 4,222 Mo/s | 4,410 Mo/s (valeur intégrée à la 3.0a) |
+| ST-RAM → DSP | 1,969 Mo/s | 2,175 Mo/s | 2,343 Mo/s (Falcon mesuré) |
+| DSP → ST-RAM | 2,748 Mo/s | 2,748 Mo/s | 2,758 Mo/s (Falcon mesuré) |
+
+Deux démarrages du binaire corrigé, avec DSPBench 3.0b, donnent une sortie identique.
+Conditions : Falcon 16 MHz, DSP 32 MHz, 4 Mio, EmuTOS, RGB monochrome, caches actifs
+et traduction de pages coupée par le lanceur. Le MAC interne donne 16,000 Mips.
+Pour reproduire, utiliser `tools/run_dspbench.py dspb300b.zip --no-mmu` et
+`tools/run_bus030_bench.py --only dsp-widths`.
+
+Les cinq cas DSP passent. Au cas 5, le DSP mémorise chaque mot reçu dans sa RAM X
+interne en deux horloges à la place de l’addition et restitue les 200 mots après la
+rafale. Le 68030 les copie dans le tampon de résultat ; le banc vérifie leur valeur
+et leur ordre. Le consommateur garde sa boucle de 26 horloges DSP. Le modèle
+expérimental à trois horloges par octet pour toutes les écritures échoue à ce test.
+La première rafale de Warum donne 80 mots identiques sur 80, dans l’ordre.
+Les quatre parcours de Warum, Autowaschen Verboten, Sonolumineszenz et Lockup
+se terminent sans écrasement TX signalé.
+
+Dans BadMooD 2.01, Hangar, reprise du même état à 14 Mio sous TOS 4.04,
+MMU et caches actifs. Sur 3 600 intervalles VGA (59,94 Hz), une rotation continue
+donne 399 changements de tampon avant et 401 après (+0,50 %). Les nombres par
+tranche de 720 intervalles passent de 77/81/79/81/81 à 78/81/79/82/81.
+Sur les 721 premières captures, la scène change 77 fois après, contre 76 dans
+le relevé avant correction. Le jeu, le WAD et les réglages correspondent aux
+empreintes de la mesure de référence.
+
+### Flux séquentiel de mots vers le DSP
+
+DSPBench 3.0b exécute seize `move.w (a0)+,(a4)` par tour. En ST-RAM,
+une lecture manquant le cache D remplit une entrée de quatre octets en deux
+cycles de bus. L’instruction suivante peut consommer directement le second
+mot. NeoST comptait intégralement la préparation de cette écriture. Le modèle
+accorde deux horloges de recouvrement à la paire lorsque la seconde lecture
+touche effectivement cette entrée. Un accès physique intercalaire annule le
+crédit. Les deux écritures d’octet gardent leurs dates dans le MOVE.
+Le manuel décrit le recouvrement des écritures avec les lectures en cache
+(§11.1, §11.2.5.2). Sa durée sur cette boucle reste un calage de débit [F].
+[Motorola, MC68030 User’s Manual](https://www.nxp.com/docs/en/reference-manual/MC68030UM-P2.pdf)
+
+| DSPBench 3.0b, Falcon 16 MHz, mots de 16 bits | Avant | Après | Mesure sur Falcon |
+|---|---:|---:|---:|
+| ST-RAM → DSP | 2,175 | 2,337 | 2,343 Mo/s |
+| DSP → ST-RAM | 2,748 | 2,748 | 2,758 Mo/s |
+
+Même archive officielle, EmuTOS, 4 Mio, RGB monochrome, caches actifs, TC nul.
+La fréquence de calcul interne du DSP reste à 16,000 Mips. Les 200 mots du
+cas 5 sont relus dans l’ordre, ainsi que les 80 premiers mots de Warum.
+Dans Hangar, la même sauvegarde v91, la même rotation et les mêmes 3 600
+relevés VIDEL donnent 407 changements de tampon avant et après correction
+(6,78 images/s sur 60,043 secondes émulées).
+Dans la contre-épreuve avec le seul cache d’instructions actif, la boucle
+d’émission atteignait déjà 2,748 Mo/s avant correction. Le relevé publié
+indique « STOCK » sans préciser CACR. [Mesures d’exxos sur Falcon](https://www.exxosforum.co.uk/forum/viewtopic.php?f=112&start=90&t=8042)
+
+```sh
+python3 tools/run_dspbench.py /chemin/dspb300b.zip --no-mmu --strict
+python3 tools/run_falcon_dsp.py
+```
+
+## BadMooD 2.01 sur DFB1 à 50 MHz
+
+Trois démarrages indépendants sous EmuTOS 512 Kio, 14 Mio de ST-RAM, DSP
+à 32 MHz, MMU et caches actifs. Le banc lance Hangar avec Ultimate Doom,
+maintient la rotation à droite et relève l'adresse du tampon VIDEL à chaque
+VBL. Les 3 600 observations couvrent 60,043 secondes émulées. Les réglages
+sont communs aux trois exécutables officiels (screenblocks 9, détails X/Y 0,
+vga_refresh_tweaks 0, music_replay_mode 1). Chaque changement de tampon
+compte pour une image présentée par le jeu.
+
+| Profil NeoST et exécutable BadMooD | Changements | Images/s | Rapport au Falcon de base |
+|---|---:|---:|---:|
+| Falcon030 16 MHz, version de base | 407 | 6,78 | 1,00 |
+| DFB1 50 MHz, 64 Mio locaux, ombrage CPU | 791 | 13,17 | 1,94 |
+| DFB1 50 MHz, 64 Mio locaux, variante DSP | 731 | 12,17 | 1,80 |
+
+Reproduction depuis la racine du dépôt, avec le lecteur de test préparé et
+le complément accélérateur de BadMooD 2.01 :
+
+```sh
+python3 tools/bench_badmood_dfb1.py build/badmood-bench/mesure/C build/badmood-bench/BM201_accel.zip build/dfb1/validation --frames 3600
+```
+
+Le fichier results.json conserve les empreintes des trois exécutables, de la
+ROM et de la configuration. Les vitesses mesurées décrivent le temps invité
+dans Hangar. Une comparaison directe sur une carte DFB1 physique reste à faire.
+Dans un essai indépendant sous DSPBench 3.0b, MMU désactivée sur le profil
+DFB1, les transferts 16 bits donnent 1,826 Mo/s du DSP vers la ST-RAM et
+1,806 Mo/s en sens inverse. Le test de rafale reçoit les 200 mots dans l'ordre.

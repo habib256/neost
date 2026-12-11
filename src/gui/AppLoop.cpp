@@ -968,7 +968,7 @@ static void drawToolbar(App& A, Frame& F) {
     // À gauche, le modèle et les périphériques les plus utilisés. Choisir un modèle
     // reconstruit la machine et la relance ; la dernière entrée ouvre la page Machine.
     const MachineType mt = machine.machineType();
-    const int fastMiB = (mt == MachineType::Tt || machine.bus.falcon040()) ? int(machine.bus.ttRam.size() >> 20) : 0;
+    const int fastMiB = (mt == MachineType::Tt || machine.bus.falconFastRam()) ? int(machine.bus.ttRam.size() >> 20) : 0;
     const neost::MachinePreset* curPreset = neost::matchMachinePreset(
         mt, machine.bus.ram.size(), fastMiB, machine.cpu.falconCpu(), machine.cpu.falconCpuMhz(),
         machine.bus.fpu.present);

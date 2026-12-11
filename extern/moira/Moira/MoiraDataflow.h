@@ -63,6 +63,10 @@ template <Core C, Mode M, Size S, Flags F = 0> u32 computeEAfull(u32 an);
 template <Core C, Mode M, Size S = Word, Flags F = 0>
 void readOp(int n, u32 *ea, u32 *result);
 
+// Source d'un MOVE vers (An) ou (An)+ : recouvrement interne du 68030.
+template <Core C, Mode M, Size S>
+void readMoveSourceForIndirectDst(int n, u32 *ea, u32 *result);
+
 // Reads a 64-bit operand (used by the MMU)
 template <Core C, Mode M, Flags F = 0> void readOp64(int n, u32 *ea, u64 *result);
 

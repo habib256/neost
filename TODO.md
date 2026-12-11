@@ -2,6 +2,19 @@
 
 (c) 2026 VERHILLE Arnaud. **Ce qui reste à faire — uniquement l'OUVERT.**
 
+## Priorités Falcon030 — port DSP à 16 MHz, puis DFB1 à 50 MHz
+
+### 1. Corriger le port hôte du DSP sur le Falcon de série · P1 ◐
+
+1. **Relever sur Falcon les accès ST-RAM → DSP avec le cache de données actif puis coupé.** Le débit séquentiel avec cache atteint 2,337 Mo/s dans NeoST pour 2,343 sur le relevé matériel. Il reste à départager les temps de remplissage du cache et de préparation de l’écriture. [Mesures et protocole](docs/PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp)
+2. **Corriger la datation des accès.** Tracer les deux cycles d’octet d’un mot, l’acquittement du port et l’accès à la ST-RAM. Distinguer les attentes du bus et le recouvrement des écritures du 68030. Vérifier les débits RX et TX sur 8, 16 et 24 bits, ainsi que le calcul interne du DSP à 16 Mips sur le test MAC en mémoire interne. Justifier chaque attente encore estimée [F] et confronter le débit résultant aux mesures [A]. [Modèle du port hôte](docs/FALCON_BRINGUP.md#port-hôte-vu-du-68030)
+3. **Vérifier qu’aucun mot ne se perd.** Comparer mot par mot une séquence connue, dans les deux sens et en rafale, pour détecter les pertes, doublons et inversions. Exiger zéro écart, y compris au cas 5 du banc DSP, puis rejouer Warum, Autowaschen Verboten, Sonolumineszenz et Lockup en surveillant les écrasements. [Banc de régression DSP](tools/run_falcon_dsp.py)
+4. **Mesurer le bénéfice pour BadMooD.** Rejouer avant et après correction la même rotation dans Hangar avec le jeu d’origine, la MMU et les caches actifs. Comparer les changements de tampon par seconde émulée et les cycles de la boucle DSP → RAM. Publier le gain observé avec les résultats de débit et d’intégrité. [Parcours de référence](docs/PERFORMANCE.md#attribution-de-lécart-de-cadence-de-hangar)
+
+### 2. Confronter la DFB1 à 50 MHz au matériel de même révision · P2 ◐
+
+Relever les débits de la DFB1 rév. 5 à 50 MHz avec la GAL U68 d’origine, les mêmes réglages vidéo et la même version de DSPBench. Capturer XAS, XDTACK, XCPUCLK et STERM sur un parcours mêlant ST-RAM, Alt-RAM et DSP. Ces mesures permettront de préciser la bascule des horloges, la latence du premier battement et l’attente de rafraîchissement de la SDRAM. [Profil implémenté](docs/FALCON_BRINGUP.md#falcon030-avec-dfb1-à-50-mhz) · [Banc de jeu](tools/bench_badmood_dfb1.py)
+
 ## Prochains chantiers — cinq propositions *(proposé)*
 
 Le TT030 et le Falcon030 ne sont plus expérimentaux depuis le 2026-12-09. La feuille de route

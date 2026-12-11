@@ -99,7 +99,11 @@ void Bus::serialize(StateArchive& ar) {
     }
     // v88 : RAM rapide du Falcon à 68040 générique. Absente du format du 68030 (aucun
     // octet de plus), sa taille est confrontée par l'en-tête (Machine::serializeState).
-    if (falcon040()) ar.raw(ttRam.data(), ttRam.size());
+    if (falconDfb1()) {
+        ar(dfbControl_); ar(dfbSpiControl_); ar(dfbSpiDone_);
+        ar.check(dfbSpiControl_ <= 3, "DFB1 SPI control outside range");
+    }
+    if (falconFastRam()) ar.raw(ttRam.data(), ttRam.size());
     // La ROM n'est pas dans l'état : l'en-tête a confronté version et empreinte, le corps
     // ne les change pas.
     { uint32_t base = romBase; ar(base); ar.check(base == romBase, "TOS base differs from the session"); }
@@ -613,6 +617,17 @@ void Bus::heatNoteHostRange(uint32_t addr, uint32_t len, bool write, HeatMap::So
 // Décodage COMPLET. Le cas ultra-majoritaire (RAM ordinaire) est traité en ligne
 // par Bus::read8 dans l'en-tête ; on arrive ici pour tout le reste — et aussi pour
 // la RAM quand la config MMU n'est pas en traduction identité.
+// Registres du CPLD DFB1 révision 5, port 16 bits dont D7..0 sont câblées.
+// Une lecture mot à $F1DFB0 reçoit la version sur l'octet de poids faible.
+uint8_t Bus::dfbReadRegister(uint32_t addr) const {
+    if (!(addr & 1)) return 0xFF;
+    switch (addr & 14u) {
+    case 0: return 1;
+    case 2: return dfbControl_;
+    case 6: return uint8_t(dfbSpiControl_ | (cpu && cpu->busClockNow() < dfbSpiDone_ ? 0x80 : 0));
+    default: return 0xFF; // MISO libre (aucun périphérique SPI)
+    }
+}
 uint8_t Bus::read8Slow(uint32_t addr) {
     addr = normalizeAddress(addr);
     // Carte de chaleur : seul site de la note côté lecture (CPU, blitter, hôte) —
@@ -723,6 +738,7 @@ uint8_t Bus::read8Slow(uint32_t addr) {
         return uint8_t(cpuDb);
     }
 
+    if (dfbRegister(addr)) return dfbReadRegister(addr);
     if (falconIdeSelect(addr)) return falconIde->ideRead8(addr);
 
     // Trou ($400000-$F9FFFF hors sélections, $FF0000-$FF7FFF, $FA0000-$FBFFFF d'une
@@ -760,6 +776,13 @@ void Bus::write8Slow(uint32_t addr, uint8_t v) {
     }
     if (addr >= stmap::MMIO_BASE) {
         mmioWrite8(addr, v);
+        return;
+    }
+    if (dfbRegister(addr)) {
+        if ((addr & 15u) == 3) dfbControl_ = v;
+        if ((addr & 15u) == 7) dfbSpiControl_ = v & 3;
+        if ((addr & 15u) == 5 && cpu)
+            dfbSpiDone_ = cpu->busClockNow() + ((dfbSpiControl_ & 2) ? 272 : ((falconBusControl_ & 1) ? 9 : 17));
         return;
     }
     if (falconIdeSelect(addr)) { falconIde->ideWrite8(addr, v); return; }
@@ -941,7 +964,7 @@ bool Bus::busFault(uint32_t addr) const {
     // (falconIde) — sans lui la plage fait une bus error, comme aujourd'hui.
     // [B] Atari Falcon030 Service Guide C303062-001 § 2.1.5.5 : chip selects HIDECS0/1.
     // [D] Adresses : Hatari src/ide.c:121-150 @ a03cd7c3.
-    if (falconIdeSelect(addr)) return false;
+    if (dfbRegister(addr) || falconIdeSelect(addr)) return false;
 
     // Tout le reste — trous $400000-$F9FFFF (RAM absente, ROM cartouche basse,
     // IDE, VME...) et $FF0000-$FF7FFF (sous l'espace IO) — n'est décodé par aucun
@@ -1229,6 +1252,7 @@ uint16_t Bus::ramCycleRead16Slow(uint32_t addr) {
 // de dispatch MMIO, pas de wait state, pas de bus error). Cf. Bus.hpp.
 uint8_t Bus::peek8(uint32_t addr) const {
     addr = normalizeAddress(addr);
+    if (dfbRegister(addr)) return dfbReadRegister(addr);
     if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         return off < ttRam.size() ? ttRam[off] : 0xFF;
@@ -1248,6 +1272,7 @@ uint8_t Bus::peek8(uint32_t addr) const {
 
 bool Bus::peekMapped8(uint32_t addr, uint8_t& v) const {
     addr = normalizeAddress(addr);
+    if (dfbRegister(addr)) { v = dfbReadRegister(addr); return true; }
     if (wide32() && addr >= kTtRamBase) {
         const uint32_t off = addr - kTtRamBase;
         if (off >= ttRam.size()) return false;
@@ -1871,7 +1896,12 @@ void Bus::serializeFalcon(StateArchive& ar) {
 void Bus::resetFalconIo(bool cold) {
     // [B] Schéma Falcon030 rév. A feuille 2 : RESET du DS1287 (U64, broche 18) sur le RC
     // de mise sous tension, pas sur le reset système ; le bouton reset n'y touche pas.
-    if (cold) falconNvram_.reset();
+    if (cold) {
+        falconNvram_.reset();
+        dfbControl_ = 0xFD;
+        dfbSpiControl_ = 3;
+    }
+    dfbSpiDone_ = 0;
     // La NVRAM de mise sous tension ne dépend plus du moniteur ni de la région de la ROM :
     // TOS 4.0x y ajuste lui-même le mode (cf. FalconNvram::factoryImage).
     ioFaultBuilt_ = false;
