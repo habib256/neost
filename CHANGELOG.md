@@ -73,6 +73,35 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-11 — Bilan depuis le matin du 10 décembre
+
+Travaux intégrés sur `main` et présents dans la copie de travail au matin du 11,
+après la version 0.7.5. Les entrées datées qui suivent donnent les mesures
+intermédiaires et leurs conditions de reproduction.
+
+- **STfm et STE.** Le banc OSSC couvre six cas horizontaux, cinq cas verticaux et deux témoins à bordures fermées. À 230 octets, il retrouve les largeurs graphiques des quatre wakestates du STfm et du STE, la phase de −4 px et la largeur du fond au-dessus des lignes élargies. En PAL basse résolution, les 285 lignes restent visibles en plein cadre, y compris les neuf lignes de fond supérieures. Le cadrage adaptatif, le doublage libretro et la reprise des anciens états à 276 lignes ont été vérifiés. Deux disquettes AUTO préparent les mesures physiques du fond gauche à 224 octets et du bas du champ. [Relevés, disquettes et limites](docs/HARDWARE_SOURCES.md#les-captures-ossc-des-bordures-doverscan)
+- **Son et blitter.** Le banc HWTST mesure le DMA à 50 066,4 Hz sur STE et 50 066,0 Hz sur Mega STE. Le selftest confronte les 16 niveaux fixes d’une voie YM au relevé de gwEm. Les archives BLiTTER de Cyprian et les photos de son STE sont versionnées avec attribution et contrôlées par empreinte. Les documents ASIC Atari ont été extraits et relus pour la séparation des accès DRAM et le signal SINT. Sa largeur en répétition reste à mesurer sur carte. [Sources matérielles](docs/HARDWARE_SOURCES.md)
+- **68030, TT et Falcon.** MOVE/MOVEA suivent le tableau du 68030. Une lecture en cache passe de 5,03 à 4,02 horloges. CoreMark et NemBench distinguent désormais le débit linéaire de la ST-RAM du coût du programme. Sur TT, NemBench est à 0,12 % du fer tandis que CoreMark reste à +14,2 %. Sur Falcon, les lectures du VIDEL ralentissent désormais la ST-RAM. Le banc de bus errors couvre 14 cas matériels et a permis de corriger les lectures par octet du crayon optique sur Falcon. [Bancs et références](docs/REFERENCE_LADDER.md)
+- **Falcon de série et DSP.** DSPBench 3.0b atteint 2,337 Mo/s de la ST-RAM vers le DSP et 2,748 Mo/s au retour, pour 2,343 et 2,758 mesurés sur Falcon. Le cas 5 restitue les 200 mots dans l’ordre et la première rafale de Warum ses 80 mots. Les quatre démos surveillées se terminent sans écrasement TX signalé. Sur la dernière correction du flux séquentiel, Hangar compte 407 changements de tampon avant et après sur 3 600 intervalles. Le format v92 conserve le mot en attente du cache D, relit la v91 et le banc vérifie le refus explicite de la v90. [Intégrité et mesure dans le jeu](docs/PERFORMANCE.md#flux-séquentiel-de-mots-vers-le-dsp)
+- **DFB1 à 50 MHz.** Le profil est disponible dans les modèles et en headless. Sous BadMooD 2.01, la même rotation dans Hangar donne 6,78 images/s sur le profil de série, 13,17 sur la DFB1 avec ombrage CPU et 12,17 avec la variante DSP. Ce sont des mesures dans NeoST. La comparaison directe avec une DFB1 rév. 5 reste ouverte. [Configuration et parcours](docs/PERFORMANCE.md#badmood-201-sur-dfb1-à-50-mhz)
+- **Performances hôte et paquets.** Le profilage de Sonolumineszenz a conduit à alléger le rattrapage du DSP, avec 7,5 % d’instructions hôte en moins à état identique. Electric Night a été remesurée après démarrage effectif de la démo (−0,8 %). L’entraînement PGO couvre le TT, le Falcon et le mixage audio. Les paquets macOS, AppImage et Windows utilisent PGO et LTO. Sur M1, le gain mesuré avec le nouveau profil atteint 26 % de cycles sur Sonolumineszenz. [Protocole de profilage](docs/PERFORMANCE.md#8-sonolumineszenz-dans-le-gui-dun-macbook-air-2026-12-10)
+- **Logiciels et harnais.** Le corpus Falcon/TT a été reconstruit à partir de 39 archives vérifiées. Sur 38 titres joués, 34 empreintes ont changé après la correction de MOVE. Le juge FreeMiNT du Falcon 040 vérifie TeraDesk, six empreintes et une écriture IDE de 700 000 octets. Le harnais sait rejouer une étape et compter les cas exécutés ou sautés. Le dernier palier complet passe, avec 82 étalons pixel exécutés et zéro sauté. [Corpus](docs/TEST_SOFTWARE.md) · [Juge FreeMiNT](tools/run_os_judges.py)
+- **Documentation et recherche.** Le README présente les usages de NeoST et les disques fournis. Le rapport du 10 décembre rassemble les sources, les relevés de forum et les pièces encore à obtenir. Le TODO les classe selon le niveau de preuve et la carte Graphify a été actualisée après les changements de code. [Rapport de recherche](docs/archive/recherche-2026-12-10/rapport.md)
+
+## 2026-12-11 — Bordures du STfm et du STE contre les relevés OSSC
+
+La capture PAL étendue reproduit aussi la largeur du fond mesurée au-dessus
+des lignes à 230 octets. Elle atteint 420 pixels sur STE et 422 à 424 sur
+STfm selon le wakestate. La capture précédente remplissait les 432 pixels.
+
+Le rendu du plein écran PAL suit les deux bords graphiques relevés dans les
+quatre wakestates du STfm et sur STE. Sur STE, la fin de ligne stabilisée laisse
+neuf pixels de fond à droite ; la boucle courte à 224 octets affiche le motif
+jusqu’au dernier pixel visible. Le banc contrôle les deux boucles avec un fond
+coloré, sur trois cadrages du faisceau. En vertical, le cadre PAL conserve ses 285 lignes, bordure haute
+ouverte ou fermée. Il inclut les neuf lignes de fond supplémentaires. Un changement de couleur
+en HBL y est visible sur les cinq configurations testées. [Mesures](docs/HARDWARE_SOURCES.md#les-captures-ossc-des-bordures-doverscan)
+
 ## 2026-12-11 — Falcon030 de série, flux de mots vers le DSP
 
 Le transfert ST-RAM → DSP atteint 2,337 Mo/s sous DSPBench 3.0b (2,343 sur Falcon).
@@ -95,6 +124,29 @@ de Warum et les 200 mots du banc de rafale arrivent dans l’ordre.
 DSPBench 3.0a mesure 2,748 Mo/s en lecture de mots vers la ST-RAM et 1,969 Mo/s
 en écriture vers le DSP. Le banc de rafales vérifie les échanges sans poignée de main.
 [Mesures et protocole](docs/PERFORMANCE.md#écriture-st-ram--dsp-sur-falcon030-à-16-mhz)
+
+## 2026-12-10 — Son et vidéo ST/STE, débits mémoire du TT/Falcon contre mesures matérielles
+
+La cadence DMA est mesurée par une cartouche et le Timer A sur STE et Mega STE ;
+les 16 niveaux fixes du YM sont confrontés au relevé de gwEm sur Mega ST 2.
+La boucle OSSC à 230 octets montre une phase de −4 px modulo 16, avec un écart
+de bordures visibles. NemBench retrouve le débit linéaire en ST-RAM du TT ;
+sur Falcon, les lectures du VIDEL retardent désormais les accès du 68030 à la ST-RAM.
+En RGB 640 × 400 les trois rapports True Color / monochrome passent de 1,000
+à 0,835 / 0,792 / 0,803 (fer ≈ 0,75).
+Valeurs et commandes dans [l'échelle des références](docs/REFERENCE_LADDER.md).
+
+L'extraction complète des documents Atari permet de confronter le mémo son
+du 4 avril 1988 au schéma ST-4081 rév. A. La table du multiplexeur (feuille 23)
+établit la séparation des phases d'accès à la DRAM du STE.
+
+## 2026-12-10 — FreeMiNT et TeraDesk comme test de démarrage du Falcon 040
+
+`tools/run_os_judges.py --media DIR --only mint-falcon040` démarre le noyau
+`mint040` de l’instantané `816d5f70`. Le test vérifie le modèle identifié par
+FreeMiNT, six empreintes MD5 et une écriture de 700 000 octets sur IDE.
+Il exige le chemin de TeraDesk dans le journal XaAES et un PID de `desktop`
+observé depuis MiNT. Les cas TT et Falcon 030 gardent leur noyau et leur test SIGBUS.
 
 ## 2026-12-10 — Bilan du harnais : rejeu par étape, décompte par cas
 
