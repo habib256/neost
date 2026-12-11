@@ -832,7 +832,8 @@ if(EMSCRIPTEN)
         roms/etos512us.img
         roms/etos512fr.img
         roms/drivesound
-        disks/diskA.st)
+        disks/diskA.st
+        disks/cubase_lite.st)
     if(NOT NEOST_PACKAGE_NO_ATARI_TOS)
         # TOS 1.02 UK / 1.62 UK : profils 520 ST et 1040 STE.
         list(APPEND NEOST_WEB_PRELOAD roms/tos102uk.img roms/tos162uk.img)
@@ -850,12 +851,6 @@ if(EMSCRIPTEN)
         disks/etalons/cuddly_demos.msa
         disks/etalons/nocooper.msa
         disks/etalons/closure.msa)
-    # Cubase Lite n'est PAS embarqué dans le web (décision du mainteneur, 2026-11-13) :
-    # sa disquette se lance sous TOS 1.04 (DESKTOP.INF #Z, cf. THIRD-PARTY.txt) et ne
-    # fonctionne pas sous EmuTOS — or le web n'a que EmuTOS (NEOST_WEB_FREE_ONLY). Le
-    # proposer dans le menu, c'était offrir un logiciel qui ne démarre pas. Les paquets
-    # bureau le gardent (stage_free_data.sh) : l'utilisateur peut y poser son TOS.
-
     # Manquer une donnée doit se dire AU CONFIGURE, en nommant le fichier :
     # laissée au file_packager, l'absence sort au LIEN, noyée dans la ligne de
     # commande em++ complète.
@@ -909,7 +904,7 @@ if(EMSCRIPTEN)
     # et NON embarquées dans index.data : 18 Mo qui doubleraient le premier chargement.
     # La page les télécharge au lancement de la démo et en fait le lecteur C:
     # (web/shell.html, table DEMOS, champ hd).
-    set(NEOST_WEB_FALCON_DEMOS sono1_2.zip Lockup_v13.zip BEAMS_V01.ZIP ELECTRIC.ZIP doom-shareware.zip)
+    set(NEOST_WEB_FALCON_DEMOS sono1_2.zip Lockup_v13.zip BEAMS_V01.ZIP ELECTRIC.ZIP doom-shareware.zip freemint-040.ide.gz)
     foreach(z IN LISTS NEOST_WEB_FALCON_DEMOS)
         set(z_src "${CMAKE_SOURCE_DIR}/disks/etalons/falcon/${z}")
         if(NOT EXISTS "${z_src}")
@@ -932,6 +927,7 @@ if(EMSCRIPTEN)
              RELATIVE "${CMAKE_SOURCE_DIR}" "${CMAKE_SOURCE_DIR}/disks/*")
         list(FILTER local_roms INCLUDE REGEX "\\.([iI][mM][gG]|[rR][oO][mM]|[tT][oO][sS]|[bB][iI][nN])$")
         list(FILTER local_disks INCLUDE REGEX "\\.([sS][tT]|[mM][sS][aA]|[dD][iI][mM]|[sS][tT][xX]|[iI][pP][fF])$")
+        list(REMOVE_ITEM local_disks "disks/PDATS295.msa")
         set(local_items ${local_roms} ${local_disks})
         list(REMOVE_ITEM local_items ${NEOST_WEB_PRELOAD})   # déjà embarqués
         foreach(item IN LISTS local_items)

@@ -51,3 +51,11 @@ Reconstruction avec tools/make_badmood_shareware.py, dans l'ordre des arguments 
 - notice de Doom (id Software) et autorisation de redistribution du WAD :
   https://metadata.ftp-master.debian.org/changelogs/non-free/d/doom-wad-shareware/doom-wad-shareware_1.9.fixed-5_copyright
 - chemin de sortie : disks/etalons/falcon/doom-shareware.zip.
+
+FreeMiNT 1.19 sur Falcon 68040 — ?demo=freemint. EmuTOS 512 Ko démarre le
+disque IDE maître (48 Mio, FAT16) ; le chargeur AUTO lance MiNT, XaAES puis
+TeraDesk. La démo utilise 32 MHz, 14 Mio de ST-RAM et 64 Mio de RAM rapide.
+Pour reproduire le disque, décompresser l’archive tt_falcon_clones de la
+révision 816d5f70 (URL et SHA-256 dans docs/TEST_SOFTWARE.md), puis lancer
+python3 tools/make_hd_image.py DOSSIER FreeMiNT.ide --size-mb 48 --label FREEMINT --no-driver
+et comprimer l’image avec gzip dans freemint-040.ide.gz.

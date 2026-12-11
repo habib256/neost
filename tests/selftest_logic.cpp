@@ -4810,6 +4810,14 @@ static void testPacing() {
                  f.runDue(11060.0, oneFrame), 1);
         checkInt("total d'appels cohérent", calls, 1 + 1 + 2 + 4 + 1);
 
+        FramePacer audio;
+        auto pal = [] { return int64_t(313 * 512); };
+        audio.resync(0.0);
+        checkInt("réserve audio : quatre trames au premier tour", audio.runDue(120, pal, 200), 4);
+        checkInt("réserve audio : trois trames restantes au tour suivant", audio.runDue(120, pal, 200), 3);
+        checkInt("réserve audio : suspension longue plafonnée", audio.runDue(10000, pal, 200), 4);
+        checkInt("réserve audio : reprise sans dette", audio.runDue(10000, pal, 200), 1);
+
         // resync explicite (menu borne ouvert = machine en pause).
         FramePacer g;
         g.resync(500.0);

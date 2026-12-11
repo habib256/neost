@@ -250,16 +250,16 @@ public:
     // Renvoie le nombre de trames jouées — 0 = l'écran va plus vite que la machine,
     // l'appelant garde son image précédente.
     template <class RunOneFrame>
-    int runDue(double nowMs, RunOneFrame&& runOne) {
+    int runDue(double nowMs, RunOneFrame&& runOne, double recoverableLagMs = 0.0) {
         if (!armed_) resync(nowMs);                 // 1re trame : on part d'ici
         int ran = 0;
         while (nowMs >= nextMs_ && ran < kMaxCatchUp) {
             nextMs_ += frameMillis(runOne());
             ++ran;
         }
-        // Plafond atteint et toujours en retard : c'est une longue pause, pas un
-        // retard rattrapable. On abandonne le retard au lieu de le traîner.
-        if (ran == kMaxCatchUp && nowMs > nextMs_) nextMs_ = nowMs;
+        // Un retard couvert par la réserve audio se rattrape au tour suivant.
+        // Après une longue suspension, repartir à l’heure sans rejouer la pause.
+        if (ran == kMaxCatchUp && nowMs - nextMs_ > recoverableLagMs) nextMs_ = nowMs;
         return ran;
     }
 

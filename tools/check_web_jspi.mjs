@@ -991,12 +991,15 @@ async function main() {
       await loadPage(cdp, base, '?machine=st&mem=1m', {});
       await sleep(1500);
       await helpers();
+      check(await cdp.ev("driveA === '/disks/diskA.st' && !document.querySelector('#diskSel option[value=\"/disks/diskA.st\"]') && !!document.querySelector('#more #diskSel') && !!document.querySelector('#more #btnMount')"),
+            'the default floppy boots privately and the drive controls are in More settings');
+      await cdp.ev("callMount('/disks/cubase_lite.st', false)");
       const mountBundledInB = () => cdp.ev(`(() => {
-        document.getElementById('diskSel').value = '/disks/diskA.st';
+        document.getElementById('diskSel').value = '/disks/cubase_lite.st';
         document.getElementById('btnMountB').click();
         return document.getElementById('status').textContent;
       })()`);
-      check(await mountBundledInB() === 'Cannot mount diskA.st in drive B.',
+      check(await mountBundledInB() === 'Cannot mount cubase_lite.st in drive B.',
             'drive B reports the refusal while the selected disk is in A');
       // Simule un paquet qui propose un TOS pour les jeux, avec la ROM libre du
       // test. Un mauvais Shift+dépôt doit échouer avant le changement de ROM.
@@ -1012,7 +1015,7 @@ async function main() {
       await cdp.ev(`(() => { const d = Module.FS.readFile('/disks/diskA.st').slice();
         d[0x3000] = 0xA5; __drop('Mine.st', d); return 1; })()`);
       await waitFor("driveA === '/uploads/Mine.st'");
-      check(await mountBundledInB() === 'Drive B: diskA.st',
+      check(await mountBundledInB() === 'Drive B: cubase_lite.st',
             'drive B accepts the same image after it leaves A');
       await cdp.ev("document.getElementById('btnSaveState').click()");
       await waitFor('__sv.saved.length >= 1');
@@ -1089,6 +1092,11 @@ async function main() {
         await loadPage(cdp, base, `?machine=${d.machine}&mem=${d.mem}${mon}&demo=${d.id}`, {});
         const page = await cdp.ev(`[document.getElementById('romSel').value, driveA,
           document.getElementById('status').textContent]`);
+        if (d.requiredRom && await cdp.ev("!document.getElementById('demoRomPrompt').hidden")) {
+          check(page[1] === '/disks/diskA.st' && page[2].includes('TOS 1.04'),
+                'Cubase Lite requests an Atari ROM in a free-only build');
+          continue;
+        }
         const logs = cdp.logs.join('\n');
         await sleep((wait[d.id] || 20) * 1000);
         const shot = await cdp.ev(`new Promise((res) => {
@@ -1109,7 +1117,7 @@ async function main() {
         const logsAfter = cdp.logs.join('\n');
         const hdOk = !d.hd || (/gemdos/i.test(logsAfter) &&
           logsAfter.includes(d.resume ? '[state] load OK' : 'autostart'));
-        const ok = page[0] === d.rom && page[1] === file && (/^Demo: /.test(page[2]) || !!d.hd)
+        const ok = page[0] === (d.requiredRom || d.rom) && page[1] === file && (/^Demo: /.test(page[2]) || !!d.hd || !!d.ide || !!d.requiredRom)
           && logs.includes(`TOS loaded: ${d.rom}`) && logs.includes(`drive A: ${file}`)
           && logs.includes(machTxt) && hdOk;
         console.log(`[web-jspi] demos: ${d.id.padEnd(10)} ${d.machine}/${d.mem} ` +
@@ -1323,6 +1331,41 @@ async function main() {
       check(await cdp.ev("document.getElementById('drivesBox').hidden") === true, 'drives: an ST has no drives block');
       console.log('[web-jspi] drives: TT-RAM, TT and Falcon hard disks, .cue then .iso then eject');
     }
+    if (want('audioedges')) {
+      await loadPage(cdp, base, '', {});
+      for (const rate of [44100, 48000]) {
+        const result = await cdp.ev(`(() => {
+          const fade = Math.round(${rate} * 0.003);
+          const fallback = {queue:[], queued:0, off:0, primed:false, fadeLevel:0,
+                            fadeFrames:fade, cushionFrames:256, underruns:0};
+          let sink;
+          class Processor { constructor() { this.port = {postMessage() {}}; } }
+          new Function('AudioWorkletProcessor', 'sampleRate', 'registerProcessor', WORKLET_SRC)(
+            Processor, ${rate}, (_, Sink) => { sink = new Sink({processorOptions:{cushion:256}}); });
+          let maxStep = 0, prev = 0, peak = 0, equal = true;
+          for (let pass = 0; pass < 2; pass++) {
+            for (const frames of [371, 397]) {
+              const block = new Float32Array(frames * 2);
+              for (let i=0; i<frames; i++) { block[2*i]=0.75; block[2*i+1]=-0.5; }
+              sink.port.onmessage({data:block}); fallback.queue.push(block); fallback.queued += frames;
+            }
+            for (let q=0; q<8; q++) {
+              const left=new Float32Array(128), right=new Float32Array(128);
+              const a=new Float32Array(128), b=new Float32Array(128);
+              readStereoQueue(fallback, left, right);
+              sink.process([], [[a,b]]);
+              for(let i=0;i<128;i++) {
+                equal = equal && a[i]===left[i] && b[i]===right[i] && Math.abs(2*a[i]+3*b[i])<1e-6;
+                maxStep=Math.max(maxStep,Math.abs(a[i]-prev)); prev=a[i]; peak=Math.max(peak,a[i]);
+                if(q===2 && a[i]!==0.75) equal=false;
+              }
+            }
+          }
+          return equal && peak===0.75 && maxStep<=0.75/fade+1e-6 && sink.underruns===2 && fallback.underruns===2;
+        })()`);
+        check(result, 'audio: smooth starvation and restart, intact stereo block boundary at ' + rate + ' Hz');
+      }
+    }
     if (want('trackpad') && browser === 'chrome') {
       await loadPage(cdp, base, '', {});
       const center = (id) => cdp.ev(`(() => {
@@ -1535,6 +1578,8 @@ async function main() {
       check(fr[0][2] === 'A' && fr[1][2] === 'Q' && fr[2][3] !== 'none',
             'ST keyboard: AZERTY labels and ISO key under a French TOS');
 
+      await cdp.send('Emulation.setTouchEmulationEnabled', {enabled:true, maxTouchPoints:5});
+      await loadPage(cdp, base, '?machine=ste', {});
       // Plein écran sans API (Safari sur iPhone) : repli immersif, barre flottante, sortie.
       const imm = await cdp.ev(`(() => {
         const b = document.getElementById('bezel');
@@ -1548,6 +1593,7 @@ async function main() {
       console.log(`[web-jspi] touch: immersive fallback ${JSON.stringify(imm)}`);
       check(imm[0] === true && imm[1] === 'flex' && imm[2] === true && imm[3] === false,
             'full screen without the API: immersive fallback covers the window, ✕ leaves');
+      await cdp.send('Emulation.setTouchEmulationEnabled', {enabled:false});
     }
 
     if (want('fullscreen') && browser !== 'chrome') {
@@ -1573,14 +1619,13 @@ async function main() {
       })()`), 'full screen: autostart the TT resolution probe');
       if (!await waitFor(size, '640x400', 4)) throw new Error('TT Low probe did not start');
       await cdp.send('Page.bringToFront');
-      const enter = await cdp.send('Runtime.evaluate', {
-        expression: "document.getElementById('bezel').requestFullscreen().then(() => '', (e) => String(e))",
-        userGesture: true, awaitPromise: true, returnByValue: true,
+      await cdp.send('Runtime.evaluate', {
+        expression: "document.getElementById('btnFullscreen').click()", userGesture: true,
       });
-      const enterError = enter.result?.result?.value || enter.result?.exceptionDetails?.text;
-      check(!enterError && await cdp.ev('!!document.fullscreenElement'),
-            'full screen: browser fullscreen is active' + (enterError ? ' (' + enterError + ')' : ''));
-      if (enterError) throw new Error(enterError);
+      check(await waitFor(() => cdp.ev("!!document.fullscreenElement && document.pointerLockElement === Module.canvas"), true),
+            'full screen: one click captures the mouse and enters fullscreen');
+      check(await cdp.ev("getComputedStyle(document.getElementById('fsBar')).display === 'none'"),
+            'full screen: desktop overlay buttons are hidden');
       // La capture mesure la vue émulée indépendamment du canevas du navigateur.
       await cdp.ev("window.neostProbeSize = ''; window.neostOnScreenshot = (_, w, h) => { window.neostProbeSize = w + 'x' + h; }");
       const guestSize = () => cdp.ev("Module._neost_screenshot(); window.neostProbeSize");
@@ -1590,6 +1635,7 @@ async function main() {
       check(fullscreenSize === '640x480' && await cdp.ev('!!document.fullscreenElement'),
             'full screen: canvas grows to 640x480 without leaving fullscreen');
       await cdp.ev('document.exitFullscreen()');
+      check(await waitFor(() => cdp.ev('!document.pointerLockElement'), true), 'full screen: leaving releases the mouse');
       check(await waitFor(size, '640x480'), 'full screen: windowed canvas keeps the current resolution');
     }
     if (want('fiber0')) {

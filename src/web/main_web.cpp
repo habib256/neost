@@ -594,7 +594,7 @@ int runDueFrames() {
         produceAudioFrame();          // le son suit la trame, pas le rythme de l'écran
         g_rewind.onFrame(*g_machine);
         return g_machine->frameCycles();
-    });
+    }, g_audioRate ? 1000.0 * g_cushionFrames / g_audioRate : 0.0);
 }
 
 // Un tour de boucle : entrées, trames dues, affichage.

@@ -84,7 +84,7 @@
       display: none; position: absolute; z-index: 60; gap: 0.4rem;
       top: max(0.6rem, env(safe-area-inset-top)); right: max(0.6rem, env(safe-area-inset-right));
     }
-    #bezel:fullscreen #fsBar, #bezel.immersive #fsBar { display: flex; }
+    html.touch #bezel:fullscreen #fsBar, html.touch #bezel.immersive #fsBar { display: flex; }
     #fsBar button { background: rgba(34,34,43,0.75); padding: 0.35rem 0.6rem; }
 
     /* --- Commandes tactiles (dans #bezel : visibles aussi en plein écran) ---- */
@@ -257,7 +257,7 @@
       <span id="status">Loading the WebAssembly module…</span>
       <span class="badge" id="machineBadge">—</span>
       <button class="iconbtn" id="btnMouseCapture" aria-pressed="false" disabled>Use Atari mouse</button>
-      <button class="iconbtn" id="btnFullscreen" title="Full screen — adaptive zoom on the active area (Esc to leave)">⛶ Full screen</button>
+      <button class="iconbtn" id="btnFullscreen" title="Full screen with Atari mouse control (Esc to return)">⛶ Full screen</button>
     </div>
   </div>
 
@@ -271,16 +271,12 @@
         <button id="btnReset" title="Cold reset: wipes ST-RAM, so TOS boots from scratch (power-cycle)">Reset</button>
       </div>
       <div class="row">
-        <select id="diskSel" title="Floppy image"></select>
-        <button id="btnMount" class="primary" title="Mount in A: and reboot">Mount A: + Reset</button>
-        <label class="file touch-only" for="fileBoot" title="Pick a floppy image on this device, mount it in A: and reboot">Boot floppy…</label>
-        <input type="file" id="fileBoot">
-        <label class="file touch-only" for="fileInsert" title="Pick a floppy image and insert it in A: without a reset (disk 2 mid-game)">Insert floppy…</label>
-        <input type="file" id="fileInsert">
-      </div>
-      <div class="row">
         <select id="demoSel" title="Games and demos with their machine settings"></select>
         <button id="btnDemo" class="primary" title="Rebuild the machine for this demo (reloads the page) and boot it">Run</button>
+      </div>
+      <div id="demoRomPrompt" hidden>
+        <label class="file" for="demoRomFile">Load Atari TOS 1.04 for Cubase Lite…</label>
+        <input id="demoRomFile" type="file" accept=".img,.rom,.tos,.bin">
       </div>
       <div id="demoInfo" class="keyhint"></div>
       <div class="row">
@@ -343,7 +339,16 @@
     <fieldset>
       <legend>Floppies</legend>
       <div class="row">
-        <button id="btnMountB" title="Mount the selected floppy in drive B (no reset)">→ B:</button>
+        <select id="diskSel" aria-label="Bundled floppy image"></select>
+        <button id="btnInsertA">Insert in A:</button>
+        <button id="btnMountB">Insert in B:</button>
+      </div>
+      <div class="row">
+        <label class="file" for="fileInsert">Load file into A:…</label>
+        <input type="file" id="fileInsert" accept=".st,.msa,.dim,.stx,.ipf">
+        <label class="file" for="fileInsertB">Load file into B:…</label>
+        <input type="file" id="fileInsertB" accept=".st,.msa,.dim,.stx,.ipf">
+        <button id="btnMount" class="primary" title="Restart with the floppy currently in drive A:">Boot from A:</button>
         <button id="btnDownloadA" disabled title="Save the floppy in drive A: to your computer, with everything the ST wrote to it. Writes only live in this page: they are lost when it is closed or reloaded.">⤓ Download A:</button>
       </div>
     </fieldset>
@@ -451,11 +456,11 @@
       <li><b>USB pads</b>: detected automatically — first pad on port 1, second on port 0. The <b>dead zone</b> slider only affects analog sticks, not the D-pad.</li>
       <li><b>Reset</b>: a <b>cold</b> reset (power-cycle) — ST-RAM is wiped and TOS boots from scratch, which is also what "Mount A: + Reset" and <kbd>Shift</kbd>+drop do.</li>
       <li><b>Keys the browser would take</b> (F1–F12, arrows, Space, Page Up/Down, Ctrl/Alt+letter) go to the ST while the screen has the focus or the mouse is captured: click the screen first.</li>
-      <li><b>Game floppies</b>: "Mount A: + Reset" switches to a <b>real TOS</b> when one is available (EmuTOS boots system floppies only) — TOS 2.06 on STE/Mega STE, TOS 1.0x on ST. <b>This build bundles EmuTOS alone</b>, which is free software; original Atari TOS ROMs are not ours to ship. Most commercial games therefore need your own TOS image: <b>drop it on the screen</b> (<code>.img</code> / <code>.rom</code> / <code>.tos</code> / <code>.bin</code>). It is loaded in this page only — never uploaded — joins the ROM list and boots cold; a TOS 1.04 or older turns an STE back into an ST, as on the desktop. The bundled <b>demos</b> boot fine on EmuTOS.</li>
+      <li><b>Game floppies</b>: "Boot from A:" switches to a <b>real TOS</b> when one is available (EmuTOS boots system floppies only) — TOS 2.06 on STE/Mega STE, TOS 1.0x on ST. <b>This build bundles EmuTOS alone</b>, which is free software; original Atari TOS ROMs are not ours to ship. Most commercial games therefore need your own TOS image: <b>drop it on the screen</b> (<code>.img</code> / <code>.rom</code> / <code>.tos</code> / <code>.bin</code>). It is loaded in this page only — never uploaded — joins the ROM list and boots cold; a TOS 1.04 or older turns an STE back into an ST, as on the desktop. The bundled <b>demos</b> boot fine on EmuTOS.</li>
       <li><b>Games and demos</b>: choose a title and press <b>Run</b>. The page reloads with its machine settings. Doom shareware opens at its title screen on the Falcon030 + DFB1 at 50 MHz.</li>
       <li><b>Save states</b>: <b>⤓ Save state</b> downloads the whole machine (CPU, RAM, every chip) as a <code>.state</code> file; drop it on the screen to come back to that instant. It restores only on the same machine model, RAM size and exact ROM image. The floppies in A: and B: are inside it, writes included: after a reload, a floppy you had dropped comes back from the state (a <code>.stx</code> or <code>.ipf</code> image must be dropped again first). A hard disk folder (C:, D:) is not inside it.</li>
       <li><b>Trackpad mode</b> under <b>More settings → Joystick &amp; touch</b> lets you hold a click and slide on the screen to move the Atari pointer. Release to use the page again. A stationary click or secondary click acts at the Atari pointer.</li>
-      <li><b>Touch screens</b>: <b>Touch mouse</b> (on by default on phones and tablets) turns the screen into a touchpad — drag to move, tap to click, tap with two fingers for a right click; hold <b>L</b> or <b>R</b> to keep a button down (dragging in GEM). <b>Touch joystick</b>: slide your finger on the pad (eight directions), <b>FIRE</b> and <b>SPACE</b> on the right, plugged into the port picked in <b>More settings → Joystick &amp; touch</b>. <b>ST keyboard</b>: Atari ST keys sent as they are; <b>Shift</b>, <b>Ctrl</b> and <b>Alt</b> stay down until the next key (tap again to release). Letters are labelled for the TOS language (AZERTY under a French TOS, QWERTZ under a German one). In full screen, the buttons at the top right open the keyboard and the joystick, and <b>✕</b> leaves. On a touch device, the <b>Boot floppy…</b>, <b>Insert floppy…</b> and <b>Open state / TOS…</b> buttons replace dropping a file.</li>
+      <li><b>Touch screens</b>: <b>Touch mouse</b> (on by default on phones and tablets) turns the screen into a touchpad — drag to move, tap to click, tap with two fingers for a right click; hold <b>L</b> or <b>R</b> to keep a button down (dragging in GEM). <b>Touch joystick</b>: slide your finger on the pad (eight directions), <b>FIRE</b> and <b>SPACE</b> on the right, plugged into the port picked in <b>More settings → Joystick &amp; touch</b>. <b>ST keyboard</b>: Atari ST keys sent as they are; <b>Shift</b>, <b>Ctrl</b> and <b>Alt</b> stay down until the next key (tap again to release). Letters are labelled for the TOS language (AZERTY under a French TOS, QWERTZ under a German one). In full screen, the buttons at the top right open the keyboard and the joystick, and <b>✕</b> leaves. On a touch device, the floppy file pickers in <b>More settings → Floppies</b> and the <b>Open state / TOS…</b> button replace dropping a file.</li>
       <li><b>Screenshot</b>: saves what the screen shows — the cropped picture when Auto zoom is on — as a PNG, low resolution pixels doubled to keep the screen's shape.</li>
       <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
       <li><b>Your floppies live in this page only</b>: what the ST writes to them (saved games…) is lost when the page is closed or reloaded. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
@@ -471,7 +476,7 @@
     var canvasEl = document.getElementById('canvas');
     // Rend le clavier au ST : à appeler à la fin de CHAQUE gestionnaire de contrôle.
     // Sinon le bouton ou le <select> cliqué garde le focus — Espace/Entrée le
-    // réactivent (« Mount A: + Reset » en boucle sur un PRESS SPACE) et les flèches
+    // réactivent (« Boot from A: » en boucle sur un PRESS SPACE) et les flèches
     // changent la valeur du sélecteur de ROM (reset en pleine partie).
     function focusScreen() { canvasEl.focus(); }
 
@@ -593,6 +598,13 @@
       // Falcon030 (2026-12-10, disks/etalons/falcon/README.txt) : l'archive d'origine,
       // servie à côté de la page (wasm/demos/), devient C: au lancement et le bureau
       // d'EmuTOS 512 Ko démarre le programme ; moniteur RGB. Validées à l'œil par l'auteur.
+      { id: 'cubase', title: 'Cubase Lite — Steinberg', file: '/disks/cubase_lite.st',
+        machine: 'megast', mem: '1m', params: { mono: '1' }, rom: '/roms/etos192us.img',
+        requiredRom: '/roms/tos104fr.img', hint: 'Requires Atari TOS 1.04 and a monochrome monitor.' },
+      { id: 'freemint', title: 'FreeMiNT 1.19 — Falcon 68040', ide: 'demos/freemint-040.ide.gz',
+        machine: 'falcon', mem: '14m', monitor: 'vga', rom: '/roms/etos512us.img',
+        params: { profile: 'falcon040', falconcpu: '68040', mhz: '32', ttram: '64m' },
+        hint: 'Boots to the TeraDesk desktop. Disk changes last for this session.' },
       { id: 'doom', title: 'Doom shareware — BadMooD (Falcon DFB1 50 MHz)', hd: 'demos/doom-shareware.zip',
         boot: 'C:\\BADMOOD.TOS', machine: 'falcon', mem: '14m', monitor: 'vga',
         params: { profile: 'dfb1', falconcpu: 'dfb1', mhz: '50', ttram: '64m', vmode: '001a' },
@@ -600,7 +612,7 @@
       { id: 'sono', title: 'Sonolumineszenz — Avena (Falcon030)', hd: 'demos/sono1_2.zip',
         boot: 'C:\\SL1_2.PRG', machine: 'falcon', mem: '4m', monitor: 'rgb',
         rom: '/roms/etos512us.img', hint: 'Press Space on the title screen.' },
-      { id: 'lockup', title: 'Lockup — Mystic Bytes (Falcon030)', hd: 'demos/lockup_v13.zip',
+      { id: 'lockup', audioCushionMs: 240, stretchAudio: true, title: 'Lockup — Mystic Bytes (Falcon030)', hd: 'demos/lockup_v13.zip',
         boot: 'C:\\DEMO.TOS', machine: 'falcon', mem: '14m', monitor: 'rgb',
         rom: '/roms/etos512us.img' },
       { id: 'beams', title: 'Beams — tSCc (Falcon030)', hd: 'demos/beams_v01.zip',
@@ -631,7 +643,7 @@
       demo = null;
     } else if (demo) {
       // Démo sur disque dur (Falcon) : la disquette par défaut en A:, C: monté à « prêt ».
-      demoArgs = [demo.rom, demo.file || '/disks/diskA.st'];
+      demoArgs = [demo.rom, (!demo.requiredRom && demo.file) || '/disks/diskA.st'];
     }
     var isSteFamily = (machineParam === 'ste' || machineParam === 'megaste');
 
@@ -769,7 +781,7 @@
       // Peuple les menus depuis le FS virtuel : montre exactement ce qui a été
       // embarqué (tout en local, EmuTOS+diskA pour le déploiement libre). La ROM
       // présélectionnée suit la machine : EmuTOS 256 Ko (STE/Mega STE) ou 192 Ko.
-      populateSelect('diskSel', '/disks', /\.(st|msa|dim|stx|ipf)$/i, demo ? demo.file : '/disks/diskA.st');
+      populateSelect('diskSel', '/disks', /^(?!diskA\.st$).+\.(st|msa|dim|stx|ipf)$/i, demo && demo.file);
       // ROM présélectionnée : celle que le cœur a chargée (TOS d'origine d'un modèle choisi,
       // sinon l'EmuTOS de la machine).
       var bootRom = Module.ccall('neost_boot_rom', 'string', [], []);
@@ -778,7 +790,7 @@
                                      : isSteFamily ? '/roms/etos256us.img' : '/roms/etos192us.img');
       romPrev = document.getElementById('romSel').value;
       if (demo) {
-        // La ROM de la démo est un choix : « Mount A: + Reset » ne doit pas la remplacer.
+        // La ROM de la démo est un choix : « Boot from A: » ne doit pas la remplacer.
         romUserChosen = true;
         setStatusOk('Demo: ' + demo.title + (demo.hint ? ' — ' + demo.hint : ''));
       }
@@ -790,6 +802,15 @@
       initDongles();     // page Dongles : peuple les listes, rebranche le choix gardé
       if (window.neostKbdRelabel) neostKbdRelabel();   // clavier à l'écran : pays du TOS
       hdFromUrl();       // lien de cours : ?hd= ?boot= ?mono=
+      if (demo && demo.requiredRom) {
+        if (fsExists(demo.requiredRom) && callLoadTos(demo.requiredRom)) {
+          document.getElementById('romSel').value = romPrev = demo.requiredRom;
+          mountWithAutoTos(demo.file, demo.title);
+        } else {
+          document.getElementById('demoRomPrompt').hidden = false;
+          Module.setStatus('Choose your Atari TOS 1.04 ROM to start Cubase Lite.');
+        }
+      }
       neostReadyResolve();
       window.dispatchEvent(new Event('neost-ready'));
     };
@@ -885,45 +906,58 @@
     // le rendu — ne coupe plus le son, le coussin l'absorbe). Repli automatique sur
     // ScriptProcessorNode (déprécié, thread principal) pour les navigateurs anciens.
     var au = { ctx: null, node: null, worklet: false, queue: [], off: 0, queued: 0,
-               cushionFrames: 0, primed: false, underruns: 0, cushionMs: 90 };
+               cushionFrames: 0, primed: false, fadeLevel: 0, underruns: 0, cushionMs: (demo && demo.audioCushionMs) || 90 };
+
+    // Même lecture stéréo pour les deux sorties Web Audio. Si la réserve touche
+    // à sa fin, rejoindre zéro sur 3 ms, même à cheval sur deux callbacks. À la
+    // reprise, remonter progressivement. À débit normal, les échantillons passent
+    // à gain unitaire, y compris à la jonction de deux trames du Falcon.
+    function readStereoQueue(state, left, right) {
+      if (!state.primed && state.queued < state.cushionFrames) {
+        left.fill(0); right.fill(0);
+        return;
+      }
+      state.primed = true;
+      for (var i = 0; i < left.length; i++) {
+        if (!state.queued) {
+          left.fill(0, i); right.fill(0, i);
+          state.primed = false;
+          state.fadeLevel = 0;
+          state.underruns++;
+          return;
+        }
+        var block = state.queue[0], pos = state.off * 2;
+        state.fadeLevel = Math.min(state.fadeLevel + 1, state.fadeFrames, state.queued - 1);
+        var gain = state.fadeLevel / state.fadeFrames;
+        left[i] = block[pos] * gain;
+        right[i] = block[pos + 1] * gain;
+        state.queued--;
+        if (++state.off * 2 === block.length) { state.queue.shift(); state.off = 0; }
+      }
+    }
 
     // Code du worklet, injecté en Blob : la démo doit rester un dossier de fichiers
     // statiques (GitHub Pages), sans module séparé à déployer.
     var WORKLET_SRC = [
+      'const readStereoQueue = ' + readStereoQueue.toString() + ';',
       'class NeoSTSink extends AudioWorkletProcessor {',
       '  constructor(o) {',
       '    super();',
-      '    this.q = []; this.off = 0; this.queued = 0; this.primed = false;',
+      '    this.queue = []; this.off = 0; this.queued = 0; this.primed = false;',
       '    this.underruns = 0; this.ticks = 0;',
-      '    this.cushion = (o.processorOptions && o.processorOptions.cushion) | 0;',
+      '    this.fadeLevel = 0; this.fadeFrames = Math.max(1, Math.round(sampleRate * 0.003));',
+      '    this.cushionFrames = (o.processorOptions && o.processorOptions.cushion) | 0;',
       '    this.port.onmessage = (e) => {',
-      '      if (e.data === "flush") { this.q.length = 0; this.off = 0; this.queued = 0; this.primed = false; return; }',
-      '      this.q.push(e.data); this.queued += e.data.length >> 1;',
+      '      if (e.data === "flush") { this.queue.length = 0; this.off = 0; this.queued = 0; this.primed = false; this.fadeLevel = 0; return; }',
+      '      this.queue.push(e.data); this.queued += e.data.length >> 1;',
       '    };',
       '  }',
       '  process(inputs, outputs) {',
-      '    const L = outputs[0][0], R = outputs[0][1], n = L.length;',
-      // AMORÇAGE : tant que le coussin n'est pas atteint, silence SANS consommer.
-      // Jouer une file quasi vide, c'est l'underrun permanent — seules les
-      // transitoires passent et la musique continue se perd.
-      '    if (!this.primed) {',
-      '      if (this.queued < this.cushion) { L.fill(0); R.fill(0); this.tick(); return true; }',
-      '      this.primed = true;',
-      '    }',
-      '    for (let i = 0; i < n; ++i) {',
-      '      if (!this.q.length) {',
-      '        for (let j = i; j < n; ++j) { L[j] = 0; R[j] = 0; }',
-      '        this.primed = false; this.underruns++; break;',
-      '      }',
-      '      const b = this.q[0], o = this.off << 1;',
-      '      L[i] = b[o]; R[i] = b[o + 1];',
-      '      this.off++; this.queued--;',
-      '      if ((this.off << 1) >= b.length) { this.q.shift(); this.off = 0; }',
-      '    }',
+      '    readStereoQueue(this, outputs[0][0], outputs[0][1]);',
       // Garde-fou : une sortie qui ne consomme pas (contexte suspendu) ferait
       // grossir la file sans fin — le producteur, lui, tourne avec rAF.
       '    while (this.queued > sampleRate) {',
-      '      const d = this.q.shift(); if (!d) { this.queued = 0; break; }',
+      '      const d = this.queue.shift(); if (!d) { this.queued = 0; break; }',
       '      this.queued -= (d.length >> 1) - this.off; this.off = 0;',
       '    }',
       '    this.tick(); return true;',
@@ -941,6 +975,7 @@
     function audioStart() {
       if (!au.ctx || au.node) return;
       var rate = au.ctx.sampleRate;
+      au.fadeFrames = Math.max(1, Math.round(rate * 0.003));
       au.cushionFrames = Math.round(rate * au.cushionMs / 1000);
       Module.ccall('neost_audio_open', null, ['number', 'number'], [rate, au.cushionMs]);
 
@@ -976,27 +1011,44 @@
       var node = au.ctx.createScriptProcessor(2048, 0, 2);   // ~43 ms : le thread principal porte AUSSI l'émulation
       node.onaudioprocess = function (e) {
         var L = e.outputBuffer.getChannelData(0), R = e.outputBuffer.getChannelData(1);
-        var n = L.length;
-        if (!au.primed) {
-          if (au.queued < au.cushionFrames) { L.fill(0); R.fill(0); return; }
-          au.primed = true;
-        }
-        for (var i = 0; i < n; ++i) {
-          if (!au.queue.length) {
-            for (var j = i; j < n; ++j) { L[j] = 0; R[j] = 0; }
-            au.primed = false; au.underruns++;
-            break;
-          }
-          var b = au.queue[0], o = au.off << 1;
-          L[i] = b[o]; R[i] = b[o + 1];
-          au.off++; au.queued--;
-          if ((au.off << 1) >= b.length) { au.queue.shift(); au.off = 0; }
-        }
+        readStereoQueue(au, L, R);
         Module.ccall('neost_audio_set_queued', null, ['number', 'number'], [au.queued, au.underruns]);
       };
       node.connect(au.ctx.destination);
       au.node = node; au.worklet = false;
       console.log('[NeoST] audio: ScriptProcessorNode (fallback) ' + rate + ' Hz stereo');
+    }
+
+    // Quand le DSP du Falcon prend du retard, rallonger un bloc stéréo par
+    // recouvrement de deux fragments semblables, sans changer leur fréquence.
+    // La file déclenche le rattrapage uniquement sous son seuil de réserve.
+    function bufferedAudioBlock(input, frames) {
+      var missing = au.cushionFrames * 0.8 - au.queued;
+      var overlap = Math.round(au.ctx.sampleRate * 0.004);
+      var splice = frames - overlap;
+      var extra = Math.min(splice, Math.round(missing * 0.16));
+      if (extra < overlap || splice < overlap) return new Float32Array(input);
+
+      var radius = Math.floor(overlap / 2);
+      var best = extra, minError = Infinity;
+      for (var lag = Math.max(1, extra - radius); lag <= Math.min(splice, extra + radius); lag++) {
+        var error = 0;
+        for (var j = 0; j < overlap; j += 4) {
+          var a = (splice + j) * 2, b = a - lag * 2;
+          var l = input[a] - input[b], r = input[a + 1] - input[b + 1];
+          error += l * l + r * r;
+        }
+        if (error < minError) { minError = error; best = lag; }
+      }
+      var output = new Float32Array((frames + best) * 2);
+      output.set(input.subarray(0, splice * 2));
+      output.set(input.subarray((splice - best) * 2), splice * 2);
+      for (var i = 0; i < overlap; i++) {
+        var pos = (splice + i) * 2, weight = i / (overlap - 1);
+        output[pos] = input[pos] + weight * (output[pos] - input[pos]);
+        output[pos + 1] = input[pos + 1] + weight * (output[pos + 1] - input[pos + 1]);
+      }
+      return output;
     }
 
     // Appelée par le cœur à CHAQUE trame émulée (cf. produceAudioFrame) : `ptr`
@@ -1010,11 +1062,14 @@
       // sinon elle grossit de ~380 Ko par seconde d'attente.
       if (au.ctx.state !== 'running') { au.queued = 0; return; }
       var i0 = ptr >> 2;
-      var buf = new Float32Array(Module.HEAPF32.subarray(i0, i0 + frames * 2));
+      var input = Module.HEAPF32.subarray(i0, i0 + frames * 2);
+      var buf = demo && demo.stretchAudio ? bufferedAudioBlock(input, frames) : new Float32Array(input);
+      var outputFrames = buf.length >> 1;
       if (au.worklet) {
         au.node.port.postMessage(buf, [buf.buffer]);
+        au.queued += outputFrames;
       } else {
-        au.queue.push(buf); au.queued += frames;
+        au.queue.push(buf); au.queued += outputFrames;
         // Même garde-fou que le worklet : au-delà d'une seconde en file, on jette
         // le plus ancien (le début du bloc courant est déjà consommé → au.off).
         while (au.queued > au.ctx.sampleRate) {
@@ -1280,6 +1335,10 @@
     }
     function enterFullscreen() {
       var bezel = document.getElementById('bezel');
+      focusScreen();
+      // Le plein écran consomme le geste utilisateur : demander la souris d’abord.
+      if (ready && !isTouchDevice && canvasEl.requestPointerLock && !document.pointerLockElement)
+        Module.ccall('neost_set_mouse_capture', null, ['number'], [1]);
       var req = bezel.requestFullscreen || bezel.webkitRequestFullscreen;
       if (!req) { setImmersive(true); return; }
       try {
@@ -1303,9 +1362,18 @@
     // Plein écran ⇒ ZOOM ADAPTATIF côté cœur (cadrage sur la zone active, comme
     // le mode borne du bureau ; cadre entier dès qu'une démo ouvre les bordures).
     // L'écouteur couvre AUSSI la sortie par Échap, que le bouton ne voit pas.
+    var wasFullscreen = false;
     function onFullscreenChange() {
-      if (ready) Module.ccall('neost_set_fullscreen', null, ['number'], [isFullscreen() ? 1 : 0]);
+      var active = isFullscreen();
+      if (wasFullscreen && !active && document.pointerLockElement === canvasEl)
+        document.exitPointerLock();
+      wasFullscreen = active;
+      if (ready) Module.ccall('neost_set_fullscreen', null, ['number'], [active ? 1 : 0]);
     }
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.getElementById('bezel').classList.contains('immersive'))
+        leaveFullscreen();
+    });
     document.addEventListener('fullscreenchange', onFullscreenChange);
     document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 
@@ -1451,9 +1519,14 @@
       return true;
     }
 
-    document.getElementById('btnMount').addEventListener('click', function () {
+    document.getElementById('btnInsertA').addEventListener('click', function () {
       var p = document.getElementById('diskSel').value;
-      mountWithAutoTos(p, p.split('/').pop());
+      if (p) insertDiskA(p, p.split('/').pop());
+      focusScreen();
+    });
+    document.getElementById('btnMount').addEventListener('click', function () {
+      if (driveA === '/disks/diskA.st') callReset();
+      else if (driveA) mountWithAutoTos(driveA, driveA.split('/').pop());
       focusScreen();
     });
 
@@ -1462,7 +1535,7 @@
     function insertDiskA(path, displayName) {
       var mounted = callMount(path, false);
       if (mounted)
-        setStatusOk('Inserted in A: ' + displayName + ' — no reset (Shift+drop or "Mount A: + Reset" to boot from it)');
+        setStatusOk('Inserted in A: ' + displayName + ' — no reset (Shift+drop or "Boot from A:" to boot from it)');
       else
         Module.setStatus('Cannot mount ' + displayName + ' (unreadable or unsupported image).');
       return mounted;
@@ -1536,7 +1609,7 @@
 
     // Charge une image disquette locale (File) → FS virtuel → A:. `withReset` :
     // montage + boot à froid ; sinon insertion à chaud (machine qui continue).
-    function mountLocalFile(file, withReset) {
+    function mountLocalFile(file, withReset, driveB) {
       if (!file || !ready) return;
       var m = /\.(st|msa|dim|stx|ipf)$/i.exec(file.name);
       if (!m) { Module.setStatus('Unrecognized format: ' + file.name + ' (.st/.msa/.dim/.stx/.ipf)'); return; }
@@ -1573,7 +1646,12 @@
           var path = '/uploads/' + stem + ext;
           Module.FS.writeFile(path, data);
           var label = file.name + ' (' + data.length + ' bytes)';
-          var mounted = withReset ? mountWithAutoTos(path, label) : insertDiskA(path, label);
+          var mounted;
+          if (driveB) {
+            mounted = callMountB(path);
+            if (mounted) { listUploadedDisk(path); setStatusOk('Drive B: ' + label); }
+            else Module.setStatus('Cannot mount ' + label + ' in drive B.');
+          } else mounted = withReset ? mountWithAutoTos(path, label) : insertDiskA(path, label);
           if (mounted) uploadNames[path] = file.name;
           else Module.FS.unlink(path);
           focusScreen();
@@ -1598,7 +1676,7 @@
         var d = findDemo(sel.value);
         if (!d) { info.textContent = ''; return; }
         info.textContent = 'Atari ' + (MACHINE_LABELS[d.machine] || d.machine) + ' · ' +
-          (MEM_LABELS[d.mem] || d.mem) + (d.monitor ? ' · ' + d.monitor.toUpperCase() + ' · EmuTOS'
+          (MEM_LABELS[d.mem] || d.mem) + (d.requiredRom ? ' · Monochrome · Atari TOS 1.04' : d.monitor ? ' · ' + d.monitor.toUpperCase() + ' · EmuTOS'
                                                    : ' · EmuTOS 50 Hz') + (d.hint ? ' — ' + d.hint : '');
       }
       sel.addEventListener('change', function () { describe(); focusScreen(); });
@@ -1659,6 +1737,11 @@
           Module.setStatus('Not a TOS image: ' + file.name + ' (no TOS header) — machine untouched.');
           return;
         }
+        var romPrompt = document.getElementById('demoRomPrompt');
+        if (!romPrompt.hidden && (data[2] !== 1 || data[3] !== 4)) {
+          Module.setStatus('Cubase Lite requires Atari TOS 1.04.');
+          return;
+        }
         var path = '/userroms/' + safeBase(file.name, m[0].length, 'tos') + '.' + m[1].toLowerCase();
         // Un dépôt homonyme ne remplace le fichier associé au menu qu'après
         // acceptation par le cœur. Le chargement et le renommage sont synchrones.
@@ -1688,6 +1771,7 @@
         romUserChosen = true;
         session.userRom = true;
         setStatusOk('ROM: ' + file.name + ' — cold boot. It stays in this page only.');
+        if (!romPrompt.hidden && mountWithAutoTos(demo.file, demo.title)) romPrompt.hidden = true;
         focusScreen();
       });
     }
@@ -2128,31 +2212,51 @@
           r.readAsArrayBuffer(f);
         });
       }
+      var manualDisk = false;
+      function mountImage(name, bytes) {
+        try {
+          try { Module.FS.mkdir('/hdimg'); } catch (e) { /* déjà là */ }
+          var path = '/hdimg/' + safe(name);
+          Module.FS.writeFile(path, bytes);
+          // neost_mount_hd démonte l'ancien disque avant de monter le nouveau : succès ou
+          // refus, l'ancien fichier n'est plus tenu (sauf s'il porte le même nom, réécrit).
+          var ok = Module.ccall('neost_mount_hd', 'number', ['string'], [path]) === 1;
+          if (hdPathCur !== path) dropFile(hdPathCur);
+          if (ok) {
+            hdName = name; hdPathCur = path;
+            Module.setStatus('Hard disk ' + name + ' mounted, cold boot');
+          } else {
+            dropFile(path);
+            hdName = ''; hdPathCur = '';
+            Module.setStatus('Hard disk image refused: ' + name);
+          }
+        } catch (e) { Module.setStatus('Cannot store the image (' + e + ')'); }
+        show();
+      }
+      if (demo && demo.ide) {
+        window.addEventListener('neost-ready', async function () {
+          var name = 'FreeMiNT.ide';
+          try {
+            Module.setStatus('Loading ' + name + '…');
+            var response = await fetch(demo.ide);
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            var disk = new Response(response.body.pipeThrough(new DecompressionStream('gzip')));
+            var bytes = new Uint8Array(await disk.arrayBuffer());
+            if (!manualDisk) mountImage(name, bytes);
+          } catch (e) {
+            if (!manualDisk) Module.setStatus('Cannot load ' + name + ' (' + e.message + ')');
+          }
+        }, {once: true});
+      }
       document.getElementById('fileHdImg').addEventListener('change', function () {
         var f = this.files[0];
         this.value = '';
         if (!f || !ready) return;
+        manualDisk = true;
         Module.setStatus('Reading ' + f.name + '…');
         readAll([f], function (data) {
           if (!data) { Module.setStatus('Cannot read file: ' + f.name); return; }
-          try {
-            try { Module.FS.mkdir('/hdimg'); } catch (e) { /* déjà là */ }
-            var path = '/hdimg/' + safe(f.name);
-            Module.FS.writeFile(path, data[0]);
-            // neost_mount_hd démonte l'ancien disque avant de monter le nouveau : succès ou
-            // refus, l'ancien fichier n'est plus tenu (sauf s'il porte le même nom, réécrit).
-            var ok = Module.ccall('neost_mount_hd', 'number', ['string'], [path]) === 1;
-            if (hdPathCur !== path) dropFile(hdPathCur);
-            if (ok) {
-              hdName = f.name; hdPathCur = path;
-              Module.setStatus('Hard disk ' + f.name + ' mounted, cold boot');
-            } else {
-              dropFile(path);
-              hdName = ''; hdPathCur = '';
-              Module.setStatus('Hard disk image refused: ' + f.name);
-            }
-          } catch (e) { Module.setStatus('Cannot store the image (' + e + ')'); }
-          show();
+          mountImage(f.name, data[0]);
           focusScreen();
         });
       });
@@ -2215,7 +2319,8 @@
 
     var isTouchDevice = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     if (isTouchDevice) document.documentElement.classList.add('touch');
-    [['fileBoot', function (f) { mountLocalFile(f, true); }],
+    [['demoRomFile', loadLocalRom],
+     ['fileInsertB', function (f) { mountLocalFile(f, false, true); }],
      ['fileInsert', function (f) { mountLocalFile(f, false); }],
      ['fileOpen', function (f) { dropLocalFile(f, false); }]].forEach(function (p) {
       document.getElementById(p[0]).addEventListener('change', function () {
