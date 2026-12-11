@@ -212,7 +212,7 @@ MMU030::translate(u32 addr, u8 fc, bool write, bool *ci, bool rmw)
         if (testTT(ttx, addr, fc, !write)) { if (ci) *ci = ttx & (1 << 10); return addr; }
     }
 
-    // With TC.E clear, an unmatched address goes straight to the bus.
+    // An unmatched access bypasses the page tables when TC.E is clear.
     if (!isEnabled()) return addr;
 
     // Both cycles of a read-modify-write operation count as a write, for the

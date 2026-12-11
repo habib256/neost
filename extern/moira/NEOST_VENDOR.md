@@ -12,9 +12,20 @@ Hoffmann](https://github.com/dirkwhoffmann/Moira/tree/c6fbb4eaaaf831ce1f4b11a7b1
 commit `c6fbb4eaaaf831ce1f4b11a7b13442e67fa42d00`. Le dépôt contient le cœur
 et sa licence MIT. Les bancs tiers de l'amont se construisent séparément.
 
+### Mise à jour amont du 2026-12-11 — `990e3d57`
+
+Épingle courante : [`990e3d574a12bfed5d8c8a7868ca9afb371a2824`](https://github.com/dirkwhoffmann/Moira/commit/990e3d574a12bfed5d8c8a7868ca9afb371a2824).
+Les cinq correctifs 68030 portés par NeoST sont intégrés dans Moira : comparaisons
+(#63), appels et retours (#64), inhibition du cache par TT0/TT1 lorsque la pagination
+est coupée (#65), allocation sur écriture partielle (#66) et cycles de MOVEP (#67).
+Les adaptations NeoST du bus et de la prélecture à la cible des appels sont conservées.
+Les cinq tests amont passent sur le cœur intégré (260 assertions). Dans la suite `Unit`,
+199 cas sur 200 passent. Le sous-cas « 68030 pipe stages » reproduit les deux écarts
+décrits dans la mise à jour du 6 décembre.
+
 ### Mise à jour amont du 2026-12-09 : `6fe85982` → `8668f3d8`
 
-Épingle courante : master amont `8668f3d831be3c7c23f50ccbc20e929adcc9eadd` (fusion de la
+Épingle du 9 décembre : master amont `8668f3d831be3c7c23f50ccbc20e929adcc9eadd` (fusion de la
 PR #62). Quatre commits : les PR #61 (« 68040: a faulted write does not restart the
 instruction ») et #62 (« MMU: a misaligned operand that crosses a page is translated page by
 page »), versions amont des deux patches locaux du 2026-12-09. Dix fichiers de `Moira/`,
@@ -53,7 +64,7 @@ binaire d'avant les patches locaux (`2d238cee^`, épingle `6fe85982`) sur ST, ST
 Falcon divergeaient dès la trame 50 : la copie locale prenait le chemin octet par octet pour
 tout accès franchissant un bloc de 256 octets, même dans une grande page. `run_falcon040.py`
 passe ; `run_linux.py all --check` et `all --net --check` (SSH) passent sur le Falcon030, le
-Falcon à 68040 et le TT030. `tools/run_moira_runner.sh` est épinglé à `8668f3d8`.
+Falcon à 68040 et le TT030. `tools/run_moira_runner.sh` était épinglé à `8668f3d8`.
 La porte CPU, enregistrée avec le binaire d'avant la mise à jour (`e5e1c463`), est en accord
 sur 436 scénarios (70 étalons, 30 parcours, 294 scénarios de collection, 42 sondes Mega STE) ;
 le palier `full` est vert, médias privés compris.

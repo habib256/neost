@@ -463,7 +463,7 @@ Moira::execAddiRg(u16 opcode)
     // NEOST : MC68030 UM § 11.6.2 et 11.6.9. La table ci-dessous compte
     // l'opération ; la lecture de l'immédiat vers Dn ajoute 2 ou 4 horloges.
     if constexpr (C == Core::C68020) {
-        if (is030()) budget.penalty += S == Long ? 4 : 2;
+        if (is68030()) budget.penalty += S == Long ? 4 : 2;
     }
 
     //           00  10  20        00  10  20        00  10  20
@@ -900,7 +900,7 @@ Moira::execAndiRg(u16 opcode)
     // NEOST : MC68030 UM § 11.6.2 et 11.6.9. La table ci-dessous compte
     // l'opération ; la lecture de l'immédiat vers Dn ajoute 2 ou 4 horloges.
     if constexpr (C == Core::C68020) {
-        if (is030()) budget.penalty += S == Long ? 4 : 2;
+        if (is68030()) budget.penalty += S == Long ? 4 : 2;
     }
 
     //           00  10  20        00  10  20        00  10  20
@@ -1629,11 +1629,12 @@ Moira::execBsr(u16 opcode)
 
     changeOfFlow<C>();
 
+    // MC68030UM 11.6.16: the cache-case time includes the return address write.
+    [[maybe_unused]] const int clocks = is68030() ? 6 : 7;
+
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
-    // MC68030 UM § 11.6.16 : 6 horloges, écriture du PC comprise.
-    [[maybe_unused]] const int clocks20 = is030() ? 6 : 7;
-    CYCLES_IP   (18, 18, clocks20,  18, 18, clocks20,  18, 18, clocks20)
+    CYCLES_IP   (18, 18, clocks,   18, 18, clocks,   18, 18, clocks)
 
     FINALIZE
 }
@@ -2120,7 +2121,7 @@ Moira::execCmpiRg(u16 opcode)
     // NEOST : MC68030 UM § 11.6.2 et 11.6.9. La table ci-dessous compte
     // l'opération ; la lecture de l'immédiat vers Dn ajoute 2 ou 4 horloges.
     if constexpr (C == Core::C68020) {
-        if (is030()) budget.penalty += S == Long ? 4 : 2;
+        if (is68030()) budget.penalty += S == Long ? 4 : 2;
     }
 
     //           00  10  20        00  10  20        00  10  20
@@ -2698,10 +2699,8 @@ Moira::execJsr(u16 opcode)
     AVAILABILITY(Core::C68000)
 
     int src = _____________xxx(opcode);
-    // MC68030 UM § 11.6.5 et 11.6.16 : JSR coûte 4 horloges plus
-    // le calcul de la cible. Le format complet conserve son modèle propre.
     constexpr bool indexed = M == Mode::IX || M == Mode::IXPC;
-    [[maybe_unused]] const bool fullIndex = indexed && (queue.irc & 0x0100);
+    const bool fullIndex = indexed && (queue.irc & 0x100);
     u32 ea  = computeEA<C, M, Long, SKIP_LAST_RD>(src);
 
     // Indexed modes take 4 extra cycles, the other modes with an extension word 2 (except absolute long)
@@ -2805,7 +2804,8 @@ Moira::execJsr(u16 opcode)
 
     changeOfFlow<C>();
 
-    if (C == Core::C68020 && is030() && !fullIndex) {
+    if (C == Core::C68020 && is68030() && !fullIndex) {
+        // MC68030UM 11.6.5 and 11.6.16: jump EA time plus four clocks.
         constexpr int eaClocks = indexed ? 6 : (M == Mode::DI || M == Mode::DIPC) ? 4 : 2;
         CYCLES_68020(4 + eaClocks)
     } else {
@@ -2936,7 +2936,7 @@ Moira::execMove0(u16 opcode)
     prefetch<C, POLL>();
 
     // NEOST : MC68030, cas cache du tableau § 11.6.6 (cf. Moira::moveCache030).
-    if (C == Core::C68020 && is030()) {
+    if (C == Core::C68020 && is68030()) {
         CYCLES_68020((moveCache030<M, S>(2, 2)))
     } else {
     //           00  10  20        00  10  20        00  10  20
@@ -2963,7 +2963,7 @@ Moira::readMoveSourceForIndirectDst(int n, u32 *ea, u32 *result)
 {
     // Cas mesuré sur Falcon : un mot. Le transfert long en ST-RAM utilise deux cycles.
     if constexpr (C == Core::C68020 && S == Word && (M == Mode::AI || M == Mode::PI)) {
-        if (is030() && iCache.active && !dataCycle.completed) {
+        if (is68030() && iCache.active && !dataCycle.completed) {
             // MC68030 UM §11.3.4, équation 11-2 : dans le MOVE lui-même, la tête
             // de l'écriture (2) recouvre la queue de la lecture (1 + attentes).
             // Sur un hit du cache de données, cette queue tombe à zéro (§11.4).
@@ -3045,7 +3045,7 @@ Moira::execMove2(u16 opcode)
     }
 
     // NEOST : MC68030, cas cache du tableau § 11.6.6 (cf. Moira::moveCache030).
-    if (C == Core::C68020 && is030()) {
+    if (C == Core::C68020 && is68030()) {
         CYCLES_68020((moveCache030<M, S>(3, 4)))
     } else {
     //           00  10  20        00  10  20        00  10  20
@@ -3131,7 +3131,7 @@ Moira::execMove3(u16 opcode)
     }
 
     // NEOST : MC68030, cas cache du tableau § 11.6.6 (cf. Moira::moveCache030).
-    if (C == Core::C68020 && is030()) {
+    if (C == Core::C68020 && is68030()) {
         CYCLES_68020((moveCache030<M, S>(3, 4)))
     } else {
     //           00  10  20        00  10  20        00  10  20
@@ -3235,7 +3235,7 @@ Moira::execMove4(u16 opcode)
     }
 
     // NEOST : MC68030, cas cache du tableau § 11.6.6 (cf. Moira::moveCache030).
-    if (C == Core::C68020 && is030()) {
+    if (C == Core::C68020 && is68030()) {
         CYCLES_68020((moveCache030<M, S>(4, 4)))
     } else {
     //           00  10  20        00  10  20        00  10  20
@@ -3265,7 +3265,7 @@ Moira::execMove5(u16 opcode)
     execMoveDisp<C, I, M, S, Mode::DI>(opcode);
 
     // NEOST : MC68030, cas cache du tableau § 11.6.6 (cf. Moira::moveCache030).
-    if (C == Core::C68020 && is030()) {
+    if (C == Core::C68020 && is68030()) {
         CYCLES_68020((moveCache030<M, S>(4, 4)))
     } else {
     //           00  10  20        00  10  20        00  10  20
@@ -3295,7 +3295,7 @@ Moira::execMove6(u16 opcode)
     execMoveDisp<C, I, M, S, Mode::IX>(opcode);
 
     // NEOST : MC68030, cas cache du tableau § 11.6.6 (cf. Moira::moveCache030).
-    if (C == Core::C68020 && is030()) {
+    if (C == Core::C68020 && is68030()) {
         CYCLES_68020((moveCache030<M, S>(6, 6)))
     } else {
     //           00  10  20        00  10  20        00  10  20
@@ -3405,7 +3405,7 @@ Moira::execMove7(u16 opcode)
     prefetch<C, POLL>();
 
     // NEOST : MC68030, cas cache du tableau § 11.6.6 (cf. Moira::moveCache030).
-    if (C == Core::C68020 && is030()) {
+    if (C == Core::C68020 && is68030()) {
         CYCLES_68020((moveCache030<M, S>(4, 4)))
     } else {
     //           00  10  20        00  10  20        00  10  20
@@ -3521,7 +3521,7 @@ Moira::execMove8(u16 opcode)
     prefetch<C, POLL>();
 
     // NEOST : MC68030, cas cache du tableau § 11.6.6 (cf. Moira::moveCache030).
-    if (C == Core::C68020 && is030()) {
+    if (C == Core::C68020 && is68030()) {
         CYCLES_68020((moveCache030<M, S>(6, 6)))
     } else {
     //           00  10  20        00  10  20        00  10  20
@@ -3561,7 +3561,7 @@ Moira::execMovea(u16 opcode)
     writeA(dst, SEXT<S>(data));
 
     // NEOST : MC68030, cas cache du tableau § 11.6.6 (cf. Moira::moveCache030).
-    if (C == Core::C68020 && is030()) {
+    if (C == Core::C68020 && is68030()) {
         CYCLES_68020((moveCache030<M, S>(2, 2)))
     } else {
     //           00  10  20        00  10  20        00  10  20
@@ -3936,15 +3936,9 @@ Moira::execMovepDxEa(u16 opcode)
     }
     prefetch<C, POLL>();
 
-    // [B] MC68030 UM § 11.6.7 : déplacement inclus, 10 horloges
-    // pour deux octets espacés, 14 pour quatre, en lecture comme en écriture.
-    if (C == Core::C68020 && is030()) {
-        CYCLES_68020(S == Word ? 10 : 14)
-    } else {
-        //           00  10  20        00  10  20        00  10  20
-        //           .b  .b  .b        .w  .w  .w        .l  .l  .l
-        CYCLES_DI   ( 0,  0,  0,       16, 16, 11,       24, 24, 17)
-    }
+    // MC68030UM 11.6.7 includes the displacement and all peripheral accesses.
+    const bool mc68030 = cpuModel == CPUModel::M68030 || cpuModel == CPUModel::M68EC030;
+    CYCLES_DI(0, 0, 0, 16, 16, mc68030 ? 10 : 11, 24, 24, mc68030 ? 14 : 17)
 
     FINALIZE
 }
@@ -3982,15 +3976,9 @@ Moira::execMovepEaDx(u16 opcode)
     writeD<S>(dst, dx);
     prefetch<C>();
 
-    // [B] MC68030 UM § 11.6.7 : déplacement inclus, 10 horloges
-    // pour deux octets espacés, 14 pour quatre, en lecture comme en écriture.
-    if (C == Core::C68020 && is030()) {
-        CYCLES_68020(S == Word ? 10 : 14)
-    } else {
-        //           00  10  20        00  10  20        00  10  20
-        //           .b  .b  .b        .w  .w  .w        .l  .l  .l
-        CYCLES_DI   ( 0,  0,  0,       16, 16, 12,       24, 24, 18)
-    }
+    // MC68030UM 11.6.7 includes the displacement and all peripheral accesses.
+    const bool mc68030 = cpuModel == CPUModel::M68030 || cpuModel == CPUModel::M68EC030;
+    CYCLES_DI(0, 0, 0, 16, 16, mc68030 ? 10 : 12, 24, 24, mc68030 ? 14 : 18)
 
     FINALIZE
 }
@@ -5444,7 +5432,7 @@ Moira::execRts(u16 opcode)
 
     //           00  10  20        00  10  20        00  10  20
     //           .b  .b  .b        .w  .w  .w        .l  .l  .l
-    CYCLES_IP   ( 0,  0,  0,        0,  0,  0,       16, 16, is030() ? 9 : 10) // MC68030 UM § 11.6.16
+    CYCLES_IP   ( 0,  0,  0,        0,  0,  0,       16, 16, is68030() ? 9 : 10)
 
     FINALIZE
 }

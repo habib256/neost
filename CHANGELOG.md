@@ -73,6 +73,12 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-11 — Moira amont `990e3d57`
+
+Les cinq correctifs 68030 portés par NeoST sont intégrés dans Moira : comparaisons
+(#63), appels et retours (#64), inhibition du cache par TT0/TT1 lorsque la pagination
+est coupée (#65), allocation sur écriture partielle (#66) et cycles de MOVEP (#67).
+
 ## 2026-12-11 — TT030, placement de la pile dans CoreMark
 
 Correction des durées de comparaison, d’appel et de retour du MC68030

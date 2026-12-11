@@ -128,7 +128,19 @@ protected:
     PrefetchQueue queue {};
 
     // Speed trackers (68020 only)
+    bool is68030() const { return cpuModel == CPUModel::M68030 || cpuModel == CPUModel::M68EC030; }
+
     CycleBudget budget {};
+
+    // Difference from the 68020 compare tables (MC68030UM 11.6.1 and 11.6.8).
+    // For indexed modes, the extension word is still in IRC before readOp.
+    template <Mode M> int cmpEaAdjustment030() const {
+        if (cpuModel != CPUModel::M68030 && cpuModel != CPUModel::M68EC030) return 0;
+        if constexpr (M == Mode::IX || M == Mode::IXPC) return (queue.irc & 0x0100) ? 0 : -1;
+        if constexpr (M == Mode::AI || M == Mode::PI || M == Mode::PD ||
+                      M == Mode::DI || M == Mode::DIPC) return -1;
+        return 0;
+    }
     
     // Current value on the IPL (Interrupt Priority Level) pins
     u8 ipl {};
@@ -238,18 +250,6 @@ protected:
     template <Mode M, Size S> static constexpr int moveCache030(int fromReg, int fromEa) {
         return feaCache030<M, S>() + ((M == Mode::DN || M == Mode::AN) ? fromReg : fromEa);
     }
-    // CMP et CMPA : différence entre la table 68020 des gestionnaires et
-    // fea + 2 (CMP) ou fea + 4 (CMPA), MC68030 UM § 11.6.1 et 11.6.8.
-    // Lire l'extension avant readOp, qui avance la file de prélecture.
-    template <Mode M> int cmpEaAdjustment030() const {
-        if (!is030()) return 0;
-        if constexpr (M == Mode::IX || M == Mode::IXPC) return (queue.irc & 0x0100) ? 0 : -1;
-        if constexpr (M == Mode::AI || M == Mode::PI || M == Mode::PD ||
-                      M == Mode::DI || M == Mode::DIPC) return -1;
-        return 0;
-    }
-    bool is030() const { return cpuModel == CPUModel::M68030 || cpuModel == CPUModel::M68EC030; }
-
     // NEOST : forme « fetch immediate effective address » (fiea, MC68030 UM § 11.6.2) de la
     // prochaine lecture d'opérande : 0 = fea (§ 11.6.1), 1 = immédiat .B/.W ou second mot
     // d'instruction (MULS.L, DIVS.L, CMP2…), 2 = immédiat .L. Posé par le gestionnaire juste
