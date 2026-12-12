@@ -123,7 +123,7 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   gardé d’une trame à l’autre. Basse et moyenne résolution cohabitent sur une même ligne : VibeCoding (Defence Force)
   s’affiche comme sur la capture OSSC de son auteur, parasites compris, et les deux moitiés de Double Rez Trouble (DHS)
   sont lisibles. `tools/run_stcpu_lines.py` : 32 formes de lignes, trame entière identique au modèle matériel. États au
-  format v95. Coût : 1,8 ms par trame truquée sur un Mac M1.
+  format v95. Les écritures du Shifter se datent au créneau du bus, tous les quatre cycles. Coût : 1,8 ms par trame truquée sur un Mac M1.
 - **Closure jugée sur un vrai STE.** La capture de la VideoDB de DHS départage NeoST et Hatari : écart de 0,2 pixel pour
   NeoST, 0,8 pour Hatari. La ligne stabilisée en haute résolution n’efface plus ses 11 dernières colonnes.
 - **Vidéos de vrais Atari.** `data/dhs_videodb_atari.tsv` recense 252 captures de la VideoDB de DHS faites sur ST, STE, Mega STE
