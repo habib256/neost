@@ -781,13 +781,25 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 
 ### Scène démo et outils de développement
 
-- **NeoST dans les chaînes d'outils Atari** · P2 ⭘ — faire de NeoST l'émulateur qu'on lance depuis son
-  éditeur ou son `Makefile`, avec vasm, gcc-m68k et rmac/rln. En main : `--symbols` (table `nm`, symboles DRI et
-  GST d'un exécutable TOS), `--break-sym`, `--watch`, `--server`
-  ([protocole](docs/SERVER.md#5-le-mode-serveur----server)), carte de chaleur, rejeu déterministe.
-  Manquent, dans cet ordre : les symboles DWARF (fichier et ligne) ; des commandes de débogage dans `--server` (arrêt sur symbole, pas, registres, mémoire,
-  carte de chaleur) ; un pont MCP au-dessus ; un exemple complet par chaîne d'outils. Clôture : assembler, lancer,
-  s'arrêter sur un symbole et lire une variable en une commande, vérifié au palier `fast`.
+*Annoncé seulement une fois livré : [ce qu'une annonce peut affirmer](docs/outreach.md#ce-quune-annonce-peut-affirmer-aujourdhui).*
+
+- **Commandes de débogage dans `--server`** · P2 ⭘ — le serveur sait lancer, sauver, reprendre et observer
+  ([protocole](docs/SERVER.md#5-le-mode-serveur----server)). Ajouter : arrêt sur adresse ou symbole, pas à pas, registres,
+  lecture et écriture de la mémoire, désassemblage, carte de chaleur. Les briques existent en ligne de commande
+  (`--break-sym`, `--watch`, `--symbols`). Les deux items suivants s'appuient dessus.
+- **Serveur MCP** · P2 ⭘ — n'existe pas. Un pont au-dessus de `--server`, pour qu'un agent de programmation lance un
+  programme, s'arrête sur un symbole, lise la machine et prenne une capture. Aucune socket ouverte par défaut.
+  Clôture : un scénario complet rejoué au palier `fast`.
+- **Symboles DWARF** · P2 ⭘ — `--symbols` lit les tables `nm` et les symboles DRI et GST, pas le DWARF. Lire la
+  correspondance adresse → fichier et ligne d'un ELF de gcc-m68k ou de vasm, puis l'afficher dans le débogueur, les
+  traces et la carte de chaleur. Clôture : s'arrêter sur `fichier.c:ligne`.
+- **Exemples par chaîne d'outils** · P3 ⭘ — vasm, gcc-m68k et rmac/rln : un projet minimal et une commande qui
+  assemble, lance NeoST, s'arrête sur un symbole et lit une variable.
+- **Installer son TOS sans chercher** · P3 ⭘ *(proposé)* — les paquets livrent EmuTOS et aucun TOS d'Atari, sous droits :
+  « TOS intégré » ne sera pas annoncé. Guider plutôt l'utilisateur qui a son image : la déposer sur la fenêtre, la
+  reconnaître par son empreinte, la ranger dans `roms/` et proposer les modèles qui l'acceptent.
+- **Vidéo courte pour les annonces** · P3 ⭘ *(proposé)* — vingt secondes d'une démo STE ou Falcon difficile et du MIDI,
+  produites par une commande reproductible. Vérifier d'abord l'autorisation des auteurs de la démo montrée.
 - **Retours de la scène démo** · P2 ⏸ auteur — l'avis technique qui compte sur ST et Falcon vient des codeurs bas niveau :
   Paulo Simoes (*The Overscan Demos*, HWTST), Troed/Sync (*Closure*), Leonard/Oxygene, Evl/DHS, mikro
   (FreeMiNT, CT60), Thomas Huth et Nicolas Pomarède (Hatari). Préparer de quoi juger sur pièces : écarts avec

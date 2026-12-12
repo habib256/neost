@@ -1,0 +1,110 @@
+# Visibilité et contacts
+
+Plan noté le 2026-12-12 pour faire connaître NeoST sur la scène Atari ST, STE, TT et Falcon.
+C'est l'auteur qui publie et prend contact. Liens ouverts le 2026-12-12 ; Atari-Forum, AtariAge
+et Demozoo refusent les accès automatiques (403), à ouvrir dans un navigateur.
+
+## Ce qu'une annonce peut affirmer aujourd'hui
+
+| À dire | À ne pas dire encore |
+|---|---|
+| Cœur 68000 Moira, exact au cycle ; ST, Mega ST, STE, Mega STE, TT030, Falcon030 | TT et Falcon « exacts au cycle » : leur 68030 ne l'est pas |
+| Décodeurs IPF et STX intégrés, sans `libcapsimage` | |
+| EmuTOS inclus, démarrage sans ROM | « TOS intégré » : aucun TOS d'Atari n'est livré |
+| Ports MIDI, synthé General MIDI intégré, MT-32 avec les ROM de l'utilisateur | |
+| Symboles DRI, GST et `nm`, points d'arrêt par nom, carte de chaleur, `--server` | Serveur MCP et symboles DWARF : ils n'existent pas |
+| Version jouable dans le navigateur | |
+
+## A. Wikis techniques
+
+- **[Emulation General Wiki](https://emulation.gametechwiki.com/index.php/Atari_ST_emulators)**, page *Atari ST
+  emulators* : NeoST n'y figure pas (2026-12-12). L'ajouter à la section *Emulators*, à côté de Hatari et de
+  Steem SSE, avec les points du tableau ci-dessus.
+- **[Atari-Wiki](https://atari-wiki.com)**, section *Emulators* : créer une fiche avec les liens macOS, Windows,
+  Linux et web.
+
+## B. Forums
+
+- **[Atari-Forum](https://www.atari-forum.com)**, *Emulation → Other emulators & tools* : un seul fil officiel,
+  *[Release] NeoST - Cycle-accurate ST/STE emulator, with TT030 and Falcon030*, mis à jour aux versions majeures.
+  On y trouve les développeurs de FreeMiNT, de Hatari et la scène démo.
+- **[AtariAge](https://forums.atariage.com/forum/20-atari-sttt-falcon-computers/)**, *Atari ST/TT/Falcon Computers* :
+  un fil pour les joueurs. EmuTOS inclus, IPF et STX sans greffon, son MIDI sans configuration.
+- **[Atari-Home.de](https://forum.atari-home.de/index.php?board=12.0)**, section *Emulatoren* : un message en
+  anglais. Communauté active sur TT030 et Falcon030, pour la musique et FreeMiNT.
+- **[r/atarist](https://www.reddit.com/r/atarist/)** : vidéo de 20 secondes (démo STE ou Falcon difficile, ou MIDI),
+  avec le lien web jouable.
+
+## C. Blogs, chaînes et bases de données
+
+- **AtariCrypt** ([blog](https://ataricrypt.blogspot.com), [YouTube](https://www.youtube.com/@AtariCrypt)) :
+  proposer un essai par les commentaires du blog ou le Discord ; montrer le rendu CRT et le lancement des
+  jeux et démos STE.
+- **[Atari8.cz](https://atari8.cz)** : agrégateur de nouvelles d'Europe centrale. Le site se présente comme celui de la
+  scène huit bits ; vérifier qu'il reprend bien les sujets ST d'Atari-Forum.
+- **[Indie Retro News](https://www.indieretronews.com)** : proposer l'annonce d'une version majeure, vidéo à l'appui.
+- **[Demozoo](https://demozoo.org)**, Discord, canal Atari : signaler que des démos ST, STE et Falcon se lancent dans
+  le navigateur. Utile pour prévisualiser une production sans installer d'émulateur.
+
+## Règles
+
+1. **Un seul sujet par forum** : répondre dans le fil d'origine plutôt qu'en ouvrir un par version.
+2. **Montrer avant de décrire** : chaque annonce porte une courte vidéo ou le lien web.
+3. **Parler aux créateurs d'outils** : présenter `--server` et le débogage symbolique dans les sections
+   *Coding*. Un développeur recommande ensuite l'émulateur à ses joueurs.
+
+Les retours techniques entrent dans [`TODO.md`](../TODO.md), « Retours de la scène démo ».
+
+## Vidéos NeoST 0.7.6 — premier montage du 12 décembre 2026
+
+Trois MP4 déposés sur le Bureau de l’auteur, sans publication sur YouTube.
+Cette première série sert de référence pour le prochain montage. Les minutages
+ci-dessous sont ceux des vidéos livrées, en secondes.
+
+| Fichier | Déroulé | Message |
+|---|---|---|
+| `The Demo.mp4` · 23 s | 0–3 dégradés de *Closure* (Sync), 3–7 logo Sync, 7–11 textes superposés, 11–16 *The Overscan Demos* (Paulo Simoes), 16–23 retour aux effets de palette | Montrer la précision du 68000. Les deux démos tournent en profil ST. |
+| `The Music.mp4` · 21 s | 0–2 ouverture de `JAMMER.ALL`, 2–6 lecture dans Cubase Lite, 6–10 cinq pistes, 10–14 transport à 114 BPM, 14–21 arrangement complet | Faire entendre le synthétiseur General MIDI intégré sur Mega STE à 16 MHz. |
+| `The Falcon.mp4` · 25 s | 0–2 chargement de FreeMiNT 1.19, 2–7 XaAES puis TeraDesk, 7–11 menu de Doom shareware avec BadMooD, 11–25 exploration du premier niveau | Montrer deux sessions web distinctes. FreeMiNT utilise le Falcon 68040, Doom le profil DFB1 à 50 MHz. |
+
+### Méthode de capture et de montage
+
+1. Servir le répertoire local `wasm/` en HTTP sur `127.0.0.1`. Ouvrir Chrome
+   sans interface avec un profil temporaire. Le pilote Node.js reprend le serveur
+   et le pilotage de Chrome de [`tools/check_web_jspi.mjs`](../tools/check_web_jspi.mjs).
+   Charger `index.html?demo=` avec `closure`, `overscan`, `cubase`, `freemint` ou `doom`.
+2. Attendre que le cœur et le son soient prêts. Piloter le clavier et la souris
+   émulés depuis la page. Pour l’overscan, passer les deux écrans avec Espace.
+   Dans Cubase Lite, ouvrir `A:\SONGS\JAMMER.ALL` par *File → Open*, puis
+   appuyer sur Entrée du pavé numérique. Dans Doom, ouvrir le menu avec Échap,
+   lancer une partie et enregistrer plusieurs déplacements dans *Hangar*.
+3. Enregistrer directement le canevas avec `canvas.captureStream(50)` et la
+   sortie Web Audio de NeoST avec `createMediaStreamDestination()`. Réunir les
+   pistes dans `MediaRecorder` (WebM, VP8 à 5,5 Mbit/s demandés, Opus).
+   Les prises obtenues avoisinaient 30 images/s malgré les 50 demandées.
+4. Repérer les plans sur des planches de vignettes FFmpeg. Couper les attentes,
+   agrandir l’image au plus proche voisin dans une zone de 1280 × 800 et recadrer
+   les détails de Cubase. Composer les titres anglais avec Python et Pillow.
+   FFmpeg ajoute la forme d’onde, la progression et les fondus. Chaque volet
+   garde sa couleur, le crédit du logiciel et l’adresse du [site jouable](https://habib256.github.io/neost/).
+5. Utiliser une piste continue par montage. Le son de *Closure* accompagne
+   aussi l’overscan, celui de Cubase commence dès le sélecteur de fichier et
+   celui de Doom couvre le démarrage silencieux de FreeMiNT. Ajuster le gain
+   par vidéo, limiter les crêtes et contrôler le niveau avec `ebur128`.
+6. Exporter en MP4 16:9, 1920 × 1080 à 30 images/s, H.264 (`libx264`, CRF 16,
+   `yuv420p`, `+faststart`) et AAC stéréo à 224 kbit/s. Vérifier les pistes et
+   les durées avec `ffprobe`, examiner les vignettes puis décoder chaque MP4 du
+   Bureau jusqu’au bout avec `ffmpeg -v error -xerror -i "The Demo.mp4" -f null -`.
+
+### À reprendre pour la deuxième série
+
+- **Reproductibilité.** Les rushes ont été supprimés faute de place. Les scripts
+  provisoires de `/tmp/neoClips/` (`take.mjs`, `edit.py`, `demo.py`, `render`) ne
+  sont pas versionnés. Avant la prochaine prise, conserver le pilote, les actions
+  envoyées à chaque démo, les minutages et les rushes hors du répertoire temporaire.
+- **Fluidité et lisibilité.** Tester une capture PAL à 50 images/s effectives
+  sur les défilements de *Closure*. Comparer sur téléphone le cadre actuel avec
+  une version où l’émulation occupe davantage d’espace et les titres sont plus courts.
+- **Son et transitions.** Faire coïncider la première note avec le lancement de
+  la lecture dans Cubase. Montrer le changement de profil dans le menu web entre
+  FreeMiNT et Doom et faire entrer le son de Doom à ce moment-là.
