@@ -1,35 +1,32 @@
 # Community 533
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
-- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **string** (2 connections)
-- **App** (2 connections)
-- **string** (1 connections)
+- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
+- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
+- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
+- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
+- **Rgb** (1 connections)
+- **bg** (1 connections) — `src/core/HeatMapView.cpp`
+- **bgOnly** (1 connections) — `src/core/HeatMapView.cpp`
+- **flash** (1 connections) — `src/core/HeatMapView.cpp`
+- **kind** (1 connections) — `src/core/HeatMapView.cpp`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtUi.cpp`
+- `src/core/HeatMapView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (67%)
-- INFERRED: 6 (33%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

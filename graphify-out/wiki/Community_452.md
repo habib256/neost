@@ -1,38 +1,38 @@
 # Community 452
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **stx_sector_rewrite_logic.cpp** (16 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **testStxSectorRewrite()** (7 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_rewrite_logic.cpp`
+- **StKeysSymbolic.cpp** (7 connections) — `src/gui/StKeysSymbolic.cpp`
+- **StKeys.cpp** (6 connections) — `src/gui/StKeys.cpp`
+- **scancodeFor()** (5 connections) — `src/gui/StKeys.cpp`
+- **symbolicForCountry()** (4 connections) — `src/gui/StKeysSymbolic.cpp`
+- **hostKeyName()** (3 connections) — `src/gui/StKeys.cpp`
+- **utf8First()** (3 connections) — `src/gui/StKeysSymbolic.cpp`
+- **positionalScancode()** (2 connections) — `src/gui/StKeys.cpp`
+- **setKeyNameHook()** (2 connections) — `src/gui/StKeys.cpp`
+- **symbolicDefault()** (2 connections) — `src/gui/StKeysSymbolic.cpp`
+- **KeyNameHook** (2 connections) — `src/gui/StKeys.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (6 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
 - [Community 18](Community_18.md) (3 shared connections)
-- [Community 72](Community_72.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 - [Community 466](Community_466.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_rewrite_logic.cpp`
+- `src/gui/StKeys.cpp`
+- `src/gui/StKeys.hpp`
+- `src/gui/StKeysSymbolic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 18 (78%)
+- INFERRED: 5 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

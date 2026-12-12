@@ -1,71 +1,59 @@
 # Community 70
 
-> 92 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **main()** (95 connections) — `src/headless/main_headless.cpp`
 - **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
 - **main()** (12 connections) — `tests/midi_ring_logic.cpp`
 - **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
-- **Stats** (7 connections) — `src/net/MidiRing.hpp`
 - **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
 - **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
-- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
-- **.setMidiSinkTimed()** (7 connections) — `src/io/MidiAcia.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
 - **.encode()** (6 connections) — `src/net/MidiRing.hpp`
 - **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
 - **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
-- **falconCpuName()** (6 connections) — `src/core/MachineType.hpp`
-- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
 - **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
-- **Tracer.hpp** (6 connections) — `src/core/Tracer.hpp`
 - **.poll()** (5 connections) — `src/net/MidiRing.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **App::midiRingApply()** (5 connections) — `src/gui/App.cpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **Cpu68k** (4 connections) — `src/core/Tracer.hpp`
 - **.flush()** (4 connections) — `src/net/MidiRing.hpp`
 - **.open()** (4 connections) — `src/net/MidiRing.hpp`
-- *... and 67 more nodes in this community*
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
+- **vector** (1 connections)
+- **deque** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (30 shared connections)
-- [Community 327](Community_327.md) (10 shared connections)
-- [Community 136](Community_136.md) (9 shared connections)
-- [Community 58](Community_58.md) (7 shared connections)
-- [Community 220](Community_220.md) (6 shared connections)
-- [Community 25](Community_25.md) (5 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 174](Community_174.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 154](Community_154.md) (4 shared connections)
-- [Community 185](Community_185.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
+- [Community 76](Community_76.md) (13 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
-- `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/gui/App.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/MidiAcia.hpp`
 - `src/net/MidiRing.cpp`
 - `src/net/MidiRing.hpp`
-- `src/web/main_web.cpp`
 - `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 173 (63%)
-- INFERRED: 100 (37%)
+- EXTRACTED: 66 (71%)
+- INFERRED: 27 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

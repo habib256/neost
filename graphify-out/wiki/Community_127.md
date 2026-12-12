@@ -1,65 +1,47 @@
 # Community 127
 
-> 34 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **.read8()** (63 connections) — `src/io/Fdc.hpp`
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
-- **.dmaWrite8()** (15 connections) — `src/core/Bus.hpp`
-- **.dmaRead8()** (14 connections) — `src/core/Bus.hpp`
-- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
-- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
-- **.megaSteCacheFlushIfEnabled()** (10 connections) — `src/core/Bus.hpp`
-- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
-- **Fdc::onFalconScsiEvent()** (9 connections) — `src/io/Fdc.cpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
-- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
-- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
-- **.mediaCopyBytes()** (6 connections) — `src/io/Fdc.hpp`
-- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
-- **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
-- **.registerWait()** (5 connections) — `src/io/Fdc.hpp`
-- **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
-- **.transitionForceWprt()** (4 connections) — `src/io/Fdc.hpp`
-- **size_t** (4 connections)
-- **.acsiDmaTransfer()** (3 connections) — `src/io/Fdc.hpp`
-- *... and 9 more nodes in this community*
+- **SoftFloatDecimal.hpp** (20 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimalRaw()** (18 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromDecimalRaw()** (13 connections) — `src/io/SoftFloatDecimal.hpp`
+- **Status** (11 connections)
+- **div128by128()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
+- **getDecimalExponent()** (9 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentoint128()** (7 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128by128round()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toPacked()** (6 connections) — `src/io/SoftFloatDecimal.hpp`
+- **clz64()** (6 connections) — `src/io/SoftFloatX80.hpp`
+- **fromDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **fromPacked()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **toDecimal()** (5 connections) — `src/io/SoftFloatDecimal.hpp`
+- **float128toint64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **round128to64()** (4 connections) — `src/io/SoftFloatDecimal.hpp`
+- **shift128RightJamming()** (4 connections) — `src/io/SoftFloatX80.hpp`
+- **mul128To256()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **setRoundingMode()** (3 connections) — `src/io/SoftFloatDecimal.hpp`
+- **mul128By64To192()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
+- **tentointdec()** (2 connections) — `src/io/SoftFloatDecimal.hpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (55 shared connections)
-- [Community 187](Community_187.md) (12 shared connections)
-- [Community 103](Community_103.md) (12 shared connections)
-- [Community 41](Community_41.md) (9 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 548](Community_548.md) (7 shared connections)
-- [Community 71](Community_71.md) (5 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 325](Community_325.md) (4 shared connections)
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 230](Community_230.md) (3 shared connections)
+- [Community 15](Community_15.md) (38 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 143](Community_143.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/io/SoftFloatDecimal.hpp`
+- `src/io/SoftFloatX80.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (32%)
-- INFERRED: 164 (68%)
+- EXTRACTED: 64 (67%)
+- INFERRED: 31 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

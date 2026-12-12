@@ -4,21 +4,24 @@
 
 ## Key Concepts
 
-- **EM_JS()** (2 connections) — `src/web/main_web.cpp`
-- **neost_jspi_start_loop** (1 connections)
+- **.setDmaFixture()** (3 connections) — `src/io/Fdc.hpp`
+- **LE MEGASTE AU BANC FIELD SERVICE — suite Q 12/12, l'objectif de tête du TODO est ATTEINT (2026-08-27)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `CHANGELOG.md`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (50%)
+- INFERRED: 2 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

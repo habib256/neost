@@ -1,41 +1,38 @@
 # Community 394
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
-- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
-- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
-- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_tick()** (4 connections) — `src/web/main_web.cpp`
-- **produceAudioFrame()** (4 connections) — `src/web/main_web.cpp`
-- **neost_web_park_due()** (3 connections) — `src/web/main_web.cpp`
-- **pollHostInput()** (3 connections) — `src/web/main_web.cpp`
-- **mainLoop()** (2 connections) — `src/web/main_web.cpp`
+- **SaveSector** (17 connections) — `src/io/StxImage.hpp`
+- **bitPos** (1 connections) — `src/io/StxImage.hpp`
+- **data** (1 connections) — `src/io/StxImage.hpp`
+- **dataMark** (1 connections) — `src/io/StxImage.hpp`
+- **idCrc** (1 connections) — `src/io/StxImage.hpp`
+- **idHead** (1 connections) — `src/io/StxImage.hpp`
+- **idSector** (1 connections) — `src/io/StxImage.hpp`
+- **idSize** (1 connections) — `src/io/StxImage.hpp`
+- **idTrack** (1 connections) — `src/io/StxImage.hpp`
+- **side** (1 connections) — `src/io/StxImage.hpp`
+- **track** (1 connections) — `src/io/StxImage.hpp`
+- **used** (1 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (21 shared connections)
-- [Community 628](Community_628.md) (2 shared connections)
-- [Community 655](Community_655.md) (1 shared connections)
-- [Community 272](Community_272.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 16 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

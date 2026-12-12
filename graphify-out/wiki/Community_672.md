@@ -1,39 +1,26 @@
 # Community 672
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **Index** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
-- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
-- **Seek** (1 connections) — `src/io/Fdc.hpp`
-- **Step** (1 connections) — `src/io/Fdc.hpp`
+- **Checks** (4 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **count** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **failures** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 560](Community_560.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.hpp`
-- `src/io/Fdc.hpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (81%)
-- INFERRED: 3 (19%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

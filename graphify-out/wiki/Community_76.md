@@ -1,64 +1,70 @@
 # Community 76
 
-> 40 nodes
+> 72 nodes
 
 ## Key Concepts
 
 - **Socket.cpp** (29 connections) — `src/net/Socket.cpp`
+- **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
+- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
 - **TtLan** (18 connections) — `src/headless/TtLan.hpp`
 - **SocketHandle** (18 connections) — `src/net/Socket.hpp`
+- **midi_ring_logic.cpp** (17 connections) — `tests/midi_ring_logic.cpp`
+- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
+- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
+- **Socket.hpp** (14 connections) — `src/net/Socket.hpp`
+- **unistd** (13 connections)
+- **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
+- **acsi_capacity_limit_logic.cpp** (12 connections) — `tests/acsi_capacity_limit_logic.cpp`
+- **acsi_large_bounds_logic.cpp** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
 - **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
 - **tcpListen()** (8 connections) — `src/net/Socket.cpp`
+- **cerrno** (8 connections)
 - **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
 - **socketValid()** (7 connections) — `src/net/Socket.hpp`
 - **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
 - **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
+- **in** (6 connections)
+- **winsock2** (6 connections)
 - **Scc** (5 connections) — `src/headless/TtLan.hpp`
 - **YM2149** (5 connections) — `src/headless/TtLan.hpp`
 - **.send()** (5 connections) — `src/headless/TtLan.hpp`
-- **sockAcceptPending()** (5 connections) — `src/net/Socket.cpp`
-- **sockClose()** (5 connections) — `src/net/Socket.cpp`
-- **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
-- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
-- **setBlocking()** (4 connections) — `src/net/Socket.cpp`
-- **sockShutdown()** (4 connections) — `src/net/Socket.cpp`
-- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
-- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
-- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
-- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
-- **netInitOnce()** (3 connections) — `src/net/Socket.cpp`
-- **sockHasData()** (3 connections) — `src/net/Socket.cpp`
-- **sockRecv()** (3 connections) — `src/net/Socket.cpp`
-- *... and 15 more nodes in this community*
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (23 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 466](Community_466.md) (3 shared connections)
-- [Community 408](Community_408.md) (2 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 154](Community_154.md) (2 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
+- [Community 32](Community_32.md) (27 shared connections)
+- [Community 677](Community_677.md) (20 shared connections)
+- [Community 475](Community_475.md) (18 shared connections)
+- [Community 70](Community_70.md) (13 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
+- [Community 466](Community_466.md) (7 shared connections)
+- [Community 557](Community_557.md) (5 shared connections)
+- [Community 193](Community_193.md) (5 shared connections)
+- [Community 56](Community_56.md) (5 shared connections)
+- [Community 408](Community_408.md) (4 shared connections)
+- [Community 154](Community_154.md) (3 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `src/headless/TtLan.cpp`
 - `src/headless/TtLan.hpp`
+- `src/net/MidiRing.cpp`
 - `src/net/Socket.cpp`
 - `src/net/Socket.hpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/acsi_partitions_logic.cpp`
+- `tests/gemdos_process_logic.cpp`
 - `tests/hayes_modem_logic.cpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 104 (87%)
-- INFERRED: 16 (13%)
+- EXTRACTED: 264 (94%)
+- INFERRED: 17 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

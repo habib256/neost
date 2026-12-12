@@ -1,27 +1,25 @@
 # Community 673
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_exec_mem_alloc** (6 connections) — `src/libretro/libretro.h`
-- **mode** (1 connections) — `src/libretro/libretro.h`
-- **rw** (1 connections) — `src/libretro/libretro.h`
-- **rx** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
-- **version** (1 connections) — `src/libretro/libretro.h`
+- **case_disk_control_state()** (5 connections) — `tools/run_libretro.py`
+- **legacy()** (1 connections) — `tools/run_libretro.py`
+- **tray()** (1 connections) — `tools/run_libretro.py`
+- **Les états rétablissent le disque monté, le tiroir et la sélection en attente.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

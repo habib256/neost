@@ -1,31 +1,35 @@
 # Community 589
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **data** (1 connections) — `src/libretro/libretro.h`
-- **meta** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
+- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **failures** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
 
 ## Relationships
 
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
+- [Community 677](Community_677.md) (3 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 596](Community_596.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

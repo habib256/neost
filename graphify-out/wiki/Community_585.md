@@ -1,32 +1,33 @@
 # Community 585
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatMapWindow.hpp** (6 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
-- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
-- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **.saveWd1772()** (7 connections) — `src/io/StxImage.hpp`
+- **string** (7 connections)
+- **.companionUnchanged()** (6 connections) — `src/io/StxImage.hpp`
+- **.readCompanion()** (6 connections) — `src/io/StxImage.hpp`
+- **.replaceWd1772()** (6 connections) — `src/io/StxImage.hpp`
+- **.loadWd1772()** (5 connections) — `src/io/StxImage.hpp`
+- **.setCompanionAside()** (5 connections) — `src/io/StxImage.hpp`
 
 ## Relationships
 
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 216](Community_216.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
+- [Community 466](Community_466.md) (6 shared connections)
+- [Community 67](Community_67.md) (6 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 538](Community_538.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindow.hpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

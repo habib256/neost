@@ -1,39 +1,40 @@
 # Community 233
 
-> 12 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **MfpModemPort** (10 connections) — `src/net/HayesModem.cpp`
-- **.hostRxPending()** (5 connections) — `src/io/Mfp.hpp`
-- **.setRs232Dcd()** (5 connections) — `src/io/Mfp.hpp`
-- **.serialBaud()** (3 connections) — `src/io/Mfp.hpp`
-- **Mfp** (3 connections)
-- **.MfpModemPort()** (2 connections) — `src/net/HayesModem.cpp`
-- **.toSt()** (2 connections) — `src/net/HayesModem.cpp`
-- **.rxRoom()** (2 connections) — `src/net/HayesModem.cpp`
-- **.baud()** (2 connections) — `src/net/HayesModem.cpp`
-- **.setDcd()** (2 connections) — `src/net/HayesModem.cpp`
-- **size_t** (2 connections)
-- **lines_** (1 connections) — `src/net/HayesModem.cpp`
+- **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **cumulative** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **epoch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **frozen** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **horizon** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **layoutSig** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **maxRef** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **panX** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **panY** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **show** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **sx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **sy** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **trail** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **zoom** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 58](Community_58.md) (3 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
-- [Community 400](Community_400.md) (2 shared connections)
-- [Community 154](Community_154.md) (1 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Mfp.hpp`
-- `src/net/HayesModem.cpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (67%)
-- INFERRED: 9 (33%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

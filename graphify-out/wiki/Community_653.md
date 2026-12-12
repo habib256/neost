@@ -1,32 +1,26 @@
 # Community 653
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (8 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
+- **Data** (1 connections) — `src/core/Cpu68k.hpp`
+- **Fetch** (1 connections) — `src/core/Cpu68k.hpp`
+- **Outside** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 141](Community_141.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (86%)
-- INFERRED: 2 (14%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

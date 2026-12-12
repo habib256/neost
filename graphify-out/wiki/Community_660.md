@@ -1,28 +1,25 @@
 # Community 660
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
-- **encode()** (2 connections) — `src/io/Mc146818.hpp`
-- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
-- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
-- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
+- **.connect()** (5 connections) — `src/io/TtRtc.hpp`
+- **Mfp** (1 connections)
+- **Rtc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
-- [Community 124](Community_124.md) (1 shared connections)
+- [Community 124](Community_124.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/Mc146818.hpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

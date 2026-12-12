@@ -1,10 +1,11 @@
 # Community 509
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
 - **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
+- **.read()** (3 connections) — `tests/psg_reset_logic.cpp`
 - **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
 - **vector** (1 connections)
 - **Bus** (1 connections)
@@ -18,8 +19,9 @@
 ## Relationships
 
 - [Community 230](Community_230.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
 
 ## Source Files
 
@@ -27,8 +29,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,33 @@
 # Community 405
 
-> 14 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **scc_rx_error_mode_logic.cpp** (6 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.resetError()** (3 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **.ErrorModeRig()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **Scc** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
+- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
+- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
+- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
+- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
 
 ## Relationships
 
-- [Community 642](Community_642.md) (4 shared connections)
-- [Community 275](Community_275.md) (3 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_error_mode_logic.cpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (76%)
-- INFERRED: 9 (24%)
+- EXTRACTED: 11 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

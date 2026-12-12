@@ -1,54 +1,47 @@
 # Community 223
 
-> 29 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_keycode_logic.cpp`
-- **Rig** (16 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.advance()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.monitorDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.rxDue()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.warm()** (2 connections) — `tests/ikbd_monitor_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.first()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **initializer_list** (1 connections)
-- **pair** (1 connections)
+- **SampleRing** (15 connections) — `src/audio/SampleRing.hpp`
+- **.render()** (6 connections) — `src/audio/Audio.hpp`
+- **Audio::start()** (4 connections) — `src/audio/Audio.cpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.pull()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.push()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.reset()** (2 connections) — `src/core/Pacing.hpp`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
 - **vector** (1 connections)
-- **initializer_list** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **ikbd** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- *... and 4 more nodes in this community*
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 499](Community_499.md) (4 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_keycode_logic.cpp`
-- `tests/ikbd_monitor_logic.cpp`
+- `src/audio/Audio.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (85%)
-- INFERRED: 6 (15%)
+- EXTRACTED: 21 (72%)
+- INFERRED: 8 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

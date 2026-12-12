@@ -1,63 +1,62 @@
 # Community 20
 
-> 53 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **os** (97 connections)
-- **time** (23 connections)
-- **run_perfbench.py** (22 connections) — `tools/run_perfbench.py`
-- **bench_badmood.py** (19 connections) — `tools/bench_badmood.py`
-- **bench_badmood_dfb1.py** (15 connections) — `tools/bench_badmood_dfb1.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **main()** (13 connections) — `tools/bench_badmood.py`
-- **run_closure_intro_guard.py** (13 connections) — `tools/run_closure_intro_guard.py`
-- **host_info()** (10 connections) — `tools/run_perfbench.py`
-- **capture()** (9 connections) — `tools/make_ref_traces.py`
-- **main()** (9 connections) — `tools/run_closure_intro_guard.py`
-- **measure()** (8 connections) — `tools/bench_badmood_dfb1.py`
-- **run()** (7 connections) — `tools/run_perfbench.py`
-- **platform** (7 connections)
-- **launcher()** (6 connections) — `tools/bench_badmood.py`
-- **prepare_hatari()** (6 connections) — `tools/bench_badmood.py`
-- **main()** (6 connections) — `tools/make_ref_traces.py`
-- **budget()** (6 connections) — `tools/run_perfbench.py`
-- **_cpu_name()** (6 connections) — `tools/run_perfbench.py`
-- **measure_load()** (6 connections) — `tools/run_perfbench.py`
-- **entry_args()** (5 connections) — `tools/make_ref_traces.py`
-- **features()** (5 connections) — `tools/run_closure_intro_guard.py`
-- **main()** (4 connections) — `tools/bench_badmood_dfb1.py`
-- **execute()** (4 connections) — `tools/bench_badmood.py`
-- **hatari_cmd()** (4 connections) — `tools/make_ref_traces.py`
-- *... and 28 more nodes in this community*
+- **main()** (95 connections) — `src/headless/main_headless.cpp`
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
+- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
+- **.close()** (3 connections) — `src/core/Tracer.hpp`
+- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
+- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
+- **.close()** (2 connections) — `src/core/Tracer.hpp`
+- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
+- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
+- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
+- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
+- **usage()** (2 connections) — `src/headless/main_headless.cpp`
+- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
+- **string** (1 connections)
+- **FILE** (1 connections)
+- **count_** (1 connections) — `src/core/Tracer.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (46 shared connections)
-- [Community 165](Community_165.md) (29 shared connections)
-- [Community 8](Community_8.md) (14 shared connections)
-- [Community 39](Community_39.md) (11 shared connections)
-- [Community 48](Community_48.md) (10 shared connections)
-- [Community 565](Community_565.md) (8 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 543](Community_543.md) (8 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 61](Community_61.md) (5 shared connections)
-- [Community 91](Community_91.md) (4 shared connections)
-- [Community 37](Community_37.md) (4 shared connections)
+- [Community 32](Community_32.md) (14 shared connections)
+- [Community 58](Community_58.md) (7 shared connections)
+- [Community 174](Community_174.md) (6 shared connections)
+- [Community 70](Community_70.md) (5 shared connections)
+- [Community 220](Community_220.md) (5 shared connections)
+- [Community 18](Community_18.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 154](Community_154.md) (4 shared connections)
+- [Community 185](Community_185.md) (4 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/bench_badmood.py`
-- `tools/bench_badmood_dfb1.py`
-- `tools/make_ref_traces.py`
-- `tools/run_closure_intro_guard.py`
-- `tools/run_perfbench.py`
+- `src/core/Machine.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/headless/main_headless.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 284 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 82 (56%)
+- INFERRED: 64 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

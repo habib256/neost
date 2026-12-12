@@ -1,6 +1,6 @@
 # Community 169
 
-> 46 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -22,33 +22,33 @@
 - **Shifter::renderFrame()** (7 connections) — `src/core/Shifter.cpp`
 - **2. Le profil de départ (boot TOS 1.62, 300 trames)** (7 connections) — `docs/PERFORMANCE.md`
 - **.finishFrame()** (6 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
 - **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
 - **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
 - **.endVideoLine()** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
 - **Shifter::commitScanline()** (5 connections) — `src/core/VideoCounter.cpp`
 - **.supportsPalTop()** (5 connections) — `src/core/Shifter.hpp`
-- *... and 21 more nodes in this community*
+- **.beginFrame()** (4 connections) — `src/core/Shifter.hpp`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (38 shared connections)
+- [Community 5](Community_5.md) (35 shared connections)
 - [Community 466](Community_466.md) (18 shared connections)
-- [Community 215](Community_215.md) (17 shared connections)
+- [Community 215](Community_215.md) (13 shared connections)
 - [Community 120](Community_120.md) (5 shared connections)
 - [Community 292](Community_292.md) (5 shared connections)
-- [Community 114](Community_114.md) (4 shared connections)
+- [Community 189](Community_189.md) (4 shared connections)
 - [Community 41](Community_41.md) (3 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 583](Community_583.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
+- [Community 583](Community_583.md) (3 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
 - [Community 396](Community_396.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
+- `docs/LIBRETRO.md`
 - `docs/PERFORMANCE.md`
 - `src/core/Machine.cpp`
 - `src/core/Shifter.cpp`
@@ -58,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 147 (74%)
-- INFERRED: 51 (26%)
+- EXTRACTED: 140 (74%)
+- INFERRED: 49 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

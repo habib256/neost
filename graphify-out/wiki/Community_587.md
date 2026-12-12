@@ -1,31 +1,28 @@
 # Community 587
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **cd** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **mountedPath** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **noFloppy** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **path** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **readOnly** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **unpacked** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
+- **accepted** (1 connections) — `src/net/MidiRing.hpp`
+- **duplicate** (1 connections) — `src/net/MidiRing.hpp`
+- **foreign** (1 connections) — `src/net/MidiRing.hpp`
+- **lost** (1 connections) — `src/net/MidiRing.hpp`
+- **malformed** (1 connections) — `src/net/MidiRing.hpp`
+- **overflow** (1 connections) — `src/net/MidiRing.hpp`
 
 ## Relationships
 
-- [Community 47](Community_47.md) (8 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

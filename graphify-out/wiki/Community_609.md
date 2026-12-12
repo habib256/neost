@@ -1,28 +1,28 @@
 # Community 609
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
-- **delay()** (3 connections) — `tools/make_rtl_screen.py`
-- **w()** (3 connections) — `tools/make_rtl_screen.py`
-- **trick()** (2 connections) — `tools/make_rtl_screen.py`
+- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
+- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_rtl_screen.py`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (88%)
-- INFERRED: 1 (12%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

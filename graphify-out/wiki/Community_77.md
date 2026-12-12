@@ -1,17 +1,13 @@
 # Community 77
 
-> 128 nodes
+> 105 nodes
 
 ## Key Concepts
 
 - **Dsp56001.cpp** (104 connections) — `src/io/Dsp56001.cpp`
 - **.dsp_set_interrupt()** (21 connections) — `src/io/Dsp56001Core.hpp`
-- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
-- **DspSsiLink** (8 connections) — `src/io/Dsp56001.hpp`
 - **Dsp56001::Core::dsp_reset()** (8 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::hardwareReset()** (8 connections) — `src/io/Dsp56001.cpp`
-- **Dsp56001::Core::ssiIntRun()** (8 connections) — `src/io/Dsp56001.cpp`
 - **.ssiPinsActive()** (8 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_hostport_update_hreq()** (7 connections) — `src/io/Dsp56001Core.hpp`
 - **.ssiIrq()** (7 connections) — `src/io/Dsp56001Core.hpp`
@@ -27,24 +23,28 @@
 - **Dsp56001::Core::dsp_core_ssi_Receive_SCK()** (5 connections) — `src/io/Dsp56001.cpp`
 - **Dsp56001::Core::dsp_stop()** (5 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::ssiPccChanged()** (5 connections) — `src/io/Dsp56001.cpp`
+- **.dsp56k_execute_instruction()** (4 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_core_hostport_update_trdy()** (4 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_write_host()** (4 connections) — `src/io/Dsp56001Core.hpp`
 - **.omrChanged()** (4 connections) — `src/io/Dsp56001Core.hpp`
-- *... and 103 more nodes in this community*
+- **.ssiIntSchedule()** (4 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiResetFlags()** (4 connections) — `src/io/Dsp56001Core.hpp`
+- *... and 80 more nodes in this community*
 
 ## Relationships
 
-- [Community 31](Community_31.md) (102 shared connections)
-- [Community 621](Community_621.md) (9 shared connections)
+- [Community 31](Community_31.md) (80 shared connections)
+- [Community 179](Community_179.md) (9 shared connections)
 - [Community 163](Community_163.md) (9 shared connections)
 - [Community 33](Community_33.md) (8 shared connections)
-- [Community 119](Community_119.md) (7 shared connections)
-- [Community 466](Community_466.md) (6 shared connections)
-- [Community 386](Community_386.md) (5 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 179](Community_179.md) (4 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 729](Community_729.md) (1 shared connections)
+- [Community 466](Community_466.md) (7 shared connections)
+- [Community 119](Community_119.md) (6 shared connections)
+- [Community 234](Community_234.md) (5 shared connections)
+- [Community 128](Community_128.md) (4 shared connections)
+- [Community 621](Community_621.md) (4 shared connections)
+- [Community 386](Community_386.md) (4 shared connections)
+- [Community 677](Community_677.md) (3 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,11 +52,10 @@
 - `src/io/Dsp56001.hpp`
 - `src/io/Dsp56001Core.hpp`
 - `src/io/Dsp56001Ops.cpp`
-- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 336 (98%)
+- EXTRACTED: 286 (98%)
 - INFERRED: 7 (2%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,60 +1,63 @@
 # Community 102
 
-> 36 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **HeatMap** (2 connections)
-- **Kind** (2 connections)
-- **Machine** (2 connections)
-- *... and 11 more nodes in this community*
+- **Machine::wireCrossbar()** (22 connections) — `src/core/Machine.cpp`
+- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
+- **.runTo()** (13 connections) — `src/core/Crossbar.hpp`
+- **Machine::syncDsp()** (8 connections) — `src/core/Machine.cpp`
+- **.dspCycleAt()** (6 connections) — `src/core/Machine.hpp`
+- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **Rattrapage du DSP : ce qui coûtait, ce qui a été allégé (2026-12-10)** (5 connections) — `docs/PERFORMANCE.md`
+- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
+- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
+- **.setSndintLevel()** (3 connections) — `src/io/Mfp.hpp`
+- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
+- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
+- **YM2149** (1 connections)
+- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (10 shared connections)
-- [Community 230](Community_230.md) (9 shared connections)
-- [Community 141](Community_141.md) (7 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 133](Community_133.md) (9 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 128](Community_128.md) (4 shared connections)
+- [Community 28](Community_28.md) (4 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 389](Community_389.md) (2 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `tests/heatmap_logic.cpp`
+- `CHANGELOG.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (65%)
-- INFERRED: 37 (35%)
+- EXTRACTED: 42 (49%)
+- INFERRED: 43 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,24 +1,40 @@
 # Community 397
 
-> 3 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **ma_device** (1 connections)
-- **ma_uint32** (1 connections)
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **verilated** (4 connections)
+- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
+- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
+- **main()** (3 connections) — `tools/stcpu_bench.cpp`
+- **main()** (2 connections) — `tools/stblitter_bench.cpp`
+- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
+- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
+- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
+- **vstblitter_bench_top** (1 connections)
+- **vstcpu_bench_top** (1 connections)
 
 ## Relationships
 
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 466](Community_466.md) (3 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
+- [Community 190](Community_190.md) (1 shared connections)
+- [Community 132](Community_132.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

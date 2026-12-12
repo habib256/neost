@@ -1,29 +1,26 @@
 # Community 634
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
-- **missingDetail** (1 connections) — `src/core/HeatMapView.hpp`
-- **pagesSkipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **pageVisits** (1 connections) — `src/core/HeatMapView.hpp`
-- **rowsComposed** (1 connections) — `src/core/HeatMapView.hpp`
-- **stampCells** (1 connections) — `src/core/HeatMapView.hpp`
-- **valueCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **Dest** (6 connections) — `src/core/Crossbar.hpp`
+- **Dac** (1 connections) — `src/core/Crossbar.hpp`
+- **DmaRecord** (1 connections) — `src/core/Crossbar.hpp`
+- **DspRecv** (1 connections) — `src/core/Crossbar.hpp`
+- **ExtOut** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
+- [Community 133](Community_133.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

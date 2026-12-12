@@ -1,42 +1,48 @@
 # Community 186
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **deEnd** (1 connections) — `src/core/Videl.hpp`
-- **deStart** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **flags** (1 connections) — `src/core/Videl.hpp`
-- **hEnd** (1 connections) — `src/core/Videl.hpp`
-- **hStart** (1 connections) — `src/core/Videl.hpp`
-- **pixDen** (1 connections) — `src/core/Videl.hpp`
-- **pixels** (1 connections) — `src/core/Videl.hpp`
-- **pixNum** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **visEnd** (1 connections) — `src/core/Videl.hpp`
-- **visStart** (1 connections) — `src/core/Videl.hpp`
+- **.draw()** (13 connections) — `src/android/AndroidMenu.hpp`
+- **Dev** (10 connections) — `src/libretro/InputMap.hpp`
+- **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **main()** (3 connections) — `tests/android_menu_preview.cpp`
+- **.refreshDrives()** (2 connections) — `src/android/AndroidMenu.hpp`
+- **dragScroll()** (2 connections) — `src/android/AndroidMenu.cpp`
+- **string** (1 connections)
+- **ImVec2** (1 connections)
+- **ImVec4** (1 connections)
+- **Jagpad** (1 connections) — `src/libretro/InputMap.hpp`
+- **Joystick** (1 connections) — `src/libretro/InputMap.hpp`
+- **Keyboard** (1 connections) — `src/libretro/InputMap.hpp`
+- **Mouse** (1 connections) — `src/libretro/InputMap.hpp`
+- **NetMouse** (1 connections) — `src/libretro/InputMap.hpp`
+- **None** (1 connections) — `src/libretro/InputMap.hpp`
+- **Paddles** (1 connections) — `src/libretro/InputMap.hpp`
+- **Parallel** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 183](Community_183.md) (8 shared connections)
-- [Community 270](Community_270.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Community 58](Community_58.md) (4 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 537](Community_537.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `src/android/AndroidMenu.cpp`
+- `src/android/AndroidMenu.hpp`
+- `src/libretro/InputMap.hpp`
+- `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 25 (78%)
+- INFERRED: 7 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 88
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -8,7 +8,6 @@
 - **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
 - **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **16. Extensions NeoST sans équivalent Hatari** (3 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Annexe — où sont passées les anciennes sections** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Bilan par sous-système** (1 connections) — `docs/HATARI_DIVERGENCES.md`
@@ -27,18 +26,18 @@
 
 ## Relationships
 
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
 - [Community 15](Community_15.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
 - [Community 25](Community_25.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 - [Community 142](Community_142.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 571](Community_571.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
+- [Community 487](Community_487.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 34 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 34 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,25 @@
 # Community 678
 
-> 6 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **PrecSave** (5 connections) — `src/io/SoftFloatFpsp.hpp`
+- **mode** (1 connections) — `src/io/SoftFloatFpsp.hpp`
+- **prec** (1 connections) — `src/io/SoftFloatFpsp.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 143](Community_143.md) (3 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/cpu_glue_logic.cpp`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (76%)
-- INFERRED: 4 (24%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

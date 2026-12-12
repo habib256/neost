@@ -4,22 +4,22 @@
 
 ## Key Concepts
 
-- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
-- **NemBench 2.1, le plus riche** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
+- **early_frame()** (1 connections) — `tools/run_libretro.py`
+- **left_down()** (1 connections) — `tools/run_libretro.py`
+- **La souris relative reste disponible avant GEM et reprend le bouton au…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 181](Community_181.md) (1 shared connections)
+- [Community 646](Community_646.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/rapport.md`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

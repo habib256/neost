@@ -41,7 +41,8 @@
 - [Community 719](Community_719.md) (2 shared connections)
 - [Community 79](Community_79.md) (2 shared connections)
 - [Community 543](Community_543.md) (2 shared connections)
-- [Community 165](Community_165.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 - [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files

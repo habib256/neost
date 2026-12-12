@@ -1,10 +1,11 @@
 # Community 376
 
-> 41 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **Archive.cpp** (31 connections) — `src/util/Archive.cpp`
+- **unpackFloppies()** (17 connections) — `src/util/ArchiveDisks.cpp`
 - **Reader::SevenZip** (16 connections) — `src/util/Archive.cpp`
 - **.open()** (13 connections) — `src/util/Archive.hpp`
 - **.extract()** (11 connections) — `src/util/Archive.hpp`
@@ -28,23 +29,22 @@
 - **isZip()** (3 connections) — `src/util/Archive.cpp`
 - **size_t** (3 connections)
 - **CLookToRead2** (3 connections) — `extern/lzma/7zTypes.h`
-- **size** (2 connections) — `src/util/Archive.cpp`
-- *... and 16 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 462](Community_462.md) (5 shared connections)
+- [Community 462](Community_462.md) (8 shared connections)
+- [Community 166](Community_166.md) (5 shared connections)
 - [Community 164](Community_164.md) (5 shared connections)
-- [Community 166](Community_166.md) (4 shared connections)
 - [Community 32](Community_32.md) (4 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
 - [Community 466](Community_466.md) (3 shared connections)
 - [Community 285](Community_285.md) (2 shared connections)
 - [Community 122](Community_122.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
 - [Community 349](Community_349.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 - [Community 145](Community_145.md) (1 shared connections)
-- [Community 409](Community_409.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,11 +53,12 @@
 - `extern/lzma/7zTypes.h`
 - `src/util/Archive.cpp`
 - `src/util/Archive.hpp`
+- `src/util/ArchiveDisks.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (87%)
-- INFERRED: 16 (13%)
+- EXTRACTED: 113 (85%)
+- INFERRED: 20 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

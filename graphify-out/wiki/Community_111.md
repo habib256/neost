@@ -40,9 +40,9 @@
 - [Community 118](Community_118.md) (2 shared connections)
 - [Community 583](Community_583.md) (2 shared connections)
 - [Community 272](Community_272.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 371](Community_371.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 - [Community 172](Community_172.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
 

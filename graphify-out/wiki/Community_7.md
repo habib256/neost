@@ -1,6 +1,6 @@
 # Community 7
 
-> 269 nodes
+> 256 nodes
 
 ## Key Concepts
 
@@ -12,9 +12,9 @@
 - **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
 - **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
 - **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
 - **.keyEvent()** (10 connections) — `src/io/Ikbd.hpp`
 - **.trace()** (10 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
 - **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
 - **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
 - **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
@@ -29,22 +29,22 @@
 - **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
 - **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
-- *... and 244 more nodes in this community*
+- *... and 231 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (38 shared connections)
-- [Community 467](Community_467.md) (26 shared connections)
+- [Community 6](Community_6.md) (36 shared connections)
+- [Community 467](Community_467.md) (27 shared connections)
 - [Community 334](Community_334.md) (9 shared connections)
 - [Community 25](Community_25.md) (8 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
 - [Community 466](Community_466.md) (5 shared connections)
-- [Community 136](Community_136.md) (4 shared connections)
 - [Community 438](Community_438.md) (4 shared connections)
-- [Community 499](Community_499.md) (4 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
+- [Community 677](Community_677.md) (3 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 136](Community_136.md) (2 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 463 (77%)
-- INFERRED: 140 (23%)
+- EXTRACTED: 452 (76%)
+- INFERRED: 140 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

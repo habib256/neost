@@ -1,54 +1,54 @@
 # Community 34
 
-> 34 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
-- **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
-- **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
-- **.ensureEntry()** (10 connections) — `src/io/GemdosHd.hpp`
-- **.chainEntry()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.currentBasepage()** (8 connections) — `src/io/GemdosHd.hpp`
-- **.procEntry()** (7 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::reapDead()** (7 connections) — `src/io/GemdosHd.cpp`
-- **ForcedHandle** (6 connections) — `src/io/GemdosHd.hpp`
-- **.effectiveState()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.freezeChildren()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.readByte()** (6 connections) — `src/io/GemdosHd.hpp`
-- **.setCurrentPath()** (6 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentDrive()** (6 connections) — `src/io/GemdosHd.cpp`
-- **.backingHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.currentPath()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.getString()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.openByOther()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.setForcedHandle()** (5 connections) — `src/io/GemdosHd.hpp`
-- **.readWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
-- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
-- *... and 9 more nodes in this community*
+- **stx_raw_track_wrap_logic.cpp** (26 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **Scenario** (11 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **testStxRawTrackWrap()** (8 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **writeImage()** (8 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **vector** (7 connections)
+- **Checks** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **checkDump()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **rotatedDump()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **updateExpected()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **position()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **dumpTrack()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **put16()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **put32()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **writeSector()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **checksum()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **main()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **path** (1 connections)
+- **count** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **failures** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **ambiguousDam** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **badCrc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **name** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **nonzeroSync** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **rotation** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 487](Community_487.md) (29 shared connections)
-- [Community 17](Community_17.md) (27 shared connections)
-- [Community 230](Community_230.md) (6 shared connections)
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 160](Community_160.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 187](Community_187.md) (3 shared connections)
+- [Community 677](Community_677.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosHd.cpp`
-- `src/io/GemdosHd.hpp`
+- `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (65%)
-- INFERRED: 43 (35%)
+- EXTRACTED: 67 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

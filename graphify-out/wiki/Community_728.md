@@ -1,25 +1,36 @@
 # Community 728
 
-> 4 nodes
+> 10 nodes
 
 ## Key Concepts
 
+- **.geometryFor()** (8 connections) — `src/core/Shifter.hpp`
 - **Mode** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
+- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
+- **Geometry** (2 connections)
+- **Geometry** (2 connections)
+- **Geometry** (1 connections)
 - **High** (1 connections) — `src/core/Shifter.hpp`
 - **Low** (1 connections) — `src/core/Shifter.hpp`
 - **Medium** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (2 shared connections)
+- [Community 5](Community_5.md) (6 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
+- [Community 155](Community_155.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

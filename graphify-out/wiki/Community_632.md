@@ -33,9 +33,9 @@
 
 ## Relationships
 
+- [Community 18](Community_18.md) (2 shared connections)
 - [Community 499](Community_499.md) (2 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)

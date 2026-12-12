@@ -1,61 +1,71 @@
 # Community 189
 
-> 46 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_unserialize()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **machineIsSte()** (27 connections) — `src/core/MachineType.hpp`
 - **.wakestate()** (15 connections) — `src/core/Shifter.hpp`
-- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
 - **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreDiskControl()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **array** (7 connections)
-- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **Hypothèses ST dans le code — ce que le TT et le Falcon remettent en cause** (10 connections) — `docs/HYPOTHESES_ST.md`
+- **timing()** (8 connections) — `src/core/VideoGlue.hpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.falconAudio()** (7 connections) — `src/core/Machine.hpp`
+- **testTtAudioLevel()** (7 connections) — `tests/tt_audio_level_logic.cpp`
 - **machineHasWakeState()** (6 connections) — `src/core/MachineType.hpp`
-- **get32le()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readHostBlock()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **restoreAudioFilter()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 21 more nodes in this community*
+- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
+- **.setCycleClock()** (5 connections) — `src/core/DmaSound.hpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **VideoGlue::updateGlueRes()** (4 connections) — `src/core/VideoGlue.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (4 connections) — `CHANGELOG.md`
+- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **5. Vidéo, par classe** (4 connections) — `docs/HYPOTHESES_ST.md`
+- **VideoGlue::updateGlueState()** (3 connections) — `src/core/VideoGlue.cpp`
+- **.claimsDmaSnd()** (2 connections) — `src/core/Bus.hpp`
+- **.claimsStePads()** (2 connections) — `src/core/Bus.hpp`
+- **filterAudio()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **function** (2 connections)
+- **border336At** (2 connections) — `src/core/Shifter.hpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 47](Community_47.md) (35 shared connections)
-- [Community 158](Community_158.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 239](Community_239.md) (4 shared connections)
+- [Community 10](Community_10.md) (8 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
+- [Community 85](Community_85.md) (6 shared connections)
+- [Community 158](Community_158.md) (5 shared connections)
 - [Community 583](Community_583.md) (4 shared connections)
-- [Community 5](Community_5.md) (3 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 410](Community_410.md) (2 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
-- [Community 241](Community_241.md) (2 shared connections)
-- [Community 114](Community_114.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
+- [Community 169](Community_169.md) (4 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
+- [Community 272](Community_272.md) (3 shared connections)
+- [Community 215](Community_215.md) (3 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/HYPOTHESES_ST.md`
+- `src/android/main_android.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
 - `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/core/VideoGlue.hpp`
 - `src/libretro/neost_libretro.cpp`
+- `tests/tt_audio_level_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 111 (82%)
-- INFERRED: 24 (18%)
+- EXTRACTED: 51 (36%)
+- INFERRED: 91 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

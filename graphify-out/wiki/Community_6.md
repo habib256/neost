@@ -1,6 +1,6 @@
 # Community 6
 
-> 294 nodes
+> 290 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **Mfp.cpp** (73 connections) — `src/io/Mfp.cpp`
 - **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
 - **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
-- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
 - **.firingDue()** (23 connections) — `src/core/Scheduler.hpp`
 - **.gpipSetLine()** (21 connections) — `src/io/Mfp.hpp`
 - **Refermés** (20 connections) — `docs/HATARI_DIVERGENCES.md`
@@ -17,7 +16,6 @@
 - **.raiseAt()** (19 connections) — `src/io/Mfp.hpp`
 - **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
 - **Écarts voulus — ne pas réaligner** (18 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Modèle d'horloge (`Machine::runFrame`)** (17 connections) — `DEV.md`
 - **.writeTimerCtrl()** (16 connections) — `src/io/Mfp.hpp`
 - **.scheduleTimerAt()** (15 connections) — `src/io/Mfp.hpp`
 - **.storeStoppedCounter()** (15 connections) — `src/io/Mfp.hpp`
@@ -29,31 +27,33 @@
 - **.readTimerData()** (13 connections) — `src/io/Mfp.hpp`
 - **.timerA_setLineInput()** (13 connections) — `src/io/Mfp.hpp`
 - **.updateIrq()** (13 connections) — `src/io/Mfp.hpp`
-- *... and 269 more nodes in this community*
+- **.advanceSerialTx()** (12 connections) — `src/io/Mfp.hpp`
+- **Interruptions (MFP 68901)** (12 connections) — `docs/IMPLEMENTED.md`
+- *... and 265 more nodes in this community*
 
 ## Relationships
 
-- [Community 499](Community_499.md) (82 shared connections)
+- [Community 499](Community_499.md) (93 shared connections)
 - [Community 467](Community_467.md) (58 shared connections)
-- [Community 10](Community_10.md) (42 shared connections)
-- [Community 7](Community_7.md) (38 shared connections)
-- [Community 13](Community_13.md) (36 shared connections)
-- [Community 71](Community_71.md) (20 shared connections)
-- [Community 25](Community_25.md) (20 shared connections)
-- [Community 114](Community_114.md) (13 shared connections)
-- [Community 28](Community_28.md) (12 shared connections)
-- [Community 12](Community_12.md) (12 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 191](Community_191.md) (12 shared connections)
+- [Community 7](Community_7.md) (36 shared connections)
+- [Community 10](Community_10.md) (33 shared connections)
+- [Community 13](Community_13.md) (32 shared connections)
+- [Community 71](Community_71.md) (17 shared connections)
+- [Community 321](Community_321.md) (16 shared connections)
+- [Community 25](Community_25.md) (16 shared connections)
+- [Community 24](Community_24.md) (14 shared connections)
+- [Community 94](Community_94.md) (11 shared connections)
+- [Community 12](Community_12.md) (11 shared connections)
+- [Community 142](Community_142.md) (10 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `DEV.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
 - `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
 - `docs/MOIRA_WINUAE_CONVERGENCE.md`
-- `src/core/Blitter.cpp`
 - `src/core/Bus.cpp`
 - `src/core/Cpu68k.hpp`
 - `src/core/DmaSound.cpp`
@@ -61,8 +61,8 @@
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
-- `src/core/Shifter.hpp`
 - `src/io/FalconIde.cpp`
+- `src/io/Fdc.cpp`
 - `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
 - `src/io/Mfp.cpp`
@@ -71,8 +71,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 559 (48%)
-- INFERRED: 610 (52%)
+- EXTRACTED: 529 (48%)
+- INFERRED: 563 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

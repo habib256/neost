@@ -1,13 +1,12 @@
 # Community 60
 
-> 113 nodes
+> 110 nodes
 
 ## Key Concepts
 
 - **HeatWindow** (126 connections) — `src/gui/HeatMapWindowState.hpp`
-- **HarnessStep** (4 connections) — `src/gui/HeatMapWindowState.hpp`
+- **Layout** (2 connections)
 - **deque** (1 connections)
-- **function** (1 connections)
 - **pair** (1 connections)
 - **size_t** (1 connections)
 - **unique_ptr** (1 connections)
@@ -29,21 +28,23 @@
 - **dockWatch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **dragArmed** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **dragButton** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- *... and 88 more nodes in this community*
+- **dragging** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- *... and 85 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (4 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
 - [Community 388](Community_388.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
 - [Community 306](Community_306.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 539](Community_539.md) (1 shared connections)
+- [Community 242](Community_242.md) (2 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 - [Community 683](Community_683.md) (1 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
+- [Community 635](Community_635.md) (1 shared connections)
+- [Community 574](Community_574.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 658](Community_658.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 129 (100%)
+- EXTRACTED: 127 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

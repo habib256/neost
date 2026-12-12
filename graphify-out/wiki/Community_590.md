@@ -1,35 +1,34 @@
 # Community 590
 
-> 8 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **ImageKey.hpp** (13 connections) — `src/util/ImageKey.hpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **path** (2 connections)
-- **string** (2 connections)
-- **size_t** (1 connections)
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- **vector** (2 connections)
+- **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 462](Community_462.md) (5 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 28](Community_28.md) (2 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ImageKey.hpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (67%)
-- INFERRED: 11 (33%)
+- EXTRACTED: 14 (70%)
+- INFERRED: 6 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

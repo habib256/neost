@@ -1,6 +1,6 @@
 # Community 33
 
-> 162 nodes
+> 220 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,10 @@
 - **.dsp_mul56()** (129 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_add56()** (89 connections) — `src/io/Dsp56001Core.hpp`
 - **.dsp_rnd56()** (67 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_sub56()** (48 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_abs56()** (13 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asl56()** (10 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_asr56()** (8 connections) — `src/io/Dsp56001Core.hpp`
 - **Dsp56001::Core::dsp_macr_m_x0_x0_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_macr_m_x0_x0_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_macr_m_x0_y1_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
@@ -25,19 +29,14 @@
 - **Dsp56001::Core::dsp_macr_m_y1_x1_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_macr_m_y1_y0_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
 - **Dsp56001::Core::dsp_macr_m_y1_y0_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_macr_p_x0_x0_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_macr_p_x0_x0_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_macr_p_x0_y1_a()** (6 connections) — `src/io/Dsp56001Ops.cpp`
-- **Dsp56001::Core::dsp_macr_p_x0_y1_b()** (6 connections) — `src/io/Dsp56001Ops.cpp`
-- *... and 137 more nodes in this community*
+- *... and 195 more nodes in this community*
 
 ## Relationships
 
-- [Community 31](Community_31.md) (214 shared connections)
-- [Community 157](Community_157.md) (110 shared connections)
+- [Community 31](Community_31.md) (272 shared connections)
 - [Community 119](Community_119.md) (77 shared connections)
 - [Community 77](Community_77.md) (8 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 1003 (100%)
+- EXTRACTED: 1132 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,30 +1,35 @@
 # Community 618
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Syntax** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GNU** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **GNU_MIT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MOIRA** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MOIRA_MIT** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MUSASHI** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **UAE** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
+- **Questions du 68000** (3 connections) — `TODO.md`
+- **Dette de l'adaptateur CPU** (2 connections) — `TODO.md`
+- **runtime_error** (1 connections)
 
 ## Relationships
 
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 - [Community 16](Community_16.md) (1 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraTypes.h`
+- `TODO.md`
+- `extern/moira/Moira/MoiraSerialization.h`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (50%)
+- INFERRED: 6 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,66 +1,53 @@
 # Community 8
 
-> 98 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **shutil** (102 connections)
-- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
-- **check_compare_titles.py** (30 connections) — `tools/check_compare_titles.py`
-- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
-- **libretro_sync_campaign.py** (22 connections) — `tools/libretro_sync_campaign.py`
-- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
-- **compare()** (13 connections) — `tools/compare_sound.py`
-- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
-- **main()** (12 connections) — `tools/check_compare_titles.py`
-- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
-- **build_parser()** (11 connections) — `tools/title_cmd.py`
-- **one()** (11 connections) — `tools/compare_titles.py`
-- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
-- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **main()** (9 connections) — `tools/compare_titles.py`
-- **main()** (9 connections) — `tools/libretro_sync_campaign.py`
-- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
-- **finish_args()** (8 connections) — `tools/title_cmd.py`
-- **best_match()** (8 connections) — `tools/compare_titles.py`
-- **neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **role_main()** (8 connections) — `tools/libretro_sync_campaign.py`
-- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
-- **main()** (8 connections) — `tools/trace_tos206_boot.py`
-- **Path** (8 connections)
-- *... and 73 more nodes in this community*
+- **** (60 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80** (39 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_status** (37 connections) — `src/io/SoftFloatFpsp.hpp`
+- **packFloatx80()** (27 connections) — `src/io/SoftFloatFpsp.hpp`
+- **propagateFloatx80NaNOneArg()** (25 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Exp()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Frac()** (24 connections) — `src/io/SoftFloatFpsp.hpp`
+- **extractFloatx80Sign()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float_raise()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etox()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_logn()** (23 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float64_to_floatx80()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_lognp1()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_sinh()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **resetPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **setPrec()** (22 connections) — `src/io/SoftFloatFpsp.hpp`
+- **float32_to_floatx80()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_add()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_etoxm1()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_mul()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_tan()** (21 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_acos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_asin()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_atan()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- **floatx80_cos()** (20 connections) — `src/io/SoftFloatFpsp.hpp`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (58 shared connections)
-- [Community 165](Community_165.md) (35 shared connections)
-- [Community 101](Community_101.md) (17 shared connections)
-- [Community 565](Community_565.md) (17 shared connections)
-- [Community 20](Community_20.md) (14 shared connections)
-- [Community 48](Community_48.md) (10 shared connections)
-- [Community 37](Community_37.md) (8 shared connections)
-- [Community 39](Community_39.md) (7 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 213](Community_213.md) (6 shared connections)
-- [Community 131](Community_131.md) (5 shared connections)
-- [Community 543](Community_543.md) (4 shared connections)
+- [Community 15](Community_15.md) (15 shared connections)
+- [Community 678](Community_678.md) (3 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
+- [Community 143](Community_143.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
-- `tools/check_compare_titles.py`
-- `tools/compare_sound.py`
-- `tools/compare_titles.py`
-- `tools/libretro_sync_campaign.py`
-- `tools/run_hatari_suite.py`
-- `tools/title_cmd.py`
-- `tools/trace_tos206_boot.py`
+- `src/io/SoftFloatFpsp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 420 (97%)
-- INFERRED: 11 (3%)
+- EXTRACTED: 469 (97%)
+- INFERRED: 15 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

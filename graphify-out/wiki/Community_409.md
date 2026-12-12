@@ -1,6 +1,6 @@
 # Community 409
 
-> 32 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
 - **Bra.h** (4 connections) — `extern/lzma/Bra.h`
 - **stdlib** (4 connections)
+- **retro_memory_status** (3 connections) — `src/libretro/libretro.h`
 - **Print_Alloc()** (3 connections) — `extern/lzma/7zAlloc.c`
 - **Print_Free()** (3 connections) — `extern/lzma/7zAlloc.c`
 - **SzAlloc()** (3 connections) — `extern/lzma/7zAlloc.c`
@@ -28,8 +29,7 @@
 - **typedef()** (2 connections) — `extern/lzma/Ppmd.h`
 - **RotateDefs.h** (2 connections) — `extern/lzma/RotateDefs.h`
 - **BranchConv_ARM** (1 connections)
-- **BranchConv_ARMT** (1 connections)
-- *... and 7 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
@@ -41,9 +41,9 @@
 - [Community 437](Community_437.md) (2 shared connections)
 - [Community 263](Community_263.md) (2 shared connections)
 - [Community 531](Community_531.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 - [Community 568](Community_568.md) (1 shared connections)
 - [Community 376](Community_376.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
@@ -63,7 +63,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 73 (97%)
+- EXTRACTED: 75 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

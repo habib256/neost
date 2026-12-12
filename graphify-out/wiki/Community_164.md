@@ -1,6 +1,6 @@
 # Community 164
 
-> 42 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **7zTypes.h** (42 connections) — `extern/lzma/7zTypes.h`
 - **7zStream.c** (19 connections) — `extern/lzma/7zStream.c`
 - **ILookInStreamPtr** (9 connections)
+- **Z7_C_IFACE_DECL()** (8 connections) — `extern/lzma/7zTypes.h`
 - **LookInStream_SeekTo()** (5 connections) — `extern/lzma/7zStream.c`
 - **LookToRead2_Seek()** (5 connections) — `extern/lzma/7zStream.c`
 - **memSeek()** (5 connections) — `src/util/Archive.cpp`
@@ -28,8 +29,7 @@
 - **Int64** (3 connections) — `extern/lzma/7zTypes.h`
 - **SecToLook_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
 - **SecToRead_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
-- **CSecToLook** (2 connections) — `extern/lzma/7zTypes.h`
-- *... and 17 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
@@ -42,9 +42,9 @@
 - [Community 126](Community_126.md) (2 shared connections)
 - [Community 568](Community_568.md) (1 shared connections)
 - [Community 437](Community_437.md) (1 shared connections)
-- [Community 538](Community_538.md) (1 shared connections)
 - [Community 531](Community_531.md) (1 shared connections)
 - [Community 23](Community_23.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 131 (99%)
+- EXTRACTED: 138 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

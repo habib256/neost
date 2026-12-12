@@ -1,26 +1,33 @@
 # Community 636
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **compileShader()** (4 connections) — `src/web/main_web.cpp`
-- **initGl()** (2 connections) — `src/web/main_web.cpp`
-- **GLenum** (1 connections)
+- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
+- **uploadTexture()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **HeatMap** (2 connections)
+- **vector** (1 connections)
 - **GLuint** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (2 shared connections)
+- [Community 185](Community_185.md) (2 shared connections)
+- [Community 677](Community_677.md) (2 shared connections)
+- [Community 306](Community_306.md) (1 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

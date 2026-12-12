@@ -1,38 +1,33 @@
 # Community 451
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
-- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
-- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **main()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
-- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **GlueLine** (8 connections) — `src/core/Shifter.hpp`
+- **LateResolution** (5 connections) — `src/core/Shifter.hpp`
+- **borderMask** (1 connections) — `src/core/Shifter.hpp`
+- **displayEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **displayPixelShift** (1 connections) — `src/core/Shifter.hpp`
+- **displayStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **lateResolution** (1 connections) — `src/core/Shifter.hpp`
+- **Other** (1 connections) — `src/core/Shifter.hpp`
+- **Stabilized** (1 connections) — `src/core/Shifter.hpp`
+- **Unchanged** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 247](Community_247.md) (3 shared connections)
-- [Community 466](Community_466.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_sector_dam_logic.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

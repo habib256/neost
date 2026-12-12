@@ -1,6 +1,6 @@
 # Community 120
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **WriteMode** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
 - **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
-- **.advanceLine()** (2 connections) — `src/core/Shifter.hpp`
 - **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
 - **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
 - **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
@@ -30,15 +29,15 @@
 
 ## Relationships
 
-- [Community 215](Community_215.md) (6 shared connections)
 - [Community 169](Community_169.md) (5 shared connections)
+- [Community 215](Community_215.md) (4 shared connections)
 - [Community 5](Community_5.md) (3 shared connections)
 - [Community 466](Community_466.md) (3 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 241](Community_241.md) (1 shared connections)
+- [Community 241](Community_241.md) (3 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
 - [Community 219](Community_219.md) (1 shared connections)
 - [Community 396](Community_396.md) (1 shared connections)
-- [Community 350](Community_350.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 37 (79%)
-- INFERRED: 10 (21%)
+- EXTRACTED: 37 (80%)
+- INFERRED: 9 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

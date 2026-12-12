@@ -1,31 +1,35 @@
 # Community 574
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **MidiZones.hpp** (10 connections) — `src/audio/MidiZones.hpp`
-- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
-- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
-- **vector** (3 connections)
-- **string** (2 connections)
+- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
+- **rangeAt()** (7 connections) — `src/core/HeatMapView.cpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **tag** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 220](Community_220.md) (4 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiZones.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (90%)
-- INFERRED: 2 (10%)
+- EXTRACTED: 14 (82%)
+- INFERRED: 3 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---
