@@ -1,27 +1,34 @@
 # Community 580
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **5. Cartouche de diagnostic Atari, RTC RP5C15, SCC Z85C30** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **SystemVariable** (8 connections) — `src/core/HeatMapView.hpp`
+- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
+- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
+- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
+- **addr** (1 connections) — `src/core/HeatMapView.hpp`
+- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **what** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (88%)
+- INFERRED: 2 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

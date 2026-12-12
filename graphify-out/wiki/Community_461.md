@@ -1,31 +1,38 @@
 # Community 461
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Minimap** (14 connections) — `src/core/HeatMapView.hpp`
-- **corner** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **t** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- **x1** (1 connections) — `src/core/HeatMapView.hpp`
-- **y0** (1 connections) — `src/core/HeatMapView.hpp`
-- **y1** (1 connections) — `src/core/HeatMapView.hpp`
+- **StatusRegister** (15 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Moira::disassembleSR()** (2 connections) — `extern/moira/Moira/MoiraDasm_cpp.h`
+- **c** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ipl** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **m** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **n** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **s** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **t0** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **t1** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **v** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **x** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **z** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (4 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `extern/moira/Moira/MoiraDasm_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,54 +1,55 @@
 # Community 49
 
-> 65 nodes
+> 83 nodes
 
 ## Key Concepts
 
 - **CartridgeKey** (54 connections) — `src/io/CartridgeKey.hpp`
+- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
 - **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
 - **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
 - **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
 - **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
 - **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
 - **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
 - **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
 - **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
-- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
+- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
 - **.etherApply()** (10 connections) — `src/gui/App.hpp`
 - **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
+- **.setColorMonitor()** (10 connections) — `src/io/Mfp.hpp`
+- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
+- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
 - **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
+- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
 - **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
 - **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
 - **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **.cartRead()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.setModel()** (6 connections) — `src/io/CartridgeKey.hpp`
-- **.disableEtherNec()** (6 connections) — `src/core/Machine.hpp`
-- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
-- **.lastError()** (6 connections) — `src/net/NatBackend.hpp`
-- *... and 40 more nodes in this community*
+- **consumeSerialNetRequests()** (8 connections) — `src/gui/AppLoop.cpp`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 58](Community_58.md) (18 shared connections)
-- [Community 136](Community_136.md) (16 shared connections)
-- [Community 32](Community_32.md) (10 shared connections)
-- [Community 40](Community_40.md) (10 shared connections)
-- [Community 10](Community_10.md) (9 shared connections)
-- [Community 142](Community_142.md) (9 shared connections)
-- [Community 19](Community_19.md) (9 shared connections)
-- [Community 89](Community_89.md) (9 shared connections)
-- [Community 272](Community_272.md) (6 shared connections)
-- [Community 1](Community_1.md) (6 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 175](Community_175.md) (5 shared connections)
+- [Community 38](Community_38.md) (26 shared connections)
+- [Community 10](Community_10.md) (22 shared connections)
+- [Community 58](Community_58.md) (17 shared connections)
+- [Community 136](Community_136.md) (17 shared connections)
+- [Community 292](Community_292.md) (13 shared connections)
+- [Community 19](Community_19.md) (13 shared connections)
+- [Community 1](Community_1.md) (8 shared connections)
+- [Community 40](Community_40.md) (8 shared connections)
+- [Community 45](Community_45.md) (8 shared connections)
+- [Community 89](Community_89.md) (8 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 14](Community_14.md) (7 shared connections)
 
 ## Source Files
 
-- `linux/README.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
@@ -56,15 +57,17 @@
 - `src/headless/main_headless.cpp`
 - `src/io/CartridgeKey.cpp`
 - `src/io/CartridgeKey.hpp`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 - `src/io/Isp1160.hpp`
+- `src/io/Mfp.hpp`
 - `src/io/Ne2000.hpp`
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 136 (51%)
-- INFERRED: 131 (49%)
+- EXTRACTED: 163 (46%)
+- INFERRED: 195 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

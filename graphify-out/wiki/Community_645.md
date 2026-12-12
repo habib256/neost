@@ -4,22 +4,23 @@
 
 ## Key Concepts
 
-- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
-- **click** (1 connections) — `src/android/AndroidMenu.hpp`
-- **label** (1 connections) — `src/android/AndroidMenu.hpp`
-- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
 
 ## Relationships
 
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

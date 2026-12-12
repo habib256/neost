@@ -1,34 +1,24 @@
 # Community 679
 
-> 7 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Rig** (8 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.Rig()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.vbl()** (4 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **.video()** (2 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
-- **unique_ptr** (1 connections)
+- **stContentRegion()** (4 connections) — `src/gui/StScreenView.cpp`
 - **Machine** (1 connections)
-- **machine** (1 connections) — `tests/machine_fdc_media_vbl_logic.cpp`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 32](Community_32.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/machine_fdc_media_vbl_logic.cpp`
+- `src/gui/StScreenView.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (64%)
-- INFERRED: 5 (36%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

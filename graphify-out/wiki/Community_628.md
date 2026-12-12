@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **retro_vr_eye** (4 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_DUMMY** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_LEFT** (1 connections) — `src/libretro/libretro.h`
-- **RETRO_VR_EYE_RIGHT** (1 connections) — `src/libretro/libretro.h`
+- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **NemBench 2.1, le plus riche** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Audit Trail
 

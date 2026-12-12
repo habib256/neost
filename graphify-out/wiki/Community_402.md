@@ -1,11 +1,10 @@
 # Community 402
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
 - **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.finish()** (6 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
 - **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
@@ -27,12 +26,11 @@
 
 ## Relationships
 
-- [Community 187](Community_187.md) (4 shared connections)
-- [Community 499](Community_499.md) (3 shared connections)
+- [Community 467](Community_467.md) (5 shared connections)
+- [Community 287](Community_287.md) (3 shared connections)
 - [Community 171](Community_171.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 30 (83%)
+- INFERRED: 6 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

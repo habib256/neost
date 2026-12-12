@@ -1,28 +1,33 @@
 # Community 550
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **retro_exec_mem_alloc** (6 connections) — `src/libretro/libretro.h`
-- **mode** (1 connections) — `src/libretro/libretro.h`
-- **rw** (1 connections) — `src/libretro/libretro.h`
-- **rx** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
-- **version** (1 connections) — `src/libretro/libretro.h`
+- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **testGemdosDriveMapping()** (3 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **main()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 15 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

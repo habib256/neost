@@ -1,21 +1,26 @@
 # Community 212
 
-> 23 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **Asm** (10 connections) — `tests/heatmap_logic.cpp`
 - **Prog** (10 connections) — `tests/heatmap_logic.cpp`
+- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
+- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
 - **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
 - **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
 - **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
 - **program()** (3 connections) — `tests/heatmap_logic.cpp`
 - **vector** (3 connections)
+- **R** (3 connections) — `tests/heatmap_logic.cpp`
 - **.w()** (2 connections) — `tests/heatmap_logic.cpp`
 - **.l()** (2 connections) — `tests/heatmap_logic.cpp`
 - **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
 - **size_t** (2 connections)
 - **unique_ptr** (2 connections)
+- **HeatMap** (2 connections)
+- **Kind** (2 connections)
 - **Machine** (2 connections)
 - **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
 - **.here()** (1 connections) — `tests/heatmap_logic.cpp`
@@ -24,15 +29,14 @@
 - **bytes** (1 connections) — `tests/heatmap_logic.cpp`
 - **end** (1 connections) — `tests/heatmap_logic.cpp`
 - **fault** (1 connections) — `tests/heatmap_logic.cpp`
-- **handler** (1 connections) — `tests/heatmap_logic.cpp`
-- **loadPc** (1 connections) — `tests/heatmap_logic.cpp`
-- **table** (1 connections) — `tests/heatmap_logic.cpp`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 32](Community_32.md) (9 shared connections)
+- [Community 51](Community_51.md) (4 shared connections)
+- [Community 121](Community_121.md) (4 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
 - [Community 221](Community_221.md) (1 shared connections)
 
 ## Source Files
@@ -41,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 37 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 50 (94%)
+- INFERRED: 3 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

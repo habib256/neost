@@ -1,39 +1,47 @@
 # Community 353
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
-- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
-- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
-- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
-- **.file()** (3 connections) — `tests/selftest_logic.cpp`
-- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
-- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
-- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
-- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
-- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
-- **img** (1 connections) — `tests/selftest_logic.cpp`
-- **kData** (1 connections) — `tests/selftest_logic.cpp`
-- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
-- **next** (1 connections) — `tests/selftest_logic.cpp`
-- **slot** (1 connections) — `tests/selftest_logic.cpp`
+- **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
+- **liveFrameClock_** (9 connections) — `src/core/Shifter.hpp`
+- **Shifter::fetchWindowFrom()** (6 connections) — `src/core/VideoGlue.cpp`
+- **.realLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **Shifter::outsideHorizontalDe()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::recordSyncWrite()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::writeShifterRes()** (5 connections) — `src/core/VideoGlue.cpp`
+- **Shifter::syncCpuBus()** (4 connections) — `src/core/Shifter.cpp`
+- **.datedResWriteCycle()** (3 connections) — `src/core/Shifter.hpp`
+- **Shifter::datedResWriteCycle()** (3 connections) — `src/core/VideoGlue.cpp`
+- **.setStopInc()** (2 connections) — `src/core/Shifter.hpp`
+- **2026-12-10 — Tests BLiTTER de Cyprian : six sur six au pixel, bloquants de release** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
+- [Community 5](Community_5.md) (10 shared connections)
+- [Community 466](Community_466.md) (7 shared connections)
+- [Community 114](Community_114.md) (4 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 383](Community_383.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 120](Community_120.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (62%)
+- INFERRED: 17 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

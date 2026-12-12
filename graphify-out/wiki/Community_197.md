@@ -1,51 +1,51 @@
 # Community 197
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **.setDestinations()** (15 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost::destinations()** (7 connections) — `src/audio/MidiOutHost.cpp`
-- **.releasePort_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost::MidiOutHost()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::closeDestinations()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **displayName()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **uniqueId()** (5 connections) — `src/audio/MidiOutHost.cpp`
-- **vector** (5 connections)
-- **MidiOutHost::openDestinations()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::openEndpoints()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **MidiOutHost::openVirtualPort()** (4 connections) — `src/audio/MidiOutHost.cpp`
-- **.closeDestinations()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **.ensurePort_()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **.updateTimerRes_()** (3 connections) — `src/audio/MidiOutHost.hpp`
-- **MidiOutHost::closeVirtualPort()** (3 connections) — `src/audio/MidiOutHost.cpp`
-- **.closeSynth()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **.closeVirtualPort()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **.destinations()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **.workerLoop()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **string** (2 connections)
-- **Dest** (2 connections)
-- **MIDIObjectRef** (2 connections)
-- **size_t** (1 connections)
+- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
+- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (15 shared connections)
-- [Community 23](Community_23.md) (13 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
+- [Community 2](Community_2.md) (18 shared connections)
+- [Community 112](Community_112.md) (4 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.cpp`
-- `src/audio/MidiOutHost.hpp`
+- `extern/moira/Moira/MMU/MMU030.h`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraExecMMU_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (81%)
-- INFERRED: 12 (19%)
+- EXTRACTED: 42 (74%)
+- INFERRED: 15 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

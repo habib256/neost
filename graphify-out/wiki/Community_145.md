@@ -1,54 +1,53 @@
 # Community 145
 
-> 21 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **7zDec.c** (21 connections) — `extern/lzma/7zDec.c`
-- **SzFolder_Decode2()** (14 connections) — `extern/lzma/7zDec.c`
-- **SzAr_DecodeFolder()** (11 connections) — `extern/lzma/7zDec.c`
-- **SzDecodeLzma()** (11 connections) — `extern/lzma/7zDec.c`
-- **UInt64** (9 connections) — `extern/lzma/7zTypes.h`
-- **SzDecodeCopy()** (6 connections) — `extern/lzma/7zDec.c`
-- **ILookInStreamPtr** (6 connections)
-- **IS_MAIN_METHOD()** (5 connections) — `extern/lzma/7zDec.c`
-- **IS_SUPPORTED_CODER()** (5 connections) — `extern/lzma/7zDec.c`
-- **Lzma2Dec.h** (5 connections) — `extern/lzma/Lzma2Dec.h`
-- **CheckSupportedFolder()** (4 connections) — `extern/lzma/7zDec.c`
-- **LzmaDec.h** (4 connections) — `extern/lzma/LzmaDec.h`
-- **ReadByte()** (3 connections) — `extern/lzma/7zDec.c`
-- **typedef()** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzFolder** (2 connections)
-- **UInt32** (2 connections)
-- **ELzma2ParseStatus** (2 connections) — `extern/lzma/Lzma2Dec.h`
-- **CSzCoderInfo** (1 connections)
-- **CSzAr** (1 connections)
-- **EXTERN_C_BEGIN** (1 connections)
-- **IByteInPtr** (1 connections)
+- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
+- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
+- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
+- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
+- **string** (3 connections)
+- **vector** (3 connections)
+- **vector** (3 connections)
+- **string** (2 connections)
+- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
+- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
+- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
+- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
+- **src** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
+- **name** (1 connections) — `src/audio/MidiInHost.hpp`
+- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
+- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (20 shared connections)
-- [Community 222](Community_222.md) (7 shared connections)
-- [Community 409](Community_409.md) (5 shared connections)
-- [Community 305](Community_305.md) (4 shared connections)
-- [Community 164](Community_164.md) (3 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 437](Community_437.md) (2 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 220](Community_220.md) (8 shared connections)
+- [Community 32](Community_32.md) (4 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zDec.c`
-- `extern/lzma/7zTypes.h`
-- `extern/lzma/Lzma2Dec.h`
-- `extern/lzma/LzmaDec.h`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (91%)
-- INFERRED: 7 (9%)
+- EXTRACTED: 47 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

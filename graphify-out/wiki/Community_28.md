@@ -1,6 +1,6 @@
 # Community 28
 
-> 91 nodes
+> 94 nodes
 
 ## Key Concepts
 
@@ -8,43 +8,43 @@
 - **.write8()** (37 connections) — `src/core/YM2149.hpp`
 - **.synthesizeFrame()** (11 connections) — `src/core/YM2149.hpp`
 - **.doSamples250()** (8 connections) — `src/core/YM2149.hpp`
-- **testTtAudioLevel()** (7 connections) — `tests/tt_audio_level_logic.cpp`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
 - **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
 - **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
 - **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
 - **.ym250Hz()** (6 connections) — `src/core/YM2149.hpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
 - **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
 - **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
 - **.tapRaw()** (5 connections) — `src/core/YM2149.hpp`
 - **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **.setPortBDac()** (5 connections) — `src/core/YM2149.hpp`
 - **.synthesize()** (4 connections) — `src/core/YM2149.hpp`
-- **.setCycleClock()** (4 connections) — `src/core/YM2149.hpp`
 - **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
+- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
 - **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
 - **.dacTable()** (3 connections) — `src/core/YM2149.hpp`
 - **.tick250()** (3 connections) — `src/core/YM2149.hpp`
 - **.dacRaw()** (3 connections) — `src/core/YM2149.hpp`
 - **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
 - **portALineSink_** (3 connections) — `src/core/YM2149.hpp`
-- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
-- *... and 66 more nodes in this community*
+- *... and 69 more nodes in this community*
 
 ## Relationships
 
-- [Community 466](Community_466.md) (20 shared connections)
+- [Community 466](Community_466.md) (19 shared connections)
 - [Community 467](Community_467.md) (11 shared connections)
-- [Community 13](Community_13.md) (10 shared connections)
-- [Community 325](Community_325.md) (5 shared connections)
-- [Community 102](Community_102.md) (4 shared connections)
-- [Community 187](Community_187.md) (3 shared connections)
+- [Community 13](Community_13.md) (8 shared connections)
+- [Community 41](Community_41.md) (5 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 182](Community_182.md) (4 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 136](Community_136.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 590](Community_590.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
 - [Community 58](Community_58.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 287](Community_287.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,13 +52,13 @@
 - `docs/FALCON_BRINGUP.md`
 - `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
-- `tests/stx_absent_track_logic.cpp`
-- `tests/tt_audio_level_logic.cpp`
+- `tests/fuzz_diskimage.cpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 144 (67%)
-- INFERRED: 71 (33%)
+- EXTRACTED: 155 (71%)
+- INFERRED: 64 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,43 +1,32 @@
 # Community 502
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **testHostFrontend()** (13 connections) — `tests/host_frontend_logic.cpp`
-- **KeyGate** (8 connections) — `src/gui/StKeys.hpp`
-- **MenuInputGate** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.filter()** (3 connections) — `src/gui/NavRepeat.hpp`
-- **.release()** (3 connections) — `src/gui/StKeys.hpp`
-- **.hold()** (2 connections) — `src/gui/StKeys.hpp`
-- **.keep()** (2 connections) — `src/gui/StKeys.hpp`
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **blocked_** (1 connections) — `src/gui/NavRepeat.hpp`
-- **holding_** (1 connections) — `src/gui/StKeys.hpp`
-- **kept_** (1 connections) — `src/gui/StKeys.hpp`
+- **Dev** (10 connections) — `src/libretro/InputMap.hpp`
+- **Jagpad** (1 connections) — `src/libretro/InputMap.hpp`
+- **Joystick** (1 connections) — `src/libretro/InputMap.hpp`
+- **Keyboard** (1 connections) — `src/libretro/InputMap.hpp`
+- **Mouse** (1 connections) — `src/libretro/InputMap.hpp`
+- **NetMouse** (1 connections) — `src/libretro/InputMap.hpp`
+- **None** (1 connections) — `src/libretro/InputMap.hpp`
+- **Paddles** (1 connections) — `src/libretro/InputMap.hpp`
+- **Parallel** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 136](Community_136.md) (1 shared connections)
-- [Community 394](Community_394.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/NavRepeat.hpp`
-- `src/gui/StKeys.hpp`
-- `tests/host_frontend_logic.cpp`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (50%)
-- INFERRED: 13 (50%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

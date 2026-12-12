@@ -1,31 +1,32 @@
 # Community 587
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **.anchor()** (7 connections) — `src/audio/MidiOutHost.hpp`
-- **.injectAt_()** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **.whenFor_()** (4 connections) — `src/audio/MidiOutHost.hpp`
-- **.setCpuHz()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **time_point** (2 connections)
+- **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
+- **w()** (4 connections) — `tools/make_respulse_test.py`
+- **dbra()** (3 connections) — `tools/make_respulse_test.py`
+- **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
+- **bra_s()** (2 connections) — `tools/make_respulse_test.py`
+- **l()** (2 connections) — `tools/make_respulse_test.py`
+- **label()** (2 connections) — `tools/make_respulse_test.py`
+- **wsum()** (2 connections) — `tools/make_respulse_test.py`
 
 ## Relationships
 
-- [Community 105](Community_105.md) (4 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 44](Community_44.md) (3 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/MidiTimecode.hpp`
+- `tools/make_respulse_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (56%)
-- INFERRED: 7 (44%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

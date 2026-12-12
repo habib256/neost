@@ -1,51 +1,63 @@
 # Community 287
 
-> 25 nodes
+> 67 nodes
 
 ## Key Concepts
 
+- **.write8()** (88 connections) — `src/io/Fdc.hpp`
 - **Rig** (26 connections) — `tests/fdc_selection_logic.cpp`
+- **FdcRig** (22 connections) — `tests/fuzz_diskimage.cpp`
+- **Rig** (22 connections) — `tests/fdc_acsi_logic.cpp`
+- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
+- **.data()** (6 connections) — `tests/fuzz_diskimage.cpp`
 - **.reg()** (6 connections) — `tests/fdc_selection_logic.cpp`
+- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
+- **.mode()** (5 connections) — `tests/fuzz_diskimage.cpp`
+- **.mode()** (5 connections) — `tests/fdc_acsi_logic.cpp`
 - **.read()** (5 connections) — `tests/fdc_selection_logic.cpp`
+- **.reg()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.dma()** (4 connections) — `tests/fuzz_diskimage.cpp`
+- **.cmd()** (4 connections) — `tests/fuzz_diskimage.cpp`
 - **.mode()** (4 connections) — `tests/fdc_selection_logic.cpp`
 - **.data()** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.prepare()** (4 connections) — `tests/fdc_acsi_logic.cpp`
 - **.armIndex()** (4 connections) — `tests/fdc_selection_logic.cpp`
+- **.falconScsiDma()** (3 connections) — `src/io/Fdc.hpp`
 - **.select()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.data()** (3 connections) — `tests/fdc_acsi_logic.cpp`
 - **.advance()** (3 connections) — `tests/fdc_selection_logic.cpp`
+- **.irq()** (3 connections) — `tests/fuzz_diskimage.cpp`
 - **.irq()** (3 connections) — `tests/fdc_selection_logic.cpp`
 - **.next()** (3 connections) — `tests/fdc_selection_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_selection_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **live** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_selection_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_selection_logic.cpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 187](Community_187.md) (5 shared connections)
-- [Community 499](Community_499.md) (5 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 467](Community_467.md) (17 shared connections)
+- [Community 187](Community_187.md) (14 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 122](Community_122.md) (3 shared connections)
+- [Community 247](Community_247.md) (3 shared connections)
+- [Community 298](Community_298.md) (3 shared connections)
+- [Community 175](Community_175.md) (3 shared connections)
+- [Community 228](Community_228.md) (3 shared connections)
+- [Community 138](Community_138.md) (3 shared connections)
+- [Community 402](Community_402.md) (3 shared connections)
+- [Community 248](Community_248.md) (3 shared connections)
+- [Community 264](Community_264.md) (3 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
+- `src/io/Fdc.hpp`
+- `tests/fdc_acsi_logic.cpp`
 - `tests/fdc_selection_logic.cpp`
+- `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (76%)
-- INFERRED: 11 (24%)
+- EXTRACTED: 100 (49%)
+- INFERRED: 104 (51%)
 - AMBIGUOUS: 0 (0%)
 
 ---
