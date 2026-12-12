@@ -1,10 +1,36 @@
 # Changelog — NeoST
 
 (c) 2026 VERHILLE Arnaud. **La chronologie** : releases, puis les chantiers datés dans
-l'ordre inverse. Version courante : **0.7.5**.
+l'ordre inverse. Version courante : **0.7.6**.
 
 - « NeoST gère-t-il X ? » → [`docs/IMPLEMENTED.md`](docs/IMPLEMENTED.md) (inventaire par puce)
 - « Que reste-t-il ? » → [`TODO.md`](TODO.md)
+
+## 0.7.6 — Falcon au débit du fer, bibliothèque des médias, disquettes Steem STT (2026-12-12)
+
+- **Bibliothèque des médias** : disquettes, disques durs, dossiers et ZIP GEMDOS, cartouches
+  et CD-ROM dans une seule fenêtre, avec recherche, favoris et récents. Les médias montés
+  figurent en tête, avec leur bouton d’éjection.
+- **Un ZIP de programmes s’ouvre en C:**, sur le bureau comme sur la page web.
+- **Images Steem `.stt`** : lecture, écriture de secteurs et formatage de pistes.
+- **Vitesse de la machine** de 25 % à 400 %, périphériques compris, dans la barre d’outils,
+  sur la page web et par `--speed`.
+- **Falcon030** : débits du port DSP et de la ST-RAM calés sur les mesures de machines
+  réelles, ralentissement de la ST-RAM par le VIDEL, sortie casque avec la réponse de son
+  amplificateur LM386, son sans coupure quand l’hôte ralentit, cadrage automatique d’après le
+  VIDEL. Nouveau modèle **Falcon 030 + DFB1** à 50 MHz.
+- **TT030 et 68030** : durées de MOVE, des immédiats, des comparaisons et des appels reprises
+  des tables de Motorola ; débit de la ST-RAM du TT à 0,12 % du fer.
+- **STfm et STE** : bordures PAL conformes aux relevés OSSC, 285 lignes visibles.
+- **Page web** : musique MIDI par le synthé intégré, Cubase Lite, FreeMiNT et Doom shareware
+  sur Falcon, changement de modèle qui redémarre vraiment.
+- **NetUSBee sous FreeMiNT** : réseau, disque et clavier USB vérifiés sur le Falcon 040.
+- **Paquets macOS, Linux et Windows plus rapides** (PGO et LTO) : jusqu’à 26 % de cycles en
+  moins sur les démos Falcon, sur Apple M1.
+- **Cœur** : Moira suit le master amont `990e3d57`.
+
+Le format d’état passe à **v93**. Les états de la 0.7.5 (v91) se reprennent.
+[Détail par puce](docs/IMPLEMENTED.md) · [Notes de version en anglais](docs/release-notes/0.7.6.md)
 
 ## 0.7.5 — TT030 et Falcon030 de plein droit, modèles en un clic, Linux/m68k (2026-12-09)
 
@@ -73,6 +99,23 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-12 — NetUSBee sous FreeMiNT sur le Falcon 040
+
+`tools/run_os_judges.py --media DIR --only mint-netusbee` démarre `mint040` avec la NE2000,
+un clavier et un disque USB. Le pilote `ENEC3.XIF` de Thomas Redelberger crée `en0`, trois
+`ping` sur trois reviennent et 40 000 octets passent en TCP, MD5 à l’appui. Un fichier écrit
+sur le disque USB se relit dans MiNT et dans l’image de l’hôte. Une touche du clavier USB
+arrive à `bash`, et n’arrive pas sans `keyboard.udd`. Aucun changement de l’émulation.
+[Recette et limites](docs/NETUSBEE.md#freemint-sur-falcon-040)
+
+## 2026-12-12 — Corpus Falcon et TT téléchargeable
+
+`tools/run_falcon_demos.py --fetch DIR` reconstitue le corpus dans un dossier vide : 43
+archives vérifiées par SHA-256, extraction lisible des archives d’Atari, fichiers d’une
+disquette MSA compris. Les dossiers et les programmes se trouvent sans tenir compte de la
+casse. Essayé sur un volume sensible à la casse : les 41 titres sont en place.
+[Corpus](docs/TEST_SOFTWARE.md#démos-falcon-et-tt-2026-12-04)
+
 ## 2026-12-12 — ChuChu Rocket hors du dépôt, CI de nouveau verte
 
 - `NEOST_FALCON_TRACE` est classée parmi les traces dans `tools/env_locks.json`. Son
@@ -82,6 +125,25 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   du programme lancé seul et du ZIP vérifient ses seize couleurs à l'écran, sans
   redémarrage de la machine. `libretro_bench.py`, qui entraîne aussi le PGO des paquets, prend
   ChuChu dans `hd/CHUCHU_L.ZIP` s'il est là, sinon le programme généré, et nomme celui qui a tourné.
+
+## 2026-12-12 — Bibliothèque des médias, STT, vitesse de la machine et ZIP en GEMDOS
+
+- La bibliothèque réunit disquettes, disques durs, GEMDOS, cartouches, CD-ROM et archives, avec
+  recherche, favoris et récents. Elle montre les médias montés et choisit le lecteur ou la
+  cible du CD-ROM.
+- Les images Steem `.stt` se lisent et s’écrivent, secteurs et formatage de piste compris. Les
+  pistes non touchées gardent leurs données brutes ; un secteur introuvable sans ambiguïté sur une
+  piste brute refuse l’écriture.
+- `--speed`, la barre d’outils et la page web règlent la vitesse de toute la machine, de 25 à 400 %.
+- Un ZIP de programmes se monte en C: dans le GUI et sur la page web. Le banc web le vérifie
+  dans Chromium et dans Firefox.
+- `NEOST_FALCON_TRACE` écrit par trame une empreinte du VIDEL, du DMA, du DSP et des pixels.
+
+## 2026-12-12 — Casque et cadrage du Falcon
+
+La sortie casque du Falcon reproduit la contre-réaction de son LM386, calée sur la capture de
+Lockup. Le cadrage automatique suit la géométrie programmée dans le VIDEL.
+[Guide Falcon](docs/FALCON_BRINGUP.md)
 
 ## 2026-12-12 — Rejeu de Lost Blubb, X-tasie et Agony
 

@@ -1,9 +1,9 @@
 <div align="center">
 
-# NeoST 0.7.5 — Atari ST, STE, TT030 and Falcon030 Emulator
+# NeoST 0.7.6 — Atari ST, STE, TT030 and Falcon030 Emulator
 
 [![Try NeoST in your browser](https://img.shields.io/badge/Try%20NeoST%20in%20your%20browser-Play%20now-blue?style=for-the-badge)](https://habib256.github.io/neost/)
-[![Download NeoST](https://img.shields.io/badge/Download-NeoST%200.7.5-2ea44f?style=for-the-badge)](https://github.com/habib256/neost/releases/latest)
+[![Download NeoST](https://img.shields.io/badge/Download-NeoST%200.7.6-2ea44f?style=for-the-badge)](https://github.com/habib256/neost/releases/latest)
 
 ### Built to be opened up — and honest about what is measured and what is guessed.
 
@@ -23,7 +23,7 @@ macOS · Windows · Linux · Raspberry Pi · Android · WebAssembly · libretro 
 [Bundled disks](#bundled-disks) · [Controls](#using-it) · [Build it](#build-it) ·
 [Documentation](#documentation)**
 
-> **0.7.5** (9 December 2026): [What's new](docs/release-notes/0.7.5.md) ·
+> **0.7.6** (12 December 2026): [What's new](docs/release-notes/0.7.6.md) ·
 > [Downloads and checksums](https://github.com/habib256/neost/releases/latest) ·
 > [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -80,8 +80,8 @@ Packages of the [latest release](https://github.com/habib256/neost/releases/late
   `--appimage-extract-and-run`.
 
   ```sh
-  chmod +x NeoST-0.7.5-x86_64.AppImage
-  ./NeoST-0.7.5-x86_64.AppImage
+  chmod +x NeoST-0.7.6-x86_64.AppImage
+  ./NeoST-0.7.6-x86_64.AppImage
   ```
 
 <details>
@@ -103,7 +103,7 @@ On **Windows**, SmartScreen warns on first launch (*More info* → *Run anyway*)
 
 1. **Launch NeoST.** It starts EmuTOS, or the last ROM you used.
 2. **Pick a model** in the toolbar: 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE,
-   TT030, Falcon 030 or Falcon 040. One click sets the machine, RAM, fast RAM, CPU, the
+   TT030, Falcon 030, Falcon030 + DFB1 or Falcon 040. One click sets the machine, RAM, fast RAM, CPU, the
    monitor it shipped with and a matching ROM, then restarts.
 3. **Insert a floppy.** Drop a `.st`, `.msa`, `.dim`, `.stt`, `.stx` or `.ipf` on the window, or
    open **Disk Library** for the [bundled disks](#bundled-disks) and your own
@@ -413,7 +413,7 @@ cmake --build build-libretro -j --target neost_libretro
 - The ST, Mega ST, STE and Mega STE run on Dirk W. Hoffmann's Moira 6.0b1 68000
   interpreter; the TT030 and Falcon030 on its 68030.
   [Migration and verification results](docs/MIGRATION_MOIRA_070.md)
-- 0.7.5 writes **v91 save states**. To resume an older state, open it with the build that
+- 0.7.6 writes **v93 save states** and loads those of 0.7.5 (v91). To resume an older state, open it with the build that
   created it.
 - macOS and Linux are the development platforms; the Windows package is verified in CI
   only, the Android package under QEMU only.
