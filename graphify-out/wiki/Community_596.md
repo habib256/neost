@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **AccessWidth** (4 connections) — `src/core/Bus.cpp`
+- **.AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **.~AccessWidth()** (1 connections) — `src/core/Bus.cpp`
+- **saved** (1 connections) — `src/core/Bus.cpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_large_bounds_logic.cpp`
+- `src/core/Bus.cpp`
 
 ## Audit Trail
 

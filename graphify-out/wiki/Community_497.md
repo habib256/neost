@@ -1,10 +1,16 @@
 # Community 497
 
-> 8 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **CustomW** (8 connections) — `src/io/Ikbd.hpp`
+- **CustomR** (6 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_COLOR** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_AS_MONO** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_NONE** (1 connections) — `src/io/Ikbd.hpp`
+- **CR_TRANSB2** (1 connections) — `src/io/Ikbd.hpp`
 - **CW_AS** (1 connections) — `src/io/Ikbd.hpp`
 - **CW_BOOT** (1 connections) — `src/io/Ikbd.hpp`
 - **CW_CHAOSAD** (1 connections) — `src/io/Ikbd.hpp`
@@ -15,7 +21,7 @@
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
 
 ## Source Files
 
@@ -23,7 +29,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

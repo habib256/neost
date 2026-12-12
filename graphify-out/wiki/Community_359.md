@@ -1,47 +1,46 @@
 # Community 359
 
-> 11 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
-- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
-- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
-- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
-- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
-- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
-- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
-- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
-- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
-- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
-- **Connector** (1 connections)
+- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
+- **.render()** (7 connections) — `src/audio/Audio.hpp`
+- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
+- **vector** (1 connections)
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **gain** (1 connections) — `src/audio/SampleRing.hpp`
+- **phase** (1 connections) — `src/audio/SampleRing.hpp`
+- **speed** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 56](Community_56.md) (6 shared connections)
-- [Community 158](Community_158.md) (4 shared connections)
-- [Community 400](Community_400.md) (3 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 579](Community_579.md) (1 shared connections)
+- [Community 94](Community_94.md) (4 shared connections)
+- [Community 215](Community_215.md) (3 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
-- `src/net/HayesModem.hpp`
-- `tests/hayes_modem_logic.cpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (51%)
-- INFERRED: 17 (49%)
+- EXTRACTED: 25 (76%)
+- INFERRED: 8 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

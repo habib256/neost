@@ -1,36 +1,29 @@
 # Community 561
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **drawCrtControls()** (8 connections) — `src/gui/CrtUi.cpp`
-- **applyCrtPreset()** (5 connections) — `src/gui/CrtUi.cpp`
-- **drawCrtSettings()** (4 connections) — `src/gui/CrtUi.cpp`
-- **.lastError()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **string** (2 connections)
-- **App** (2 connections)
-- **string** (1 connections)
+- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (3 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 418](Community_418.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 63](Community_63.md) (3 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtUi.cpp`
+- `extern/moira/Moira/FPU/FPU.h`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (67%)
-- INFERRED: 6 (33%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

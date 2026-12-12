@@ -1,28 +1,37 @@
 # Community 508
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **1. YM2149 : tables de volume mesurées, enregistrements, licences** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (2 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **Anneau MIDI réseau — MIDIMaze en ligne (`--midi-net H:P[:L]`)** (3 connections) — `docs/EXTENSIONS.md`
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
-- [Community 181](Community_181.md) (1 shared connections)
+- [Community 76](Community_76.md) (5 shared connections)
+- [Community 470](Community_470.md) (3 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `docs/EXTENSIONS.md`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 17 (81%)
+- INFERRED: 4 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

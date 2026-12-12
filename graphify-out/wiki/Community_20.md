@@ -1,6 +1,6 @@
 # Community 20
 
-> 182 nodes
+> 291 nodes
 
 ## Key Concepts
 
@@ -8,71 +8,71 @@
 - **.saver()** (128 connections) — `src/core/StateArchive.hpp`
 - **.loader()** (127 connections) — `src/core/StateArchive.hpp`
 - **selftest_logic.cpp** (125 connections) — `tests/selftest_logic.cpp`
-- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
+- **.runTo()** (110 connections) — `src/core/Scheduler.hpp`
+- **.read8()** (71 connections) — `src/io/Mfp.hpp`
+- **.nextDue()** (59 connections) — `src/core/Scheduler.hpp`
 - **checkBool()** (52 connections) — `tests/selftest_logic.cpp`
+- **.serialize()** (41 connections) — `src/core/Scheduler.hpp`
+- **.now()** (36 connections) — `src/core/Scheduler.hpp`
 - **.run()** (31 connections) — `src/core/Cpu68k.hpp`
 - **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
-- **Disquette (FDC WD1772 + DMA)** (23 connections) — `docs/IMPLEMENTED.md`
+- **.setScheduler()** (24 connections) — `src/io/Mfp.hpp`
+- **testMfpGpipLines()** (22 connections) — `tests/mfp_gpip_lines_logic.cpp`
 - **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
+- **.cyclesUntil()** (21 connections) — `src/core/Scheduler.hpp`
+- **testMfpAsyncBreak()** (21 connections) — `tests/mfp_async_break_logic.cpp`
 - **checkInt()** (21 connections) — `tests/selftest_logic.cpp`
-- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
+- **.serialize()** (20 connections) — `src/io/Mfp.hpp`
+- **testDmaSoundMono()** (20 connections) — `tests/dmasound_mono_logic.cpp`
 - **testFalconNvram()** (19 connections) — `tests/falcon_nvram_logic.cpp`
-- **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
+- **testMfpTurnaround()** (18 connections) — `tests/mfp_turnaround_logic.cpp`
+- **testMfpRxTiming()** (17 connections) — `tests/mfp_rx_timing_logic.cpp`
+- **testMfpTx()** (17 connections) — `tests/mfp_tx_logic.cpp`
 - **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
-- **.read32()** (15 connections) — `src/core/Bus.hpp`
-- **testDataCycle030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testDataCycleNested030()** (15 connections) — `tests/selftest_logic.cpp`
-- **testConfigParser()** (14 connections) — `tests/selftest_logic.cpp`
-- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
-- **testCoreChecksumWitness()** (12 connections) — `tests/selftest_logic.cpp`
-- **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
-- **testGmSynth()** (11 connections) — `tests/selftest_logic.cpp`
-- **testYmDacContinuity()** (11 connections) — `tests/selftest_logic.cpp`
-- **testYmEventDomain()** (11 connections) — `tests/selftest_logic.cpp`
-- *... and 157 more nodes in this community*
+- *... and 266 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (111 shared connections)
-- [Community 37](Community_37.md) (98 shared connections)
-- [Community 9](Community_9.md) (38 shared connections)
-- [Community 573](Community_573.md) (32 shared connections)
-- [Community 86](Community_86.md) (28 shared connections)
-- [Community 58](Community_58.md) (21 shared connections)
-- [Community 373](Community_373.md) (19 shared connections)
-- [Community 10](Community_10.md) (19 shared connections)
-- [Community 243](Community_243.md) (19 shared connections)
-- [Community 27](Community_27.md) (17 shared connections)
-- [Community 292](Community_292.md) (17 shared connections)
-- [Community 214](Community_214.md) (15 shared connections)
+- [Community 475](Community_475.md) (171 shared connections)
+- [Community 6](Community_6.md) (88 shared connections)
+- [Community 467](Community_467.md) (88 shared connections)
+- [Community 85](Community_85.md) (50 shared connections)
+- [Community 9](Community_9.md) (28 shared connections)
+- [Community 10](Community_10.md) (28 shared connections)
+- [Community 573](Community_573.md) (26 shared connections)
+- [Community 214](Community_214.md) (24 shared connections)
+- [Community 87](Community_87.md) (24 shared connections)
+- [Community 27](Community_27.md) (23 shared connections)
+- [Community 334](Community_334.md) (23 shared connections)
+- [Community 163](Community_163.md) (21 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `docs/TT_BRINGUP.md`
-- `src/audio/MidiInHost.hpp`
-- `src/core/Bus.hpp`
+- `CHANGELOG.md`
+- `docs/PERFORMANCE.md`
 - `src/core/Cpu68k.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
 - `src/core/StateArchive.hpp`
 - `src/core/YM2149.hpp`
-- `src/io/Rtc.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.hpp`
 - `tests/acsi_write_destination_logic.cpp`
 - `tests/blitter_reset_instruction_logic.cpp`
 - `tests/blitter_rmw_logic.cpp`
+- `tests/cdrom_logic.cpp`
 - `tests/dmasound_microwire_byte_logic.cpp`
 - `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/dmasound_mono_logic.cpp`
 - `tests/dmasound_state_bounds_logic.cpp`
-- `tests/falcon_nvram_logic.cpp`
-- `tests/fdc_acsi_logic.cpp`
-- `tests/fdc_media_change_logic.cpp`
-- `tests/gemdos_dta_reuse_logic.cpp`
-- `tests/gemdos_snapshot_logic.cpp`
-- `tests/ikbd_acia_format_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 776 (61%)
-- INFERRED: 499 (39%)
+- EXTRACTED: 940 (51%)
+- INFERRED: 908 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,49 +1,52 @@
 # Community 138
 
-> 23 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
-- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
-- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
-- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **press()** (13 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **joy_log()** (6 connections) — `tools/run_libretro.py`
+- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
+- **fire()** (4 connections) — `tools/run_libretro.py`
+- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
+- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **shift()** (1 connections) — `tools/run_libretro.py`
+- **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
+- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 37](Community_37.md) (5 shared connections)
-- [Community 205](Community_205.md) (5 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 646](Community_646.md) (26 shared connections)
+- [Community 136](Community_136.md) (6 shared connections)
+- [Community 58](Community_58.md) (5 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_media_change_logic.cpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (79%)
-- INFERRED: 9 (21%)
+- EXTRACTED: 89 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

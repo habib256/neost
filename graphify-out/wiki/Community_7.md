@@ -1,6 +1,6 @@
 # Community 7
 
-> 268 nodes
+> 260 nodes
 
 ## Key Concepts
 
@@ -13,12 +13,10 @@
 - **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
 - **.catchUpCpuTx()** (11 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **7. IKBD / ACIA / MIDI (acia.c, ikbd.c, midi.c)** (11 connections) — `docs/HATARI_MAPPING.md`
 - **.keyEvent()** (10 connections) — `src/io/Ikbd.hpp`
-- **.onVbl()** (10 connections) — `src/io/Ikbd.hpp`
 - **.trace()** (10 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
 - **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
-- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
 - **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
 - **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
 - **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
@@ -29,38 +27,41 @@
 - **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
 - **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
 - **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
-- *... and 243 more nodes in this community*
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- *... and 235 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (35 shared connections)
+- [Community 6](Community_6.md) (40 shared connections)
 - [Community 467](Community_467.md) (29 shared connections)
 - [Community 334](Community_334.md) (10 shared connections)
-- [Community 475](Community_475.md) (7 shared connections)
-- [Community 25](Community_25.md) (6 shared connections)
-- [Community 438](Community_438.md) (6 shared connections)
-- [Community 37](Community_37.md) (5 shared connections)
-- [Community 594](Community_594.md) (4 shared connections)
+- [Community 25](Community_25.md) (7 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 438](Community_438.md) (4 shared connections)
+- [Community 662](Community_662.md) (4 shared connections)
 - [Community 573](Community_573.md) (3 shared connections)
-- [Community 304](Community_304.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
+- [Community 497](Community_497.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 370](Community_370.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `docs/HATARI_MAPPING.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
 - `src/io/Ikbd.cpp`
 - `src/io/Ikbd.hpp`
-- `tests/ikbd_autosend_logic.cpp`
-- `tests/ikbd_monitor_logic.cpp`
 - `tests/ikbd_output_capacity_logic.cpp`
 - `tests/ikbd_pause_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 461 (74%)
-- INFERRED: 161 (26%)
+- EXTRACTED: 455 (75%)
+- INFERRED: 152 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

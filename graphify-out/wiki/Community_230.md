@@ -1,38 +1,67 @@
 # Community 230
 
-> 15 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
-- **condition_variable** (1 connections)
-- **mutex** (1 connections)
-- **size_t** (1 connections)
-- **pthread_t** (1 connections)
-- **cv** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
-- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
-- **host** (1 connections) — `src/core/EmuFiber.cpp`
-- **m** (1 connections) — `src/core/EmuFiber.cpp`
-- **map** (1 connections) — `src/core/EmuFiber.cpp`
-- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
-- **quit** (1 connections) — `src/core/EmuFiber.cpp`
-- **thread** (1 connections) — `src/core/EmuFiber.cpp`
-- **ucontext_t** (1 connections)
+- **Audio** (18 connections) — `docs/IMPLEMENTED.md`
+- **Refermés** (15 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.read8()** (10 connections) — `src/core/DmaSound.hpp`
+- **played()** (8 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **5. Son (YM2149, DMA STE, Microwire/LMC1992) — `YM2149.cpp`, `DmaSound.cpp` ↔ `psg.c`, `sound.c`, `dmaSnd.c`** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts voulus — ne pas réaligner** (7 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
+- **.reset()** (4 connections) — `src/io/Mfp.hpp`
+- **testTtDmaSoundClock()** (4 connections) — `tests/tt_dmasound_clock_logic.cpp`
+- **.rdDmaSnd()** (3 connections) — `src/core/Bus.hpp`
+- **.catchUpMicrowire()** (3 connections) — `src/core/DmaSound.hpp`
+- **.fifoRefill()** (3 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
+- **.liveCounter()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
+- **.onHbl()** (3 connections) — `src/core/DmaSound.hpp`
+- **.resbReset()** (3 connections) — `src/core/DmaSound.hpp`
+- **.startNewFrame()** (3 connections) — `src/core/DmaSound.hpp`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.armFrameEnd()** (2 connections) — `src/core/DmaSound.hpp`
+- **.fifoSetStereo()** (2 connections) — `src/core/DmaSound.hpp`
+- **.mwMaskRead()** (2 connections) — `src/core/DmaSound.hpp`
+- **.updateDac()** (2 connections) — `src/core/DmaSound.hpp`
+- **.counter()** (2 connections) — `tests/selftest_logic.cpp`
+- **P2 — Son DMA STE (`dmaSnd.c:737`)** (2 connections) — `docs/CYCLE_ACCURACY.md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 59](Community_59.md) (2 shared connections)
+- [Community 13](Community_13.md) (14 shared connections)
+- [Community 28](Community_28.md) (5 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 162](Community_162.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
+- `docs/CYCLE_ACCURACY.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Mfp.hpp`
+- `tests/selftest_logic.cpp`
+- `tests/tt_dmasound_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 31 (35%)
+- INFERRED: 57 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

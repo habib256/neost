@@ -1,26 +1,30 @@
 # Community 676
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
-- **click** (1 connections) — `src/android/AndroidMenu.hpp`
-- **label** (1 connections) — `src/android/AndroidMenu.hpp`
-- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 70](Community_70.md) (3 shared connections)
+- [Community 470](Community_470.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.hpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (55%)
+- INFERRED: 5 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

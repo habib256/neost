@@ -1,27 +1,28 @@
 # Community 505
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Monitor** (6 connections) — `src/core/Videl.hpp`
-- **Mono** (1 connections) — `src/core/Videl.hpp`
-- **Rgb** (1 connections) — `src/core/Videl.hpp`
-- **Tv** (1 connections) — `src/core/Videl.hpp`
-- **Vga** (1 connections) — `src/core/Videl.hpp`
+- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
+- **CPpmd7_Context_Ref** (1 connections)
+- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
+- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
+- **UInt16** (1 connections)
 
 ## Relationships
 
-- [Community 162](Community_162.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
+- [Community 305](Community_305.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `extern/lzma/Ppmd7.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

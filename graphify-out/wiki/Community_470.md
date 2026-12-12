@@ -1,31 +1,40 @@
 # Community 470
 
-> 6 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
-- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
-- **Machine** (2 connections)
-- **unique_ptr** (1 connections)
+- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
+- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
+- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
+- **.open()** (4 connections) — `src/net/MidiRing.hpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 143](Community_143.md) (3 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 70](Community_70.md) (7 shared connections)
+- [Community 76](Community_76.md) (5 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 508](Community_508.md) (3 shared connections)
+- [Community 676](Community_676.md) (2 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 - [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/cpu_glue_logic.cpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (76%)
-- INFERRED: 4 (24%)
+- EXTRACTED: 16 (43%)
+- INFERRED: 21 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

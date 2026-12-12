@@ -1,30 +1,26 @@
 # Community 628
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **1. Feuille de route du TT030 — mesures sur le fer** (6 connections) — `TODO.md`
-- **.gatedLevel()** (2 connections) — `src/io/Scu.hpp`
-- **Autres travaux du projet** (1 connections) — `TODO.md`
-- **Règles de tenue de ce fichier** (1 connections) — `TODO.md`
-- **Références du projet** (1 connections) — `TODO.md`
+- **Checks** (4 connections) — `tests/blitter_rmw_logic.cpp`
+- **.equal()** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **count** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **failures** (1 connections) — `tests/blitter_rmw_logic.cpp`
 
 ## Relationships
 
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/io/Scu.hpp`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (71%)
-- INFERRED: 2 (29%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

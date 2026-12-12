@@ -1,25 +1,26 @@
 # Community 127
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
 - **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
+- **archiveBits()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **checkArchiveType()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **Questions du 68000** (3 connections) — `TODO.md`
-- **Dette de l'adaptateur CPU** (2 connections) — `TODO.md`
 - **runtime_error** (1 connections)
 
 ## Relationships
 
-- [Community 98](Community_98.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 275](Community_275.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
 - [Community 16](Community_16.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
 - [Community 85](Community_85.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +29,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (50%)
-- INFERRED: 6 (50%)
+- EXTRACTED: 15 (83%)
+- INFERRED: 3 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

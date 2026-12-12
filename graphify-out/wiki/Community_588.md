@@ -1,28 +1,38 @@
 # Community 588
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Relevés du port sur le commit de code `ea55549d`** (6 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Doubles fautes déjà présentes dans les deux cœurs** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Débit sur le poste macOS arm64** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Parcours Pacemaker sur STE** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Retours d'exception dans la collection** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
-- **Verdict du comparatif avec le parent** (1 connections) — `docs/MIGRATION_MOIRA_070.md`
+- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai** (2 connections) — `CHANGELOG.md`
+- **2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout** (2 connections) — `CHANGELOG.md`
+- **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
 
 ## Relationships
 
-- [Community 435](Community_435.md) (1 shared connections)
+- [Community 234](Community_234.md) (2 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 286](Community_286.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/MIGRATION_MOIRA_070.md`
+- `CHANGELOG.md`
+- `docs/TT_BRINGUP.md`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (29%)
+- INFERRED: 12 (71%)
 - AMBIGUOUS: 0 (0%)
 
 ---

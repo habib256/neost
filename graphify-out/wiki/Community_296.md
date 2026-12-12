@@ -1,39 +1,52 @@
 # Community 296
 
-> 12 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
-- **.load()** (10 connections) — `src/audio/DriveSoundMix.hpp`
-- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
-- **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
-- **vector** (3 connections)
-- **.reset()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
-- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
-- **string** (2 connections)
+- **Rect** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
+- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **geometry** (1 connections) — `src/libretro/libretro.h`
+- **timing** (1 connections) — `src/libretro/libretro.h`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **h** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **w** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 215](Community_215.md) (5 shared connections)
-- [Community 371](Community_371.md) (4 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 79](Community_79.md) (13 shared connections)
+- [Community 543](Community_543.md) (10 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 582](Community_582.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/DriveSoundMix.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 52 (83%)
+- INFERRED: 11 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

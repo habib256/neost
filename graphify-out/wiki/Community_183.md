@@ -1,56 +1,66 @@
 # Community 183
 
-> 45 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **Videl.cpp** (62 connections) — `src/core/Videl.cpp`
-- **LineMode** (14 connections) — `src/core/Videl.hpp`
-- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
-- **.renderPixels()** (11 connections) — `src/core/Videl.hpp`
-- **.currentMode()** (10 connections) — `src/core/Videl.hpp`
-- **.read8()** (10 connections) — `src/core/Videl.hpp`
-- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
-- **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
-- **.ramWait16()** (8 connections) — `src/core/Videl.hpp`
-- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
-- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
-- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
-- **.lineSpan()** (7 connections) — `src/core/Videl.hpp`
-- **fill()** (7 connections) — `src/core/Videl.cpp`
-- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
-- **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
-- **.locate()** (6 connections) — `src/core/Videl.hpp`
-- **.renderAll()** (6 connections) — `src/core/Videl.hpp`
-- **beam_** (6 connections) — `src/core/Videl.hpp`
-- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
-- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
-- **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
-- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
-- **.falconArgb()** (4 connections) — `src/core/Videl.hpp`
-- **.logPalette()** (4 connections) — `src/core/Videl.hpp`
-- *... and 20 more nodes in this community*
+- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
+- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
+- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
+- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
+- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
+- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
+- **.mountedCartPath()** (7 connections) — `src/core/Bus.hpp`
+- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
+- **GLFWwindow** (7 connections)
+- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
+- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
+- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
+- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
+- **hostWindowFocused()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **mouseReachesSt()** (3 connections) — `src/gui/InputCallbacks.cpp`
+- **Machine** (3 connections)
+- **holdKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **releaseHeldKeys()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- **sendKey()** (2 connections) — `src/gui/InputCallbacks.cpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (39 shared connections)
-- [Community 155](Community_155.md) (17 shared connections)
-- [Community 167](Community_167.md) (12 shared connections)
-- [Community 170](Community_170.md) (6 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 54](Community_54.md) (13 shared connections)
+- [Community 86](Community_86.md) (11 shared connections)
+- [Community 558](Community_558.md) (5 shared connections)
+- [Community 91](Community_91.md) (5 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Community 216](Community_216.md) (3 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 90](Community_90.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.cpp`
-- `src/core/Videl.hpp`
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/InputCallbacks.cpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/util/DesktopPointer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 142 (76%)
-- INFERRED: 44 (24%)
+- EXTRACTED: 65 (55%)
+- INFERRED: 53 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

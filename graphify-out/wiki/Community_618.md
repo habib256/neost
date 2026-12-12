@@ -1,26 +1,25 @@
 # Community 618
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 247](Community_247.md) (1 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtParams.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1068,19 +1068,23 @@ void Crossbar::applyHeadphoneResponse(float* st, uint32_t frames, uint32_t sampl
         headphoneLow_.fill(0.0f);
         return;
     }
-    // [B] Atari Falcon030 Developer Support Package, « Stereo Headphone Output » :
-    // l'ampli d'origine renforce les graves d'environ 6 dB autour de 100 Hz,
-    // avec un effet négligeable vers 1 kHz. [A] Capture VGA de Lockup (CASE_STUDIES.md) :
-    // l'écart de niveau relatif est reproduit par un plateau à un pôle vers 200 Hz.
-    // Normaliser le gain maximal à 1 conserve la marge de la sortie hôte.
-    constexpr double kPoleRadians = 2.0 * 3.14159265358979323846 * 200.0;
-    const float alpha = float(-std::expm1(-kPoleRadians / sampleRate));
+    // [B] Atari Falcon030, schéma rév. A du 28 mai 1992, feuille 10 : R130/C95
+    // et R123/C90 (10 kΩ, 33 nF) en série entre les broches 1 et 5 des LM386.
+    // [B] TI LM386, SNAS545D, § 9.2.1 et 9.2.5 : cette branche est en parallèle
+    // avec la résistance interne de 15 kΩ. Rapport au gain statique : plateau
+    // à Rext/(Rext + Rint) et constante de temps (Rext + Rint) × C.
+    constexpr double kInternalOhms = 15000.0;
+    constexpr double kFeedbackOhms = 10000.0;
+    constexpr double kFeedbackFarads = 33e-9;
+    constexpr double kTotalOhms = kInternalOhms + kFeedbackOhms;
+    constexpr float kDirectGain = float(kFeedbackOhms / kTotalOhms);
+    const float alpha = float(-std::expm1(-1.0 / (kTotalOhms * kFeedbackFarads * sampleRate)));
     for (uint32_t i = 0; i < frames; ++i) {
         for (size_t ch = 0; ch < headphoneLow_.size(); ++ch) {
             float& x = st[2 * i + ch];
             float& low = headphoneLow_[ch];
             low += alpha * (x - low);
-            x = 0.5f * (x + low);
+            x = kDirectGain * x + (1.0f - kDirectGain) * low;
         }
     }
     for (float& low : headphoneLow_)

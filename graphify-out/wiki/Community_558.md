@@ -1,78 +1,74 @@
 # Community 558
 
-> 94 nodes
+> 100 nodes
 
 ## Key Concepts
 
-- **appInit()** (85 connections) — `src/gui/AppInit.cpp`
+- **App.cpp** (71 connections) — `src/gui/App.cpp`
 - **consumeMediaRequests()** (53 connections) — `src/gui/AppLoop.cpp`
 - **App::applyConfig()** (42 connections) — `src/gui/App.cpp`
-- **saveConfig()** (40 connections) — `src/gui/App.cpp`
+- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
 - **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
-- **applyRequests()** (19 connections) — `src/gui/AppLoop.cpp`
+- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
+- **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
 - **string** (18 connections)
 - **machineName()** (17 connections) — `src/core/MachineType.hpp`
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
 - **resolveData()** (16 connections) — `src/gui/App.cpp`
-- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
-- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
-- **.setTtRamSize()** (13 connections) — `src/core/Machine.hpp`
+- **string** (14 connections)
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
 - **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
 - **.resolvePath()** (12 connections) — `src/gui/App.hpp`
-- **.falconFastRam()** (12 connections) — `src/core/Bus.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
-- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
+- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
+- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
+- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
 - **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **cfgPath()** (10 connections) — `src/gui/AppConfig.cpp`
-- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
+- **.unmount()** (9 connections) — `src/io/FalconIde.hpp`
+- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
 - **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- *... and 69 more nodes in this community*
+- **romLoadable()** (9 connections) — `src/gui/App.cpp`
+- **consumeApplyRequests()** (9 connections) — `src/gui/AppLoop.cpp`
+- *... and 75 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (63 shared connections)
-- [Community 86](Community_86.md) (42 shared connections)
-- [Community 10](Community_10.md) (29 shared connections)
-- [Community 47](Community_47.md) (21 shared connections)
-- [Community 594](Community_594.md) (20 shared connections)
-- [Community 49](Community_49.md) (18 shared connections)
-- [Community 79](Community_79.md) (16 shared connections)
-- [Community 27](Community_27.md) (15 shared connections)
-- [Community 196](Community_196.md) (15 shared connections)
+- [Community 54](Community_54.md) (39 shared connections)
+- [Community 10](Community_10.md) (35 shared connections)
+- [Community 86](Community_86.md) (20 shared connections)
+- [Community 42](Community_42.md) (19 shared connections)
+- [Community 94](Community_94.md) (18 shared connections)
+- [Community 64](Community_64.md) (16 shared connections)
+- [Community 91](Community_91.md) (16 shared connections)
 - [Community 1](Community_1.md) (14 shared connections)
-- [Community 94](Community_94.md) (13 shared connections)
-- [Community 373](Community_373.md) (12 shared connections)
+- [Community 548](Community_548.md) (13 shared connections)
+- [Community 573](Community_573.md) (12 shared connections)
+- [Community 170](Community_170.md) (12 shared connections)
+- [Community 103](Community_103.md) (11 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/audio/Audio.hpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `src/android/main_android.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/Rewind.hpp`
-- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
 - `src/gui/App.hpp`
-- `src/gui/AppConfig.cpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
 - `src/gui/AppLoop.cpp`
-- `src/gui/HeatMapHarness.cpp`
-- `src/gui/JoyMap.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
 - `src/io/Fdc.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
+- `tests/falcon_scsi_logic.cpp`
+- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 246 (38%)
-- INFERRED: 408 (62%)
+- EXTRACTED: 283 (47%)
+- INFERRED: 325 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

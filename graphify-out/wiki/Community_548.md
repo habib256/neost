@@ -1,6 +1,6 @@
 # Community 548
 
-> 121 nodes
+> 110 nodes
 
 ## Key Concepts
 
@@ -9,41 +9,41 @@
 - **.transferByte()** (21 connections) — `src/io/Ncr5380.hpp`
 - **.checkState()** (14 connections) — `src/io/Ncr5380.hpp`
 - **.runDma()** (14 connections) — `src/io/TtScsi.hpp`
-- **testAcsiCapacityLimit()** (13 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **fuzzCdRom()** (13 connections) — `tests/fuzz_devices.cpp`
-- **.changeCdRom()** (12 connections) — `src/io/Ncr5380.hpp`
 - **Labels** (10 connections) — `src/io/Ncr5380.hpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **.dataLength()** (10 connections) — `src/io/CdRom.hpp`
-- **testAcsiTransfer()** (10 connections) — `tests/acsi_transfer_logic.cpp`
-- **testCdRom()** (10 connections) — `tests/cdrom_logic.cpp`
-- **.dataLen()** (9 connections) — `src/io/Acsi.hpp`
-- **.status()** (9 connections) — `src/io/Acsi.hpp`
+- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
+- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
 - **.mountCdRom()** (8 connections) — `src/io/Ncr5380.hpp`
+- **.serializeChip()** (8 connections) — `src/io/Ncr5380.hpp`
 - **.writeReg()** (8 connections) — `src/io/Ncr5380.hpp`
-- **.dataIn()** (7 connections) — `src/io/CdRom.hpp`
+- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
 - **.changePhase()** (7 connections) — `src/io/Ncr5380.hpp`
-- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.readBuffer()** (7 connections) — `src/io/Acsi.hpp`
+- **.serialize()** (7 connections) — `src/io/TtScsi.hpp`
 - **Ncr5380::data()** (7 connections) — `src/io/Ncr5380.cpp`
-- **.mountedPath()** (7 connections) — `src/io/Ncr5380.hpp`
-- **.execute()** (6 connections) — `src/io/CdRom.hpp`
+- **.serializeFalcon()** (7 connections) — `src/io/Ncr5380.hpp`
 - **.mount()** (6 connections) — `src/io/Ncr5380.hpp`
-- *... and 96 more nodes in this community*
+- **.dataOut()** (6 connections) — `src/io/CdRom.hpp`
+- **.isCd()** (6 connections) — `src/io/Ncr5380.hpp`
+- **Ncr5380::unmount()** (6 connections) — `src/io/Ncr5380.cpp`
+- **.dmaOut()** (5 connections) — `src/io/Ncr5380.hpp`
+- **.dmaRequest()** (5 connections) — `src/io/Ncr5380.hpp`
+- **.serializeOffset()** (5 connections) — `src/io/Ncr5380.hpp`
+- **.dataLength()** (5 connections) — `src/io/Ncr5380.hpp`
+- **Ncr5380::select()** (5 connections) — `src/io/Ncr5380.cpp`
+- *... and 85 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (37 shared connections)
-- [Community 53](Community_53.md) (24 shared connections)
-- [Community 292](Community_292.md) (16 shared connections)
-- [Community 64](Community_64.md) (12 shared connections)
-- [Community 62](Community_62.md) (9 shared connections)
-- [Community 475](Community_475.md) (9 shared connections)
-- [Community 12](Community_12.md) (8 shared connections)
-- [Community 205](Community_205.md) (7 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 129](Community_129.md) (4 shared connections)
+- [Community 103](Community_103.md) (28 shared connections)
+- [Community 53](Community_53.md) (14 shared connections)
+- [Community 558](Community_558.md) (13 shared connections)
+- [Community 129](Community_129.md) (9 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 12](Community_12.md) (7 shared connections)
+- [Community 64](Community_64.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 - [Community 245](Community_245.md) (2 shared connections)
 
 ## Source Files
@@ -55,16 +55,11 @@
 - `src/io/Ncr5380.cpp`
 - `src/io/Ncr5380.hpp`
 - `src/io/TtScsi.hpp`
-- `tests/acsi_capacity_limit_logic.cpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/cdrom_logic.cpp`
-- `tests/fuzz_devices.cpp`
-- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 204 (56%)
-- INFERRED: 162 (44%)
+- EXTRACTED: 184 (65%)
+- INFERRED: 101 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

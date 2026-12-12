@@ -1,40 +1,58 @@
 # Community 252
 
-> 14 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
-- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
-- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
-- **vector** (1 connections)
-- **Scc** (1 connections)
-- **Scheduler** (1 connections)
-- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
-- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testStateLost()** (25 connections) — `tests/state_lost_logic.cpp`
+- **follow()** (8 connections) — `tests/hog_rig.hpp`
+- **unpark()** (7 connections) — `tests/hog_rig.hpp`
+- **park()** (6 connections) — `tests/hog_rig.hpp`
+- **isLoad()** (6 connections) — `tests/state_lost_logic.cpp`
+- **isRollback()** (6 connections) — `tests/state_lost_logic.cpp`
+- **provoke()** (6 connections) — `tests/state_lost_logic.cpp`
+- **testStateRefusal()** (6 connections) — `tests/state_refusal_logic.cpp`
+- **How** (5 connections) — `tests/state_lost_logic.cpp`
+- **.backup()** (5 connections) — `src/core/StateArchive.hpp`
+- **bare()** (5 connections) — `tests/hog_rig.hpp`
+- **boot()** (5 connections) — `tests/hog_rig.hpp`
+- **Machine** (5 connections)
+- **.blank()** (3 connections) — `src/core/StateArchive.hpp`
+- **.fail()** (3 connections) — `src/core/StateArchive.hpp`
+- **.trial()** (3 connections) — `src/core/StateArchive.hpp`
+- **blitLoop()** (3 connections) — `tests/hog_rig.hpp`
+- **resign()** (3 connections) — `tests/hog_rig.hpp`
+- **vector** (3 connections)
+- **StateArchive** (3 connections)
+- **logged()** (2 connections) — `tests/state_lost_logic.cpp`
+- **unique_ptr** (2 connections)
+- **Eat** (1 connections) — `tests/state_lost_logic.cpp`
+- **Fail** (1 connections) — `tests/state_lost_logic.cpp`
+- **Throw** (1 connections) — `tests/state_lost_logic.cpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 243](Community_243.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 579](Community_579.md) (2 shared connections)
+- [Community 475](Community_475.md) (14 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 332](Community_332.md) (4 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 452](Community_452.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/scc_rx_stop_logic.cpp`
+- `src/core/StateArchive.hpp`
+- `tests/hog_rig.hpp`
+- `tests/state_lost_logic.cpp`
+- `tests/state_refusal_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (82%)
-- INFERRED: 5 (18%)
+- EXTRACTED: 43 (52%)
+- INFERRED: 40 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

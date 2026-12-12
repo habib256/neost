@@ -38,8 +38,8 @@
 - [Community 125](Community_125.md) (1 shared connections)
 - [Community 180](Community_180.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 588](Community_588.md) (1 shared connections)
 
 ## Source Files
 

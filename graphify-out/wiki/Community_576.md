@@ -1,31 +1,29 @@
 # Community 576
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **make_dmasnd_poll_test.py** (8 connections) — `tools/make_dmasnd_poll_test.py`
-- **dbra()** (3 connections) — `tools/make_dmasnd_poll_test.py`
-- **w()** (3 connections) — `tools/make_dmasnd_poll_test.py`
-- **bra_s()** (2 connections) — `tools/make_dmasnd_poll_test.py`
-- **l()** (2 connections) — `tools/make_dmasnd_poll_test.py`
-- **label()** (2 connections) — `tools/make_dmasnd_poll_test.py`
-- **wsum()** (2 connections) — `tools/make_dmasnd_poll_test.py`
+- **Oracle** (7 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.bit()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **.raw()** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **left** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **state** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
+- **value** (1 connections) — `tests/ikbd_sci_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_dmasnd_poll_test.py`
+- `tests/ikbd_sci_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

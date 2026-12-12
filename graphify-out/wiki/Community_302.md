@@ -1,6 +1,6 @@
 # Community 302
 
-> 66 nodes
+> 45 nodes
 
 ## Key Concepts
 
@@ -11,8 +11,6 @@
 - **writeFile()** (15 connections) — `tests/media_writeback_logic.cpp`
 - **readFile()** (14 connections) — `tests/media_writeback_logic.cpp`
 - **testMediaWriteback()** (14 connections) — `tests/media_writeback_logic.cpp`
-- **EventRig** (13 connections) — `tests/fdc_timing_logic.cpp`
-- **CpuRig** (13 connections) — `tests/fdc_timing_logic.cpp`
 - **stImage()** (11 connections) — `tests/media_writeback_logic.cpp`
 - **testAtomicRewrite()** (11 connections) — `tests/media_writeback_logic.cpp`
 - **.mount()** (9 connections) — `tests/media_writeback_logic.cpp`
@@ -29,33 +27,33 @@
 - **testCompanion()** (7 connections) — `tests/media_writeback_logic.cpp`
 - **testProtectedCompanion()** (7 connections) — `tests/media_writeback_logic.cpp`
 - **testStateRecreateGeometry()** (7 connections) — `tests/media_writeback_logic.cpp`
-- *... and 41 more nodes in this community*
+- **testStateSize()** (7 connections) — `tests/media_writeback_logic.cpp`
+- **testStateWriteBackRange()** (7 connections) — `tests/media_writeback_logic.cpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (7 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `tests/fdc_timing_logic.cpp`
 - `tests/media_writeback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 198 (93%)
-- INFERRED: 16 (7%)
+- EXTRACTED: 169 (94%)
+- INFERRED: 11 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

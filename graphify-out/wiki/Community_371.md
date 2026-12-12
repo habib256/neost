@@ -1,47 +1,44 @@
 # Community 371
 
-> 11 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
-- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
-- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
-- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
-- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
-- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **vector** (3 connections)
-- **string** (2 connections)
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 434](Community_434.md) (5 shared connections)
-- [Community 296](Community_296.md) (4 shared connections)
-- [Community 215](Community_215.md) (3 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 502](Community_502.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 294](Community_294.md) (1 shared connections)
+- [Community 205](Community_205.md) (4 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 171](Community_171.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
-- `src/core/Rewind.hpp`
-- `tests/libretro_frontier_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (62%)
-- INFERRED: 15 (38%)
+- EXTRACTED: 29 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

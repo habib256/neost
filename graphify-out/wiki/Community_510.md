@@ -1,26 +1,28 @@
 # Community 510
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **3. MFP 68901 (timers, IACK, GPIP, USART), ACIA 6850, IKBD HD6301, boucles MIDI** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
+- **day** (1 connections) — `src/io/UltraSatan.hpp`
+- **hour** (1 connections) — `src/io/UltraSatan.hpp`
+- **min** (1 connections) — `src/io/UltraSatan.hpp`
+- **month** (1 connections) — `src/io/UltraSatan.hpp`
+- **sec** (1 connections) — `src/io/UltraSatan.hpp`
+- **year** (1 connections) — `src/io/UltraSatan.hpp`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

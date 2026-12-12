@@ -1,6 +1,6 @@
 # Community 538
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
@@ -10,18 +10,19 @@
 - **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
 - **coldBoot()** (4 connections) — `src/web/main_web.cpp`
 - **configureMegaCpu()** (4 connections) — `src/web/main_web.cpp`
+- **neost_load_tos()** (4 connections) — `src/web/main_web.cpp`
 - **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
 - **warmBoot()** (2 connections) — `src/web/main_web.cpp`
 - **function** (2 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (11 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 68](Community_68.md) (13 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 - [Community 262](Community_262.md) (1 shared connections)
 - [Community 389](Community_389.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
 - [Community 20](Community_20.md) (1 shared connections)
 - [Community 446](Community_446.md) (1 shared connections)
@@ -34,8 +35,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (71%)
-- INFERRED: 8 (29%)
+- EXTRACTED: 23 (74%)
+- INFERRED: 8 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

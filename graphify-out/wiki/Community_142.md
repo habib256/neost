@@ -1,53 +1,74 @@
 # Community 142
 
-> 34 nodes
+> 148 nodes
 
 ## Key Concepts
 
+- **subprocess** (233 connections)
+- **tempfile** (180 connections)
 - **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
+- **check_headless_options.py** (31 connections) — `tools/check_headless_options.py`
+- **main()** (19 connections) — `tools/check_headless_options.py`
+- **run_tt_boot.py** (19 connections) — `tools/run_tt_boot.py`
+- **rc_of()** (18 connections) — `tools/check_headless_options.py`
+- **check()** (17 connections) — `tools/check_headless_options.py`
+- **run_linux.py** (15 connections) — `tools/run_linux.py`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **lot_2026_11_12()** (11 connections) — `tools/check_headless_options.py`
+- **test_fpu_transcendental_oracle.py** (11 connections) — `tools/test_fpu_transcendental_oracle.py`
 - **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
 - **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (6 connections) — `tools/run_falcon_demos.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
-- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
-- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
-- **main()** (4 connections) — `tools/run_falcon_demos.py`
-- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
-- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
-- **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **Path** (2 connections)
-- **one()** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
-- **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
-- **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
-- **Démos de la scène sur le STE, le Falcon030 et le TT030 : lancement par le…** (1 connections) — `tools/run_falcon_demos.py`
-- *... and 9 more nodes in this community*
+- **run_net()** (10 connections) — `tools/run_linux.py`
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **run_determinism.py** (10 connections) — `tools/run_determinism.py`
+- **main()** (9 connections) — `tools/run_tt_boot.py`
+- **test_fpu_arithmetic_oracle.py** (9 connections) — `tools/test_fpu_arithmetic_oracle.py`
+- **test_fpu_next_oracle.py** (9 connections) — `tools/test_fpu_next_oracle.py`
+- **test_fpu_unary_oracle.py** (9 connections) — `tools/test_fpu_unary_oracle.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **run_ssh()** (8 connections) — `tools/run_linux.py`
+- **check_floppy_companion_destinations()** (8 connections) — `tools/check_headless_options.py`
+- **check_output_errors()** (8 connections) — `tools/check_headless_options.py`
+- *... and 123 more nodes in this community*
 
 ## Relationships
 
-- [Community 81](Community_81.md) (15 shared connections)
-- [Community 646](Community_646.md) (9 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
+- [Community 81](Community_81.md) (117 shared connections)
+- [Community 565](Community_565.md) (44 shared connections)
+- [Community 26](Community_26.md) (34 shared connections)
+- [Community 41](Community_41.md) (33 shared connections)
+- [Community 289](Community_289.md) (33 shared connections)
+- [Community 401](Community_401.md) (28 shared connections)
+- [Community 38](Community_38.md) (21 shared connections)
+- [Community 646](Community_646.md) (16 shared connections)
+- [Community 61](Community_61.md) (16 shared connections)
+- [Community 3](Community_3.md) (15 shared connections)
+- [Community 23](Community_23.md) (13 shared connections)
+- [Community 48](Community_48.md) (12 shared connections)
 
 ## Source Files
 
+- `tools/check_disk_assets.py`
+- `tools/check_frame_grid.py`
+- `tools/check_gui_captures.py`
+- `tools/check_headless_options.py`
+- `tools/check_hog_park.py`
+- `tools/run_determinism.py`
 - `tools/run_falcon_demos.py`
+- `tools/run_fpu_oracles.py`
+- `tools/run_hatari_suite.py`
+- `tools/run_linux.py`
+- `tools/run_sting_boot.py`
+- `tools/run_tt_boot.py`
+- `tools/test_fpu_arithmetic_oracle.py`
+- `tools/test_fpu_next_oracle.py`
+- `tools/test_fpu_transcendental_oracle.py`
+- `tools/test_fpu_unary_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 787 (99%)
+- INFERRED: 7 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
