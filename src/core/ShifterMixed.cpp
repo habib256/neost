@@ -22,6 +22,11 @@
 // NEOST_SHIFTER_MODEL=0 rend ces lignes par l'ancienne recopie (comparaison).
 static constexpr int kScrollLag = 2;    // [D-RTL] du cycle relevé par le CPU à la bascule du Shifter
 
+// Le Shifter répond par le GSTMCU, servi un créneau sur quatre cycles : une écriture demandée au cycle 82 arrive à
+// 84. La Glue de NeoST garde la date de la demande ; deux cycles suffisent à changer la phase du Shifter, et elle
+// reste. [B] ST-4081 feuille 19 (CMAP au créneau) ; [D-RTL] tools/run_stcpu_raster.py, cas med2.
+static constexpr int64_t busSlot(int64_t cycle) { return (cycle + 3) & ~int64_t(3); }
+
 // Le modèle rend les trames du STE à écritures de résolution ou de fréquence. Il reçoit ses mots de la Glue de
 // NeoST : une haute résolution tenue plus de 24 cycles change la longueur des lignes d'une façon où elle s'écarte
 // du modèle matériel (460 → 508, 0 → 48), et le Shifter garderait un état faux. Ces trames restent à la recopie.
@@ -57,11 +62,11 @@ void Shifter::stepPixelModel(int sl, int ds, const uint8_t* words, int count, in
     }
     out.assign(std::size_t(width) * 2, 0);
     for (int64_t t = line; t < line + 2048; ++t) {
-        while (pixelRes_ < glue_.syncWrites.size() && 193 + 4 * int64_t(glue_.syncWrites[pixelRes_].frameCycle) <= t) {
+        while (pixelRes_ < glue_.syncWrites.size() && 193 + 4 * busSlot(glue_.syncWrites[pixelRes_].frameCycle) <= t) {
             if (glue_.syncWrites[pixelRes_].isRes) pixelIn_.mode = glue_.syncWrites[pixelRes_].val & 3;
             ++pixelRes_;
         }
-        while (pixelScroll_ < scrollDates_.size() && 192 + 4 * (int64_t(scrollDates_[pixelScroll_].frameCycle) + kScrollLag) <= t) {
+        while (pixelScroll_ < scrollDates_.size() && 192 + 4 * busSlot(int64_t(scrollDates_[pixelScroll_].frameCycle) + kScrollLag) <= t) {
             pixelIn_.scroll = scrollDates_[pixelScroll_].count;
             ++pixelScroll_;
         }
@@ -77,7 +82,7 @@ void Shifter::stepPixelModel(int sl, int ds, const uint8_t* words, int count, in
             pixelIn_.din = uint16_t(f.bytes[k] << 8 | f.bytes[k + 1]);
         }
         const bool quiet = !(t & 3) && pixelModel_.canStepLow4(pixelIn_)
-            && (pixelRes_ >= glue_.syncWrites.size() || 193 + 4 * int64_t(glue_.syncWrites[pixelRes_].frameCycle) > t + 3);
+            && (pixelRes_ >= glue_.syncWrites.size() || 193 + 4 * busSlot(glue_.syncWrites[pixelRes_].frameCycle) > t + 3);
         if (quiet) {                                   // rien avant quatre périodes : un pixel de basse résolution
             pixelModel_.stepLow4(pixelIn_);
             const int64_t x = t - (line + 304 + 4 * visFirst);

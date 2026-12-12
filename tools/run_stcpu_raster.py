@@ -6,16 +6,19 @@
 #  Compare chaque pixel hors BLANK (le modèle y sort du noir, NeoST la couleur 0 : question inscrite au
 #  TODO). Échelon `rtl`, grade D, STE seulement. Détail : docs/STCPU_BENCH.md.
 #
-#  Haute résolution (`--kind hi`) hors verdict : après une impulsion, le Shifter du modèle, bloc « moyen »,
-#  garde une phase de 8 pixels jusqu'à la trame suivante. Effet réel ou non, rien ne le dit.
+#  Haute résolution (`--kind hi`) hors verdict : la longueur de ligne s'écarte au-delà de 24 cycles (Glue).
 #
-#  Cas fixes (CASES) : le hardscroll « LO/MED/LO » de Paulo Simoes (`med2` de make_stcpu_raster.py),
-#  quatre largeurs de bascule moyenne résolution posées deux fois dans la trame — toutes les lignes hors
-#  des deux lignes de bascule sont identiques au modèle ; sur elles, la fenêtre moyenne elle-même et la
-#  colonne exacte du rechargement restent en écart (cf. VideoGlue::detectPhaseScroll). Puis les deux
-#  impulsions haute résolution des étalons blankline_stop_ste et blankline_node_late_ste, aux mêmes
-#  cycles : 3 px d'écart chacune, à la colonne de l'écriture (le Shifter sort du monochrome le temps de
-#  la bascule, non modélisé). Verdict : le compte par ligne égale tests/reference/stcpu_raster_cases.json.
+#  Balayage `f60` : quatre dates en écart, toutes à une frontière que la Glue de NeoST place 8 cycles plus tôt
+#  (208 et 216 : fin à 372 ; 384 et 392 : début à 52). À 384, la ligne de 162 octets de NeoST décale les plans de la
+#  trame de 2 octets et 4 colonnes, comme le modèle pour la sienne, à 392 : le Shifter concorde, pas la date.
+#
+#  Cas fixes (CASES) : le hardscroll « LO/MED/LO » de Paulo Simoes (`med2` de make_stcpu_raster.py), quatre
+#  largeurs de bascule moyenne résolution posées deux fois dans la trame. Toutes les autres lignes sont identiques ;
+#  sur les deux lignes de bascule restent 22 à 93 px, parce que ce programme écrit 4 cycles plus tôt chez le modèle
+#  (phase du CPU face au faisceau après la boucle de calage), pas à cause du Shifter : la même bascule à la même
+#  date sort identique dans run_stcpu_lines.py. Puis les deux impulsions haute résolution des étalons blankline_stop_ste et
+#  blankline_node_late_ste : 4 px d'écart chacune, à la colonne de l'écriture (ces trames restent à la recopie).
+#  Verdict : le compte par ligne égale tests/reference/stcpu_raster_cases.json.
 #
 #  Usage : run_stcpu_raster.py [--rebuild] [--write-refs] [--kind f60] [--width 8] [--step 8] [--jobs 8]
 #  Code : 0 si les dates en écart égalent tests/reference/stcpu_raster.json, et les cas fixes
@@ -101,7 +104,10 @@ def one(sc) -> dict:
             t = PIPELINE + (x - 48) * 4 + 1
             if not 0 <= t < len(line) or not (line[t] >> 12) & 1:
                 continue
-            if tuple(((line[t] >> s) & 15) * 17 for s in (8, 4, 0)) != tuple(pix[(y * w + x) * 3:(y * w + x) * 3 + 3]):
+            # Deux demi-pixels par colonne en moyenne résolution : NeoST en rend la moyenne.
+            half = line[t + 2] if t + 2 < len(line) and (line[t + 2] >> 12) & 1 else line[t]
+            want = [(((line[t] >> s) & 15) * 17 + ((half >> s) & 15) * 17) // 2 for s in (8, 4, 0)]
+            if any(abs(pix[(y * w + x) * 3 + c] - want[c]) > 1 for c in range(3)):
                 wrong += 1
                 lines.add(y)
                 per_line[str(y)] = per_line.get(str(y), 0) + 1
