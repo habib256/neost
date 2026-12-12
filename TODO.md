@@ -781,6 +781,12 @@ profils par jeu, triches, options du joueur, shaders GLSL et sortie RF. Jugé pa
 « Cœur libretro ») ; un zip par hôte sort de `release.yml` (jobs `libretro*`). État et
 règles → [`docs/LIBRETRO.md`](docs/LIBRETRO.md) ; guide → `packaging/libretro/README.md`.
 
+- **Toucher sous retour arrière : cadrage hors de l'état** · P3 ⭘ — `applyPointer` convertit le
+  toucher avec le cadre de la dernière trame montrée (`g_s.rx`…`rh`), absent de l'état et figé
+  pendant les trames cachées. Après une reprise, le pointeur GEM peut tomber à quelques pixels de
+  sa place et les deux joueurs divergent (`tools/libretro_fuzz.py --steps 40 --only osk`, graine 1,
+  rouge le 2026-12-12). Convertir avec un cadre déduit du seul état émulé, ou porter le cadre
+  dans le bloc de l'adaptateur, trames cachées comprises.
 - **Coût des états du Falcon dans RetroArch** · P2 ⭘ — le bureau Falcon 4 Mio
   a été mesuré avec le frontend de banc sur Mac. Mesurer l'anticipation et le
   retour arrière en jeu dans RetroArch. [Mesures](docs/LIBRETRO.md#mesure-sur-atari-st)

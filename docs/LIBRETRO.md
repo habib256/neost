@@ -729,7 +729,7 @@ identiques : les `.state` déjà écrits restent lisibles.
 
 `tools/libretro_bench.py --module <cœur> --machines st --passes 3`, même Mac (Apple M1),
 mêmes contenus libres (EmuTOS 192 Ko FR en `system/tos.img`, `disks/diskA.st`, ChuChu
-Rocket sur C:), l'un après l'autre. NeoST : module PGO+LTO de la branche, ST 1 Mo.
+Rocket sur C:, lu dans `hd/CHUCHU_L.ZIP` depuis le 2026-12-12), l'un après l'autre. NeoST : module PGO+LTO de la branche, ST 1 Mo.
 hatariB : v1.1 (`578dd54`, binaire macOS de sa page de releases), **options par défaut**,
 non alignées sur celles de NeoST (précision du 68000, RAM, bordures). La machine était
 chargée (charge moyenne 5 à 6) : ordres de grandeur, pas des écarts fins.

@@ -56,6 +56,7 @@
   "NEOST_WRITE_DIAG": 1,
   "NEOST_FRAME_DIAG": 1,
   "NEOST_QDELTA_DIAG": 1,
+  "NEOST_FALCON_TRACE": "=trames[:détail] : journal du DMA sonore, du VIDEL, du DSP et de la matrice du Falcon (core/FalconTrace). Trace pure, lue aussi par tools/check_web_jspi.mjs.",
   "NEOST_DSP_HOST_TRACE": "échanges TX et HRX, depuis un PC du DSP et pour un nombre borné d’événements",
   "NEOST_HTRACE": "instructions à partir d’un PC choisi, mode bus030 pour les accès au bus et au port DSP",
   "NEOST_HTRACE_PC": 1,

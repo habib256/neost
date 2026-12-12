@@ -15,9 +15,11 @@ Ce que mesure le banc, par machine (ST 1 Mo, puis STE 1 Mo), sur plusieurs passe
   · la mémoire résidente du processus et la taille du module.
 
 Contenus libres du dépôt seulement : EmuTOS (`roms/etos*.img`), `disks/diskA.st`
-(régénérable par `tools/make_floppy.py`) et ChuChu Rocket (`disks/CHUCHU_L/`, freeware),
-recopié sur une disquette FAT12 non amorçable comme le cas `fast_floppy` de
-`tools/run_libretro.py`. Tout est recopié dans un dossier temporaire : rien du dépôt
+(régénérable par `tools/make_floppy.py`) et un programme : ChuChu Rocket (freeware) si
+`hd/CHUCHU_L.ZIP` est là, sinon le programme généré de `tools/run_libretro.py`
+(`bars_program`), comme en CI. Le rapport nomme celui qui a tourné : les durées de l'un ne
+se comparent pas à celles de l'autre. Il est recopié sur une disquette FAT12 non amorçable
+comme le cas `fast_floppy`. Tout est recopié dans un dossier temporaire : rien du dépôt
 n'est monté ni écrit.
 
 Le module est un argument : le banc mesure n'importe quel cœur libretro qui accepte un
@@ -52,9 +54,11 @@ import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+CHUCHU = ROOT / "hd" / "CHUCHU_L.ZIP"   # freeware, hors dépôt (hd/ est ignoré par Git)
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
 
@@ -137,7 +141,7 @@ def light_core_class():
 
 def sandbox(work, machine, is_neost):
     """Dossiers système, sauvegardes et médias, tous dans `work`."""
-    from run_libretro import write_floppy
+    from run_libretro import free_program, write_floppy
     system = work / "system"
     (system / "neost" / "drivesound").mkdir(parents=True)
     for t in FREE_TOS:
@@ -152,9 +156,14 @@ def sandbox(work, machine, is_neost):
     media = work / "media"
     media.mkdir()
     shutil.copy(ROOT / "disks" / "diskA.st", media / "diskA.st")
-    shutil.copytree(ROOT / "disks" / "CHUCHU_L", media / "CHUCHU_L")
-    files = {p.name: p.read_bytes() for p in sorted((ROOT / "disks" / "CHUCHU_L").iterdir())}
-    write_floppy(media / "ChuChu.st", files)
+    program = media / "program"
+    if CHUCHU.exists():
+        with zipfile.ZipFile(CHUCHU) as z:
+            z.extractall(program)
+    else:
+        free_program(media)
+        (media / "BARS_L").rename(program)
+    write_floppy(media / "program.st", {p.name: p.read_bytes() for p in sorted(program.iterdir())})
     return system, saves, media
 
 
@@ -236,7 +245,7 @@ class Bench:
         return None, sum(times)
 
     def wait_title(self, limit=6000):
-        """Trames de l'hôte jusqu'au premier écran coloré de ChuChu Rocket (plus de huit
+        """Trames de l'hôte jusqu'au premier écran coloré du programme (plus de huit
         couleurs, comme le cas fast_floppy de run_libretro.py). Rend aussi les temps des
         trames de chargement : témoin du lecteur allumé, passé le démarrage du TOS."""
         times, loading = [], []
@@ -381,7 +390,7 @@ def worker(module, machine, work, params, result_path):
 
         # 3. Chargement d'un programme depuis la disquette (autorun), chargement accéléré,
         #    puis les états avec une disquette de 720 Ko montée, lecteur au repos.
-        assert c.load(media / "ChuChu.st"), "load ChuChu.st failed"
+        assert c.load(media / "program.st"), "load program.st failed"
         k, times, loading = b.wait_title()
         out["title_host_frames"] = k
         if k is not None:
@@ -391,11 +400,11 @@ def worker(module, machine, work, params, result_path):
         b.states("disk_", it)
         c.lib.retro_unload_game()
 
-        # 4. Programme actif : le même ChuChu Rocket lancé depuis C: (GEMDOS), à son
+        # 4. Programme actif : le même programme lancé depuis C: (GEMDOS), à son
         #    écran titre. Pas de disquette : en démonstration, le jeu relit la sienne
         #    par moments, et chaque retro_run ferait alors jusqu'à huit trames.
         if is_neost:
-            assert c.load(media / "CHUCHU_L" / "CHUCHU.TOS"), "load CHUCHU.TOS failed"
+            assert c.load(next((media / "program").glob("*.TOS"))), "load program failed"
             k, _, _ = b.wait_title()
             out["program_title_frames"] = k
             if k is not None:
@@ -411,7 +420,7 @@ def worker(module, machine, work, params, result_path):
         if is_neost:
             c.set_option("neost_fast_floppy", "disabled")
             c.options_changed = False
-            assert c.load(media / "ChuChu.st")
+            assert c.load(media / "program.st")
             k, times, loading = b.wait_title(limit=8000)
             out["title_exact_frames"] = k
             if k is not None:
@@ -453,10 +462,10 @@ ROWS = [
     ("desktop_disk_frames", "Trames jusqu'au bureau, disks/diskA.st", "trames", "v"),
     ("desktop_disk_core_ms", "Temps de cœur jusqu'au bureau, diskA.st", "ms", "v"),
     ("idle_frame_ms", "Trame émulée, bureau au repos", "ms", "t"),
-    ("program_frame_ms", "Trame émulée après le lancement de ChuChu Rocket (NeoST, C:)", "ms", "t"),
+    ("program_frame_ms", "Trame émulée après le lancement du programme (NeoST, C:)", "ms", "t"),
     ("loading_exact_frame_ms", "Trame émulée, chargement disquette (vitesse exacte)", "ms", "t"),
     ("loading_fast_frame_ms", "retro_run, chargement disquette accéléré (≤ 8 trames)", "ms", "t"),
-    ("title_host_frames", "Trames de l'hôte jusqu'au titre (ChuChu.st, accéléré)", "trames", "v"),
+    ("title_host_frames", "Trames de l'hôte jusqu'au titre (program.st, accéléré)", "trames", "v"),
     ("title_core_ms", "Temps de cœur jusqu'au titre (accéléré)", "ms", "v"),
     ("title_exact_frames", "Trames jusqu'au titre (vitesse exacte)", "trames", "v"),
     ("title_exact_core_ms", "Temps de cœur jusqu'au titre (vitesse exacte)", "ms", "v"),
@@ -536,7 +545,8 @@ def markdown(report, baseline=None):
              f"{report['passes']} passes, module `{report['module']}` ({report['core']}).",
              f"Charge de l'hôte (moyenne sur 1 min) : {report['load_before']:.1f} au début, "
              f"{report['load_after']:.1f} à la fin. Médiane des passes [min – max] ; chaque passe "
-             "donne la médiane de ses itérations.", ""]
+             "donne la médiane de ses itérations. Programme : "
+             f"{report.get('program', 'ChuChu Rocket')}.", ""]
     head = "| Grandeur | Unité | " + " | ".join(MACHINES[m]["label"] for m in machines)
     sep = "|---|---|" + "---|" * len(machines)
     if baseline:
@@ -608,6 +618,7 @@ def main():
               "options": dict(o.split("=", 1) for o in args.option)}
     report = {"date": time.strftime("%Y-%m-%d"), "host": host_label(), "passes": args.passes,
               "module": str(module), "module_sizes": module_sizes(module),
+              "program": "ChuChu Rocket" if CHUCHU.exists() else "bars_program (run_libretro.py)",
               "load_before": os.getloadavg()[0], "machines": machines, "raw": {}, "aggregate": {}}
     for m in machines:
         report["raw"][m] = []

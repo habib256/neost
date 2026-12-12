@@ -148,7 +148,7 @@ def scripted(c, frames, seed):
 def stage_reload(c, media, rng, steps, log, work):
     """Même contenu rechargé = même état, quoi qu'on ait chargé entre-temps."""
     contents = [media / "diskA.st", media / "PDATS295.msa", media / "two.m3u",
-                media / "CHUCHU_L" / "CHUCHU.TOS", None, media / "CHUCHU_L.ZIP"]
+                media / "BARS_L" / "BARS.TOS", None, media / "BARS_L.ZIP"]
     saves = work / "saves"
 
     def fresh(content, seed, frames=60):
@@ -386,7 +386,7 @@ def stage_content(c, media, rng, steps, log, work):
     se charge ensuite comme d'habitude."""
     bad = work / "bad"
     bad.mkdir()
-    zipdata = (media / "CHUCHU_L.ZIP").read_bytes()
+    zipdata = (media / "BARS_L.ZIP").read_bytes()
     files = {
         "empty.st": b"", "empty.msa": b"", "empty.stx": b"", "empty.ipf": b"", "empty.dim": b"",
         "tiny.st": b"\x60", "random.st": rng.randbytes(737280), "odd.st": rng.randbytes(1000),
@@ -532,7 +532,7 @@ def stage_chaos(c, media, rng, steps, log, work):
     for step in range(steps):
         op = rng.random()
         if op < 0.05 or c.lib.retro_serialize_size() == 0:
-            content = rng.choice([media / "diskA.st", media / "two.m3u", None, media / "CHUCHU_L" / "CHUCHU.TOS"])
+            content = rng.choice([media / "diskA.st", media / "two.m3u", None, media / "BARS_L" / "BARS.TOS"])
             log(f"chaos {step}: load {content}")
             c.load(content)
         elif op < 0.25:
@@ -793,7 +793,7 @@ def stage_profiles(c, media, rng, steps, log, work):
             sep = rng.choice(["\n", "\r\n", "\r"])
             data = sep.join(lines).encode("utf-8", "surrogateescape")
         path.write_bytes(data)
-        content = rng.choice([media / "diskA.st", media / "two.m3u", media / "CHUCHU_L.ZIP", None])
+        content = rng.choice([media / "diskA.st", media / "two.m3u", media / "BARS_L.ZIP", None])
         log(f"profiles step {step}: {len(data)} bytes, content {content}")
         assert c.load(content), f"{content} refused with a damaged profile file"
         loads += 1

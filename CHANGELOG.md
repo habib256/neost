@@ -73,6 +73,16 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-12 — ChuChu Rocket hors du dépôt, CI de nouveau verte
+
+- `NEOST_FALCON_TRACE` est classée parmi les traces dans `tools/env_locks.json`. Son
+  absence faisait échouer les paliers `fast` et `full` depuis `52759fc1`.
+- ChuChu Rocket quitte `disks/` et `gemdos/` et reste dans `hd/`, hors de Git. Les bancs
+  libretro (`run_libretro.py`, `libretro_fuzz.py`) génèrent leur programme d'essai. Les cas
+  du programme lancé seul et du ZIP vérifient ses seize couleurs à l'écran, sans
+  redémarrage de la machine. `libretro_bench.py`, qui entraîne aussi le PGO des paquets, prend
+  ChuChu dans `hd/CHUCHU_L.ZIP` s'il est là, sinon le programme généré, et nomme celui qui a tourné.
+
 ## 2026-12-12 — Rejeu de Lost Blubb, X-tasie et Agony
 
 - Le banc Falcon/TT pilote le menu de Lost Blubb et le centrage de X-tasie à la souris.

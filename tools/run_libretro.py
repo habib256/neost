@@ -3,8 +3,9 @@
 
 Chaque cas tourne dans son propre processus (un module par processus, ctypes) et
 rend OK ou FAIL avec ce qu'il a mesuré. Médias libres du dépôt seulement : EmuTOS
-(roms/etos*), disks/diskA.st, disks/PDATS295.msa, disks/CHUCHU_L/CHUCHU.TOS. Tout
-est recopié dans un dossier temporaire : rien du dépôt n'est monté ni écrit.
+(roms/etos*), disks/diskA.st, disks/PDATS295.msa, et un programme généré ici
+(bars_program). Tout est recopié dans un dossier temporaire : rien du dépôt n'est monté
+ni écrit.
 
   python3 tools/run_libretro.py [--module build-libretro/neost_libretro.dylib] [--only NOM]
 
@@ -75,10 +76,53 @@ def sandbox(work):
     media.mkdir()
     shutil.copy(ROOT / "disks" / "diskA.st", media / "diskA.st")
     shutil.copy(ROOT / "disks" / "PDATS295.msa", media / "PDATS295.msa")
-    shutil.copytree(ROOT / "disks" / "CHUCHU_L", media / "CHUCHU_L")
-    shutil.copy(ROOT / "disks" / "CHUCHU_L.ZIP", media / "CHUCHU_L.ZIP")
+    free_program(media)
     (media / "two.m3u").write_text("diskA.st|Boot disk\nPDATS295.msa|Public domain\n")
     return work / "system", work / "saves", media
+
+
+def bars_program(size=300 * 1024):
+    """Programme GEMDOS libre de `size` octets : seize couleurs en barres verticales,
+    redessinées sans fin. Le bourrage donne au chargement depuis la disquette une durée
+    mesurable."""
+    w = [0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,   # Super(0)
+         0x2078, 0x044E,                            # dessin : movea.l _v_bas_ad.w,a0
+         0x43F8, 0x8240, 0x45FA, 0]                 # lea $FFFF8240.w,a1 ; lea palette(pc),a2
+    palette = len(w) - 1
+    w += [0x700F, 0x32DA, 0x51C8, 0xFFFC,           # moveq #15,d0 ; move.w (a2)+,(a1)+ ; dbra d0
+          0x323C, 249, 0x45FA, 0]                   # move.w #249,d1 ; lea barres(pc),a2
+    bars = len(w) - 1
+    w += [0x701F, 0x20DA, 0x51C8, 0xFFFC,           # moveq #31,d0 ; move.l (a2)+,(a0)+ ; dbra d0
+          0x51C9, 0xFFF2]                           # dbra d1,lea barres
+    w += [0x6000, (2 * (5 - (len(w) + 1))) & 0xFFFF]   # bra.w dessin (mot 5)
+    w[palette] = 2 * (len(w) - palette)
+    w += [0x000, 0x700, 0x070, 0x007, 0x770, 0x707, 0x077, 0x777,
+          0x300, 0x030, 0x003, 0x330, 0x303, 0x033, 0x333, 0x740]
+    w[bars] = 2 * (len(w) - bars)
+    w += [0xFFFF if colour >> plane & 1 else 0 for colour in range(16) for plane in range(4)]
+    return w + [0x4E71] * (size // 2 - len(w))
+
+
+def assert_bars(c):
+    """Le programme généré tourne : ses seize couleurs à l'écran, sans redémarrage."""
+    raw = c.frame[2]
+    colours = {bytes(raw[i:i + 3]) for i in range(0, len(raw), 4)}
+    assert len(colours) >= 16, f"{len(colours)} colours on screen"
+    assert not any("restarted" in m for m in c.messages), c.messages
+
+
+def free_program(media):
+    """Dossier BARS_L/ et archive BARS_L.ZIP : programme, données et texte, comme un jeu
+    GEMDOS distribué en ZIP. Le nom de l'archive commence par celui du programme."""
+    import zipfile
+    d = media / "BARS_L"
+    d.mkdir()
+    write_prg(d / "BARS.TOS", bars_program())
+    (d / "BARS.DAT").write_bytes(bytes(i * 7 & 0xFF for i in range(20000)))
+    (d / "BARS.TXT").write_bytes(b"NeoST libretro bench program\r\n")
+    with zipfile.ZipFile(media / "BARS_L.ZIP", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(d.iterdir()):
+            z.write(f, f.name)
 
 
 def core(module, work, options=None, av_enable=3, language=0, saves_as=str, *, midi_ports="io"):
@@ -345,14 +389,14 @@ def case_media_namesakes(module, work):
 
 
 def case_fast_floppy(module, work):
-    """Chargement accéléré : ChuChu Rocket (330 Ko) copié sur une disquette non amorçable,
+    """Chargement accéléré : un programme de 300 Kio copié sur une disquette non amorçable,
     lancé par l'autorun ; trames de l'hôte jusqu'à son premier écran coloré."""
     def frames_to_title(opts):
         c, media = core(module, work / opts["neost_fast_floppy"], opts)
-        files = {p.name: p.read_bytes() for p in sorted((media / "CHUCHU_L").iterdir())}
-        write_floppy(media / "ChuChu.st", files)
-        assert c.load(media / "ChuChu.st")
-        assert "starts A:\\CHUCHU.TOS" in c.messages[0], c.messages
+        files = {p.name: p.read_bytes() for p in sorted((media / "BARS_L").iterdir())}
+        write_floppy(media / "Bars.st", files)
+        assert c.load(media / "Bars.st")
+        assert "starts A:\\BARS.TOS" in c.messages[0], c.messages
         for n in range(1, 6000):
             c.run(1)
             if n % 10 == 0 and len(set(c.frame[2][i:i + 3] for i in range(0, len(c.frame[2]), 4 * 13))) > 8:
@@ -361,15 +405,16 @@ def case_fast_floppy(module, work):
     fast = frames_to_title({"neost_fast_floppy": "enabled"})
     slow = frames_to_title({"neost_fast_floppy": "disabled"})
     assert fast and slow and fast < slow, f"fast {fast}, slow {slow}"
-    return f"ChuChu Rocket title after {fast} host frames (fast) vs {slow} (exact speed)"
+    return f"first coloured screen after {fast} host frames (fast) vs {slow} (exact speed)"
 
 
 def case_program(module, work):
     """Un .TOS démarre seul depuis son dossier, monté en C:."""
     c, media = core(module, work)
-    assert c.load(media / "CHUCHU_L" / "CHUCHU.TOS")
+    assert c.load(media / "BARS_L" / "BARS.TOS")
     c.run(900)
     assert "C:" in c.messages[0], c.messages
+    assert_bars(c)
     return c.messages[0]
 
 
@@ -1620,10 +1665,10 @@ def case_autorun_runahead(module, work):
 def case_zip_program(module, work):
     """Un jeu GEMDOS zippé : l'arbre extrait une fois, le programme démarre sur C:."""
     c, media = core(module, work)
-    assert c.load(media / "CHUCHU_L.ZIP")
+    assert c.load(media / "BARS_L.ZIP")
     assert "on C:" in c.messages[0] and "files on C:" in c.messages[0], c.messages
     c.run(900)
-    assert c.lit_fraction() > 0.3
+    assert_bars(c)
     return c.messages[0]
 
 
