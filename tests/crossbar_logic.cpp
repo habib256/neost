@@ -963,7 +963,7 @@ void testRender() {
         p.x.setSpeakerGate(true);
         checkNear("production : haut-parleur coupé par XSPKON", mix(Crossbar::Output::Speaker), 0.0, 1e-9);
         checkNear("production : casque non coupé, première réponse du filtre",
-                  mix(Crossbar::Output::Headphone), 0.25646, 1e-4);
+                  mix(Crossbar::Output::Headphone), 0.20748, 1e-4);
     }
     // Codec muet (p = 6) : tout est silencieux, PSG compris.
     b.w8(0x35, 6);
@@ -987,7 +987,7 @@ void testHeadphoneResponse() {
         bass += st[2 * i] * st[2 * i];
         mid += st[2 * i + 1] * st[2 * i + 1];
     }
-    checkNear("casque : équilibre 100 Hz / 1 kHz", 10 * std::log10(bass / mid), 4.77, 0.15);
+    checkNear("casque LM386 : équilibre 100 Hz / 1 kHz", 10 * std::log10(bass / mid), 6.23, 0.15);
 }
 
 // ---- Sauvegarde d'état : aller-retour au milieu d'une lecture ----------------------------

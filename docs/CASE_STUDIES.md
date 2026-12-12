@@ -1618,16 +1618,24 @@ d'intro mesure −23,3 / −25,9 dB RMS (gauche / droite) par rapport à
 la musique entre 14,29 et 23,29 s. NeoST donnait −21,5 / −24,4 dB.
 Sur le pic vers 12,74 s, l'écart était de 3,5 / 3,7 dB.
 
-La capture montre environ 6 dB de graves supplémentaires par rapport
-au médium et concorde avec le
-[Falcon030 Developer Support Package, « Stereo Headphone Output »](https://www.atarimania.com/documents/Atari-Falcon030-Developer-Support-Package.pdf#page=59).
-Le rendu casque du Falcon applique donc, après le codec, une
-approximation du renfort analogique avec un pôle à 200 Hz, ajusté sur
-la piste de la vidéo. Elle ramène l'intro à −22,9 / −25,8 dB RMS et
-réduit l'écart sur le pic à 0,9 / 1,5 dB. Le gain maximal est normalisé
-à 1 pour garder la marge de sortie hôte. Le déséquilibre résiduel entre
-canaux et le niveau absolu dépendent aussi de la chaîne de capture,
-dont le réglage n'est pas connu.
+La capture montre environ 6 dB de renfort des graves par rapport au
+médium, conformément au [Falcon030 Developer Support Package, « Stereo Headphone Output »](https://www.atarimania.com/documents/Atari-Falcon030-Developer-Support-Package.pdf#page=59).
+Le premier réglage donnait un pic encore trop fort de 0,9 / 1,5 dB vers
+12,76 s. Le [schéma Atari, rév. A, feuille 10](https://retrotechwiki.com/images/0/0a/Atari_Falcon030_Schematic_Rev_A.pdf#page=10)
+donne le réseau de contre-réaction du LM386, 10 kΩ et 33 nF en série,
+en parallèle des 15 kΩ internes
+([Texas Instruments, LM386, § 9.2.1 et 9.2.5](https://www.ti.com/lit/ds/symlink/lm386.pdf)).
+Le modèle de cet étage donne un pôle à 193 Hz et un gain en haut de
+bande de 0,4 par rapport aux graves. Le gain maximal est normalisé à 1
+pour garder la marge de sortie hôte.
+
+Après correction, le pic en TOS 4.04 VGA est à −8,47 / −9,12 dB
+par rapport à la musique. Il est donc à 0,44 dB ou moins de la piste
+Opus et à 0,36 dB ou moins de la piste AAC. Sous EmuTOS RGB (14 Mio),
+les deux voies du passage correspondent en ordre inverse
+(corrélations 0,991 et 0,995), avec des écarts de pic d'au plus 0,65 dB
+par rapport aux voies correspondantes de l'Opus. La cause de l'ordre
+différent et le réglage de la chaîne de capture restent inconnus.
 
 Les dates de HEN, DSACK0 et de la mise à jour de RX restent à relever sur
 le matériel, voir « Cycles de bus du 68030 sur le Falcon et le TT » dans
