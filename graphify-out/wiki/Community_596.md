@@ -1,29 +1,27 @@
 # Community 596
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **After** (9 connections) — `src/io/Fpu.hpp`
-- **CtrlIn** (1 connections) — `src/io/Fpu.hpp`
-- **GenOp** (1 connections) — `src/io/Fpu.hpp`
-- **MovemIn** (1 connections) — `src/io/Fpu.hpp`
-- **MoveOutDone** (1 connections) — `src/io/Fpu.hpp`
-- **None** (1 connections) — `src/io/Fpu.hpp`
-- **RestoreIn** (1 connections) — `src/io/Fpu.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **hi** (1 connections) — `src/core/Bus.hpp`
+- **lo** (1 connections) — `src/core/Bus.hpp`
+- **machines** (1 connections) — `src/core/Bus.hpp`
+- **name** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (2 shared connections)
-- [Community 288](Community_288.md) (1 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

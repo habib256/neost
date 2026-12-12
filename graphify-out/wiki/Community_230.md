@@ -1,58 +1,49 @@
 # Community 230
 
-> 26 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **PerfWindow** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **PerfCounters** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **retro_unload_game()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **reset** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **Principe** (4 connections) — `docs/LIBRETRO.md`
-- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **.add()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_cheat_reset()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game_special()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **setInputDescriptors()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **count** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **.mean()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **.peak()** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **data** (1 connections) — `src/libretro/libretro.h`
-- **meta** (1 connections) — `src/libretro/libretro.h`
-- **path** (1 connections) — `src/libretro/libretro.h`
-- **size** (1 connections) — `src/libretro/libretro.h`
-- **displayed** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **hidden** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restore** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **save** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **next** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **samples** (1 connections) — `src/libretro/neost_libretro.cpp`
-- *... and 1 more nodes in this community*
+- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
+- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
+- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
+- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
+- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
+- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
+- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_dongles()** (4 connections) — `src/web/main_web.cpp`
+- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
+- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
+- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
+- **function** (2 connections)
 
 ## Relationships
 
-- [Community 609](Community_609.md) (9 shared connections)
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 262](Community_262.md) (4 shared connections)
-- [Community 392](Community_392.md) (1 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
+- [Community 68](Community_68.md) (24 shared connections)
+- [Community 303](Community_303.md) (5 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 445](Community_445.md) (2 shared connections)
+- [Community 541](Community_541.md) (2 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 44 (90%)
-- INFERRED: 5 (10%)
+- EXTRACTED: 46 (75%)
+- INFERRED: 15 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

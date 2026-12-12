@@ -1,29 +1,27 @@
 # Community 580
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
-- **Command** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Free** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
-- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
-- **Status** (1 connections) — `src/io/Ncr5380.hpp`
+- **JoystickMode** (6 connections) — `src/io/Ikbd.hpp`
+- **JOY_AUTO** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_FIRE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_KEYCODE** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_MONITOR** (1 connections) — `src/io/Ikbd.hpp`
+- **JOY_OFF** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ncr5380.hpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

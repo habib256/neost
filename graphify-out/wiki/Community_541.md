@@ -1,41 +1,35 @@
 # Community 541
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
-- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
-- **.coreName()** (6 connections) — `src/core/Cpu68k.hpp`
-- **.setCore()** (5 connections) — `src/core/Cpu68k.hpp`
-- **Cpu68k::Cpu68k()** (5 connections) — `src/core/Cpu68k.cpp`
-- **.initCore()** (3 connections) — `src/core/Cpu68k.hpp`
-- **Bus** (2 connections)
-- **string** (1 connections)
-- **Moira** (1 connections) — `src/core/Cpu68k.hpp`
+- **neost_load_state()** (5 connections) — `src/web/main_web.cpp`
+- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
+- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
+- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
+- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
+- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
+- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 321](Community_321.md) (4 shared connections)
-- [Community 481](Community_481.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 189](Community_189.md) (2 shared connections)
-- [Community 303](Community_303.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 151](Community_151.md) (2 shared connections)
-- [Community 325](Community_325.md) (2 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 230](Community_230.md) (2 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (82%)
-- INFERRED: 6 (18%)
+- EXTRACTED: 19 (86%)
+- INFERRED: 3 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

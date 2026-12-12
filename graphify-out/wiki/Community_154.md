@@ -1,44 +1,58 @@
 # Community 154
 
-> 21 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **map** (1 connections)
-- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
+- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
+- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
+- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
+- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.movep_to()** (4 connections) — `tools/run_falcon_dsp.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 621](Community_621.md) (2 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
+- [Community 151](Community_151.md) (15 shared connections)
+- [Community 95](Community_95.md) (11 shared connections)
+- [Community 325](Community_325.md) (6 shared connections)
+- [Community 142](Community_142.md) (5 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 640](Community_640.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 97 (53%)
+- INFERRED: 86 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

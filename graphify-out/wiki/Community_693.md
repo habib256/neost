@@ -1,29 +1,26 @@
 # Community 693
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
-- **.sel()** (4 connections) — `src/io/StePads.hpp`
-- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
-- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
-- **.stickData()** (2 connections) — `src/io/StePads.hpp`
+- **Checks** (4 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **count** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_mmio_decode_logic.cpp`
 
 ## Relationships
 
-- [Community 106](Community_106.md) (5 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StePads.hpp`
+- `tests/mfp_mmio_decode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (82%)
-- INFERRED: 2 (18%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

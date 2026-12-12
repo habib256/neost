@@ -4,20 +4,21 @@
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/audio/MidiOutHost.hpp`
-- **time_point** (2 connections)
-- **b** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **len** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **msg** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **when** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **Blitter** (1 connections)
+- **Bus** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `tests/blitter_reset_retention_logic.cpp`
 
 ## Audit Trail
 

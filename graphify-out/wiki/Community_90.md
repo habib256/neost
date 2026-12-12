@@ -1,10 +1,11 @@
 # Community 90
 
-> 30 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **DesktopPointer** (26 connections) — `src/util/DesktopPointer.hpp`
+- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
 - **Action** (6 connections) — `src/util/DesktopPointer.hpp`
 - **testDesktopMouse()** (5 connections) — `tests/desktop_mouse_logic.cpp`
 - **.button()** (3 connections) — `src/util/DesktopPointer.hpp`
@@ -28,15 +29,16 @@
 - **u0** (1 connections) — `src/util/DesktopPointer.hpp`
 - **u1** (1 connections) — `src/util/DesktopPointer.hpp`
 - **v0** (1 connections) — `src/util/DesktopPointer.hpp`
-- **v1** (1 connections) — `src/util/DesktopPointer.hpp`
-- *... and 5 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 183](Community_183.md) (2 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
@@ -46,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (89%)
-- INFERRED: 4 (11%)
+- EXTRACTED: 33 (77%)
+- INFERRED: 10 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

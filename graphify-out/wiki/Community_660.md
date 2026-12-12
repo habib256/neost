@@ -1,28 +1,29 @@
 # Community 660
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
-- **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
-- **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
-- **Croisement des deux images et des deux TOS (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Elite sous TOS 2.06 : intro qualifiée et course rejouée (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **FalconIdePort** (7 connections) — `src/core/Bus.hpp`
+- **.ideRead8()** (2 connections) — `src/core/Bus.hpp`
+- **.ideWrite8()** (2 connections) — `src/core/Bus.hpp`
+- **.~FalconIdePort()** (1 connections) — `src/core/Bus.hpp`
 
 ## Relationships
 
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
+- `src/core/Bus.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (78%)
+- INFERRED: 2 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

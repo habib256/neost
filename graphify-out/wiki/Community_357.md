@@ -1,6 +1,6 @@
 # Community 357
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **.stCompatible()** (5 connections) — `src/core/Videl.hpp`
 - **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
 - **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
+- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
 - **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
 - **.falconPaletteByte()** (3 connections) — `src/core/Videl.hpp`
@@ -31,18 +32,16 @@
 
 ## Relationships
 
-- [Community 162](Community_162.md) (5 shared connections)
-- [Community 662](Community_662.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
+- [Community 91](Community_91.md) (6 shared connections)
+- [Community 162](Community_162.md) (6 shared connections)
+- [Community 170](Community_170.md) (3 shared connections)
+- [Community 255](Community_255.md) (3 shared connections)
 - [Community 167](Community_167.md) (2 shared connections)
 - [Community 42](Community_42.md) (2 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 62](Community_62.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (74%)
-- INFERRED: 18 (26%)
+- EXTRACTED: 53 (74%)
+- INFERRED: 19 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

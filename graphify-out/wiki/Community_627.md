@@ -1,36 +1,28 @@
 # Community 627
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
-- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
-- **Bisect** (1 connections) — `DEV.md`
-- **Builds spécialisés** (1 connections) — `DEV.md`
-- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
-- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
+- **Pending** (6 connections) — `src/io/UltraSatan.hpp`
+- **Clock** (1 connections) — `src/io/UltraSatan.hpp`
+- **Name** (1 connections) — `src/io/UltraSatan.hpp`
+- **None** (1 connections) — `src/io/UltraSatan.hpp`
+- **Settings** (1 connections) — `src/io/UltraSatan.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 585](Community_585.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
+- `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

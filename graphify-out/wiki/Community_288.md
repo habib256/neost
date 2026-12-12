@@ -1,55 +1,53 @@
 # Community 288
 
-> 24 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
-- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
-- **.trace()** (2 connections) — `src/io/Fpu.hpp`
-- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
-- **BASE** (1 connections) — `src/io/Fpu.hpp`
-- **buf_** (1 connections) — `src/io/Fpu.hpp`
-- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
-- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
-- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
-- **cmd_** (1 connections) — `src/io/Fpu.hpp`
-- **END** (1 connections) — `src/io/Fpu.hpp`
-- **excVector_** (1 connections) — `src/io/Fpu.hpp`
-- **fp_** (1 connections) — `src/io/Fpu.hpp`
-- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
-- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
-- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
-- **latch_** (1 connections) — `src/io/Fpu.hpp`
-- **pad0_** (1 connections) — `src/io/Fpu.hpp`
-- **pad1_** (1 connections) — `src/io/Fpu.hpp`
-- **pad2_** (1 connections) — `src/io/Fpu.hpp`
-- **pad3_** (1 connections) — `src/io/Fpu.hpp`
-- **present** (1 connections) — `src/io/Fpu.hpp`
-- **response_** (1 connections) — `src/io/Fpu.hpp`
-- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
+- **.read8()** (16 connections) — `src/core/Shifter.hpp`
+- **.videoCounter()** (10 connections) — `src/core/Shifter.hpp`
+- **Refermés** (8 connections) — `docs/HATARI_DIVERGENCES.md`
+- **envFlag()** (7 connections) — `src/core/ShifterInternal.hpp`
+- **A32 — le Shifter perd 1 586 lignes, le GLUE vidéo retrouve son nom (2026-08-28)** (7 connections) — `CHANGELOG.md`
+- **Bug hunt multi-agents (2026-07-29)** (7 connections) — `CHANGELOG.md`
+- **Shifter::lineLenEnv()** (4 connections) — `src/core/Shifter.cpp`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **.rdShifter()** (3 connections) — `src/core/Bus.hpp`
+- **.syncCpuBus()** (3 connections) — `src/core/Shifter.hpp`
+- **A32 : l'état du compteur vidéo n'est plus écrit que par ses méthodes (2026-11-11)** (3 connections) — `CHANGELOG.md`
+- **Passe de cohérence doc ↔ code, 3ᵉ tour (2026-08-19)** (2 connections) — `CHANGELOG.md`
+- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
 
 ## Relationships
 
-- [Community 143](Community_143.md) (19 shared connections)
-- [Community 445](Community_445.md) (8 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 596](Community_596.md) (1 shared connections)
+- [Community 5](Community_5.md) (6 shared connections)
+- [Community 242](Community_242.md) (6 shared connections)
+- [Community 130](Community_130.md) (4 shared connections)
+- [Community 662](Community_662.md) (3 shared connections)
+- [Community 65](Community_65.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
-- [Community 189](Community_189.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 585](Community_585.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fpu.hpp`
+- `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/core/Bus.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (92%)
-- INFERRED: 5 (8%)
+- EXTRACTED: 21 (35%)
+- INFERRED: 39 (65%)
 - AMBIGUOUS: 0 (0%)
 
 ---

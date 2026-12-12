@@ -1,6 +1,6 @@
 # Community 7
 
-> 293 nodes
+> 289 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
 - **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
 - **.firingDue()** (23 connections) — `src/core/Scheduler.hpp`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
 - **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
 - **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
 - **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
@@ -28,23 +29,22 @@
 - **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
 - **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
 - **Blitter::start()** (9 connections) — `src/core/Blitter.cpp`
-- **Ikbd::resetHw()** (9 connections) — `src/io/Ikbd.cpp`
-- *... and 268 more nodes in this community*
+- *... and 264 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (46 shared connections)
+- [Community 10](Community_10.md) (49 shared connections)
 - [Community 6](Community_6.md) (43 shared connections)
-- [Community 467](Community_467.md) (36 shared connections)
-- [Community 20](Community_20.md) (32 shared connections)
+- [Community 467](Community_467.md) (37 shared connections)
+- [Community 20](Community_20.md) (26 shared connections)
 - [Community 13](Community_13.md) (21 shared connections)
 - [Community 25](Community_25.md) (18 shared connections)
-- [Community 71](Community_71.md) (17 shared connections)
 - [Community 85](Community_85.md) (17 shared connections)
+- [Community 71](Community_71.md) (16 shared connections)
 - [Community 334](Community_334.md) (12 shared connections)
-- [Community 481](Community_481.md) (11 shared connections)
+- [Community 481](Community_481.md) (10 shared connections)
+- [Community 191](Community_191.md) (9 shared connections)
 - [Community 64](Community_64.md) (6 shared connections)
-- [Community 475](Community_475.md) (5 shared connections)
 
 ## Source Files
 
@@ -67,8 +67,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 528 (58%)
-- INFERRED: 382 (42%)
+- EXTRACTED: 531 (57%)
+- INFERRED: 394 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

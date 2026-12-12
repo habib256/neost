@@ -1,78 +1,78 @@
 # Community 91
 
-> 59 nodes
+> 181 nodes
 
 ## Key Concepts
 
+- **cstdint** (189 connections)
+- **Bus.hpp** (96 connections) — `src/core/Bus.hpp`
+- **Machine.hpp** (95 connections) — `src/core/Machine.hpp`
+- **memory** (66 connections)
 - **StateArchive.hpp** (65 connections) — `src/core/StateArchive.hpp`
 - **functional** (54 connections)
+- **Bus.hpp** (51 connections) — `src/core/Bus.hpp`
+- **array** (45 connections)
+- **cstddef** (43 connections)
 - **Machine.hpp** (34 connections) — `src/core/Machine.hpp`
+- **Cpu68k.hpp** (31 connections) — `src/core/Cpu68k.hpp`
+- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
 - **Shifter.hpp** (23 connections) — `src/core/Shifter.hpp`
 - **YM2149.hpp** (22 connections) — `src/core/YM2149.hpp`
+- **Acsi.hpp** (20 connections) — `src/io/Acsi.hpp`
 - **Ikbd.hpp** (20 connections) — `src/io/Ikbd.hpp`
 - **Mfp.hpp** (20 connections) — `src/io/Mfp.hpp`
+- **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
+- **Cpu68k.hpp** (18 connections) — `src/core/Cpu68k.hpp`
+- **Osk.hpp** (18 connections) — `src/libretro/Osk.hpp`
+- **InputMap.hpp** (17 connections) — `src/libretro/InputMap.hpp`
+- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
 - **DmaSound.hpp** (16 connections) — `src/core/DmaSound.hpp`
+- **FalconIde.hpp** (16 connections) — `src/io/FalconIde.hpp`
 - **MidiAcia.hpp** (16 connections) — `src/io/MidiAcia.hpp`
-- **AudioMix.hpp** (15 connections) — `src/core/AudioMix.hpp`
-- **Rtc.hpp** (13 connections) — `src/io/Rtc.hpp`
-- **UltraSatan.hpp** (13 connections) — `src/io/UltraSatan.hpp`
-- **Crossbar.hpp** (12 connections) — `src/core/Crossbar.hpp`
-- **HayesModem.hpp** (12 connections) — `src/net/HayesModem.hpp`
-- **Isp1160.hpp** (11 connections) — `src/io/Isp1160.hpp`
-- **Blitter.hpp** (11 connections) — `src/core/Blitter.hpp`
-- **Scc.hpp** (11 connections) — `src/io/Scc.hpp`
-- **AudioMix.hpp** (11 connections) — `src/core/AudioMix.hpp`
-- **Dsp56001.hpp** (11 connections) — `src/io/Dsp56001.hpp`
-- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
-- **Crossbar.hpp** (10 connections) — `src/core/Crossbar.hpp`
-- **EscpPrinter.hpp** (10 connections) — `src/io/EscpPrinter.hpp`
-- **DspSsiLink** (9 connections) — `src/io/Dsp56001.hpp`
-- **shifter_state_geometry_logic.cpp** (9 connections) — `tests/shifter_state_geometry_logic.cpp`
-- **Dsp56001.hpp** (9 connections) — `src/io/Dsp56001.hpp`
-- *... and 34 more nodes in this community*
+- *... and 156 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (76 shared connections)
-- [Community 573](Community_573.md) (76 shared connections)
-- [Community 86](Community_86.md) (38 shared connections)
-- [Community 189](Community_189.md) (14 shared connections)
-- [Community 14](Community_14.md) (11 shared connections)
-- [Community 214](Community_214.md) (8 shared connections)
-- [Community 662](Community_662.md) (7 shared connections)
-- [Community 133](Community_133.md) (6 shared connections)
-- [Community 94](Community_94.md) (6 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 128](Community_128.md) (5 shared connections)
-- [Community 76](Community_76.md) (5 shared connections)
+- [Community 475](Community_475.md) (221 shared connections)
+- [Community 573](Community_573.md) (205 shared connections)
+- [Community 86](Community_86.md) (43 shared connections)
+- [Community 214](Community_214.md) (32 shared connections)
+- [Community 76](Community_76.md) (22 shared connections)
+- [Community 14](Community_14.md) (20 shared connections)
+- [Community 662](Community_662.md) (20 shared connections)
+- [Community 65](Community_65.md) (16 shared connections)
+- [Community 158](Community_158.md) (12 shared connections)
+- [Community 609](Community_609.md) (12 shared connections)
+- [Community 27](Community_27.md) (10 shared connections)
+- [Community 127](Community_127.md) (10 shared connections)
 
 ## Source Files
 
+- `extern/moira/Moira/MoiraSerialization.h`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.hpp`
 - `src/core/AudioMix.cpp`
 - `src/core/AudioMix.hpp`
+- `src/core/BitmapView.hpp`
 - `src/core/Blitter.hpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Crossbar.hpp`
+- `src/core/DebugReport.hpp`
 - `src/core/DmaSound.hpp`
 - `src/core/EmuFiber.hpp`
+- `src/core/Framing.cpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatSession.hpp`
 - `src/core/Machine.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/StateArchive.hpp`
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Dsp56001Core.hpp`
-- `src/io/Dsp56001Disasm.cpp`
-- `src/io/EscpModels.hpp`
-- `src/io/EscpPrinter.hpp`
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
-- `src/io/Isp1160.hpp`
+- `src/core/MmuGlue.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 447 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 1492 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

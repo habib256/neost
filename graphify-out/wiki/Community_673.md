@@ -1,27 +1,25 @@
 # Community 673
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (1 connections)
-- **Sector** (1 connections)
+- **Checks** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **count** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_media_change_logic.cpp`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

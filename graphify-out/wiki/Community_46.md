@@ -1,11 +1,12 @@
 # Community 46
 
-> 35 nodes
+> 42 nodes
 
 ## Key Concepts
 
 - **Shifter::glueSelfTest()** (26 connections) — `src/core/VideoGlue.cpp`
 - **.renderLine()** (15 connections) — `src/core/Shifter.hpp`
+- **Shifter::renderGlueFrame()** (13 connections) — `src/core/Shifter.cpp`
 - **Shifter::finishFrame()** (12 connections) — `src/core/Shifter.cpp`
 - **.resizeFor()** (11 connections) — `src/core/Shifter.hpp`
 - **Shifter::beginFrame()** (10 connections) — `src/core/Shifter.cpp`
@@ -14,6 +15,7 @@
 - **Shifter::spec512SelfTest()** (9 connections) — `src/core/Shifter.cpp`
 - **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
 - **.bordered()** (8 connections) — `src/core/Shifter.hpp`
+- **.scrollCounterAdvance()** (7 connections) — `src/core/Shifter.hpp`
 - **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
 - **.rasterWidth()** (7 connections) — `src/core/Shifter.hpp`
 - **Shifter::renderFrame()** (7 connections) — `src/core/Shifter.cpp`
@@ -25,26 +27,24 @@
 - **Shifter::commitScanline()** (5 connections) — `src/core/VideoCounter.cpp`
 - **.supportsPalTop()** (5 connections) — `src/core/Shifter.hpp`
 - **.beginFrame()** (4 connections) — `src/core/Shifter.hpp`
-- **.palTopBackgroundRows()** (4 connections) — `src/core/Shifter.hpp`
-- **.finishTtFrame()** (3 connections) — `src/core/Shifter.hpp`
-- **.finishVidelFrame()** (3 connections) — `src/core/Shifter.hpp`
-- **Fin de trame du Shifter dans Vector Rally** (3 connections) — `docs/LIBRETRO.md`
-- *... and 10 more nodes in this community*
+- **.decodeWindowIndices()** (4 connections) — `src/core/Shifter.hpp`
+- **.steBorderBytes()** (4 connections) — `src/core/Shifter.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
 - [Community 5](Community_5.md) (33 shared connections)
-- [Community 242](Community_242.md) (13 shared connections)
-- [Community 662](Community_662.md) (10 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
+- [Community 242](Community_242.md) (16 shared connections)
+- [Community 662](Community_662.md) (16 shared connections)
 - [Community 120](Community_120.md) (5 shared connections)
 - [Community 292](Community_292.md) (5 shared connections)
-- [Community 296](Community_296.md) (4 shared connections)
+- [Community 353](Community_353.md) (3 shared connections)
+- [Community 65](Community_65.md) (3 shared connections)
 - [Community 262](Community_262.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 255](Community_255.md) (2 shared connections)
 - [Community 272](Community_272.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
+- [Community 288](Community_288.md) (2 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 116 (74%)
-- INFERRED: 40 (26%)
+- EXTRACTED: 137 (77%)
+- INFERRED: 42 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -22,9 +22,8 @@
 
 - [Community 430](Community_430.md) (20 shared connections)
 - [Community 86](Community_86.md) (10 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
 - [Community 333](Community_333.md) (4 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
 - [Community 150](Community_150.md) (1 shared connections)
 - [Community 423](Community_423.md) (1 shared connections)

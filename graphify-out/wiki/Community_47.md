@@ -1,60 +1,67 @@
 # Community 47
 
-> 36 nodes
+> 77 nodes
 
 ## Key Concepts
 
+- **main()** (99 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (35 connections) — `src/core/Rewind.hpp`
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
 - **.blocker()** (15 connections) — `src/core/Rewind.hpp`
 - **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
+- **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
 - **Snap** (8 connections) — `src/core/Rewind.hpp`
+- **falconCpuIs040()** (7 connections) — `src/core/MachineType.hpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
 - **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
+- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
+- **.falconCpuConfig_()** (5 connections) — `src/core/Machine.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- **.lastLoadReset()** (4 connections) — `src/core/Machine.hpp`
 - **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
+- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
+- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
+- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
+- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
 - **.trim()** (3 connections) — `src/core/Rewind.hpp`
-- **size_t** (3 connections)
-- **Machine** (3 connections)
-- **.trim()** (2 connections) — `src/core/Rewind.hpp`
-- **Rewind::clear()** (2 connections) — `src/core/Rewind.cpp`
-- **.taken()** (2 connections) — `src/core/Rewind.hpp`
-- **Rewind::trim()** (2 connections) — `src/core/Rewind.cpp`
-- **set** (2 connections)
-- **.bytes()** (1 connections) — `src/core/Rewind.hpp`
-- **.bytes()** (1 connections) — `src/core/Rewind.hpp`
-- **.clear()** (1 connections) — `src/core/Rewind.hpp`
-- **.clear()** (1 connections) — `src/core/Rewind.hpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **deque** (1 connections)
-- **shared_ptr** (1 connections)
-- **vector** (1 connections)
-- **MediaCopy** (1 connections)
-- *... and 11 more nodes in this community*
+- **.close()** (3 connections) — `src/core/Tracer.hpp`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 12](Community_12.md) (6 shared connections)
-- [Community 62](Community_62.md) (4 shared connections)
-- [Community 151](Community_151.md) (4 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 174](Community_174.md) (3 shared connections)
-- [Community 303](Community_303.md) (3 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 117](Community_117.md) (2 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 183](Community_183.md) (2 shared connections)
+- [Community 573](Community_573.md) (18 shared connections)
+- [Community 594](Community_594.md) (12 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 54](Community_54.md) (7 shared connections)
+- [Community 196](Community_196.md) (7 shared connections)
+- [Community 118](Community_118.md) (5 shared connections)
+- [Community 174](Community_174.md) (5 shared connections)
+- [Community 62](Community_62.md) (5 shared connections)
+- [Community 499](Community_499.md) (5 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 27](Community_27.md) (5 shared connections)
+- [Community 70](Community_70.md) (5 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (67%)
-- INFERRED: 30 (33%)
+- EXTRACTED: 156 (57%)
+- INFERRED: 120 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

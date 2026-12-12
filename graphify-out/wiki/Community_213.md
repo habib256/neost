@@ -1,64 +1,43 @@
 # Community 213
 
-> 26 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **size_t** (4 connections)
-- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
-- **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
-- **vector** (3 connections)
-- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
-- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.consumed()** (2 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **Patch local : reset gardé (2026-07-08)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **length** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **position** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
-- **addr** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **completed** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **data** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **pc** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **ssw** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
-- *... and 1 more nodes in this community*
+- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
+- **main()** (14 connections) — `tools/run_fx68k_bench.py`
+- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
+- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
+- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
+- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
+- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
+- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
+- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
+- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
+- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
+- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
+- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
+- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
+- **Path** (2 connections)
+- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
+- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
+- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
 
 ## Relationships
 
-- [Community 284](Community_284.md) (4 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 217](Community_217.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 424](Community_424.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 81](Community_81.md) (6 shared connections)
+- [Community 142](Community_142.md) (5 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/CPU_SWAP_GATE.md`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraSerialization.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
-- `src/core/Cpu68k.hpp`
+- `tools/run_fx68k_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (77%)
-- INFERRED: 13 (23%)
+- EXTRACTED: 49 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

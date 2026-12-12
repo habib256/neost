@@ -1,11 +1,10 @@
 # Community 172
 
-> 37 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **Dev** (25 connections) — `src/io/Acsi.hpp`
-- **OverlayState** (12 connections) — `src/io/Acsi.hpp`
 - **DiskBase** (5 connections) — `src/io/Acsi.hpp`
 - **Performance** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **.rememberBases()** (4 connections) — `src/io/Acsi.hpp`
@@ -29,11 +28,12 @@
 - **readOnly** (1 connections) — `src/io/Acsi.hpp`
 - **scsiVersion** (1 connections) — `src/io/Acsi.hpp`
 - **setLastBlockAddr** (1 connections) — `src/io/Acsi.hpp`
-- *... and 12 more nodes in this community*
+- **standalone** (1 connections) — `src/io/Acsi.hpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (11 shared connections)
+- [Community 103](Community_103.md) (8 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
 - [Community 200](Community_200.md) (1 shared connections)
 - [Community 79](Community_79.md) (1 shared connections)
@@ -45,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (98%)
+- EXTRACTED: 41 (98%)
 - INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 

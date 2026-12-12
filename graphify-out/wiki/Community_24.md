@@ -1,6 +1,6 @@
 # Community 24
 
-> 74 nodes
+> 71 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
 - **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
 - **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **build()** (7 connections) — `tools/make_netusbee_test.py`
 - **build()** (7 connections) — `tools/make_usatan_hd.py`
 - **build_prg()** (7 connections) — `tools/make_usatan_test.py`
 - **check_output()** (7 connections) — `tools/run_mfp_iack_probe.py`
@@ -29,19 +28,20 @@
 - **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
 - **build_prg()** (5 connections) — `tools/make_net_test.py`
 - **write_fs()** (5 connections) — `tools/make_usatan_test.py`
-- *... and 49 more nodes in this community*
+- **HardwareProbeProtocol** (4 connections) — `tools/test_timing_oracle.py`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [Community 142](Community_142.md) (26 shared connections)
-- [Community 3](Community_3.md) (19 shared connections)
-- [Community 81](Community_81.md) (9 shared connections)
+- [Community 142](Community_142.md) (25 shared connections)
+- [Community 3](Community_3.md) (17 shared connections)
+- [Community 81](Community_81.md) (6 shared connections)
 - [Community 38](Community_38.md) (5 shared connections)
 - [Community 23](Community_23.md) (4 shared connections)
 - [Community 48](Community_48.md) (4 shared connections)
+- [Community 41](Community_41.md) (4 shared connections)
 - [Community 30](Community_30.md) (3 shared connections)
 - [Community 204](Community_204.md) (3 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
@@ -50,7 +50,6 @@
 - `tools/make_gemdos_irq_test.py`
 - `tools/make_mfp_iack_probe.py`
 - `tools/make_net_test.py`
-- `tools/make_netusbee_test.py`
 - `tools/make_reloc_probe.py`
 - `tools/make_usatan_hd.py`
 - `tools/make_usatan_test.py`
@@ -59,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 217 (95%)
+- EXTRACTED: 209 (95%)
 - INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 

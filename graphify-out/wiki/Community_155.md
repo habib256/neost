@@ -1,67 +1,54 @@
 # Community 155
 
-> 32 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Precomp.h** (18 connections) — `extern/lzma/Precomp.h`
-- **CpuArch.h** (11 connections) — `extern/lzma/CpuArch.h`
-- **Bcj2.h** (9 connections) — `extern/lzma/Bcj2.h`
-- **Bra.c** (8 connections) — `extern/lzma/Bra.c`
-- **Z7_BRANCH_FUNC_MAIN()** (7 connections) — `extern/lzma/Bra.c`
-- **Bcj2.c** (4 connections) — `extern/lzma/Bcj2.c`
-- **Bra86.c** (4 connections) — `extern/lzma/Bra86.c`
-- **Bra.h** (4 connections) — `extern/lzma/Bra.h`
-- **stdlib** (4 connections)
-- **Z7_CRC_NUM_TABLES_USE()** (3 connections) — `extern/lzma/7zCrcOpt.c`
-- **Bcj2Dec_Init()** (3 connections) — `extern/lzma/Bcj2.c`
-- **7zCrcOpt.c** (3 connections) — `extern/lzma/7zCrcOpt.c`
-- **Ppmd.h** (3 connections) — `extern/lzma/Ppmd.h`
-- **BranchConv_ARM64()** (2 connections) — `extern/lzma/Bra.c`
-- **BranchConv_SPARC()** (2 connections) — `extern/lzma/Bra.c`
-- **typedef()** (2 connections) — `extern/lzma/Ppmd.h`
-- **CBcj2Dec** (2 connections) — `extern/lzma/Bcj2.h`
-- **RotateDefs.h** (2 connections) — `extern/lzma/RotateDefs.h`
-- **BranchConv_ARM** (1 connections)
-- **BranchConv_ARMT** (1 connections)
-- **BranchConv_IA64** (1 connections)
-- **BranchConv_PPC** (1 connections)
-- **CRC_FUNC_PRE_BE** (1 connections)
-- **CRC_FUNC_PRE_LE** (1 connections)
-- **CBcj2Enc** (1 connections) — `extern/lzma/Bcj2.h`
-- *... and 7 more nodes in this community*
+- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
+- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
+- **SndRig** (11 connections) — `tests/selftest_logic.cpp`
+- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
+- **.send()** (4 connections) — `tests/selftest_logic.cpp`
+- **Scheduler** (4 connections)
+- **Bus** (3 connections)
+- **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
+- **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setStart()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setEnd()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
+- **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
+- **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
+- **Mfp** (2 connections)
+- **initializer_list** (1 connections)
+- **blit** (1 connections) — `tests/selftest_logic.cpp`
+- **bus** (1 connections) — `tests/selftest_logic.cpp`
+- **sched** (1 connections) — `tests/selftest_logic.cpp`
+- **Blitter** (1 connections)
+- **DmaSound** (1 connections)
+- **Fdc** (1 connections)
+- **Ikbd** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/selftest_logic.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 222](Community_222.md) (5 shared connections)
-- [Community 349](Community_349.md) (5 shared connections)
-- [Community 164](Community_164.md) (4 shared connections)
-- [Community 123](Community_123.md) (3 shared connections)
-- [Community 305](Community_305.md) (3 shared connections)
-- [Community 285](Community_285.md) (2 shared connections)
-- [Community 413](Community_413.md) (2 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
-- [Community 503](Community_503.md) (1 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zCrcOpt.c`
-- `extern/lzma/Bcj2.c`
-- `extern/lzma/Bcj2.h`
-- `extern/lzma/Bra.c`
-- `extern/lzma/Bra.h`
-- `extern/lzma/Bra86.c`
-- `extern/lzma/BraIA64.c`
-- `extern/lzma/Compiler.h`
-- `extern/lzma/CpuArch.h`
-- `extern/lzma/Ppmd.h`
-- `extern/lzma/Precomp.h`
-- `extern/lzma/RotateDefs.h`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 51 (86%)
+- INFERRED: 8 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

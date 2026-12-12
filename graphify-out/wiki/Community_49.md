@@ -1,12 +1,13 @@
 # Community 49
 
-> 37 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **CartridgeKey** (57 connections) — `src/io/CartridgeKey.hpp`
 - **testCartridgeKey()** (18 connections) — `tests/selftest_logic.cpp`
 - **CartridgeKey.cpp** (12 connections) — `src/io/CartridgeKey.cpp`
+- **.serialize()** (8 connections) — `src/io/CartridgeKey.hpp`
 - **.cartRead()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **.setModel()** (7 connections) — `src/io/CartridgeKey.hpp`
 - **.replay()** (6 connections) — `src/io/CartridgeKey.hpp`
@@ -28,23 +29,22 @@
 - **CartridgeKey::reset()** (2 connections) — `src/io/CartridgeKey.cpp`
 - **.rom4Read()** (2 connections) — `src/io/CartridgeKey.hpp`
 - **FILE** (2 connections)
-- **.outputByte()** (1 connections) — `src/io/CartridgeKey.hpp`
-- *... and 12 more nodes in this community*
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
+- [Community 196](Community_196.md) (7 shared connections)
+- [Community 214](Community_214.md) (7 shared connections)
 - [Community 481](Community_481.md) (6 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 182](Community_182.md) (4 shared connections)
+- [Community 91](Community_91.md) (4 shared connections)
+- [Community 40](Community_40.md) (4 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
-- [Community 354](Community_354.md) (4 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
 - [Community 62](Community_62.md) (2 shared connections)
-- [Community 68](Community_68.md) (2 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 73 (68%)
-- INFERRED: 34 (32%)
+- EXTRACTED: 74 (66%)
+- INFERRED: 38 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---
