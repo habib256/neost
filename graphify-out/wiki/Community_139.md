@@ -1,12 +1,13 @@
 # Community 139
 
-> 44 nodes
+> 51 nodes
 
 ## Key Concepts
 
 - **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
 - **main()** (12 connections) — `tests/midi_ring_logic.cpp`
 - **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
+- **Stats** (7 connections) — `src/net/MidiRing.hpp`
 - **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
 - **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
 - **.encode()** (6 connections) — `src/net/MidiRing.hpp`
@@ -28,21 +29,18 @@
 - **vector** (1 connections)
 - **deque** (1 connections)
 - **string** (1 connections)
-- **vector** (1 connections)
-- *... and 19 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 70](Community_70.md) (14 shared connections)
-- [Community 157](Community_157.md) (5 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
+- [Community 70](Community_70.md) (13 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 62](Community_62.md) (3 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)
-- [Community 699](Community_699.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 220](Community_220.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 66 (71%)
-- INFERRED: 27 (29%)
+- EXTRACTED: 72 (73%)
+- INFERRED: 27 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

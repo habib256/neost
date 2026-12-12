@@ -1,29 +1,25 @@
 # Community 727
 
-> 5 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
-- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
-- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
-- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
-- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
+- **retro_rumble_interface** (3 connections) — `src/libretro/libretro.h`
+- **retro_set_rumble_state_t** (1 connections)
+- **set_rumble_state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (5 shared connections)
-- [Community 155](Community_155.md) (3 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ikbd.cpp`
-- `src/io/Ikbd.hpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (83%)
-- INFERRED: 2 (17%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,30 @@
 # Community 588
 
-> 9 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Machine::runFrame()** (7 connections) — `src/core/Machine.cpp`
-- **Machine::abortParked_()** (6 connections) — `src/core/Machine.cpp`
-- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
-- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
-- **.abandonSlice()** (3 connections) — `src/core/Blitter.hpp`
-- **.runFrameBody_()** (2 connections) — `src/core/Machine.hpp`
-- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
-- **.takeAborted()** (2 connections) — `src/core/EmuFiber.hpp`
-- **function** (1 connections)
+- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
+- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
+- **play()** (1 connections) — `tools/run_libretro.py`
+- **Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau.** (1 connections) — `tools/run_libretro.py`
+- **Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et…** (1 connections) — `tools/run_libretro.py`
+- **Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM —…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 59](Community_59.md) (4 shared connections)
-- [Community 560](Community_560.md) (2 shared connections)
-- [Community 191](Community_191.md) (2 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
-- [Community 695](Community_695.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Blitter.hpp`
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (61%)
-- INFERRED: 9 (39%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

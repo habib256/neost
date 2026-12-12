@@ -1,6 +1,6 @@
 # Community 179
 
-> 61 nodes
+> 62 nodes
 
 ## Key Concepts
 
@@ -29,7 +29,7 @@
 - **.setBreakpoint()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.setHreqListener()** (3 connections) — `src/io/Dsp56001.hpp`
 - **.ssiNetworkSlots()** (3 connections) — `src/io/Dsp56001.hpp`
-- *... and 36 more nodes in this community*
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
@@ -38,13 +38,13 @@
 - [Community 77](Community_77.md) (7 shared connections)
 - [Community 128](Community_128.md) (6 shared connections)
 - [Community 573](Community_573.md) (6 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
 - [Community 621](Community_621.md) (4 shared connections)
 - [Community 27](Community_27.md) (4 shared connections)
-- [Community 157](Community_157.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 398](Community_398.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 213](Community_213.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 124 (71%)
-- INFERRED: 51 (29%)
+- EXTRACTED: 124 (70%)
+- INFERRED: 52 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,30 +1,25 @@
 # Community 713
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
-- **hi** (1 connections) — `src/core/HeatMapView.hpp`
-- **lo** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
-- **tag** (1 connections) — `src/core/HeatMapView.hpp`
+- **Checks** (4 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **.equal()** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **count** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
+- **failures** (1 connections) — `tests/mfp_rx_overrun_logic.cpp`
 
 ## Relationships
 
-- [Community 141](Community_141.md) (2 shared connections)
-- [Community 662](Community_662.md) (2 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/mfp_rx_overrun_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

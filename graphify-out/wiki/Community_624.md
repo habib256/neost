@@ -1,26 +1,27 @@
 # Community 624
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **mapHovered** (1 connections) — `src/gui/App.hpp`
-- **popupOpen** (1 connections) — `src/gui/App.hpp`
-- **windowFocused** (1 connections) — `src/gui/App.hpp`
-- **windowHovered** (1 connections) — `src/gui/App.hpp`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **busHz** (1 connections) — `src/core/Pacing.hpp`
+- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
+- **label** (1 connections) — `src/core/Pacing.hpp`
+- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
+- **name** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

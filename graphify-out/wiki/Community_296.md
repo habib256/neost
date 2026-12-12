@@ -1,59 +1,48 @@
 # Community 296
 
-> 23 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **run()** (26 connections) — `src/headless/Server.cpp`
-- **Slot** (8 connections) — `src/headless/Server.cpp`
-- **.setJoystick()** (7 connections) — `src/io/Ikbd.hpp`
-- **.setStePadInput()** (6 connections) — `src/core/Bus.hpp`
-- **.setJoysticks()** (6 connections) — `src/core/Machine.hpp`
-- **applyJoy()** (6 connections) — `src/headless/Server.cpp`
-- **arity()** (5 connections) — `src/headless/Server.cpp`
-- **string** (5 connections)
-- **words()** (4 connections) — `src/headless/Server.cpp`
-- **parseLong()** (3 connections) — `src/headless/Server.cpp`
-- **reply()** (3 connections) — `src/headless/Server.cpp`
-- **splitFirst()** (3 connections) — `src/headless/Server.cpp`
-- **vector** (3 connections)
-- **.hostJoystick()** (2 connections) — `src/io/Ikbd.hpp`
-- **Machine** (2 connections)
-- **data** (2 connections) — `src/headless/Server.cpp`
-- **size_t** (1 connections)
-- **Options** (1 connections)
-- **frame** (1 connections) — `src/headless/Server.cpp`
-- **joy0** (1 connections) — `src/headless/Server.cpp`
-- **joy1** (1 connections) — `src/headless/Server.cpp`
-- **joyKnown** (1 connections) — `src/headless/Server.cpp`
-- **used** (1 connections) — `src/headless/Server.cpp`
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 557](Community_557.md) (8 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
-- [Community 371](Community_371.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 244](Community_244.md) (1 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 667](Community_667.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 663](Community_663.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/headless/Server.cpp`
-- `src/io/Ikbd.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (56%)
-- INFERRED: 30 (44%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

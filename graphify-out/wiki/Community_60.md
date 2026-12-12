@@ -1,12 +1,12 @@
 # Community 60
 
-> 114 nodes
+> 119 nodes
 
 ## Key Concepts
 
 - **HeatWindow** (126 connections) — `src/gui/HeatMapWindowState.hpp`
+- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
 - **HarnessStep** (4 connections) — `src/gui/HeatMapWindowState.hpp`
-- **Layout** (2 connections)
 - **deque** (1 connections)
 - **function** (1 connections)
 - **pair** (1 connections)
@@ -16,6 +16,11 @@
 - **ImVec4** (1 connections)
 - **Options** (1 connections)
 - **Session** (1 connections)
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **name** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **tag** (1 connections) — `src/core/HeatMapView.hpp`
 - **atFit** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **axisW** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **changed** (1 connections) — `src/gui/HeatMapWindowState.hpp`
@@ -24,34 +29,30 @@
 - **composedNow** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **composeMs** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **composeMsLast** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **ctx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **dock** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **dockLogged** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **dockWatch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **dragArmed** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- *... and 89 more nodes in this community*
+- *... and 94 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 618](Community_618.md) (3 shared connections)
+- [Community 65](Community_65.md) (4 shared connections)
+- [Community 141](Community_141.md) (3 shared connections)
 - [Community 388](Community_388.md) (2 shared connections)
 - [Community 146](Community_146.md) (2 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
+- [Community 221](Community_221.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 618](Community_618.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 - [Community 552](Community_552.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
-- [Community 713](Community_713.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/HeatMapView.hpp`
 - `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 130 (100%)
+- EXTRACTED: 139 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

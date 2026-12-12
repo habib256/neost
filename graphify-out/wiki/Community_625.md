@@ -1,36 +1,27 @@
 # Community 625
 
-> 9 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.updateDac()** (6 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::resbReset()** (6 connections) — `src/core/DmaSound.cpp`
-- **.armFrameEnd()** (5 connections) — `src/core/DmaSound.hpp`
-- **.fifoRefill()** (5 connections) — `src/core/DmaSound.hpp`
-- **.recordEvent()** (5 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::liveCounter()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::onHbl()** (5 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::fifoPull()** (3 connections) — `src/core/DmaSound.cpp`
-- **fetchWindowOpen** (2 connections) — `src/core/DmaSound.hpp`
+- **5. Cartouche de diagnostic Atari, RTC RP5C15, SCC Z85C30** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 13](Community_13.md) (9 shared connections)
-- [Community 206](Community_206.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 187](Community_187.md) (3 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (88%)
-- INFERRED: 4 (12%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

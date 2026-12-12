@@ -1,67 +1,63 @@
 # Community 79
 
-> 37 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **InputCallbacks.cpp** (21 connections) — `src/gui/InputCallbacks.cpp`
-- **.switchKioskMode()** (18 connections) — `src/gui/App.hpp`
-- **drawSideWindows()** (17 connections) — `src/gui/AppLoop.cpp`
-- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
-- **applyHostRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **feedMouse()** (9 connections) — `src/gui/AppLoop.cpp`
-- **App::toggleFullscreen()** (8 connections) — `src/gui/App.cpp`
-- **.reset()** (8 connections) — `src/util/DesktopPointer.hpp`
-- **drawKeyboardWindow()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **keyboardWindowReleaseAll()** (8 connections) — `src/gui/KeyboardWindow.cpp`
-- **.mountedCartPath()** (7 connections) — `src/core/Bus.hpp`
-- **kioskPageKeys()** (7 connections) — `src/gui/AppLoop.cpp`
-- **hostCursorPos()** (7 connections) — `src/gui/InputCallbacks.cpp`
-- **GLFWwindow** (7 connections)
-- **.device()** (6 connections) — `src/io/Isp1160.hpp`
-- **finishInputs()** (6 connections) — `src/gui/AppLoop.cpp`
-- **onKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onMouseButton()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **onScreenKey()** (6 connections) — `src/gui/InputCallbacks.cpp`
-- **hostButtonDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **hostKeyDown()** (5 connections) — `src/gui/InputCallbacks.cpp`
-- **drawArrow()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **releaseSticky()** (5 connections) — `src/gui/KeyboardWindow.cpp`
-- **hostSetCursorMode()** (4 connections) — `src/gui/InputCallbacks.cpp`
-- *... and 12 more nodes in this community*
+- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
+- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
+- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **w()** (5 connections) — `tools/make_vblank_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (4 connections) — `tools/make_blankline_test.py`
+- **w()** (4 connections) — `tools/make_poll_entry_test.py`
+- **w()** (4 connections) — `tools/make_poll_test.py`
+- **delay()** (4 connections) — `tools/make_vblank_test.py`
+- **relative()** (4 connections) — `tools/make_vblank_test.py`
+- **label()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
+- **w()** (3 connections) — `tools/make_freqswitch_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
+- **delay()** (3 connections) — `tools/make_rtl_screen.py`
+- **w()** (3 connections) — `tools/make_rtl_screen.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (24 shared connections)
-- [Community 573](Community_573.md) (18 shared connections)
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
-- [Community 244](Community_244.md) (3 shared connections)
-- [Community 40](Community_40.md) (3 shared connections)
-- [Community 234](Community_234.md) (3 shared connections)
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 216](Community_216.md) (3 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [Community 392](Community_392.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
+- [Community 3](Community_3.md) (47 shared connections)
+- [Community 151](Community_151.md) (11 shared connections)
+- [Community 478](Community_478.md) (6 shared connections)
+- [Community 108](Community_108.md) (4 shared connections)
+- [Community 543](Community_543.md) (4 shared connections)
+- [Community 546](Community_546.md) (4 shared connections)
+- [Community 585](Community_585.md) (2 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 627](Community_627.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/InputCallbacks.cpp`
-- `src/gui/KeyboardWindow.cpp`
-- `src/io/Isp1160.hpp`
-- `src/util/DesktopPointer.hpp`
+- `tools/make_blankline_test.py`
+- `tools/make_freqswitch_test.py`
+- `tools/make_poll_entry_test.py`
+- `tools/make_poll_test.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_spec512_test.py`
+- `tools/make_vblank_test.py`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (46%)
-- INFERRED: 97 (54%)
+- EXTRACTED: 87 (54%)
+- INFERRED: 74 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

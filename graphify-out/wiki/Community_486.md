@@ -1,50 +1,39 @@
 # Community 486
 
-> 18 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
-- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
-- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
-- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
-- **tonePeriod()** (2 connections) — `src/core/YM2149.cpp`
-- **array** (2 connections)
-- **vector** (2 connections)
-- **YM2149** (1 connections)
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (22 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 398](Community_398.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 248](Community_248.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 509](Community_509.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 243](Community_243.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `tests/ym_c10_noise_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (83%)
-- INFERRED: 12 (17%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

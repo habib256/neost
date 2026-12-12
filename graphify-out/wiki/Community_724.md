@@ -1,26 +1,33 @@
 # Community 724
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
-- **drive()** (2 connections) — `tools/run_libretro.py`
-- **swap_in_a()** (2 connections) — `tools/run_libretro.py`
-- **La disquette sœur va dans B lors de l'insertion en A et se restaure avec l'état.** (1 connections) — `tools/run_libretro.py`
+- **.runFrame()** (7 connections) — `src/core/Machine.hpp`
+- **A34 — un seul modèle d'exécution, et les 83 verrous du cœur sont enfin classés (2026-08-28)** (3 connections) — `CHANGELOG.md`
+- **Les bandes de Super Hang-On : UNE trame de transitoire faisait sauter le cadre pendant 0,6 s (2026-09-02)** (3 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
+- [Community 242](Community_242.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
+- [Community 245](Community_245.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (27%)
+- INFERRED: 8 (73%)
 - AMBIGUOUS: 0 (0%)
 
 ---

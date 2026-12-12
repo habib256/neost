@@ -1,49 +1,34 @@
 # Community 541
 
-> 15 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
-- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
-- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
-- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_dongles()** (4 connections) — `src/web/main_web.cpp`
-- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
-- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
-- **function** (2 connections)
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (24 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 445](Community_445.md) (2 shared connections)
-- [Community 694](Community_694.md) (2 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 222](Community_222.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (75%)
-- INFERRED: 15 (25%)
+- EXTRACTED: 23 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

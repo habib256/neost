@@ -14,6 +14,7 @@
 - **Rtc** (7 connections)
 - **.catchUp()** (6 connections) — `src/io/FalconNvram.hpp`
 - **.setInternal()** (6 connections) — `src/io/FalconNvram.hpp`
+- **charconv** (6 connections)
 - **DateTime** (5 connections)
 - **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
 - **.wrFalconNvram()** (4 connections) — `src/core/Bus.hpp`
@@ -28,22 +29,22 @@
 - **.select()** (3 connections) — `src/io/FalconNvram.hpp`
 - **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
 - **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- **sunday()** (3 connections) — `src/io/FalconNvram.cpp`
 - *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (8 shared connections)
+- [Community 87](Community_87.md) (9 shared connections)
 - [Community 177](Community_177.md) (8 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
 - [Community 127](Community_127.md) (4 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
+- [Community 509](Community_509.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 - [Community 408](Community_408.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
 - [Community 557](Community_557.md) (1 shared connections)
 - [Community 729](Community_729.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 103 (79%)
+- EXTRACTED: 107 (79%)
 - INFERRED: 28 (21%)
 - AMBIGUOUS: 0 (0%)
 

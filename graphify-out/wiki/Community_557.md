@@ -1,75 +1,78 @@
 # Community 557
 
-> 81 nodes
+> 137 nodes
 
 ## Key Concepts
 
-- **filesystem** (86 connections)
+- **algorithm** (145 connections)
+- **cstring** (103 connections)
+- **Machine.hpp** (90 connections) — `src/core/Machine.hpp`
+- **cstdlib** (68 connections)
+- **memory** (65 connections)
+- **HeatMapWindow.cpp** (57 connections) — `src/gui/HeatMapWindow.cpp`
+- **Shifter.cpp** (55 connections) — `src/core/Shifter.cpp`
+- **Log.hpp** (54 connections) — `src/util/Log.hpp`
 - **fstream** (52 connections)
+- **cmath** (43 connections)
+- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
+- **Cpu68k.hpp** (35 connections) — `src/core/Cpu68k.hpp`
+- **chrono** (30 connections)
 - **libretro_frontier_logic.cpp** (29 connections) — `tests/libretro_frontier_logic.cpp`
-- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
-- **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
-- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
-- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
-- **GemdosHd.hpp** (17 connections) — `src/io/GemdosHd.hpp`
-- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
-- **GemdosHd.hpp** (14 connections) — `src/io/GemdosHd.hpp`
-- **unistd** (13 connections)
-- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
-- **gemdos_dta_reuse_logic.cpp** (12 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **acsi_capacity_limit_logic.cpp** (12 connections) — `tests/acsi_capacity_limit_logic.cpp`
-- **acsi_large_bounds_logic.cpp** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
-- **tt_scsi_dmac_logic.cpp** (12 connections) — `tests/tt_scsi_dmac_logic.cpp`
-- **gemdos_names_logic.cpp** (12 connections) — `tests/gemdos_names_logic.cpp`
-- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **tt_scsi_target_logic.cpp** (11 connections) — `tests/tt_scsi_target_logic.cpp`
-- **gemdos_snapshot_logic.cpp** (10 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **ctime** (10 connections)
-- **cerrno** (8 connections)
-- **sstream** (7 connections)
-- **Scratch** (6 connections) — `tests/state_lost_logic.cpp`
-- *... and 56 more nodes in this community*
+- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
+- **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
+- **Shifter.hpp** (23 connections) — `src/core/Shifter.hpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
+- **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
+- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **Audio.cpp** (17 connections) — `src/audio/Audio.cpp`
+- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
+- **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
+- **fuzz_devices.cpp** (14 connections) — `tests/fuzz_devices.cpp`
+- *... and 112 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (56 shared connections)
-- [Community 475](Community_475.md) (46 shared connections)
-- [Community 127](Community_127.md) (42 shared connections)
-- [Community 398](Community_398.md) (18 shared connections)
-- [Community 300](Community_300.md) (17 shared connections)
-- [Community 87](Community_87.md) (14 shared connections)
-- [Community 103](Community_103.md) (11 shared connections)
-- [Community 185](Community_185.md) (10 shared connections)
-- [Community 296](Community_296.md) (8 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 487](Community_487.md) (6 shared connections)
+- [Community 475](Community_475.md) (169 shared connections)
+- [Community 127](Community_127.md) (125 shared connections)
+- [Community 573](Community_573.md) (72 shared connections)
+- [Community 121](Community_121.md) (35 shared connections)
+- [Community 87](Community_87.md) (28 shared connections)
+- [Community 46](Community_46.md) (22 shared connections)
+- [Community 242](Community_242.md) (21 shared connections)
+- [Community 174](Community_174.md) (19 shared connections)
+- [Community 5](Community_5.md) (17 shared connections)
+- [Community 70](Community_70.md) (13 shared connections)
+- [Community 27](Community_27.md) (12 shared connections)
+- [Community 509](Community_509.md) (11 shared connections)
 
 ## Source Files
 
-- `src/core/Symbols.cpp`
-- `src/headless/Server.cpp`
-- `src/io/CompDisks.cpp`
-- `src/io/GemdosHd.hpp`
-- `tests/acsi_capacity_limit_logic.cpp`
-- `tests/acsi_large_bounds_logic.cpp`
-- `tests/acsi_partitions_logic.cpp`
-- `tests/gemdos_directory_entries_logic.cpp`
-- `tests/gemdos_drive_mapping_logic.cpp`
-- `tests/gemdos_dta_reuse_logic.cpp`
-- `tests/gemdos_names_logic.cpp`
-- `tests/gemdos_process_logic.cpp`
-- `tests/gemdos_snapshot_logic.cpp`
-- `tests/libretro_frontier_logic.cpp`
-- `tests/state_lost_logic.cpp`
-- `tests/tt_scsi_dmac_logic.cpp`
-- `tests/tt_scsi_target_logic.cpp`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
+- `src/audio/Audio.cpp`
+- `src/audio/DriveSound.cpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Framing.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/ShifterInternal.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/core/VideoGlue.hpp`
+- `src/gui/HeatMapWindow.cpp`
+- `src/gui/StScreenView.cpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 453 (99%)
-- INFERRED: 6 (1%)
+- EXTRACTED: 1238 (99%)
+- INFERRED: 9 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,56 +1,67 @@
 # Community 51
 
-> 71 nodes
+> 87 nodes
 
 ## Key Concepts
 
-- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
-- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
-- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
-- **read_smf()** (10 connections) — `tools/midi_compare.py`
-- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
-- **parse()** (10 connections) — `tools/midi_simplify.py`
-- **.smf()** (9 connections) — `tools/check_compare_titles.py`
-- **build()** (9 connections) — `tools/midi_simplify.py`
-- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
-- **compare()** (8 connections) — `tools/midi_compare.py`
-- **read_log()** (7 connections) — `tools/midi_compare.py`
-- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
-- **main()** (7 connections) — `tools/midi_simplify.py`
-- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
-- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
-- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
-- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
-- **main()** (5 connections) — `tools/midi_compare.py`
-- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
-- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
-- **to_smf()** (5 connections) — `tools/midi_compare.py`
-- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
-- **short_name()** (5 connections) — `tools/midi_simplify.py`
-- **.run_manifest()** (4 connections) — `tools/check_compare_titles.py`
-- *... and 46 more nodes in this community*
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_usatan_test.py** (18 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (17 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **make_netusbee_test.py** (11 connections) — `tools/make_netusbee_test.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
+- **main()** (9 connections) — `tools/run_nat_sting.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **build()** (7 connections) — `tools/make_netusbee_test.py`
+- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **build_prg()** (6 connections) — `tools/make_sting_test.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- *... and 62 more nodes in this community*
 
 ## Relationships
 
-- [Community 86](Community_86.md) (12 shared connections)
-- [Community 36](Community_36.md) (9 shared connections)
-- [Community 3](Community_3.md) (6 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 478](Community_478.md) (2 shared connections)
+- [Community 478](Community_478.md) (29 shared connections)
+- [Community 3](Community_3.md) (23 shared connections)
+- [Community 18](Community_18.md) (6 shared connections)
+- [Community 204](Community_204.md) (5 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 327](Community_327.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/check_compare_titles.py`
-- `tools/midi_compare.py`
-- `tools/midi_simplify.py`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_netusbee_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_sting_test.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
+- `tools/run_nat_sting.py`
 
 ## Audit Trail
 
-- EXTRACTED: 173 (97%)
-- INFERRED: 6 (3%)
+- EXTRACTED: 245 (95%)
+- INFERRED: 12 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 170
 
-> 38 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **testVidel()** (12 connections) — `tests/videl_logic.cpp`
 - **.frameTiming()** (11 connections) — `src/core/Videl.hpp`
 - **.picture()** (11 connections) — `src/core/Videl.hpp`
+- **videlView()** (11 connections) — `src/core/DebugReport.cpp`
 - **check()** (11 connections) — `tests/videl_logic.cpp`
 - **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
 - **w16()** (11 connections) — `tests/videl_logic.cpp`
@@ -28,35 +29,35 @@
 - **testFraming()** (10 connections) — `tests/videl_logic.cpp`
 - **w8()** (9 connections) — `tests/videl_logic.cpp`
 - **.setMonitor()** (8 connections) — `src/core/Videl.hpp`
-- **Shifter::beginVidelFrame()** (7 connections) — `src/core/Shifter.cpp`
-- *... and 13 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (26 shared connections)
+- [Community 162](Community_162.md) (29 shared connections)
 - [Community 233](Community_233.md) (16 shared connections)
+- [Community 360](Community_360.md) (12 shared connections)
 - [Community 87](Community_87.md) (9 shared connections)
-- [Community 360](Community_360.md) (8 shared connections)
-- [Community 167](Community_167.md) (5 shared connections)
+- [Community 557](Community_557.md) (5 shared connections)
+- [Community 42](Community_42.md) (5 shared connections)
+- [Community 225](Community_225.md) (4 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
 - [Community 316](Community_316.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
 - [Community 597](Community_597.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
 - [Community 193](Community_193.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `src/core/DebugReport.cpp`
 - `src/core/Shifter.cpp`
 - `src/core/Videl.hpp`
 - `tests/videl_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 138 (55%)
-- INFERRED: 111 (45%)
+- EXTRACTED: 143 (55%)
+- INFERRED: 117 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

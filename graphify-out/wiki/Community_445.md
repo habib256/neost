@@ -1,43 +1,56 @@
 # Community 445
 
-> 9 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
-- **Disque dur GEMDOS (émulation HD façon Hatari)** (6 connections) — `docs/IMPLEMENTED.md`
-- **neost_load_tos()** (5 connections) — `src/web/main_web.cpp`
-- **coldBoot()** (4 connections) — `src/web/main_web.cpp`
-- **2026-11-23 — Web : dossiers GEMDOS et démarrage automatique** (3 connections) — `CHANGELOG.md`
-- **warmBoot()** (2 connections) — `src/web/main_web.cpp`
-- **Machine** (1 connections)
+- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
+- **Crc32.hpp** (16 connections) — `src/util/Crc32.hpp`
+- **archive_total_logic.cpp** (13 connections) — `tests/archive_total_logic.cpp`
+- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
+- **testStructure()** (6 connections) — `tests/png_logic.cpp`
+- **testEdges()** (5 connections) — `tests/png_logic.cpp`
+- **testPng()** (5 connections) — `tests/png_logic.cpp`
+- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
+- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
+- **check()** (4 connections) — `tests/png_logic.cpp`
+- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
+- **sample()** (4 connections) — `tests/png_logic.cpp`
+- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
+- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
+- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
+- **be32()** (2 connections) — `tests/png_logic.cpp`
+- **vector** (2 connections)
+- **stb_image** (2 connections)
+- **size_t** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (9 shared connections)
-- [Community 509](Community_509.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
+- [Community 127](Community_127.md) (7 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
+- [Community 376](Community_376.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 300](Community_300.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 451](Community_451.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/IMPLEMENTED.md`
-- `src/web/main_web.cpp`
+- `src/util/Crc32.hpp`
+- `tests/archive_total_logic.cpp`
+- `tests/png_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (67%)
-- INFERRED: 10 (33%)
+- EXTRACTED: 68 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

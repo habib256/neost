@@ -1,15 +1,19 @@
 # Community 333
 
-> 27 nodes
+> 67 nodes
 
 ## Key Concepts
 
+- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
 - **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
+- **File** (20 connections) — `src/io/GemdosContent.hpp`
 - **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
+- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
 - **string** (10 connections)
 - **Reader** (9 connections) — `src/io/GemdosContent.cpp`
 - **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
 - **.metaOf()** (7 connections) — `src/io/GemdosContent.hpp`
+- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
 - **.saw()** (5 connections) — `src/io/GemdosContent.hpp`
 - **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
 - **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
@@ -22,26 +26,22 @@
 - **.replaced()** (3 connections) — `src/io/GemdosContent.hpp`
 - **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
 - **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
+- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
 - **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
 - **mix()** (3 connections) — `src/io/GemdosContent.cpp`
-- **size_t** (3 connections)
-- **GemdosContent::replacedAll()** (2 connections) — `src/io/GemdosContent.cpp`
-- **.~Reader()** (1 connections) — `src/io/GemdosContent.cpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.cpp`
-- **vector** (1 connections)
-- *... and 2 more nodes in this community*
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 553](Community_553.md) (10 shared connections)
-- [Community 270](Community_270.md) (4 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 430](Community_430.md) (5 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
 - [Community 557](Community_557.md) (2 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 229](Community_229.md) (1 shared connections)
 - [Community 487](Community_487.md) (1 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
 - [Community 129](Community_129.md) (1 shared connections)
 
 ## Source Files
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 67 (86%)
-- INFERRED: 11 (14%)
+- EXTRACTED: 112 (90%)
+- INFERRED: 13 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

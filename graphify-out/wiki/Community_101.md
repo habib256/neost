@@ -33,7 +33,8 @@
 
 ## Relationships
 
-- [Community 349](Community_349.md) (10 shared connections)
+- [Community 247](Community_247.md) (5 shared connections)
+- [Community 349](Community_349.md) (5 shared connections)
 - [Community 164](Community_164.md) (4 shared connections)
 - [Community 123](Community_123.md) (3 shared connections)
 - [Community 305](Community_305.md) (3 shared connections)

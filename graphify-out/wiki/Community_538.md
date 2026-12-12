@@ -1,33 +1,30 @@
 # Community 538
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
-- **raw()** (3 connections) — `tools/make_selftest_cart.py`
-- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
-- **main()** (3 connections) — `tools/make_selftest_cart.py`
-- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
-- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
-- **br()** (1 connections) — `tools/make_selftest_cart.py`
-- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
-- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **retro_system_info** (7 connections) — `src/libretro/libretro.h`
+- **retro_get_system_info()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **block_extract** (1 connections) — `src/libretro/libretro.h`
+- **library_name** (1 connections) — `src/libretro/libretro.h`
+- **library_version** (1 connections) — `src/libretro/libretro.h`
+- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
+- **valid_extensions** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_selftest_cart.py`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

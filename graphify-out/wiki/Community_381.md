@@ -1,45 +1,46 @@
 # Community 381
 
-> 14 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **random** (9 connections)
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
-- **.cmd()** (4 connections) — `tools/drive_explore.py`
-- **.fields()** (3 connections) — `tools/drive_explore.py`
-- **.close()** (2 connections) — `tools/drive_explore.py`
-- **.tail()** (2 connections) — `tools/drive_explore.py`
-- **key_of()** (1 connections) — `tools/drive_explore.py`
-- **score_of()** (1 connections) — `tools/drive_explore.py`
-- **.__init__()** (1 connections) — `tools/drive_explore.py`
-- **Le serveur NeoST au bout d'un tuyau : une commande, une réponse.** (1 connections) — `tools/drive_explore.py`
-- **Réponse « frame=… screen=… ram=… nom=0x… » → dictionnaire.** (1 connections) — `tools/drive_explore.py`
+- **Écarts voulus — ne pas réaligner** (6 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Disque dur GEMDOS (émulation HD façon Hatari)** (6 connections) — `docs/IMPLEMENTED.md`
+- **filenameInvalidChar()** (5 connections) — `src/io/GemdosHd.cpp`
+- **13. GEMDOS HD — `GemdosHd.cpp` ↔ `gemdos.c`, `inffile.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.setAutoStart()** (4 connections) — `src/io/GemdosHd.hpp`
+- **fsfirst_match()** (4 connections) — `src/io/GemdosHd.cpp`
+- **Refermés** (4 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.createInfOverride()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.gemChDir()** (2 connections) — `src/io/GemdosHd.hpp`
+- **.jokerTaken()** (2 connections) — `src/io/GemdosHd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 327](Community_327.md) (3 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
-- [Community 73](Community_73.md) (3 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 398](Community_398.md) (2 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 80](Community_80.md) (1 shared connections)
+- [Community 487](Community_487.md) (5 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 243](Community_243.md) (3 shared connections)
+- [Community 68](Community_68.md) (2 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
-- `tools/make_blitter_programs.py`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/IMPLEMENTED.md`
+- `src/io/GemdosHd.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (45%)
+- INFERRED: 17 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---
