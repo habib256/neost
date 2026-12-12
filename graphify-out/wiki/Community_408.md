@@ -1,24 +1,22 @@
 # Community 408
 
-> 28 nodes
+> 23 nodes
 
 ## Key Concepts
 
+- **Machine::wireCrossbar()** (23 connections) — `src/core/Machine.cpp`
 - **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
-- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
 - **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
+- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
 - **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.onFalconScsiEvent()** (3 connections) — `src/io/Fdc.hpp`
+- **.adcSamplesPsg()** (3 connections) — `src/core/Crossbar.hpp`
 - **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
+- **.setRegWriteHook()** (3 connections) — `src/core/YM2149.hpp`
 - **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
-- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **function** (1 connections)
+- **Dsp56001** (1 connections)
 - **YM2149** (1 connections)
 - **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
 - **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
@@ -29,36 +27,35 @@
 - **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
 - **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
 - **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (11 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 10](Community_10.md) (6 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
 - [Community 28](Community_28.md) (4 shared connections)
-- [Community 24](Community_24.md) (2 shared connections)
 - [Community 87](Community_87.md) (2 shared connections)
-- [Community 213](Community_213.md) (2 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 509](Community_509.md) (2 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 353](Community_353.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 77](Community_77.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `TODO.md`
-- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Crossbar.hpp`
+- `src/core/Machine.cpp`
 - `src/core/PsgAdcTap.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/core/YM2149.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (64%)
-- INFERRED: 27 (36%)
+- EXTRACTED: 41 (61%)
+- INFERRED: 26 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

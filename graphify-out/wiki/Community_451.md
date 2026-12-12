@@ -1,37 +1,31 @@
 # Community 451
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
-- **crc32()** (7 connections) — `src/util/Crc32.cpp`
-- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
-- **size_t** (5 connections)
-- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
-- **tables()** (4 connections) — `src/util/Crc32.cpp`
-- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
-- **Tables** (3 connections) — `src/util/Crc32.cpp`
-- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
-- **multModP()** (3 connections) — `src/util/Crc32.cpp`
-- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
-- **t** (1 connections) — `src/util/Crc32.cpp`
+- **FloatFlags** (9 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **ALL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **DIV_BY_ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INEXACT** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **OVFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **SIG_NAN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **UNFL** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Relationships
 
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 445](Community_445.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Crc32.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

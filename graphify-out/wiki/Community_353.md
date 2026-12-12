@@ -1,44 +1,51 @@
 # Community 353
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
-- **main()** (15 connections) — `tools/run_falcon_sound.py`
-- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
-- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
-- **wave** (5 connections)
-- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
-- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
-- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
-- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
-- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
-- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
-- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
-- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
-- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
+- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
+- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
+- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
+- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
+- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
+- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
+- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
+- **.onFalconScsiEvent()** (2 connections) — `src/io/Fdc.hpp`
+- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 97](Community_97.md) (10 shared connections)
-- [Community 478](Community_478.md) (7 shared connections)
-- [Community 151](Community_151.md) (6 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 499](Community_499.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
+- [Community 179](Community_179.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `TODO.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (55%)
+- INFERRED: 20 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

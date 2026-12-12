@@ -1,39 +1,40 @@
 # Community 364
 
-> 15 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (16 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.command()** (3 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.count()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **.first()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **initializer_list** (1 connections)
-- **pair** (1 connections)
-- **vector** (1 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **got** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **ikbd** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- **FpuFrameType** (9 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FPU.h** (8 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **FPUModel** (7 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.setModel()** (3 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.getModel()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **BUSY** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **IDLE** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **INVALID** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **NULL_FRAME** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **UNIMP** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68040** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68881** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **M68882** (1 connections) — `extern/moira/Moira/FPU/FPU.h`
 
 ## Relationships
 
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 63](Community_63.md) (8 shared connections)
+- [Community 16](Community_16.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 98](Community_98.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_keycode_logic.cpp`
+- `extern/moira/Moira/FPU/FPU.h`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 25 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

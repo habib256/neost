@@ -1,33 +1,36 @@
 # Community 446
 
-> 11 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **HostReg** (11 connections) — `src/io/Dsp56001.hpp`
-- **CVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ICR** (1 connections) — `src/io/Dsp56001.hpp`
-- **ISR** (1 connections) — `src/io/Dsp56001.hpp`
-- **IVR** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **RXM** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXH** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXL** (1 connections) — `src/io/Dsp56001.hpp`
-- **TXM** (1 connections) — `src/io/Dsp56001.hpp`
+- **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **path** (3 connections)
+- **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
 
 ## Relationships
 
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 557](Community_557.md) (6 shared connections)
+- [Community 301](Community_301.md) (5 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Dsp56001.hpp`
+- `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (89%)
+- INFERRED: 3 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 176
 
-> 31 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -10,9 +10,6 @@
 - **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
 - **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (3 connections) — `docs/CASE_STUDIES.md`
 - **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
-- **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
-- **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
-- **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
 - **Beams sur le web — flashes blancs entre les scènes (2026-12-10)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Conseils de compatibilité affichés dans Floppies** (1 connections) — `docs/CASE_STUDIES.md`
@@ -29,22 +26,25 @@
 - **Lockup : traits au transfert DSP → 68030 (2026-12-12)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 6 more nodes in this community*
+- **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
+- **shforstv : flash après Espace en STF (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
+- **shforstv : ligne suivante invalidée** (1 connections) — `docs/CASE_STUDIES.md`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 87](Community_87.md) (2 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 - [Community 125](Community_125.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 - [Community 396](Community_396.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (63%)
-- INFERRED: 19 (37%)
+- EXTRACTED: 33 (67%)
+- INFERRED: 16 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

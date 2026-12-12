@@ -1,6 +1,6 @@
 # Community 357
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -9,11 +9,10 @@
 - **videlBitmapPalette()** (10 connections) — `src/core/BitmapView.cpp`
 - **bitmapPlanes()** (8 connections) — `src/core/BitmapView.cpp`
 - **videlBitmapLayout()** (8 connections) — `src/core/BitmapView.cpp`
-- **.reg16()** (6 connections) — `src/core/Videl.hpp`
 - **screenBitmapLayout()** (6 connections) — `src/core/BitmapView.cpp`
+- **.stCompatible()** (5 connections) — `src/core/Videl.hpp`
 - **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
 - **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
-- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
 - **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
 - **.falconPaletteByte()** (3 connections) — `src/core/Videl.hpp`
@@ -31,17 +30,16 @@
 
 ## Relationships
 
-- [Community 162](Community_162.md) (5 shared connections)
+- [Community 162](Community_162.md) (4 shared connections)
 - [Community 416](Community_416.md) (3 shared connections)
-- [Community 233](Community_233.md) (3 shared connections)
 - [Community 14](Community_14.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
 - [Community 170](Community_170.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 233](Community_233.md) (2 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 244](Community_244.md) (1 shared connections)
 - [Community 225](Community_225.md) (1 shared connections)
 
 ## Source Files
@@ -54,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (76%)
-- INFERRED: 16 (24%)
+- EXTRACTED: 49 (75%)
+- INFERRED: 16 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

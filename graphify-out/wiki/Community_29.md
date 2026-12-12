@@ -1,11 +1,12 @@
 # Community 29
 
-> 56 nodes
+> 61 nodes
 
 ## Key Concepts
 
 - **UltraSatan** (38 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan.cpp** (21 connections) — `src/io/UltraSatan.cpp`
+- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
 - **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
 - **Acsi::executeUltraSatan()** (7 connections) — `src/io/Acsi.cpp`
 - **Pending** (6 connections) — `src/io/UltraSatan.hpp`
@@ -17,45 +18,48 @@
 - **UltraSatan::getDateTime()** (5 connections) — `src/io/UltraSatan.cpp`
 - **.execute()** (4 connections) — `src/io/UltraSatan.hpp`
 - **.writeData()** (4 connections) — `src/io/UltraSatan.hpp`
+- **.attachUltraSatan()** (4 connections) — `src/io/Fdc.hpp`
+- **.disableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
+- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
 - **.inquiryName()** (4 connections) — `src/io/UltraSatan.hpp`
 - **DateTime** (4 connections)
-- **.buildInquiry()** (3 connections) — `src/io/UltraSatan.hpp`
+- **.detachUltraSatan()** (3 connections) — `src/io/Fdc.hpp`
 - **UltraSatan::initFromHostTime()** (3 connections) — `src/io/UltraSatan.cpp`
 - **.catchUp()** (2 connections) — `src/io/UltraSatan.hpp`
 - **UltraSatan::catchUp()** (2 connections) — `src/io/UltraSatan.cpp`
 - **.clearData()** (2 connections) — `src/io/UltraSatan.hpp`
 - **.dataLen()** (2 connections) — `src/io/UltraSatan.hpp`
-- **.isWrite()** (2 connections) — `src/io/UltraSatan.hpp`
-- **.readBuffer()** (2 connections) — `src/io/UltraSatan.hpp`
-- **.reset()** (2 connections) — `src/io/UltraSatan.hpp`
-- **.setClock()** (2 connections) — `src/io/UltraSatan.hpp`
-- *... and 31 more nodes in this community*
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [Community 103](Community_103.md) (5 shared connections)
+- [Community 103](Community_103.md) (8 shared connections)
 - [Community 292](Community_292.md) (4 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
 - [Community 127](Community_127.md) (2 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
 - [Community 87](Community_87.md) (2 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
+- [Community 177](Community_177.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Acsi.cpp`
+- `src/io/Fdc.hpp`
 - `src/io/UltraSatan.cpp`
 - `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (85%)
-- INFERRED: 16 (15%)
+- EXTRACTED: 96 (78%)
+- INFERRED: 27 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---
