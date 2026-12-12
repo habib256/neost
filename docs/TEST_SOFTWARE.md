@@ -463,9 +463,19 @@ de comparaison ; aucune modification de l'émulation matérielle n'en découle.
 ## Démos Falcon et TT (2026-12-04)
 
 Corpus réuni pour le critère de l'auteur : « le TT et le Falcon lancent sans erreurs des
-démos rasters complexes ». Freeware de la scène, jamais versionné : téléchargé dans un
-dossier de travail, une archive par sous-dossier (`unzip` dans `falcon/<nom>` ou
-`tt/<nom>`). Rejeu : `tools/run_falcon_demos.py --corpus DIR` (ou `NEOST_DEMO_CORPUS`). ⚠ Les archives d'Atari (hôte « atr » au `zipinfo`) n'ont pas de droits Unix : `unzip` crée leurs fichiers en mode 000, illisibles par le disque GEMDOS (Electric Night, 124 Beers…) ; extraire avec `cmake -E tar xf`, ou `chmod -R u+r` après `unzip`. Le banc refuse un titre aux fichiers illisibles (2026-12-10).
+démos rasters complexes ». Freeware de la scène, jamais versionné. Le banc reconstitue le
+corpus dans un dossier vide, SHA-256 vérifiés, puis le rejoue :
+
+```sh
+python3 tools/run_falcon_demos.py --fetch /chemin/du/corpus    # environ 200 Mo
+python3 tools/run_falcon_demos.py --corpus /chemin/du/corpus   # ou NEOST_DEMO_CORPUS
+```
+
+URL, empreintes et dossiers d'extraction sont dans `tools/demo_corpus.py`. `--fetch` se
+relance sans rien reprendre de ce qui est en place, et `--only TITRE` le limite à un titre.
+⚠ Les archives d'Atari (hôte « atr » au `zipinfo`) n'ont pas de droits Unix : `unzip` crée
+leurs fichiers en mode 000, illisibles par le disque GEMDOS (Electric Night, 124 Beers…).
+`--fetch` extrait avec `cmake -E tar xf` ; après `unzip`, il faut `chmod -R u+r`.
 Lancement par le disque GEMDOS hôte et `--auto` (Hatari : `--harddrive` et `--auto`).
 Falcon : TOS 4.04, 4 Mio, RGB. TT : TOS 3.06 UK, 4 + 4 Mio, VGA (ECL pour Monscape),
 Espace à la trame 800. URL relevées sur pouet.net le 2026-12-04. La table de compatibilité
@@ -535,16 +545,15 @@ python3 tools/run_falcon_demos.py --list-demozoo falcon --only Beams
 ```
 
 **Super Scaler Scrolly Thing**, intro de RetroHQ, est testée sur STE, TOS
-1.62 UK, 1 Mio. Extraire `4KSSST.PRG` de la disquette `4kssst.msa` dans
-`ste/super-scaler` sous le corpus. Le cas `super-scaler` vérifie deux
+1.62 UK, 1 Mio. `--fetch` extrait `4KSSST.PRG` de la disquette `4kssst.msa` dans
+`ste/super-scaler`. Le cas `super-scaler` vérifie deux
 captures du défilement. SHA-256 de l'archive
 `bc5d9444208097da24d89e11a923ddc597b4a6b2204d79e703f2d6320152f972`.
 [Fiche Demozoo](https://demozoo.org/productions/400817/) ·
 [Archive](https://files.dhs.nu/party/sillyventure2026/4kssst.zip)
 
 Trois productions trouvées par ce catalogue ont été ajoutées aux tests par
-empreinte. Les archives se décompressent dans le corpus local, à côté des
-autres démos. Les captures fixent le rendu observé dans NeoST.
+empreinte. `--fetch` les place dans le corpus local, à côté des autres démos. Les captures fixent le rendu observé dans NeoST.
 
 | Production | Archive et SHA-256 | Dossier et cas |
 |---|---|---|
@@ -627,6 +636,7 @@ et rend 77 sans eux (hors paliers).
 |---|---|---|
 | FreeMiNT 1.19, instantané `428c9f2f` (noyau `mint030`, XaAES, TeraDesk) | <https://atari.joska.no/snapshots/freemint/bootable/freemint-1-19-428c9f2f-tt_falcon_clones.zip> ; GPL v2 ; `9858002a1d3b4e5ae4e75a184908f6b59a589f2d89e2961ce3d2bea880fe93de` | Sous EmuTOS 512k : TT 4 + 16 Mio sur SCSI, Falcon 14 Mio + 68882 sur IDE et SCSI ; sous TOS 3.06 et 4.04 avec HDDRIVER démo. « Memory protection enabled », XaAES et TeraDesk. Script bash : MD5 des binaires lus, écriture relue, bloc libéré lu → SIGBUS (« MEMORY VIOLATION … AA=… PC=… » exacts). `/kern/cpuinfo` : TT 32,0 MHz, 8,01 BogoMIPS ; Falcon 15,8-15,9 MHz, 3,92-3,99 BogoMIPS. |
 | FreeMiNT 1.19, instantané `816d5f70` (noyau `mint040`) | <https://atari.joska.no/snapshots/freemint/bootable/freemint-1-19-816d5f70-tt_falcon_clones.zip> · GPL v2 · `d3fbff3c42b936ad56312d85cd79c8ccec98ea8f4855d94b94e39805b38c601e` | `--only mint-falcon040` (2026-12-10). Falcon 040 à 32 MHz, EmuTOS 512 Ko, 14 + 64 Mio, IDE maître. Six binaires lus, 700 000 octets écrits et relus. XaAES journalise le chemin de TeraDesk et un script invité observe son processus dans `/proc`. Ce noyau indique `MMU: none` dans cette configuration. |
+| Pilote EtherNEC `ENEC3.MIF` pour MiNTnet, 68020 et plus | Thomas Redelberger, GPL v2 ; <https://raw.githubusercontent.com/EmmanuelKasper/ethernec/afb8bf40ba3034d00073166e9a0757b72ad589f6/ENEC3.MIF> ; `a1387636211ea096b4a478fc26343771c4965447698be7d56c9b9f6e296e9d37` | `--only mint-netusbee` (2026-12-12), avec l'instantané `816d5f70` et ses pilotes USB. Falcon 040 : `en0`, `ping` et TCP par le NAT, disque et clavier USB ([NetUSBee](NETUSBEE.md#freemint-sur-falcon-040)). |
 | HDDRIVER 13.02 démo (Uwe Seimet) | <https://www.hddriver.net/downloads/hddrdemo130_scsi.img> (et `_ide.img`, les mêmes octets échangés par paires ; `hddrdemo130.zip`) ; gratuit, non libre ; SCSI `e03f3a4ce32eeaeaf9dc0c37b0d16d3a814b82c642c84ae8ad6d4e60513e61e7`, IDE `e13cd5f8661b7fac0c8fabf346da9c2d4337d3fe938fa6d81b9d6eeea7fc0406`, zip `d858410db5a24c56f5e82d4101e937541c236545403eef455b89af66875197a0` | TT TOS 3.06 SCSI, Falcon TOS 4.04 SCSI et IDE : balayage des bus, « Drives: C », `_drvbits` = 7, `_bootdev` = C:. Greffé par `make_hd_image.py --driver-from` sur une image de 24 Mio, il amorce FreeMiNT. |
 | NetBSD 11.1/atari : `loadbsd.ttp`, noyaux `netbsd-ATARITT.gz` et `netbsd-FALCON.gz`, `sysinst.fs.gz` | <https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/atari/> (`installation/misc`, `binary/kernel`, `installation/miniroot`) ; BSD ; `d8f8e725…16182`, `27443b09…26db9`, `94c97c47…30a68`, `1408905b…96d77` (SHA-512 des trois premiers vérifiés contre les fichiers `SHA512` du miroir) | TT (EmuTOS, 4 + 16 Mio) : autoconfiguration complète, ramdisk de sysinst chargé depuis A:, `init`, menu de l'installeur, shell, `dd` sur `sd0` relu à l'hôte. Falcon : autoconfiguration (wd0, ncrscsi0) jusqu'au root device ; le ramdisk se charge à un secteur par tour. |
 

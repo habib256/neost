@@ -10,10 +10,6 @@ sous TOS 3.06 UK. À code fixe, déplacer la pile de deux octets fait passer
 NeoST de 9,955 à 8,574 it/s sur le premier placement. Avec la pile et le
 bloc de données compensés, les deux placements donnent 9,955 et 9,879 it/s.
 
-**Autre chantier disponible.** Rendre le corpus Falcon/TT reproductible dans un
-dossier vide sur un système sensible à la casse (§ 5.4). Vérifier les empreintes des
-archives et retrouver les programmes avant d’ajouter les scénarios manquants du § 10.
-
 ### Mesures à recueillir dès que le matériel est disponible
 
 | Priorité | Machine | Mesure qui permet de poursuivre |
@@ -22,19 +18,17 @@ archives et retrouver les programmes avant d’ajouter les scénarios manquants 
 | P2 | STE PAL | Départager 48 et 51 px à gauche et enregistrer le bas du champ entier avec les disquettes OSSC. Voir « Bordures OSSC : mesures à obtenir » au § 5.3. |
 | P2 | Falcon030 avec DFB1 rév. 5 à 50 MHz | Avec la GAL U68 d’origine, les mêmes réglages vidéo et la même version de DSPBench, relever les débits et XAS, XDTACK, XCPUCLK, STERM sur un parcours ST-RAM, Alt-RAM et DSP. En déduire la bascule des horloges, la latence du premier battement et l’attente du rafraîchissement SDRAM. [Profil](docs/FALCON_BRINGUP.md#falcon030-avec-dfb1-à-50-mhz) · [Banc BadMooD](tools/bench_badmood_dfb1.py) |
 
-## Prochains chantiers — cinq propositions *(proposé)*
+## Prochains chantiers — trois propositions *(proposé)*
 
-Ces cinq propositions restent à arbitrer. Les critères et dépendances de chaque chantier figurent dans sa section.
+Ces propositions restent à arbitrer. Les critères et dépendances de chaque chantier figurent dans sa section.
 
 | # | Chantier | Pourquoi maintenant | Premier pas | Items |
 | --- | --- | --- | --- | --- |
-| 1 | **Cache à écriture différée du 68040** | [A] juillet 2026 (debian-68k, CT60) : ataboot sans `cpusha` ne démarre plus Linux sur un vrai 040/060, et passe dans NeoST, dont les caches sont toujours cohérents (`Cpu68k.cpp:382`). Le Falcon 040 est désormais un modèle du menu. | Modéliser le cache de données 040 en copy-back, en accord avec Dirk (Moira amont ou patch consigné dans `docs/CPU_SWAP_GATE.md`). Juge prêt : l'ataboot Debian brut doit échouer, le corrigé passer. | Falcon à 68040 générique : restes |
-| 2 | **Démos du Falcon comme juges** | Les démos DSP sont ce qu'on lance en premier sur un Falcon ; Hatari y est faible. Elles tranchent le DSP, le Crossbar et le VIDEL d'un coup. | Capturer le premier plasma de Chaos A.D. sur un Falcon030 RGB pour mesurer sa hauteur. | Démos Falcon et TT : titres restants du corpus · DSP56001 et Crossbar |
-| 3 | **NetUSBee sous FreeMiNT sur le Falcon 040** | Le cas `mint-falcon040` fournit un démarrage reproductible sous MiNT. | Valider le pilote NetUSBee et un échange réseau depuis MiNT. | NetUSBee : validation MiNT et matériel |
-| 4 | **Kit de mesure pour les possesseurs** | Le code compte 23 affirmations [A] pour 403 [F] ; tout le § 1 et l'IACK du MFP attendent un vrai TT, Falcon ou Mega STE. | Réunir cartouches de mesure et protocoles en une image disque avec un rapport à renvoyer. | Kit de mesure pour les possesseurs de TT, Falcon et Mega STE |
-| 5 | **Horloge vidéo externe du Falcon** | Matériel d'époque (BlowUP030, adaptateur 3-in-1) qui ouvre 800 × 600 à 1024 × 768 ; le menu de résolution du 2026-12-09 en est la suite logique. | Extension « oscillateur externe » sur la broche 15, puis la pénurie de bande passante du VIDEL. | Horloge vidéo externe : adaptateur 3-in-1 et BlowUP030 |
+| 1 | **Démos du Falcon comme juges** | Les démos DSP sont ce qu'on lance en premier sur un Falcon ; Hatari y est faible. Elles tranchent le DSP, le Crossbar et le VIDEL d'un coup. | Capturer le premier plasma de Chaos A.D. sur un Falcon030 RGB pour mesurer sa hauteur. | Démos Falcon et TT : titres restants du corpus · DSP56001 et Crossbar |
+| 2 | **Kit de mesure pour les possesseurs** | Le code compte 23 affirmations [A] pour 403 [F] ; tout le § 1 et l'IACK du MFP attendent un vrai TT, Falcon ou Mega STE. | Réunir cartouches de mesure et protocoles en une image disque avec un rapport à renvoyer. | Kit de mesure pour les possesseurs de TT, Falcon et Mega STE |
+| 3 | **Horloge vidéo externe du Falcon** | Matériel d'époque (BlowUP030, adaptateur 3-in-1) qui ouvre 800 × 600 à 1024 × 768 ; le menu de résolution du 2026-12-09 en est la suite logique. | Extension « oscillateur externe » sur la broche 15, puis la pénurie de bande passante du VIDEL. | Horloge vidéo externe : adaptateur 3-in-1 et BlowUP030 |
 
-Reste ouvert en P1 hors de ces cinq : **Le module dans un vrai RetroArch : Pi, Android,
+Reste ouvert en P1 hors de ces propositions : **Le module dans un vrai RetroArch : Pi, Android,
 Windows, Linux** (§ 7), qui attend des appareils.
 
 ## 1. Feuille de route du TT030 — mesures sur le fer
@@ -560,17 +554,6 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 
 ### 5.4 Instruments du harnais
 
-- **Corpus Falcon et TT : téléchargement automatisé** · P2 ⭘ — `run_falcon_demos.py` exige un
-  corpus local, reconstruit à la main le 2026-12-10 (39 archives, URL de `docs/TEST_SOFTWARE.md`,
-  empreintes vérifiées ; l'API de Demozoo exige désormais une authentification, ses pages sont
-  derrière Cloudflare). Ajouter `--fetch DIR` : table archive → URL (miroirs de `TEST_SOFTWARE.md`),
-  SHA-256 vérifié, extraction par `cmake -E tar` (lisible, contrairement à `unzip` sur les
-  archives Atari), disposition attendue par `TITLES`. Quatre titres (`bragg`, `beams-falcon`,
-  `falkenflug`, `super-scaler`) n'ont pas encore d'entrée dans `ARCHIVES`.
-- **Corpus : noms de programmes en minuscules** · P3 ⭘ — `falcon/falkenflug/demo.tos`,
-  `tt/bragg/bragg256.tos` et `falcon/delta/demo.tos` sont stockés en minuscules ; `TITLES` les
-  nomme en majuscules. Passe sur macOS (insensible à la casse), échouerait sur Linux : faire
-  chercher le `prg` sans tenir compte de la casse.
 - **CoreMark : configurations du wiki à lire dans les messages sources** · P3 ⭘ · [F → A] — les cas
   Falcon de `tools/run_coremark.py` reconstruisent moniteur et résolution ([F]) ; la ligne « TT,
   68030 running at 16 MHz » (7,80) n'est pas jouée. Lire forum.atari-home.de topic 15024
@@ -638,8 +621,9 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
   port cartouche de l'EtherNEC, EmuTOS démarre sur C: dès qu'un disque est là, EWeb refuse la basse
   résolution. Restent : un lien cliqué, la passerelle et un site HTTPS, puis un test (EWeb non versionné).
   → <https://yaary.music/software/atari-st/eweb/>
-- **NetUSBee : validation MiNT et matériel** · P3 ⭘ — USB4TOS vérifié (HID + disque) ;
-  restent FreeMiNT, capture du latch des différentes cartes, timing électrique et ITL/isochrone.
+- **NetUSBee : validation sur le matériel** · P3 ⏸ matériel — USB4TOS et FreeMiNT vérifiés (Ethernet,
+  disque, clavier). Restent la souris sous MiNT, la capture du latch des différentes cartes, le
+  timing électrique et l'ITL/isochrone.
   → [`docs/NETUSBEE.md`](docs/NETUSBEE.md)
 - **RTL8019AS : restes sans preuve** · P3 ⏸ source · [F] — contenu de la 93C46 du NetUSBee
   (IRQ/E-S/média/duplex lus 0) et 93C46 non modélisée (EEDO=0 : le programmeur d'EEPROM d'Atari.org
@@ -1096,7 +1080,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   - horloge interne du SSI : mesurer [F] la phase du premier mot, le comportement de SCKD = 1 sous la matrice branchée (`dsp.ssi_clock_contention`) et la réception asynchrone (`dsp.ssi_internal_rx_async`). Aucun titre du corpus ne pose SCKD et le connecteur DSP reste à éprouver avec un appareil.
   - confirmer sur Falcon réel le premier créneau gauche de Hmmm et Lockup ; rejouer Willie's Adventure, à l'origine de la rustine Hatari de 2009, quand le média sera disponible.
 - **Falcon à 68040 générique : restes** · P3 ◐ — le profil démarre EmuTOS 512k et passe son banc ([guide](docs/FALCON_BRINGUP.md#falcon-à-68040-générique), `run_falcon040.py`). Restent :
-  - caches du 68040 absents (cohérence parfaite, [F]) : un défaut de CPUSH avant DMA ou de CINV après du code modifié ne se voit pas ; tranché par un cache 040 émulé (Moira amont ou patch). Test de régression prêt : l'ataboot Debian NON corrigé (sans `cpusha bc`, `linux/src/ataboot/patch_ataboot.py`) devra alors échouer à démarrer Linux sur `falcon040`, le corrigé passer ;
+  - ⏸ décision de l’auteur (2026-12-12 : ne pas toucher à Moira) — caches du 68040 absents (cohérence parfaite, [F]) : un défaut de CPUSH avant DMA ou de CINV après du code modifié ne se voit pas ; tranché par un cache 040 émulé (Moira amont ou patch). Test de régression prêt : l'ataboot Debian NON corrigé (sans `cpusha bc`, `linux/src/ataboot/patch_ataboot.py`) devra alors échouer à démarrer Linux sur `falcon040`, le corrigé passer ;
   - durées de la « carte » ([F], sonde `cpu.card040.motherboard_cycle`) et 68040 non cycle-exact (table du 68020) ;
   - trame d'access error : bits CP/CU jamais posés (CT l'est depuis Moira `8668f3d8` pour une trace en attente), continuation MOVEM (bit CM) non modélisée (un 3ᵉ défaut d'écriture relance l'instruction), erreur de bus physique sur une écriture encore relancée, format `$4` de la F-line du 68LC040, vecteur 55 absent. Le PC d'une faute d'écriture (instruction suivante) et l'accès à cheval sur deux pages (bit MA) sont faits depuis le 2026-12-09 (`extern/moira/NEOST_VENDOR.md`) ;
   - ajouter les vues du 68040 au débogueur (registres MMU et ATC), les réglages CPU et fréquence à la page Machine du GUI, puis exposer le profil dans libretro et sur Android (la barre d'outils et la page web le proposent depuis le 2026-12-09, modèle « Falcon 040 ») ;

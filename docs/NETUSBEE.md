@@ -30,8 +30,20 @@ proviennent des positions ST déjà établies par le frontend.
 
 **Il faut les pilotes dans le ST.** Avec USB4TOS : lancer `USB.PRG`, les classes
 `KEYBOARD.PRG`, `MOUSE.PRG`, `STORAGE.PRG`, puis **`NETUS000.PRG`** (version 68000).
-Les mêmes protocoles sont disponibles aux pilotes FreeMiNT, mais leur exécution sous
-MiNT n'a pas été vérifiée ici. L'Ethernet utilise les pilotes EtherNEC/STinG existants.
+L'Ethernet utilise les pilotes EtherNEC/STinG existants.
+
+**Sous FreeMiNT**, copier `ENEC3.MIF` (68020 et plus ; `ENEC.MIF` sur 68000) du
+[paquet EtherNE](https://github.com/EmmanuelKasper/ethernec) dans le dossier système
+(`C:\MINT\1-19-816` pour l'instantané essayé) en le renommant `ENEC3.XIF`. Dans `mint.cnf`,
+décommenter `exec ${SYSDIR}usb/loader.prg` et ajouter, avant `GEM=` :
+
+```
+exec u:/bin/ifconfig en0 addr 10.0.2.15 netmask 255.255.255.0 up
+exec u:/bin/route add default en0 gw 10.0.2.2
+```
+
+Le paquet « tt_falcon_clones » contient déjà `netusbee.ucd`, `storage.udd`, `keyboard.udd`
+et `mouse.udd` dans `usb/`. Le disque USB reçoit la première lettre libre.
 
 ## Modèle et limites
 
@@ -113,3 +125,22 @@ le paquet livré à son vecteur, puis restaure celui-ci.
 scénarios et relit le fichier FAT16 écrit dans l'image hôte. Le palier full lance
 ce banc avec l'archive locale `extern/usb4tos/usb4tos-1-19-098f002a.zip` ; sans elle,
 il est recensé SKIP (77), sans téléchargement automatique.
+
+### FreeMiNT sur Falcon 040
+
+```sh
+python3 tools/run_os_judges.py --media DIR --only mint-netusbee
+```
+
+`DIR` contient `freemint-1-19-816d5f70-tt_falcon_clones.zip` et `ENEC3.MIF`
+([sources et empreintes](TEST_SOFTWARE.md#tt-et-falcon--systèmes-et-pilotes-réels)). Validé
+le 2026-12-12 sur le Falcon à 68040 générique (32 MHz, 14 + 64 Mio, EmuTOS 512 Ko, IDE), avec
+la NE2000, un clavier et un disque USB branchés ensemble :
+
+- `ENEC3.XIF` crée `en0` ; trois `ping` sur trois reviennent de la passerelle du NAT ;
+- 40 000 octets partent en TCP vers un serveur de l'hôte, dont MiNT reçoit le MD5 ;
+- un fichier écrit sur le disque USB (D:) est relu par MiNT et par l'hôte dans l'image ;
+- une touche du clavier USB arrive à `bash`. Sans `keyboard.udd`, elle n'arrive pas.
+
+Ce verdict porte sur le contrat des pilotes ([C]), pas sur les durées du port cartouche.
+La souris USB sous MiNT n'est pas essayée.

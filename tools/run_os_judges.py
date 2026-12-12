@@ -9,6 +9,7 @@
 #    --media DIR  dossier qui contient, au choix :
 #      freemint-1-19-428c9f2f-tt_falcon_clones.zip   (FreeMiNT, GPL)
 #      freemint-1-19-816d5f70-tt_falcon_clones.zip   (FreeMiNT, Falcon 040)
+#      ENEC3.MIF                                     (pilote EtherNEC, T. Redelberger, GPL-2)
 #      hddrdemo130_scsi.img                          (HDDRIVER 13.02 démo, hddriver.net)
 #      loadbsd.ttp, netbsd-ATARITT.gz, sysinst.fs.gz (NetBSD 11.1/atari, BSD)
 #
@@ -16,6 +17,7 @@
 #    mint-tt       FreeMiNT sous EmuTOS 512k, TT 4 + 16 Mio, SCSI 0
 #    mint-falcon   FreeMiNT sous EmuTOS 512k, Falcon 14 Mio + 68882, IDE maître
 #    mint-falcon040  FreeMiNT mint040, Falcon 040, IDE maître, TeraDesk
+#    mint-netusbee   FreeMiNT mint040, Falcon 040, NetUSBee : ping et TCP, disque et clavier USB
 #    hddriver      HDDRIVER démo : TT TOS 3.06 SCSI, Falcon TOS 4.04 SCSI et IDE
 #    netbsd-tt     NetBSD 11.1 : noyau, ramdisk de sysinst depuis A:, shell, dd sur sd0
 #
@@ -37,10 +39,12 @@ import hashlib
 import os
 import re
 import shutil
+import socket
 import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import zipfile
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -53,6 +57,7 @@ PINS = {
         '9858002a1d3b4e5ae4e75a184908f6b59a589f2d89e2961ce3d2bea880fe93de',
     'freemint-1-19-816d5f70-tt_falcon_clones.zip':
         'd3fbff3c42b936ad56312d85cd79c8ccec98ea8f4855d94b94e39805b38c601e',
+    'ENEC3.MIF': 'a1387636211ea096b4a478fc26343771c4965447698be7d56c9b9f6e296e9d37',
     'hddrdemo130_scsi.img': 'e03f3a4ce32eeaeaf9dc0c37b0d16d3a814b82c642c84ae8ad6d4e60513e61e7',
     'loadbsd.ttp': 'd8f8e725cb551e4fcd300385ea6e3bee4428aac1b6166e6f471ccc44b5716182',
     'netbsd-ATARITT.gz': '27443b09f45643f1caa885f8e048b67e2530b54492761a317787c90ed5226db9',
@@ -273,6 +278,126 @@ def case_mint(dir_: str, machine: str) -> int:
         return 0 if judge_mint(label, image, tree, version, falcon040) else 1
 
 
+# --- FreeMiNT et NetUSBee -------------------------------------------------------------
+# Le port de l'hôte est celui d'un serveur TCP ouvert par le banc ; le NAT joint la boucle
+# locale de l'hôte par 10.0.2.2 (--nat-allow-loopback). Aucun accès à Internet.
+NETUSBEE_SCRIPT = """exec > /c/result.txt 2>&1
+echo BEGIN
+ifconfig en0 addr 10.0.2.15 netmask 255.255.255.0 up ; echo "ifconfig rc=$?"
+route add default en0 gw 10.0.2.2 ; echo "route rc=$?"
+ifconfig en0
+ping -c 3 10.0.2.2 ; echo "ping rc=$?"
+exec 3<>/dev/tcp/10.0.2.2/{port} && cat /c/netdata.bin >&3 && dd bs=1 count=32 <&3 ; echo " tcp rc=$?"
+exec 3>&-
+cp /c/netdata.bin /{drive}/usbmint.bin ; echo "usb write rc=$?"
+md5sum /{drive}/usbmint.bin
+echo WAITKEY
+read -n 1 -t 60 key < /dev/console ; echo "key=$key"
+echo END
+"""
+NETUSBEE_DATA = 40000
+USB_MODULES = ('usb.km', 'loader.prg', 'netusbee.ucd', 'storage.udd', 'keyboard.udd')
+
+
+class TcpPeer(threading.Thread):
+    """Reçoit NETUSBEE_DATA octets puis répond leur MD5 (32 caractères)."""
+
+    def __init__(self):
+        super().__init__(daemon=True)
+        self.server = socket.create_server(('127.0.0.1', 0))
+        self.port = self.server.getsockname()[1]
+        self.received = b''
+
+    def run(self):
+        try:
+            link, _ = self.server.accept()
+            with link:
+                link.settimeout(300)
+                while len(self.received) < NETUSBEE_DATA:
+                    chunk = link.recv(4096)
+                    if not chunk:
+                        return
+                    self.received += chunk
+                link.sendall(hashlib.md5(self.received).hexdigest().encode())
+        except OSError:
+            pass
+
+
+def case_mint_netusbee(dir_: str, keep: str | None = None) -> int:
+    import make_usatan_hd
+    label = 'FreeMiNT mint040, Falcon 040, NetUSBee'
+    z = media(dir_, 'freemint-1-19-816d5f70-tt_falcon_clones.zip')
+    xif = media(dir_, 'ENEC3.MIF')
+    etos = rom('etos512us.img')
+    if not z or not xif or not etos:
+        return SKIP
+    data = bytes((i * 31 + (i >> 8) * 7) & 0xFF for i in range(NETUSBEE_DATA))
+    with tempfile.TemporaryDirectory(prefix='neost-os-') as work:
+        tree = mint_tree(z, work, '1-19-816', True)
+        sysdir = os.path.join(tree, 'mint', '1-19-816')
+        shutil.copy(xif, os.path.join(sysdir, 'enec3.xif'))
+        usb = os.path.join(sysdir, 'usb')
+        for name in os.listdir(usb):
+            if name not in USB_MODULES:
+                os.remove(os.path.join(usb, name))
+        cnf = os.path.join(sysdir, 'mint.cnf')
+        text = open(cnf, 'rb').read()
+        assert text.count(b'#exec ${SYSDIR}usb/loader.prg') == 1
+        text = text.replace(b'#exec ${SYSDIR}usb/loader.prg', b'')
+        text = text.replace(b'exec u:/bin/bash u:/c/test.sh',
+                            b'exec ${SYSDIR}usb/loader.prg\r\nexec u:/bin/bash u:/c/test.sh', 1)
+        open(cnf, 'wb').write(text)
+        peer = TcpPeer()
+        with open(os.path.join(tree, 'test.sh'), 'w', newline='\n') as f:
+            f.write(NETUSBEE_SCRIPT.format(port=peer.port, drive='d'))
+        with open(os.path.join(tree, 'netdata.bin'), 'wb') as f:
+            f.write(data)
+        image, stick = os.path.join(work, 'disk.img'), os.path.join(work, 'usb.img')
+        make_image(tree, image, 24)
+        open(stick, 'wb').write(make_usatan_hd.build())
+        peer.start()
+        keys = [a for f in range(1500, 7000, 150) for a in ('--keys-at', str(f), 'n')]
+        extra = ['--shot-every', '1000', os.path.join(keep, 'mint-')] if keep else []
+        result = headless(work, etos, '--no-disk', '--machine', 'falcon', '--falcon-cpu', '68040',
+                          '--falcon-cpu-mhz', '32', '--mem', '14m', '--tt-ram', '64m', '--ide', image,
+                          '--netusbee', '--nat', '--nat-allow-loopback', '--usb1', 'keyboard',
+                          '--usb2', 'disk:' + stick, *keys, '--frames', '7000', *extra)
+        if keep:
+            open(os.path.join(keep, 'headless.log'), 'w').write(result.stdout)
+        if result.returncode or 'CPU halted' in result.stdout:
+            print(f'FAIL: {label}: headless returned {result.returncode}\n{result.stdout[-1000:]}')
+            return 1
+        out = (mget(image, 'result.txt') or b'').decode('latin-1')
+        if keep:
+            open(os.path.join(keep, 'result.txt'), 'w').write(out)
+            shutil.copy(stick, keep)
+        want = hashlib.md5(data).hexdigest()
+        checks = {
+            'ENEC3.XIF interface up': 'ifconfig rc=0' in out and 'route rc=0' in out,
+            'ping through the NAT gateway': 'ping rc=0' in out,
+            'TCP upload received by the host': peer.received == data,
+            'TCP answer received by MiNT': f'{want}' in out.split('usb write')[0] and 'tcp rc=0' in out,
+            'USB disk written and read back': f'{want}  /d/usbmint.bin' in out,
+            'host copy of the USB file': usb_file(stick, 'USBMINT.BIN') == data,
+            'USB keyboard key': 'key=n' in out,
+            'script complete': '\nEND' in out,
+        }
+        bad = [k for k, ok in checks.items() if not ok]
+        if bad:
+            print(f'FAIL: {label}: {"; ".join(bad)}\n{out}')
+            return 1
+        print(f'PASS: {label}: ENEC3.XIF ping x3, {len(data)} bytes over TCP; USB disk and keyboard')
+        return 0
+
+
+def usb_file(image: str, name: str) -> bytes | None:
+    """Fichier de la racine de la clé USB (partition GEM FAT16 de make_usatan_hd)."""
+    import make_usatan_hd
+    r = subprocess.run(['mcopy', '-i', f'{image}@@{make_usatan_hd.PART_START * 512}', '::' + name, '-'],
+                       capture_output=True, env=MTOOLS_ENV)
+    return r.stdout if r.returncode == 0 else None
+
+
 # --- HDDRIVER -------------------------------------------------------------------------
 def case_hddriver(dir_: str) -> int:
     img = media(dir_, 'hddrdemo130_scsi.img')
@@ -371,7 +496,8 @@ def case_netbsd(dir_: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description='Real systems and drivers as judges of the TT030 and Falcon 030/040')
     ap.add_argument('--media', required=True, help='folder with the downloaded media')
-    ap.add_argument('--only', choices=('mint-tt', 'mint-falcon', 'mint-falcon040', 'hddriver', 'netbsd-tt'), action='append')
+    ap.add_argument('--only', choices=('mint-tt', 'mint-falcon', 'mint-falcon040', 'mint-netusbee', 'hddriver', 'netbsd-tt'), action='append')
+    ap.add_argument('--keep', help='existing folder for the mint-netusbee log, captures and USB image')
     args = ap.parse_args()
     if not os.path.exists(HEADLESS):
         print(f'SKIP: {HEADLESS} not built')
@@ -380,6 +506,7 @@ def main() -> int:
         'mint-tt': lambda: case_mint(args.media, 'tt'),
         'mint-falcon': lambda: case_mint(args.media, 'falcon'),
         'mint-falcon040': lambda: case_mint(args.media, 'falcon040'),
+        'mint-netusbee': lambda: case_mint_netusbee(args.media, args.keep),
         'hddriver': lambda: case_hddriver(args.media),
         'netbsd-tt': lambda: case_netbsd(args.media),
     }
