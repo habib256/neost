@@ -1,25 +1,33 @@
 # Community 628
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
+- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
+- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
+- **bytes** (1 connections) — `src/core/Shifter.hpp`
+- **end** (1 connections) — `src/core/Shifter.hpp`
+- **lineStart** (1 connections) — `src/core/Shifter.hpp`
+- **mask** (1 connections) — `src/core/Shifter.hpp`
+- **start** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 242](Community_242.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_irq_timing_logic.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

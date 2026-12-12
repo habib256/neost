@@ -1,29 +1,30 @@
 # Community 691
 
-> 5 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
-- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
-- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
-- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
-- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
+- **Phase** (8 connections) — `src/io/Ncr5380.hpp`
+- **Command** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **DataOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Free** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageIn** (1 connections) — `src/io/Ncr5380.hpp`
+- **MessageOut** (1 connections) — `src/io/Ncr5380.hpp`
+- **Status** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 177](Community_177.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (90%)
-- INFERRED: 1 (10%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

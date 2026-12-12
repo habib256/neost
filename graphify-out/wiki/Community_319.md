@@ -1,65 +1,42 @@
 # Community 319
 
-> 47 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **string** (18 connections)
-- **resolveData()** (16 connections) — `src/gui/App.cpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **archiveCacheRoot()** (8 connections) — `src/gui/App.cpp`
 - **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
-- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
-- **archiveDisks()** (7 connections) — `src/gui/App.cpp`
-- **fileExists()** (7 connections) — `src/gui/App.cpp`
-- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **scanRoms()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **string** (7 connections)
-- **.disableEtherNec()** (6 connections) — `src/core/Machine.hpp`
-- **mountableFloppy()** (6 connections) — `src/gui/App.cpp`
-- **drawDiskLibraryWindow()** (6 connections) — `src/gui/ConfigWindow.cpp`
-- **pickRomForMachine()** (6 connections) — `src/gui/ConfigWindow.cpp`
-- **pickRomForPreset()** (5 connections) — `src/gui/ConfigWindow.cpp`
-- **ConfigUi** (5 connections)
 - **2. Installation** (5 connections) — `packaging/raspberry/README.md`
-- **pickTosForMachine()** (4 connections) — `src/gui/App.cpp`
-- *... and 22 more nodes in this community*
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 54](Community_54.md) (21 shared connections)
-- [Community 573](Community_573.md) (20 shared connections)
-- [Community 196](Community_196.md) (14 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 157](Community_157.md) (10 shared connections)
-- [Community 1](Community_1.md) (7 shared connections)
-- [Community 24](Community_24.md) (5 shared connections)
-- [Community 594](Community_594.md) (5 shared connections)
-- [Community 49](Community_49.md) (3 shared connections)
-- [Community 89](Community_89.md) (3 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 40](Community_40.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
 - `packaging/raspberry/README.md`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/io/Ne2000.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 113 (59%)
-- INFERRED: 77 (41%)
+- EXTRACTED: 17 (81%)
+- INFERRED: 4 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

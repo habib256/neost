@@ -1,50 +1,44 @@
 # Community 505
 
-> 21 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlush40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **Dsp56001::Core::write_memory()** (13 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::read_memory()** (9 connections) — `src/io/Dsp56001.cpp`
+- **Dsp56001::Core::sciIrq()** (4 connections) — `src/io/Dsp56001Sci.cpp`
+- **.dsp_set_interrupt_mask()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiClearSeqAccess()** (3 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspread()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_hostport_dspwrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_setPortCDataRegister()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_readRX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTSR()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_core_ssi_writeTX()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.dsp_setInterruptIPL()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciRead()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.sciWrite()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiPccChanged()** (2 connections) — `src/io/Dsp56001Core.hpp`
+- **.ssiReadSr()** (2 connections) — `src/io/Dsp56001Core.hpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (16 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 125](Community_125.md) (2 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 31](Community_31.md) (17 shared connections)
+- [Community 77](Community_77.md) (5 shared connections)
+- [Community 119](Community_119.md) (1 shared connections)
+- [Community 386](Community_386.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `src/io/Dsp56001.cpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Sci.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (72%)
-- INFERRED: 15 (28%)
+- EXTRACTED: 40 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,48 +1,60 @@
 # Community 244
 
-> 20 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **run_bus030_bench.py** (20 connections) — `tools/run_bus030_bench.py`
-- **main()** (6 connections) — `tools/run_bus030_bench.py`
-- **w()** (6 connections) — `tools/run_bus030_bench.py`
-- **bus030_prg()** (5 connections) — `tools/run_bus030_bench.py`
-- **entracte_prg()** (5 connections) — `tools/run_bus030_bench.py`
-- **scenario()** (5 connections) — `tools/run_heatmap_gestures.py`
-- **prg()** (4 connections) — `tools/run_bus030_bench.py`
-- **dsp_width_cases()** (3 connections) — `tools/run_bus030_bench.py`
-- **falcon_nvram_hex()** (3 connections) — `tools/run_bus030_bench.py`
-- **run()** (3 connections) — `tools/run_bus030_bench.py`
-- **more()** (3 connections) — `tools/run_heatmap_gestures.py`
-- **machines()** (2 connections) — `tools/run_bus030_bench.py`
-- **run_hatari_widths()** (2 connections) — `tools/run_bus030_bench.py`
-- **menu()** (2 connections) — `tools/run_heatmap_gestures.py`
-- **submenu()** (2 connections) — `tools/run_heatmap_gestures.py`
-- **En-tête GEMDOS $601A ; drapeaux 7 (chargement, Malloc et pile en TT-RAM) si…** (1 connections) — `tools/run_bus030_bench.py`
-- **Copie la routine sur une adresse multiple de 16 (comme $1F400), vide les…** (1 connections) — `tools/run_bus030_bench.py`
-- **Banc des cycles de bus du 68030 (Falcon, TT) : boucles chronométrées par la…** (1 connections) — `tools/run_bus030_bench.py`
-- **NVRAM d'usine de NeoST, mode de démarrage `boot_mode` (cf. run_falcon_demos.py).** (1 connections) — `tools/run_bus030_bench.py`
-- **Lot 6 : trackpad, AZERTY, ancrage et taille, chaque bouton cliqué à sa place,…** (1 connections) — `tools/run_heatmap_gestures.py`
+- **main()** (54 connections) — `src/android/main_android.cpp`
+- **string** (12 connections)
+- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
+- **prepareData()** (9 connections) — `src/android/main_android.cpp`
+- **loadDongles()** (8 connections) — `src/android/main_android.cpp`
+- **writeFileAtomic()** (8 connections) — `src/android/main_android.cpp`
+- **currentDongles()** (7 connections) — `src/android/main_android.cpp`
+- **Machine** (7 connections)
+- **saveDongles()** (6 connections) — `src/android/main_android.cpp`
+- **copyAsset()** (5 connections) — `src/android/main_android.cpp`
+- **injectClick()** (5 connections) — `src/android/main_android.cpp`
+- **readAsset()** (5 connections) — `src/android/main_android.cpp`
+- **readSmallFile()** (5 connections) — `src/android/main_android.cpp`
+- **saveHw()** (4 connections) — `src/android/main_android.cpp`
+- **saveRomChoice()** (4 connections) — `src/android/main_android.cpp`
+- **cancelPendingInput()** (3 connections) — `src/android/main_android.cpp`
+- **fileSize()** (3 connections) — `src/android/main_android.cpp`
+- **importDir()** (3 connections) — `src/android/main_android.cpp`
+- **readPad()** (3 connections) — `src/android/main_android.cpp`
+- **resetSessionGlobals()** (3 connections) — `src/android/main_android.cpp`
+- **fnv1a()** (2 connections) — `src/android/main_android.cpp`
+- **openAudio()** (2 connections) — `src/android/main_android.cpp`
+- **uploadFrame()** (2 connections) — `src/android/main_android.cpp`
+- **vector** (2 connections)
+- **Port** (1 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (7 shared connections)
-- [Community 51](Community_51.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 485](Community_485.md) (23 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 196](Community_196.md) (6 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 590](Community_590.md) (3 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 47](Community_47.md) (3 shared connections)
+- [Community 371](Community_371.md) (3 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [Community 69](Community_69.md) (2 shared connections)
+- [Community 293](Community_293.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_bus030_bench.py`
-- `tools/run_heatmap_gestures.py`
+- `src/android/main_android.cpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (95%)
-- INFERRED: 2 (5%)
+- EXTRACTED: 86 (68%)
+- INFERRED: 41 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

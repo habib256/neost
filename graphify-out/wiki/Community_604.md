@@ -1,6 +1,6 @@
 # Community 604
 
-> 36 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -26,28 +26,30 @@
 - **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
 - **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
 - **size_t** (2 connections)
-- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
-- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
-- *... and 11 more nodes in this community*
+- **2026-12-05 — Frontends du TT et du Falcon essayés pour de vrai** (2 connections) — `CHANGELOG.md`
+- **2026-12-05 — Obnoxious tranchée, remise fiea du 68030, Audio In au banc, TT-RAM partout** (2 connections) — `CHANGELOG.md`
+- **ROM et trace** (2 connections) — `docs/TT_BRINGUP.md`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 594](Community_594.md) (8 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
 - [Community 87](Community_87.md) (7 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
+- [Community 594](Community_594.md) (5 shared connections)
 - [Community 92](Community_92.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 373](Community_373.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
+- [Community 419](Community_419.md) (1 shared connections)
 - [Community 157](Community_157.md) (1 shared connections)
 - [Community 48](Community_48.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 256](Community_256.md) (1 shared connections)
-- [Community 286](Community_286.md) (1 shared connections)
+- [Community 226](Community_226.md) (1 shared connections)
+- [Community 142](Community_142.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/TT_BRINGUP.md`
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidRoms.hpp`
 - `src/core/MachineType.hpp`
@@ -55,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 78 (74%)
+- EXTRACTED: 81 (74%)
 - INFERRED: 28 (26%)
 - AMBIGUOUS: 0 (0%)
 

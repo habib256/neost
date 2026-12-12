@@ -1,12 +1,11 @@
 # Community 92
 
-> 54 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **AndroidMenu** (44 connections) — `src/android/AndroidMenu.hpp`
 - **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
-- **Port** (9 connections) — `src/io/PortDevices.hpp`
 - **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
 - **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
 - **main()** (3 connections) — `tests/android_menu_preview.cpp`
@@ -29,26 +28,27 @@
 - **hw** (1 connections) — `src/android/AndroidMenu.hpp`
 - **hwSlot** (1 connections) — `src/android/AndroidMenu.hpp`
 - **importDir** (1 connections) — `src/android/AndroidMenu.hpp`
-- *... and 29 more nodes in this community*
+- **keysPage** (1 connections) — `src/android/AndroidMenu.hpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
 - [Community 573](Community_573.md) (6 shared connections)
-- [Community 196](Community_196.md) (5 shared connections)
 - [Community 604](Community_604.md) (3 shared connections)
+- [Community 196](Community_196.md) (3 shared connections)
 - [Community 533](Community_533.md) (2 shared connections)
+- [Community 698](Community_698.md) (1 shared connections)
 
 ## Source Files
 
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
-- `src/io/PortDevices.hpp`
 - `tests/android_menu_preview.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 65 (92%)
-- INFERRED: 6 (8%)
+- EXTRACTED: 57 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

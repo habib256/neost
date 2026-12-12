@@ -27,8 +27,8 @@
 - **5.4 Instruments du harnais** (1 connections) — `TODO.md`
 - **5.5 Tenue des grades — dette de preuve et méthode** (1 connections) — `TODO.md`
 - **Autres travaux du projet** (1 connections) — `TODO.md`
+- **Axes retenus par l'auteur *(2026-12-12)*** (1 connections) — `TODO.md`
 - **Bugs ouverts** (1 connections) — `TODO.md`
-- **Campagnes à mener** (1 connections) — `TODO.md`
 - *... and 7 more nodes in this community*
 
 ## Relationships
@@ -36,11 +36,11 @@
 - [Community 14](Community_14.md) (1 shared connections)
 - [Community 402](Community_402.md) (1 shared connections)
 - [Community 548](Community_548.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
+- [Community 408](Community_408.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 154](Community_154.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 222](Community_222.md) (1 shared connections)
 
 ## Source Files
 

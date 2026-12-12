@@ -33,13 +33,11 @@
 
 ## Relationships
 
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
 - [Community 14](Community_14.md) (2 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
 - [Community 127](Community_127.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
 
 ## Source Files
 

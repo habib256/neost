@@ -1,26 +1,31 @@
 # Community 668
 
-> 4 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **case_touch_mouse_handoff()** (5 connections) — `tools/run_libretro.py`
-- **early_frame()** (1 connections) — `tools/run_libretro.py`
-- **left_down()** (1 connections) — `tools/run_libretro.py`
-- **La souris relative reste disponible avant GEM et reprend le bouton au…** (1 connections) — `tools/run_libretro.py`
+- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
+- **capW** (1 connections) — `src/core/DmaSound.hpp`
+- **cycle** (1 connections) — `src/core/DmaSound.hpp`
+- **end** (1 connections) — `src/core/DmaSound.hpp`
+- **kind** (1 connections) — `src/core/DmaSound.hpp`
+- **mode** (1 connections) — `src/core/DmaSound.hpp`
+- **repeat** (1 connections) — `src/core/DmaSound.hpp`
+- **start** (1 connections) — `src/core/DmaSound.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/DmaSound.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (89%)
+- INFERRED: 1 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

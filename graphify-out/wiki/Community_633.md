@@ -1,30 +1,33 @@
 # Community 633
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
-- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (3 connections) — `docs/CASE_STUDIES.md`
-- **Lockup : traits au transfert DSP → 68030 (2026-12-12)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Bus** (1 connections)
+- **Cpu68k** (1 connections)
+- **GemdosHd** (1 connections)
+- **bus** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **cpu** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **gemdos** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **intercepted** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **partitions** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Relationships
 
-- [Community 176](Community_176.md) (1 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 509](Community_509.md) (3 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
+- `tests/gemdos_drive_mapping_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (50%)
-- INFERRED: 4 (50%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

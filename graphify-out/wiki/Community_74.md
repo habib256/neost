@@ -24,7 +24,7 @@
 - **Moira::muls()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::mulu()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::setMoveFlags()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
-- **Moira::bit()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **Moira::setUndefinedDIVS()** (4 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::setUndefinedDIVSL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **Moira::setUndefinedDIVUL()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
 - **CARRY()** (3 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
@@ -34,17 +34,17 @@
 ## Relationships
 
 - [Community 2](Community_2.md) (24 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
-- [Community 215](Community_215.md) (9 shared connections)
+- [Community 112](Community_112.md) (13 shared connections)
 - [Community 98](Community_98.md) (8 shared connections)
-- [Community 16](Community_16.md) (7 shared connections)
+- [Community 16](Community_16.md) (6 shared connections)
+- [Community 8](Community_8.md) (6 shared connections)
 - [Community 41](Community_41.md) (5 shared connections)
-- [Community 125](Community_125.md) (4 shared connections)
-- [Community 424](Community_424.md) (3 shared connections)
+- [Community 215](Community_215.md) (4 shared connections)
+- [Community 145](Community_145.md) (3 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 134](Community_134.md) (2 shared connections)
 - [Community 283](Community_283.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 134](Community_134.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 142 (93%)
-- INFERRED: 11 (7%)
+- EXTRACTED: 142 (92%)
+- INFERRED: 13 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,10 @@
 # Community 1
 
-> 225 nodes
+> 224 nodes
 
 ## Key Concepts
 
 - **App** (291 connections) — `src/gui/App.hpp`
-- **.soundOutputApply()** (2 connections) — `src/gui/App.hpp`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyConfig()** (1 connections) — `src/gui/App.hpp`
 - **.applyPeripherals()** (1 connections) — `src/gui/App.hpp`
@@ -29,21 +28,22 @@
 - **.neBackend()** (1 connections) — `src/gui/App.hpp`
 - **.neBackend()** (1 connections) — `src/gui/App.hpp`
 - **.soundOutputApply()** (1 connections) — `src/gui/App.hpp`
-- *... and 200 more nodes in this community*
+- **.toggleFullscreen()** (1 connections) — `src/gui/App.hpp`
+- *... and 199 more nodes in this community*
 
 ## Relationships
 
 - [Community 573](Community_573.md) (17 shared connections)
-- [Community 54](Community_54.md) (13 shared connections)
-- [Community 319](Community_319.md) (7 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
+- [Community 54](Community_54.md) (10 shared connections)
+- [Community 40](Community_40.md) (7 shared connections)
+- [Community 222](Community_222.md) (6 shared connections)
 - [Community 79](Community_79.md) (3 shared connections)
-- [Community 24](Community_24.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
 - [Community 43](Community_43.md) (2 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
 - [Community 62](Community_62.md) (2 shared connections)
 - [Community 220](Community_220.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
 
 ## Source Files
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 280 (96%)
+- EXTRACTED: 279 (96%)
 - INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 

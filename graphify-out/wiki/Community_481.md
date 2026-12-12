@@ -1,59 +1,57 @@
 # Community 481
 
-> 29 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **Divergences NeoST ↔ Hatari — inventaire par sous-système** (21 connections) — `docs/HATARI_DIVERGENCES.md`
-- **17. Falcon030 — socle, DSP56001, Crossbar — `Bus.cpp`, `Cpu68k.cpp`, `Mfp.cpp`, `Fdc.cpp`, `Dsp56001*.cpp`, `Crossbar.cpp` ↔ `ioMemTabFalcon.c`, `mfp.c`, `fdc.c`, `falcon/dsp*.c`, `falcon/crossbar.c`** (9 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.rebaseQuantumAndSync()** (9 connections) — `src/core/Cpu68k.hpp`
 - **12. CPU 68000 et intégration — `Cpu68k.cpp`, `extern/moira` ↔ `cpu/newcpu.c`, `gencpu.c`, `hatari-glue.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
 - **10. RTC RP5C15 (Mega ST, Mega STE) — `Rtc.cpp` ↔ `rtc.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **11. FPU MC68881 (Mega STE) — `Fpu.cpp`, `SoftFloatX80.hpp`, `SoftFloatFpsp.hpp`, `SoftFloatDecimal.hpp` ↔ `fpp.c`, `softfloat/`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **14. TOS et configuration — `Machine.cpp` ↔ `tos.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.syncState()** (3 connections) — `src/io/Scu.hpp`
+- **IACK MFP +4 cyc (raster Super Hang-On verrouillé à l'oracle) + chaîne son STE fidèle (2026-08-06/07)** (2 connections) — `CHANGELOG.md`
 - **Annexe — où sont passées les anciennes sections** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Verrous du cœur : verdicts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts voulus — ne pas réaligner** (2 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Bilan par sous-système** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Crossbar — écarts de `crossbar.c` corrigés d'après la DevDoc** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Falcon à 68040 générique — `Cpu68k.cpp`, `Bus.hpp` ↔ `tos.c`, `cpu/memory.c`, `ioMemTabFalcon.c` @ `36a8acf0`** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Lockup et les interruptions rapides du DSP56001** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Mode d'emploi** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **SCSI du Falcon — `Fdc.cpp` (mode HDC), `Ncr5380.cpp` ↔ `ncr5380.c`, `hdc.c`, `fdc.c` (ne pas réaligner)** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 - **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Écarts ouverts** (1 connections) — `docs/HATARI_DIVERGENCES.md`
-- *... and 4 more nodes in this community*
+- **Écarts voulus — ne pas réaligner** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 - [Community 71](Community_71.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 560](Community_560.md) (2 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 182](Community_182.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 191](Community_191.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 248](Community_248.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
+- `src/core/Cpu68k.hpp`
+- `src/io/Scu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (94%)
-- INFERRED: 3 (6%)
+- EXTRACTED: 39 (80%)
+- INFERRED: 10 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

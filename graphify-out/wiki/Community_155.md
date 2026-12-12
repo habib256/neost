@@ -1,54 +1,61 @@
 # Community 155
 
-> 26 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **FdcRig** (16 connections) — `tests/selftest_logic.cpp`
-- **BlitRig** (11 connections) — `tests/selftest_logic.cpp`
-- **IkbdRig** (11 connections) — `tests/selftest_logic.cpp`
-- **Scheduler** (4 connections)
-- **Bus** (3 connections)
-- **.poke16()** (2 connections) — `tests/selftest_logic.cpp`
-- **.peek16()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setMode()** (2 connections) — `tests/selftest_logic.cpp`
-- **.setDmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **.dmaAddr()** (2 connections) — `tests/selftest_logic.cpp`
-- **Mfp** (2 connections)
-- **blit** (1 connections) — `tests/selftest_logic.cpp`
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **Blitter** (1 connections)
-- **Fdc** (1 connections)
-- **Ikbd** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/selftest_logic.cpp`
-- **fdc** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- **psg** (1 connections) — `tests/selftest_logic.cpp`
-- **sched** (1 connections) — `tests/selftest_logic.cpp`
-- **ikbd** (1 connections) — `tests/selftest_logic.cpp`
-- **mfp** (1 connections) — `tests/selftest_logic.cpp`
-- *... and 1 more nodes in this community*
+- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
+- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.customWriteDispatch()** (8 connections) — `src/io/Ikbd.hpp`
+- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.customCodeCrcForTest()** (6 connections) — `src/io/Ikbd.hpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
+- **.commonBoot()** (5 connections) — `src/io/Ikbd.hpp`
+- **.froggiesWrite()** (5 connections) — `src/io/Ikbd.hpp`
+- **.loadMemoryByte()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticks()** (5 connections) — `src/io/Ikbd.hpp`
+- **.sendOnMouseAction()** (5 connections) — `src/io/Ikbd.hpp`
+- **crc32AddByte()** (5 connections) — `src/io/Ikbd.cpp`
+- **crc32Reset()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosWrite()** (4 connections) — `src/io/Ikbd.hpp`
+- **.effectiveButtons()** (4 connections) — `src/io/Ikbd.hpp`
+- **.exitExeMode()** (4 connections) — `src/io/Ikbd.hpp`
+- **.lineFree()** (4 connections) — `src/io/Ikbd.hpp`
+- **.sendAutoJoysticksMonitoring()** (4 connections) — `src/io/Ikbd.hpp`
+- **.updateClock()** (4 connections) — `src/io/Ikbd.hpp`
+- **.addOcfDelay()** (3 connections) — `src/io/Ikbd.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 195](Community_195.md) (3 shared connections)
-- [Community 71](Community_71.md) (2 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 7](Community_7.md) (32 shared connections)
+- [Community 243](Community_243.md) (30 shared connections)
+- [Community 454](Community_454.md) (16 shared connections)
+- [Community 6](Community_6.md) (7 shared connections)
+- [Community 266](Community_266.md) (4 shared connections)
+- [Community 398](Community_398.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 727](Community_727.md) (3 shared connections)
+- [Community 438](Community_438.md) (3 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 437](Community_437.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `CHANGELOG.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (89%)
-- INFERRED: 5 (11%)
+- EXTRACTED: 153 (79%)
+- INFERRED: 40 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

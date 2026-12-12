@@ -1,12 +1,14 @@
 # Community 67
 
-> 34 nodes
+> 36 nodes
 
 ## Key Concepts
 
 - **StxImage** (73 connections) — `src/io/StxImage.hpp`
+- **.copyBaseTo()** (4 connections) — `src/io/StxImage.hpp`
 - **.adoptCompanion()** (2 connections) — `src/io/StxImage.hpp`
 - **.parseStt()** (2 connections) — `src/io/StxImage.hpp`
+- **Positionnement : un cœur ST qui n'est pas Hatari** (2 connections) — `docs/LIBRETRO.md`
 - **.sides()** (1 connections) — `src/io/StxImage.hpp`
 - **.tracksPerSide()** (1 connections) — `src/io/StxImage.hpp`
 - **.revision()** (1 connections) — `src/io/StxImage.hpp`
@@ -27,33 +29,32 @@
 - **FLAG_RNF** (1 connections) — `src/io/StxImage.hpp`
 - **FLAG_VARIABLE_TIME** (1 connections) — `src/io/StxImage.hpp`
 - **hostCompanion_** (1 connections) — `src/io/StxImage.hpp`
-- **imagingTool_** (1 connections) — `src/io/StxImage.hpp`
-- **keptBlocks_** (1 connections) — `src/io/StxImage.hpp`
-- *... and 9 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
+- [Community 88](Community_88.md) (10 shared connections)
 - [Community 298](Community_298.md) (10 shared connections)
-- [Community 88](Community_88.md) (9 shared connections)
 - [Community 549](Community_549.md) (7 shared connections)
 - [Community 275](Community_275.md) (4 shared connections)
-- [Community 503](Community_503.md) (2 shared connections)
-- [Community 533](Community_533.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 - [Community 57](Community_57.md) (1 shared connections)
 - [Community 499](Community_499.md) (1 shared connections)
+- [Community 503](Community_503.md) (1 shared connections)
 - [Community 201](Community_201.md) (1 shared connections)
 - [Community 152](Community_152.md) (1 shared connections)
 - [Community 171](Community_171.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/LIBRETRO.md`
 - `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (93%)
-- INFERRED: 5 (7%)
+- EXTRACTED: 72 (91%)
+- INFERRED: 7 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

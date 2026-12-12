@@ -1,31 +1,50 @@
 # Community 486
 
-> 8 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **sharedZip()** (8 connections) — `tests/archive_total_logic.cpp`
-- **le16()** (4 connections) — `tests/archive_total_logic.cpp`
-- **le32()** (4 connections) — `tests/archive_total_logic.cpp`
-- **Bytes** (4 connections) — `tests/archive_total_logic.cpp`
-- **testArchiveTotal()** (3 connections) — `tests/archive_total_logic.cpp`
-- **size_t** (1 connections)
-- **string** (1 connections)
-- **vector** (1 connections)
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
+- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
+- **tonePeriod()** (2 connections) — `src/core/YM2149.cpp`
+- **array** (2 connections)
+- **vector** (2 connections)
+- **YM2149** (1 connections)
 
 ## Relationships
 
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 28](Community_28.md) (22 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 398](Community_398.md) (3 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 248](Community_248.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/archive_total_logic.cpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 58 (83%)
+- INFERRED: 12 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

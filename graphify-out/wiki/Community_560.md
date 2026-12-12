@@ -1,67 +1,48 @@
 # Community 560
 
-> 33 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
-- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
-- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
-- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
-- **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
-- **Refermés** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
-- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (6 connections) — `CHANGELOG.md`
-- **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.setFdcLine()** (5 connections) — `src/io/Mfp.hpp`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **Bus prêté à un DMA, BR/BG (2026-11-11)** (4 connections) — `docs/FX68K_BENCH.md`
-- **.acsiDmaTransfer()** (3 connections) — `src/io/Fdc.hpp`
-- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
-- **.dmaError()** (3 connections) — `src/io/Acsi.hpp`
-- **Fdc::clearHdcIrq()** (3 connections) — `src/io/Fdc.cpp`
-- **Fdc::fdcClearIrq()** (3 connections) — `src/io/Fdc.cpp`
-- **Fdc::onAcsiIrq()** (3 connections) — `src/io/Fdc.cpp`
-- **Patchs TOS : ce qu'ils contournent (audit du 2026-11-04)** (3 connections) — `docs/HATARI_AUTOMATION.md`
-- **SCSI du TT** (3 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.onAcsiIrq()** (2 connections) — `src/io/Fdc.hpp`
-- **.byteCount()** (2 connections) — `src/io/Acsi.hpp`
-- *... and 8 more nodes in this community*
+- **EmuFiber.cpp** (29 connections) — `src/core/EmuFiber.cpp`
+- **emuFiberEnter()** (5 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::requestAbort()** (3 connections) — `src/core/EmuFiber.cpp`
+- **.setHostCanSuspend()** (2 connections) — `src/core/EmuFiber.hpp`
+- **EmuFiber::EmuFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToFiber()** (2 connections) — `src/core/EmuFiber.cpp`
+- **EmuFiber::switchToHost()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberEntryWin()** (2 connections) — `src/core/EmuFiber.cpp`
+- **fiberThreadEntry()** (2 connections) — `src/core/EmuFiber.cpp`
+- **emscripten** (2 connections)
+- **mman** (1 connections)
+- **pthread** (1 connections)
+- **ucontext** (1 connections)
 
 ## Relationships
 
-- [Community 12](Community_12.md) (18 shared connections)
-- [Community 499](Community_499.md) (16 shared connections)
-- [Community 14](Community_14.md) (10 shared connections)
-- [Community 103](Community_103.md) (9 shared connections)
-- [Community 26](Community_26.md) (5 shared connections)
-- [Community 548](Community_548.md) (5 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 195](Community_195.md) (4 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
+- [Community 59](Community_59.md) (7 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 588](Community_588.md) (2 shared connections)
+- [Community 695](Community_695.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 398](Community_398.md) (2 shared connections)
+- [Community 733](Community_733.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 126](Community_126.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 288](Community_288.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FX68K_BENCH.md`
-- `docs/HATARI_AUTOMATION.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Bus.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/Mfp.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (44%)
-- INFERRED: 74 (56%)
+- EXTRACTED: 38 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

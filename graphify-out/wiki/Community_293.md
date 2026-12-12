@@ -1,49 +1,53 @@
 # Community 293
 
-> 14 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
-- **Architecture** (8 connections) — `DEV.md`
-- **Framing** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.runFrame()** (3 connections) — `src/core/Machine.hpp`
-- **Active** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Adaptive** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop240** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Crop270** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Full** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **Ajouter / modifier un composant** (1 connections) — `DEV.md`
-- **Bisect** (1 connections) — `DEV.md`
-- **Builds spécialisés** (1 connections) — `DEV.md`
-- **Chaîne d'interruption (subtile)** (1 connections) — `DEV.md`
-- **Pièges matériels (vérifiés en debug)** (1 connections) — `DEV.md`
+- **FramePacer** (13 connections) — `src/core/Pacing.hpp`
+- **.resync()** (7 connections) — `src/core/Pacing.hpp`
+- **.runDue()** (7 connections) — `src/core/Pacing.hpp`
+- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
+- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (7 connections) — `CHANGELOG.md`
+- **.due()** (6 connections) — `src/core/Pacing.hpp`
+- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
+- **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
+- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
+- **.fps()** (3 connections) — `src/core/Pacing.hpp`
+- **.advance()** (3 connections) — `src/core/Pacing.hpp`
+- **.maxCatchUp()** (3 connections) — `src/core/Pacing.hpp`
+- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
+- **cpuHzInt()** (3 connections) — `src/core/Pacing.hpp`
+- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
+- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
+- **validMachineSpeed()** (2 connections) — `src/core/Pacing.hpp`
+- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
+- **armed_** (1 connections) — `src/core/Pacing.hpp`
+- **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
+- **nextMs_** (1 connections) — `src/core/Pacing.hpp`
+- **speed_** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 200](Community_200.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 243](Community_243.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 87](Community_87.md) (9 shared connections)
+- [Community 475](Community_475.md) (7 shared connections)
+- [Community 130](Community_130.md) (3 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 244](Community_244.md) (2 shared connections)
+- [Community 191](Community_191.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 509](Community_509.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
-- `DEV.md`
-- `src/core/Machine.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `CHANGELOG.md`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (72%)
-- INFERRED: 8 (28%)
+- EXTRACTED: 36 (61%)
+- INFERRED: 23 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,37 @@
 # Community 632
 
-> 5 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **alloc()** (2 connections) — `tools/run_libretro.py`
-- **fat()** (2 connections) — `tools/run_libretro.py`
-- **entry()** (1 connections) — `tools/run_libretro.py`
-- **Volume FAT12 de 720 Kio ou 1 440 Kio, NON amorçable. `files` = {"NOM.EXT" ou…** (1 connections) — `tools/run_libretro.py`
+- **fdc_track_id_location_logic.cpp** (14 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **testFdcTrackIdLocation()** (6 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **trackImage()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
 
 ## Relationships
 
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 159](Community_159.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
-- [Community 533](Community_533.md) (1 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/fdc_track_id_location_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (91%)
-- INFERRED: 1 (9%)
+- EXTRACTED: 21 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

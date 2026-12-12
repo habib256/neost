@@ -1,66 +1,69 @@
 # Community 191
 
-> 100 nodes
+> 70 nodes
 
 ## Key Concepts
 
 - **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
-- **Source** (52 connections) — `src/core/Scheduler.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (17 connections) — `DEV.md`
+- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
+- **.billCycles()** (13 connections) — `src/core/Blitter.hpp`
 - **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
 - **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
 - **.runMfpTimersTo()** (10 connections) — `src/core/Scheduler.hpp`
+- **.inRun()** (9 connections) — `src/core/Cpu68k.hpp`
 - **.scanNextDue()** (9 connections) — `src/core/Scheduler.hpp`
 - **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
+- **Blitter::onSlice()** (8 connections) — `src/core/Blitter.cpp`
+- **Les cycles volés par le blitter avancent enfin l'horloge des timers (2026-08-25)** (8 connections) — `CHANGELOG.md`
+- **Architecture** (8 connections) — `DEV.md`
 - **.addStolenCycles()** (6 connections) — `src/core/Scheduler.hpp`
-- **3. MFP 68901 (mfp.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **3. Les optimisations, et ce qu'elles paient** (6 connections) — `docs/PERFORMANCE.md`
 - **StateSources** (5 connections) — `src/core/Scheduler.hpp`
-- **.updateTimers()** (5 connections) — `src/io/Mfp.hpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
 - **.endRun()** (5 connections) — `src/core/Scheduler.hpp`
-- **.setDispatchHooks()** (5 connections) — `src/core/Scheduler.hpp`
 - **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
 - **function** (5 connections)
 - **P1 — Timing systémique (dérives d'horloge, phase CPU↔faisceau)** (5 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- **.clearPreStartWindow()** (4 connections) — `src/core/Blitter.hpp`
 - **.beginFrame_()** (4 connections) — `src/core/Machine.hpp`
 - **.finalizeFrame_()** (4 connections) — `src/core/Machine.hpp`
-- **.ctz64()** (4 connections) — `src/core/Scheduler.hpp`
-- **.beginRun()** (3 connections) — `src/core/Scheduler.hpp`
-- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **Super Hang-On : le vrai coupable était `MFP_UpdateTimers` — que j'avais porté puis retiré le matin même (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **3.1 Ordonnanceur — du balayage linéaire au minimum tenu à jour** (3 connections) — `docs/PERFORMANCE.md`
-- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
-- *... and 75 more nodes in this community*
+- **.rollFrameInInstruction_()** (4 connections) — `src/core/Machine.hpp`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (34 shared connections)
-- [Community 6](Community_6.md) (19 shared connections)
-- [Community 10](Community_10.md) (11 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
-- [Community 71](Community_71.md) (4 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 635](Community_635.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 560](Community_560.md) (1 shared connections)
-- [Community 256](Community_256.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
+- [Community 214](Community_214.md) (32 shared connections)
+- [Community 6](Community_6.md) (24 shared connections)
+- [Community 10](Community_10.md) (17 shared connections)
+- [Community 71](Community_71.md) (10 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 398](Community_398.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
+- `DEV.md`
 - `docs/PERFORMANCE.md`
 - `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
+- `src/core/Blitter.cpp`
+- `src/core/Blitter.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/Scheduler.hpp`
-- `src/io/Mfp.hpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 154 (75%)
-- INFERRED: 50 (25%)
+- EXTRACTED: 136 (60%)
+- INFERRED: 92 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

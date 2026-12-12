@@ -21,7 +21,8 @@
 
 ## Relationships
 
-- [Community 196](Community_196.md) (2 shared connections)
+- [Community 590](Community_590.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
 
 ## Source Files
 

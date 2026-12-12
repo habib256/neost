@@ -1,45 +1,60 @@
 # Community 371
 
-> 14 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
-- **main()** (15 connections) — `tools/run_falcon_sound.py`
-- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
-- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
-- **wave** (5 connections)
-- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
-- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
-- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
-- **Fichier .LOD (ASCII de Motorola) : P:0 = jmp $40, le programme en P:$40 ;…** (1 connections) — `tools/run_falcon_dsp.py`
-- **Sinus de AIN_HZ à mi-échelle, WAV mono 16 bits à AIN_RATE Hz.** (1 connections) — `tools/run_falcon_sound.py`
-- **Fréquence par passages à zéro (montants) et crête d'une voie.** (1 connections) — `tools/run_falcon_sound.py`
-- **Carré du PSG sur les deux voies du tampon enregistré : rend (erreur, résumé).** (1 connections) — `tools/run_falcon_sound.py`
-- **Rampe en dent de scie sur une voie, l'opposé sur l'autre ; `period` en…** (1 connections) — `tools/run_falcon_sound.py`
-- **Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du…** (1 connections) — `tools/run_falcon_sound.py`
+- **.width()** (16 connections) — `src/core/Shifter.hpp`
+- **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
+- **.height()** (14 connections) — `src/core/Shifter.hpp`
+- **.pixels()** (13 connections) — `src/core/Shifter.hpp`
+- **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **beginDraw()** (8 connections) — `src/gui/AppLoop.cpp`
+- **geometryFor()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentVideo()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **screenHash()** (6 connections) — `src/headless/Observe.hpp`
+- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **Rect** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
+- **presentPaused()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **FrameScale** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **geometry** (1 connections) — `src/libretro/libretro.h`
+- **timing** (1 connections) — `src/libretro/libretro.h`
+- **x** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **y** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 97](Community_97.md) (10 shared connections)
-- [Community 177](Community_177.md) (6 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 159](Community_159.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 245](Community_245.md) (12 shared connections)
+- [Community 609](Community_609.md) (11 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 509](Community_509.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 244](Community_244.md) (3 shared connections)
+- [Community 174](Community_174.md) (3 shared connections)
+- [Community 296](Community_296.md) (3 shared connections)
+- [Community 700](Community_700.md) (3 shared connections)
+- [Community 510](Community_510.md) (3 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 352](Community_352.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `src/core/Machine.cpp`
+- `src/core/Shifter.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/headless/Observe.hpp`
+- `src/libretro/libretro.h`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 61 (52%)
+- INFERRED: 57 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

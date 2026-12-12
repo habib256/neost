@@ -1,42 +1,60 @@
 # Community 266
 
-> 12 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
-- **Png.hpp** (7 connections) — `src/util/Png.hpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- **testDeflate()** (3 connections) — `tests/png_logic.cpp`
-- **be32()** (2 connections) — `tests/png_logic.cpp`
-- **vector** (2 connections)
-- **stb_image** (2 connections)
+- **Rig** (13 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
+- **.cmdLength()** (5 connections) — `src/io/Ikbd.hpp`
+- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.due()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.dispatchCommand()** (2 connections) — `src/io/Ikbd.hpp`
+- **.advance()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.data()** (2 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.commandLengthForTest()** (2 connections) — `src/io/Ikbd.hpp`
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 398](Community_398.md) (2 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 362](Community_362.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 155](Community_155.md) (4 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 437](Community_437.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 243](Community_243.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 364](Community_364.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Png.hpp`
-- `tests/png_logic.cpp`
+- `src/io/Ikbd.hpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/ikbd_output_capacity_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 32 (71%)
+- INFERRED: 13 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 128
 
-> 39 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -27,37 +27,41 @@
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
 - **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (6 connections) — `docs/PERFORMANCE.md`
+- **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
 - **checkNear()** (5 connections) — `tests/crossbar_logic.cpp`
-- **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
-- *... and 14 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (29 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
+- [Community 163](Community_163.md) (30 shared connections)
+- [Community 10](Community_10.md) (11 shared connections)
+- [Community 133](Community_133.md) (8 shared connections)
 - [Community 179](Community_179.md) (6 shared connections)
-- [Community 139](Community_139.md) (4 shared connections)
 - [Community 127](Community_127.md) (4 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
 - [Community 475](Community_475.md) (3 shared connections)
+- [Community 398](Community_398.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
-- [Community 621](Community_621.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 509](Community_509.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
 - `docs/PERFORMANCE.md`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
+- `src/core/Crossbar.hpp`
+- `src/core/MachineType.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 129 (57%)
-- INFERRED: 97 (43%)
+- EXTRACTED: 139 (59%)
+- INFERRED: 95 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

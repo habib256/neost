@@ -1,12 +1,19 @@
 # Community 176
 
-> 26 nodes
+> 35 nodes
 
 ## Key Concepts
 
 - **Cas tranchés — diagnostics de terrain** (32 connections) — `docs/CASE_STUDIES.md`
 - **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
+- **tt_ciin_logic.cpp** (6 connections) — `tests/tt_ciin_logic.cpp`
+- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
+- **testCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
+- **testTtCiin()** (3 connections) — `tests/tt_ciin_logic.cpp`
+- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (3 connections) — `docs/CASE_STUDIES.md`
+- **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
 - **2026-12-10 — Tests BLiTTER de Cyprian : six sur six au pixel, bloquants de release** (2 connections) — `CHANGELOG.md`
 - **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
@@ -22,40 +29,34 @@
 - **Infinite Live : comparaison temporelle du scroll** (1 connections) — `docs/CASE_STUDIES.md`
 - **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
 - **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Lethal Xcess STE : la bordure haute calibrée sur la gigue du MFP (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Magic Pockets STX sur STE : retour à gauche sensible à l’alignement (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Premiers parcours souris : Bubble Ghost et Lemmings (2026-11-10)** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv : flash après Espace en STF (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv : ligne suivante invalidée** (1 connections) — `docs/CASE_STUDIES.md`
-- **shforstv STE : réveil STOP après une HBL préarmée (2026-11-15)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 1 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 242](Community_242.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
 - [Community 398](Community_398.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 - [Community 594](Community_594.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
-- [Community 633](Community_633.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/CASE_STUDIES.md`
 - `src/core/Shifter.hpp`
+- `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (65%)
-- INFERRED: 17 (35%)
+- EXTRACTED: 43 (63%)
+- INFERRED: 25 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

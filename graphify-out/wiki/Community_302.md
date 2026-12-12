@@ -1,6 +1,6 @@
 # Community 302
 
-> 46 nodes
+> 45 nodes
 
 ## Key Concepts
 
@@ -29,32 +29,30 @@
 - **testStateRecreateGeometry()** (7 connections) — `tests/media_writeback_logic.cpp`
 - **testStateSize()** (7 connections) — `tests/media_writeback_logic.cpp`
 - **testStateWriteBackRange()** (7 connections) — `tests/media_writeback_logic.cpp`
-- *... and 21 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (5 shared connections)
 - [Community 10](Community_10.md) (4 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 509](Community_509.md) (4 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
 - [Community 28](Community_28.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
 - [Community 87](Community_87.md) (1 shared connections)
+- [Community 398](Community_398.md) (1 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
 - `tests/media_writeback_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 171 (92%)
-- INFERRED: 14 (8%)
+- EXTRACTED: 169 (94%)
+- INFERRED: 11 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

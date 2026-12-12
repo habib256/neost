@@ -1,41 +1,47 @@
 # Community 233
 
-> 25 nodes
+> 47 nodes
 
 ## Key Concepts
 
+- **Videl.cpp** (63 connections) — `src/core/Videl.cpp`
 - **LineMode** (14 connections) — `src/core/Videl.hpp`
+- **.renderRow()** (12 connections) — `src/core/Videl.hpp`
 - **.renderPixels()** (11 connections) — `src/core/Videl.hpp`
 - **.currentMode()** (10 connections) — `src/core/Videl.hpp`
 - **.read8()** (10 connections) — `src/core/Videl.hpp`
 - **.borderColor()** (9 connections) — `src/core/Videl.hpp`
 - **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
+- **.lineSpan()** (8 connections) — `src/core/Videl.hpp`
 - **.ramWait16()** (8 connections) — `src/core/Videl.hpp`
 - **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
+- **Videl::paintBorders()** (8 connections) — `src/core/Videl.cpp`
 - **.bppOf()** (7 connections) — `src/core/Videl.hpp`
+- **.lineIsFrame()** (7 connections) — `src/core/Videl.hpp`
+- **fill()** (7 connections) — `src/core/Videl.cpp`
 - **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
 - **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
 - **.locate()** (6 connections) — `src/core/Videl.hpp`
+- **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
+- **.renderAll()** (6 connections) — `src/core/Videl.hpp`
 - **beam_** (6 connections) — `src/core/Videl.hpp`
+- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
 - **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
-- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
-- **.falconArgb()** (4 connections) — `src/core/Videl.hpp`
-- **Videl::bpp()** (4 connections) — `src/core/Videl.cpp`
-- **Videl::currentMode()** (3 connections) — `src/core/Videl.cpp`
-- **steToArgb()** (3 connections) — `src/core/Videl.cpp`
-- **lwd** (1 connections) — `src/core/Videl.hpp`
-- **prefetch** (1 connections) — `src/core/Videl.hpp`
-- **scroll** (1 connections) — `src/core/Videl.hpp`
-- **spshift** (1 connections) — `src/core/Videl.hpp`
-- **stShift** (1 connections) — `src/core/Videl.hpp`
-- **stShifter** (1 connections) — `src/core/Videl.hpp`
+- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
+- **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [Community 167](Community_167.md) (23 shared connections)
-- [Community 162](Community_162.md) (21 shared connections)
-- [Community 170](Community_170.md) (10 shared connections)
-- [Community 357](Community_357.md) (1 shared connections)
+- [Community 162](Community_162.md) (42 shared connections)
+- [Community 170](Community_170.md) (16 shared connections)
+- [Community 167](Community_167.md) (12 shared connections)
+- [Community 193](Community_193.md) (6 shared connections)
+- [Community 360](Community_360.md) (3 shared connections)
+- [Community 398](Community_398.md) (3 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
 
 ## Source Files
 
@@ -44,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 62 (64%)
-- INFERRED: 35 (36%)
+- EXTRACTED: 146 (74%)
+- INFERRED: 51 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

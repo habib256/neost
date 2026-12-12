@@ -1,64 +1,59 @@
 # Community 139
 
-> 43 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **Crossbar.cpp** (60 connections) — `src/core/Crossbar.cpp`
-- **.slotDmaPlay()** (16 connections) — `src/core/Crossbar.hpp`
-- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
-- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
-- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playRefill()** (7 connections) — `src/core/Crossbar.hpp`
-- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
-- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
-- **.read8()** (6 connections) — `src/core/Crossbar.hpp`
-- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
-- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
-- **.peek8()** (5 connections) — `src/core/Crossbar.hpp`
-- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
-- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
-- **10. Suites du Falcon et travaux communs** (5 connections) — `TODO.md`
-- **.rdCrossbar()** (4 connections) — `src/core/Bus.hpp`
-- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
-- **.regRead()** (4 connections) — `src/core/Crossbar.hpp`
-- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
-- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
-- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
-- **.mode16()** (4 connections) — `src/core/Crossbar.hpp`
-- *... and 18 more nodes in this community*
+- **MidiRing** (43 connections) — `src/net/MidiRing.hpp`
+- **main()** (12 connections) — `tests/midi_ring_logic.cpp`
+- **hostileChecks()** (8 connections) — `tests/midi_ring_logic.cpp`
+- **.ingest()** (7 connections) — `src/net/MidiRing.hpp`
+- **.parseSpec()** (7 connections) — `src/net/MidiRing.hpp`
+- **.encode()** (6 connections) — `src/net/MidiRing.hpp`
+- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
+- **.tryPop()** (6 connections) — `src/net/MidiRing.hpp`
+- **ingestChecks()** (6 connections) — `tests/midi_ring_logic.cpp`
+- **.poll()** (5 connections) — `src/net/MidiRing.hpp`
+- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
+- **.open()** (4 connections) — `src/net/MidiRing.hpp`
+- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **rtrace()** (3 connections) — `src/net/MidiRing.cpp`
+- **specChecks()** (3 connections) — `tests/midi_ring_logic.cpp`
+- **string** (3 connections)
+- **be32()** (2 connections) — `src/net/MidiRing.cpp`
+- **putBe32()** (2 connections) — `src/net/MidiRing.cpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.close()** (1 connections) — `src/net/MidiRing.hpp`
+- **.ok()** (1 connections) — `src/net/MidiRing.hpp`
+- **vector** (1 connections)
+- **deque** (1 connections)
+- **string** (1 connections)
+- **vector** (1 connections)
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (39 shared connections)
-- [Community 182](Community_182.md) (29 shared connections)
-- [Community 617](Community_617.md) (5 shared connections)
-- [Community 128](Community_128.md) (4 shared connections)
-- [Community 673](Community_673.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 218](Community_218.md) (2 shared connections)
-- [Community 448](Community_448.md) (2 shared connections)
-- [Community 179](Community_179.md) (2 shared connections)
-- [Community 77](Community_77.md) (2 shared connections)
+- [Community 70](Community_70.md) (14 shared connections)
+- [Community 157](Community_157.md) (5 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 699](Community_699.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 220](Community_220.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/Ikbd.hpp`
+- `src/net/MidiRing.cpp`
+- `src/net/MidiRing.hpp`
+- `tests/midi_ring_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 113 (62%)
-- INFERRED: 70 (38%)
+- EXTRACTED: 66 (71%)
+- INFERRED: 27 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---
