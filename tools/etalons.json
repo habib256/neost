@@ -1738,11 +1738,12 @@
    "mem": "1m",
    "cpu": "moira",
    "frames": 9600,
-   "frame": 9600,
+   "frame": 9601,
+   "oracle_scan": 60,
    "crop": "buffer_noled",
    "max_diff_px": 0,
    "ref_kind": "hatari",
-   "ref_note": "Oracle Hatari @ 36a8acf0 (--cpu-exact on --compatible on, HATARI_SEED=1), capturé le 2026-12-12 par tools/compare_titles.py : VBL 9601 identique à la trame NeoST 9600. Mega ST à dessein : sur un ST, EmuTOS lit l'horloge du clavier au démarrage et l'octet des secondes reste dans $FFFC02 ; s'il vaut 1, le chargeur (cmpi.b #1,$FFFFFC02) croit Échap enfoncée et lance l'écran caché. Le Mega ST a son horloge à part. Sous TOS 1.02 sur ST, dix écrans de 2400 à 20800 concordent aussi (0,0 %).",
+   "ref_note": "Oracle Hatari @ 36a8acf0 (--cpu-exact on --compatible on, HATARI_SEED=1), capturé le 2026-12-12 par tools/compare_titles.py : image identique à la trame NeoST 9600 (--oracle, fenêtre ±60). Mega ST à dessein : sur un ST, EmuTOS lit l'horloge du clavier au démarrage et l'octet des secondes reste dans $FFFC02 ; s'il vaut 1, le chargeur (cmpi.b #1,$FFFFFC02) croit Échap enfoncée et lance l'écran caché. Le Mega ST a son horloge à part. Sous TOS 1.02 sur ST, dix écrans de 2400 à 20800 concordent aussi (0,0 %).",
    "media_sha256": "1c07dc09b42d1531ba60739c8f275e93d55dd690a850ab1879689a27ec47bd40"
   },
   {
@@ -1755,11 +1756,12 @@
    "mem": "1m",
    "cpu": "moira",
    "frames": 17600,
-   "frame": 17600,
+   "frame": 17613,
+   "oracle_scan": 60,
    "crop": "buffer_noled",
    "max_diff_px": 0,
    "ref_kind": "hatari",
-   "ref_note": "Oracle Hatari @ 36a8acf0 (--cpu-exact on --compatible on, HATARI_SEED=1), capturé le 2026-12-12 par tools/compare_titles.py : VBL 17613 identique à la trame NeoST 17600. Toute la démo a défilé, chargements de disquette compris. Mega ST à dessein : sur un ST, EmuTOS lit l'horloge du clavier au démarrage et l'octet des secondes reste dans $FFFC02 ; s'il vaut 1, le chargeur (cmpi.b #1,$FFFFFC02) croit Échap enfoncée et lance l'écran caché. Le Mega ST a son horloge à part. Sous TOS 1.02 sur ST, dix écrans de 2400 à 20800 concordent aussi (0,0 %).",
+   "ref_note": "Oracle Hatari @ 36a8acf0 (--cpu-exact on --compatible on, HATARI_SEED=1), capturé le 2026-12-12 par tools/compare_titles.py : image identique à la trame NeoST 17600 (--oracle, fenêtre ±60). Toute la démo a défilé, chargements de disquette compris. Mega ST à dessein : sur un ST, EmuTOS lit l'horloge du clavier au démarrage et l'octet des secondes reste dans $FFFC02 ; s'il vaut 1, le chargeur (cmpi.b #1,$FFFFFC02) croit Échap enfoncée et lance l'écran caché. Le Mega ST a son horloge à part. Sous TOS 1.02 sur ST, dix écrans de 2400 à 20800 concordent aussi (0,0 %).",
    "media_sha256": "1c07dc09b42d1531ba60739c8f275e93d55dd690a850ab1879689a27ec47bd40"
   }
  ]

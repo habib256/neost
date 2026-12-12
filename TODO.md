@@ -18,17 +18,21 @@ bloc de données compensés, les deux placements donnent 9,955 et 9,879 it/s.
 | P2 | STE PAL | Départager 48 et 51 px à gauche et enregistrer le bas du champ entier avec les disquettes OSSC. Voir « Bordures OSSC : mesures à obtenir » au § 5.3. |
 | P2 | Falcon030 avec DFB1 rév. 5 à 50 MHz | Avec la GAL U68 d’origine, les mêmes réglages vidéo et la même version de DSPBench, relever les débits et XAS, XDTACK, XCPUCLK, STERM sur un parcours ST-RAM, Alt-RAM et DSP. En déduire la bascule des horloges, la latence du premier battement et l’attente du rafraîchissement SDRAM. [Profil](docs/FALCON_BRINGUP.md#falcon030-avec-dfb1-à-50-mhz) · [Banc BadMooD](tools/bench_badmood_dfb1.py) |
 
-## Prochains chantiers — trois propositions *(proposé)*
+## Axes retenus par l'auteur *(2026-12-12)*
 
-Ces propositions restent à arbitrer. Les critères et dépendances de chaque chantier figurent dans sa section.
+Dans cet ordre. Les critères et dépendances de chaque chantier figurent dans sa section.
 
-| # | Chantier | Pourquoi maintenant | Premier pas | Items |
+| # | Axe | Pourquoi | Premier chantier | Items |
 | --- | --- | --- | --- | --- |
-| 1 | **Démos du Falcon comme juges** | Les démos DSP sont ce qu'on lance en premier sur un Falcon ; Hatari y est faible. Elles tranchent le DSP, le Crossbar et le VIDEL d'un coup. | Capturer le premier plasma de Chaos A.D. sur un Falcon030 RGB pour mesurer sa hauteur. | Démos Falcon et TT : titres restants du corpus · DSP56001 et Crossbar |
-| 2 | **Kit de mesure pour les possesseurs** | Le code compte 23 affirmations [A] pour 403 [F] ; tout le § 1 et l'IACK du MFP attendent un vrai TT, Falcon ou Mega STE. | Réunir cartouches de mesure et protocoles en une image disque avec un rapport à renvoyer. | Kit de mesure pour les possesseurs de TT, Falcon et Mega STE |
-| 3 | **Horloge vidéo externe du Falcon** | Matériel d'époque (BlowUP030, adaptateur 3-in-1) qui ouvre 800 × 600 à 1024 × 768 ; le menu de résolution du 2026-12-09 en est la suite logique. | Extension « oscillateur externe » sur la broche 15, puis la pénurie de bande passante du VIDEL. | Horloge vidéo externe : adaptateur 3-in-1 et BlowUP030 |
+| 1 | **Fidélité du STE sur documents Atari** | Deux écarts se tranchent avec les sources en main. | Écritures du compteur vidéo en cours de ligne, jugées par *E605* et *Tekila* ; puis le retard de TAI. | § 3.1 « STE : écritures du compteur vidéo pendant DE » · § 3.4 « Retard de TAI par le 74LS164 U900 sur STE » |
+| 2 | **Preuve croisée à plusieurs émulateurs** | Hatari est le seul témoin automatique ; Steem SSE est un code indépendant. | Comparer le code et le comportement de Steem SSE 4.2.1 ; puis recenser les grades au palier `fast`. | § 5.1 « Steem SSE, second témoin » · § 5.4 « Recensement des grades du code » |
+| 3 | **Station de travail : TT, Mega STE, FreeMiNT** | FreeMiNT, XaAES, réseau et USB fonctionnent ; il manque la haute résolution en couleurs. | Réunir les documents de l'ET4000 et de la Nova, puis une seule carte VME. | § 6 « Cartes graphiques VME » |
+| 4 | **Accès sans installation : web et libretro** | Un onglet fermé par erreur perd le travail sur C: et D:. | Garder `/hd` dans le navigateur ; puis RetroArch sur des appareils. | § 7 « Web : le travail des étudiants survit au rechargement » · « Le module dans un vrai RetroArch » |
 
-Reste ouvert en P1 hors de ces propositions : **Le module dans un vrai RetroArch : Pi, Android,
+Propositions encore ouvertes, hors de ces axes : démos du Falcon comme juges (§ 10, attend une capture), kit de
+mesure pour les possesseurs (§ 5.3), horloge vidéo externe du Falcon (§ 10).
+
+Reste ouvert en P1 : **Le module dans un vrai RetroArch : Pi, Android,
 Windows, Linux** (§ 7), qui attend des appareils.
 
 ## 1. Feuille de route du TT030 — mesures sur le fer
@@ -451,6 +455,12 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 
 - **Documents ASIC complémentaires** · P2 ◐ · [D → B] — l'archive `ASICs-new.zip` est extraite en entier. Restent à analyser les dessins DWG, les notes de `4081GATE.DOC` et le TA-4021 de 1986. Pour la largeur du signal en répétition STE, relever SINT et les entrées MFP sur une carte identifiée ; le mémo de conception d'avril 1988 spécifie 480 ns au pad. → `docs/CYCLE_ACCURACY.md`
 - **Bride BLANK du ST** · P2 ◐ · [F → B] — Suivre les diodes CR1–CR3 sur le schéma C070231 et sa transcription KiCad. Identifier les conditions où le circuit coupe la sortie RGB avant de modifier le rendu.
+- **Steem SSE, second témoin** · P2 ◐ · [— → D] — Steem SSE 4.2.1 R3 (11 novembre 2026), GPL-3.0, sources SVN
+  `steemsse` r1514, branche « V4.2.1 Releases ». Comparer puce par puce avec NeoST et Hatari : GLUE et
+  wakestates, Shifter, MFP et IACK, blitter, son DMA, FDC, IKBD. Retenir les points où Steem cite une mesure de
+  son auteur. Puis chercher à le lancer sans écran (son cœur libretro n'est publié que pour Windows) pour
+  comparer les images. Deux émulateurs d'accord ne font pas une preuve : grade D. Nouveau document :
+  `docs/STEEM_DIVERGENCES.md`.
 - **Oracles de grade D/E, priorité basse** · P3 ⭘ · [— → D/E] — `div68kCycleAccurate.c` d'ijor (GPL-2.0+,
   cycles exacts de DIVU 76-136 et DIVS 120-156, méthode non dite : [E]) comme oracle dans
   `neost-selftest` ; cible Atari de cputest de WinUAE (`cputest/atari.S`, `makefile.st`, GPL-2.0,
