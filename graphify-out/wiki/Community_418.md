@@ -1,43 +1,39 @@
 # Community 418
 
-> 10 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
-- **drawStScreen()** (10 connections) — `src/gui/StScreenView.cpp`
-- **drawStKiosk()** (8 connections) — `src/gui/StScreenView.cpp`
-- **.process()** (5 connections) — `src/gui/CrtEffectStack.h`
-- **.available()** (4 connections) — `src/gui/CrtEffectStack.h`
-- **.createTextures()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
-- **App** (3 connections)
-- **GlScreen** (3 connections)
-- **GLuint** (1 connections)
+- **Quartz** (11 connections) — `src/core/Pacing.hpp`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **quartzInfo()** (4 connections) — `src/core/Pacing.hpp`
+- **parseQuartz()** (3 connections) — `src/core/Pacing.hpp`
+- **setQuartzGlobal()** (3 connections) — `src/core/Pacing.hpp`
+- **quartz()** (2 connections) — `src/core/Pacing.hpp`
+- **Pal** (1 connections) — `src/core/Pacing.hpp`
+- **Q32042** (1 connections) — `src/core/Pacing.hpp`
+- **Q32216** (1 connections) — `src/core/Pacing.hpp`
+- **busHz** (1 connections) — `src/core/Pacing.hpp`
+- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
+- **label** (1 connections) — `src/core/Pacing.hpp`
+- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
+- **name** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 43](Community_43.md) (5 shared connections)
-- [Community 543](Community_543.md) (4 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 150](Community_150.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 561](Community_561.md) (1 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
-- [Community 325](Community_325.md) (1 shared connections)
-- [Community 539](Community_539.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtEffectStack.h`
-- `src/gui/StScreenView.cpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (56%)
-- INFERRED: 16 (44%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

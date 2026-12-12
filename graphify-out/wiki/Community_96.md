@@ -1,65 +1,64 @@
 # Community 96
 
-> 62 nodes
+> 51 nodes
 
 ## Key Concepts
 
 - **Fdc.hpp** (52 connections) — `src/io/Fdc.hpp`
-- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
-- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
-- **.parse()** (9 connections) — `src/io/StxImage.hpp`
-- **WrittenTrack.hpp** (8 connections) — `src/io/WrittenTrack.hpp`
-- **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
-- **registry()** (5 connections) — `src/util/Unknowns.hpp`
-- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
+- **GemdosHd.hpp** (17 connections) — `src/io/GemdosHd.hpp`
+- **map** (17 connections)
+- **GemdosHd.hpp** (15 connections) — `src/io/GemdosHd.hpp`
+- **gemdos_directory_entries_logic.cpp** (12 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **MidiAlsa.hpp** (12 connections) — `src/audio/MidiAlsa.hpp`
+- **GemdosContent.hpp** (12 connections) — `src/io/GemdosContent.hpp`
+- **ctime** (10 connections)
 - **Bus** (4 connections) — `src/io/Fdc.hpp`
 - **Mfp** (4 connections) — `src/io/Fdc.hpp`
 - **YM2149** (4 connections) — `src/io/Fdc.hpp`
+- **Checks** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
 - **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (3 connections) — `src/io/StxImage.cpp`
-- **writeReport()** (3 connections) — `src/util/Unknowns.hpp`
-- **.Registrar()** (2 connections) — `src/util/Unknowns.hpp`
-- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
-- **rd32le()** (2 connections) — `src/io/StxImage.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **repoPath()** (2 connections) — `src/util/Unknowns.hpp`
-- **StxImage::sides()** (1 connections) — `src/io/StxImage.cpp`
-- **StxImage::tracksPerSide()** (1 connections) — `src/io/StxImage.cpp`
-- **initializer_list** (1 connections)
-- *... and 37 more nodes in this community*
+- **testGemdosDirectoryEntries()** (4 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **Bus** (3 connections) — `src/io/GemdosHd.hpp`
+- **Cpu68k** (3 connections) — `src/io/GemdosHd.hpp`
+- **unordered_set** (3 connections)
+- **StateArchive** (2 connections) — `src/io/GemdosHd.hpp`
+- **main()** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **count** (2 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **.equal()** (1 connections) — `tests/gemdos_directory_entries_logic.cpp`
+- **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_SPINUP** (1 connections) — `src/io/Fdc.cpp`
+- **CMD_BIT_UPDATETRACK** (1 connections) — `src/io/Fdc.cpp`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (20 shared connections)
-- [Community 283](Community_283.md) (14 shared connections)
-- [Community 573](Community_573.md) (13 shared connections)
-- [Community 12](Community_12.md) (9 shared connections)
-- [Community 86](Community_86.md) (6 shared connections)
-- [Community 481](Community_481.md) (6 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 635](Community_635.md) (4 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 573](Community_573.md) (24 shared connections)
+- [Community 475](Community_475.md) (22 shared connections)
+- [Community 86](Community_86.md) (8 shared connections)
+- [Community 12](Community_12.md) (6 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 93](Community_93.md) (4 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 662](Community_662.md) (3 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 487](Community_487.md) (2 shared connections)
+- [Community 333](Community_333.md) (2 shared connections)
 
 ## Source Files
 
+- `src/audio/MidiAlsa.hpp`
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/StxImage.cpp`
-- `src/io/StxImage.hpp`
-- `src/io/WrittenTrack.cpp`
-- `src/io/WrittenTrack.hpp`
-- `src/util/Unknowns.hpp`
+- `src/io/GemdosContent.hpp`
+- `src/io/GemdosHd.hpp`
+- `tests/gemdos_directory_entries_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 161 (98%)
-- INFERRED: 4 (2%)
+- EXTRACTED: 155 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

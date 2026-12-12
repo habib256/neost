@@ -1,65 +1,60 @@
 # Community 18
 
-> 82 nodes
+> 83 nodes
 
 ## Key Concepts
 
-- **Asm** (41 connections) — `tools/make_usatan_test.py`
-- **make_usatan_test.py** (18 connections) — `tools/make_usatan_test.py`
-- **build_floppy()** (17 connections) — `tools/make_usatan_test.py`
-- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
-- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
-- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
-- **main()** (10 connections) — `tools/check_server_media.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
-- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
-- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
-- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
-- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
-- **.w()** (8 connections) — `tools/make_usatan_test.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **build()** (7 connections) — `tools/make_usatan_hd.py`
-- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **.l32()** (6 connections) — `tools/make_usatan_test.py`
-- **Session** (5 connections) — `tools/check_server_media.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
-- *... and 57 more nodes in this community*
+- **Fdc.cpp** (161 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
+- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
+- **.nowCyc()** (15 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
+- **.readTrackStx()** (14 connections) — `src/io/Fdc.hpp`
+- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
+- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
+- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
+- **.executeCommand()** (13 connections) — `src/io/Fdc.hpp`
+- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
+- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
+- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
+- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
+- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
+- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
+- **.updateFloppyDensity()** (11 connections) — `src/io/Fdc.hpp`
+- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
+- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
+- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
+- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [Community 81](Community_81.md) (30 shared connections)
-- [Community 3](Community_3.md) (22 shared connections)
-- [Community 38](Community_38.md) (6 shared connections)
-- [Community 204](Community_204.md) (5 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
+- [Community 12](Community_12.md) (103 shared connections)
+- [Community 499](Community_499.md) (53 shared connections)
+- [Community 114](Community_114.md) (28 shared connections)
+- [Community 205](Community_205.md) (9 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 57](Community_57.md) (7 shared connections)
+- [Community 88](Community_88.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 152](Community_152.md) (5 shared connections)
+- [Community 662](Community_662.md) (4 shared connections)
 
 ## Source Files
 
-- `tools/check_server_media.py`
-- `tools/make_gemdos_irq_test.py`
-- `tools/make_mfp_iack_probe.py`
-- `tools/make_net_test.py`
-- `tools/make_reloc_probe.py`
-- `tools/make_sting_test.py`
-- `tools/make_usatan_hd.py`
-- `tools/make_usatan_test.py`
-- `tools/run_nat_sting.py`
+- `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 231 (95%)
-- INFERRED: 12 (5%)
+- EXTRACTED: 406 (79%)
+- INFERRED: 110 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 24
 
-> 38 nodes
+> 37 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
 - **Asm** (10 connections) — `tests/heatmap_logic.cpp`
 - **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **.pageSlots()** (10 connections) — `src/core/HeatMap.hpp`
 - **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
 - **lit()** (8 connections) — `tests/heatmap_logic.cpp`
 - **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
@@ -29,33 +28,33 @@
 - **size_t** (2 connections)
 - **unique_ptr** (2 connections)
 - **HeatMap** (2 connections)
-- *... and 13 more nodes in this community*
+- **Kind** (2 connections)
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [Community 121](Community_121.md) (11 shared connections)
-- [Community 141](Community_141.md) (10 shared connections)
+- [Community 221](Community_221.md) (10 shared connections)
+- [Community 141](Community_141.md) (8 shared connections)
 - [Community 9](Community_9.md) (7 shared connections)
-- [Community 221](Community_221.md) (4 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
+- [Community 214](Community_214.md) (6 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
 - [Community 468](Community_468.md) (1 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
-- [Community 206](Community_206.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Bus.hpp`
-- `src/core/HeatMap.hpp`
 - `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (64%)
-- INFERRED: 43 (36%)
+- EXTRACTED: 72 (65%)
+- INFERRED: 38 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

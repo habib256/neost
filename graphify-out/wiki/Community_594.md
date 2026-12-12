@@ -1,75 +1,69 @@
 # Community 594
 
-> 58 nodes
+> 45 nodes
 
 ## Key Concepts
 
-- **.hardReset()** (58 connections) — `src/core/Machine.hpp`
 - **.reconfigure()** (54 connections) — `src/core/Machine.hpp`
-- **.reset()** (52 connections) — `src/core/Machine.hpp`
 - **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
-- **.reset()** (14 connections) — `src/core/Blitter.hpp`
-- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
-- **Quartz** (11 connections) — `src/core/Pacing.hpp`
-- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
-- **Mega ST / Mega STE — RTC, SCU, cache, SCC** (11 connections) — `docs/IMPLEMENTED.md`
-- **.resetFalconIo()** (10 connections) — `src/core/Bus.hpp`
-- **.abortParked_()** (10 connections) — `src/core/Machine.hpp`
-- **.setMegaSteSpeed()** (9 connections) — `src/core/Cpu68k.hpp`
-- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
+- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
+- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
+- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
+- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
+- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
 - **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
-- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
-- **.megaSteReset()** (6 connections) — `src/core/Bus.hpp`
-- **quartzFromConfig()** (6 connections) — `src/gui/App.cpp`
-- **.abortParked_()** (5 connections) — `src/core/Machine.hpp`
-- **.reset()** (5 connections) — `src/core/PsgAdcTap.hpp`
+- **.applyAudioPath()** (8 connections) — `src/core/Machine.hpp`
+- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
+- **falconCpuIs040()** (7 connections) — `src/core/MachineType.hpp`
+- **.coreName()** (6 connections) — `src/core/Cpu68k.hpp`
+- **.core()** (6 connections) — `src/core/Cpu68k.hpp`
+- **falconCpuName()** (6 connections) — `src/core/MachineType.hpp`
+- **Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07)** (6 connections) — `CHANGELOG.md`
+- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
+- **.setHpfBypass()** (5 connections) — `src/core/YM2149.hpp`
+- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
+- **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
 - **machineHasDsp()** (5 connections) — `src/core/MachineType.hpp`
-- **9. SCC Z85C30 et SCU (Mega STE) — `Scc.cpp`, `Scu.hpp` ↔ `scc.c`, `scu_vme.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Refermés** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.rebaseDfbClock()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.applyDspReset()** (4 connections) — `src/core/Machine.hpp`
+- **drawNetworkPage()** (5 connections) — `src/gui/MediaPages.cpp`
 - **.powerOnDsp()** (4 connections) — `src/core/Machine.hpp`
-- *... and 33 more nodes in this community*
+- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
+- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (35 shared connections)
-- [Community 558](Community_558.md) (20 shared connections)
-- [Community 6](Community_6.md) (15 shared connections)
-- [Community 14](Community_14.md) (14 shared connections)
-- [Community 20](Community_20.md) (13 shared connections)
-- [Community 303](Community_303.md) (11 shared connections)
-- [Community 27](Community_27.md) (11 shared connections)
-- [Community 475](Community_475.md) (8 shared connections)
-- [Community 467](Community_467.md) (7 shared connections)
-- [Community 71](Community_71.md) (6 shared connections)
-- [Community 133](Community_133.md) (6 shared connections)
-- [Community 9](Community_9.md) (5 shared connections)
+- [Community 10](Community_10.md) (24 shared connections)
+- [Community 27](Community_27.md) (17 shared connections)
+- [Community 19](Community_19.md) (12 shared connections)
+- [Community 573](Community_573.md) (11 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
+- [Community 558](Community_558.md) (8 shared connections)
+- [Community 214](Community_214.md) (8 shared connections)
+- [Community 47](Community_47.md) (7 shared connections)
+- [Community 71](Community_71.md) (7 shared connections)
+- [Community 94](Community_94.md) (6 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 170](Community_170.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `src/core/Blitter.hpp`
+- `src/android/main_android.cpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.cpp`
 - `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
 - `src/core/DmaSound.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/Pacing.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/Shifter.cpp`
-- `src/gui/App.cpp`
-- `src/io/Scc.hpp`
-- `src/io/Scu.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/MediaPages.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 123 (36%)
-- INFERRED: 220 (64%)
+- EXTRACTED: 101 (44%)
+- INFERRED: 131 (56%)
 - AMBIGUOUS: 0 (0%)
 
 ---

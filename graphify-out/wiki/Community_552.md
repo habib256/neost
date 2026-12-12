@@ -1,27 +1,33 @@
 # Community 552
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **5. Cartouche de diagnostic Atari, RTC RP5C15, SCC Z85C30** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **run_case()** (6 connections) — `tools/run_libretro.py`
+- **asan_env()** (5 connections) — `tools/run_libretro.py`
+- **asan_python()** (5 connections) — `tools/run_libretro.py`
+- **main()** (4 connections) — `tools/run_libretro.py`
+- **_worker()** (2 connections) — `tools/run_libretro.py`
+- **L'interpréteur à lancer sous ASan (module bâti avec -fsanitize=address). Sous…** (1 connections) — `tools/run_libretro.py`
+- **L'environnement d'un enfant sous ASan : runtime du compilateur injecté au…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 58](Community_58.md) (2 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

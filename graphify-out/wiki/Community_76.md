@@ -1,66 +1,78 @@
 # Community 76
 
-> 43 nodes
+> 95 nodes
 
 ## Key Concepts
 
+- **main_headless.cpp** (68 connections) — `src/headless/main_headless.cpp`
+- **chrono** (30 connections)
 - **Socket.cpp** (29 connections) — `src/net/Socket.cpp`
-- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **MidiEndpoint.hpp** (28 connections) — `src/audio/MidiEndpoint.hpp`
+- **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
+- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
+- **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
+- **MidiOutHost.hpp** (19 connections) — `src/audio/MidiOutHost.hpp`
+- **TtLan** (18 connections) — `src/headless/TtLan.hpp`
 - **SocketHandle** (18 connections) — `src/net/Socket.hpp`
-- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
-- **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
+- **midi_ring_logic.cpp** (17 connections) — `tests/midi_ring_logic.cpp`
+- **MidiTimecode.hpp** (17 connections) — `src/audio/MidiTimecode.hpp`
+- **MidiOutHost.hpp** (15 connections) — `src/audio/MidiOutHost.hpp`
+- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
+- **host_frontend_logic.cpp** (13 connections) — `tests/host_frontend_logic.cpp`
 - **unistd** (13 connections)
-- **acsi_partitions_logic.cpp** (12 connections) — `tests/acsi_partitions_logic.cpp`
+- **acsi_large_bounds_logic.cpp** (12 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **thread** (12 connections)
+- **MidiMessageParser.hpp** (11 connections) — `src/audio/MidiMessageParser.hpp`
+- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
+- **ConfigPath.hpp** (9 connections) — `src/util/ConfigPath.hpp`
+- **HostPath.hpp** (9 connections) — `src/util/HostPath.hpp`
 - **tcpConnect()** (8 connections) — `src/net/Socket.cpp`
 - **tcpListen()** (8 connections) — `src/net/Socket.cpp`
-- **cerrno** (8 connections)
 - **Listener** (7 connections) — `tests/hayes_modem_logic.cpp`
-- **socketValid()** (7 connections) — `src/net/Socket.hpp`
-- **parse()** (6 connections) — `src/util/JoyScript.hpp`
-- **sockAcceptPending()** (5 connections) — `src/net/Socket.cpp`
-- **sockClose()** (5 connections) — `src/net/Socket.cpp`
-- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
-- **.accept()** (4 connections) — `tests/hayes_modem_logic.cpp`
-- **setBlocking()** (4 connections) — `src/net/Socket.cpp`
-- **FujiNet retiré : NeoST n'émule plus que du matériel qui a existé (2026-08-22)** (4 connections) — `CHANGELOG.md`
-- **resource** (4 connections)
-- **netInitOnce()** (3 connections) — `src/net/Socket.cpp`
-- **sockHasData()** (3 connections) — `src/net/Socket.cpp`
-- **sockRecv()** (3 connections) — `src/net/Socket.cpp`
-- **sockSend()** (3 connections) — `src/net/Socket.cpp`
-- **sockShutdown()** (3 connections) — `src/net/Socket.cpp`
-- *... and 18 more nodes in this community*
+- *... and 70 more nodes in this community*
 
 ## Relationships
 
-- [Community 86](Community_86.md) (22 shared connections)
-- [Community 475](Community_475.md) (18 shared connections)
-- [Community 573](Community_573.md) (10 shared connections)
-- [Community 102](Community_102.md) (8 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 158](Community_158.md) (2 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 487](Community_487.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 573](Community_573.md) (62 shared connections)
+- [Community 475](Community_475.md) (41 shared connections)
+- [Community 86](Community_86.md) (38 shared connections)
+- [Community 47](Community_47.md) (12 shared connections)
+- [Community 93](Community_93.md) (12 shared connections)
+- [Community 662](Community_662.md) (8 shared connections)
+- [Community 105](Community_105.md) (7 shared connections)
+- [Community 23](Community_23.md) (6 shared connections)
+- [Community 352](Community_352.md) (6 shared connections)
+- [Community 56](Community_56.md) (5 shared connections)
+- [Community 508](Community_508.md) (5 shared connections)
+- [Community 470](Community_470.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/headless/Server.cpp`
+- `src/BuildInfo.hpp`
+- `src/audio/MidiEndpoint.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/MidiTimecode.hpp`
+- `src/core/YM2149.hpp`
+- `src/gui/NavRepeat.hpp`
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
+- `src/headless/main_headless.cpp`
+- `src/net/MidiRing.cpp`
 - `src/net/Socket.cpp`
 - `src/net/Socket.hpp`
-- `src/util/JoyScript.hpp`
-- `tests/acsi_partitions_logic.cpp`
-- `tests/gemdos_process_logic.cpp`
+- `src/util/ConfigPath.hpp`
+- `src/util/HostPath.hpp`
+- `tests/acsi_large_bounds_logic.cpp`
 - `tests/hayes_modem_logic.cpp`
+- `tests/host_frontend_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 153 (92%)
-- INFERRED: 13 (8%)
+- EXTRACTED: 457 (95%)
+- INFERRED: 24 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

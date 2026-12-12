@@ -1,56 +1,65 @@
 # Community 95
 
-> 40 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
-- **D56** (28 connections) — `tools/run_falcon_dsp.py`
-- **main()** (20 connections) — `tools/run_falcon_dsp.py`
-- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
-- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
-- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
-- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
-- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
-- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
-- **lod()** (5 connections) — `tools/run_falcon_dsp.py`
-- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
-- *... and 15 more nodes in this community*
+- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
+- **Machine** (20 connections)
+- **applyInput()** (15 connections) — `src/libretro/neost_libretro.cpp`
+- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
+- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **applyPointer()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
+- **.motorOn()** (6 connections) — `src/io/Fdc.hpp`
+- **.falconAudio()** (6 connections) — `src/core/Machine.hpp`
+- **tt_ciin_logic.cpp** (6 connections) — `tests/tt_ciin_logic.cpp`
+- **bootPhase()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **Synchronisation CPU dans Vector Rally et Obsession** (5 connections) — `docs/LIBRETRO.md`
+- **.onSlice()** (4 connections) — `src/core/Blitter.hpp`
+- **applyCheats()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **manualReset()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **ttNvramAttach()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (4 connections) — `CHANGELOG.md`
+- **insertNextDisk()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 151](Community_151.md) (15 shared connections)
-- [Community 26](Community_26.md) (11 shared connections)
-- [Community 3](Community_3.md) (10 shared connections)
-- [Community 81](Community_81.md) (5 shared connections)
-- [Community 646](Community_646.md) (3 shared connections)
-- [Community 719](Community_719.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 79](Community_79.md) (43 shared connections)
+- [Community 262](Community_262.md) (8 shared connections)
+- [Community 609](Community_609.md) (8 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 273](Community_273.md) (3 shared connections)
+- [Community 543](Community_543.md) (3 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 102](Community_102.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `CHANGELOG.md`
+- `docs/LIBRETRO.md`
+- `src/core/Blitter.hpp`
+- `src/core/Machine.hpp`
+- `src/io/Fdc.hpp`
+- `src/libretro/neost_libretro.cpp`
+- `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 100 (54%)
-- INFERRED: 86 (46%)
+- EXTRACTED: 116 (67%)
+- INFERRED: 57 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

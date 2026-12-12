@@ -1,6 +1,6 @@
 # Community 158
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **string** (7 connections)
 - **dial_** (6 connections) — `src/net/HayesModem.hpp`
 - **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
 - **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
 - **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
@@ -28,22 +29,22 @@
 - **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
 - **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::~HayesModem()** (3 connections) — `src/net/HayesModem.cpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (22 shared connections)
-- [Community 400](Community_400.md) (12 shared connections)
-- [Community 86](Community_86.md) (5 shared connections)
-- [Community 359](Community_359.md) (4 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 56](Community_56.md) (26 shared connections)
+- [Community 400](Community_400.md) (9 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 76](Community_76.md) (4 shared connections)
+- [Community 319](Community_319.md) (4 shared connections)
 - [Community 85](Community_85.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
 - [Community 573](Community_573.md) (2 shared connections)
 - [Community 551](Community_551.md) (2 shared connections)
 - [Community 227](Community_227.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 93 (73%)
-- INFERRED: 35 (27%)
+- EXTRACTED: 94 (72%)
+- INFERRED: 37 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

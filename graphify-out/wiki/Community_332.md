@@ -1,43 +1,53 @@
 # Community 332
 
-> 15 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **string** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
-- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
-- **map** (1 connections)
-- **size_t** (1 connections)
-- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
-- **files_** (1 connections) — `src/io/GemdosContent.hpp`
-- **path_** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
+- **StateArchive** (37 connections) — `src/core/StateArchive.hpp`
+- **.serialize()** (11 connections) — `src/core/Crossbar.hpp`
+- **.objVec()** (8 connections) — `src/core/StateArchive.hpp`
+- **vector** (7 connections)
+- **.backupSaver()** (5 connections) — `src/core/StateArchive.hpp`
+- **.backupLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.blankSaver()** (4 connections) — `src/core/StateArchive.hpp`
+- **.trialLoader()** (4 connections) — `src/core/StateArchive.hpp`
+- **.blankLoader()** (3 connections) — `src/core/StateArchive.hpp`
+- **.pendingDac()** (2 connections) — `src/core/Crossbar.hpp`
+- **.operator()()** (2 connections) — `src/core/StateArchive.hpp`
+- **StateArchive** (1 connections)
+- **capacity_** (1 connections) — `src/core/StateArchive.hpp`
+- **checked_** (1 connections) — `src/core/StateArchive.hpp`
+- **fixed_** (1 connections) — `src/core/StateArchive.hpp`
+- **in_** (1 connections) — `src/core/StateArchive.hpp`
+- **inEnd_** (1 connections) — `src/core/StateArchive.hpp`
+- **out_** (1 connections) — `src/core/StateArchive.hpp`
+- **written_** (1 connections) — `src/core/StateArchive.hpp`
 
 ## Relationships
 
-- [Community 333](Community_333.md) (10 shared connections)
-- [Community 306](Community_306.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 564](Community_564.md) (1 shared connections)
-- [Community 360](Community_360.md) (1 shared connections)
-- [Community 229](Community_229.md) (1 shared connections)
-- [Community 314](Community_314.md) (1 shared connections)
+- [Community 292](Community_292.md) (13 shared connections)
+- [Community 10](Community_10.md) (10 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 252](Community_252.md) (4 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 163](Community_163.md) (3 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
+- [Community 392](Community_392.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/StateArchive.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 60 (83%)
+- INFERRED: 12 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

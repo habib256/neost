@@ -1,53 +1,65 @@
 # Community 170
 
-> 35 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **HLine** (21 connections) — `src/core/Videl.hpp`
-- **Timing** (21 connections) — `src/core/Videl.hpp`
-- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
-- **.divider()** (5 connections) — `src/core/Videl.hpp`
-- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
-- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
-- **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
-- **Layout** (1 connections)
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cpp** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **half** (1 connections) — `src/core/Videl.hpp`
-- **hbb** (1 connections) — `src/core/Videl.hpp`
-- **hbe** (1 connections) — `src/core/Videl.hpp`
-- **len** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **uc** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **valid** (1 connections) — `src/core/Videl.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
-- **dbl** (1 connections) — `src/core/Videl.hpp`
-- **displayLines** (1 connections) — `src/core/Videl.hpp`
-- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
-- **fieldHz** (1 connections) — `src/core/Videl.hpp`
-- *... and 10 more nodes in this community*
+- **drawConfigWindow()** (45 connections) — `src/gui/ConfigWindow.cpp`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
+- **size_t** (10 connections)
+- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
+- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
+- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
+- **drawFloppyWindow()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **scanRoms()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **string** (7 connections)
+- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
+- **pickRomForMachine()** (6 connections) — `src/gui/ConfigWindow.cpp`
+- **testRamDisplay()** (6 connections) — `tests/selftest_logic.cpp`
+- **string** (6 connections)
+- **MidiOutHost::synthAvailable()** (5 connections) — `src/audio/MidiOutHost.cpp`
+- **parseRamBytesOrZero()** (5 connections) — `src/core/MachineType.hpp`
+- **ramDisplayName()** (5 connections) — `src/core/MachineType.hpp`
+- **pickRomForPreset()** (5 connections) — `src/gui/ConfigWindow.cpp`
+- **ConfigUi** (5 connections)
+- **MidiOutHost::portAvailable()** (4 connections) — `src/audio/MidiOutHost.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (8 shared connections)
-- [Community 183](Community_183.md) (6 shared connections)
-- [Community 167](Community_167.md) (3 shared connections)
-- [Community 155](Community_155.md) (2 shared connections)
-- [Community 316](Community_316.md) (1 shared connections)
+- [Community 54](Community_54.md) (14 shared connections)
+- [Community 214](Community_214.md) (12 shared connections)
+- [Community 558](Community_558.md) (12 shared connections)
+- [Community 19](Community_19.md) (11 shared connections)
+- [Community 573](Community_573.md) (10 shared connections)
+- [Community 86](Community_86.md) (10 shared connections)
+- [Community 79](Community_79.md) (6 shared connections)
+- [Community 196](Community_196.md) (6 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.cpp`
-- `src/core/Videl.hpp`
+- `docs/HYPOTHESES_ST.md`
+- `src/audio/MidiOutHost.cpp`
+- `src/core/Bus.hpp`
+- `src/core/MachineType.hpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/MachineSummary.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (81%)
-- INFERRED: 11 (19%)
+- EXTRACTED: 99 (51%)
+- INFERRED: 97 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

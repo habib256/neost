@@ -1,78 +1,78 @@
 # Community 86
 
-> 228 nodes
+> 158 nodes
 
 ## Key Concepts
 
-- **string** (173 connections)
+- **algorithm** (147 connections)
 - **AppLoop.cpp** (109 connections) — `src/gui/AppLoop.cpp`
-- **App.cpp** (71 connections) — `src/gui/App.cpp`
-- **main_headless.cpp** (68 connections) — `src/headless/main_headless.cpp`
 - **AppInit.cpp** (65 connections) — `src/gui/AppInit.cpp`
-- **MachineType.hpp** (54 connections) — `src/core/MachineType.hpp`
-- **Log.hpp** (54 connections) — `src/util/Log.hpp`
+- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
 - **App.hpp** (53 connections) — `src/gui/App.hpp`
-- **fstream** (52 connections)
-- **AppConfig.cpp** (46 connections) — `src/gui/AppConfig.cpp`
 - **cmath** (43 connections)
 - **ConfigWindow.cpp** (36 connections) — `src/gui/ConfigWindow.cpp`
 - **App.hpp** (35 connections) — `src/gui/App.hpp`
 - **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
 - **DebugWindows.cpp** (31 connections) — `src/gui/DebugWindows.cpp`
-- **chrono** (30 connections)
-- **ArchiveDisks.cpp** (27 connections) — `src/util/ArchiveDisks.cpp`
 - **cctype** (27 connections)
-- **hayes_modem_logic.cpp** (26 connections) — `tests/hayes_modem_logic.cpp`
-- **MidiRing.cpp** (25 connections) — `src/net/MidiRing.cpp`
-- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
 - **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **AppConfig.hpp** (23 connections) — `src/gui/AppConfig.hpp`
 - **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
-- **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
-- *... and 203 more nodes in this community*
+- **iterator** (21 connections)
+- **imgui** (20 connections)
+- **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
+- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
+- **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
+- **PrinterWindow.cpp** (17 connections) — `src/gui/PrinterWindow.cpp`
+- **AndroidMenu.cpp** (17 connections) — `src/android/AndroidMenu.cpp`
+- **Audio.cpp** (16 connections) — `src/audio/Audio.cpp`
+- **ChipWindows.cpp** (16 connections) — `src/gui/ChipWindows.cpp`
+- **DongleTable.hpp** (16 connections) — `src/io/DongleTable.hpp`
+- **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
+- **RomProbe.hpp** (14 connections) — `src/util/RomProbe.hpp`
+- *... and 133 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (214 shared connections)
-- [Community 475](Community_475.md) (193 shared connections)
-- [Community 54](Community_54.md) (53 shared connections)
-- [Community 558](Community_558.md) (42 shared connections)
-- [Community 20](Community_20.md) (28 shared connections)
-- [Community 373](Community_373.md) (25 shared connections)
-- [Community 47](Community_47.md) (24 shared connections)
-- [Community 121](Community_121.md) (24 shared connections)
-- [Community 360](Community_360.md) (22 shared connections)
-- [Community 76](Community_76.md) (22 shared connections)
-- [Community 196](Community_196.md) (20 shared connections)
-- [Community 79](Community_79.md) (19 shared connections)
+- [Community 573](Community_573.md) (139 shared connections)
+- [Community 475](Community_475.md) (113 shared connections)
+- [Community 54](Community_54.md) (50 shared connections)
+- [Community 76](Community_76.md) (38 shared connections)
+- [Community 62](Community_62.md) (25 shared connections)
+- [Community 662](Community_662.md) (22 shared connections)
+- [Community 121](Community_121.md) (21 shared connections)
+- [Community 558](Community_558.md) (20 shared connections)
+- [Community 1](Community_1.md) (16 shared connections)
+- [Community 20](Community_20.md) (15 shared connections)
+- [Community 174](Community_174.md) (14 shared connections)
+- [Community 185](Community_185.md) (12 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/BuildInfo.hpp`
 - `src/android/AndroidMenu.cpp`
 - `src/android/AndroidMenu.hpp`
+- `src/android/main_android.cpp`
 - `src/audio/Audio.cpp`
-- `src/audio/Audio.hpp`
 - `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/DriveSoundMix.hpp`
+- `src/audio/DriveSoundMix.cpp`
 - `src/audio/GmSynth.hpp`
 - `src/audio/MidiDeviceProfiles.hpp`
-- `src/audio/MidiInHost.hpp`
-- `src/audio/MidiMessageParser.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/MidiTimecode.hpp`
 - `src/audio/Mt32Synth.hpp`
-- `src/audio/SampleRing.hpp`
-- `src/core/DebugReport.hpp`
 - `src/core/Framing.hpp`
-- `src/core/MachinePresets.hpp`
+- `src/core/Symbols.cpp`
+- `src/core/Symbols.hpp`
+- `src/core/TosChoice.hpp`
+- `src/gui/App.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/ChipWindows.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
 
 ## Audit Trail
 
-- EXTRACTED: 1830 (100%)
-- INFERRED: 8 (0%)
+- EXTRACTED: 1141 (100%)
+- INFERRED: 4 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

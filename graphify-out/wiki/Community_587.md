@@ -1,31 +1,28 @@
 # Community 587
 
-> 7 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **make_spec512_view.py** (8 connections) — `tools/make_spec512_view.py`
-- **dbra()** (3 connections) — `tools/make_spec512_view.py`
-- **w()** (3 connections) — `tools/make_spec512_view.py`
-- **bcc_s()** (2 connections) — `tools/make_spec512_view.py`
-- **l()** (2 connections) — `tools/make_spec512_view.py`
-- **label()** (2 connections) — `tools/make_spec512_view.py`
-- **wsum()** (2 connections) — `tools/make_spec512_view.py`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **vector** (1 connections)
+- **Sector** (1 connections)
 
 ## Relationships
 
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 26](Community_26.md) (3 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_spec512_view.py`
+- `src/io/WrittenTrack.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (80%)
-- INFERRED: 3 (20%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

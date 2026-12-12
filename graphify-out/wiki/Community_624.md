@@ -1,26 +1,25 @@
 # Community 624
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **PalWrite** (5 connections) — `src/core/Videl.hpp`
-- **after** (1 connections) — `src/core/Videl.hpp`
-- **before** (1 connections) — `src/core/Videl.hpp`
-- **slot** (1 connections) — `src/core/Videl.hpp`
-- **x** (1 connections) — `src/core/Videl.hpp`
+- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 162](Community_162.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

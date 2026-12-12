@@ -1,63 +1,65 @@
 # Community 155
 
-> 47 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **videl_logic.cpp** (30 connections) — `tests/videl_logic.cpp`
-- **testVerticalLive()** (23 connections) — `tests/videl_logic.cpp`
-- **testScan()** (21 connections) — `tests/videl_logic.cpp`
-- **testBorders()** (19 connections) — `tests/videl_logic.cpp`
-- **program()** (18 connections) — `tests/videl_logic.cpp`
-- **.serializeVidelFrame()** (16 connections) — `src/core/Shifter.hpp`
-- **.beginFrame()** (15 connections) — `src/core/Videl.hpp`
-- **.frameLayout()** (15 connections) — `src/core/Videl.hpp`
-- **testCounter()** (15 connections) — `tests/videl_logic.cpp`
-- **testGeometry()** (15 connections) — `tests/videl_logic.cpp`
-- **.renderLine()** (14 connections) — `src/core/Videl.hpp`
-- **testRender()** (14 connections) — `tests/videl_logic.cpp`
-- **testSerialize()** (14 connections) — `tests/videl_logic.cpp`
-- **.picture()** (12 connections) — `src/core/Videl.hpp`
-- **Shifter::finishVidelFrame()** (11 connections) — `src/core/Shifter.cpp`
-- **.pictureWidth()** (11 connections) — `src/core/Videl.hpp`
-- **testRegisters()** (11 connections) — `tests/videl_logic.cpp`
-- **testVidel()** (11 connections) — `tests/videl_logic.cpp`
-- **.serialize()** (10 connections) — `src/core/Videl.hpp`
-- **.frameTiming()** (10 connections) — `src/core/Videl.hpp`
-- **check()** (10 connections) — `tests/videl_logic.cpp`
-- **checkMode()** (10 connections) — `tests/videl_logic.cpp`
-- **w16()** (10 connections) — `tests/videl_logic.cpp`
-- **w8()** (9 connections) — `tests/videl_logic.cpp`
-- **Shifter::videlFrameShown()** (8 connections) — `src/core/Shifter.cpp`
-- *... and 22 more nodes in this community*
+- **.geometry()** (25 connections) — `src/core/Shifter.hpp`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.geometryFor()** (8 connections) — `src/core/Shifter.hpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
+- **.frameTimingChanged()** (6 connections) — `src/core/Shifter.hpp`
+- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
+- **Shifter::timerBPosForLine()** (6 connections) — `src/core/VideoGlue.cpp`
+- **Mode** (5 connections) — `src/core/Shifter.hpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
+- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
+- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
+- **.timerBLinePos()** (5 connections) — `src/core/Shifter.hpp`
+- **.frame()** (4 connections) — `src/core/Shifter.hpp`
+- **.liveTop()** (4 connections) — `src/core/Shifter.hpp`
+- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::syncGlueFrame()** (3 connections) — `src/core/VideoGlue.cpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 162](Community_162.md) (31 shared connections)
-- [Community 183](Community_183.md) (17 shared connections)
-- [Community 475](Community_475.md) (9 shared connections)
-- [Community 292](Community_292.md) (9 shared connections)
-- [Community 5](Community_5.md) (8 shared connections)
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 316](Community_316.md) (3 shared connections)
-- [Community 167](Community_167.md) (3 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 597](Community_597.md) (3 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
+- [Community 5](Community_5.md) (28 shared connections)
+- [Community 6](Community_6.md) (18 shared connections)
+- [Community 10](Community_10.md) (13 shared connections)
+- [Community 46](Community_46.md) (11 shared connections)
+- [Community 242](Community_242.md) (8 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 543](Community_543.md) (2 shared connections)
+- [Community 186](Community_186.md) (2 shared connections)
+- [Community 353](Community_353.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
 - `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
-- `src/core/Videl.hpp`
-- `tests/videl_logic.cpp`
+- `src/core/VideoCounter.cpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 146 (52%)
-- INFERRED: 133 (48%)
+- EXTRACTED: 104 (65%)
+- INFERRED: 57 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

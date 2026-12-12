@@ -1,29 +1,16 @@
 # Community 52
 
-> 24 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Device** (16 connections) — `src/audio/MidiInHost.hpp`
 - **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
-- **Want** (9 connections) — `src/audio/MidiInHost.hpp`
-- **string** (3 connections)
+- **formatZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **parseZones()** (5 connections) — `src/audio/MidiZones.hpp`
+- **routeVoice()** (3 connections) — `src/audio/MidiZones.hpp`
 - **vector** (3 connections)
+- **string** (2 connections)
 - **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
-- **closing** (1 connections) — `src/audio/MidiInHost.hpp`
-- **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **hdrs** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **owner** (1 connections) — `src/audio/MidiInHost.hpp`
-- **parser** (1 connections) — `src/audio/MidiInHost.hpp`
-- **src** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
-- **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
-- **name** (1 connections) — `src/audio/MidiInHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiInHost.hpp`
-- **zones** (1 connections) — `src/audio/MidiInHost.hpp`
 - **channel** (1 connections) — `src/audio/MidiZones.hpp`
 - **hi** (1 connections) — `src/audio/MidiZones.hpp`
 - **lo** (1 connections) — `src/audio/MidiZones.hpp`
@@ -31,20 +18,20 @@
 
 ## Relationships
 
-- [Community 220](Community_220.md) (8 shared connections)
-- [Community 223](Community_223.md) (4 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 220](Community_220.md) (2 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
 - [Community 607](Community_607.md) (1 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiInHost.hpp`
 - `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (92%)
+- INFERRED: 2 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

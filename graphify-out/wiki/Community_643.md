@@ -1,24 +1,25 @@
 # Community 643
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **.Scc()** (3 connections) — `src/io/Scc.hpp`
-- **.reset()** (2 connections) — `src/io/Scc.hpp`
-- **.reset()** (2 connections) — `src/io/Scc.hpp`
+- **Checks** (4 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **.equal()** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **count** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
+- **failures** (1 connections) — `tests/stx_data_crc_write_logic.cpp`
 
 ## Relationships
 
-- [Community 85](Community_85.md) (3 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Scc.hpp`
+- `tests/stx_data_crc_write_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

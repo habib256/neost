@@ -1,6 +1,6 @@
 # Community 128
 
-> 43 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -27,40 +27,37 @@
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
 - **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (6 connections) — `docs/PERFORMANCE.md`
-- **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
 - **checkNear()** (5 connections) — `tests/crossbar_logic.cpp`
-- *... and 18 more nodes in this community*
+- **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (29 shared connections)
-- [Community 133](Community_133.md) (10 shared connections)
-- [Community 179](Community_179.md) (8 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
+- [Community 163](Community_163.md) (31 shared connections)
+- [Community 133](Community_133.md) (8 shared connections)
+- [Community 179](Community_179.md) (6 shared connections)
 - [Community 573](Community_573.md) (6 shared connections)
 - [Community 10](Community_10.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 303](Community_303.md) (3 shared connections)
-- [Community 594](Community_594.md) (3 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
 - [Community 86](Community_86.md) (2 shared connections)
+- [Community 662](Community_662.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
 - `docs/PERFORMANCE.md`
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/MachineType.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 137 (59%)
-- INFERRED: 94 (41%)
+- EXTRACTED: 130 (59%)
+- INFERRED: 91 (41%)
 - AMBIGUOUS: 0 (0%)
 
 ---

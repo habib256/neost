@@ -1,6 +1,6 @@
 # Community 125
 
-> 83 nodes
+> 85 nodes
 
 ## Key Concepts
 
@@ -23,27 +23,27 @@
 - **Mode** (6 connections)
 - **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
 - **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.execute()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **.executeUntil()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **.translate()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.getIRD()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::readAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- *... and 58 more nodes in this community*
+- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (50 shared connections)
-- [Community 4](Community_4.md) (15 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
-- [Community 16](Community_16.md) (11 shared connections)
+- [Community 2](Community_2.md) (52 shared connections)
+- [Community 4](Community_4.md) (16 shared connections)
+- [Community 16](Community_16.md) (12 shared connections)
+- [Community 112](Community_112.md) (11 shared connections)
 - [Community 370](Community_370.md) (9 shared connections)
-- [Community 424](Community_424.md) (6 shared connections)
-- [Community 74](Community_74.md) (6 shared connections)
-- [Community 153](Community_153.md) (6 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
 - [Community 284](Community_284.md) (6 shared connections)
 - [Community 391](Community_391.md) (5 shared connections)
-- [Community 134](Community_134.md) (4 shared connections)
+- [Community 74](Community_74.md) (5 shared connections)
+- [Community 153](Community_153.md) (3 shared connections)
+- [Community 134](Community_134.md) (3 shared connections)
 - [Community 98](Community_98.md) (2 shared connections)
 
 ## Source Files
@@ -56,12 +56,13 @@
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 174 (62%)
-- INFERRED: 107 (38%)
+- EXTRACTED: 173 (61%)
+- INFERRED: 109 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---
