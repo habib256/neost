@@ -107,6 +107,10 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   compteur vidéo part du cycle 4, ou 0 avec préchargement, et 40 cycles plus tôt pour le retrait court. La règle
   « 2 octets de moins » reprise d’Hatari disparaît. Jugé par `tools/run_stcpu_counter.py` : fx68k et le GSTMCU
   transcrit du schéma ST-4081, 90 lectures, aucun écart.
+- **Shifter du STE.** Sur ces mêmes lignes, le mot préchargé décale les plans et la colonne de l’image ; un stabilisateur
+  de fin de ligne tenu 16 cycles n’est plus pris pour l’ouverture de la bordure. `tools/run_stcpu_shifter.py` retrouve
+  les mots affichés sur une image aléatoire : 12 cas identiques au modèle. La Terre de la démo E605 (Light, 1992),
+  écrite sur un vrai STE avant tout émulateur, s’affiche et défile.
 - **YM2149.** `MOVEM` paie 4 cycles tous les quatre mots : treize instructions au cycle relevé sur un STF.
 - **WD1772.** Chaque `$F5` de `WRITE TRACK` recharge le CRC. Un secteur réécrit apparaît enfin dans la piste brute d’une
   image STX, dont le premier octet de synchro n’est jamais `$A1` sur les disquettes relevées.

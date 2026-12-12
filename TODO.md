@@ -181,12 +181,11 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   déplacerait les références `hatari` à bordure visible. Tranche : une capture sur machine.
   ⚠ Le schéma 4118 est le shifter de la Panther ; aucun schéma du Shifter ST n'est disponible.
 - **Closure : ligne stabilisée en haute résolution** · P2 ⏸ matériel · [F] · 2026-12-05 — la ligne `hi@0 · 50 Hz@8 · lo@16` (STE) / `hi@4 · 50 Hz@12 · lo@20` (WS2) est recopiée en ligne stabilisée (`HI_STAB`, étalons `closure_ste`, `closure_ws2`). Restent inconnus : (1) le pixel du STE, décalage −7 (banc RTL corrigé de 2 à 4 cycles) contre −6 (Hatari), image entière à 1 px ; (2) la fenêtre : seuls 16 cycles sont reconnus, le RTL corrigé rend une autre géométrie à 20 et une ligne instable à 24 ; (3) la géométrie WS2, reprise du stab moyen sans modèle du STF, alors que l'auteur annonce WS2 « depending on Shifter state » (STNICCC 2015, diapo 20) ; (4) le défaut rapporté sur un vrai 1040 STe (Buckethead, pouet 2017-02-18 : lignes noires de ~32 px toutes les 2-3 lignes, écran non nommé), que rien ne modélise (sous-état « every other 16 pixels black » ?). Tranche : une capture vidéo de Closure sur un vrai STE et sur un STF en WS2 (aucune trouvée : la vidéo MiSTer `LUEsgcTHlDI` tourne sur le cœur FX CAST en mode ST). Sondes : `NEOST_F` `glue.hi_stab_window`, `shifter.hi_stab_ste_geometry`, `shifter.hi_stab_stf_geometry`. → `docs/CLOSURE_CHANTIER.md` § Cycle 8
-- **E605 (Light), partie Earth sur STE : plans du Shifter** · P2 ◐ · [F] — pas de ligne et compteur corrigés le
-  2026-12-12 (banc `run_stcpu_counter.py`) : l'image se recompose, mais ses plans de couleur sont décalés. Question
-  matérielle : après un retrait gauche long avec préchargement d'un seul mot, quel mot le Shifter prend-il pour plan 0 ?
-  Le Shifter du RTL ne peut pas répondre (phase douteuse après une impulsion haute résolution). Établir d'abord que
-  cette partie tourne sur un vrai STE. Tranché par : une capture d'une telle ligne sur un STE, ou le schéma du GST Shifter.
-  Ne pas s'aligner sur la rustine d'Hatari ([inventaire](docs/RUSTINES.md)).
+- **STE, plein écran avec scroll fin : colonne exacte et autres durées** · P3 ⏸ matériel · [F] — réglé pour la haute
+  résolution 0 → 8, 504 → 8 et 0 → 16 (`tools/run_stcpu_shifter.py`, 12 cas identiques au modèle ; E605 s'affiche).
+  À 12 et 20 cycles le modèle donne d'autres alignements, non portés : la date où le Shifter voit la bascule y est
+  réglée à la main. Tranché par : une capture de ces lignes sur un STE. La suite naturelle est la logique de
+  recharge du Shifter (item ci-dessous), qui calculerait tous les cas.
 - **STE : écritures du compteur vidéo pendant DE** · P2 ⭘ · [B] — Atari, *STE Developer Addendum*, 25 mai 1989,
   « Video Modifications », p. PDF 7 : l'écriture agit immédiatement ; RTL (`gstmcu.v:1069-1090`) et Steem d'accord.
   L'adresse de fin de ligne est juste, mais le reste de la ligne en cours garde l'ancienne adresse à l'écran. Dater au

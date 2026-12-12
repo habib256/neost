@@ -21,7 +21,7 @@ Relevé du 2026-12-12 : Hatari @ `36a8acf0`, Steem SSE 4.2.1 @ SVN r1514 (branch
 
 | Titre | Où | Ce que fait la rustine | Phénomène à comprendre | NeoST |
 |---|---|---|---|---|
-| **E605** (Light, STE), partie Earth | Hatari `video.c:5329-5332` | reconnaît `movep.l d0,-$3d(a1)` et ajoute 6 octets au compteur vidéo (« or -2 ? ») | compteur `$FF8205-09` écrit en plein DE, sur une ligne à retrait gauche et prefetch | non reprise ; pas de ligne corrigé (2 octets), plans encore faux |
+| **E605** (Light, STE), partie Earth | Hatari `video.c:5329-5332` | reconnaît `movep.l d0,-$3d(a1)` et ajoute 6 octets au compteur vidéo (« or -2 ? ») | compteur `$FF8205-09` écrit en plein DE, sur une ligne à retrait gauche et prefetch | **comprise** (2026-12-12) : un mot préchargé change le compteur et l'alignement des plans ; règle générale, sans condition sur le titre |
 | **Delirious Demo IV**, *Tekila* | Hatari `video.c:5334-5343` | reconnaît trois `move.b` vers `$FF8205/07/09` et ajoute 2 octets | même phénomène, trois écritures séparées | non reprise |
 | **Delirious Demo IV**, protection | Hatari `video.c:1409-1413` | au PC `$2110`, force la basse résolution | compteur lu entre une bascule haute et une basse sur la même ligne | à vérifier |
 | **Closure** (Sync) en WS2 | Hatari `video.c:1811-1824` | reconnaît deux `move.w` et pose la géométrie du stabilisateur moyen | haute résolution tenue 16 cycles, 4 → 20 | remplacée par une fenêtre de cycles ; géométrie [F] |

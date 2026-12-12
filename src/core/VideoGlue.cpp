@@ -1029,6 +1029,9 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
     // [F] Fenêtre exacte (16 cycles pile, haute posée sur la ligne même) : seul cas exhibé. Le
     //     banc RTL corrigé rend une autre géométrie à 20 cycles et une ligne instable à 24.
     //     Tranché par : une capture d'un vrai STE ou d'un STF en WS2.
+    // Seule l'impulsion qui OUVRE la bordure compte : un stabilisateur de fin de ligne tenu 16 cycles
+    // (440 → 456) laisse une ligne classique. [D-RTL] fx68k + GSTMCU + Shifter (shifter_video.v
+    // @ 4a6db7cc) : mots affichés identiques à ceux de la ligne 0/8, tools/run_stcpu_shifter.py.
     // Impulsion de fin de ligne du listing OSSC à 230 octets. Les bords mesurés
     // ne renseignent pas la sortie pour une impulsion d'une autre durée.
     // À 504, après HSYNC, la boucle à 224 octets prépare le bord gauche suivant.
@@ -1039,7 +1042,7 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
     }
     if (newRes == 2) { hiLine = line; hiCyc = lineCycles; }
     static const int hiStab = [] { const char* s = std::getenv("NEOST_HISTAB"); return s ? std::atoi(s) : 3; }();
-    if (prevRes == 2 && newRes == 0 && hiLine == line && (GL.borderMask & LEFT_OFF)
+    if (prevRes == 2 && newRes == 0 && hiLine == line && hiCyc <= LINE_HI_STAB_OPEN && (GL.borderMask & LEFT_OFF)
         && lineCycles - hiCyc == LINE_HI_STAB_LEN && (hiStab & (machineIsSte(*machine) ? 2 : 1))) {
         NEOST_F("glue.hi_stab_window");
         GL.borderMask = (GL.borderMask & ~LEFT_OFF) | LEFT_OFF_MED | HI_STAB;

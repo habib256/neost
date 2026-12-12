@@ -53,6 +53,7 @@ constexpr int LINE_SCROLL_5_CYCLE   = 28;
 constexpr int LINE_SCROLL_1_CYCLE   = 32;
 constexpr int LINE_LEFT_MED_CYCLE_1 = 20;      // med res overscan, décalage source 0 octet (No Cooper)
 constexpr int LINE_LEFT_MED_CYCLE_2 = 28;      // med res overscan, décalage source 2 octets (PYM)
+constexpr int LINE_HI_STAB_OPEN     = 4;       // … posée au plus tard ici : elle ouvre la bordure gauche
 constexpr int LINE_HI_STAB_LEN      = 16;      // haute tenue 16 cycles puis basse (cf. updateGlueRes)
 constexpr uint32_t NO_DE           = 0x0800;   // vertical DE off pour cette ligne
 constexpr uint32_t BLANK           = 0x1000;   // ligne blanche (50/60 Hz)

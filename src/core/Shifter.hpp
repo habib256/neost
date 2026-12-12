@@ -651,7 +651,7 @@ private:
     // Sans elle, le repli RAM fin-de-trame ré-introduisait l'artefact « dessin en
     // course avec le faisceau » (logo d'intro de Closure : effacé en fin de trame
     // → écran noir).
-    static constexpr int kSnapLead = 8;
+    static constexpr int kSnapLead = 12;
     std::vector<uint8_t>  lineSnap_;             // [scanline * kLineSnapBytes]
     std::vector<uint16_t> lineSnapLen_;          // octets valides par scanline
     std::vector<uint8_t>  lineScrollSnap_;       // scroll fin STE par scanline committée

@@ -569,7 +569,7 @@ int Shifter::steBorderBytes(uint32_t bm) {
 //     186 octets sans préchargement, 188 avec, en scroll fin comme en mode 336 px.
 // [F] Aucune mesure sur un STE. Tranché par : $FF8205-09 relus après une telle ligne.
 int Shifter::prefetchBytes(uint32_t bm, Mode mode) {
-    if (bm & glue::LEFT_OFF) return 2;
+    if (bm & (glue::LEFT_OFF | glue::HI_STAB)) return 2;
     return mode == Mode::Medium ? 4 : 8;
 }
 
@@ -1696,6 +1696,20 @@ void Shifter::renderGlueFrame() {
         // DE commence ici au cycle 16, donc à cette colonne : le −8 est déjà compté, et le
         // réappliquer décalait l'image de 8 px. Exhibiteurs : DHS More or Less Zero, Double Rez Trouble.
         if (!lineMed && (bm & glue::LEFT_OFF_2_STE) && !lineBorder) shEff = 0;
+        // Retrait gauche long avec préchargement, STE : le DE s'ouvre 4 cycles plus tôt, donc le Shifter
+        // reçoit un mot de plus avant de « voir » le retour en basse résolution. Il recharge tous les
+        // quatre mots, compteur de pixels accéléré tant qu'il se croit en haute résolution : ligne
+        // classique (0 → 8), un groupe de quatre mots plus tôt ; haute tenue 16 cycles, trois mots.
+        // [D-schéma] logique de rechargement relevée par ijor sur la puce décapsulée (atari-forum
+        //     t=29658) ; [D-RTL] shifter_video.v @ 4a6db7cc, mots et colonnes relevés sur image aléatoire
+        //     pour $FF8265 = 1, 5 et 15 (tools/run_stcpu_shifter.py), lignes sans scroll en témoin.
+        // [A] rapporté : lignes de 230 octets avec scroll sur un vrai STE, Delirious Demo IV (Tekila),
+        //     « this one also works on my STE » (S. Seagal, atari-forum p=285614, 2015).
+        // [F] Colonne exacte sur un STE. Tranché par : une capture d'une telle ligne.
+        if (lineScroll && linePref && !lineMed && !lineBorder && machineIsSte(bus_.machine)) {
+            if (bm & glue::HI_STAB)       { NEOST_F("shifter.leftoff_preload_ste"); medSrcBytes -= 6; }
+            else if (bm & glue::LEFT_OFF) { NEOST_F("shifter.leftoff_preload_ste"); medSrcBytes -= 8; shEff -= 4; }
+        }
         // Source des pixels : la CAPTURE datée au faisceau de cette scanline si elle
         // existe (cf. lineSnap_ — seul l'échantillon voit un sprite dessiné puis
         // effacé EN COURSE avec le faisceau, ex. robot du menu Cuddly), sinon repli
