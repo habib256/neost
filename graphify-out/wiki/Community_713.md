@@ -4,10 +4,10 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_response_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **Checks** (4 connections) — `tests/ikbd_monitor_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_monitor_logic.cpp`
+- **failed** (1 connections) — `tests/ikbd_monitor_logic.cpp`
 
 ## Relationships
 
@@ -15,7 +15,7 @@
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `tests/ikbd_monitor_logic.cpp`
 
 ## Audit Trail
 

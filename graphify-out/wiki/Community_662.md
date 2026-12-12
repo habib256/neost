@@ -1,73 +1,60 @@
 # Community 662
 
-> 63 nodes
+> 132 nodes
 
 ## Key Concepts
 
-- **cstdlib** (68 connections)
-- **Log.hpp** (54 connections) — `src/util/Log.hpp`
-- **Shifter.cpp** (53 connections) — `src/core/Shifter.cpp`
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **dsp_lockstep.cpp** (28 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
-- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
-- **VideoCounter.cpp** (23 connections) — `src/core/VideoCounter.cpp`
-- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
-- **png_logic.cpp** (17 connections) — `tests/png_logic.cpp`
-- **VideoGlue.hpp** (10 connections) — `src/core/VideoGlue.hpp`
-- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **ShifterInternal.hpp** (9 connections) — `src/core/ShifterInternal.hpp`
-- **Site** (7 connections) — `src/util/Unknowns.hpp`
-- **testStructure()** (6 connections) — `tests/png_logic.cpp`
-- **snap.hpp** (6 connections) — `tools/dsp_lockstep/snap.hpp`
-- **registry()** (5 connections) — `src/util/Unknowns.hpp`
-- **testEdges()** (5 connections) — `tests/png_logic.cpp`
-- **testPng()** (5 connections) — `tests/png_logic.cpp`
-- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
-- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **verboseFlag()** (4 connections) — `src/util/Log.hpp`
-- **check()** (4 connections) — `tests/png_logic.cpp`
-- **roundTrip()** (4 connections) — `tests/png_logic.cpp`
-- **sample()** (4 connections) — `tests/png_logic.cpp`
-- *... and 38 more nodes in this community*
+- **HeatMapView.hpp** (50 connections) — `src/core/HeatMapView.hpp`
+- **HeatMapView.hpp** (46 connections) — `src/core/HeatMapView.hpp`
+- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
+- **MemoryMap** (21 connections) — `src/core/HeatMapView.hpp`
+- **ComposeScratch** (16 connections) — `src/core/HeatMapView.hpp`
+- **LevelTable** (16 connections) — `src/core/HeatMapView.hpp`
+- **CellRange** (14 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
+- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (11 connections) — `src/core/HeatMapView.hpp`
+- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
+- **Column** (10 connections) — `src/core/HeatMapView.hpp`
+- **Axis** (9 connections) — `src/core/HeatMapView.hpp`
+- **AxisLabel** (9 connections) — `src/core/HeatMapView.hpp`
+- **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
+- **vector** (9 connections)
+- **RangeSummary** (8 connections) — `src/core/HeatMapView.hpp`
+- **MapKey** (8 connections) — `src/core/HeatMapView.hpp`
+- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
+- **PageSpan** (7 connections) — `src/core/HeatMapView.hpp`
+- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
+- **ComposeTap** (5 connections) — `src/core/HeatMapView.hpp`
+- **Rgb** (5 connections) — `src/core/HeatMapView.hpp`
+- **CellSpan** (5 connections) — `src/core/HeatMapView.hpp`
+- **WatchSpan** (5 connections) — `src/core/HeatMapView.hpp`
+- *... and 107 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (53 shared connections)
-- [Community 573](Community_573.md) (31 shared connections)
-- [Community 28](Community_28.md) (19 shared connections)
-- [Community 46](Community_46.md) (15 shared connections)
-- [Community 621](Community_621.md) (13 shared connections)
-- [Community 5](Community_5.md) (12 shared connections)
-- [Community 242](Community_242.md) (12 shared connections)
-- [Community 353](Community_353.md) (5 shared connections)
-- [Community 360](Community_360.md) (5 shared connections)
-- [Community 350](Community_350.md) (4 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
+- [Community 141](Community_141.md) (32 shared connections)
+- [Community 82](Community_82.md) (24 shared connections)
+- [Community 127](Community_127.md) (12 shared connections)
+- [Community 121](Community_121.md) (11 shared connections)
+- [Community 618](Community_618.md) (10 shared connections)
+- [Community 60](Community_60.md) (5 shared connections)
+- [Community 151](Community_151.md) (5 shared connections)
+- [Community 270](Community_270.md) (4 shared connections)
+- [Community 146](Community_146.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 613](Community_613.md) (2 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MoiraCore68000.cpp`
-- `extern/moira/Moira/MoiraCore68010.cpp`
-- `extern/moira/Moira/MoiraCore68020.cpp`
-- `extern/moira/Moira/MoiraCore_cpp.h`
-- `src/core/Shifter.cpp`
-- `src/core/ShifterInternal.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.hpp`
-- `src/core/YM2149.cpp`
-- `src/util/Log.hpp`
-- `src/util/Unknowns.hpp`
-- `tests/machine_timer_b_aer_logic.cpp`
-- `tests/png_logic.cpp`
-- `tools/dsp_lockstep/dsp_lockstep.cpp`
-- `tools/dsp_lockstep/snap.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 372 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 275 (98%)
+- INFERRED: 7 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,27 +1,30 @@
 # Community 643
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_audio_sample_multi_callback** (5 connections) — `src/libretro/libretro.h`
-- **retro_audio_sample_batch_multi_float_t** (1 connections)
-- **retro_audio_sample_batch_multi_int16_t** (1 connections)
-- **batch_float** (1 connections) — `src/libretro/libretro.h`
-- **batch_int16** (1 connections) — `src/libretro/libretro.h`
+- **NavRepeat** (6 connections) — `src/gui/NavRepeat.hpp`
+- **.tick()** (3 connections) — `src/gui/NavRepeat.hpp`
+- **kFirstDelayMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **kRepeatMs** (1 connections) — `src/gui/NavRepeat.hpp`
+- **next_** (1 connections) — `src/gui/NavRepeat.hpp`
+- **previous_** (1 connections) — `src/gui/NavRepeat.hpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `src/gui/NavRepeat.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 6 (75%)
+- INFERRED: 2 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

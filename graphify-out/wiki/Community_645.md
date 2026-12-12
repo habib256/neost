@@ -1,25 +1,27 @@
 # Community 645
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **QuartzInfo** (7 connections) — `src/core/Pacing.hpp`
+- **busHz** (1 connections) — `src/core/Pacing.hpp`
+- **cpuHz** (1 connections) — `src/core/Pacing.hpp`
+- **label** (1 connections) — `src/core/Pacing.hpp`
+- **mclkHz** (1 connections) — `src/core/Pacing.hpp`
+- **name** (1 connections) — `src/core/Pacing.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_irq_timing_logic.cpp`
+- `src/core/Pacing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,59 +1,65 @@
 # Community 154
 
-> 38 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
-- **D56** (28 connections) — `tools/run_falcon_dsp.py`
-- **main()** (20 connections) — `tools/run_falcon_dsp.py`
-- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
-- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
-- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
-- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
-- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
-- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
-- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
-- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
-- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
-- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
-- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
-- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
-- **.movep_to()** (4 connections) — `tools/run_falcon_dsp.py`
-- *... and 13 more nodes in this community*
+- **DataCycle** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Mise à jour amont du 2026-11-30 (2) : `67e7a468` → `57a7035f`** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **SnapshotError** (5 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.halt()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **9. 🔁 Validation du port et questions du 68000** (5 connections) — `TODO.md`
+- **.ByteReader()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.data()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **.size()** (4 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **size_t** (4 connections)
+- **La porte** (4 connections) — `docs/CPU_SWAP_GATE.md`
+- **.coreChecksum()** (3 connections) — `src/core/Cpu68k.hpp`
+- **.operator<<()** (3 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **vector** (3 connections)
+- **Porte d'échange du cœur 68000 (Moira de NeoST → Moira officiel)** (3 connections) — `docs/CPU_SWAP_GATE.md`
+- **MC68030 : trame de bus error autoportante et bit RM (2026-11-30)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Questions du 68000** (3 connections) — `TODO.md`
+- **.consumed()** (2 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **Patch local : reset gardé (2026-07-08)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Dette de l'adaptateur CPU** (2 connections) — `TODO.md`
+- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **length** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **position** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **buffer** (1 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 151](Community_151.md) (15 shared connections)
-- [Community 564](Community_564.md) (11 shared connections)
-- [Community 398](Community_398.md) (6 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 142](Community_142.md) (3 shared connections)
-- [Community 697](Community_697.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 81](Community_81.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 16](Community_16.md) (4 shared connections)
+- [Community 284](Community_284.md) (4 shared connections)
+- [Community 289](Community_289.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 217](Community_217.md) (2 shared connections)
+- [Community 153](Community_153.md) (2 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_dsp.py`
-- `tools/run_falcon_sound.py`
+- `TODO.md`
+- `docs/CPU_SWAP_GATE.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (53%)
-- INFERRED: 86 (47%)
+- EXTRACTED: 50 (72%)
+- INFERRED: 19 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

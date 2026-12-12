@@ -1,29 +1,36 @@
 # Community 504
 
-> 8 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Snap** (8 connections) — `src/core/Rewind.hpp`
-- **shared_ptr** (1 connections)
-- **vector** (1 connections)
-- **MediaCopy** (1 connections)
-- **MediaCopy** (1 connections)
-- **disk** (1 connections) — `src/core/Rewind.hpp`
-- **state** (1 connections) — `src/core/Rewind.hpp`
-- **stxWrites** (1 connections) — `src/core/Rewind.hpp`
+- **check_hog_park.py** (10 connections) — `tools/check_hog_park.py`
+- **hog_prg()** (8 connections) — `tools/check_hog_park.py`
+- **main()** (7 connections) — `tools/check_hog_park.py`
+- **run()** (5 connections) — `tools/check_hog_park.py`
+- **hashes()** (2 connections) — `tools/check_hog_park.py`
+- **Path** (2 connections)
+- **mvb()** (1 connections) — `tools/check_hog_park.py`
+- **mvl()** (1 connections) — `tools/check_hog_park.py`
+- **mvw()** (1 connections) — `tools/check_hog_park.py`
+- **check()** (1 connections) — `tools/check_hog_park.py`
+- **CompletedProcess** (1 connections)
+- **PRG superviseur : blit HOG xcount×ycount mots, puis compteur en $600.** (1 connections) — `tools/check_hog_park.py`
 
 ## Relationships
 
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 454](Community_454.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Rewind.hpp`
+- `tools/check_hog_park.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

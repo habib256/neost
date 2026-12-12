@@ -729,7 +729,7 @@ static void drawMenuBar(App& A, Frame& F) {
             if (ImGui::MenuItem(label)) { A.showCfg = true; A.cfgPage = page; A.cfgFocusReq = true; }
         };
         if (ImGui::BeginMenu("File")) {
-            ImGui::MenuItem(ICON_FA_SAVE " Floppy disks...", nullptr, &A.showFloppy);
+            ImGui::MenuItem(ICON_FA_COMPACT_DISC " Disk Library...", nullptr, &A.showFloppy);
             settings("Hard disks & folders...", kCfgHd);
             ImGui::Separator();
             if (ImGui::MenuItem(ICON_FA_SAVE " Save state", "Ctrl+Alt+F5"))
@@ -992,7 +992,7 @@ static void drawToolbar(App& A, Frame& F) {
         ImGui::SetTooltip(curPreset ? "%s" : "%s (custom settings)", curPreset ? curPreset->note : model);
     if (machineClicked) { A.showCfg = true; A.cfgPage = kCfgMachine; A.cfgFocusReq = true; }
     ImGui::SameLine();
-    panel(ICON_FA_COMPACT_DISC, "Floppies", A.showFloppy);
+    panel(ICON_FA_COMPACT_DISC, "Disk Library", A.showFloppy);
     if (showModel) {
         ImGui::SameLine();
         panel(ICON_FA_KEYBOARD, "Atari keyboard", A.showKbd);
@@ -1104,7 +1104,7 @@ static void drawStatusBar(App& A, Frame& F) {
                  ImGuiWindowFlags_NoBringToFrontOnFocus);
     {
         bool first = true;
-        // page == -1 ouvre la fenêtre Floppies ; les autres valeurs ouvrent
+        // page == -1 ouvre la bibliothèque. Les autres valeurs ouvrent
         // la page correspondante de Configuration.
         auto seg = [&](const std::string& text, int page, const char* tip, bool warn = false) {
             if (!first) { ImGui::SameLine(); ImGui::TextDisabled("|"); ImGui::SameLine(); }
@@ -1113,7 +1113,7 @@ static void drawStatusBar(App& A, Frame& F) {
             else      ImGui::TextUnformatted(text.c_str());
             if (ImGui::IsItemHovered()) {
                 ImGui::SetTooltip("%s\n(click: open %s)", tip,
-                                  page < 0 ? "Floppies" : "the configuration");
+                                  page < 0 ? "the Disk Library" : "the configuration");
                 if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
                     if (page < 0) A.showFloppy = true;
                     else { A.showCfg = true; A.cfgPage = page; A.cfgFocusReq = true; }
@@ -1701,7 +1701,6 @@ static void consumeApplyRequests(App& A, Frame& F) {
 // Requêtes de la fenêtre Configuration (hors profils). A9 : un groupe par
 // fonction, appelés dans l'ordre où ils étaient traités d'un seul tenant.
 static void consumeConfigRequests(App& A, Frame& F) {
-    consumeStorageRequests(A, F);
     consumeMachineRequests(A, F);
     consumeSerialNetRequests(A, F);
     consumeMixMidiRequests(A, F);
@@ -1908,7 +1907,7 @@ static void drawSideWindows(App& A, Frame& F) {
     std::string& reqMountB = F.reqMountB;
     bool& reqEject = F.reqEject;
     bool& reqEjectB = F.reqEjectB;
-    // Requêtes propres à la fenêtre Floppies, consommées indépendamment de
+    // Requêtes de disquettes consommées indépendamment de
     // l'ouverture de Configuration et avant le traitement des montages ci-dessous.
     if (!cfgUi.reqMountA.empty()) { reqMount  = cfgUi.reqMountA; cfgUi.reqMountA.clear(); }
     if (!cfgUi.reqMountB.empty()) { reqMountB = cfgUi.reqMountB; cfgUi.reqMountB.clear(); }
@@ -1963,7 +1962,7 @@ static void drawDesktopChrome(App& A, Frame& F) {
 
     syncConfigUi(A, F);
 
-    if (A.showFloppy) drawFloppyWindow(A, cfgUi);
+    if (A.showFloppy) drawDiskLibraryWindow(A, cfgUi);
     if (A.showCfg) {
         // La fenêtre ne monte/démonte/redémarre rien : elle remplit `cfgUi`, qu'on
         // déverse dans les requêtes de la boucle juste après. Les chemins de disque
@@ -1971,6 +1970,10 @@ static void drawDesktopChrome(App& A, Frame& F) {
         // Acsi n'exposent le leur.
         drawConfigWindow(A, cfgUi);
 
+    }
+    // Both the Disk Library and Configuration can queue storage operations.
+    consumeStorageRequests(A, F);
+    if (A.showCfg) {
         consumeConfigRequests(A, F);
         consumeProfileRequests(A, F);
     }
@@ -2652,6 +2655,30 @@ static void consumeMediaRequests(App& A, Frame& F) {
     std::string& reqMountAcsi = F.reqMountAcsi;
     bool& reqEjectGemdos = F.reqEjectGemdos;
     bool& reqEjectAcsi = F.reqEjectAcsi;
+    const bool bootFloppy = F.cfgUi->reqBootLibraryFloppy;
+    F.cfgUi->reqBootLibraryFloppy = false;
+    const bool floppyOnly = F.cfgUi->reqLibraryFloppyOnly;
+    F.cfgUi->reqLibraryFloppyOnly = false;
+    std::string favorite;
+    favorite.swap(F.cfgUi->reqToggleLibraryFavorite);
+    const bool trackLibrary = !A.kiosk && !A.kioskLaunched;
+    if (trackLibrary && !favorite.empty()) {
+        auto& favorites = cfg.libraryFavorites;
+        auto found = std::find(favorites.begin(), favorites.end(), favorite);
+        if (found != favorites.end()) favorites.erase(found);
+        else favorites.push_back(std::move(favorite));
+        saveConfig(A, exeDir, cfg, &machine);
+    }
+    auto remember = [&](const std::string& path) {
+        if (!trackLibrary || path.empty()) return;
+        std::error_code ec;
+        auto absolute = fs::absolute(A.resolvePath(path), ec);
+        const auto key = ec ? path : absolute.lexically_normal().string();
+        auto& recent = cfg.libraryRecent;
+        recent.erase(std::remove(recent.begin(), recent.end(), key), recent.end());
+        recent.insert(recent.begin(), key);
+        if (recent.size() > Config::kLibraryRecentLimit) recent.resize(Config::kLibraryRecentLimit);
+    };
     const FloppyCompatibility* profile = nullptr;
     std::string profileRom;
     std::string profileDisk;
@@ -2672,10 +2699,21 @@ static void consumeMediaRequests(App& A, Frame& F) {
     }
     // Une archive (ludothèque, borne, profil) se monte par sa première disquette,
     // extraite une fois : c'est ce chemin qui entre dans le lecteur et dans `cfg`.
-    if (!reqMount.empty())
-        reqMount = mountableFloppy(A, reqMount, A.kiosk || A.kioskLaunched || profile ? nullptr : &reqMountGemdos);
-    if (!reqMountB.empty())
-        reqMountB = mountableFloppy(A, reqMountB, A.kiosk || A.kioskLaunched ? nullptr : &reqMountGemdos);
+    std::string gemdosSource = reqMountGemdos;
+    const auto floppyA = reqMount;
+    const auto floppyB = reqMountB;
+    auto resolveFloppy = [&](std::string& path, bool allowGemdos) {
+        if (path.empty()) return;
+        std::string folder;
+        auto resolved = mountableFloppy(A, path, allowGemdos ? &folder : nullptr);
+        if (!folder.empty()) {
+            gemdosSource = path;
+            reqMountGemdos = std::move(folder);
+        }
+        path = std::move(resolved);
+    };
+    resolveFloppy(reqMount, trackLibrary && !floppyOnly && !profile);
+    resolveFloppy(reqMountB, trackLibrary && !floppyOnly);
     // UNE image, UN lecteur : Fdc::loadImage le refuse lui-même ([D] Hatari
     // floppy.c:403-408 @ f0736b24) ; la GUI le teste AVANT pour afficher pourquoi.
     // Les deux lecteurs changent dans la même trame (profil, dépôt de deux images) :
@@ -2726,6 +2764,8 @@ static void consumeMediaRequests(App& A, Frame& F) {
             // plus sur son jeu d'origine (invariant « config figée », cf. DEV.md).
             if (!A.kiosk && !A.kioskLaunched) {
                 cfg.disk = reqMount;
+                remember(floppyA);
+                if (bootFloppy) reqHardReset = F.userHardReset = true;
                 if (profile) {
                     if (profile->testedMachine) cfg.machine = machineName(*profile->testedMachine);
                     if (!profileRom.empty()) cfg.rom = profileRom;
@@ -2756,7 +2796,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
             resyncDisk(1);
         } else if (machine.fdc.loadImage(reqMountB, 1)) {
             if (!A.kiosk && !A.kioskLaunched) {
-                cfg.diskb = reqMountB; saveConfig(A, exeDir, cfg, &machine);
+                cfg.diskb = reqMountB; remember(floppyB); saveConfig(A, exeDir, cfg, &machine);
             }
         } else {
             A.stateMsg = "Unreadable floppy image (B)"; A.stateMsgFrames = 120;
@@ -2798,7 +2838,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
                 machine.gemdos.unmount();
                 cfg.gemdos.clear();
             }
-            cfg.cart = reqMountCart; saveConfig(A, exeDir, cfg, &machine);
+            cfg.cart = reqMountCart; remember(reqMountCart); saveConfig(A, exeDir, cfg, &machine);
             reqHardReset = true;       // le TOS sonde le port cartouche au boot
         } else {
             A.stateMsg = "Unreadable cartridge (max 128 KB)"; A.stateMsgFrames = 120;
@@ -2815,18 +2855,36 @@ static void consumeMediaRequests(App& A, Frame& F) {
         // Même ordre que la cartouche : setDirectory échoue sur une simple faute de
         // frappe, et retirer la cartouche AVANT la sortait du bus SANS reset — un
         // programme qui tournait depuis $FA0000 partait alors dans le décor.
-        const std::string gemHost = A.resolvePath(reqMountGemdos);
+        std::string gemHost = A.resolvePath(reqMountGemdos);
+        std::error_code ec;
+        const bool zip = neost::archive::isZipArchiveName(gemHost) && !fs::is_directory(gemHost, ec);
+        std::string error;
+        if (zip) {
+            std::string folder;
+            if (neost::archive::unpackGemdosZip(gemHost, archiveCacheRoot(exeDir), folder, &error))
+                gemHost = std::move(folder);
+            else
+                gemHost.clear();
+        }
         const bool hadCart = !machine.bus.mountedCartPath().empty();
-        if (machine.gemdos.setDirectory(gemHost)) {
+        if (!gemHost.empty() && machine.gemdos.setDirectory(gemHost)) {
             // setDirectory a DÉJÀ remplacé $FA0000 par la cartouche système (même
             // stockage) : appeler ejectCart ici viderait ce qu'on vient d'installer
             // et laisserait le vecteur trap #1 pointer sur un port dépeuplé. On se
             // contente donc d'oublier la cartouche utilisateur côté config.
             if (hadCart) cfg.cart.clear();
-            cfg.gemdos = reqMountGemdos; saveConfig(A, exeDir, cfg, &machine);
+            cfg.gemdos = zip ? gemHost : reqMountGemdos;
+            remember(gemdosSource);
+            saveConfig(A, exeDir, cfg, &machine);
+            if (zip) {
+                A.stateMsg = "Mounted as GEMDOS: " + fs::path(reqMountGemdos).filename().string();
+                A.stateMsgFrames = 180;
+            }
             reqHardReset = true;
         } else {
-            A.stateMsg = "GEMDOS folder not found"; A.stateMsgFrames = 120;
+            A.stateMsg = error.empty() ? "GEMDOS folder not found"
+                                       : "Cannot mount " + fs::path(reqMountGemdos).filename().string() + ": " + error;
+            A.stateMsgFrames = 300;
         }
     }
     if (reqEjectGemdos) {
@@ -2860,6 +2918,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
             refuseBusy();
         } else if (machine.fdc.replaceAcsiImage(A.resolvePath(reqMountAcsi))) {
             cfg.acsi = reqMountAcsi;
+            remember(reqMountAcsi);
             saveConfig(A, exeDir, cfg, &machine);
             reqHardReset = true;
         } else {
@@ -2881,6 +2940,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
             refuseBusy();
         } else if (machine.bus.ttScsi.mount(A.resolvePath(F.reqMountScsi))) {
             cfg.scsi = F.reqMountScsi;
+            remember(F.reqMountScsi);
             saveConfig(A, exeDir, cfg, &machine);
             reqHardReset = true;
         } else {
@@ -2903,6 +2963,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
                 refuseBusy();
             } else if (machine.bus.ttScsi.mount(A.resolvePath(want), id)) {
                 cfg.scsiIds[size_t(id)] = want;
+                remember(want);
                 saveConfig(A, exeDir, cfg, &machine);
                 reqHardReset = true;
             } else {
@@ -2927,6 +2988,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
                 refuseBusy();
             } else if (machine.ide.mount(unit, A.resolvePath(want))) {
                 key = want;
+                remember(want);
                 saveConfig(A, exeDir, cfg, &machine);
                 reqHardReset = true;
             } else {
@@ -2964,7 +3026,7 @@ static void consumeMediaRequests(App& A, Frame& F) {
             if (cd.hasImage() && cd.removalPrevented())
                 cdMsg("Disc locked by the Atari: eject it first");
             else if (change(A.resolvePath(r.insert), false)) {
-                key = r.insert; saveConfig(A, exeDir, cfg, &machine);
+                key = r.insert; remember(r.insert); saveConfig(A, exeDir, cfg, &machine);
                 std::fprintf(stderr, "[disk] CD-ROM disc inserted: %s\n", r.insert.c_str());
             } else cdMsg("Unreadable disc image (.iso of 2048-byte blocks, or .cue sheet)");
         }
@@ -2986,13 +3048,16 @@ static void consumeMediaRequests(App& A, Frame& F) {
             }
         } else if (r.drive >= 0 && !machine.ide.isCdRom(unit)) {
             // Le lecteur prend la place du disque de l'unité.
-            if (machine.connectIdeCdRom(unit, std::string())) {
-                cfg.ideCd[size_t(unit)] = true; cfg.ideCdIso[size_t(unit)].clear();
+            const auto iso = r.insert.empty() ? std::string() : A.resolvePath(r.insert);
+            if (machine.connectIdeCdRom(unit, iso)) {
+                cfg.ideCd[size_t(unit)] = true; cfg.ideCdIso[size_t(unit)] = r.insert;
                 (unit ? cfg.ide2 : cfg.ide).clear();
+                remember(r.insert);
+                r.insert.clear();
                 saveConfig(A, exeDir, cfg, &machine);
                 std::fprintf(stderr, "[disk] IDE %s: ATAPI CD-ROM drive connected\n", unit ? "slave" : "master");
                 reqHardReset = true;
-            } else cdMsg("Could not save IDE image");
+            } else cdMsg(iso.empty() ? "Could not save IDE image" : "Unreadable disc image (.iso or .cue)");
         }
         if (machine.ide.isCdRom(unit))
             cdChange(r, cfg.ideCdIso[size_t(unit)],
@@ -3011,9 +3076,23 @@ static void consumeMediaRequests(App& A, Frame& F) {
             reqHardReset = true;
         } else if (r.drive >= 0 && r.drive != scsi.cdRomId()) {
             // Un ID qui porte un disque reste au disque : le lecteur ne l'éjecte pas.
-            if (!scsi.mountedPath(r.drive).empty())
+            if (!scsi.mountedPath(r.drive).empty()) {
+                r.insert.clear();
                 cdMsg("This SCSI ID holds a hard disk: eject it first");
-            else {
+            } else if (!r.insert.empty()) {
+                if (machine.connectScsiCdRom(r.drive, A.resolvePath(r.insert))) {
+                    cfg.scsiCdId = r.drive;
+                    cfg.scsiCdIso = r.insert;
+                    remember(r.insert);
+                    r.insert.clear();
+                    saveConfig(A, exeDir, cfg, &machine);
+                    std::fprintf(stderr, "[disk] SCSI ID %d: CD-ROM drive connected\n", r.drive);
+                    reqHardReset = true;
+                } else {
+                    r.insert.clear();
+                    cdMsg("Unreadable disc image (.iso or .cue)");
+                }
+            } else {
                 const std::string iso = scsi.cdRomId() >= 0 ? scsi.cdRom().path() : std::string();
                 if (scsi.cdRomId() >= 0) machine.disconnectScsiCdRom();
                 if (machine.connectScsiCdRom(r.drive, iso) || machine.connectScsiCdRom(r.drive, std::string())) {

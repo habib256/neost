@@ -1,44 +1,60 @@
 # Community 48
 
-> 18 nodes
+> 62 nodes
 
 ## Key Concepts
 
-- **run_glue_sweep.py** (18 connections) — `tools/run_glue_sweep.py`
-- **main()** (8 connections) — `tools/run_glue_sweep.py`
-- **probe_vroom_intro_glue.py** (8 connections) — `tools/probe_vroom_intro_glue.py`
-- **main()** (7 connections) — `tools/probe_vroom_intro_glue.py`
-- **run_neost()** (5 connections) — `tools/run_glue_sweep.py`
-- **run_rtl()** (5 connections) — `tools/run_glue_sweep.py`
-- **one()** (4 connections) — `tools/run_glue_sweep.py`
-- **writes_of()** (4 connections) — `tools/run_glue_sweep.py`
-- **as_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **logical_writes()** (3 connections) — `tools/probe_vroom_intro_glue.py`
-- **line_pieces()** (3 connections) — `tools/run_glue_sweep.py`
-- **compare()** (2 connections) — `tools/run_glue_sweep.py`
-- **experiments()** (2 connections) — `tools/run_glue_sweep.py`
-- **rtl_plan_line()** (2 connections) — `tools/run_glue_sweep.py`
-- **Path** (1 connections)
-- **Sonde des deux séquences horizontales de l'intro Elite : NeoST et GSTMCU. Les…** (1 connections) — `tools/probe_vroom_intro_glue.py`
-- **Écritures en coordonnées de la GLUE : ligne, cycle, résolution ?, valeur.** (1 connections) — `tools/run_glue_sweep.py`
-- **Morceaux de DE (début, fin, octets) des deux lignes qui suivent, en cycles…** (1 connections) — `tools/run_glue_sweep.py`
+- **loadContent()** (96 connections) — `src/libretro/neost_libretro.cpp`
+- **string** (50 connections)
+- **unpackArchive()** (21 connections) — `src/libretro/neost_libretro.cpp`
+- **adoptStateMachine()** (18 connections) — `src/libretro/neost_libretro.cpp`
+- **Disk** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **chooseTos()** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **extOf()** (16 connections) — `src/libretro/neost_libretro.cpp`
+- **floppyFile()** (14 connections) — `src/libretro/neost_libretro.cpp`
+- **readM3u()** (13 connections) — `src/libretro/neost_libretro.cpp`
+- **mountInstalledDisks()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **vector** (12 connections)
+- **lower()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **tosLabel()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **firmwareInfo()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **firmwarePath()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_init()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **selectCartridge()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **siblingDisks()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **systemNeostDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **size** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **InstalledDisk** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **.readLogicalSector()** (8 connections) — `src/io/Fdc.hpp`
+- **contentHasHardDisk()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **isFloppyExt()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- **mountGemDirectory()** (8 connections) — `src/libretro/neost_libretro.cpp`
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [Community 81](Community_81.md) (8 shared connections)
-- [Community 142](Community_142.md) (5 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 609](Community_609.md) (68 shared connections)
+- [Community 182](Community_182.md) (40 shared connections)
+- [Community 594](Community_594.md) (22 shared connections)
+- [Community 428](Community_428.md) (14 shared connections)
+- [Community 611](Community_611.md) (11 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
+- [Community 677](Community_677.md) (8 shared connections)
+- [Community 99](Community_99.md) (4 shared connections)
+- [Community 239](Community_239.md) (3 shared connections)
+- [Community 12](Community_12.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 17](Community_17.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/probe_vroom_intro_glue.py`
-- `tools/run_glue_sweep.py`
+- `src/io/Fdc.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 328 (85%)
+- INFERRED: 57 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

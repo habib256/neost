@@ -1,33 +1,28 @@
 # Community 634
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
-- **function** (1 connections)
-- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
-- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
-- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
-- **output** (1 connections) — `src/core/AudioMix.hpp`
-- **t0** (1 connections) — `src/core/AudioMix.hpp`
-- **t1** (1 connections) — `src/core/AudioMix.hpp`
+- **DacSample** (5 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::pendingDac()** (4 connections) — `src/core/Crossbar.cpp`
+- **vector** (1 connections)
+- **date** (1 connections) — `src/core/Crossbar.hpp`
+- **left** (1 connections) — `src/core/Crossbar.hpp`
+- **right** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.hpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

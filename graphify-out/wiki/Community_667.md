@@ -1,27 +1,29 @@
 # Community 667
 
-> 5 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
-- **mapHovered** (1 connections) — `src/gui/App.hpp`
-- **popupOpen** (1 connections) — `src/gui/App.hpp`
-- **windowFocused** (1 connections) — `src/gui/App.hpp`
-- **windowHovered** (1 connections) — `src/gui/App.hpp`
+- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
+- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/App.hpp`
+- `tests/scc_extended_read_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

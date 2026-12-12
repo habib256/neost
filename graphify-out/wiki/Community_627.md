@@ -4,24 +4,26 @@
 
 ## Key Concepts
 
-- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
-- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **.audioSculptureRead()** (5 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::customReadDispatch()** (5 connections) — `src/io/Ikbd.cpp`
+- **.chaosRead()** (2 connections) — `src/io/Ikbd.hpp`
+- **.checkPressedKey()** (2 connections) — `src/io/Ikbd.hpp`
+- **.transbeauce2Read()** (2 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 692](Community_692.md) (1 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

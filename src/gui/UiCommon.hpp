@@ -39,6 +39,8 @@
 #define ICON_FA_MICROCHIP     "\xef\x8b\x9b"
 #define ICON_FA_SIGN_OUT_ALT  "\xef\x8b\xb5"
 #define ICON_FA_COMPACT_DISC  "\xef\x94\x9f"
+// Keep the window ID used by existing ImGui layouts.
+inline constexpr char kDiskLibraryWindowTitle[] = ICON_FA_COMPACT_DISC " Disk Library###" ICON_FA_SAVE " Floppies";
 #define ICON_FA_MEMORY        "\xef\x94\xb8"
 #define ICON_FA_PALETTE       "\xef\x94\xbf"
 #define ICON_FA_FIRE          "\xef\x81\xad"   // U+F06D fire — carte de chaleur des accès mémoire

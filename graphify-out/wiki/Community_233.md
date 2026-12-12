@@ -1,48 +1,55 @@
 # Community 233
 
-> 19 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.push()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **gain** (1 connections) — `src/audio/SampleRing.hpp`
-- **phase** (1 connections) — `src/audio/SampleRing.hpp`
-- **speed** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **Fpu** (56 connections) — `src/io/Fpu.hpp`
+- **.roundMode()** (2 connections) — `src/io/Fpu.hpp`
+- **.trace()** (2 connections) — `src/io/Fpu.hpp`
+- **.stateValid()** (2 connections) — `src/io/Fpu.hpp`
+- **BASE** (1 connections) — `src/io/Fpu.hpp`
+- **buf_** (1 connections) — `src/io/Fpu.hpp`
+- **bufIn_** (1 connections) — `src/io/Fpu.hpp`
+- **bufLen_** (1 connections) — `src/io/Fpu.hpp`
+- **bufPos_** (1 connections) — `src/io/Fpu.hpp`
+- **cmd_** (1 connections) — `src/io/Fpu.hpp`
+- **END** (1 connections) — `src/io/Fpu.hpp`
+- **excVector_** (1 connections) — `src/io/Fpu.hpp`
+- **fp_** (1 connections) — `src/io/Fpu.hpp`
+- **fpcr_** (1 connections) — `src/io/Fpu.hpp`
+- **fpiar_** (1 connections) — `src/io/Fpu.hpp`
+- **fpsr_** (1 connections) — `src/io/Fpu.hpp`
+- **latch_** (1 connections) — `src/io/Fpu.hpp`
+- **pad0_** (1 connections) — `src/io/Fpu.hpp`
+- **pad1_** (1 connections) — `src/io/Fpu.hpp`
+- **pad2_** (1 connections) — `src/io/Fpu.hpp`
+- **pad3_** (1 connections) — `src/io/Fpu.hpp`
+- **present** (1 connections) — `src/io/Fpu.hpp`
+- **response_** (1 connections) — `src/io/Fpu.hpp`
+- **traceCount_** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 94](Community_94.md) (3 shared connections)
-- [Community 91](Community_91.md) (3 shared connections)
-- [Community 560](Community_560.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
+- [Community 143](Community_143.md) (26 shared connections)
+- [Community 744](Community_744.md) (2 shared connections)
+- [Community 624](Community_624.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 - [Community 127](Community_127.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Community 625](Community_625.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 545](Community_545.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (71%)
-- INFERRED: 10 (29%)
+- EXTRACTED: 54 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

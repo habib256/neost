@@ -1,50 +1,56 @@
 # Community 217
 
-> 49 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **Unit** (38 connections) — `src/io/FalconIde.hpp`
-- **Action** (12 connections) — `src/io/FalconIde.hpp`
-- **Phase** (7 connections) — `src/io/FalconIde.hpp`
+- **Import pour la 0.7.0** (8 connections) — `extern/moira/NEOST_VENDOR.md`
 - **array** (2 connections)
+- **Mise à jour amont du 2026-11-30 : `c6fbb4ea` → `67e7a468`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-12-03 : `57a7035f` → `5011f37f`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-12-06 : `5011f37f` → `b0c0c0f7`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-12-08 : `b0c0c0f7` → `6fe85982`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
+- **Mise à jour amont du 2026-12-11 — `990e3d57`** (2 connections) — `extern/moira/NEOST_VENDOR.md`
 - **vector** (1 connections)
-- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
-- **Complete** (1 connections) — `src/io/FalconIde.hpp`
-- **None** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
-- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
-- **Busy** (1 connections) — `src/io/FalconIde.hpp`
-- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
-- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
-- **Idle** (1 connections) — `src/io/FalconIde.hpp`
-- **Packet** (1 connections) — `src/io/FalconIde.hpp`
 - **action** (1 connections) — `src/io/FalconIde.hpp`
 - **block** (1 connections) — `src/io/FalconIde.hpp`
 - **buf** (1 connections) — `src/io/FalconIde.hpp`
 - **command** (1 connections) — `src/io/FalconIde.hpp`
 - **count** (1 connections) — `src/io/FalconIde.hpp`
-- *... and 24 more nodes in this community*
+- **curHeads** (1 connections) — `src/io/FalconIde.hpp`
+- **curSectors** (1 connections) — `src/io/FalconIde.hpp`
+- **cylHi** (1 connections) — `src/io/FalconIde.hpp`
+- **cylLo** (1 connections) — `src/io/FalconIde.hpp`
+- **drqUntilStatus** (1 connections) — `src/io/FalconIde.hpp`
+- **due** (1 connections) — `src/io/FalconIde.hpp`
+- **error** (1 connections) — `src/io/FalconIde.hpp`
+- **feature** (1 connections) — `src/io/FalconIde.hpp`
+- **head** (1 connections) — `src/io/FalconIde.hpp`
+- **irq** (1 connections) — `src/io/FalconIde.hpp`
+- **keepSettings** (1 connections) — `src/io/FalconIde.hpp`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 64](Community_64.md) (4 shared connections)
-- [Community 153](Community_153.md) (3 shared connections)
+- [Community 64](Community_64.md) (2 shared connections)
+- [Community 154](Community_154.md) (2 shared connections)
+- [Community 676](Community_676.md) (1 shared connections)
+- [Community 461](Community_461.md) (1 shared connections)
 - [Community 435](Community_435.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 153](Community_153.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
 
 ## Source Files
 
+- `extern/moira/NEOST_VENDOR.md`
 - `src/io/FalconIde.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 43 (88%)
+- INFERRED: 6 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

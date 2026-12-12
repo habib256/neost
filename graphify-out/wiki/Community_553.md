@@ -1,29 +1,55 @@
 # Community 553
 
-> 7 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **CPpmd7_Context_** (7 connections) — `extern/lzma/Ppmd7.h`
-- **CPpmd7_Context_Ref** (1 connections)
-- **NumStats** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Suffix** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union2** (1 connections) — `extern/lzma/Ppmd7.h`
-- **Union4** (1 connections) — `extern/lzma/Ppmd7.h`
-- **UInt16** (1 connections)
+- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **.fromInt()** (8 connections) — `extern/moira/Moira/FPU/MFloat80.h`
+- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
+- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
+- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.fromInteger()** (4 connections) — `extern/moira/Moira/FPU/FpuFormats.h`
+- **.Ims()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **.Int()** (2 connections) — `extern/moira/Moira/StrWriter.h`
+- **divisor** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **quotient** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **rem** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **small** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **unit** (1 connections) — `extern/moira/Moira/FPU/FPU.cpp`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **sz** (1 connections) — `extern/moira/Moira/StrWriter.h`
+- **raw** (1 connections) — `extern/moira/Moira/StrWriter.h`
 
 ## Relationships
 
-- [Community 305](Community_305.md) (1 shared connections)
+- [Community 63](Community_63.md) (8 shared connections)
+- [Community 145](Community_145.md) (7 shared connections)
+- [Community 98](Community_98.md) (6 shared connections)
+- [Community 74](Community_74.md) (6 shared connections)
+- [Community 202](Community_202.md) (5 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
+- [Community 215](Community_215.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 8](Community_8.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/Ppmd7.h`
+- `extern/moira/Moira/FPU/FPU.cpp`
+- `extern/moira/Moira/FPU/FpuEnv.h`
+- `extern/moira/Moira/FPU/FpuFormats.h`
+- `extern/moira/Moira/FPU/MFloat80.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/Moira/StrWriter.h`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 59 (94%)
+- INFERRED: 4 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

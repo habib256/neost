@@ -1,26 +1,29 @@
 # Community 691
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **retro_system_content_info_override** (4 connections) — `src/libretro/libretro.h`
-- **extensions** (1 connections) — `src/libretro/libretro.h`
-- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
-- **persistent_data** (1 connections) — `src/libretro/libretro.h`
+- **assemble()** (7 connections) — `tools/run_falcon_dsp.py`
+- **emit()** (3 connections) — `tools/run_falcon_dsp.py`
+- **pcrel()** (3 connections) — `tools/run_falcon_dsp.py`
+- **xbios()** (2 connections) — `tools/run_falcon_dsp.py`
+- **Texte du PRG (mots 68000), adresses PC-relatives résolues ici.** (1 connections) — `tools/run_falcon_dsp.py`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
+- [Community 177](Community_177.md) (2 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

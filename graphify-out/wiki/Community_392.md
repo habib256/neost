@@ -1,35 +1,34 @@
 # Community 392
 
-> 13 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **OpenDest** (11 connections) — `src/audio/MidiOutHost.hpp`
-- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **string** (3 connections)
-- **.destinationCount()** (2 connections) — `src/audio/MidiOutHost.hpp`
-- **size_t** (2 connections)
-- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **configIndex** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **ep** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **fuzzUsb()** (10 connections) — `tests/fuzz_devices.cpp`
+- **.keyEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.mouseEvent()** (4 connections) — `src/io/Isp1160.hpp`
+- **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
+- **main()** (3 connections) — `tests/fuzz_devices.cpp`
+- **function** (2 connections)
+- **path** (2 connections)
 
 ## Relationships
 
-- [Community 44](Community_44.md) (7 shared connections)
+- [Community 45](Community_45.md) (6 shared connections)
+- [Community 398](Community_398.md) (4 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 79](Community_79.md) (2 shared connections)
+- [Community 53](Community_53.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/io/Isp1160.hpp`
+- `tests/fuzz_devices.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (57%)
+- INFERRED: 10 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

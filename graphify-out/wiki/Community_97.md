@@ -1,63 +1,50 @@
 # Community 97
 
-> 39 nodes
+> 41 nodes
 
 ## Key Concepts
 
-- **i32** (32 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **StrWriter::operator<<()** (20 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **StrWriter_cpp.h** (16 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **DasmNumberFormat** (12 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Division** (11 connections) — `extern/moira/Moira/FPU/FPU.cpp`
-- **sprintx()** (9 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprintd()** (8 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **Ims** (6 connections) — `extern/moira/Moira/StrWriter.h`
-- **sprint()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprint_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprintd_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **sprintx_signed()** (6 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **decDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **hexDigits()** (5 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **Int** (4 connections) — `extern/moira/Moira/StrWriter.h`
-- **.toInt32()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **binDigits()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **uaeHex()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **uaeHexSigned()** (4 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **uaeDigits()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **uaeHexExt()** (3 connections) — `extern/moira/Moira/StrWriter_cpp.h`
-- **Dfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **Sfc** (2 connections) — `extern/moira/Moira/StrWriter.h`
-- **.log10()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.log2()** (2 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- *... and 14 more nodes in this community*
+- **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
+- **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
+- **M68** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
+- **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
+- **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
+- **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **program_burst()** (9 connections) — `tools/run_falcon_dsp.py`
+- **m68_epilogue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **m68_prologue()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.rel()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.push_l()** (7 connections) — `tools/run_falcon_dsp.py`
+- **.xbios()** (7 connections) — `tools/run_falcon_dsp.py`
+- **m68_exec_lod()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.l()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
+- **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
+- **.words()** (2 connections) — `tools/run_falcon_dsp.py`
+- **exec_lod()** (2 connections) — `tools/run_falcon_dsp.py`
+- **wait_until()** (2 connections) — `tools/run_falcon_dsp.py`
+- **.__init__()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond3()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond4()** (1 connections) — `tools/run_falcon_dsp.py`
+- **cond5()** (1 connections) — `tools/run_falcon_dsp.py`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Community 98](Community_98.md) (12 shared connections)
-- [Community 145](Community_145.md) (10 shared connections)
-- [Community 74](Community_74.md) (8 shared connections)
-- [Community 109](Community_109.md) (5 shared connections)
-- [Community 63](Community_63.md) (5 shared connections)
-- [Community 112](Community_112.md) (5 shared connections)
-- [Community 2](Community_2.md) (4 shared connections)
-- [Community 202](Community_202.md) (4 shared connections)
-- [Community 16](Community_16.md) (3 shared connections)
-- [Community 424](Community_424.md) (3 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
+- [Community 177](Community_177.md) (15 shared connections)
+- [Community 419](Community_419.md) (10 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.cpp`
-- `extern/moira/Moira/FPU/FpuEnv.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/Moira/StrWriter.h`
-- `extern/moira/Moira/StrWriter_cpp.h`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 118 (90%)
-- INFERRED: 13 (10%)
+- EXTRACTED: 84 (69%)
+- INFERRED: 37 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -106,7 +106,7 @@ On **Windows**, SmartScreen warns on first launch (*More info* → *Run anyway*)
    TT030, Falcon 030 or Falcon 040. One click sets the machine, RAM, fast RAM, CPU, the
    monitor it shipped with and a matching ROM, then restarts.
 3. **Insert a floppy.** Drop a `.st`, `.msa`, `.dim`, `.stt`, `.stx` or `.ipf` on the window, or
-   open the **Floppies** window for the [bundled disks](#bundled-disks) and your own
+   open **Disk Library** for the [bundled disks](#bundled-disks) and your own
    library.
 
 The **speed selector** in the desktop toolbar and on the web page sets the pace of
@@ -250,10 +250,16 @@ screen has the focus.
 | *Devices → Keyboard* | On-screen ST keyboard, sticky Shift/Control/Alternate |
 | *Devices → MIDI* | Real MIDI devices, built-in GM synth, MT-32/CM-32L (Munt, ROMs in `roms/mt32/`), or a virtual port (macOS/Linux; on Windows install loopMIDI) |
 
-**Floppies.** Drop a `.st`, `.msa`, `.dim`, `.stx` or `.ipf` on the window, or use the
-**Floppies** window: it searches your disk library by game title, compilation, team or
-file name (titles come from a built-in catalogue of compilation disks), and warns when
-a known edition needs other settings. Writes go back to the image — to a `.wd1772` side
+**Disk Library.** Open it from the toolbar or the File menu. Search by file name,
+game title, compilation or team, and filter by medium, favorites or recent mounts.
+Choose **Boot** to insert a floppy in A and restart, or right-click it to insert
+in A or B during a session. The library shows compatibility advice for known
+editions. It also lists cartridge images in `carts/`, hard disk images and GEMDOS
+folders or ZIPs in `hd/`, and `.iso` or `.cue` images in `hd/` and `disks/`.
+On a Falcon or TT, select **Insert** to use an existing CD-ROM drive or attach one
+to a free target. Right-click a CD to choose the target.
+
+**Floppies.** Writes go back to the image — to a `.wd1772` side
 file for `.stx` and `.ipf`, which are never modified. A `.zip`, `.7z` or `.st.gz` works
 too: its images are unpacked once into `archives/` next to `neost.cfg`, the first in A,
 a second in B. IPF uses NeoST's own decoder, no libcapsimage.

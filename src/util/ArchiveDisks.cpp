@@ -91,6 +91,10 @@ bool isArchiveName(const std::string& path) {
     return e == ".zip" || e == ".7z" || e == ".gz";
 }
 
+bool isZipArchiveName(const std::string& path) {
+    return extOf(path) == ".zip";
+}
+
 bool isFloppyArchiveName(const std::string& path) {
     const std::string e = extOf(path);
     if (e == ".zip" || e == ".7z") return true;
@@ -203,13 +207,18 @@ bool unpackGemdos(Reader& reader, const std::vector<ArchiveEntry>& entries,
     return true;
 }
 
-bool unpackArchive(const std::string& archive, const std::string& cacheRoot,
+enum class ArchiveUse { Floppies, DetectMedia, GemdosZip };
+
+bool unpackArchive(const std::string& archive, const std::string& cacheRoot, ArchiveUse use,
                    std::vector<std::string>& disks, std::string* gemdosDir, std::string* err) {
     disks.clear();
     auto fail = [&](const std::string& why) { if (err) *err = why; return false; };
     std::vector<uint8_t> raw;
     std::string why;
     if (!readAll(archive, raw, why)) return fail(why);
+    const bool zip = isZip(raw);
+    const bool forceGemdos = use == ArchiveUse::GemdosZip;
+    if (forceGemdos && !zip) return fail("not a ZIP archive");
     const auto key = imageKey(hashImageBytes(imageNameHash(archive), raw.data(), raw.size()));
     const auto root = cacheGroup(archive, cacheRoot, raw.size()) / key;
     std::string e;
@@ -232,13 +241,13 @@ bool unpackArchive(const std::string& archive, const std::string& cacheRoot,
     struct Found { std::string key, rel; std::size_t index; };
     std::vector<Found> found;
     std::vector<ArchiveEntry> entries;
-    const bool allowGemdos = gemdosDir && isZip(raw);
+    const bool allowGemdos = use != ArchiveUse::Floppies && zip;
     bool hasFloppy = false, hasProgram = false;
     for (std::size_t i = 0; i < reader.members().size(); ++i) {
         const Member& m = reader.members()[i];
         const std::string rel = safeMemberPath(m.name);
         if (rel.empty() || isMacMetadata(rel)) continue;
-        if (!m.directory && romprobe::isFloppyImageName(rel)) {
+        if (!forceGemdos && !m.directory && romprobe::isFloppyImageName(rel)) {
             hasFloppy = true;
             if (m.size <= kMaxFloppyBytes) found.push_back({lowerOf(rel), rel, i});
         }
@@ -253,7 +262,8 @@ bool unpackArchive(const std::string& archive, const std::string& cacheRoot,
             }
         }
     }
-    if (!hasFloppy && allowGemdos && hasProgram) {
+    if (!hasFloppy && allowGemdos && (hasProgram || forceGemdos)) {
+        if (entries.empty()) return fail("no usable files or folders in the ZIP");
         const auto gemdosRoot = cacheGroup(archive, fs::path(cacheRoot) / "gemdos", raw.size()) / key;
         return unpackGemdos(reader, entries, gemdosRoot, *gemdosDir, e) ? true : fail(e);
     }
@@ -282,13 +292,20 @@ bool unpackArchive(const std::string& archive, const std::string& cacheRoot,
 
 bool unpackFloppies(const std::string& archive, const std::string& cacheRoot,
                     std::vector<std::string>& disks, std::string* err) {
-    return unpackArchive(archive, cacheRoot, disks, nullptr, err);
+    return unpackArchive(archive, cacheRoot, ArchiveUse::Floppies, disks, nullptr, err);
 }
 
 bool unpackMedia(const std::string& archive, const std::string& cacheRoot,
                  std::vector<std::string>& disks, std::string& gemdosDir, std::string* err) {
     gemdosDir.clear();
-    return unpackArchive(archive, cacheRoot, disks, &gemdosDir, err);
+    return unpackArchive(archive, cacheRoot, ArchiveUse::DetectMedia, disks, &gemdosDir, err);
+}
+
+bool unpackGemdosZip(const std::string& archive, const std::string& cacheRoot,
+                     std::string& gemdosDir, std::string* err) {
+    gemdosDir.clear();
+    std::vector<std::string> disks;
+    return unpackArchive(archive, cacheRoot, ArchiveUse::GemdosZip, disks, &gemdosDir, err);
 }
 
 std::vector<std::string> unpackedFloppies(const std::string& dir) {

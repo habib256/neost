@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 362 connections · `src/core/Machine.hpp`
+> God node · 364 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -61,8 +61,8 @@
 ### references
 - FalconIde `EXTRACTED`
 - loadContent() `INFERRED`
-- MachineType `EXTRACTED`
 - EscpPrinter `EXTRACTED`
+- MachineType `EXTRACTED`
 - testTosImageLoad() `INFERRED`
 - PortDevices `EXTRACTED`
 - CartridgeKey `EXTRACTED`
@@ -79,7 +79,7 @@
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
 - string `EXTRACTED`
-- *…and 48 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 50 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

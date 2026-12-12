@@ -1,17 +1,18 @@
 # Community 235
 
-> 24 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **ArchiveDisks.cpp** (27 connections) — `src/util/ArchiveDisks.cpp`
-- **unpackArchive()** (23 connections) — `src/util/ArchiveDisks.cpp`
-- **string** (11 connections)
+- **ArchiveDisks.cpp** (30 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackArchive()** (25 connections) — `src/util/ArchiveDisks.cpp`
+- **string** (13 connections)
 - **unpackGemdos()** (10 connections) — `src/util/ArchiveDisks.cpp`
+- **extOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
 - **lowerOf()** (7 connections) — `src/util/ArchiveDisks.cpp`
 - **vector** (7 connections)
 - **ArchiveEntry** (6 connections) — `src/util/ArchiveDisks.cpp`
-- **extOf()** (6 connections) — `src/util/ArchiveDisks.cpp`
+- **ArchiveUse** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **cacheGroup()** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **unpackedFloppies()** (5 connections) — `src/util/ArchiveDisks.cpp`
 - **cachedUnpackDir()** (4 connections) — `src/util/ArchiveDisks.cpp`
@@ -23,21 +24,23 @@
 - **writeIfAbsent()** (4 connections) — `src/util/ArchiveDisks.cpp`
 - **isArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **isFloppyArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **isZipArchiveName()** (3 connections) — `src/util/ArchiveDisks.cpp`
+- **unpackGemdosZip()** (3 connections) — `src/util/ArchiveDisks.cpp`
 - **size_t** (1 connections)
 - **uintmax_t** (1 connections)
 - **Reader** (1 connections)
-- **index** (1 connections) — `src/util/ArchiveDisks.cpp`
-- **rel** (1 connections) — `src/util/ArchiveDisks.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
 - [Community 376](Community_376.md) (7 shared connections)
 - [Community 171](Community_171.md) (6 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 609](Community_609.md) (4 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 428](Community_428.md) (4 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
 - [Community 166](Community_166.md) (2 shared connections)
-- [Community 428](Community_428.md) (1 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 75 (85%)
-- INFERRED: 13 (15%)
+- EXTRACTED: 86 (87%)
+- INFERRED: 13 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,40 +1,42 @@
 # Community 262
 
-> 9 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **MediaScan.cpp** (12 connections) — `src/io/MediaScan.cpp`
-- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **string** (4 connections)
-- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
-- **size_t** (1 connections)
-- **vector** (1 connections)
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (7 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 562](Community_562.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 296](Community_296.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 167](Community_167.md) (8 shared connections)
+- [Community 193](Community_193.md) (2 shared connections)
+- [Community 162](Community_162.md) (2 shared connections)
+- [Community 474](Community_474.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidMenu.cpp`
-- `src/io/MediaScan.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (77%)
-- INFERRED: 7 (23%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

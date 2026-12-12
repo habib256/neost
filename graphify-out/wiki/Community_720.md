@@ -1,26 +1,25 @@
 # Community 720
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Kind** (5 connections) — `src/core/HeatMap.hpp`
-- **Exec** (1 connections) — `src/core/HeatMap.hpp`
-- **Master** (1 connections) — `src/core/HeatMap.hpp`
-- **Read** (1 connections) — `src/core/HeatMap.hpp`
-- **Write** (1 connections) — `src/core/HeatMap.hpp`
+- **Checks** (4 connections) — `tests/ikbd_response_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_response_logic.cpp`
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,68 +1,63 @@
 # Community 125
 
-> 91 nodes
+> 80 nodes
 
 ## Key Concepts
 
-- **MoiraDataflow_cpp.h** (73 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.getFC()** (15 connections) — `extern/moira/Moira/Moira.h`
-- **.willAccessBus()** (14 connections) — `src/core/Cpu68k.cpp`
-- **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.dsack()** (12 connections) — `src/core/Cpu68k.cpp`
-- **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
-- **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.watchAccessRead()** (8 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **.didReachWatchpoint()** (8 connections) — `src/core/Cpu68k.cpp`
-- **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **.didAccessBus()** (7 connections) — `src/core/Cpu68k.cpp`
-- **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **isPrgMode()** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Mode** (6 connections)
-- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
-- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
-- **.translate()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **.getIRD()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::readAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- *... and 66 more nodes in this community*
+- **NeostMoira** (94 connections) — `src/core/Cpu68k.cpp`
+- **.getClock()** (30 connections) — `extern/moira/Moira/Moira.h`
+- **.read16()** (17 connections) — `src/core/Cpu68k.cpp`
+- **busOfClock()** (17 connections) — `src/core/Cpu68k.cpp`
+- **.dspHostCycles()** (16 connections) — `src/core/Cpu68k.cpp`
+- **.sync()** (16 connections) — `src/core/Cpu68k.cpp`
+- **.bus030Cycle()** (14 connections) — `src/core/Cpu68k.cpp`
+- **.faultOrHalt()** (14 connections) — `src/core/Cpu68k.cpp`
+- **.latchDb()** (12 connections) — `src/core/Cpu68k.cpp`
+- **.read8()** (12 connections) — `src/core/Cpu68k.cpp`
+- **.write16()** (12 connections) — `src/core/Cpu68k.cpp`
+- **.syncElapsed()** (11 connections) — `src/core/Cpu68k.cpp`
+- **.write8()** (11 connections) — `src/core/Cpu68k.cpp`
+- **.write32Card040()** (10 connections) — `src/core/Cpu68k.cpp`
+- **.setClock()** (9 connections) — `src/core/Crossbar.hpp`
+- **.bus030Wait()** (9 connections) — `src/core/Cpu68k.cpp`
+- **.cpu32()** (9 connections) — `src/core/Cpu68k.cpp`
+- **.falconDspHost()** (9 connections) — `src/core/Cpu68k.cpp`
+- **.read32Card040()** (9 connections) — `src/core/Cpu68k.cpp`
+- **cpuTicks()** (9 connections) — `src/core/Cpu68k.cpp`
+- **.alignRamBus()** (8 connections) — `src/core/Cpu68k.cpp`
+- **.busDiag()** (8 connections) — `src/core/Cpu68k.cpp`
+- **.card040Cycle()** (8 connections) — `src/core/Cpu68k.cpp`
+- **.dspHostDone()** (8 connections) — `src/core/Cpu68k.cpp`
+- **.readIrqVector()** (8 connections) — `src/core/Cpu68k.cpp`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (54 shared connections)
-- [Community 4](Community_4.md) (16 shared connections)
-- [Community 370](Community_370.md) (13 shared connections)
-- [Community 112](Community_112.md) (11 shared connections)
-- [Community 16](Community_16.md) (9 shared connections)
-- [Community 424](Community_424.md) (7 shared connections)
-- [Community 284](Community_284.md) (6 shared connections)
-- [Community 153](Community_153.md) (5 shared connections)
-- [Community 74](Community_74.md) (5 shared connections)
-- [Community 391](Community_391.md) (5 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
+- [Community 2](Community_2.md) (44 shared connections)
+- [Community 41](Community_41.md) (15 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
+- [Community 370](Community_370.md) (10 shared connections)
+- [Community 112](Community_112.md) (10 shared connections)
+- [Community 292](Community_292.md) (9 shared connections)
+- [Community 284](Community_284.md) (9 shared connections)
+- [Community 16](Community_16.md) (6 shared connections)
+- [Community 371](Community_371.md) (3 shared connections)
+- [Community 594](Community_594.md) (3 shared connections)
+- [Community 71](Community_71.md) (3 shared connections)
+- [Community 66](Community_66.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CPU_SWAP_GATE.md`
-- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- `docs/PERFORMANCE.md`
+- `extern/moira/Moira/Moira.cpp`
 - `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraALU_cpp.h`
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
-- `src/core/EmuFiber.hpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 180 (62%)
-- INFERRED: 110 (38%)
+- EXTRACTED: 291 (78%)
+- INFERRED: 80 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,61 @@
 # Community 223
 
-> 18 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
-- **testScreenSpot()** (6 connections) — `tests/heatmapview_logic.cpp`
-- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
-- **stScreenGeometry()** (4 connections) — `src/core/HeatMapView.cpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **DmaSound.cpp** (50 connections) — `src/core/DmaSound.cpp`
+- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
+- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
+- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
+- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
+- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
+- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
+- **.setMfp()** (5 connections) — `src/core/DmaSound.hpp`
+- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
+- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
+- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
+- **.setHasDmaSound()** (4 connections) — `src/io/Mfp.hpp`
+- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
+- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
+- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::onTaiRise()** (3 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::startNewFrame()** (3 connections) — `src/core/DmaSound.cpp`
+- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
+- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
+- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
+- **.syncAudioFromCpu()** (2 connections) — `src/core/DmaSound.hpp`
+- **DmaSound::decodeMicrowire()** (2 connections) — `src/core/DmaSound.cpp`
+- **DmaSound::fifoSetStereo()** (2 connections) — `src/core/DmaSound.cpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 141](Community_141.md) (5 shared connections)
-- [Community 82](Community_82.md) (4 shared connections)
+- [Community 13](Community_13.md) (26 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 389](Community_389.md) (7 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
+- [Community 398](Community_398.md) (3 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 635](Community_635.md) (2 shared connections)
+- [Community 381](Community_381.md) (2 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 92 (79%)
+- INFERRED: 24 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

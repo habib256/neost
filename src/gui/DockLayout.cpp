@@ -92,7 +92,7 @@ void applyDockLayout(App& A) {
     // affectées quand même : c'est cette affectation qui les fera réapparaître en
     // onglet du bon groupe plus tard, au lieu de flotter par-dessus l'écran.
     ImGui::DockBuilderDockWindow(ICON_FA_COG " Configuration", right);
-    ImGui::DockBuilderDockWindow(ICON_FA_SAVE " Floppies",      right);
+    ImGui::DockBuilderDockWindow(kDiskLibraryWindowTitle, right);
     ImGui::DockBuilderDockWindow("CPU 68000",     rlow);
     ImGui::DockBuilderDockWindow("Memory (hex)", rlow);
     ImGui::DockBuilderDockWindow("Joystick",      rlow);

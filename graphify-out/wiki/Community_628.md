@@ -1,28 +1,25 @@
 # Community 628
 
-> 6 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **DacSample** (5 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::pendingDac()** (4 connections) — `src/core/Crossbar.cpp`
-- **vector** (1 connections)
-- **date** (1 connections) — `src/core/Crossbar.hpp`
-- **left** (1 connections) — `src/core/Crossbar.hpp`
-- **right** (1 connections) — `src/core/Crossbar.hpp`
+- **Checks** (4 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **.equal()** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **count** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
+- **failures** (1 connections) — `tests/ikbd_irq_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (3 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
+- `tests/ikbd_irq_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

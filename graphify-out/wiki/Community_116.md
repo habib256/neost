@@ -1,6 +1,6 @@
 # Community 116
 
-> 57 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.select()** (3 connections) — `src/io/FalconNvram.hpp`
 - **.secondCycles()** (3 connections) — `src/io/Rtc.hpp`
 - **civilFromDays()** (3 connections) — `src/io/FalconNvram.cpp`
-- *... and 32 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
 - [Community 87](Community_87.md) (9 shared connections)
-- [Community 214](Community_214.md) (5 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
+- [Community 402](Community_402.md) (7 shared connections)
+- [Community 127](Community_127.md) (6 shared connections)
 - [Community 14](Community_14.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 255](Community_255.md) (2 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
+- [Community 42](Community_42.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 668](Community_668.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 108 (79%)
+- EXTRACTED: 107 (79%)
 - INFERRED: 28 (21%)
 - AMBIGUOUS: 0 (0%)
 

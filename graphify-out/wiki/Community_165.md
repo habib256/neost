@@ -1,55 +1,63 @@
 # Community 165
 
-> 22 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
-- **string** (22 connections)
-- **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
-- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
-- **.find()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
-- **.findFingerprint()** (7 connections) — `src/io/CompDisks.hpp`
-- **.load()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
-- **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
-- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
-- **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
-- **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
-- **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
-- **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **diskLetters()** (4 connections) — `src/io/CompDisks.cpp`
-- **normalizedSuperGauStem()** (4 connections) — `src/io/CompDisks.cpp`
-- **readText()** (4 connections) — `src/io/CompDisks.cpp`
-- **LocalIndex** (1 connections)
+- **MachinePreset** (28 connections) — `src/core/MachinePresets.hpp`
+- **TosInfo** (17 connections) — `src/core/TosChoice.hpp`
+- **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
+- **tosRunsMachine()** (9 connections) — `src/core/TosChoice.cpp`
+- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
+- **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
+- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
+- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
+- **matchMachinePreset()** (7 connections) — `src/core/MachinePresets.cpp`
+- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
+- **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
+- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
+- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
+- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
+- **system_error** (5 connections)
+- **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
+- **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
+- **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
+- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
+- **size_t** (3 connections)
+- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
+- **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
+- **string** (1 connections)
+- **vector** (1 connections)
+- **size_t** (1 connections)
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [Community 300](Community_300.md) (15 shared connections)
-- [Community 281](Community_281.md) (11 shared connections)
-- [Community 54](Community_54.md) (5 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 402](Community_402.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 69](Community_69.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 594](Community_594.md) (18 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 68](Community_68.md) (3 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CompDisks.cpp`
-- `src/io/CompDisks.hpp`
-- `tests/selftest_logic.cpp`
+- `CHANGELOG.md`
+- `src/core/MachinePresets.cpp`
+- `src/core/MachinePresets.hpp`
+- `src/core/TosChoice.cpp`
+- `src/core/TosChoice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (81%)
-- INFERRED: 21 (19%)
+- EXTRACTED: 99 (87%)
+- INFERRED: 15 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

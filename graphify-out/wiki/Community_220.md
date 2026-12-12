@@ -1,6 +1,6 @@
 # Community 220
 
-> 78 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
 - **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
 - **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
+- **App::midiInApply()** (7 connections) — `src/gui/App.cpp`
 - **vector** (7 connections)
 - **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
 - **DWORD** (6 connections) — `extern/lzma/7zTypes.h`
@@ -22,29 +23,28 @@
 - **MidiInHost::openEndpoints()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
 - **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
+- **shortMessageLength()** (4 connections) — `src/audio/MidiMessageParser.hpp`
+- **hostAttrWrite()** (4 connections) — `src/io/GemdosHd.cpp`
 - **size_t** (4 connections)
 - **Device** (4 connections)
 - **Le MIDI Windows rejoint macOS et Linux — backend winmm (2026-08-31)** (4 connections) — `CHANGELOG.md`
 - **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **.sources()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
-- **MidiInHost::close()** (3 connections) — `src/audio/MidiInHost.cpp`
-- *... and 53 more nodes in this community*
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
+- [Community 573](Community_573.md) (11 shared connections)
 - [Community 52](Community_52.md) (8 shared connections)
-- [Community 573](Community_573.md) (7 shared connections)
-- [Community 196](Community_196.md) (7 shared connections)
-- [Community 54](Community_54.md) (5 shared connections)
-- [Community 44](Community_44.md) (5 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
+- [Community 402](Community_402.md) (6 shared connections)
+- [Community 174](Community_174.md) (4 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
+- [Community 686](Community_686.md) (4 shared connections)
+- [Community 93](Community_93.md) (3 shared connections)
+- [Community 487](Community_487.md) (3 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
-- [Community 93](Community_93.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,12 +52,14 @@
 - `extern/lzma/7zTypes.h`
 - `src/audio/MidiInHost.cpp`
 - `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
 - `src/gui/App.cpp`
+- `src/io/GemdosHd.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 146 (83%)
-- INFERRED: 29 (17%)
+- EXTRACTED: 155 (82%)
+- INFERRED: 33 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

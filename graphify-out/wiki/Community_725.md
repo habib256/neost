@@ -1,28 +1,26 @@
 # Community 725
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Pending** (6 connections) — `src/io/UltraSatan.hpp`
-- **Clock** (1 connections) — `src/io/UltraSatan.hpp`
-- **Name** (1 connections) — `src/io/UltraSatan.hpp`
-- **None** (1 connections) — `src/io/UltraSatan.hpp`
-- **Settings** (1 connections) — `src/io/UltraSatan.hpp`
+- **Result** (4 connections) — `src/io/UsbDevice.hpp`
+- **Ack** (1 connections) — `src/io/UsbDevice.hpp`
+- **Nak** (1 connections) — `src/io/UsbDevice.hpp`
+- **Stall** (1 connections) — `src/io/UsbDevice.hpp`
 
 ## Relationships
 
-- [Community 29](Community_29.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 22](Community_22.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UltraSatan.hpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -7,6 +7,7 @@ de l'entrée :
 | Ce que vous mettez ici | Ce que NeoST en fait |
 |------------------------|----------------------|
 | un **dossier** (`hd/JEUX/`) | un lecteur **GEMDOS** monté en **C:** — les appels GEMDOS du TOS sont redirigés vers l'hôte, façon Hatari. Rien à formater : on y dépose des fichiers depuis l'hôte. |
+| une **archive ZIP** (`hd/JEUX.ZIP`) | un lecteur **GEMDOS**. Le bouton **Mount** extrait l'archive dans le cache et monte le dossier obtenu. NeoST y conserve les écritures de l'Atari et retrouve le montage au prochain démarrage. |
 | un **fichier** image (`hd/disque20mo.img`) | une image de disque dur **ACSI** sur la cible 0 — le TOS lit sa table de partitions et monte C:, D:… C'est un vrai disque bloc, à partitionner/formater depuis le TOS (ou à récupérer déjà formaté). |
 
 Extensions reconnues pour les images ACSI : `.img`, `.hd`, `.acsi`, `.vhd`, `.raw`.

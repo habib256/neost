@@ -1,68 +1,68 @@
 # Community 41
 
-> 92 nodes
+> 81 nodes
 
 ## Key Concepts
 
-- **argparse** (180 connections)
-- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
-- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
-- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
-- **compare()** (13 connections) — `tools/compare_sound.py`
-- **main()** (12 connections) — `tools/check_compare_titles.py`
-- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
-- **build_parser()** (11 connections) — `tools/title_cmd.py`
-- **one()** (11 connections) — `tools/compare_titles.py`
-- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
-- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **main()** (9 connections) — `tools/compare_titles.py`
-- **finish_args()** (8 connections) — `tools/title_cmd.py`
-- **best_match()** (8 connections) — `tools/compare_titles.py`
-- **neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **read_neost_frames()** (8 connections) — `tools/compare_titles.py`
-- **neost_cmd()** (8 connections) — `tools/title_cmd.py`
-- **main()** (8 connections) — `tools/trace_tos206_boot.py`
-- **Path** (8 connections)
-- **run_fullscreen_tabs.py** (8 connections) — `tools/run_fullscreen_tabs.py`
-- **parse_mem()** (7 connections) — `tools/title_cmd.py`
-- **swap_copy()** (6 connections) — `tools/title_cmd.py`
-- **envelope()** (6 connections) — `tools/compare_sound.py`
-- **pixel_difference()** (6 connections) — `tools/compare_titles.py`
-- *... and 67 more nodes in this community*
+- **MoiraDataflow_cpp.h** (73 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.getFC()** (15 connections) — `extern/moira/Moira/Moira.h`
+- **.addrMask()** (14 connections) — `extern/moira/Moira/Moira.h`
+- **.willAccessBus()** (14 connections) — `src/core/Cpu68k.cpp`
+- **Moira::readInstr()** (12 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.dsack()** (12 connections) — `src/core/Cpu68k.cpp`
+- **Moira::readBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Moira::writeBus()** (11 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.instrStreamRead()** (10 connections) — `extern/moira/Moira/Moira.h`
+- **portSize()** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.watchAccessRead()** (8 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::makeFrame()** (8 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.didReachWatchpoint()** (8 connections) — `src/core/Cpu68k.cpp`
+- **.setFC()** (7 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::completeBusError()** (7 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **.didAccessBus()** (7 connections) — `src/core/Cpu68k.cpp`
+- **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- **Mode** (6 connections)
+- **i8** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
+- **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
+- **.execute()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.executeUntil()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **.translate()** (5 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 142](Community_142.md) (62 shared connections)
-- [Community 81](Community_81.md) (42 shared connections)
-- [Community 3](Community_3.md) (19 shared connections)
-- [Community 95](Community_95.md) (18 shared connections)
-- [Community 18](Community_18.md) (18 shared connections)
-- [Community 38](Community_38.md) (15 shared connections)
-- [Community 565](Community_565.md) (12 shared connections)
-- [Community 412](Community_412.md) (7 shared connections)
-- [Community 131](Community_131.md) (6 shared connections)
-- [Community 61](Community_61.md) (6 shared connections)
-- [Community 23](Community_23.md) (6 shared connections)
-- [Community 204](Community_204.md) (6 shared connections)
+- [Community 2](Community_2.md) (48 shared connections)
+- [Community 125](Community_125.md) (15 shared connections)
+- [Community 112](Community_112.md) (12 shared connections)
+- [Community 370](Community_370.md) (10 shared connections)
+- [Community 16](Community_16.md) (8 shared connections)
+- [Community 424](Community_424.md) (8 shared connections)
+- [Community 74](Community_74.md) (8 shared connections)
+- [Community 284](Community_284.md) (7 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
+- [Community 134](Community_134.md) (4 shared connections)
+- [Community 153](Community_153.md) (4 shared connections)
+- [Community 289](Community_289.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
-- `tools/check_compare_titles.py`
-- `tools/check_warum_dsp_trace.py`
-- `tools/compare_sound.py`
-- `tools/compare_titles.py`
-- `tools/make_selftest_cart.py`
-- `tools/probe_video_load.py`
-- `tools/run_fullscreen_tabs.py`
-- `tools/title_cmd.py`
-- `tools/trace_tos206_boot.py`
+- `CHANGELOG.md`
+- `docs/CPU_SWAP_GATE.md`
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraALU_cpp.h`
+- `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraTypes.h`
+- `extern/moira/NEOST_VENDOR.md`
+- `src/core/Cpu68k.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 430 (97%)
-- INFERRED: 12 (3%)
+- EXTRACTED: 172 (61%)
+- INFERRED: 111 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

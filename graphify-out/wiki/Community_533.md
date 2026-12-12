@@ -4,42 +4,42 @@
 
 ## Key Concepts
 
-- **Passes d'audit et chasses aux bugs** (10 connections) — `docs/IMPLEMENTED.md`
-- **DmaEvent** (9 connections) — `src/core/DmaSound.hpp`
-- **.objVec()** (8 connections) — `src/core/StateArchive.hpp`
-- **capW** (1 connections) — `src/core/DmaSound.hpp`
-- **cycle** (1 connections) — `src/core/DmaSound.hpp`
-- **end** (1 connections) — `src/core/DmaSound.hpp`
-- **kind** (1 connections) — `src/core/DmaSound.hpp`
-- **mode** (1 connections) — `src/core/DmaSound.hpp`
-- **repeat** (1 connections) — `src/core/DmaSound.hpp`
-- **start** (1 connections) — `src/core/DmaSound.hpp`
+- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
+- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
+- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
+- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
+- **string** (4 connections)
+- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
+- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
+- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
+- **size_t** (1 connections)
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 247](Community_247.md) (2 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 255](Community_255.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 722](Community_722.md) (1 shared connections)
-- [Community 471](Community_471.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 92](Community_92.md) (2 shared connections)
+- [Community 611](Community_611.md) (1 shared connections)
+- [Community 446](Community_446.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 237](Community_237.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/IMPLEMENTED.md`
-- `src/core/DmaSound.hpp`
-- `src/core/StateArchive.hpp`
+- `CHANGELOG.md`
+- `TODO.md`
+- `src/android/AndroidMenu.cpp`
+- `src/io/MediaScan.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (44%)
-- INFERRED: 14 (56%)
+- EXTRACTED: 19 (66%)
+- INFERRED: 10 (34%)
 - AMBIGUOUS: 0 (0%)
 
 ---

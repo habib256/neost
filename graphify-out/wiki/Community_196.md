@@ -1,19 +1,23 @@
 # Community 196
 
-> 109 nodes
+> 121 nodes
 
 ## Key Concepts
 
-- **main()** (99 connections) — `src/headless/main_headless.cpp`
 - **PortDevices** (61 connections) — `src/io/PortDevices.hpp`
 - **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
 - **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
 - **Model** (17 connections) — `src/io/CartridgeKey.hpp`
 - **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
 - **.at()** (16 connections) — `src/io/PortDevices.hpp`
+- **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
+- **Device** (15 connections) — `src/io/PortDevices.hpp`
 - **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
 - **.fits()** (13 connections) — `src/io/PortDevices.hpp`
 - **.portsApply()** (12 connections) — `src/core/Machine.hpp`
+- **.plugPort()** (11 connections) — `src/core/Machine.hpp`
+- **consumeDongleRequests()** (11 connections) — `src/gui/AppLoop.cpp`
+- **Port** (9 connections) — `src/io/PortDevices.hpp`
 - **.id()** (9 connections) — `src/io/PortDevices.hpp`
 - **.label()** (9 connections) — `src/io/PortDevices.hpp`
 - **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
@@ -24,50 +28,45 @@
 - **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
 - **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
 - **Device** (8 connections)
-- **.tryPop()** (7 connections) — `src/audio/MidiInHost.hpp`
-- **.onVbl()** (7 connections) — `src/io/PortDevices.hpp`
-- **.plug()** (7 connections) — `src/io/PortDevices.hpp`
-- **.portFromId()** (7 connections) — `src/io/PortDevices.hpp`
-- **.portId()** (7 connections) — `src/io/PortDevices.hpp`
-- *... and 84 more nodes in this community*
+- **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
+- *... and 96 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (27 shared connections)
-- [Community 573](Community_573.md) (21 shared connections)
-- [Community 10](Community_10.md) (18 shared connections)
-- [Community 49](Community_49.md) (15 shared connections)
-- [Community 47](Community_47.md) (14 shared connections)
-- [Community 594](Community_594.md) (10 shared connections)
-- [Community 6](Community_6.md) (8 shared connections)
-- [Community 56](Community_56.md) (8 shared connections)
-- [Community 68](Community_68.md) (7 shared connections)
-- [Community 220](Community_220.md) (7 shared connections)
+- [Community 69](Community_69.md) (13 shared connections)
+- [Community 594](Community_594.md) (13 shared connections)
+- [Community 10](Community_10.md) (12 shared connections)
+- [Community 573](Community_573.md) (11 shared connections)
+- [Community 6](Community_6.md) (10 shared connections)
+- [Community 54](Community_54.md) (9 shared connections)
+- [Community 49](Community_49.md) (9 shared connections)
+- [Community 68](Community_68.md) (6 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
 - [Community 402](Community_402.md) (6 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/audio/MidiInHost.hpp`
+- `docs/EXTENSIONS.md`
 - `src/core/Machine.hpp`
-- `src/core/MachineType.hpp`
+- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
-- `src/headless/main_headless.cpp`
+- `src/gui/AppLoop.cpp`
 - `src/io/CartridgeKey.hpp`
 - `src/io/DongleTable.cpp`
 - `src/io/DongleTable.hpp`
 - `src/io/Mfp.hpp`
 - `src/io/PortDevices.cpp`
 - `src/io/PortDevices.hpp`
-- `src/net/HayesModem.cpp`
 - `src/web/main_web.cpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 295 (67%)
-- INFERRED: 148 (33%)
+- EXTRACTED: 282 (76%)
+- INFERRED: 87 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

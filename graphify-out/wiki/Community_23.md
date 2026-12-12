@@ -1,67 +1,61 @@
 # Community 23
 
-> 73 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **socket** (19 connections)
-- **run_tt_serial.py** (17 connections) — `tools/run_tt_serial.py`
-- **run_tt_lan.py** (15 connections) — `tools/run_tt_lan.py`
-- **run_tt_probes.py** (15 connections) — `tools/run_tt_probes.py`
+- **check_net_helpers.py** (19 connections) — `tools/check_net_helpers.py`
 - **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
-- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
 - **threading** (12 connections)
-- **modem_check()** (10 connections) — `tools/run_tt_serial.py`
-- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
-- **main()** (9 connections) — `tools/run_nat_sting.py`
-- **make_tt_ram_probe.py** (9 connections) — `tools/make_tt_ram_probe.py`
+- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
 - **net_localdns.py** (9 connections) — `tools/net_localdns.py`
+- **zlib** (9 connections)
 - **handle()** (8 connections) — `tools/net_gateway80.py`
-- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
-- **main()** (8 connections) — `tools/run_tt_lan.py`
-- **check()** (8 connections) — `tools/run_tt_probes.py`
-- **write_boot_rom()** (8 connections) — `tools/run_tt_probes.py`
-- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
-- **main()** (7 connections) — `tools/run_tt_serial.py`
-- **build_prg()** (6 connections) — `tools/make_sting_test.py`
-- **decode()** (6 connections) — `tools/make_tt_ram_probe.py`
+- **names_of()** (7 connections) — `tools/appimage_ls.py`
+- **quiet()** (7 connections) — `tools/check_net_helpers.py`
+- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
+- **metadata()** (6 connections) — `tools/appimage_ls.py`
+- **squashfs()** (6 connections) — `tools/check_net_helpers.py`
+- **AppImageCases** (5 connections) — `tools/check_net_helpers.py`
 - **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
-- **build_code()** (5 connections) — `tools/make_sting_test.py`
-- **main()** (5 connections) — `tools/make_sting_test.py`
+- **.names()** (5 connections) — `tools/check_net_helpers.py`
+- **query()** (5 connections) — `tools/check_net_helpers.py`
 - **local_peer()** (5 connections) — `tools/net_gateway80.py`
-- *... and 48 more nodes in this community*
+- **read_head()** (5 connections) — `tools/net_gateway80.py`
+- **serve()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_address()** (5 connections) — `tools/net_gateway80.py`
+- **upstream_host()** (5 connections) — `tools/net_gateway80.py`
+- **local_peer()** (5 connections) — `tools/net_localdns.py`
+- **ipaddress** (5 connections)
+- **superblock()** (4 connections) — `tools/appimage_ls.py`
+- **.test_inflated_block_is_bounded()** (4 connections) — `tools/check_net_helpers.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 81](Community_81.md) (18 shared connections)
-- [Community 204](Community_204.md) (17 shared connections)
-- [Community 142](Community_142.md) (16 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 41](Community_41.md) (6 shared connections)
-- [Community 70](Community_70.md) (5 shared connections)
-- [Community 24](Community_24.md) (4 shared connections)
+- [Community 36](Community_36.md) (11 shared connections)
+- [Community 204](Community_204.md) (8 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
 - [Community 565](Community_565.md) (4 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
-- [Community 95](Community_95.md) (3 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 18](Community_18.md) (1 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 24](Community_24.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 454](Community_454.md) (1 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
+- `tools/appimage_ls.py`
 - `tools/check_net_helpers.py`
-- `tools/make_sting_test.py`
-- `tools/make_tt_ram_probe.py`
 - `tools/net_gateway80.py`
 - `tools/net_localdns.py`
-- `tools/run_nat_sting.py`
-- `tools/run_tt_lan.py`
-- `tools/run_tt_probes.py`
-- `tools/run_tt_serial.py`
 
 ## Audit Trail
 
-- EXTRACTED: 209 (96%)
-- INFERRED: 8 (4%)
+- EXTRACTED: 136 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

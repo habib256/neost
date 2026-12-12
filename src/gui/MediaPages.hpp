@@ -18,6 +18,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <string_view>
 
 struct ConfigUi;
 class Machine;
@@ -51,15 +52,7 @@ std::string floppyProfileRom(const FloppyCompatibility& profile, const std::stri
 bool drawFloppyCompatibility(const FloppyCompatibility& profile, const std::string& romsDir,
                              bool allowRestart);
 
-void drawFloppyPage(const std::string& disksDir,
-                    const std::string& mountedA, const std::string& mountedB,
-                    std::string& reqMountA, std::string& reqMountB,
-                    bool& reqEjectA, bool& reqEjectB,
-                    const neost::CompDiskCatalog* catalog = nullptr,
-                    // Dossier où les archives sont extraites (archiveCacheRoot) ; vide :
-                    // les archives ne sont pas listées.
-                    const std::string& archiveCache = std::string(),
-                    ConfigUi* ui = nullptr);
+void drawDiskLibraryPage(ConfigUi& ui, const std::string& archiveCache, std::string_view status);
 
 void drawCartPage(const std::string& cartsDir, const std::string& mounted,
                   std::string& reqMount, bool& reqEject);

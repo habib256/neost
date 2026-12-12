@@ -39,17 +39,14 @@ using namespace neost::appconfig;   // profileFileName / listProfiles, comme dan
 
 // Fenêtre autonome : les disquettes sont des supports manipulés en jouant, pas un
 // réglage matériel. Les requêtes restent consommées par la boucle principale.
-void drawFloppyWindow(App& A, ConfigUi& ui) {
-    ImGui::SetNextWindowSize(ImVec2(560, 520), ImGuiCond_FirstUseEver);
-    if (!ImGui::Begin(ICON_FA_SAVE " Floppies", &A.showFloppy,
-                      ImGuiWindowFlags_HorizontalScrollbar)) {
+void drawDiskLibraryWindow(App& A, ConfigUi& ui) {
+    ImGui::SetNextWindowSize(ImVec2(680, 520), ImGuiCond_FirstUseEver);
+    if (!ImGui::Begin(kDiskLibraryWindowTitle, &A.showFloppy)) {
         ImGui::End();
         return;
     }
-    drawFloppyPage(ui.disksDir,
-                   ui.machine->fdc.mountedPath(0), ui.machine->fdc.mountedPath(1),
-                   ui.reqMountA, ui.reqMountB, ui.reqEjectA, ui.reqEjectB, ui.compDisks,
-                   archiveCacheRoot(A.exeDir), &ui);
+    const std::string_view status = A.stateMsgFrames > 0 ? std::string_view(A.stateMsg) : std::string_view();
+    drawDiskLibraryPage(ui, archiveCacheRoot(A.exeDir), status);
     ImGui::End();
 }
 
