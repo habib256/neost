@@ -9,6 +9,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
+#include "core/ShifterPixels.hpp"
 #include <algorithm>
 #include <cstdint>
 #include <array>
@@ -455,6 +456,13 @@ public:
         ar.check(vc_.spliceCount <= VideoCounter::kMaxSplices, "Shifter::vc_.spliceCount hors bornes");
         for (VideoCounter::Splice& s : vc_.splices) { ar(s.byte); ar(s.delta); }
     }
+    void serializePixelModel(StateArchive& ar) {      // format v95
+        pixelModel_.serialize(ar);
+        ar(frameStartScroll_); ar.check(frameStartScroll_ < 16, "Shifter::frameStartScroll_");
+        ar.objVec(scrollDates_, 5, [](StateArchive& a, ScrollWrite& w) {
+            a(w.frameCycle); a(w.count); a.check(w.count < 16, "Shifter::scrollDates_[].count >= 16");
+        });
+    }
     bool videlFrameShown();          // l'image affichée est celle que la reprise re-dériverait
     // La trame COURANTE retire-t-elle une bordure (overscan démo : haut/bas via
     // glue_.vOverscan, gauche/droite via glue_.bordersTrick) ? Signal MATÉRIEL de la Glue,
@@ -859,6 +867,20 @@ private:
     // Compteur vidéo écrit dans la trame : les lignes suivantes se capturent ; coupé en pleine ligne : la
     // trame repasse par renderGlueFrame, seul rendu qui lit ces captures (format v94).
     bool counterWritten_ = false, counterSplit_ = false;
+    // Trames truquées du STE (ShifterMixed.cpp). Le modèle garde son état d'une trame à l'autre tant qu'elles se
+    // suivent ; une trame ordinaire le remet au repos.
+    bool pixelModelFrame() const;
+    void stepPixelModel(int sl, int ds, const uint8_t* words, int count, int visFirst, int width,
+                        std::vector<uint8_t>& out);
+    struct PixelFeed { int64_t on = 0, off = 0; int count = 0; std::array<uint8_t, 256> bytes{}; };
+    neost::ShifterPixels     pixelModel_;
+    neost::ShifterPixels::In pixelIn_;
+    PixelFeed                pixelFeed_, pixelNext_;
+    std::size_t              pixelRes_ = 0, pixelScroll_ = 0;
+    // Toutes les écritures du décalage fin, hors affichage comprises : le Shifter ne vide ses derniers mots que si
+    // le décalage est non nul quand le DE retombe. scrollWrites_ ne garde que celles faites en plein DE.
+    std::vector<ScrollWrite> scrollDates_;
+    uint8_t                  frameStartScroll_ = 0;
     std::array<uint16_t, 16> frameStartPalette_{};  // palette au début de trame (base du replay)
     uint16_t leftBorderPal0_ = 0;                   // registre 0 de la ligne PRÉCÉDENTE (couleur du
                                                     // bord GAUCHE : sorti cyc ~0-56 AVANT l'écriture

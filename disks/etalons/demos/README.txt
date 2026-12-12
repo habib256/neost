@@ -35,7 +35,9 @@ et Mad Max, ajoutée le 2026-12-12) : scene.org, demos/groups/equinox/virtual.zi
 Ajoutées le 2026-12-12, images .msa inchangées, démos diffusées librement par leurs auteurs :
 Big Wobble (The Rodents) : pouet.net prod 'Big Wobble', no-fragments.atari.org MSA/R/RODENTS/BIGWOBBL.MSA.
 Delirious Demos IV (MCS ; Tekila : code Magnum, graphismes Zorglub, musique Mad Max) : pouet.net 21348,
-no-fragments.atari.org MSA/M/MCS/DELIR4_A.MSA. Kryos (ICE) : pouet.net 31443, files.dhs.nu files_demo/kryos.zip. E605 (Light, décembre 1992) : pouet.net 14448.
+no-fragments.atari.org MSA/M/MCS/DELIR4_A.MSA. Kryos (ICE) : pouet.net 31443, files.dhs.nu files_demo/kryos.zip.
+VibeCoding (Defence Force, Sommarhack 2025 ; code AIScene et Dbug, logo Evl, musique XiA et Mad Max) : pouet.net 104418,
+defence-force.org/download/atari/VibeCoding.prg 461138 octets, inchangé dans un conteneur FAT12 (AUTO/VIBE.PRG). E605 (Light, décembre 1992) : pouet.net 14448.
 
 La référence de non-régression ne valide pas le rendu matériel.
 Ika présente actuellement des rayures à la place du busdisplay attendu.

@@ -223,6 +223,8 @@ void Shifter::reset() {
     colorWrites_.clear();
     scrollWrites_.clear();
     counterWritten_ = counterSplit_ = false;
+    if (!scrollDates_.empty()) frameStartScroll_ = scrollDates_.back().count;
+    scrollDates_.clear();
     paletteAccesses_ = 0;
     spec512Active_   = false;
     glue_.bordersTrick    = false;
@@ -392,6 +394,8 @@ void Shifter::beginFrame() {
     colorWrites_.clear();
     scrollWrites_.clear();
     counterWritten_ = counterSplit_ = false;
+    if (!scrollDates_.empty()) frameStartScroll_ = scrollDates_.back().count;
+    scrollDates_.clear();
     paletteAccesses_ = 0;
     spec512Active_   = false;
     frameStartPalette_ = palette;
@@ -1430,6 +1434,18 @@ void Shifter::renderGlueFrame() {
     // Résolution au début de la ligne, relue au fil des écritures datées (lignes croissantes).
     std::size_t resWrite = 0;
     int lineStartRes = frameStartRes_ == 3 ? 0 : frameStartRes_;
+    // Trame truquée du STE : les pixels viennent du modèle du Shifter (ShifterMixed.cpp).
+    std::vector<uint8_t> modelIdx;
+    const bool pixelModel = machineIsSte(bus_.machine) && ppc == 1 && g.cyclesPerLine == 512 && pixelModelFrame();
+    if (pixelModel) {
+        pixelRes_ = pixelScroll_ = 0;
+        pixelIn_.mode = uint8_t(frameStartRes_ & 3);
+        pixelIn_.ink  = (palette[0] & 1) != 0;
+        pixelIn_.scroll = frameStartScroll_;
+        pixelFeed_.count = pixelNext_.count = 0;
+    } else {
+        pixelModel_ = neost::ShifterPixels::settled();
+    }
     for (int row = 0; row < curH_; ++row) {
         const int sl = baseStart + (row - activeY_);       // scanline de cette ligne buffer
         // Fenêtre verticale = [nStartHBL, nEndHBL + BlankLines) comme Hatari
@@ -1794,6 +1810,7 @@ void Shifter::renderGlueFrame() {
         // [F] Modèle des bords visibles : ces mesures ne datent pas les broches
         // internes. Garder la phase des données et la fenêtre DE indépendantes.
         int blackLeft = 0, blackRight = W;
+        int measuredTail = W;                              // [A] fin du dessin relevée ; l'emporte sur le modèle d'un pixel
         if (blankTailFrom != W) blankTailFrom += pan;
         const bool measuredPal = frameMode_ == Mode::Low && g.cyclesPerLine == 512
                               && !lineMed && !lineScroll && !lineBorder && !stopShifted;
@@ -1816,7 +1833,33 @@ void Shifter::renderGlueFrame() {
                 blackLeft = std::clamp(g.lineStartCycle - backgroundLeft - visFirst, 0, W);
                 blackRight = std::clamp(g.lineEndCycle + backgroundRight[state] - visFirst, 0, W);
             }
-            if (stabilized) blankTailFrom = g.lineEndCycle + graphicsRight[state] - visFirst;
+            if (stabilized) measuredTail = blankTailFrom = g.lineEndCycle + graphicsRight[state] - visFirst;
+        }
+        bool fromModel = false;
+        if (pixelModel && sl >= 0) {
+            // Début réel du DE : un mot plus tôt avec préchargement et retrait gauche long, quatre sinon.
+            const bool preload = (lineScroll && linePref) || lineBorder;
+            const int  start = (bm & (glue::LEFT_OFF | glue::LEFT_OFF_MED)) ? (preload ? 0 : 4)
+                             : (bm & (glue::LEFT_OFF_2_STE | glue::LEFT_OFF_2_STE_MED)) ? (preload ? 0 : 16)
+                             : (bm & glue::LEFT_PLUS_2) ? (preload ? 36 : 52)
+                             : g.lineStartCycle - (preload ? 16 : 0);
+            const int  extra = lineBorder ? steBorderBytes(bm)
+                             : (lineScroll && linePref ? prefetchBytes(bm, frameMode_) : 0);
+            const bool fed = lineHasDE && !vblank && !lineBlank;
+            int count = fed ? std::min((glueLineBytes(sl) + extra) / 2, 120) : 0;
+            std::array<uint8_t, 240> fetched;                          // ligne finie avant la première écriture : pas de capture
+            const uint8_t* bytes = fetched.data();
+            if (snapHere) {
+                bytes = lineSnap_.data() + static_cast<std::size_t>(sl) * kLineSnapBytes + kSnapLead;
+                count = std::min(count, int(lineSnapLen_[sl]) / 2);
+            } else {
+                for (int i = 0; i < count; ++i) {
+                    const uint16_t w = bus_.ramCycleRead16((addr + static_cast<uint32_t>(i) * 2) & kVideoAddrMask);
+                    fetched[i * 2] = uint8_t(w >> 8); fetched[i * 2 + 1] = uint8_t(w);
+                }
+            }
+            stepPixelModel(sl, start, bytes, count, visFirst, W, modelIdx);
+            fromModel = fed;
         }
         uint32_t* dst = frame_.data() + static_cast<std::size_t>(row) * W;
         for (int x = 0; x < W; ++x) {
@@ -1831,7 +1874,10 @@ void Shifter::renderGlueFrame() {
                     paletteArgb[ci] = stColorToArgb(colorWrites_[cur].colour);
                 ++cur;
             }
-            if (lineHasDE && lineStopped && cyc >= ds && cyc < de) {
+            if (fromModel && x < measuredTail) {
+                const uint32_t a = paletteArgb[modelIdx[x * 2]], b = paletteArgb[modelIdx[x * 2 + 1]];
+                dst[x] = 0xFF000000u | (((a & b) + (((a ^ b) & 0x00FEFEFE) >> 1)) & 0x00FFFFFF);
+            } else if (lineHasDE && lineStopped && cyc >= ds && cyc < de) {
                 dst[x] = 0xFF000000u;                      // Shifter arrêté : pas de pixel
             } else if (lineHasDE && !lineBlank && cyc >= wds && cyc < wde) {
                 // Décalage pixel de la ligne (Hatari DisplayPixelShift : <0 = vers la
@@ -2312,6 +2358,10 @@ void Shifter::write8(uint32_t addr, uint8_t v) {
                 // Moitié haute d'un mot : le Shifter ne lit que D0-D3, la moitié basse suit.
                 if (!lds && bus_.ioAccessWidth() != 1) return;
                 if (lds) noscroll_ = (sc == 0);
+                if (liveFrameClock_) {
+                    const int64_t now = liveFrameClock_();
+                    if (now >= 0 && now <= INT32_MAX) scrollDates_.push_back({ static_cast<int32_t>(now), sc });
+                }
                 // Codage d'Hatari gardé là où les modèles s'accordent : prefetch = 1 après
                 // $FF8265, même à 0 ; latch 336 = prefetch 0 + drapeau.
                 const bool prefetch = lds || (!noscroll_ && sc != 0);

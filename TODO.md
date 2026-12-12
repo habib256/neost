@@ -185,19 +185,26 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   colonne 416 ([dossier](docs/CLOSURE_CHANTIER.md)). Restent la géométrie du STF en WS2, reprise du stab moyen, et le défaut
   rapporté sur un vrai 1040 STe (Buckethead, pouet 2017-02-18 : lignes noires de ~32 px, écran non nommé). Tranché
   par : une capture de Closure sur un STF en WS2.
-- **STE, plein écran avec scroll fin : colonne absolue et autres dates** · P3 ⏸ matériel · [F] — réglé quand la basse
-  résolution revient au cycle 8, 12 ou 16 (`tools/run_stcpu_shifter.py`, 20 cas identiques au modèle ; étalons E605,
-  Big Wobble et Tekila, cette dernière attestée sur un vrai STE). À 20 cycles le modèle donne un autre alignement, non
-  porté : aucun logiciel connu. Tranché par : une capture de ces lignes sur un STE. La suite naturelle est la logique
-  de recharge du Shifter (item ci-dessous), qui calculerait tous les cas.
+- **STE, plein écran avec scroll fin : colonne absolue** · P3 ⏸ matériel · [F] — les mots, les colonnes entre elles et le
+  bord gauche masqué (une à deux dizaines de colonnes) suivent le modèle du Shifter. Sur un vrai STE, la même logique
+  donne le bon bord pour le retrait court (VibeCoding) ; pour la ligne de 230 octets elle n'est pas vérifiée. Tranché
+  par : une capture de Tekila ou d'E605 où l'on voit la bordure gauche.
 - **STE : juger NeoST sur les vidéos de vrais Atari de la VideoDB de DHS** · P2 ⭘ · [A] rapporté — 252 captures
   ([`data/dhs_videodb_atari.tsv`](data/dhs_videodb_atari.tsv) : 148 ST, STE et Mega STE, 104 Falcon). Concordent le 2026-12-12 : *Death of the
   Left Border* et *{Closure}* (STE, au cinquième de pixel), *Pacemaker* (STE) et *Bad Taste* (Mega STE), scène par scène
   jusqu'à la fin. À faire : *Atari STe 20 year megademo* (fiche n° 258, fichier absent du serveur ce jour-là). La vidéo composite ne donne pas le
   pixel absolu, seulement l'ordre des plans et les écarts entre lignes.
-- **STE : basse et moyenne résolution sur une même ligne** · P2 ⭘ · [D-RTL] — VibeCoding (Defence Force, source publique
-  Dhebug/Sommarhack-2025) : la moitié droite est un texte en moyenne résolution, encore illisible depuis que le
-  compteur écrit en pleine ligne est juste (2026-12-12). Aussi *Snork* (écran DNT) et *Double Rez Trouble*.
+- **STE : régimes stables du Shifter** · P3 ⏸ matériel · [F] · 2026-12-12 — le modèle du Shifter
+  (`src/core/ShifterMixed.cpp`) rend les trames truquées du STE ; 32 formes de lignes identiques au modèle matériel
+  (`tools/run_stcpu_lines.py`), VibeCoding et {Closure} jugées sur vrai STE. Reste une forme, la moyenne résolution posée
+  dès le début d'une ligne ordinaire : le Shifter y a plusieurs régimes stables et le résultat dépend de tout ce qui
+  précède. Tranché par : une capture de cette ligne sur un STE, après un démarrage à froid.
+- **GLUE : haute résolution tenue plus de 24 cycles** · P2 ⭘ · [D-RTL] contre [D] — 460 → 508 et 0 → 48 : NeoST (règles
+  d'Hatari) masque une ligne et compte d'autres octets que le GSTMCU. Ces trames gardent l'ancienne recopie, faute de
+  longueur de ligne sûre. Comparer les bords du DE au banc, puis chercher un logiciel réel qui tranche.
+- **Coût du modèle du Shifter sur les petites machines** · P2 ⭘ — 1,8 ms par trame truquée sur un Mac M1 ; à mesurer sur
+  Raspberry Pi 4 et 5 avant d'annoncer la borne. Piste : sauter les lignes sans DE et traiter un groupe de seize pixels
+  d'un coup quand rien ne change.
 - **Retraits de bordure : phase de rechargement du Shifter** · P2 ⭘ · [F] — balayer la bascule MED et le retrait court STE avec scroll 336 dans le banc au pixel. Comparer les décalages au modèle `shifter_video.v` @ `4a6db7cc` [D-RTL], puis les vérifier sur le fer. Gardes : No Cooper, Punish Your Machine et les démos DHS. [Banc CPU + GSTMCU](docs/STCPU_BENCH.md)
 - **Démos de bordures encore à reproduire** · P3 ⏸ média · [F] — obtenir les démos libres Death of the Left Border (TNT), Gen4 Demo et HighResMode (Paradox). Relever respectivement le retrait sans stabilisateur, le réveil de STOP avant le retrait haut et la phase MED sur une ligne STE de 508 cycles. Hatari @ `36a8acf0` fournit des points de comparaison. [Écarts Hatari](docs/HATARI_DIVERGENCES.md)
 - **Vidéo — mesures sur Atari** · P2 ⏸ matériel · [F] — comportement électrique de
@@ -492,7 +499,7 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 - **Monter les snapshots** · P3 ⭘ · `snapshot` → `rtl`/`hatari` — `blankline_stop_ste` et `blankline_node_late_ste` sont montés en `rtl`
   (2026-11-12). `freq_switch` et `blankline_*_st` n'ont pas de modèle ST ; `closure` et `overscan_top`
   s'expliquent déjà face à Hatari (A41, définitif pour les 27 px de la ligne 0).
-- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **51 étalons pixel sur 77** tournent
+- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **51 étalons pixel sur 78** tournent
   sans TOS Atari. Les trois `spectrum512_diapo*` restent des SKIP recensés (migration EmuTOS
   réfutée, ne pas retenter) ; leur motif est rendu par `spec512_view`. `union_demo` → ci-dessus.
 - **Suite de tests d'Hatari : restes** · P2 ⏸ source — `run_hatari_suite.py` rejoue cycles, blitter,
