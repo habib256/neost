@@ -1,35 +1,40 @@
 # Community 442
 
-> 9 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **vector** (7 connections)
-- **CompanionContents** (5 connections) — `src/io/StxImage.hpp`
-- **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
-- **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
-- **data** (2 connections) — `src/io/StxImage.hpp`
-- **bytes** (1 connections) — `src/io/StxImage.hpp`
-- **present** (1 connections) — `src/io/StxImage.hpp`
-- **side** (1 connections) — `src/io/StxImage.hpp`
-- **track** (1 connections) — `src/io/StxImage.hpp`
+- **DebugView** (19 connections) — `src/io/Ncr5380.hpp`
+- **array** (2 connections)
+- **arbitration** (1 connections) — `src/io/Ncr5380.hpp`
+- **busyError** (1 connections) — `src/io/Ncr5380.hpp`
+- **cdb** (1 connections) — `src/io/Ncr5380.hpp`
+- **endOfDma** (1 connections) — `src/io/Ncr5380.hpp`
+- **icr** (1 connections) — `src/io/Ncr5380.hpp`
+- **initiatorMask** (1 connections) — `src/io/Ncr5380.hpp`
+- **input** (1 connections) — `src/io/Ncr5380.hpp`
+- **irq** (1 connections) — `src/io/Ncr5380.hpp`
+- **mode** (1 connections) — `src/io/Ncr5380.hpp`
+- **offset** (1 connections) — `src/io/Ncr5380.hpp`
+- **opcode** (1 connections) — `src/io/Ncr5380.hpp`
+- **output** (1 connections) — `src/io/Ncr5380.hpp`
+- **phase** (1 connections) — `src/io/Ncr5380.hpp`
+- **selectEnable** (1 connections) — `src/io/Ncr5380.hpp`
+- **selecting** (1 connections) — `src/io/Ncr5380.hpp`
+- **target** (1 connections) — `src/io/Ncr5380.hpp`
+- **tcr** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 549](Community_549.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 275](Community_275.md) (1 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
+- [Community 548](Community_548.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.hpp`
+- `src/io/Ncr5380.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

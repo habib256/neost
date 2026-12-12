@@ -33,9 +33,10 @@
 
 ## Relationships
 
-- [Community 646](Community_646.md) (24 shared connections)
+- [Community 646](Community_646.md) (22 shared connections)
 - [Community 136](Community_136.md) (6 shared connections)
 - [Community 58](Community_58.md) (5 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 - [Community 303](Community_303.md) (1 shared connections)
 - [Community 113](Community_113.md) (1 shared connections)
 

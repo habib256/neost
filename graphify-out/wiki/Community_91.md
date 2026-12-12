@@ -1,66 +1,66 @@
 # Community 91
 
-> 42 nodes
+> 80 nodes
 
 ## Key Concepts
 
-- **La carte, point par point** (21 connections) — `docs/LIBRETRO.md`
-- **AvTracker** (17 connections) — `src/core/Pacing.hpp`
-- **AudioPacer** (15 connections) — `src/core/Pacing.hpp`
-- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
-- **.armAudioClocks()** (9 connections) — `src/core/Machine.hpp`
-- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (8 connections) — `CHANGELOG.md`
-- **Règles de l'adaptateur** (8 connections) — `docs/LIBRETRO.md`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **Av** (6 connections) — `src/core/Pacing.hpp`
-- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
-- **.samplesForFrame()** (5 connections) — `src/core/Pacing.hpp`
-- **Change** (4 connections) — `src/core/Pacing.hpp`
-- **.nominalSamplesForFrame()** (4 connections) — `src/core/Pacing.hpp`
-- **.setAcsiWriteOverlay()** (3 connections) — `src/io/Fdc.hpp`
-- **.applyMasterVolume()** (3 connections) — `src/core/Pacing.hpp`
-- **.fps()** (3 connections) — `src/core/Pacing.hpp`
-- **.onFrame()** (3 connections) — `src/core/Pacing.hpp`
-- **.same()** (3 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **2026-11-26 — Libretro : le disque dur dans l'état** (3 connections) — `CHANGELOG.md`
-- **.setWriteOverlay()** (2 connections) — `src/io/FalconIde.hpp`
-- **.clampStereo()** (2 connections) — `src/core/Pacing.hpp`
-- *... and 17 more nodes in this community*
+- **os** (102 connections)
+- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
+- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
+- **root_sector()** (12 connections) — `tools/make_hd_image.py`
+- **main()** (11 connections) — `tools/drive_oracle.py`
+- **random** (11 connections)
+- **main()** (10 connections) — `tools/run_falcon_ide.py`
+- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
+- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
+- **generate()** (9 connections) — `tools/make_hd_image.py`
+- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
+- **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **part_type()** (8 connections) — `tools/make_hd_image.py`
+- **write_image()** (8 connections) — `tools/make_hd_image.py`
+- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **run()** (7 connections) — `tools/make_hd_image.py`
+- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **run()** (6 connections) — `tools/drive_oracle.py`
+- **find_donor()** (6 connections) — `tools/make_hd_image.py`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 87](Community_87.md) (8 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 510](Community_510.md) (6 shared connections)
-- [Community 245](Community_245.md) (5 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 48](Community_48.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 62](Community_62.md) (3 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 270](Community_270.md) (2 shared connections)
+- [Community 478](Community_478.md) (38 shared connections)
+- [Community 3](Community_3.md) (26 shared connections)
+- [Community 36](Community_36.md) (25 shared connections)
+- [Community 19](Community_19.md) (24 shared connections)
+- [Community 204](Community_204.md) (15 shared connections)
+- [Community 39](Community_39.md) (11 shared connections)
+- [Community 32](Community_32.md) (8 shared connections)
+- [Community 61](Community_61.md) (7 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 51](Community_51.md) (6 shared connections)
+- [Community 565](Community_565.md) (4 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/LIBRETRO.md`
-- `src/core/Machine.hpp`
-- `src/core/Pacing.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `tools/drive_explore.py`
+- `tools/drive_oracle.py`
+- `tools/make_blitter_programs.py`
+- `tools/make_hd_image.py`
+- `tools/run_falcon_ide.py`
+- `tools/run_falcon_scsi.py`
+- `tools/run_falcon_state.py`
+- `tools/run_tt_scsi.py`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (45%)
-- INFERRED: 71 (55%)
+- EXTRACTED: 361 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

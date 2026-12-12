@@ -1,6 +1,6 @@
 # Community 112
 
-> 143 nodes
+> 130 nodes
 
 ## Key Concepts
 
@@ -14,10 +14,9 @@
 - **.readA()** (16 connections) — `extern/moira/Moira/Moira.h`
 - **.readD()** (15 connections) — `extern/moira/Moira/Moira.h`
 - **.moveCache030()** (15 connections) — `extern/moira/Moira/Moira.h`
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- **.isValidExtFPU()** (13 connections) — `extern/moira/Moira/Moira.h`
 - **.writeA()** (12 connections) — `extern/moira/Moira/Moira.h`
 - **.is68030()** (12 connections) — `extern/moira/Moira/Moira.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
 - **.hasExternalFPU()** (10 connections) — `extern/moira/Moira/Moira.h`
 - **CIR** (9 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **Moira::execMove4()** (9 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
@@ -29,22 +28,23 @@
 - **Moira::execMove3()** (8 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
 - **isMemMode()** (8 connections) — `extern/moira/Moira/MoiraTypes.h`
 - **.changeOfFlow()** (7 connections) — `extern/moira/Moira/Moira.h`
-- *... and 118 more nodes in this community*
+- **Moira::completeBusError()** (7 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
+- *... and 105 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (111 shared connections)
-- [Community 16](Community_16.md) (21 shared connections)
+- [Community 2](Community_2.md) (101 shared connections)
+- [Community 16](Community_16.md) (22 shared connections)
 - [Community 424](Community_424.md) (18 shared connections)
+- [Community 74](Community_74.md) (13 shared connections)
 - [Community 26](Community_26.md) (12 shared connections)
-- [Community 41](Community_41.md) (12 shared connections)
-- [Community 74](Community_74.md) (12 shared connections)
+- [Community 41](Community_41.md) (11 shared connections)
 - [Community 63](Community_63.md) (8 shared connections)
-- [Community 391](Community_391.md) (7 shared connections)
-- [Community 125](Community_125.md) (6 shared connections)
-- [Community 284](Community_284.md) (5 shared connections)
-- [Community 8](Community_8.md) (4 shared connections)
+- [Community 125](Community_125.md) (7 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
+- [Community 8](Community_8.md) (3 shared connections)
 - [Community 215](Community_215.md) (3 shared connections)
+- [Community 284](Community_284.md) (2 shared connections)
 
 ## Source Files
 
@@ -61,8 +61,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 288 (57%)
-- INFERRED: 218 (43%)
+- EXTRACTED: 258 (54%)
+- INFERRED: 216 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

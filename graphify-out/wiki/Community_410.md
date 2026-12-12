@@ -1,31 +1,43 @@
 # Community 410
 
-> 9 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **Timecode** (9 connections) — `src/audio/MidiTimecode.hpp`
-- **fullFrame()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **quarterFrameData()** (4 connections) — `src/audio/MidiTimecode.hpp`
-- **rateCode()** (3 connections) — `src/audio/MidiTimecode.hpp`
-- **.operator==()** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **f** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **h** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **m** (1 connections) — `src/audio/MidiTimecode.hpp`
-- **s** (1 connections) — `src/audio/MidiTimecode.hpp`
+- **Stats** (23 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **map** (1 connections)
+- **classes** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **cycleMatch** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devCrbRearm** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devIllegalCycles** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devOriOmr** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devShfd** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **devSsiNormalFs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **hostEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **insns** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **interrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **longInterrupts** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatchClasses** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **mismatching** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **runs** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **ssiEvents** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedMode1** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedSwiWaitStop** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stoppedUndefined** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
+- **stuck** (1 connections) — `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 105](Community_105.md) (3 shared connections)
+- [Community 621](Community_621.md) (2 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiTimecode.hpp`
+- `tools/dsp_lockstep/dsp_lockstep.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

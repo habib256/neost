@@ -1,60 +1,61 @@
 # Community 139
 
-> 31 nodes
+> 54 nodes
 
 ## Key Concepts
 
-- **DriveSound** (30 connections) — `src/audio/DriveSound.hpp`
-- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
-- **.init()** (6 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
-- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
-- **string** (1 connections)
-- **array** (1 connections)
-- **atomic** (1 connections)
-- **device_** (1 connections) — `src/audio/DriveSound.hpp`
-- **enabled_** (1 connections) — `src/audio/DriveSound.hpp`
-- **events_** (1 connections) — `src/audio/DriveSound.hpp`
-- **gain_** (1 connections) — `src/audio/DriveSound.hpp`
-- **kEventCapacity** (1 connections) — `src/audio/DriveSound.hpp`
-- **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
-- **read_** (1 connections) — `src/audio/DriveSound.hpp`
-- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
-- *... and 6 more nodes in this community*
+- **.code()** (75 connections) — `tools/run_falcon_dsp.py`
+- **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
+- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
+- **make_vblank_test.py** (8 connections) — `tools/make_vblank_test.py`
+- **make_disk()** (7 connections) — `tools/make_blankline_test.py`
+- **w()** (5 connections) — `tools/make_vblank_test.py`
+- **delay()** (4 connections) — `tools/make_blankline_test.py`
+- **relative()** (4 connections) — `tools/make_blankline_test.py`
+- **w()** (4 connections) — `tools/make_overscan_lr.py`
+- **w()** (4 connections) — `tools/make_poll_entry_test.py`
+- **w()** (4 connections) — `tools/make_poll_test.py`
+- **delay()** (4 connections) — `tools/make_vblank_test.py`
+- **relative()** (4 connections) — `tools/make_vblank_test.py`
+- **label()** (3 connections) — `tools/make_blankline_test.py`
+- **w()** (3 connections) — `tools/make_blankline_test.py`
+- **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
+- **w()** (3 connections) — `tools/make_freqswitch_test.py`
+- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
+- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
+- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_test.py`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 174](Community_174.md) (4 shared connections)
-- [Community 707](Community_707.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 12](Community_12.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 21](Community_21.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
+- [Community 3](Community_3.md) (54 shared connections)
+- [Community 167](Community_167.md) (11 shared connections)
+- [Community 19](Community_19.md) (7 shared connections)
+- [Community 108](Community_108.md) (4 shared connections)
+- [Community 653](Community_653.md) (2 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 691](Community_691.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
-- `src/io/Fdc.hpp`
+- `tools/make_blankline_test.py`
+- `tools/make_freqswitch_test.py`
+- `tools/make_overscan_lr.py`
+- `tools/make_poll_entry_test.py`
+- `tools/make_poll_test.py`
+- `tools/make_spec512_test.py`
+- `tools/make_vblank_test.py`
+- `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (81%)
-- INFERRED: 11 (19%)
+- EXTRACTED: 94 (56%)
+- INFERRED: 74 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -53,7 +53,7 @@
 - .updateIrq() `EXTRACTED`
 - .setColorMonitor() `EXTRACTED`
 - .advanceSerialTx() `EXTRACTED`
-- .gpipInput() `EXTRACTED`
+- .onTimerExpire() `EXTRACTED`
 - *…and 132 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references

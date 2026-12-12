@@ -1,6 +1,6 @@
 # Community 79
 
-> 58 nodes
+> 54 nodes
 
 ## Key Concepts
 
@@ -28,34 +28,32 @@
 - **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
 - **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
 - **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
-- **.nextSectorIDStx()** (8 connections) — `src/io/Fdc.hpp`
-- *... and 33 more nodes in this community*
+- **.parseWrittenTrack()** (8 connections) — `src/io/Fdc.hpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (73 shared connections)
-- [Community 499](Community_499.md) (52 shared connections)
-- [Community 481](Community_481.md) (6 shared connections)
+- [Community 12](Community_12.md) (70 shared connections)
+- [Community 499](Community_499.md) (47 shared connections)
+- [Community 509](Community_509.md) (7 shared connections)
 - [Community 195](Community_195.md) (4 shared connections)
 - [Community 57](Community_57.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 625](Community_625.md) (1 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 353](Community_353.md) (1 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Fdc.cpp`
 - `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 231 (72%)
-- INFERRED: 91 (28%)
+- EXTRACTED: 216 (73%)
+- INFERRED: 78 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

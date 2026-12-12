@@ -1,39 +1,61 @@
 # Community 205
 
-> 16 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
-- **flicker()** (7 connections) — `tools/ppm_flicker.py`
-- **PpmCases** (6 connections) — `tools/check_shell_tools.py`
-- **ppm()** (4 connections) — `tools/check_shell_tools.py`
-- **.frames()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_missing_frames_and_sizes()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_small_change_is_flicker()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_exit_codes()** (3 connections) — `tools/check_shell_tools.py`
-- **changed_pixels()** (3 connections) — `tools/ppm_flicker.py`
-- **read_ppm()** (3 connections) — `tools/ppm_flicker.py`
-- **main()** (2 connections) — `tools/ppm_flicker.py`
-- **.setUp()** (1 connections) — `tools/check_shell_tools.py`
-- **(largeur, hauteur, octets RVB) d'un PPM binaire 8 bits, ou ValueError.** (1 connections) — `tools/ppm_flicker.py`
-- **Compte les pixels qui changent entre captures PPM consécutives (flicker). Usage…** (1 connections) — `tools/ppm_flicker.py`
-- **Nombre de pixels différents, ou None si les deux images n'ont pas la même…** (1 connections) — `tools/ppm_flicker.py`
-- **(paires comparées, [(trame avant, trame après, pixels)]) sur les trames…** (1 connections) — `tools/ppm_flicker.py`
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **.write8()** (11 connections) — `src/io/Rtc.hpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
+- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
+- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
+- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_timer_logic.cpp`
+- **address()** (2 connections) — `tests/rtc_write_only_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_write_only_logic.cpp`
+- **function** (2 connections)
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (5 shared connections)
+- [Community 177](Community_177.md) (19 shared connections)
+- [Community 87](Community_87.md) (12 shared connections)
+- [Community 117](Community_117.md) (7 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
+- [Community 292](Community_292.md) (5 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 325](Community_325.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/check_shell_tools.py`
-- `tools/ppm_flicker.py`
+- `src/core/Bus.hpp`
+- `src/io/Rtc.hpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 60 (56%)
+- INFERRED: 47 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

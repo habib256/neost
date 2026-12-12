@@ -1,68 +1,56 @@
 # Community 212
 
-> 26 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **main()** (8 connections) — `tests/nat_backend_test.cpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
-- **serialLoopbackSelfTest()** (7 connections) — `src/headless/main_headless.cpp`
-- **.disableEtherNec()** (6 connections) — `src/core/Machine.hpp`
-- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
-- **.lastError()** (6 connections) — `src/net/NatBackend.hpp`
-- **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
-- **.setEnabled()** (5 connections) — `src/io/Isp1160.hpp`
-- **Machine** (5 connections)
-- **.setEnabled()** (3 connections) — `src/io/Ne2000.hpp`
-- **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
-- **check()** (2 connections) — `tests/nat_backend_test.cpp`
-- **Options** (1 connections)
-- **natpacket** (1 connections)
-- *... and 1 more nodes in this community*
+- **VideoCounter** (37 connections) — `src/core/Shifter.hpp`
+- **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
+- **PixelFeed** (6 connections) — `src/core/Shifter.hpp`
+- **WriteMode** (5 connections) — `src/core/Shifter.hpp`
+- **Splice** (3 connections) — `src/core/Shifter.hpp`
+- **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
+- **.applyWrite()** (3 connections) — `src/core/Shifter.hpp`
+- **array** (3 connections)
+- **.clearPendingWrites()** (2 connections) — `src/core/Shifter.hpp`
+- **.clearStopInc()** (2 connections) — `src/core/Shifter.hpp`
+- **.resetAll()** (2 connections) — `src/core/Shifter.hpp`
+- **.restart()** (2 connections) — `src/core/Shifter.hpp`
+- **bytes** (1 connections) — `src/core/Shifter.hpp`
+- **count** (1 connections) — `src/core/Shifter.hpp`
+- **off** (1 connections) — `src/core/Shifter.hpp`
+- **on** (1 connections) — `src/core/Shifter.hpp`
+- **delayedAddr** (1 connections) — `src/core/Shifter.hpp`
+- **delayedOffset** (1 connections) — `src/core/Shifter.hpp`
+- **frameBase** (1 connections) — `src/core/Shifter.hpp`
+- **kAddrMask** (1 connections) — `src/core/Shifter.hpp`
+- **kMaxSplices** (1 connections) — `src/core/Shifter.hpp`
+- **lineBase** (1 connections) — `src/core/Shifter.hpp`
+- **lineY** (1 connections) — `src/core/Shifter.hpp`
+- **restartBase** (1 connections) — `src/core/Shifter.hpp`
+- **restartLine** (1 connections) — `src/core/Shifter.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (15 shared connections)
-- [Community 54](Community_54.md) (11 shared connections)
-- [Community 40](Community_40.md) (11 shared connections)
-- [Community 573](Community_573.md) (9 shared connections)
-- [Community 182](Community_182.md) (8 shared connections)
-- [Community 1](Community_1.md) (5 shared connections)
-- [Community 45](Community_45.md) (5 shared connections)
-- [Community 392](Community_392.md) (4 shared connections)
-- [Community 89](Community_89.md) (4 shared connections)
-- [Community 594](Community_594.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
+- [Community 242](Community_242.md) (9 shared connections)
+- [Community 46](Community_46.md) (6 shared connections)
+- [Community 5](Community_5.md) (6 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 219](Community_219.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Isp1160.hpp`
-- `src/io/Ne2000.hpp`
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
-- `tests/nat_backend_test.cpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (42%)
-- INFERRED: 84 (58%)
+- EXTRACTED: 52 (84%)
+- INFERRED: 10 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 245
 
-> 55 nodes
+> 66 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,11 @@
 - **Machine::finalizeFrame_()** (14 connections) — `src/core/Machine.cpp`
 - **.height()** (14 connections) — `src/core/Shifter.hpp`
 - **.pixels()** (13 connections) — `src/core/Shifter.hpp`
+- **drawStScreen()** (13 connections) — `src/gui/StScreenView.cpp`
 - **frameRect()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **ContentRegion** (11 connections) — `src/core/Framing.hpp`
+- **drawStKiosk()** (11 connections) — `src/gui/StScreenView.cpp`
+- **crtApply()** (10 connections) — `src/gui/StScreenView.cpp`
 - **frameScale()** (10 connections) — `src/libretro/neost_libretro.cpp`
 - **retro_get_system_av_info()** (9 connections) — `src/libretro/neost_libretro.cpp`
 - **.activeWidth()** (8 connections) — `src/core/Shifter.hpp`
@@ -21,29 +25,25 @@
 - **sendFrame()** (8 connections) — `src/libretro/neost_libretro.cpp`
 - **.activeHeight()** (7 connections) — `src/core/Shifter.hpp`
 - **aspectFor()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
 - **.activeTop()** (6 connections) — `src/core/Shifter.hpp`
 - **displayScale()** (6 connections) — `src/core/Framing.cpp`
+- **fitScreen()** (6 connections) — `src/gui/StScreenView.cpp`
 - **screenHash()** (6 connections) — `src/headless/Observe.hpp`
-- **fillAvInfo()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **Rect** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_system_av_info** (5 connections) — `src/libretro/libretro.h`
-- **.activeLeft()** (5 connections) — `src/core/Shifter.hpp`
-- *... and 30 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (21 shared connections)
-- [Community 609](Community_609.md) (11 shared connections)
-- [Community 43](Community_43.md) (8 shared connections)
-- [Community 510](Community_510.md) (7 shared connections)
+- [Community 5](Community_5.md) (20 shared connections)
+- [Community 609](Community_609.md) (14 shared connections)
+- [Community 573](Community_573.md) (9 shared connections)
 - [Community 54](Community_54.md) (7 shared connections)
+- [Community 43](Community_43.md) (7 shared connections)
+- [Community 183](Community_183.md) (6 shared connections)
 - [Community 352](Community_352.md) (6 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 91](Community_91.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 509](Community_509.md) (4 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [Community 273](Community_273.md) (4 shared connections)
 - [Community 244](Community_244.md) (3 shared connections)
 
 ## Source Files
@@ -55,15 +55,16 @@
 - `src/core/Machine.cpp`
 - `src/core/Shifter.hpp`
 - `src/gui/AppLoop.cpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/StScreenView.cpp`
 - `src/headless/Observe.hpp`
 - `src/libretro/libretro.h`
 - `src/libretro/neost_libretro.cpp`
-- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 120 (54%)
-- INFERRED: 101 (46%)
+- EXTRACTED: 145 (57%)
+- INFERRED: 109 (43%)
 - AMBIGUOUS: 0 (0%)
 
 ---

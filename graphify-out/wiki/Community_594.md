@@ -1,72 +1,78 @@
 # Community 594
 
-> 66 nodes
+> 127 nodes
 
 ## Key Concepts
 
-- **MachineType.hpp** (54 connections) — `src/core/MachineType.hpp`
+- **MachineType** (81 connections) — `src/core/MachineType.hpp`
+- **consumeMediaRequests()** (54 connections) — `src/gui/AppLoop.cpp`
+- **.reconfigure()** (52 connections) — `src/core/Machine.hpp`
 - **drawConfigWindow()** (45 connections) — `src/gui/ConfigWindow.cpp`
+- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
+- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
+- **string** (18 connections)
+- **machineName()** (17 connections) — `src/core/MachineType.hpp`
 - **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
-- **.at()** (16 connections) — `src/io/PortDevices.hpp`
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
 - **machineRamBytes()** (15 connections) — `src/core/MachineType.hpp`
 - **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
 - **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **parseTtRamMiB()** (14 connections) — `src/core/MachineType.hpp`
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
+- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
+- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
+- **.unmount()** (10 connections) — `src/io/FalconIde.hpp`
+- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
 - **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
 - **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
 - **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
 - **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
 - **size_t** (10 connections)
-- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
-- **.applyAudioPath()** (8 connections) — `src/core/Machine.hpp`
-- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
-- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
-- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
-- **falconCpuIs040()** (7 connections) — `src/core/MachineType.hpp`
-- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
-- **falconBootRezUi()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **scanRoms()** (7 connections) — `src/gui/ConfigWindow.cpp`
-- **string** (7 connections)
-- **Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07)** (7 connections) — `CHANGELOG.md`
-- *... and 41 more nodes in this community*
+- *... and 102 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (39 shared connections)
-- [Community 573](Community_573.md) (24 shared connections)
-- [Community 10](Community_10.md) (18 shared connections)
-- [Community 182](Community_182.md) (16 shared connections)
-- [Community 24](Community_24.md) (15 shared connections)
-- [Community 509](Community_509.md) (14 shared connections)
-- [Community 87](Community_87.md) (12 shared connections)
-- [Community 21](Community_21.md) (7 shared connections)
-- [Community 48](Community_48.md) (7 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 4](Community_4.md) (6 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
+- [Community 573](Community_573.md) (52 shared connections)
+- [Community 54](Community_54.md) (52 shared connections)
+- [Community 10](Community_10.md) (46 shared connections)
+- [Community 14](Community_14.md) (30 shared connections)
+- [Community 244](Community_244.md) (28 shared connections)
+- [Community 4](Community_4.md) (18 shared connections)
+- [Community 27](Community_27.md) (17 shared connections)
+- [Community 48](Community_48.md) (17 shared connections)
+- [Community 47](Community_47.md) (16 shared connections)
+- [Community 252](Community_252.md) (14 shared connections)
+- [Community 64](Community_64.md) (13 shared connections)
+- [Community 248](Community_248.md) (11 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `DEV.md`
 - `docs/HATARI_MAPPING.md`
 - `docs/HYPOTHESES_ST.md`
-- `docs/TT_BRINGUP.md`
+- `docs/IMPLEMENTED.md`
+- `extern/moira/Moira/Moira.h`
 - `src/audio/MidiOutHost.cpp`
 - `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
 - `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
 - `src/gui/ConfigWindow.cpp`
 - `src/gui/MachineSummary.hpp`
-- `src/io/PortDevices.hpp`
-- `tests/selftest_logic.cpp`
+- `src/gui/MediaPages.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 179 (52%)
-- INFERRED: 166 (48%)
+- EXTRACTED: 353 (47%)
+- INFERRED: 406 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

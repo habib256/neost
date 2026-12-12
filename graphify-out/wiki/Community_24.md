@@ -1,66 +1,55 @@
 # Community 24
 
-> 60 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **MachineType** (81 connections) — `src/core/MachineType.hpp`
 - **MachinePreset** (28 connections) — `src/core/MachinePresets.hpp`
-- **TosInfo** (17 connections) — `src/core/TosChoice.hpp`
 - **MachinePresets.cpp** (11 connections) — `src/core/MachinePresets.cpp`
-- **tosRunsMachine()** (9 connections) — `src/core/TosChoice.cpp`
-- **TosChoice.cpp** (9 connections) — `src/core/TosChoice.cpp`
 - **PresetMonitor** (8 connections) — `src/core/MachinePresets.hpp`
-- **pickTosForPreset()** (8 connections) — `src/core/MachinePresets.cpp`
-- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
 - **matchMachinePreset()** (7 connections) — `src/core/MachinePresets.cpp`
-- **nativeEmuTos()** (7 connections) — `src/core/MachinePresets.cpp`
 - **ramOf()** (6 connections) — `src/core/MachinePresets.cpp`
-- **pickTosForMachine()** (6 connections) — `src/core/TosChoice.cpp`
-- **atariRank()** (5 connections) — `src/core/MachinePresets.cpp`
-- **pickMachineForTos()** (5 connections) — `src/core/TosChoice.cpp`
 - **presetHasFpuSocket()** (4 connections) — `src/core/MachinePresets.cpp`
-- **machineIsMega()** (4 connections) — `src/core/MachineType.hpp`
-- **effectiveNtsc()** (4 connections) — `src/libretro/neost_libretro.cpp`
 - **findMachinePreset()** (3 connections) — `src/core/MachinePresets.cpp`
 - **machinePresets()** (3 connections) — `src/core/MachinePresets.cpp`
-- **versionRank()** (3 connections) — `src/core/TosChoice.cpp`
 - **size_t** (3 connections)
-- **2026-12-09 — Modèles en un clic, résolution de démarrage du Falcon** (3 connections) — `CHANGELOG.md`
-- **.claimsRtc()** (2 connections) — `src/core/Bus.hpp`
 - **presetFalconMonitorId()** (2 connections) — `src/core/MachinePresets.cpp`
-- *... and 35 more nodes in this community*
+- **string** (1 connections)
+- **emuTosOnly** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconBootMode** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconCpu** (1 connections) — `src/core/MachinePresets.hpp`
+- **falconMhz** (1 connections) — `src/core/MachinePresets.hpp`
+- **fastRamMiB** (1 connections) — `src/core/MachinePresets.hpp`
+- **fpu** (1 connections) — `src/core/MachinePresets.hpp`
+- **fpuModel** (1 connections) — `src/core/MachinePresets.hpp`
+- **id** (1 connections) — `src/core/MachinePresets.hpp`
+- **label** (1 connections) — `src/core/MachinePresets.hpp`
+- **machine** (1 connections) — `src/core/MachinePresets.hpp`
+- **mem** (1 connections) — `src/core/MachinePresets.hpp`
+- **monitor** (1 connections) — `src/core/MachinePresets.hpp`
+- **note** (1 connections) — `src/core/MachinePresets.hpp`
+- **Color** (1 connections) — `src/core/MachinePresets.hpp`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 594](Community_594.md) (15 shared connections)
-- [Community 10](Community_10.md) (14 shared connections)
-- [Community 48](Community_48.md) (11 shared connections)
-- [Community 54](Community_54.md) (8 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 509](Community_509.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 68](Community_68.md) (3 shared connections)
-- [Community 4](Community_4.md) (3 shared connections)
-- [Community 604](Community_604.md) (3 shared connections)
+- [Community 289](Community_289.md) (6 shared connections)
+- [Community 594](Community_594.md) (5 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Bus.hpp`
 - `src/core/MachinePresets.cpp`
 - `src/core/MachinePresets.hpp`
-- `src/core/MachineType.hpp`
-- `src/core/TosChoice.cpp`
-- `src/core/TosChoice.hpp`
-- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 171 (89%)
-- INFERRED: 21 (11%)
+- EXTRACTED: 54 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

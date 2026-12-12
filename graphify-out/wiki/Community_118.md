@@ -1,58 +1,71 @@
 # Community 118
 
-> 34 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **Scheduler** (54 connections) — `src/core/Scheduler.hpp`
-- **.syncTo()** (9 connections) — `src/core/Scheduler.hpp`
-- **StateSources** (5 connections) — `src/core/Scheduler.hpp`
-- **.syncToRollingFrames()** (5 connections) — `src/core/Scheduler.hpp`
-- **function** (5 connections)
-- **.setFrameRollover()** (3 connections) — `src/core/Scheduler.hpp`
-- **.armedInvariant()** (2 connections) — `src/core/Scheduler.hpp`
-- **.isMfpTimer()** (2 connections) — `src/core/Scheduler.hpp`
-- **.peekNextDue()** (2 connections) — `src/core/Scheduler.hpp`
-- **.setEndSlice()** (2 connections) — `src/core/Scheduler.hpp`
-- **Callback** (2 connections)
-- **endSlice_** (2 connections) — `src/core/Scheduler.hpp`
-- **liveClock_** (2 connections) — `src/core/Scheduler.hpp`
-- **rollCb_** (2 connections) — `src/core/Scheduler.hpp`
-- **.Scheduler()** (1 connections) — `src/core/Scheduler.hpp`
-- **array** (1 connections)
-- **armed_** (1 connections) — `src/core/Scheduler.hpp`
-- **cb_** (1 connections) — `src/core/Scheduler.hpp`
-- **dispatchBegin_** (1 connections) — `src/core/Scheduler.hpp`
-- **dispatchDepth_** (1 connections) — `src/core/Scheduler.hpp`
-- **dispatchEnd_** (1 connections) — `src/core/Scheduler.hpp`
-- **due_** (1 connections) — `src/core/Scheduler.hpp`
-- **FALCON_SOURCE_END** (1 connections) — `src/core/Scheduler.hpp`
-- **kInactive** (1 connections) — `src/core/Scheduler.hpp`
-- **kMfpTimerMask** (1 connections) — `src/core/Scheduler.hpp`
-- *... and 9 more nodes in this community*
+- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.mmioSlotFor()** (9 connections) — `src/core/Bus.hpp`
+- **.setTtGpipLine()** (8 connections) — `src/io/Mfp.hpp`
+- **Architecture** (8 connections) — `DEV.md`
+- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
+- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
+- **MmioSlot** (7 connections) — `src/core/Bus.hpp`
+- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
+- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **IoBlock** (6 connections) — `src/core/Bus.hpp`
+- **.mmioTableDisjoint()** (6 connections) — `src/core/Bus.hpp`
+- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **.read()** (6 connections) — `src/io/TtScsi.hpp`
+- **Bus::mmioRanges()** (6 connections) — `src/core/Bus.cpp`
+- **MmioRange** (5 connections) — `src/core/Bus.hpp`
+- **.wrStePads()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::mmioTableSize()** (5 connections) — `src/core/Bus.cpp`
+- **A31 — le dispatch MMIO devient une table, et sa cohérence est PROUVÉE (2026-08-28)** (5 connections) — `CHANGELOG.md`
+- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
+- **Bus::Bus()** (4 connections) — `src/core/Bus.cpp`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (18 shared connections)
-- [Community 6](Community_6.md) (11 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 14](Community_14.md) (44 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 124](Community_124.md) (5 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 594](Community_594.md) (5 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 195](Community_195.md) (4 shared connections)
+- [Community 244](Community_244.md) (4 shared connections)
+- [Community 117](Community_117.md) (3 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
+- [Community 301](Community_301.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Scheduler.hpp`
+- `CHANGELOG.md`
+- `DEV.md`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HARDWARE_SOURCES.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/MmuGlue.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (89%)
-- INFERRED: 9 (11%)
+- EXTRACTED: 109 (58%)
+- INFERRED: 79 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

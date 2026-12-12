@@ -1,41 +1,47 @@
 # Community 435
 
-> 9 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **AudioMix.hpp** (16 connections) — `src/core/AudioMix.hpp`
-- **AudioMix.hpp** (10 connections) — `src/core/AudioMix.hpp`
-- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
-- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
-- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
-- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
+- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
+- **.render()** (7 connections) — `src/audio/Audio.hpp`
+- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
+- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
+- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
+- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.clear()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
+- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
+- **atomic** (1 connections)
 - **vector** (1 connections)
-- **st** (1 connections) — `src/core/AudioMix.hpp`
-- **ym** (1 connections) — `src/core/AudioMix.hpp`
+- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
+- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
+- **r_** (1 connections) — `src/audio/SampleRing.hpp`
+- **gain** (1 connections) — `src/audio/SampleRing.hpp`
+- **phase** (1 connections) — `src/audio/SampleRing.hpp`
+- **speed** (1 connections) — `src/audio/SampleRing.hpp`
+- **w_** (1 connections) — `src/audio/SampleRing.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (5 shared connections)
 - [Community 94](Community_94.md) (4 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 68](Community_68.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
+- [Community 270](Community_270.md) (3 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.hpp`
+- `src/audio/Audio.hpp`
+- `src/audio/SampleRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (74%)
+- INFERRED: 9 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

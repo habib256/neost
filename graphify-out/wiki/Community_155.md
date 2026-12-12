@@ -1,62 +1,51 @@
 # Community 155
 
-> 29 nodes
+> 40 nodes
 
 ## Key Concepts
 
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **.disassemble()** (10 connections) — `src/core/Cpu68k.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)** (3 connections) — `CHANGELOG.md`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **writePpm()** (2 connections) — `src/headless/Observe.hpp`
-- **Tracer** (2 connections)
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- *... and 4 more nodes in this community*
+- **ShifterPixels** (33 connections) — `src/core/ShifterPixels.hpp`
+- **In** (12 connections) — `src/core/ShifterPixels.hpp`
+- **.step()** (9 connections) — `src/core/ShifterPixels.hpp`
+- **Shifter::stepPixelModel()** (7 connections) — `src/core/ShifterMixed.cpp`
+- **.stepLow4()** (6 connections) — `src/core/ShifterPixels.hpp`
+- **.shiftedIndex()** (4 connections) — `src/core/ShifterPixels.hpp`
+- **.canStepLow4()** (3 connections) — `src/core/ShifterPixels.hpp`
+- **.clockEnable()** (3 connections) — `src/core/ShifterPixels.hpp`
+- **.colorIndex()** (3 connections) — `src/core/ShifterPixels.hpp`
+- **.settled()** (3 connections) — `src/core/ShifterPixels.hpp`
+- **.stepScrollWindow()** (3 connections) — `src/core/ShifterPixels.hpp`
+- **.stepShiftArray()** (3 connections) — `src/core/ShifterPixels.hpp`
+- **.output()** (2 connections) — `src/core/ShifterPixels.hpp`
+- **.serialize()** (2 connections) — `src/core/ShifterPixels.hpp`
+- **.setClockPhase()** (2 connections) — `src/core/ShifterPixels.hpp`
+- **.sameState()** (1 connections) — `src/core/ShifterPixels.hpp`
+- **vector** (1 connections)
+- **delayReg_** (1 connections) — `src/core/ShifterPixels.hpp`
+- **de** (1 connections) — `src/core/ShifterPixels.hpp`
+- **din** (1 connections) — `src/core/ShifterPixels.hpp`
+- **ink** (1 connections) — `src/core/ShifterPixels.hpp`
+- **load** (1 connections) — `src/core/ShifterPixels.hpp`
+- **mode** (1 connections) — `src/core/ShifterPixels.hpp`
+- **scroll** (1 connections) — `src/core/ShifterPixels.hpp`
+- **loadD_** (1 connections) — `src/core/ShifterPixels.hpp`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 182](Community_182.md) (6 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 707](Community_707.md) (2 shared connections)
-- [Community 125](Community_125.md) (1 shared connections)
-- [Community 42](Community_42.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 5](Community_5.md) (3 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Cpu68k.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/headless/Observe.hpp`
+- `src/core/ShifterMixed.cpp`
+- `src/core/ShifterPixels.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 43 (68%)
-- INFERRED: 20 (32%)
+- EXTRACTED: 56 (89%)
+- INFERRED: 7 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 405
 
-> 26 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -27,24 +27,24 @@
 - **.answer()** (3 connections) — `src/net/HayesModem.hpp`
 - **.flushPlus()** (3 connections) — `src/net/HayesModem.hpp`
 - **.resetProfile()** (3 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (3 connections) — `src/net/HayesModem.cpp`
 - **HayesModem::cancelDial()** (3 connections) — `src/net/HayesModem.cpp`
-- **HayesModem::resetProfile()** (3 connections) — `src/net/HayesModem.cpp`
-- *... and 1 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 56](Community_56.md) (26 shared connections)
-- [Community 572](Community_572.md) (12 shared connections)
-- [Community 182](Community_182.md) (4 shared connections)
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 85](Community_85.md) (2 shared connections)
-- [Community 472](Community_472.md) (2 shared connections)
+- [Community 56](Community_56.md) (23 shared connections)
+- [Community 572](Community_572.md) (8 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [Community 576](Community_576.md) (4 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 70](Community_70.md) (2 shared connections)
+- [Community 223](Community_223.md) (2 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
+- [Community 466](Community_466.md) (2 shared connections)
 - [Community 551](Community_551.md) (2 shared connections)
-- [Community 227](Community_227.md) (1 shared connections)
-- [Community 707](Community_707.md) (1 shared connections)
-- [Community 306](Community_306.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 94 (72%)
-- INFERRED: 37 (28%)
+- EXTRACTED: 96 (72%)
+- INFERRED: 38 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---
