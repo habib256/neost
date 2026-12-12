@@ -4,23 +4,22 @@
 
 ## Key Concepts
 
-- **Output** (7 connections) — `src/core/Crossbar.hpp`
-- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
-- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
-- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
+- **Checks** (4 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **.equal()** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **count** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_large_bounds_logic.cpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `tests/acsi_large_bounds_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

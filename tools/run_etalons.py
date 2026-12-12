@@ -161,6 +161,8 @@ def headless_cmd(entry: dict) -> list[str]:
         cmd += ["--keys", entry["keys"]]
     if entry.get("key_hold"):
         cmd += ["--key-hold", str(entry["key_hold"])]
+    for n, moves in entry.get("mouse_at", []):
+        cmd += ["--mouse-at", str(n), moves]
     for n, codes in entry.get("scancodes_at", []):
         cmd += ["--scancode-at", str(n), codes]
     if entry.get("keys_at"):                 # [trame, "touches"] ou liste de paires — pilotage daté

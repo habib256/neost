@@ -1,55 +1,58 @@
 # Community 151
 
-> 35 nodes
+> 38 nodes
 
 ## Key Concepts
 
-- **ColumnImage** (21 connections) — `src/core/HeatMapView.hpp`
-- **HeatCell** (10 connections) — `src/core/HeatMapView.hpp`
-- **Palette** (8 connections) — `src/core/HeatMapView.cpp`
-- **composeColor()** (7 connections) — `src/core/HeatMapView.cpp`
-- **testPalette()** (7 connections) — `tests/heatmapview_logic.cpp`
-- **glowImage()** (6 connections) — `src/core/HeatMapView.cpp`
-- **glowColor()** (5 connections) — `src/core/HeatMapView.cpp`
-- **kindColor()** (4 connections) — `src/core/HeatMapView.cpp`
-- **lumaRun()** (4 connections) — `src/core/HeatMapView.cpp`
-- **.Palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **palette()** (3 connections) — `src/core/HeatMapView.cpp`
-- **wordLuma()** (3 connections) — `src/core/HeatMapView.cpp`
-- **.pack()** (2 connections) — `src/core/HeatMapView.cpp`
-- **size_t** (2 connections)
-- **Rgb** (1 connections)
-- **cells** (1 connections) — `src/core/HeatMapView.hpp`
-- **column** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty0** (1 connections) — `src/core/HeatMapView.hpp`
-- **dirty1** (1 connections) — `src/core/HeatMapView.hpp`
-- **h** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledX** (1 connections) — `src/core/HeatMapView.hpp`
-- **pooledY** (1 connections) — `src/core/HeatMapView.hpp`
-- **px** (1 connections) — `src/core/HeatMapView.hpp`
-- **w** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
-- *... and 10 more nodes in this community*
+- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
+- **D56** (28 connections) — `tools/run_falcon_dsp.py`
+- **main()** (20 connections) — `tools/run_falcon_dsp.py`
+- **dsp_misc()** (13 connections) — `tools/run_falcon_dsp.py`
+- **.label()** (12 connections) — `tools/run_falcon_dsp.py`
+- **dsp_ssi()** (12 connections) — `tools/run_falcon_sound.py`
+- **.jmp()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.wait()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_burst()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_emit()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p1()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p2()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p3()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p4()** (11 connections) — `tools/run_falcon_dsp.py`
+- **dsp_sum()** (11 connections) — `tools/run_falcon_dsp.py`
+- **.alu()** (10 connections) — `tools/run_falcon_dsp.py`
+- **dsp_p5()** (10 connections) — `tools/run_falcon_dsp.py`
+- **.to_htx()** (9 connections) — `tools/run_falcon_dsp.py`
+- **.from_hrx()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.movei()** (8 connections) — `tools/run_falcon_dsp.py`
+- **.do()** (6 connections) — `tools/run_falcon_dsp.py`
+- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
+- **check_streams()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.here()** (4 connections) — `tools/run_falcon_dsp.py`
+- **.movep_to()** (4 connections) — `tools/run_falcon_dsp.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (14 shared connections)
-- [Community 141](Community_141.md) (7 shared connections)
-- [Community 662](Community_662.md) (4 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
-- [Community 146](Community_146.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 97](Community_97.md) (15 shared connections)
+- [Community 79](Community_79.md) (11 shared connections)
+- [Community 353](Community_353.md) (6 shared connections)
+- [Community 478](Community_478.md) (5 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 627](Community_627.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `tools/run_falcon_dsp.py`
+- `tools/run_falcon_sound.py`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (91%)
-- INFERRED: 6 (9%)
+- EXTRACTED: 97 (53%)
+- INFERRED: 86 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

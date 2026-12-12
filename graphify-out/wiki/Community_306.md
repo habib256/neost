@@ -1,41 +1,39 @@
 # Community 306
 
-> 17 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **deque** (1 connections)
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
 - **vector** (1 connections)
-- **unordered_set** (1 connections)
-- **File** (1 connections)
-- **anyDirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **blocks** (1 connections) — `src/io/GemdosContent.hpp`
-- **dirty** (1 connections) — `src/io/GemdosContent.hpp`
-- **known** (1 connections) — `src/io/GemdosContent.hpp`
-- **last** (1 connections) — `src/io/GemdosContent.hpp`
-- **meta** (1 connections) — `src/io/GemdosContent.hpp`
-- **noticed** (1 connections) — `src/io/GemdosContent.hpp`
-- **order** (1 connections) — `src/io/GemdosContent.hpp`
-- **seen** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
-- **sum** (1 connections) — `src/io/GemdosContent.hpp`
-- **used** (1 connections) — `src/io/GemdosContent.hpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
 
 ## Relationships
 
-- [Community 553](Community_553.md) (2 shared connections)
-- [Community 537](Community_537.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
+- [Community 81](Community_81.md) (4 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 155](Community_155.md) (2 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `tests/scc_rx_stop_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 23 (82%)
+- INFERRED: 5 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

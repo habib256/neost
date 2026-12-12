@@ -1,65 +1,38 @@
 # Community 370
 
-> 98 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Registers** (31 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **MoiraExceptions_cpp.h** (29 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **StackFrame** (27 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **M68kException** (23 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **BusError** (16 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.didExecute()** (15 connections) — `src/core/Cpu68k.cpp`
-- **.willExecute()** (14 connections) — `src/core/Cpu68k.cpp`
-- **Moira::execBusError()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::execInterrupt()** (13 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::execAddressError()** (11 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **.peekInstr()** (9 connections) — `extern/moira/Moira/Moira.h`
-- **.clearTraceFlags()** (9 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::setSR()** (9 connections) — `extern/moira/Moira/MoiraRegisters_cpp.h`
-- **.getSR()** (8 connections) — `extern/moira/Moira/Moira.h`
-- **.setSupervisorMode()** (8 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execException()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **Moira::execFpuTrap()** (8 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **DoubleFault** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **.getIrqVector()** (7 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::processException()** (7 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- **AddressError** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::jumpToVector()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- **write** (6 connections) — `extern/moira/Moira/MoiraTypes.h`
-- **Moira::execTrapv()** (5 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- **Moira::rethrow()** (5 connections) — `extern/moira/Moira/MoiraExceptions_cpp.h`
-- *... and 73 more nodes in this community*
+- **BrgEchoRig** (12 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **testSccEchoBrgConfig()** (8 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **vector** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_brg_config_logic.cpp`
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
 
 ## Relationships
 
-- [Community 2](Community_2.md) (38 shared connections)
-- [Community 16](Community_16.md) (22 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
-- [Community 125](Community_125.md) (11 shared connections)
-- [Community 424](Community_424.md) (10 shared connections)
-- [Community 41](Community_41.md) (9 shared connections)
-- [Community 284](Community_284.md) (7 shared connections)
-- [Community 134](Community_134.md) (3 shared connections)
-- [Community 0](Community_0.md) (3 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 155](Community_155.md) (2 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraExceptions_cpp.h`
-- `extern/moira/Moira/MoiraExec_cpp.h`
-- `extern/moira/Moira/MoiraRegisters_cpp.h`
-- `extern/moira/Moira/MoiraTypes.h`
-- `src/core/Cpu68k.cpp`
+- `tests/scc_echo_brg_config_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 199 (71%)
-- INFERRED: 80 (29%)
+- EXTRACTED: 21 (84%)
+- INFERRED: 4 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

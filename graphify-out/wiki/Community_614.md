@@ -4,24 +4,23 @@
 
 ## Key Concepts
 
-- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
-- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
-- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
-- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **4. Disquette : WD1772 + DMA, captures de préservation, mesures de timing** (5 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Cited Findings** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Gaps** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Inferences** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
+- **Takeaway** (1 connections) — `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Relationships
 
-- [Community 430](Community_430.md) (2 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
+- [Community 692](Community_692.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_content_logic.cpp`
+- `docs/archive/recherche-2026-12-10/notes/sound_io.md`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

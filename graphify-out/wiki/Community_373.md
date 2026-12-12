@@ -1,6 +1,6 @@
 # Community 373
 
-> 39 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -29,33 +29,34 @@
 - **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
 - **listProfiles()** (4 connections) — `src/gui/AppConfig.cpp`
 - **mouseSpeedOf()** (4 connections) — `src/gui/AppConfig.cpp`
-- *... and 14 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
 - [Community 87](Community_87.md) (17 shared connections)
 - [Community 54](Community_54.md) (9 shared connections)
 - [Community 21](Community_21.md) (8 shared connections)
-- [Community 573](Community_573.md) (8 shared connections)
-- [Community 130](Community_130.md) (5 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 398](Community_398.md) (3 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
-- [Community 234](Community_234.md) (2 shared connections)
-- [Community 604](Community_604.md) (2 shared connections)
+- [Community 557](Community_557.md) (7 shared connections)
+- [Community 594](Community_594.md) (6 shared connections)
+- [Community 130](Community_130.md) (6 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 237](Community_237.md) (2 shared connections)
 - [Community 607](Community_607.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
+- [Community 75](Community_75.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HW_VALIDATION.md`
 - `src/gui/AppConfig.cpp`
 - `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 123 (68%)
-- INFERRED: 58 (32%)
+- EXTRACTED: 125 (68%)
+- INFERRED: 59 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

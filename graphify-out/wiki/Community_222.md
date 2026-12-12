@@ -1,68 +1,54 @@
 # Community 222
 
-> 35 nodes
+> 27 nodes
 
 ## Key Concepts
 
-- **consumeMediaRequests()** (54 connections) — `src/gui/AppLoop.cpp`
-- **string** (18 connections)
-- **resolveData()** (16 connections) — `src/gui/App.cpp`
-- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
-- **.changeCdRom()** (12 connections) — `src/io/Ncr5380.hpp`
-- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
-- **romLoadable()** (9 connections) — `src/gui/App.cpp`
-- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
-- **archiveCacheRoot()** (8 connections) — `src/gui/App.cpp`
-- **romUnloadableReason()** (8 connections) — `src/gui/App.cpp`
-- **consumeApplyRequests()** (8 connections) — `src/gui/AppLoop.cpp`
-- **.acsiMountedPath()** (7 connections) — `src/io/Fdc.hpp`
-- **.replaceAcsiImage()** (7 connections) — `src/io/Fdc.hpp`
-- **archiveDisks()** (7 connections) — `src/gui/App.cpp`
-- **fileExists()** (7 connections) — `src/gui/App.cpp`
-- **.hasImage()** (6 connections) — `src/io/CdRom.hpp`
-- **.removalPrevented()** (6 connections) — `src/io/CdRom.hpp`
-- **mountableFloppy()** (6 connections) — `src/gui/App.cpp`
-- **7. 📦 Livraison et interface** (6 connections) — `TODO.md`
-- **App::loadDongleTable()** (4 connections) — `src/gui/App.cpp`
-- **.disableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
-- *... and 10 more nodes in this community*
+- **Steem SSE 4.2.1 (SVN r1514) contre NeoST et Hatari : MFP, interruptions, 68000, blitter** (16 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **STEEM_DIVERGENCES.md** (8 connections) — `docs/STEEM_DIVERGENCES.md`
+- **son_fdc_ikbd.md** (5 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **Steem SSE, second témoin** (5 connections) — `docs/STEEM_DIVERGENCES.md`
+- **mfp_cpu_blitter.md** (2 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **video.md** (2 connections) — `docs/archive/steem-4.2.1/video.md`
+- **10. Interruption parasite (vecteur `$60`)** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **11. Quartz du MFP différent sur STE** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **12. Départ et arrêt des timers, délai vers l'IRQ** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **13. HBL et VBL : date d'effacement de la requête** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **14. Retard de TAI par le 74LS164** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **1. YM2149 : `MOVEM` vers `$FF8800`, attentes manquantes dans NeoST** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **2. Timer B en comptage d'événements : TBI échantillonnée par le quartz du MFP** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **4. Lecture de TxDR : le sens de l'écart est établi** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **5. Prescaler changé timer en marche** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **6. Accès du blitter : attentes de DTACK et bus error** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **7. Tranche du blitter sous EXG : Steem rend la valeur réglable** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **8. STOP qui efface S : PC empilé** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **9. Bus error : 4 cycles de plus dans Steem** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **Écarté : déjà tranché, ou sans apport** (1 connections) — `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- **B. CONCORDANCES STEEM + NEOST CONTRE HATARI (déjà tranchées, renfort [D])** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **C. DÉJÀ TRANCHÉ OU SANS SUITE** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **Steem SSE 4.2.1 (r1514) ↔ NeoST ↔ Hatari 36a8acf0 — son, disquette, clavier (2026-12-12)** (1 connections) — `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- **Comparer les images** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- **Corrigé dans NeoST** (1 connections) — `docs/STEEM_DIVERGENCES.md`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (35 shared connections)
-- [Community 54](Community_54.md) (24 shared connections)
-- [Community 573](Community_573.md) (18 shared connections)
-- [Community 64](Community_64.md) (10 shared connections)
-- [Community 234](Community_234.md) (10 shared connections)
-- [Community 12](Community_12.md) (8 shared connections)
-- [Community 548](Community_548.md) (7 shared connections)
-- [Community 1](Community_1.md) (6 shared connections)
-- [Community 103](Community_103.md) (6 shared connections)
-- [Community 53](Community_53.md) (5 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 196](Community_196.md) (4 shared connections)
+- [Community 232](Community_232.md) (4 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
+- [Community 283](Community_283.md) (1 shared connections)
 
 ## Source Files
 
-- `TODO.md`
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/CdRom.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/Ncr5380.hpp`
+- `docs/STEEM_DIVERGENCES.md`
+- `docs/archive/steem-4.2.1/mfp_cpu_blitter.md`
+- `docs/archive/steem-4.2.1/son_fdc_ikbd.md`
+- `docs/archive/steem-4.2.1/video.md`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (41%)
-- INFERRED: 139 (59%)
+- EXTRACTED: 33 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

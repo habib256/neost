@@ -561,6 +561,7 @@ add_executable(neost-selftest tests/selftest_logic.cpp tests/libretro_frontier_l
     tests/gemdos_process_logic.cpp tests/gemdos_names_logic.cpp tests/gemdos_content_logic.cpp tests/media_writeback_logic.cpp tests/archive_total_logic.cpp tests/tt_scsi_overlay_logic.cpp
     tests/fdc_acsi_logic.cpp tests/fdc_register_logic.cpp tests/machine_scc_logic.cpp
     tests/cpu_stop_irq_logic.cpp
+    tests/ym_movem_wait_logic.cpp
     tests/scc_state_pulse_logic.cpp
     tests/tt_scc_clock_logic.cpp
     tests/scc_tx_ip_edge_logic.cpp

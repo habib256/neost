@@ -21,7 +21,9 @@ l'ordre inverse. Version courante : **0.7.6**.
   VIDEL. Nouveau modèle **Falcon 030 + DFB1** à 50 MHz.
 - **TT030 et 68030** : durées de MOVE, des immédiats, des comparaisons et des appels reprises
   des tables de Motorola ; débit de la ST-RAM du TT à 0,12 % du fer.
-- **STfm et STE** : bordures PAL conformes aux relevés OSSC, 285 lignes visibles.
+- **STfm et STE** : bordures PAL conformes aux relevés OSSC, 285 lignes visibles ; pas de ligne et compteur vidéo du
+  STE corrigés quand la bordure gauche s’ouvre avec le scroll fin.
+- **Son et disquette** : attentes du YM2149 sur `MOVEM` au cycle mesuré, CRC de formatage du WD1772 selon la fiche.
 - **Page web** : musique MIDI par le synthé intégré, Cubase Lite, FreeMiNT et Doom shareware
   sur Falcon, changement de modèle qui redémarre vraiment.
 - **NetUSBee sous FreeMiNT** : réseau, disque et clavier USB vérifiés sur le Falcon 040.
@@ -98,6 +100,24 @@ puces :
 Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le binaire qui l'a
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
+
+## 2026-12-12 — Steem SSE comme second témoin, corrections STE, YM et disquette
+
+- **STE, bordure gauche ouverte avec scroll fin.** Une ligne à retrait gauche long précharge un mot, pas quatre. Le
+  compteur vidéo part du cycle 4, ou 0 avec préchargement, et 40 cycles plus tôt pour le retrait court. La règle
+  « 2 octets de moins » reprise d’Hatari disparaît. Jugé par `tools/run_stcpu_counter.py` : fx68k et le GSTMCU
+  transcrit du schéma ST-4081, 90 lectures, aucun écart.
+- **Shifter du STE.** Sur ces mêmes lignes, le mot préchargé décale les plans et la colonne de l’image ; un stabilisateur
+  de fin de ligne tenu 16 cycles n’est plus pris pour l’ouverture de la bordure. `tools/run_stcpu_shifter.py` retrouve
+  les mots affichés sur une image aléatoire : 20 cas identiques au modèle. Ce qui
+  compte est la date du retour en basse résolution (cycle 8, 12 ou 16). La Terre d’E605 (Light, 1992), le félin de
+  Big Wobble et l’écran Tekila de Delirious Demos IV s’affichent enfin ; trois nouveaux étalons les gardent. Tekila est
+  attestée sur un vrai STE.
+- **YM2149.** `MOVEM` paie 4 cycles tous les quatre mots : treize instructions au cycle relevé sur un STF.
+- **WD1772.** Chaque `$F5` de `WRITE TRACK` recharge le CRC. Un secteur réécrit apparaît enfin dans la piste brute d’une
+  image STX, dont le premier octet de synchro n’est jamais `$A1` sur les disquettes relevées.
+- Le code de Steem SSE 4.2.1 est comparé puce par puce ([bilan](docs/STEEM_DIVERGENCES.md)) et les rustines par titre
+  d’Hatari et de Steem sont recensées ([inventaire](docs/RUSTINES.md)).
 
 ## 2026-12-12 — Virtual Escape (Equinox) parmi les étalons
 

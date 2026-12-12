@@ -1,32 +1,26 @@
 # Community 700
 
-> 7 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
-- **deliverScreenshot()** (7 connections) — `src/web/main_web.cpp`
-- **displaySize()** (3 connections) — `src/web/main_web.cpp`
-- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
-- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
-- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
-- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
+- **PinClock** (5 connections) — `src/io/Scc.hpp`
+- **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
+- **div** (1 connections) — `src/io/Scc.hpp`
+- **hz** (1 connections) — `src/io/Scc.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (8 shared connections)
-- [Community 371](Community_371.md) (3 shared connections)
-- [Community 252](Community_252.md) (2 shared connections)
-- [Community 245](Community_245.md) (1 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/io/Scc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (81%)
-- INFERRED: 4 (19%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

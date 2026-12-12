@@ -24,7 +24,7 @@ Dans cet ordre. Les critères et dépendances de chaque chantier figurent dans s
 
 | # | Axe | Pourquoi | Premier chantier | Items |
 | --- | --- | --- | --- | --- |
-| 1 | **Fidélité du STE sur documents Atari** | Deux écarts se tranchent avec les sources en main. | Écritures du compteur vidéo en cours de ligne, jugées par *E605* et *Tekila* ; puis le retard de TAI. | § 3.1 « STE : écritures du compteur vidéo pendant DE » · § 3.4 « Retard de TAI par le 74LS164 U900 sur STE » |
+| 1 | **Fidélité du STE sur documents Atari** | Deux écarts se tranchent avec les sources en main. | Le retard de TAI (plein écran avec scroll fin réglé le 2026-12-12 : *E605*, *Big Wobble*, *Tekila*). | § 3.1 « STE : écritures du compteur vidéo pendant DE » · § 3.4 « Retard de TAI par le 74LS164 U900 sur STE » |
 | 2 | **Preuve croisée à plusieurs émulateurs** | Hatari est le seul témoin automatique ; Steem SSE est un code indépendant. | Comparer le code et le comportement de Steem SSE 4.2.1 ; puis recenser les grades au palier `fast`. | § 5.1 « Steem SSE, second témoin » · § 5.4 « Recensement des grades du code » |
 | 3 | **Station de travail : TT, Mega STE, FreeMiNT** | FreeMiNT, XaAES, réseau et USB fonctionnent ; il manque la haute résolution en couleurs. | Réunir les documents de l'ET4000 et de la Nova, puis une seule carte VME. | § 6 « Cartes graphiques VME » |
 | 4 | **Accès sans installation : web et libretro** | Un onglet fermé par erreur perd le travail sur C: et D:. | Garder `/hd` dans le navigateur ; puis RetroArch sur des appareils. | § 7 « Web : le travail des étudiants survit au rechargement » · « Le module dans un vrai RetroArch » |
@@ -181,8 +181,16 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   déplacerait les références `hatari` à bordure visible. Tranche : une capture sur machine.
   ⚠ Le schéma 4118 est le shifter de la Panther ; aucun schéma du Shifter ST n'est disponible.
 - **Closure : ligne stabilisée en haute résolution** · P2 ⏸ matériel · [F] · 2026-12-05 — la ligne `hi@0 · 50 Hz@8 · lo@16` (STE) / `hi@4 · 50 Hz@12 · lo@20` (WS2) est recopiée en ligne stabilisée (`HI_STAB`, étalons `closure_ste`, `closure_ws2`). Restent inconnus : (1) le pixel du STE, décalage −7 (banc RTL corrigé de 2 à 4 cycles) contre −6 (Hatari), image entière à 1 px ; (2) la fenêtre : seuls 16 cycles sont reconnus, le RTL corrigé rend une autre géométrie à 20 et une ligne instable à 24 ; (3) la géométrie WS2, reprise du stab moyen sans modèle du STF, alors que l'auteur annonce WS2 « depending on Shifter state » (STNICCC 2015, diapo 20) ; (4) le défaut rapporté sur un vrai 1040 STe (Buckethead, pouet 2017-02-18 : lignes noires de ~32 px toutes les 2-3 lignes, écran non nommé), que rien ne modélise (sous-état « every other 16 pixels black » ?). Tranche : une capture vidéo de Closure sur un vrai STE et sur un STF en WS2 (aucune trouvée : la vidéo MiSTer `LUEsgcTHlDI` tourne sur le cœur FX CAST en mode ST). Sondes : `NEOST_F` `glue.hi_stab_window`, `shifter.hi_stab_ste_geometry`, `shifter.hi_stab_stf_geometry`. → `docs/CLOSURE_CHANTIER.md` § Cycle 8
-- **E605 (Light), partie Earth sur STE** · P2 ◐ — à la trame 5700 (STE 1 Mio, EmuTOS 256 US, disquette à vitesse réelle, Espace tenu de 2600 à 2630), le pas rendu de 326 octets produit des bandes diagonales. L'image en RAM indique un pas de 320 octets. Vérifier la phase de la boucle de synchronisation sur `$FF8209` et le classement en retrait gauche court à la bascule haute → basse. Le stabilisateur de fin de ligne (haute à 440, basse à 456) déclenche aussi `HI_STAB` ; vérifier la fenêtre par un banc par phase, avec `closure_ste` et `closure_ws2` comme gardes. Désactiver `HI_STAB` sur STE déplace l'image horizontalement ; les bandes persistent. Cause du décalage temporel encore [F].
-- **STE : écritures du compteur vidéo pendant DE (E605, Tekila)** · P2 ⭘ — [B] Atari, *STE Developer Addendum*, 25 mai 1989, « Video Modifications », p. PDF 7 : l'écriture agit immédiatement. Dater le strobe de chaque octet de `MOVE.B` et `MOVEP` contre les lectures vidéo avec le banc fx68k/GSTMCU, puis appliquer le changement d'adresse aux mots restants de la ligne. Rejouer E605 et Tekila après la correction. Les bandes d'E605 ont leur propre enquête ci-dessus.
+- **STE, plein écran avec scroll fin : colonne absolue et autres dates** · P3 ⏸ matériel · [F] — réglé quand la basse
+  résolution revient au cycle 8, 12 ou 16 (`tools/run_stcpu_shifter.py`, 20 cas identiques au modèle ; étalons E605,
+  Big Wobble et Tekila, cette dernière attestée sur un vrai STE). À 20 cycles le modèle donne un autre alignement, non
+  porté : aucun logiciel connu. Tranché par : une capture de ces lignes sur un STE. La suite naturelle est la logique
+  de recharge du Shifter (item ci-dessous), qui calculerait tous les cas.
+- **STE : écritures du compteur vidéo pendant DE** · P2 ⭘ · [B] — Atari, *STE Developer Addendum*, 25 mai 1989,
+  « Video Modifications », p. PDF 7 : l'écriture agit immédiatement ; RTL (`gstmcu.v:1069-1090`) et Steem d'accord.
+  L'adresse de fin de ligne est juste, mais le reste de la ligne en cours garde l'ancienne adresse à l'écran. Dater au
+  banc fx68k/GSTMCU le strobe de chaque octet de `MOVE.B` et `MOVEP`, puis servir les mots restants depuis la nouvelle
+  adresse. Témoins nommés par Steem : TalkTalk 2, VibeCoding, Tekila.
 - **Retraits de bordure : phase de rechargement du Shifter** · P2 ⭘ · [F] — balayer la bascule MED et le retrait court STE avec scroll 336 dans le banc au pixel. Comparer les décalages au modèle `shifter_video.v` @ `4a6db7cc` [D-RTL], puis les vérifier sur le fer. Gardes : No Cooper, Punish Your Machine et les démos DHS. [Banc CPU + GSTMCU](docs/STCPU_BENCH.md)
 - **Démos de bordures encore à reproduire** · P3 ⏸ média · [F] — obtenir les démos libres Death of the Left Border (TNT), Gen4 Demo et HighResMode (Paradox). Relever respectivement le retrait sans stabilisateur, le réveil de STOP avant le retrait haut et la phase MED sur une ligne STE de 508 cycles. Hatari @ `36a8acf0` fournit des points de comparaison. [Écarts Hatari](docs/HATARI_DIVERGENCES.md)
 - **Vidéo — mesures sur Atari** · P2 ⏸ matériel · [F] — comportement électrique de
@@ -455,12 +463,12 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 
 - **Documents ASIC complémentaires** · P2 ◐ · [D → B] — l'archive `ASICs-new.zip` est extraite en entier. Restent à analyser les dessins DWG, les notes de `4081GATE.DOC` et le TA-4021 de 1986. Pour la largeur du signal en répétition STE, relever SINT et les entrées MFP sur une carte identifiée ; le mémo de conception d'avril 1988 spécifie 480 ns au pad. → `docs/CYCLE_ACCURACY.md`
 - **Bride BLANK du ST** · P2 ◐ · [F → B] — Suivre les diodes CR1–CR3 sur le schéma C070231 et sa transcription KiCad. Identifier les conditions où le circuit coupe la sortie RGB avant de modifier le rendu.
-- **Steem SSE, second témoin** · P2 ◐ · [— → D] — Steem SSE 4.2.1 R3 (11 novembre 2026), GPL-3.0, sources SVN
-  `steemsse` r1514, branche « V4.2.1 Releases ». Comparer puce par puce avec NeoST et Hatari : GLUE et
-  wakestates, Shifter, MFP et IACK, blitter, son DMA, FDC, IKBD. Retenir les points où Steem cite une mesure de
-  son auteur. Puis chercher à le lancer sans écran (son cœur libretro n'est publié que pour Windows) pour
-  comparer les images. Deux émulateurs d'accord ne font pas une preuve : grade D. Nouveau document :
-  `docs/STEEM_DIVERGENCES.md`.
+- **Steem SSE, second témoin** · P2 ◐ · [— → D] — code de la 4.2.1 lu le 2026-12-12, cinq corrections faites,
+  douze points à instruire : [`docs/STEEM_DIVERGENCES.md`](docs/STEEM_DIVERGENCES.md). Reste à comparer les images, par son
+  DLL libretro officiel sur un runner Windows de la CI.
+- **Faire disparaître les rustines** · P2 ⭘ — [`docs/RUSTINES.md`](docs/RUSTINES.md) recense celles d'Hatari et de Steem par
+  titre. Deux familles héritées dans `src/io/Ikbd.cpp` : le paquet joystick immédiat après `$14`, et cinq programmes 6301
+  reconnus par empreinte. La seconde disparaît avec un cœur HD6301 exécutant la ROM du clavier.
 - **Oracles de grade D/E, priorité basse** · P3 ⭘ · [— → D/E] — `div68kCycleAccurate.c` d'ijor (GPL-2.0+,
   cycles exacts de DIVU 76-136 et DIVS 120-156, méthode non dite : [E]) comme oracle dans
   `neost-selftest` ; cible Atari de cputest de WinUAE (`cputest/atari.S`, `makefile.st`, GPL-2.0,
@@ -477,7 +485,7 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 - **Monter les snapshots** · P3 ⭘ · `snapshot` → `rtl`/`hatari` — `blankline_stop_ste` et `blankline_node_late_ste` sont montés en `rtl`
   (2026-11-12). `freq_switch` et `blankline_*_st` n'ont pas de modèle ST ; `closure` et `overscan_top`
   s'expliquent déjà face à Hatari (A41, définitif pour les 27 px de la ligne 0).
-- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **49 étalons pixel sur 73** tournent
+- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **51 étalons pixel sur 76** tournent
   sans TOS Atari. Les trois `spectrum512_diapo*` restent des SKIP recensés (migration EmuTOS
   réfutée, ne pas retenter) ; leur motif est rendu par `spec512_view`. `union_demo` → ci-dessus.
 - **Suite de tests d'Hatari : restes** · P2 ⏸ source — `run_hatari_suite.py` rejoue cycles, blitter,

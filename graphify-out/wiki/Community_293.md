@@ -1,53 +1,44 @@
 # Community 293
 
-> 22 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **FramePacer** (13 connections) — `src/core/Pacing.hpp`
-- **.resync()** (7 connections) — `src/core/Pacing.hpp`
-- **.runDue()** (7 connections) — `src/core/Pacing.hpp`
-- **cpuHz()** (7 connections) — `src/core/Pacing.hpp`
-- **Chasse aux P3 ; format d'état v67 (2026-11-12)** (7 connections) — `CHANGELOG.md`
-- **.due()** (6 connections) — `src/core/Pacing.hpp`
-- **frameMillis()** (6 connections) — `src/core/Pacing.hpp`
-- **.setSpeed()** (4 connections) — `src/core/Pacing.hpp`
-- **A28 — le servo audio et la cadence rentrent dans le cœur (2026-08-28)** (4 connections) — `CHANGELOG.md`
-- **.fps()** (3 connections) — `src/core/Pacing.hpp`
-- **.advance()** (3 connections) — `src/core/Pacing.hpp`
-- **.maxCatchUp()** (3 connections) — `src/core/Pacing.hpp`
-- **busHzExact()** (3 connections) — `src/core/Pacing.hpp`
-- **cpuHzInt()** (3 connections) — `src/core/Pacing.hpp`
-- **frameNanos()** (3 connections) — `src/core/Pacing.hpp`
-- **.nextDueMs()** (2 connections) — `src/core/Pacing.hpp`
-- **validMachineSpeed()** (2 connections) — `src/core/Pacing.hpp`
-- **Restes de la chasse : fiches, horloge GEMDOS, STX, Android ; format d'état v65 (2026-11-12)** (2 connections) — `CHANGELOG.md`
-- **armed_** (1 connections) — `src/core/Pacing.hpp`
-- **kMaxCatchUp** (1 connections) — `src/core/Pacing.hpp`
-- **nextMs_** (1 connections) — `src/core/Pacing.hpp`
-- **speed_** (1 connections) — `src/core/Pacing.hpp`
+- **Rig** (17 connections) — `tests/ikbd_response_logic.cpp`
+- **.load()** (6 connections) — `tests/ikbd_response_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **vector** (2 connections)
+- **initializer_list** (1 connections)
+- **Ikbd** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **ikbd** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **mfp** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **sched** (1 connections) — `tests/ikbd_response_logic.cpp`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (9 shared connections)
-- [Community 475](Community_475.md) (7 shared connections)
-- [Community 130](Community_130.md) (3 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 244](Community_244.md) (2 shared connections)
-- [Community 191](Community_191.md) (2 shared connections)
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 509](Community_509.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 213](Community_213.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Pacing.hpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (61%)
-- INFERRED: 23 (39%)
+- EXTRACTED: 22 (71%)
+- INFERRED: 9 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

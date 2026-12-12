@@ -1,6 +1,6 @@
 # Community 175
 
-> 71 nodes
+> 69 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **main()** (14 connections) — `tools/run_spec512_truth.py`
 - **report_cases()** (11 connections) — `tools/suite_result.py`
 - **run_timed()** (10 connections) — `tools/run_etalons.py`
-- **suite_result.py** (10 connections) — `tools/suite_result.py`
 - **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
 - **.check_cases()** (7 connections) — `tools/check_suite_result.py`
 - **run_one()** (7 connections) — `tools/run_selftests.py`
@@ -29,16 +28,17 @@
 - **verify_refs()** (5 connections) — `tools/run_etalons.py`
 - **ensure_rom_asset()** (5 connections) — `tools/run_selftests.py`
 - **main()** (5 connections) — `tools/run_selftests.py`
-- *... and 46 more nodes in this community*
+- **run_timed()** (5 connections) — `tools/run_selftests.py`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (17 shared connections)
-- [Community 327](Community_327.md) (15 shared connections)
-- [Community 478](Community_478.md) (9 shared connections)
-- [Community 86](Community_86.md) (6 shared connections)
+- [Community 478](Community_478.md) (28 shared connections)
+- [Community 36](Community_36.md) (10 shared connections)
+- [Community 86](Community_86.md) (7 shared connections)
 - [Community 3](Community_3.md) (3 shared connections)
-- [Community 61](Community_61.md) (3 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
 - [Community 253](Community_253.md) (1 shared connections)
 - [Community 161](Community_161.md) (1 shared connections)
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 193 (96%)
-- INFERRED: 9 (4%)
+- EXTRACTED: 187 (95%)
+- INFERRED: 9 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

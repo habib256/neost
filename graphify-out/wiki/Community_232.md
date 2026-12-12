@@ -1,21 +1,21 @@
 # Community 232
 
-> 47 nodes
+> 48 nodes
 
 ## Key Concepts
 
 - **CLAUDE.md** (41 connections) — `CLAUDE.md`
-- **TODO.md** (34 connections) — `TODO.md`
-- **CHANGELOG.md** (30 connections) — `CHANGELOG.md`
+- **TODO.md** (36 connections) — `TODO.md`
+- **CHANGELOG.md** (32 connections) — `CHANGELOG.md`
 - **README.md** (22 connections) — `README.md`
 - **FALCON_BRINGUP.md** (19 connections) — `docs/FALCON_BRINGUP.md`
 - **TEST_SOFTWARE.md** (16 connections) — `docs/TEST_SOFTWARE.md`
 - **TT_BRINGUP.md** (16 connections) — `docs/TT_BRINGUP.md`
-- **HATARI_DIVERGENCES.md** (14 connections) — `docs/HATARI_DIVERGENCES.md`
+- **HATARI_DIVERGENCES.md** (15 connections) — `docs/HATARI_DIVERGENCES.md`
 - **REFERENCE_LADDER.md** (14 connections) — `docs/REFERENCE_LADDER.md`
 - **IMPLEMENTED.md** (13 connections) — `docs/IMPLEMENTED.md`
+- **CASE_STUDIES.md** (11 connections) — `docs/CASE_STUDIES.md`
 - **CYCLE_ACCURACY.md** (11 connections) — `docs/CYCLE_ACCURACY.md`
-- **CASE_STUDIES.md** (10 connections) — `docs/CASE_STUDIES.md`
 - **DEV.md** (9 connections) — `DEV.md`
 - **EXTENSIONS.md** (9 connections) — `docs/EXTENSIONS.md`
 - **FX68K_BENCH.md** (9 connections) — `docs/FX68K_BENCH.md`
@@ -23,26 +23,26 @@
 - **NETUSBEE.md** (9 connections) — `docs/NETUSBEE.md`
 - **PERFORMANCE.md** (9 connections) — `docs/PERFORMANCE.md`
 - **HARDWARE_SOURCES.md** (8 connections) — `docs/HARDWARE_SOURCES.md`
+- **MFP_IACK_MEASUREMENT.md** (8 connections) — `docs/MFP_IACK_MEASUREMENT.md`
 - **CPU_SWAP_GATE.md** (7 connections) — `docs/CPU_SWAP_GATE.md`
 - **HATARI_MAPPING.md** (7 connections) — `docs/HATARI_MAPPING.md`
 - **KIOSK.md** (7 connections) — `docs/KIOSK.md`
 - **LIBRETRO.md** (7 connections) — `docs/LIBRETRO.md`
-- **MFP_IACK_MEASUREMENT.md** (7 connections) — `docs/MFP_IACK_MEASUREMENT.md`
 - **HATARI_MEGASTE_AUDIT.md** (6 connections) — `docs/HATARI_MEGASTE_AUDIT.md`
-- *... and 22 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
+- [Community 222](Community_222.md) (4 shared connections)
 - [Community 442](Community_442.md) (4 shared connections)
 - [Community 635](Community_635.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 - [Community 181](Community_181.md) (1 shared connections)
 - [Community 647](Community_647.md) (1 shared connections)
 - [Community 382](Community_382.md) (1 shared connections)
 - [Community 567](Community_567.md) (1 shared connections)
-- [Community 191](Community_191.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
 - [Community 176](Community_176.md) (1 shared connections)
 - [Community 272](Community_272.md) (1 shared connections)
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 241 (100%)
+- EXTRACTED: 250 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

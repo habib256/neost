@@ -1,6 +1,6 @@
 # Community 233
 
-> 47 nodes
+> 46 nodes
 
 ## Key Concepts
 
@@ -29,18 +29,18 @@
 - **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
 - **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
 - **.paintBorderSpan()** (5 connections) — `src/core/Videl.hpp`
-- *... and 22 more nodes in this community*
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
 - [Community 162](Community_162.md) (42 shared connections)
 - [Community 170](Community_170.md) (16 shared connections)
-- [Community 167](Community_167.md) (12 shared connections)
+- [Community 167](Community_167.md) (7 shared connections)
 - [Community 193](Community_193.md) (6 shared connections)
+- [Community 557](Community_557.md) (5 shared connections)
+- [Community 225](Community_225.md) (4 shared connections)
 - [Community 360](Community_360.md) (3 shared connections)
-- [Community 398](Community_398.md) (3 shared connections)
-- [Community 357](Community_357.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 357](Community_357.md) (3 shared connections)
 - [Community 127](Community_127.md) (2 shared connections)
 
 ## Source Files
@@ -50,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 146 (74%)
-- INFERRED: 51 (26%)
+- EXTRACTED: 145 (74%)
+- INFERRED: 50 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

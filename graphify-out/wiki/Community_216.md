@@ -10,14 +10,15 @@
 - **string** (11 connections)
 - **App** (11 connections)
 - **HeatWindow** (11 connections)
-- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
 - **injKey()** (8 connections) — `src/gui/HeatMapHarness.cpp`
+- **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
 - **GLFWwindow** (7 connections)
 - **injButton()** (6 connections) — `src/gui/HeatMapHarness.cpp`
+- **HeatMapWindow.hpp** (6 connections) — `src/gui/HeatMapWindow.hpp`
 - **KeyName** (5 connections) — `src/gui/HeatMapHarness.cpp`
-- **heatHarnessFrame()** (5 connections) — `src/gui/HeatMapHarness.cpp`
 - **injModKeys()** (5 connections) — `src/gui/HeatMapHarness.cpp`
 - **windowNamed()** (5 connections) — `src/gui/HeatMapHarness.cpp`
+- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
 - **.watchRangeByIndex()** (4 connections) — `src/core/Cpu68k.hpp`
 - **dbgCentral()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **injPos()** (4 connections) — `src/gui/HeatMapHarness.cpp`
@@ -27,36 +28,34 @@
 - **postMods()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **push()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **KeyChar** (3 connections) — `src/gui/HeatMapHarness.cpp`
-- **clampAudioLatencyMs()** (3 connections) — `src/gui/AppConfig.hpp`
-- **buttonByName()** (3 connections) — `src/gui/HeatMapHarness.cpp`
+- **.operator()()** (3 connections) — `src/gui/HeatMapWindow.hpp`
 - *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (11 shared connections)
+- [Community 121](Community_121.md) (8 shared connections)
+- [Community 557](Community_557.md) (8 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
 - [Community 27](Community_27.md) (4 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 79](Community_79.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 398](Community_398.md) (2 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
+- [Community 183](Community_183.md) (4 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
+- [Community 70](Community_70.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
 - `src/core/Cpu68k.hpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
 - `src/gui/HeatMapHarness.cpp`
+- `src/gui/HeatMapWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 144 (89%)
-- INFERRED: 18 (11%)
+- EXTRACTED: 153 (93%)
+- INFERRED: 12 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

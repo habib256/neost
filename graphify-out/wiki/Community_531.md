@@ -1,46 +1,31 @@
 # Community 531
 
-> 21 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.command()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.finish()** (3 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_written_marks_logic.cpp`
+- **Rig** (9 connections) — `tests/dmasound_microwire_byte_logic.cpp`
 - **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
+- **DmaSound** (1 connections)
 - **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **indexes** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **live** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **bus** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **live** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **scheduler** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
+- **sound** (1 connections) — `tests/dmasound_microwire_byte_logic.cpp`
 
 ## Relationships
 
-- [Community 195](Community_195.md) (4 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (84%)
-- INFERRED: 6 (16%)
+- EXTRACTED: 9 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

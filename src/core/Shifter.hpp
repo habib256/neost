@@ -651,7 +651,7 @@ private:
     // Sans elle, le repli RAM fin-de-trame ré-introduisait l'artefact « dessin en
     // course avec le faisceau » (logo d'intro de Closure : effacé en fin de trame
     // → écran noir).
-    static constexpr int kSnapLead = 8;
+    static constexpr int kSnapLead = 12;
     std::vector<uint8_t>  lineSnap_;             // [scanline * kLineSnapBytes]
     std::vector<uint16_t> lineSnapLen_;          // octets valides par scanline
     std::vector<uint8_t>  lineScrollSnap_;       // scroll fin STE par scanline committée
@@ -710,6 +710,7 @@ private:
     // Le latch 336 px ajoute 8 octets, selon les priorités des bordures Glue.
     int scrollCounterAdvance(int scanline = -1) const;
     static int steBorderBytes(uint32_t borderMask);
+    static int prefetchBytes(uint32_t borderMask, Mode mode);
 
     // Enregistre une écriture palette (registre `index`) avec son cycle live dans
     // la trame, pour le re-rendu spec512. Met à jour le compteur de détection.

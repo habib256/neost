@@ -1,31 +1,34 @@
 # Community 491
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **retro_system_info** (7 connections) — `src/libretro/libretro.h`
-- **retro_get_system_info()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **block_extract** (1 connections) — `src/libretro/libretro.h`
-- **library_name** (1 connections) — `src/libretro/libretro.h`
-- **library_version** (1 connections) — `src/libretro/libretro.h`
-- **need_fullpath** (1 connections) — `src/libretro/libretro.h`
-- **valid_extensions** (1 connections) — `src/libretro/libretro.h`
+- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
 
 ## Relationships
 
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `tests/scc_ack_priority_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

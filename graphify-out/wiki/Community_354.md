@@ -1,37 +1,48 @@
 # Community 354
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **Bat2** (1 connections) — `src/io/PortDevices.hpp`
-- **Count** (1 connections) — `src/io/PortDevices.hpp`
-- **Cricket** (1 connections) — `src/io/PortDevices.hpp`
-- **JeanneDArc** (1 connections) — `src/io/PortDevices.hpp`
-- **LeaderBoard** (1 connections) — `src/io/PortDevices.hpp`
-- **Multiface** (1 connections) — `src/io/PortDevices.hpp`
-- **MusicMaster** (1 connections) — `src/io/PortDevices.hpp`
-- **None** (1 connections) — `src/io/PortDevices.hpp`
-- **ProSound** (1 connections) — `src/io/PortDevices.hpp`
-- **Rugby** (1 connections) — `src/io/PortDevices.hpp`
-- **Soccer** (1 connections) — `src/io/PortDevices.hpp`
-- **TenthFrame** (1 connections) — `src/io/PortDevices.hpp`
-- **Urc** (1 connections) — `src/io/PortDevices.hpp`
+- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
+- **.render()** (11 connections) — `src/core/Crossbar.hpp`
+- **Output** (7 connections) — `src/core/Crossbar.hpp`
+- **.applyHeadphoneResponse()** (5 connections) — `src/core/Crossbar.hpp`
+- **.discardAudio()** (5 connections) — `src/core/Crossbar.hpp`
+- **.codecMuted()** (3 connections) — `src/core/Crossbar.hpp`
+- **2026-12-04 — Falcon030 : socle, disquette HD, COMBEL, DSP56001 et Crossbar dans la machine** (2 connections) — `CHANGELOG.md`
+- **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `CHANGELOG.md`
+- **DmaSound** (1 connections)
+- **YM2149** (1 connections)
+- **Headphone** (1 connections) — `src/core/Crossbar.hpp`
+- **Monitor** (1 connections) — `src/core/Crossbar.hpp`
+- **Speaker** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 590](Community_590.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
+- [Community 133](Community_133.md) (11 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 24](Community_24.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/PortDevices.hpp`
+- `CHANGELOG.md`
+- `src/core/AudioMix.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (47%)
+- INFERRED: 25 (53%)
 - AMBIGUOUS: 0 (0%)
 
 ---

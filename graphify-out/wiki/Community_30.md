@@ -1,15 +1,16 @@
 # Community 30
 
-> 63 nodes
+> 68 nodes
 
 ## Key Concepts
 
 - **gen.py** (17 connections) — `tools/gemdos_ab/gen.py`
 - **run_gemdos_ab.py** (17 connections) — `tools/run_gemdos_ab.py`
+- **W()** (15 connections) — `tools/gemdos_ab/gen.py`
 - **run_gemdos_clock.py** (15 connections) — `tools/run_gemdos_clock.py`
-- **W()** (14 connections) — `tools/gemdos_ab/gen.py`
 - **main()** (14 connections) — `tools/run_gemdos_ab.py`
 - **mk_main()** (13 connections) — `tools/gemdos_ab/cases_main.py`
+- **make_icon.py** (13 connections) — `packaging/make_icon.py`
 - **mk_host()** (11 connections) — `tools/gemdos_ab/cases_host.py`
 - **mk_rel()** (11 connections) — `tools/gemdos_ab/cases_host.py`
 - **main()** (11 connections) — `tools/run_gemdos_clock.py`
@@ -21,25 +22,24 @@
 - **A()** (8 connections) — `tools/gemdos_ab/gen.py`
 - **cases_host.py** (8 connections) — `tools/gemdos_ab/cases_host.py`
 - **Data** (6 connections) — `tools/gemdos_ab/gen.py`
+- **main()** (6 connections) — `packaging/make_icon.py`
 - **kept()** (6 connections) — `tools/gemdos_ab/cases_main.py`
 - **.b()** (6 connections) — `tools/gemdos_ab/gen.py`
 - **.s()** (6 connections) — `tools/gemdos_ab/gen.py`
 - **L()** (6 connections) — `tools/gemdos_ab/gen.py`
 - **judge()** (6 connections) — `tools/run_gemdos_clock.py`
-- **make_icon.py** (6 connections) — `packaging/make_icon.py`
 - **cases_main.py** (6 connections) — `tools/gemdos_ab/cases_main.py`
-- **main()** (5 connections) — `packaging/make_icon.py`
-- *... and 38 more nodes in this community*
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (12 shared connections)
-- [Community 478](Community_478.md) (11 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 327](Community_327.md) (4 shared connections)
-- [Community 565](Community_565.md) (3 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 204](Community_204.md) (1 shared connections)
+- [Community 478](Community_478.md) (22 shared connections)
+- [Community 18](Community_18.md) (7 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 3](Community_3.md) (5 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
+- [Community 51](Community_51.md) (3 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
 - [Community 61](Community_61.md) (1 shared connections)
 
 ## Source Files
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 149 (81%)
-- INFERRED: 35 (19%)
+- EXTRACTED: 164 (82%)
+- INFERRED: 36 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

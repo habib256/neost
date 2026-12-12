@@ -1,13 +1,15 @@
 # Community 300
 
-> 63 nodes
+> 67 nodes
 
 ## Key Concepts
 
 - **CompDiskCatalog** (32 connections) — `src/io/CompDisks.hpp`
+- **CompDisks.cpp** (27 connections) — `src/io/CompDisks.cpp`
 - **string** (22 connections)
 - **Reader** (17 connections) — `src/io/CompDisks.cpp`
 - **.readCatalogue()** (15 connections) — `src/io/CompDisks.hpp`
+- **testCompDisks()** (12 connections) — `tests/selftest_logic.cpp`
 - **CompDiskInfo** (9 connections) — `src/io/CompDisks.hpp`
 - **.findCatalogue()** (9 connections) — `src/io/CompDisks.hpp`
 - **.find()** (8 connections) — `src/io/CompDisks.hpp`
@@ -17,40 +19,43 @@
 - **.loadSupplement()** (7 connections) — `src/io/CompDisks.hpp`
 - **FingerprintCache** (6 connections) — `src/io/CompDisks.hpp`
 - **.loadFromText()** (6 connections) — `src/io/CompDisks.hpp`
+- **.loadLegendIndex()** (6 connections) — `src/io/CompDisks.hpp`
 - **.loadLocalIndex()** (6 connections) — `src/io/CompDisks.hpp`
 - **.eat()** (6 connections) — `src/io/CompDisks.cpp`
 - **.str()** (6 connections) — `src/io/CompDisks.cpp`
 - **.ws()** (6 connections) — `src/io/CompDisks.cpp`
+- **.loadFingerprints()** (5 connections) — `src/io/CompDisks.hpp`
 - **.loadLgdIndex()** (5 connections) — `src/io/CompDisks.hpp`
 - **lowerAscii()** (5 connections) — `src/io/CompDisks.cpp`
 - **normalizedStem()** (5 connections) — `src/io/CompDisks.cpp`
 - **splitDiskName()** (5 connections) — `src/io/CompDisks.cpp`
-- **stemOf()** (5 connections) — `src/io/CompDisks.cpp`
-- **Key** (4 connections) — `src/io/CompDisks.hpp`
-- **.take()** (4 connections) — `src/io/CompDisks.cpp`
-- **.peek()** (4 connections) — `src/io/CompDisks.cpp`
-- *... and 38 more nodes in this community*
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 557](Community_557.md) (17 shared connections)
-- [Community 10](Community_10.md) (8 shared connections)
+- [Community 594](Community_594.md) (5 shared connections)
 - [Community 87](Community_87.md) (5 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 487](Community_487.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 445](Community_445.md) (1 shared connections)
+- [Community 539](Community_539.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/CompDisks.cpp`
 - `src/io/CompDisks.hpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 141 (90%)
-- INFERRED: 16 (10%)
+- EXTRACTED: 156 (89%)
+- INFERRED: 20 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

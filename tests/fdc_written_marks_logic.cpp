@@ -6,6 +6,7 @@
 #include "core/Scheduler.hpp"
 #include "core/YM2149.hpp"
 #include "io/Fdc.hpp"
+#include "io/WrittenTrack.hpp"
 #include "io/Mfp.hpp"
 #include <algorithm>
 #include <cstdio>
@@ -129,6 +130,18 @@ int testFdcWrittenMarks() {
             c.equal("CRC d'ID en clair juste", s[2].idCrcOk, true);
             c.equal("ID sans données", s[3].hasData, false);
             c.equal("CRC données faux", s[4].hasData && !s[4].dataCrcOk && s[4].deleted, true);
+        }
+        // $F5 recharge le CRC à chaque fois ([B] p. 1-13) : l'ID d'une synchro de trois, quatre ou
+        // huit $F5 se relit avec un CRC juste.
+        c.equal("CRC de A1 A1 A1", int(crc16({0xA1, 0xA1, 0xA1})), int(wdtrack::kCrcAfterSync));
+        for (int marks : {3, 4, 8}) {
+            std::vector<uint8_t> many(20, 0x4E);
+            many.insert(many.end(), size_t(marks), 0xF5);
+            many.insert(many.end(), {0xFE, 0, 0, 1, 2, 0xF7});
+            many.resize(200, 0x4E);
+            const auto ids = Fdc::parseWrittenTrack(many.data(), int(many.size()), 6250);
+            c.equal("synchro longue : un ID", int(ids.size()), 1);
+            c.equal("synchro longue : CRC juste", !ids.empty() && ids[0].idCrcOk, true);
         }
         // Deux $F5 seulement : pas de marque ([B] p. 1-18, « exactly 3 bytes of A1 »).
         std::vector<uint8_t> two = {0x4E, 0xF5, 0xF5, 0xFE, 0, 0, 1, 2, 0xF7};

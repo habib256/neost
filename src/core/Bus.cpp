@@ -1412,11 +1412,11 @@ void Bus::wrShifter(uint32_t a, uint8_t v) {
 // $FF8800-$FF88FF (le matériel ne décode que A1, cf. Hatari IoMem_Init shadow PSG) :
 // psg->read8 décode par (addr & 3), donc le miroir est géré tel quel.
 uint8_t Bus::rdPsg(uint32_t a) {
-    if (cpu) cpu->addPsgWaitCycles();     // wait state YM2149 (4 cyc / 1er accès instr.)
+    if (cpu) cpu->addPsgWaitCycles(a);     // wait state YM2149 (4 cyc / 1er accès instr.)
     return psg->read8(a);
 }
 void Bus::wrPsg(uint32_t a, uint8_t v) {
-    if (cpu) cpu->addPsgWaitCycles();
+    if (cpu) cpu->addPsgWaitCycles(a);
     // Écriture OCTET (ou movep) sur adresse IMPAIRE : ombre du registre pair — le YM
     // ne décode pas A0, $FF8801 agit comme $FF8800 (sélecteur) et $FF8803 comme
     // $FF8802 (donnée). Port de PSG_ff8801/ff8803_WriteByte (le fix « X-Out musique

@@ -1029,6 +1029,9 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
     // [F] Fenêtre exacte (16 cycles pile, haute posée sur la ligne même) : seul cas exhibé. Le
     //     banc RTL corrigé rend une autre géométrie à 20 cycles et une ligne instable à 24.
     //     Tranché par : une capture d'un vrai STE ou d'un STF en WS2.
+    // Seule l'impulsion qui OUVRE la bordure compte : un stabilisateur de fin de ligne tenu 16 cycles
+    // (440 → 456) laisse une ligne classique. [D-RTL] fx68k + GSTMCU + Shifter (shifter_video.v
+    // @ 4a6db7cc) : mots affichés identiques à ceux de la ligne 0/8, tools/run_stcpu_shifter.py.
     // Impulsion de fin de ligne du listing OSSC à 230 octets. Les bords mesurés
     // ne renseignent pas la sortie pour une impulsion d'une autre durée.
     // À 504, après HSYNC, la boucle à 224 octets prépare le bord gauche suivant.
@@ -1039,11 +1042,19 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
     }
     if (newRes == 2) { hiLine = line; hiCyc = lineCycles; }
     static const int hiStab = [] { const char* s = std::getenv("NEOST_HISTAB"); return s ? std::atoi(s) : 3; }();
-    if (prevRes == 2 && newRes == 0 && hiLine == line && (GL.borderMask & LEFT_OFF)
+    if (prevRes == 2 && newRes == 0 && hiLine == line && hiCyc <= LINE_HI_STAB_OPEN && (GL.borderMask & LEFT_OFF)
         && lineCycles - hiCyc == LINE_HI_STAB_LEN && (hiStab & (machineIsSte(*machine) ? 2 : 1))) {
         NEOST_F("glue.hi_stab_window");
         GL.borderMask = (GL.borderMask & ~LEFT_OFF) | LEFT_OFF_MED | HI_STAB;
         GL.displayPixelShift = 0;
+    }
+    // Bordure ouverte, basse résolution rendue au cycle 12 et non 8 : ligne classique sans scroll fin, autre
+    // alignement des plans quand le STE précharge un mot (cf. Shifter::renderGlueFrame). Seule la date du
+    // retour compte, pas la durée : [D-RTL] 0 → 12 et 508 → 12 identiques (tools/run_stcpu_shifter.py).
+    if (prevRes == 2 && newRes == 0 && lineCycles == LINE_LEFT_LOW_12 && (GL.borderMask & LEFT_OFF)
+        && machineIsSte(*machine)) {
+        NEOST_F("glue.left_low_12");
+        GL.borderMask |= LEFT_OFF_LO12;
     }
 }
 
@@ -1483,6 +1494,22 @@ bool Shifter::glueSelfTest() {
     chk("histab DE_start", glue_.lines[100].displayStartCycle, T.HDE_On_Hi);
     run({ {100,0,1,0x02}, {100,8,0,0x02}, {100,20,1,0x00} });
     chk("histab 20 mask", (glue_.lines[100].borderMask & (glue::LEFT_OFF | glue::HI_STAB)), glue::LEFT_OFF);
+    // Basse rendue au cycle 12 (Big Wobble, Tekila) : retrait simple, qualifié sur STE seulement ; à 8, rien.
+    {
+        const MachineType old = bus_.machine;
+        for (const MachineType m : { MachineType::Ste, MachineType::St }) {
+            bus_.machine = m;
+            run({ {100,0,1,0x02}, {100,12,1,0x00} });
+            chk("low12 mask", glue_.lines[100].borderMask & (glue::LEFT_OFF | glue::LEFT_OFF_LO12),
+                glue::LEFT_OFF | (m == MachineType::Ste ? glue::LEFT_OFF_LO12 : 0));
+            run({ {99,508,1,0x02}, {100,12,1,0x00} });
+            chk("low12 508 mask", glue_.lines[100].borderMask & (glue::LEFT_OFF | glue::LEFT_OFF_LO12),
+                glue::LEFT_OFF | (m == MachineType::Ste ? glue::LEFT_OFF_LO12 : 0));
+            run({ {100,0,1,0x02}, {100,8,1,0x00} });
+            chk("low8 mask", glue_.lines[100].borderMask & (glue::LEFT_OFF | glue::LEFT_OFF_LO12), glue::LEFT_OFF);
+        }
+        bus_.machine = old;
+    }
 
     // 12. STE seulement — retrait gauche COURT (LEFT_OFF_2_STE) : hi-rés @ 2 puis
     // lo-rés PILE au cycle 4 (HDE_On_Hi) → +20 octets, DE_start 16, écran −8 px.
@@ -1496,7 +1523,7 @@ bool Shifter::glueSelfTest() {
         chk("left2ste 336 DE_start", glue_.lines[100].displayStartCycle, T.Preload_Start_Hi);
         chk("left2ste 336 extra", scrollCounterAdvance(100), 8);
         run({ {100,2,1,0x02}, {100,8,1,0x00} });
-        chk("leftoff 336 no extra", scrollCounterAdvance(100), 0);
+        chk("leftoff 336 one word", scrollCounterAdvance(100), 2);
         steBorderFlag_ = false;
 
         // Latch 336 px et save-state : mêmes MMIO que le programme oracle.
@@ -1540,6 +1567,16 @@ bool Shifter::glueSelfTest() {
         chk("8264 keeps prefetch", hwScrollPrefetch, true);
         chk("8264 offset", hwScrollCount, 3);
         chk("8264 stride prefetch", scrollCounterAdvance(), 8);
+        // Ligne ouverte en haute résolution (retrait gauche) : un mot, pas un par plan (E605, STE).
+        if (glue_.lines.size() <= 100) glue_.lines.resize(101);
+        {
+            const uint32_t saved = glue_.lines[100].borderMask;
+            glue_.lines[100].borderMask = glue::LEFT_OFF;
+            chk("leftoff prefetch 1 word", scrollCounterAdvance(100), 2);
+            glue_.lines[100].borderMask = glue::RIGHT_OFF;
+            chk("rightoff prefetch 4 words", scrollCounterAdvance(100), 8);
+            glue_.lines[100].borderMask = saved;
+        }
         // … et sans $FF8265 > 0 préalable (NOSCROLL = 1 depuis le reset) : pas de prefetch.
         reset(); sync = 2; beginFrame(); write8(0xFF8264, 3);
         chk("8264 no prefetch", hwScrollPrefetch, false);

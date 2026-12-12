@@ -1,62 +1,57 @@
 # Community 157
 
-> 31 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **main()** (99 connections) — `src/headless/main_headless.cpp`
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
-- **Cpu68k** (4 connections) — `src/core/Tracer.hpp`
-- **argHex()** (4 connections) — `src/headless/main_headless.cpp`
-- **argU32()** (4 connections) — `src/headless/main_headless.cpp`
-- **badArg()** (4 connections) — `src/headless/main_headless.cpp`
-- **.mfpPhaseForSeed()** (3 connections) — `src/core/Machine.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **argFrame()** (3 connections) — `src/headless/main_headless.cpp`
-- **.close()** (2 connections) — `src/core/Tracer.hpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **usage()** (2 connections) — `src/headless/main_headless.cpp`
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- *... and 6 more nodes in this community*
+- **run_os_judges.py** (34 connections) — `tools/run_os_judges.py`
+- **case_mint_netusbee()** (14 connections) — `tools/run_os_judges.py`
+- **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
+- **case_mint()** (9 connections) — `tools/run_os_judges.py`
+- **headless()** (7 connections) — `tools/run_os_judges.py`
+- **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
+- **mint_tree()** (7 connections) — `tools/run_os_judges.py`
+- **main()** (6 connections) — `tools/run_os_judges.py`
+- **media()** (6 connections) — `tools/run_os_judges.py`
+- **TcpPeer** (5 connections) — `tools/run_os_judges.py`
+- **judge_mint()** (5 connections) — `tools/run_os_judges.py`
+- **launcher()** (5 connections) — `tools/run_os_judges.py`
+- **make_image()** (5 connections) — `tools/run_os_judges.py`
+- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
+- **rom()** (5 connections) — `tools/run_os_judges.py`
+- **mget()** (4 connections) — `tools/run_os_judges.py`
+- **prg()** (4 connections) — `tools/run_os_judges.py`
+- **usb_file()** (4 connections) — `tools/run_os_judges.py`
+- **words()** (4 connections) — `tools/run_os_judges.py`
+- **sha256()** (3 connections) — `tools/run_os_judges.py`
+- **typed()** (2 connections) — `tools/run_os_judges.py`
+- **.__init__()** (1 connections) — `tools/run_os_judges.py`
+- **.run()** (1 connections) — `tools/run_os_judges.py`
+- **CompletedProcess** (1 connections)
+- **Reçoit NETUSBEE_DATA octets puis répond leur MD5 (32 caractères).** (1 connections) — `tools/run_os_judges.py`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (13 shared connections)
-- [Community 573](Community_573.md) (12 shared connections)
-- [Community 196](Community_196.md) (7 shared connections)
-- [Community 398](Community_398.md) (5 shared connections)
-- [Community 139](Community_139.md) (5 shared connections)
-- [Community 40](Community_40.md) (5 shared connections)
-- [Community 47](Community_47.md) (5 shared connections)
-- [Community 405](Community_405.md) (4 shared connections)
-- [Community 185](Community_185.md) (4 shared connections)
-- [Community 179](Community_179.md) (4 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
+- [Community 478](Community_478.md) (15 shared connections)
+- [Community 565](Community_565.md) (5 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 327](Community_327.md) (4 shared connections)
+- [Community 3](Community_3.md) (3 shared connections)
+- [Community 412](Community_412.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
-- `src/headless/main_headless.cpp`
+- `tools/run_os_judges.py`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (55%)
-- INFERRED: 66 (45%)
+- EXTRACTED: 99 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

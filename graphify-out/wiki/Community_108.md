@@ -32,9 +32,9 @@
 
 ## Relationships
 
-- [Community 97](Community_97.md) (4 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
 - [Community 3](Community_3.md) (3 shared connections)
-- [Community 36](Community_36.md) (1 shared connections)
+- [Community 478](Community_478.md) (1 shared connections)
 
 ## Source Files
 

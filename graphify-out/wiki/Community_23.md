@@ -1,13 +1,17 @@
 # Community 23
 
-> 29 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **net_gateway80.py** (14 connections) — `tools/net_gateway80.py`
+- **threading** (13 connections)
 - **net_localdns.py** (9 connections) — `tools/net_localdns.py`
 - **handle()** (8 connections) — `tools/net_gateway80.py`
+- **quiet()** (7 connections) — `tools/check_net_helpers.py`
+- **DnsCases** (6 connections) — `tools/check_net_helpers.py`
 - **GatewayCases** (5 connections) — `tools/check_net_helpers.py`
+- **query()** (5 connections) — `tools/check_net_helpers.py`
 - **local_peer()** (5 connections) — `tools/net_gateway80.py`
 - **read_head()** (5 connections) — `tools/net_gateway80.py`
 - **serve()** (5 connections) — `tools/net_gateway80.py`
@@ -15,28 +19,27 @@
 - **upstream_host()** (5 connections) — `tools/net_gateway80.py`
 - **local_peer()** (5 connections) — `tools/net_localdns.py`
 - **ipaddress** (5 connections)
+- **.test_unknown_name_is_nxdomain()** (4 connections) — `tools/check_net_helpers.py`
 - **reply()** (4 connections) — `tools/net_localdns.py`
 - **serve()** (4 connections) — `tools/net_localdns.py`
+- **.test_malformed_questions()** (3 connections) — `tools/check_net_helpers.py`
 - **.test_only_loopback_peers_are_served()** (3 connections) — `tools/check_net_helpers.py`
+- **.test_query_is_answered_with_the_gateway()** (3 connections) — `tools/check_net_helpers.py`
+- **.test_response_packet_is_never_answered()** (3 connections) — `tools/check_net_helpers.py`
 - **.test_this_machine_is_never_the_upstream()** (3 connections) — `tools/check_net_helpers.py`
 - **main()** (3 connections) — `tools/net_gateway80.py`
 - **main()** (3 connections) — `tools/net_localdns.py`
-- **.test_complete_header_is_returned()** (2 connections) — `tools/check_net_helpers.py`
-- **.test_endless_header_is_dropped()** (2 connections) — `tools/check_net_helpers.py`
-- **.test_host_header()** (2 connections) — `tools/check_net_helpers.py`
-- **pump()** (2 connections) — `tools/net_gateway80.py`
-- **qname()** (2 connections) — `tools/net_localdns.py`
-- **resolver()** (1 connections) — `tools/check_net_helpers.py`
-- **Vrai si l'appelant est sur la boucle locale (le NAT de NeoST en sort).** (1 connections) — `tools/net_gateway80.py`
-- **En-tête de la première requête, ou None (connexion fermée, en-tête sans fin).** (1 connections) — `tools/net_gateway80.py`
-- *... and 4 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 70](Community_70.md) (5 shared connections)
-- [Community 478](Community_478.md) (3 shared connections)
+- [Community 478](Community_478.md) (12 shared connections)
+- [Community 204](Community_204.md) (7 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 161](Community_161.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 60 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 87 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

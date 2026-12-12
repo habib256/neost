@@ -1,43 +1,62 @@
 # Community 65
 
-> 14 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
-- **provisionSaveFloppy()** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **writeSaveFloppy()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
-- **string** (2 connections)
-- **size_t** (1 connections)
+- **HeatMapView.hpp** (50 connections) — `src/core/HeatMapView.hpp`
+- **HeatMapView.hpp** (46 connections) — `src/core/HeatMapView.hpp`
+- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
+- **HeatMap.hpp** (11 connections) — `src/core/HeatMap.hpp`
+- **HeatMap.hpp** (10 connections) — `src/core/HeatMap.hpp`
+- **AxisLabel** (9 connections) — `src/core/HeatMapView.hpp`
+- **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
+- **RangeSummary** (8 connections) — `src/core/HeatMapView.hpp`
+- **MapKey** (8 connections) — `src/core/HeatMapView.hpp`
+- **HeatSession.hpp** (8 connections) — `src/core/HeatSession.hpp`
+- **ComposeTap** (5 connections) — `src/core/HeatMapView.hpp`
+- **Rgb** (5 connections) — `src/core/HeatMapView.hpp`
+- **CellSpan** (5 connections) — `src/core/HeatMapView.hpp`
+- **WatchSpan** (5 connections) — `src/core/HeatMapView.hpp`
+- **Scheduler** (4 connections) — `src/core/HeatMap.hpp`
+- **registerRegion()** (3 connections) — `src/core/HeatMapView.hpp`
+- **Bus** (2 connections) — `src/core/HeatMapView.hpp`
+- **App** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **Machine** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **focus** (1 connections) — `src/core/HeatMapView.hpp`
+- **moved** (1 connections) — `src/core/HeatMapView.hpp`
+- **row** (1 connections) — `src/core/HeatMapView.hpp`
+- **seg** (1 connections) — `src/core/HeatMapView.hpp`
+- **tick** (1 connections) — `src/core/HeatMapView.hpp`
+- **y** (1 connections) — `src/core/HeatMapView.hpp`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 48](Community_48.md) (16 shared connections)
-- [Community 165](Community_165.md) (6 shared connections)
-- [Community 609](Community_609.md) (6 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 235](Community_235.md) (4 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 127](Community_127.md) (17 shared connections)
+- [Community 221](Community_221.md) (11 shared connections)
+- [Community 82](Community_82.md) (11 shared connections)
+- [Community 223](Community_223.md) (10 shared connections)
+- [Community 618](Community_618.md) (10 shared connections)
+- [Community 557](Community_557.md) (8 shared connections)
+- [Community 141](Community_141.md) (7 shared connections)
+- [Community 475](Community_475.md) (7 shared connections)
+- [Community 146](Community_146.md) (5 shared connections)
+- [Community 60](Community_60.md) (4 shared connections)
+- [Community 194](Community_194.md) (4 shared connections)
+- [Community 464](Community_464.md) (4 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatMapView.hpp`
+- `src/core/HeatSession.hpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (78%)
-- INFERRED: 13 (22%)
+- EXTRACTED: 182 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
