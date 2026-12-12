@@ -47,7 +47,7 @@ bool looksLikeTosRom(const std::string& path) {
 }
 
 bool isFloppyImageExtension(std::string_view ext) {
-    return ext == ".st" || ext == ".msa" || ext == ".dim" || ext == ".stx" || ext == ".ipf" || ext == ".ctr";
+    return ext == ".st" || ext == ".msa" || ext == ".dim" || ext == ".stx" || ext == ".ipf" || ext == ".ctr" || ext == ".stt";
 }
 
 bool isFloppyImageName(const std::string& path) {

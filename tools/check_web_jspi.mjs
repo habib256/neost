@@ -32,6 +32,8 @@
 //    machines : TT030 et Falcon030 (?machine=tt|falcon, ?mem=, ?monitor=) jusqu'au
 //               bureau d'EmuTOS 512 Ko ; ROM, RAM et machine au journal du cœur ;
 //    profiles : menu des modèles (core/MachinePresets.hpp) — liste tirée du cœur,
+//    falcontrace (sur demande) : Lockup natif/web, avec et sans pauses de l'hôte ;
+//               compare les traces VIDEL, DMA audio et DSP avant la sortie hôte.
 //               ?profile=falcon040 développé et démarré, choix du 520 ST dans la liste ;
 //    drives   : TT-RAM (?ttram=), image de disque dur (SCSI 0 du TT, IDE maître du
 //               Falcon), CD (.cue avec ses fichiers, puis .iso à chaud, éjection) par
@@ -204,6 +206,28 @@ function probeSource(cfg) {
   return `(() => {
   const cfg = ${JSON.stringify(cfg)};
   const T = window.__jt = { parked: [], ticks: [], perTurn: [], cur: 0, thrown: 0 };
+  if (cfg.falconTrace) {
+    T.falconLines = [];
+    T.falconCount = 0;
+    const log = console.log;
+    console.log = function (line, ...rest) {
+      if (typeof line === 'string' && /^falcon-(trace|event) /.test(line)) {
+        if (line.startsWith('falcon-trace ')) T.falconCount++;
+        T.falconLines.push(line);
+      } else log.call(console, line, ...rest);
+    };
+    window.addEventListener('neost-ready', () => {
+      Module._neost_set_falcon_trace(cfg.falconTrace, cfg.detailFrame || 0);
+    }, { once: true });
+  }
+  if (cfg.hostPauseMs) {
+    T.hostPauses = 0;
+    setInterval(() => {
+      const end = performance.now() + cfg.hostPauseMs;
+      while (performance.now() < end) { /* On retient le fil hôte, pas l'horloge Atari. */ }
+      T.hostPauses++;
+    }, 420);
+  }
   if (cfg.rafHz) {
     // rAF bridé : les rappels sont servis par lots, à cfg.rafHz, comme un écran lent.
     let q = [];
@@ -498,6 +522,103 @@ async function maxGapAfter(cdp, t0, ms) {
     return m; })()`);
 }
 
+function childOutput(cmd, args, env = process.env) {
+  return new Promise((resolve, reject) => {
+    const proc = spawn(cmd, args, { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '', err = '';
+    proc.stdout.setEncoding('utf8').on('data', chunk => { out += chunk; });
+    proc.stderr.setEncoding('utf8').on('data', chunk => { err += chunk; });
+    proc.on('error', reject);
+    proc.on('close', (code, signal) => {
+      if (code !== 0) reject(new Error(`${cmd}: exit ${code ?? signal}\n${err.slice(-6000)}`));
+      else resolve(out.split('\n'));
+    });
+  });
+}
+
+async function lockupTrace(cdp, base, wasmDir, frames, detail) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'neost-lockup-'));
+  const traceOf = (lines) => lines.filter(line => /^falcon-trace /.test(line));
+  const reportOf = (lines) => lines.filter(line => /^(?:falcon-trace|falcon-event) /.test(line));
+  try {
+    const zip = path.join(wasmDir, 'demos/lockup_v13.zip');
+    await childOutput('unzip', ['-q', '-o', zip, '-d', tmp]);
+    const disk = path.join(tmp, 'diskA.st');
+    fs.copyFileSync(path.join(ROOT, 'disks/diskA.st'), disk);
+    const env = { ...process.env, NEOST_FALCON_TRACE: `${frames}:${detail}` };
+    const desktop = process.argv.includes('--trace-desktop');
+    let exe = path.join(ROOT, 'build/neost-headless');
+    let args = [
+      'roms/etos512us.img', '--machine', 'falcon', '--mem', '14m', '--monitor', 'rgb',
+      '--disk', disk, '--disk-ro', '--gemdos', path.join(tmp, 'Demo'), '--auto', 'DEMO.TOS',
+      '--frames', String(frames),
+    ];
+    if (desktop) {
+      exe = path.join(tmp, 'app/neost');
+      fs.mkdirSync(path.dirname(exe));
+      fs.copyFileSync(path.join(ROOT, 'build/neost'), exe);
+      fs.chmodSync(exe, 0o755);
+      fs.writeFileSync(path.join(tmp, 'neost.cfg'), [
+        'machine=falcon', 'mem=14m', 'falcon_monitor=rgb', 'drivesound=0',
+        'rom=' + path.join(ROOT, 'roms/etos512us.img'), 'disk=' + disk,
+        'gemdos=' + path.join(tmp, 'Demo'), '',
+      ].join('\n'));
+      args = ['--auto', 'DEMO.TOS', '--run-frames', String(frames)];
+    }
+    const nativeLines = await childOutput(exe, args, env);
+    const reportDir = argValue('--trace-out', '');
+    const save = (name, lines) => {
+      if (reportDir) {
+        fs.mkdirSync(reportDir, { recursive: true });
+        fs.writeFileSync(path.join(reportDir, name + '.log'), reportOf(lines).join('\n') + '\n');
+      }
+    };
+    save('native', nativeLines);
+    const native = traceOf(nativeLines);
+    const active = native.findIndex(row => / dma=[1-9]\d{2,}:/.test(row) && / dsp=[1-9]\d{2,}:/.test(row));
+    if (native.length !== frames || active < 0) {
+      throw new Error('incomplete native Lockup trace: increase --trace-frames until DMA and DSP are active');
+    }
+    console.log(`[falcon-trace] ${desktop ? 'bureau' : 'headless'}: DMA et DSP actifs ensemble à partir de la trame ${active + 1}`);
+    let same = true;
+    for (const [name, host] of [['web', {}], ['web-stressed', { rafHz: 30, hostPauseMs: 95 }]]) {
+      await loadPage(cdp, base, '?demo=lockup', { falconTrace: frames, detailFrame: detail, ...host });
+      await cdp.send('Runtime.evaluate', { expression: 'unlockAudio()', userGesture: true });
+      const end = Date.now() + Math.ceil(frames / 15 + 20) * 1000;
+      while (await cdp.ev('__jt.falconCount') < frames && Date.now() < end) await sleep(200);
+      const lines = await cdp.ev('__jt.falconLines');
+      const trace = traceOf(lines);
+      save(name, lines);
+      const stats = await cdp.ev('({ audio: au.ctx?.state, underruns: au.underruns, pauses: __jt.hostPauses || 0, maxRafGapMs: __jt.ticks.reduce((m, t, i, a) => i ? Math.max(m, t - a[i - 1]) : m, 0) })');
+      console.log(`[falcon-trace] ${name}: ${trace.length}/${frames} trames, hôte ${JSON.stringify(stats)}`);
+      const pixels = (line) => line?.split(' ')[6];
+      const bootPixels = native.slice(0, active).map((line, i) => pixels(line) !== pixels(trace[i]) ? i + 1 : 0).filter(Boolean);
+      if (bootPixels.length) {
+        console.log(`[falcon-trace] ${name}: pixels du démarrage différents sur ${bootPixels.length} trames (${bootPixels[0]} à ${bootPixels.at(-1)}), comparés à part`);
+      }
+      const first = native.findIndex((line, i) => {
+        if (i >= active) return line !== trace[i];
+        const events = (row) => row?.split(' ').slice(0, 6).join(' ');
+        return events(line) !== events(trace[i]);
+      });
+      if (first < 0 && trace.length === frames) continue;
+      same = false;
+      const i = first < 0 ? frames : first;
+      const a = native[i]?.split(' ') || [], b = trace[i]?.split(' ') || [];
+      const channels = ['trame', 'durée', 'VIDEL', 'DMA', 'DSP', 'pixels'].filter((_, lane) => a[lane + 1] !== b[lane + 1]);
+      console.log(`[falcon-trace] ${name}: premier écart trame ${i + 1} (${channels.join(', ')})\n  natif: ${native[i]}\n  web:   ${trace[i]}`);
+      if (detail === i + 1) {
+        const aEvents = nativeLines.filter(line => line.startsWith(`falcon-event ${detail} `));
+        const bEvents = lines.filter(line => line.startsWith(`falcon-event ${detail} `));
+        const event = aEvents.findIndex((line, j) => line !== bEvents[j]);
+        const j = event < 0 ? aEvents.length : event;
+        console.log(`[falcon-trace] premier événement différent: ${aEvents[j]} / ${bEvents[j]}`);
+      }
+    }
+    return same;
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
 // -----------------------------------------------------------------------------
 async function main() {
   const wasmDir = path.resolve(process.env.NEOST_WASM_DIR || path.join(ROOT, 'wasm'));
@@ -572,6 +693,59 @@ async function main() {
   const bootHog = async () => { await mount(cdp, 1); };
 
   try {
+    if (only.includes('falcontrace')) {
+      if (browser !== 'chrome') throw new Error('the Lockup trace bench uses Chrome CDP');
+      const frames = Number(argValue('--trace-frames', '1800'));
+      const detail = Number(argValue('--trace-detail', '0'));
+      if (!Number.isInteger(frames) || frames < 1 || frames > 100000 ||
+          !Number.isInteger(detail) || detail < 0 || detail > frames) throw new Error('invalid trace range');
+      check(await lockupTrace(cdp, base, wasmDir, frames, detail), 'Lockup: identical guest traces under host jitter');
+    }
+    if (want('speedstt')) {
+      await loadPage(cdp, base, '?machine=falcon&mem=4m', { falconTrace: 10000 });
+      const speed = (percent) => cdp.ev(`(() => {
+        const select = document.getElementById('machineSpeed');
+        select.value = String(${percent});
+        select.dispatchEvent(new Event('change'));
+        return __jt.falconCount;
+      })()`);
+      const measure = async (percent) => {
+        const before = await speed(percent);
+        const start = Date.now();
+        await sleep(1800);
+        return (await cdp.ev('__jt.falconCount') - before) * 1000 / (Date.now() - start);
+      };
+      const real = await measure(100), slow = await measure(50), fast = await measure(200);
+      await speed(100);
+      console.log(`[web-jspi] machine speed: 50% ${slow.toFixed(1)}, 100% ${real.toFixed(1)}, 200% ${fast.toFixed(1)} fps`);
+      check(real > 30 && slow / real > 0.42 && slow / real < 0.59,
+            'Machine speed: dropdown halves the guest frame rate');
+      check(fast / real > 1.65 && fast / real < 2.25, 'Machine speed: dropdown doubles the guest frame rate');
+
+      const size = 14 + 6268;
+      const raw = Buffer.alloc(20 + size, 0x4e);
+      raw.set([0x53,0x54,0x45,0x4d,1,0,0,0,1,0,1,0,1,0,20,0,0,0,0,0], 0);
+      raw.writeUInt16LE(size, 18);
+      raw.set([0x54,0x52,0x43,0x4b,2,0,0,0,0,0,14,0,0,0], 20);
+      raw.writeUInt16LE(6268, 32);
+      const submit = (data, name) => cdp.ev(`(() => {
+        const dt = new DataTransfer();
+        dt.items.add(new File([Uint8Array.from(atob('${data.toString('base64')}'), ch => ch.charCodeAt(0))], '${name}'));
+        document.getElementById('bezel').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true }));
+        return true;
+      })()`);
+      await submit(raw, 'track.stt');
+      const until = Date.now() + 5000;
+      while (await cdp.ev("driveA !== '/uploads/track.stt'") && Date.now() < until) await sleep(50);
+      check(await cdp.ev("driveA === '/uploads/track.stt' && !document.getElementById('btnDownloadA').disabled"),
+            'STT: raw Steem disk mounts through the web drop handler');
+      await submit(raw.subarray(0, -1), 'broken.stt');
+      const refused = Date.now() + 5000;
+      while (!(await cdp.ev("document.getElementById('status').textContent.includes('Cannot mount broken.stt')"))
+             && Date.now() < refused) await sleep(50);
+      check(await cdp.ev("driveA === '/uploads/track.stt' && !Module.FS.analyzePath('/uploads/broken.stt').exists"),
+            'STT: truncated image is refused and leaves the mounted disk intact');
+    }
     if (want('nominal')) {
       const s60 = await blit('nominal 60 Hz', '?machine=ste', {}, bootHog);
       check(s60 && s60.frames > 100, 'STE 60 Hz: the blit is parked (frames delivered during it)');

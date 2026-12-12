@@ -431,6 +431,7 @@ struct App {
     bool driveSoundOn    = false;          // …et le réglage drivesound= les demande
     // Cadence : échéance réelle de la PROCHAINE trame émulée (cf. la boucle).
     std::chrono::steady_clock::time_point emuNext{};
+    int machineSpeed = 100;
     double lastMx = 0, lastMy = 0;         // dernière position curseur (deltas souris)
     // Reste FRACTIONNAIRE du delta souris mis à l'échelle (cf. mouseSpeed) : ce qui
     // n'atteint pas un pas entier est reporté, sinon un réglage < 1 perdrait tous les

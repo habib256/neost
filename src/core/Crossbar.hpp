@@ -35,6 +35,7 @@
 #include <functional>
 #include <vector>
 
+#include "core/FalconTrace.hpp"
 #include "io/Dsp56001.hpp"
 
 class StateArchive;
@@ -114,6 +115,7 @@ public:
     // `sync(date)` doit amener le DSP à `date` avant chaque échange SSI (le socle :
     // dsp.runUntil(date × 4)). Le Crossbar s'enregistre comme DspSsiLink du DSP.
     void attachDsp(Dsp56001* dsp, std::function<void(int64_t date)> sync);
+    void setTrace(neost::FalconTrace* trace) { trace_ = trace; }
     void dspSsiPlayRequest() override;
     void dspSsiRecordFrame(bool frame) override;
 
@@ -307,4 +309,5 @@ private:
     std::function<int64_t()> clock_;
     Dsp56001* dsp_ = nullptr;
     std::function<void(int64_t)> dspSync_;
+    neost::FalconTrace* trace_ = nullptr;
 };

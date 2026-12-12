@@ -70,5 +70,6 @@ void DriveSound::render(float* stereo, uint32_t frames) {
     }
     read_.store(read, std::memory_order_release);
     std::fill_n(stereo, std::size_t(frames) * 2, 0.0f);
-    mixer_.mix(stereo, int(frames), enabled ? gain_.load(std::memory_order_relaxed) : 0.0f);
+    mixer_.mix(stereo, int(frames), enabled ? gain_.load(std::memory_order_relaxed) : 0.0f,
+               speed_.load(std::memory_order_relaxed) / 100.0);
 }

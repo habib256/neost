@@ -1,7 +1,7 @@
 # Software Information
 display_name = "Atari - ST/STE/TT/Falcon (NeoST)"
 authors = "VERHILLE Arnaud"
-supported_extensions = "st|msa|dim|stx|ipf|ctr|m3u|m3u8|prg|tos|ttp|app|gtp|stc|cart|hd|vhd|raw|acsi|ahd|scsi|shd|ide|gem|iso|cue|zip|zst|7z|gz"
+supported_extensions = "st|msa|dim|stt|stx|ipf|ctr|m3u|m3u8|prg|tos|ttp|app|gtp|stc|cart|hd|vhd|raw|acsi|ahd|scsi|shd|ide|gem|iso|cue|zip|zst|7z|gz"
 corename = "NeoST"
 categories = "Emulator"
 license = "GPLv3"

@@ -53,10 +53,11 @@ MidiOutHost::~MidiOutHost() {
 // -----------------------------------------------------------------------------
 //  Livraison horodatée
 // -----------------------------------------------------------------------------
-void MidiOutHost::anchor(int64_t cycle, std::chrono::steady_clock::time_point hostTime) {
+void MidiOutHost::anchor(int64_t cycle, std::chrono::steady_clock::time_point hostTime, int speed) {
     {
         std::lock_guard<std::mutex> lk(mtx_);
         anchorCycle_ = cycle; anchorHost_ = hostTime; anchored_ = true;
+        anchorSpeed_ = speed;
         // Une trame sans octet du ST (entre deux horloges lentes) doit tout de même
         // faire partir les Quarter Frames dus : l'ancre de trame les rattrape.
         mtc_.setCpuHz(neost::pacing::cpuHz());
@@ -74,7 +75,7 @@ void MidiOutHost::setMtcRate(int rate) {
 
 std::chrono::steady_clock::time_point MidiOutHost::whenFor_(int64_t cycle) const {
     if (!anchored_) return std::chrono::steady_clock::now();
-    const double dt = double(cycle - anchorCycle_) / neost::pacing::cpuHz();
+    const double dt = neost::pacing::frameMillis(cycle - anchorCycle_, anchorSpeed_) / 1000.0;
     return anchorHost_ + std::chrono::microseconds(int64_t(dt * 1e6))
          + std::chrono::milliseconds(leadMs_.load(std::memory_order_relaxed));
 }

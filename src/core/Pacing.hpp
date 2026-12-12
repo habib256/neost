@@ -131,9 +131,20 @@ inline void setQuartzGlobal(Quartz q) {
 // 501×224 ≈ 13,99 ms (mono 71 Hz). Un bridage fixe à 20 ms ralentissait un écran
 // 60 Hz de ~17 % — musique traînante et anneau audio affamé. Et elle suit le QUARTZ :
 // à 8,054 MHz la même trame dure 0,41 % de moins.
-inline double  frameMillis(int64_t frameCycles) { return double(frameCycles) * 1000.0 / cpuHz(); }
-inline int64_t frameNanos (int64_t frameCycles) {
-    return static_cast<int64_t>(double(frameCycles) * 1e9 / cpuHz());
+// Vitesse de présentation. Le Scheduler et les quartz des puces gardent leurs unités.
+inline constexpr int kMachineSpeeds[] = {25, 50, 75, 100, 150, 200, 400};
+inline bool validMachineSpeed(int percent) {
+    for (int speed : kMachineSpeeds) if (speed == percent) return true;
+    return false;
+}
+inline uint32_t guestAudioRate(uint32_t hostRate, int percent) {
+    return uint32_t((uint64_t(hostRate) * 100 + percent / 2) / percent);
+}
+inline double frameMillis(int64_t frameCycles, int percent = 100) {
+    return double(frameCycles) * 1000.0 / cpuHz() * (100.0 / percent);
+}
+inline int64_t frameNanos(int64_t frameCycles, int percent = 100) {
+    return static_cast<int64_t>(double(frameCycles) * 1e9 / cpuHz() * (100.0 / percent));
 }
 
 // -----------------------------------------------------------------------------
@@ -247,6 +258,13 @@ public:
     // ouvert, application en arrière-plan). Sans ça la reprise croit devoir
     // rattraper tout le temps passé en pause.
     void resync(double nowMs) { nextMs_ = nowMs; armed_ = true; }
+    bool setSpeed(int percent, double nowMs) {
+        if (!validMachineSpeed(percent) || percent == speed_) return false;
+        speed_ = percent;
+        resync(nowMs);
+        return true;
+    }
+    int maxCatchUp() const { return kMaxCatchUp + std::max(0, (speed_ - 1) / 100); }
 
     // Joue les trames dues. `runOne` exécute UNE trame et renvoie son nombre de
     // cycles (la géométrie peut changer d'une trame à l'autre : 50↔60 Hz, mono).
@@ -256,13 +274,13 @@ public:
     int runDue(double nowMs, RunOneFrame&& runOne, double recoverableLagMs = 0.0) {
         if (!armed_) resync(nowMs);                 // 1re trame : on part d'ici
         int ran = 0;
-        while (nowMs >= nextMs_ && ran < kMaxCatchUp) {
-            nextMs_ += frameMillis(runOne());
+        while (nowMs >= nextMs_ && ran < maxCatchUp()) {
+            nextMs_ += frameMillis(runOne(), speed_);
             ++ran;
         }
         // Un retard couvert par la réserve audio se rattrape au tour suivant.
         // Après une longue suspension, repartir à l’heure sans rejouer la pause.
-        if (ran == kMaxCatchUp && nowMs - nextMs_ > recoverableLagMs) nextMs_ = nowMs;
+        if (ran == maxCatchUp() && nowMs - nextMs_ > recoverableLagMs) nextMs_ = nowMs;
         return ran;
     }
 
@@ -281,14 +299,15 @@ public:
     // lieu de 40, mesuré dans Chrome, tools/check_web_jspi.mjs).
     bool due(double nowMs, int64_t frameCycles) {
         if (!armed_) resync(nowMs);
-        const double cap = kMaxCatchUp * frameMillis(frameCycles);
+        const double cap = maxCatchUp() * frameMillis(frameCycles, speed_);
         if (nowMs - nextMs_ > cap) nextMs_ = nowMs - cap;
         return nowMs >= nextMs_;
     }
-    void advance(int64_t frameCycles) { nextMs_ += frameMillis(frameCycles); }
+    void advance(int64_t frameCycles) { nextMs_ += frameMillis(frameCycles, speed_); }
 
 private:
     double nextMs_ = 0.0;
+    int speed_ = 100;
     bool   armed_  = false;
 };
 

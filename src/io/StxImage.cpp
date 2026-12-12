@@ -110,6 +110,7 @@ bool StxImage::parse(std::vector<uint8_t> raw) {
     captures_.clear();
     companionPath_.clear();
     hostCompanion_.reset();
+    if (hasSttSignature(buf_.data(), buf_.size())) return parseStt();
     if (buf_.size() < 16) return false;
 
     const uint8_t* const base = buf_.data();
@@ -276,7 +277,108 @@ bool StxImage::parse(std::vector<uint8_t> raw) {
     return valid_;
 }
 
+bool StxImage::hasSttSignature(const uint8_t* bytes, std::size_t size) {
+    return size >= 4 && std::memcmp(bytes, "STEM", 4) == 0;
+}
+
+bool StxImage::parseStt() {
+    // [D] Steem SSE 4.2.0 R10, diskman.cpp (STEM) et floppy_disk.cpp
+    // (GetIDFields, GetRawTrackData, SeekSector). Le répertoire est ordonné
+    // par face, les offsets de section sont relatifs au début de TRCK.
+    // GetIDFields lit six octets d'ID/CRC puis quatre octets d'offset/taille.
+    constexpr std::size_t headerSize = 14, trackEntrySize = 6, sectorEntrySize = 10;
+    constexpr uint16_t nominalTrack = 6268;  // même tour DD nominal que le WD1772 de NeoST
+    if (buf_.size() < headerSize || rd16le(&buf_[4]) != 1 || !(rd16le(&buf_[8]) & 1)) return false;
+    const unsigned cylinders = rd16le(&buf_[10]), heads = rd16le(&buf_[12]);
+    if (!cylinders || cylinders > 86 || !heads || heads > 2) return false;
+    const std::size_t dataStart = headerSize + trackEntrySize * cylinders * heads;
+    if (dataStart > buf_.size()) return false;
+    version_ = 1;
+    imagingTool_ = tracksCountHdr_ = revision_ = 0;
+
+    for (unsigned head = 0; head < heads; ++head) {
+        for (unsigned cyl = 0; cyl < cylinders; ++cyl) {
+            const auto* entry = &buf_[headerSize + trackEntrySize * (head * cylinders + cyl)];
+            const std::size_t offset = rd32le(entry), length = rd16le(entry + 4);
+            if (!offset) continue;  // piste non capturée
+            if (offset < dataStart || offset > buf_.size() || length < 6
+                || length > buf_.size() - offset) return false;
+            const auto* p = &buf_[offset];
+            if (std::memcmp(p, "TRCK", 4) != 0) return false;
+            const unsigned flags = rd16le(p + 4);
+            if (!(flags & 3)) return false;
+
+            tracks_.emplace_back();
+            Track& t = tracks_.back();
+            t.trackNumber = uint8_t(cyl | (head << 7));
+            t.flags = TRACK_FLAG_SECTOR_BLOCK;
+            t.mfmSize = nominalTrack;
+            std::size_t rawSection = 6;
+            if (flags & 1) {
+                if (length < 12) return false;
+                rawSection = rd16le(p + 6);
+                const unsigned count = rd16le(p + 10);
+                const std::size_t tableEnd = 12 + count * sectorEntrySize;
+                if (tableEnd > length || ((flags & 2) && rawSection < tableEnd)) return false;
+                int bytePos = GAP1 + GAP2 + 4;
+                for (unsigned index = 0; index < count; ++index) {
+                    const auto* id = p + 12 + index * sectorEntrySize;
+                    const std::size_t data = rd16le(id + 6);
+                    const unsigned bytes = rd16le(id + 8);
+                    if (bytes && (data < tableEnd || data > length || bytes > length - data)) return false;
+                    Sector& sector = t.sectors.emplace_back();
+                    sector.idTrack = id[0]; sector.idHead = id[1];
+                    sector.idSector = id[2]; sector.idSize = id[3];
+                    sector.idCrc = uint16_t((id[4] << 8) | id[5]);
+                    sector.sectorSize = uint16_t(128 << (sector.idSize & SECTOR_SIZE_MASK));
+                    sector.bitPosition = uint16_t(std::min(bytePos * 8, 0xFFFF));
+                    bytePos += RAW_SECTOR_512 - 512 + sector.sectorSize;
+                    const uint8_t idField[] = {0xA1, 0xA1, 0xA1, 0xFE, id[0], id[1], id[2], id[3]};
+                    if (wdtrack::crc16(idField, sizeof idField) != sector.idCrc)
+                        sector.fdcStatus = FLAG_RNF | FLAG_CRC;
+                    else if (bytes < sector.sectorSize) sector.fdcStatus = FLAG_RNF;
+                    else sector.pData = p + data;
+                }
+            }
+            if (flags & 2) {
+                if (rawSection > length || length - rawSection < 8) return false;
+                const std::size_t data = rd16le(p + rawSection + 4);
+                const unsigned bytes = rd16le(p + rawSection + 6);
+                if (!bytes || data < rawSection + 8 || data > length || bytes > length - data) return false;
+                t.trackImageSize = t.mfmSize = uint16_t(bytes);
+                t.flags |= TRACK_FLAG_IMAGE;
+                t.pTrackImage = p + data;
+                // Steem lit la table pour les secteurs quand elle existe et
+                // garde le flux brut pour READ TRACK. En son absence, seuls
+                // les champs identifiables dans le dump sont exposés au FDC.
+                if (t.sectors.empty()) {
+                    auto decoded = wdtrack::parseReadback(t.pTrackImage, t.trackImageSize);
+                    t.sttSectorData.reserve(decoded.size());
+                    for (auto& field : decoded) {
+                        Sector& sector = t.sectors.emplace_back();
+                        sector.idTrack = field.tr; sector.idHead = field.hd;
+                        sector.idSector = field.sr; sector.idSize = field.sz;
+                        sector.idCrc = field.idCrc;
+                        sector.sectorSize = uint16_t(field.data.size());
+                        sector.bitPosition = uint16_t(std::min((field.idPos + 1) * 8, 0xFFFF));
+                        if (!field.idCrcOk) sector.fdcStatus = FLAG_RNF | FLAG_CRC;
+                        else if (!field.hasData) sector.fdcStatus = FLAG_RNF;
+                        else {
+                            sector.pData = t.sttSectorData.emplace_back(std::move(field.data)).data();
+                            if (!field.dataCrcOk) sector.fdcStatus |= FLAG_CRC;
+                            if (field.deleted) sector.fdcStatus |= FLAG_RECORD_TYPE;
+                        }
+                    }
+                }
+            }
+            t.sectorsCount = uint16_t(t.sectors.size());
+        }
+    }
+    return valid_ = !tracks_.empty();
+}
+
 int StxImage::sides() const {
+    if (valid_ && hasSttSignature(buf_.data(), buf_.size())) return rd16le(&buf_[12]);
     int s = 1;
     for (const Track& t : tracks_)
         if ((t.trackNumber >> 7) & 0x01) { s = 2; break; }
@@ -284,6 +386,7 @@ int StxImage::sides() const {
 }
 
 int StxImage::tracksPerSide() const {
+    if (valid_ && hasSttSignature(buf_.data(), buf_.size())) return rd16le(&buf_[10]);
     int maxTrack = 0;
     for (const Track& t : tracks_) {
         const int tr = t.trackNumber & 0x7f;
@@ -740,6 +843,7 @@ bool StxImage::loadWd1772(const std::string& path) {
 bool StxImage::loadOverlayBytes(const std::vector<uint8_t>& in, const std::string& path,
                                 std::vector<uint8_t>* kept, bool* whole) {
     if (whole) *whole = false;
+    if (hasSttSignature(buf_.data(), buf_.size())) return false;
     if (in.size() < 16) return false;
     if (std::memcmp(in.data(), "WD1772", 6) != 0) return false;
     if (in[6] != 1 || in[7] != 0) {                       // version/révision inconnues

@@ -165,19 +165,29 @@ void DriveSoundMix::setMotor(bool on) {
     motor_ = on;
 }
 
-void DriveSoundMix::mix(float* stereo, int frames, float gain) {
+void DriveSoundMix::mix(float* stereo, int frames, float gain, double speed) {
     if (frames <= 0) return;
+    auto sample = [](const std::vector<float>& pcm, double pos, std::size_t afterEnd) {
+        const auto i = std::size_t(pos);
+        const float frac = float(pos - double(i));
+        const float a = pcm[i], b = pcm[i + 1 < pcm.size() ? i + 1 : afterEnd];
+        return a + (b - a) * frac;
+    };
     // Même durée de rampe à l'entrée et à la sortie du ronron.
     for (int i = 0; i < frames; ++i) {
         float s = 0.0f;
         const float target = motor_ ? 1.0f : 0.0f;
         motorLevel_ += std::clamp(target - motorLevel_, -motorRamp_, motorRamp_);
         if (motorLevel_ > 0.0f && !spin_.empty()) {
-            s += spin_[spinPos_] * motorLevel_;
-            if (++spinPos_ >= spin_.size()) spinPos_ = 0;
+            s += sample(spin_, spinPos_, 0) * motorLevel_;
+            spinPos_ += speed;
+            if (spinPos_ >= spin_.size()) spinPos_ = std::fmod(spinPos_, double(spin_.size()));
         }
-        for (Voice& v : voices_)
-            if (v.pos < v.pcm->size()) s += (*v.pcm)[v.pos++] * v.gain;
+        for (Voice& v : voices_) {
+            if (v.pos >= v.pcm->size()) continue;
+            s += sample(*v.pcm, v.pos, v.pcm->size() - 1) * v.gain;
+            v.pos += speed;
+        }
         mixGain_ += std::clamp(gain - mixGain_, -motorRamp_, motorRamp_);
         s *= mixGain_;
         // Compression douce des superpositions de bruits de tête et de moteur.

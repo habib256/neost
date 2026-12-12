@@ -28,6 +28,7 @@ public:
     void setMotor(bool on) { motor_.store(on, std::memory_order_relaxed); }
     void setEnabled(bool on) { enabled_.store(on, std::memory_order_relaxed); }
     void setGain(float gain) { gain_.store(gain, std::memory_order_relaxed); }
+    void setSpeed(int percent) { speed_.store(percent, std::memory_order_relaxed); }
 
 private:
     void render(float* stereo, uint32_t frames);
@@ -37,6 +38,7 @@ private:
     std::atomic<uint32_t> read_{0}, write_{0};
     std::atomic<bool> motor_{false}, enabled_{false};
     std::atomic<float> gain_{1.0f};
+    std::atomic<int> speed_{100};
     neost::DriveSoundMix mixer_;
     void* device_ = nullptr;  // ma_device opaque
 };

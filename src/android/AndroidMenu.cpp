@@ -553,7 +553,7 @@ void AndroidMenu::draw(float uiScale) {
     // là où rien ne peut écrire sans root. Toujours affiché, en fin de liste.
     ImGui::Spacing();
     if (!importDir.empty()) {
-        ImGui::TextDisabled("Add games: copy .st/.msa/.dim/.stx/.ipf files over USB to");
+        ImGui::TextDisabled("Add games: copy .st/.msa/.dim/.stt/.stx/.ipf files over USB to");
         ImGui::TextDisabled("  %s", importDir.c_str());
         ImGui::TextDisabled("then tap RESCAN.");
     } else {

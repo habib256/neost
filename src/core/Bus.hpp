@@ -17,6 +17,7 @@
 #include "io/Fpu.hpp"
 #include "io/FalconNvram.hpp"
 #include "core/Videl.hpp"
+#include "core/FalconTrace.hpp"
 #include "io/TtRtc.hpp"
 #include "io/Scu.hpp"
 #include "io/StePads.hpp"
@@ -176,6 +177,7 @@ public:
     // VIDEL du Falcon : registres $FF8200-$FF82FF et palette $FF9800 (lot A, core/Videl.hpp).
     // Le moniteur suit $FF8006 (falconMonitorType) avant chaque usage.
     Videl& videl() { videl_.setMonitor(Videl::Monitor(falconMonitorType())); return videl_; }
+    neost::FalconTrace falconTrace;
     uint16_t ttVideoMode() const { return uint16_t((ttVideoMode_[0] << 8) | ttVideoMode_[1]); }
     uint16_t ttVideoPalette(uint8_t index) const {
         const std::size_t off = std::size_t(index) * 2;

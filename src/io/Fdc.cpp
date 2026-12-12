@@ -818,7 +818,12 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
 
     const bool isCaps = ipf::hasCapsHeader(raw.data(), raw.size());
     const bool isStx = hasStxSignature(raw.data(), raw.size());
-    if (probe && (isCaps || isStx)) return false;
+    const bool isStt = StxImage::hasSttSignature(raw.data(), raw.size());
+    if (!isStt && hasExtension(path, ".stt")) {
+        neost::log::err("[FDC] unreadable STT header: %s — not mounted.\n", path.c_str());
+        return false;
+    }
+    if (probe && (isCaps || isStx || isStt)) return false;
     std::string companion = (isCaps || isStx) ? wd1772Companion(path) : std::string();
     if (sameHostFile(path, companion)
         || shareFloppyCompanion(path, companion, other.path, other.wd1772Path)) {
@@ -877,8 +882,8 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
                                 " %d weak, %d timed)\n",
                         fmt, st.tracks, turns, st.sectors, st.idCrcErrors,
                         st.noData, st.dataCrcErrors, st.deleted, st.fuzzySectors, st.timedSectors);
-    } else if (isStx) {
-        fmt = "STX";
+    } else if (isStx || isStt) {
+        fmt = isStt ? "STT" : "STX";
         stx = std::make_unique<StxImage>();
         if (!stx->parse(std::move(raw))) {
             neost::log::err("[FDC] unreadable %s image: %s — not mounted.\n", fmt, path.c_str());
@@ -887,7 +892,7 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     }
 
     if (stx) {
-        dk.hostWriteBack = true;
+        dk.hostWriteBack = !isStt;
         touchMedia(dk);
         dk.image.clear();
         dk.hostImage.clear();
@@ -906,14 +911,14 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         // Floppy_IsWriteProtected à tous les formats, STX compris ([D] floppy.c:205-225
         // @ f0736b24, mode automatique : stat() de sFileName). Une .stx mise en lecture
         // seule par l'utilisateur restait inscriptible — et son .wd1772 grossissait.
-        dk.writeProtect = !hostFileWritable(path);
+        dk.writeProtect = isStt || !hostFileWritable(path);
         updateFloppyDensity(drive & 1);
         // Fichier compagnon des écritures (cf. Hatari STX_FileNameToSave) : on
         // remplace l'extension .stx (ou .ipf) par .wd1772 et on recharge les
         // overlays d'une session précédente s'il existe. L'IPF elle-même n'est
         // JAMAIS réécrite.
         dk.wd1772Path = std::move(companion);
-        if (dk.stx->loadWd1772(dk.wd1772Path))
+        if (!isStt && dk.stx->loadWd1772(dk.wd1772Path))
             neost::log::err("[FDC] writes restored: %s (%zu sector(s), %zu track(s))\n",
                             dk.wd1772Path.c_str(), dk.stx->saveSectors.size(), dk.stx->saveTracks.size());
         // Un bloc NTRK a pu recréer une face 1 formatée lors d'une session précédente.

@@ -273,6 +273,11 @@
       <div class="row">
         <select id="demoSel" title="Games and demos with their machine settings"></select>
         <button id="btnDemo" class="primary" title="Rebuild the machine for this demo (reloads the page) and boot it">Run</button>
+        <select id="machineSpeed" aria-label="Machine speed" title="Speed of the whole machine, including peripherals" disabled>
+          <option value="25">25%</option><option value="50">50%</option><option value="75">75%</option>
+          <option value="100" selected>100% (real time)</option>
+          <option value="150">150%</option><option value="200">200%</option><option value="400">400%</option>
+        </select>
       </div>
       <div id="demoInfo" class="keyhint"></div>
       <div class="row">
@@ -341,9 +346,9 @@
       </div>
       <div class="row">
         <label class="file" for="fileInsert">Load file into A:…</label>
-        <input type="file" id="fileInsert" accept=".st,.msa,.dim,.stx,.ipf,.ctr">
+        <input type="file" id="fileInsert" accept=".st,.msa,.dim,.stt,.stx,.ipf,.ctr">
         <label class="file" for="fileInsertB">Load file into B:…</label>
-        <input type="file" id="fileInsertB" accept=".st,.msa,.dim,.stx,.ipf,.ctr">
+        <input type="file" id="fileInsertB" accept=".st,.msa,.dim,.stt,.stx,.ipf,.ctr">
         <button id="btnMount" class="primary" title="Restart with the floppy currently in drive A:">Boot from A:</button>
         <button id="btnDownloadA" disabled title="Save the floppy in drive A: to your computer, with everything the ST wrote to it. Writes only live in this page: they are lost when it is closed or reloaded.">⤓ Download A:</button>
       </div>
@@ -453,11 +458,11 @@
       <li><b>Keys the browser would take</b> (F1–F12, arrows, Space, Page Up/Down, Ctrl/Alt+letter) go to the ST while the screen has the focus or the mouse is captured: click the screen first.</li>
       <li><b>Game floppies</b>: "Boot from A:" switches to a <b>real TOS</b> when one is available (EmuTOS boots system floppies only) — TOS 2.06 on STE/Mega STE, TOS 1.0x on ST. <b>This build bundles EmuTOS alone</b>, which is free software; original Atari TOS ROMs are not ours to ship. Most commercial games therefore need your own TOS image: <b>drop it on the screen</b> (<code>.img</code> / <code>.rom</code> / <code>.tos</code> / <code>.bin</code>). It is loaded in this page only — never uploaded — joins the ROM list and boots cold; a TOS 1.04 or older turns an STE back into an ST, as on the desktop. The bundled <b>demos</b> boot fine on EmuTOS.</li>
       <li><b>Games and demos</b>: choose a title and press <b>Run</b>. The page reloads with its machine settings. Doom shareware opens at its title screen on the Falcon030 + DFB1 at 50 MHz.</li>
-      <li><b>Save states</b>: <b>⤓ Save state</b> downloads the whole machine (CPU, RAM, every chip) as a <code>.state</code> file; drop it on the screen to come back to that instant. It restores only on the same machine model, RAM size and exact ROM image. The floppies in A: and B: are inside it, writes included: after a reload, a floppy you had dropped comes back from the state (a <code>.stx</code> or <code>.ipf</code> image must be dropped again first). A hard disk folder (C:, D:) is not inside it.</li>
+      <li><b>Save states</b>: <b>⤓ Save state</b> downloads the whole machine (CPU, RAM, every chip) as a <code>.state</code> file; drop it on the screen to come back to that instant. It restores only on the same machine model, RAM size and exact ROM image. The floppies in A: and B: are inside it, writes included: after a reload, a floppy you had dropped comes back from the state (an <code>.stt</code>, <code>.stx</code> or <code>.ipf</code> image must be dropped again first). A hard disk folder (C:, D:) is not inside it.</li>
       <li><b>Trackpad mode</b> under <b>More settings → Joystick &amp; touch</b> lets you hold a click and slide on the screen to move the Atari pointer. Release to use the page again. A stationary click or secondary click acts at the Atari pointer.</li>
       <li><b>Touch screens</b>: <b>Touch mouse</b> (on by default on phones and tablets) turns the screen into a touchpad — drag to move, tap to click, tap with two fingers for a right click; hold <b>L</b> or <b>R</b> to keep a button down (dragging in GEM). <b>Touch joystick</b>: slide your finger on the pad (eight directions), <b>FIRE</b> and <b>SPACE</b> on the right, plugged into the port picked in <b>More settings → Joystick &amp; touch</b>. <b>ST keyboard</b>: Atari ST keys sent as they are; <b>Shift</b>, <b>Ctrl</b> and <b>Alt</b> stay down until the next key (tap again to release). Letters are labelled for the TOS language (AZERTY under a French TOS, QWERTZ under a German one). In full screen, the buttons at the top right open the keyboard and the joystick, and <b>✕</b> leaves. On a touch device, the floppy file pickers in <b>More settings → Floppies</b> and the <b>Open state / TOS…</b> button replace dropping a file.</li>
       <li><b>Screenshot</b>: saves what the screen shows — the cropped picture when Auto zoom is on — as a PNG, low resolution pixels doubled to keep the screen's shape.</li>
-      <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
+      <li><b>Drag and drop</b>: drop a <code>.st</code> / <code>.msa</code> / <code>.dim</code> / <code>.stt</code> / <code>.stx</code> / <code>.ipf</code> image onto the screen to <b>insert</b> it in A: without a reset — that is how you swap to "disk 2" mid-game. Hold <kbd>Shift</kbd> while dropping to mount it <b>and reboot</b>.</li>
       <li><b>Your floppies live in this page only</b>: what the ST writes to them (saved games…) is lost when the page is closed or reloaded. <b>⤓ Download A:</b> saves the floppy in A: with its writes (for <code>.stx</code>/<code>.ipf</code>, which are never rewritten, it saves the <code>.wd1772</code> file that holds the writes — Hatari reads it too).</li>
       <li><b>Hard disk (GEMDOS)</b>: <b>Folder as C:…</b> and <b>Folder as D:…</b> copy a folder of your computer into the page and show it to the ST as a hard disk — tools on C:, your work on D:, for example. <b>Empty D:</b> gives a blank D:. <b>Start at boot</b> names a program the desktop launches at each boot (<code>C:\DEVPAC\DEVPAC.PRG</code>). Each change reboots the ST. Nothing is uploaded, and <b>the files live in this page only</b>: <b>⤓ Download C:/D: (.zip)</b> saves them, with what the ST wrote, before you close or reload it; <b>Load .zip…</b> brings such an archive back next time. A teacher can also give a link that sets everything up: <code>index.html?machine=st&amp;mem=1m&amp;mono=1&amp;hd=course.zip&amp;boot=C:\DEVPAC\DEVPAC.PRG</code> loads <code>course.zip</code> (served next to the page, with <code>C/</code> and <code>D/</code> folders) and starts the program. Pages that embed NeoST can do the same from JavaScript (README, "GEMDOS drives for pages embedding NeoST").</li>
       <li><b>Model</b>: the Atari as it was sold — 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE, TT030, Falcon 030, Falcon030 + DFB1 (50 MHz, 64 MB of local RAM), and Falcon 040: a Falcon030 with a generic 68040 at 32 MHz and 64 MB of fast RAM. Each model sets the machine, the RAM, the processor and the monitor it came with, and reloads the page (<code>?profile=falcon040</code> in a link does the same). Choosing a different machine under <b>More settings → Machine</b> restarts it with the ROM for that machine.</li>
@@ -649,6 +654,7 @@
       'Atari ' + (MACHINE_LABELS[machineParam] || machineParam) + ' · ' + (MEM_LABELS[memParam] || memParam);
 
     var Module = {
+      neostBootPending: !!(urlParams.get('hd') || (demo && demo.hd)),
       canvas: (function () {
         var c = canvasEl;
         // Le focus clavier suit le canvas dès qu'on clique dedans. (Le déblocage de
@@ -806,7 +812,7 @@
       // Peuple les menus depuis le FS virtuel : montre exactement ce qui a été
       // embarqué (tout en local, EmuTOS+diskA pour le déploiement libre). La ROM
       // présélectionnée suit la machine : EmuTOS 256 Ko (STE/Mega STE) ou 192 Ko.
-      populateSelect('diskSel', '/disks', /^(?!diskA\.st$).+\.(st|msa|dim|stx|ipf)$/i, demo && demo.file);
+      populateSelect('diskSel', '/disks', /^(?!diskA\.st$).+\.(st|msa|dim|stt|stx|ipf)$/i, demo && demo.file);
       // ROM présélectionnée : celle que le cœur a chargée (TOS d'origine d'un modèle choisi,
       // sinon l'EmuTOS de la machine).
       var bootRom = Module.ccall('neost_boot_rom', 'string', [], []);
@@ -826,7 +832,8 @@
       if (window.neostApplyJoyDeadzone) neostApplyJoyDeadzone();   // zone morte du curseur
       initDongles();     // page Dongles : peuple les listes, rebranche le choix gardé
       if (window.neostKbdRelabel) neostKbdRelabel();   // clavier à l'écran : pays du TOS
-      hdFromUrl();       // lien de cours : ?hd= ?boot= ?mono=
+      hdFromUrl().finally(function () { Module.neostBootPending = false; });
+      document.getElementById('machineSpeed').disabled = false;
       neostReadyResolve();
       window.dispatchEvent(new Event('neost-ready'));
     };
@@ -925,6 +932,17 @@
                cushionFrames: 0, primed: false, fadeLevel: 0, underruns: 0,
                adaptiveRate: !!(demo && demo.adaptiveAudioRate), rate: 1, phase: 0,
                cushionMs: (demo && demo.audioCushionMs) || 90 };
+    var machineSpeed = 1;
+    document.getElementById('machineSpeed').addEventListener('change', function () {
+      var percent = Number(this.value);
+      if (!ready || !Module._neost_set_machine_speed(percent)) return;
+      machineSpeed = percent / 100;
+      au.queue.length = 0; au.off = 0; au.queued = 0; au.primed = false;
+      au.fadeLevel = 0; au.rate = 1; au.phase = 0;
+      if (au.worklet) au.node.port.postMessage('flush');
+      if (drive.motorSrc) drive.motorSrc.source.playbackRate.value = machineSpeed;
+      focusScreen();
+    });
 
     // Même lecture stéréo pour les deux sorties Web Audio. Si la réserve touche
     // à sa fin, rejoindre zéro sur 3 ms, même à cheval sur deux callbacks. À la
@@ -1172,17 +1190,20 @@
     function driveOneShot(name, gain) {
       var b = drive.buf[name]; if (!b || !au.ctx) return;
       var s = au.ctx.createBufferSource();
+      s.playbackRate.value = machineSpeed;
       var volume = au.ctx.createGain(), now = au.ctx.currentTime;
-      var fade = Math.min(0.003, b.duration / 2);
+      var duration = b.duration / machineSpeed;
+      var fade = Math.min(0.003, duration / 2);
       volume.gain.setValueAtTime(0, now);
       volume.gain.linearRampToValueAtTime(gain, now + fade);
-      volume.gain.setValueAtTime(gain, now + b.duration - fade);
-      volume.gain.linearRampToValueAtTime(0, now + b.duration);
+      volume.gain.setValueAtTime(gain, now + duration - fade);
+      volume.gain.linearRampToValueAtTime(0, now + duration);
       s.buffer = b; s.connect(volume); volume.connect(au.ctx.destination); s.start(now);
     }
     function driveMotorStart() {
       if (drive.motorSrc || !drive.buf.spin) return;
       var s = au.ctx.createBufferSource();
+      s.playbackRate.value = machineSpeed;
       s.buffer = drive.buf.spin; s.loop = true;
       var g = au.ctx.createGain(), now = au.ctx.currentTime;
       g.gain.setValueAtTime(0, now);
@@ -1647,7 +1668,7 @@
       focusScreen();
     });
 
-    var floppyExtension = /\.(st|msa|dim|stx|ipf|ctr)$/i;
+    var floppyExtension = /\.(st|msa|dim|stt|stx|ipf|ctr)$/i;
     // Charge une image disquette locale (File) → FS virtuel → A:. `withReset` :
     // montage + boot à froid ; sinon insertion à chaud (machine qui continue).
     function mountLocalFile(file, withReset, driveB) {
@@ -1680,7 +1701,7 @@
         try {
           try { Module.FS.mkdir('/uploads'); } catch (e) { /* déjà là */ }
           var names = Module.FS.readdir('/uploads');
-        var suffixes = /\.(stx|ipf|ctr)$/.test(ext) ? ['.stx', '.ipf', '.ctr', '.wd1772'] : [ext];
+          var suffixes = /\.(stx|ipf|ctr)$/.test(ext) ? ['.stx', '.ipf', '.ctr', '.wd1772'] : [ext];
           var stem = base;
           for (var n = 2; suffixes.some(function (s) { return names.indexOf(stem + s) >= 0; }); ++n)
             stem = base + ' (' + n + ')';

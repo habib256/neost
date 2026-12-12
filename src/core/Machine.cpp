@@ -189,6 +189,12 @@ Machine::Machine(std::size_t ramBytes, CpuCore cpuCore, MachineType machine)
     bus.scc     = machineHasScc(machine) ? &scc : nullptr;
     bus.dsp     = machineHasDsp(machine) ? &dsp : nullptr;
     bus.crossbar = machineHasCrossbar(machine) ? &xbar : nullptr;
+    xbar.setTrace(&bus.falconTrace);
+    if (const char* value = std::getenv("NEOST_FALCON_TRACE")) {
+        unsigned frames = 0, detail = 0;
+        if (std::sscanf(value, "%u:%u", &frames, &detail) >= 1 && frames <= 100000)
+            bus.falconTrace.configure(frames, detail);
+    }
     bus.dspSync = [this] { syncDsp(); };
     bus.dspHostChanged = [this] { armDspSlice(); };
     dsp.setHreqListener(&Machine::onDspHreq, this);
@@ -1411,6 +1417,7 @@ void Machine::beginFrame_() {
     if (frameDiag)
         neost::log::err("[FRM] start=%lld mod4=%d lpf=%d cpl=%d\n",
                         (long long)frameStart_, (int)(frameStart_ & 3), lpf_, cpl_);
+    if (bus.crossbar) bus.falconTrace.begin(frameStart_);
     scheduleFrameEvents();
     frameEnd_ = frameStart_ + static_cast<int64_t>(lpf_) * cpl_;
     // L'horloge temps réel compte les secondes en CYCLES : on lui donne la longueur
@@ -1443,6 +1450,16 @@ void Machine::finalizeFrame_() {
     const int h = shifter.rasterLines();          // lignes ACTIVES (≠ buffer overscan)
     while (renderLine_ < h) shifter.renderLine(renderLine_++);
     shifter.finishFrame();
+    if (bus.falconTrace.active()) {
+        // Pixels produits par l'invité, avant l'autozoom ou la présentation hôte.
+        const auto* pixels = shifter.pixels();
+        const unsigned width = shifter.width(), height = shifter.height();
+        uint32_t hash = 2166136261u;
+        for (unsigned i = 0; i < width * height; ++i) hash = (hash ^ pixels[i]) * 16777619u;
+        bus.falconTrace.event(neost::FalconTrace::Pixels, neost::FalconTrace::Framebuffer,
+                              frameEnd_, (width << 16) | height, hash);
+        bus.falconTrace.finish(frameEnd_);
+    }
 }
 
 // Débogueur : pas-à-pas INSTRUCTION. Avance d'exactement UNE instruction 68000 en gardant

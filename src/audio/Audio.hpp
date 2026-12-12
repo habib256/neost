@@ -54,7 +54,7 @@ public:
     // de la trame en cycles CPU (pour dater les écritures PSG et calibrer le nombre
     // d'échantillons). À appeler APRÈS Machine::runFrame.
     // `frameEndCycle` (cycle CPU à la fin de la trame) date les événements MIDI du MT-32.
-    void produceFrame(int64_t frameCycles, int64_t frameEndCycle = -1);
+    void produceFrame(int64_t frameCycles, int64_t frameEndCycle = -1, int speed = 100);
 
     // Synthé MT-32/CM-32L (Munt) mixé dans la sortie — nul = absent (cf. audio/Mt32Synth).
     void setMt32(Mt32Synth* s) { mt32_ = s; }

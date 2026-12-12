@@ -61,6 +61,7 @@ public:
         uint16_t sectorsCount = 0, flags = 0, mfmSize = 0;
         uint8_t  trackNumber = 0, recordType = 0;   // trackNumber : bits0-6 piste, bit7 face
         std::vector<Sector> sectors;
+        std::vector<std::vector<uint8_t>> sttSectorData; // piste READ TRACK sans table de secteurs
         const uint8_t* pFuzzy        = nullptr;
         const uint8_t* pTrackData    = nullptr;
         uint16_t trackImageSyncPos = 0, trackImageSize = 0;
@@ -111,6 +112,7 @@ public:
 
     // Parse les octets bruts (DÉPLACÉS dans l'objet). Renvoie false si non valide.
     bool parse(std::vector<uint8_t> raw);
+    static bool hasSttSignature(const uint8_t* bytes, std::size_t size);
     bool valid() const { return valid_; }
 
     int  revision() const { return revision_; }
@@ -189,6 +191,7 @@ public:
     void reinterpretSaveTrack(Track& t);
 
 private:
+    bool parseStt();
     std::vector<uint8_t> buf_;          // octets bruts (les pointeurs ci-dessus pointent dedans)
     // deque et non vector : addTrack ajoute des pistes en cours de session, et les
     // pointeurs Track* / writeSectors[i].pData doivent survivre à l'ajout.

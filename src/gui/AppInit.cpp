@@ -149,7 +149,7 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
             std::printf(
                 "NeoST - Atari ST emulator\n"
                 "Usage: neost [options] [<rom.img> [<disk.st>]]\n"
-                "       neost [options] <disk.st|.msa|.dim|.stx|.ipf>\n"
+                "       neost [options] <disk.st|.msa|.dim|.stt|.stx|.ipf>\n"
                 "\n"
                 "  --help, -h            this help\n"
                 "  --version             build identity\n"
@@ -170,6 +170,7 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
                 "                        C:\\ATABOOT.TTP), like neost-headless --auto\n"
                 "  --no-config           built-in defaults: neost.cfg is neither read nor written\n"
                 "                        (harness use)\n"
+                "  --speed PERCENT       whole-machine pace: 25, 50, 75, 100, 150, 200 or 400\n"
                 "  --shot PATH           dump the ST framebuffer as PPM before that exit\n"
                 "  --shot-window P N C   dump the RENDERED WINDOW as PPM (P00000.ppm...),\n"
                 "                        C frames from emulated frame N (display debugging)\n"
@@ -216,6 +217,17 @@ static int parseCommandLine(App& A, int argc, char** argv, std::vector<std::stri
         //   GUI du palier fast montait le dossier GEMDOS de l'utilisateur (C: tiré de son
         //   neost.cfg), après avoir déjà pris un jour sa disquette A (2026-09-23).
         else if (a == "--no-config") { A.noConfig = true; A.harnessRun = true; }
+        else if (a == "--speed" && i + 1 < argc) {
+            std::string option = argv[++i];
+            bool valid = false;
+            for (int speed : neost::pacing::kMachineSpeeds) {
+                if (option != std::to_string(speed)) continue;
+                A.machineSpeed = speed;
+                valid = true;
+                break;
+            }
+            if (!valid) { std::fprintf(stderr, "Invalid machine speed: %s\n", option.c_str()); return 2; }
+        }
         //   --printer-fx80 : imprimante branchée et fenêtre ouverte, sans passer par le menu.
         else if (a == "--printer-fx80") { A.printerOn = true; A.showPrinter = true; }
         //   --printer-model M : modèle de l'imprimante (io/EscpModels.hpp), la branche aussi.
@@ -442,7 +454,7 @@ int appInit(App& A, int argc, char** argv) {
             case Positional::Invalid:
                 std::fprintf(stderr, "[main] '%s' is neither a TOS ROM image ($601E/$602E "
                                      "header, 192/256/512/1024 KB) nor a floppy image "
-                                     "(.st .msa .dim .stx .ipf, or .zip .7z .gz): refused\n", pos[0].c_str());
+                                     "(.st .msa .dim .stt .stx .ipf, or .zip .7z .gz): refused\n", pos[0].c_str());
                 return 2;
         }
     }

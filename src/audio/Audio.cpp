@@ -87,7 +87,7 @@ void Audio::render(float* out, uint32_t frames, uint32_t /*sampleRate*/) {
 // pousse dans l'anneau. Le PSG est synthétisé en REJOUANT ses écritures horodatées
 // (synthesizeFrame → modulations sous-buffer : digidrums, sync-buzzer), puis on mixe le
 // son DMA STE, le volume et la tonalité LMC1992, avant clamp.
-void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle) {
+void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle, int speed) {
     if (!started_) {                                  // pas de périphérique : on draine juste les événements
         psg_.clearEvents();
         if (dma_) dma_->clearEvents();
@@ -121,8 +121,9 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle) {
     adaptiveFalcon_.store(adaptive, std::memory_order_relaxed);
     // Éviter de moduler le rendu du DAC d'une trame à l'autre. Le lecteur
     // fractionnaire rattrape la dérive de l'hôte sur le flux déjà synthétisé.
-    const int n = adaptive ? pacer_.nominalSamplesForFrame(frameCycles, rate_)
-                           : pacer_.samplesForFrame(frameCycles, rate_,
+    const uint32_t guestRate = neost::pacing::guestAudioRate(rate_, speed);
+    const int n = adaptive ? pacer_.nominalSamplesForFrame(frameCycles, guestRate)
+                           : pacer_.samplesForFrame(frameCycles, guestRate,
                                                     int(primeSamples_), int(ring_.available() / 2));
     // Anneau saturé : on draine PSG/DMA (un échantillon perdu ne laisse pas de trace).
     // Le MT-32, lui, est DÉLIBÉRÉMENT conservé : jeter un Note-Off laisserait une note
@@ -143,7 +144,7 @@ void Audio::produceFrame(int64_t frameCycles, int64_t frameEndCycle) {
     // session STE (reconfigure à chaud) colorerait le ST.
     const bool dmaOn = dma_ && (!dmaGate_ || dmaGate_());
     float* st = neost::mixEmulatedFrame(psg_, dma_, dmaOn,
-                                        uint32_t(n), rate_, frameCycles, mixBuf_, gainYm_, gainDma_,
+                                        uint32_t(n), guestRate, frameCycles, mixBuf_, gainYm_, gainDma_,
                                         falcon);
     if (!st) return;
     // Roland MT-32/CM-32L (Munt) : événements MIDI datés de la trame → rendu → mix.
