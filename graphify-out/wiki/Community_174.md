@@ -1,17 +1,19 @@
 # Community 174
 
-> 22 nodes
+> 30 nodes
 
 ## Key Concepts
 
 - **DriveSound** (28 connections) — `src/audio/DriveSound.hpp`
+- **FdcSound** (13 connections) — `src/io/Fdc.hpp`
 - **.init()** (6 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
 - **.shutdown()** (4 connections) — `src/audio/DriveSound.hpp`
-- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (2 connections) — `src/audio/DriveSound.hpp`
 - **.setGain()** (2 connections) — `src/audio/DriveSound.hpp`
 - **.setMotor()** (2 connections) — `src/audio/DriveSound.hpp`
+- **.setSpeed()** (2 connections) — `src/audio/DriveSound.hpp`
 - **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
+- **.~DriveSound()** (2 connections) — `src/audio/DriveSound.hpp`
 - **.DriveSound()** (1 connections) — `src/audio/DriveSound.hpp`
 - **.operator=()** (1 connections) — `src/audio/DriveSound.hpp`
 - **string** (1 connections)
@@ -25,31 +27,35 @@
 - **mixer_** (1 connections) — `src/audio/DriveSound.hpp`
 - **motor_** (1 connections) — `src/audio/DriveSound.hpp`
 - **read_** (1 connections) — `src/audio/DriveSound.hpp`
+- **speed_** (1 connections) — `src/audio/DriveSound.hpp`
 - **write_** (1 connections) — `src/audio/DriveSound.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 571](Community_571.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 662](Community_662.md) (2 shared connections)
-- [Community 102](Community_102.md) (2 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 389](Community_389.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
+- [Community 213](Community_213.md) (4 shared connections)
+- [Community 662](Community_662.md) (3 shared connections)
+- [Community 118](Community_118.md) (3 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
 - `src/audio/DriveSound.cpp`
 - `src/audio/DriveSound.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (82%)
-- INFERRED: 7 (18%)
+- EXTRACTED: 42 (79%)
+- INFERRED: 11 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

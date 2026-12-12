@@ -7,6 +7,8 @@
 
 namespace wdtrack {
 
+static std::vector<Sector> decode(const uint8_t* disk, const uint8_t* sync, int len);
+
 uint16_t crc16(const uint8_t* buf, int n) {
     uint16_t crc = 0xFFFF;
     for (int i = 0; i < n; ++i) {
@@ -55,12 +57,23 @@ std::vector<Sector> parse(const uint8_t* raw, int n, int trackLen) {
         upd(v); put(v, b == 0xF6 ? 2 : 0);
     }
     if (int(disk.size()) > trackLen) { disk.resize(size_t(trackLen)); sync.resize(size_t(trackLen)); }
-    const int len = int(disk.size());
+    return decode(disk.data(), sync.data(), int(disk.size()));
+}
+
+std::vector<Sector> parseReadback(const uint8_t* raw, int length) {
+    // Le dump STT n'inclut pas les bits d'horloge manquants. Trois A1 suivis
+    // d'une marque donnent les champs candidats, dont on vérifie les CRC.
+    return decode(raw, nullptr, length);
+}
+
+static std::vector<Sector> decode(const uint8_t* disk, const uint8_t* sync, int len) {
     std::vector<Sector> out;
     if (len < 10) return out;
     auto at = [&](int p) { return disk[size_t(p % len)]; };
     auto syncRun = [&](int p) {                        // trois A1 de synchro consécutifs en p
-        return p + 3 < len && sync[size_t(p)] == 1 && sync[size_t(p + 1)] == 1 && sync[size_t(p + 2)] == 1;
+        const uint8_t* marks = sync ? sync : disk;
+        const uint8_t a1 = sync ? 1 : 0xA1;
+        return p + 3 < len && marks[p] == a1 && marks[p + 1] == a1 && marks[p + 2] == a1;
     };
     constexpr int DAM_WINDOW = 43;                     // [B] p. 1-9, double densité
     for (int p = 0; p + 10 <= len; ++p) {
@@ -70,7 +83,7 @@ std::vector<Sector> parse(const uint8_t* raw, int n, int trackLen) {
         s.sr = disk[size_t(p + 6)]; s.sz = disk[size_t(p + 7)];
         s.idPos = p + 3;
         s.idCrc = uint16_t((disk[size_t(p + 8)] << 8) | disk[size_t(p + 9)]);
-        s.idCrcOk = crc16(&disk[size_t(p)], 8) == s.idCrc;
+        s.idCrcOk = crc16(disk + p, 8) == s.idCrc;
         const int dataLen = 128 << (s.sz & 3);
         s.data.assign(size_t(dataLen), 0);
         s.hasData = false;

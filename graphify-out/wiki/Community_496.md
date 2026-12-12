@@ -1,34 +1,38 @@
 # Community 496
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
-- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
-- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
-- **string** (4 connections)
-- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
-- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
-- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
-- **size_t** (1 connections)
-- **error_code** (1 connections)
-- **path** (1 connections)
+- **Écarts voulus — ne pas réaligner** (10 connections) — `docs/HATARI_DIVERGENCES.md`
+- **6. ACIA 6850, IKBD HD6301, MIDI — `Ikbd.cpp`, `MidiAcia.cpp` ↔ `acia.c`, `ikbd.c`, `midi.c`** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Refermés** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **Écarts ouverts** (3 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.bootRom()** (2 connections) — `src/io/Ikbd.hpp`
+- **.resetHw()** (2 connections) — `src/io/Ikbd.hpp`
+- **.sciFramingError()** (2 connections) — `src/io/Ikbd.hpp`
+- **Faux positifs** (1 connections) — `docs/HATARI_DIVERGENCES.md`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 437](Community_437.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/HostFile.cpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (38%)
+- INFERRED: 13 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

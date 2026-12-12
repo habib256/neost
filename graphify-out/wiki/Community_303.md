@@ -1,65 +1,42 @@
 # Community 303
 
-> 30 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
-- **.mount()** (12 connections) — `src/io/TtScsi.hpp`
-- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
-- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
-- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
-- **.write()** (7 connections) — `src/io/TtScsi.hpp`
-- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
-- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
-- **.unmount()** (7 connections) — `src/io/TtScsi.hpp`
-- **.falconAudioIn()** (6 connections) — `src/core/Machine.hpp`
-- **.read()** (6 connections) — `src/io/TtScsi.hpp`
-- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
-- **.reset()** (5 connections) — `src/io/TtScsi.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **.resetDmac()** (4 connections) — `src/io/TtScsi.hpp`
-- **Bus** (4 connections)
-- **.audioActive()** (2 connections) — `src/io/CdRom.hpp`
-- **.dmaControlReg()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaCount()** (2 connections) — `src/io/TtScsi.hpp`
-- **.dmaPointer()** (2 connections) — `src/io/TtScsi.hpp`
-- **TtScsi::resetDmac()** (2 connections) — `src/io/TtScsi.cpp`
-- **2026-12-04 — Falcon030 : SCSI 5380 par le DMA ST ; TT : MC68881 au choix** (2 connections) — `CHANGELOG.md`
-- **array** (1 connections)
-- **string** (1 connections)
-- *... and 5 more nodes in this community*
+- **state_diff()** (14 connections) — `tools/run_libretro.py`
+- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
+- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
+- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
+- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
+- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
+- **state_tail()** (3 connections) — `tools/run_libretro.py`
+- **next_blocks()** (1 connections) — `tools/run_libretro.py`
+- **press()** (1 connections) — `tools/run_libretro.py`
+- **replay()** (1 connections) — `tools/run_libretro.py`
+- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
+- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
+- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
+- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
+- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
+- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
+- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 10](Community_10.md) (13 shared connections)
-- [Community 594](Community_594.md) (10 shared connections)
-- [Community 548](Community_548.md) (7 shared connections)
-- [Community 91](Community_91.md) (6 shared connections)
-- [Community 62](Community_62.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 42](Community_42.md) (5 shared connections)
-- [Community 609](Community_609.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 53](Community_53.md) (3 shared connections)
-- [Community 64](Community_64.md) (3 shared connections)
-- [Community 68](Community_68.md) (3 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 136](Community_136.md) (3 shared connections)
+- [Community 80](Community_80.md) (2 shared connections)
+- [Community 111](Community_111.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/CdRom.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/TtScsi.cpp`
-- `src/io/TtScsi.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (46%)
-- INFERRED: 71 (54%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

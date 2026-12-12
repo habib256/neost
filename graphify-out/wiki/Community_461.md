@@ -1,38 +1,41 @@
 # Community 461
 
-> 10 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
-- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
-- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
-- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
-- **path** (2 connections)
-- **string** (2 connections)
+- **Machine::runFrame()** (7 connections) — `src/core/Machine.cpp`
+- **Machine::abortParked_()** (6 connections) — `src/core/Machine.cpp`
+- **.resume()** (5 connections) — `src/core/EmuFiber.hpp`
+- **.switchToFiber()** (3 connections) — `src/core/EmuFiber.hpp`
+- **.abandonSlice()** (3 connections) — `src/core/Blitter.hpp`
+- **.runFrameBody_()** (2 connections) — `src/core/Machine.hpp`
+- **EmuFiber::abort()** (2 connections) — `src/core/EmuFiber.cpp`
+- **.takeAborted()** (2 connections) — `src/core/EmuFiber.hpp`
+- **function** (1 connections)
 
 ## Relationships
 
-- [Community 79](Community_79.md) (15 shared connections)
-- [Community 609](Community_609.md) (10 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 235](Community_235.md) (3 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 59](Community_59.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 325](Community_325.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/libretro/neost_libretro.cpp`
-- `src/util/ImageKey.hpp`
+- `src/core/Blitter.hpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (79%)
-- INFERRED: 10 (21%)
+- EXTRACTED: 14 (61%)
+- INFERRED: 9 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

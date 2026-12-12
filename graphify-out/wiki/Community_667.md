@@ -1,26 +1,26 @@
 # Community 667
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ImDrawList** (3 connections)
-- **ImDrawCmd** (2 connections)
+- **HeatKeyOwner** (5 connections) — `src/gui/App.hpp`
+- **mapHovered** (1 connections) — `src/gui/App.hpp`
+- **popupOpen** (1 connections) — `src/gui/App.hpp`
+- **windowFocused** (1 connections) — `src/gui/App.hpp`
+- **windowHovered** (1 connections) — `src/gui/App.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapCanvas.cpp`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

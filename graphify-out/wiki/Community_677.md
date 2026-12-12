@@ -1,28 +1,28 @@
 # Community 677
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **StxImage::overlayBytes()** (5 connections) — `src/io/StxImage.cpp`
-- **vector** (5 connections)
-- **wr32be()** (4 connections) — `src/io/StxImage.cpp`
-- **wr16be()** (3 connections) — `src/io/StxImage.cpp`
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 662](Community_662.md) (4 shared connections)
-- [Community 359](Community_359.md) (2 shared connections)
-- [Community 635](Community_635.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/StxImage.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

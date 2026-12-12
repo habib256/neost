@@ -1,62 +1,61 @@
 # Community 26
 
-> 46 nodes
+> 61 nodes
 
 ## Key Concepts
 
-- **Crossbar.cpp** (60 connections) — `src/core/Crossbar.cpp`
-- **.slotDmaPlay()** (16 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvStart()** (14 connections) — `src/core/Crossbar.hpp`
-- **.deliver()** (13 connections) — `src/core/Crossbar.hpp`
-- **.processSlot()** (12 connections) — `src/core/Crossbar.hpp`
-- **.sourceNeedsClock()** (11 connections) — `src/core/Crossbar.hpp`
-- **Crossbar::reconfigure()** (10 connections) — `src/core/Crossbar.cpp`
-- **.slotDspXmit()** (9 connections) — `src/core/Crossbar.hpp`
-- **.sourceWords()** (9 connections) — `src/core/Crossbar.hpp`
-- **.dspXmitLoad()** (8 connections) — `src/core/Crossbar.hpp`
-- **.rate()** (8 connections) — `src/core/Crossbar.hpp`
-- **.sourceClock()** (8 connections) — `src/core/Crossbar.hpp`
-- **.toDspRecv()** (8 connections) — `src/core/Crossbar.hpp`
-- **.destSource()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordHandshakeFromDsp()** (7 connections) — `src/core/Crossbar.hpp`
-- **.recordWord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.slotAdc()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toDac()** (6 connections) — `src/core/Crossbar.hpp`
-- **.toRecord()** (6 connections) — `src/core/Crossbar.hpp`
-- **.dspRecvConnected()** (6 connections) — `src/core/Crossbar.hpp`
-- **Source** (6 connections)
-- **dspSync_** (6 connections) — `src/core/Crossbar.hpp`
-- **.divisorFor()** (5 connections) — `src/core/Crossbar.hpp`
-- **.slotExtIn()** (5 connections) — `src/core/Crossbar.hpp`
-- **.ssiRxWordStart()** (5 connections) — `src/io/Dsp56001.hpp`
-- *... and 21 more nodes in this community*
+- **Ikbd.cpp** (91 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::dispatchCommand()** (26 connections) — `src/io/Ikbd.cpp`
+- **.firmwareEventTime()** (15 connections) — `src/io/Ikbd.hpp`
+- **.armRx()** (14 connections) — `src/io/Ikbd.hpp`
+- **.rxFree()** (14 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onJoystickMonitor()** (11 connections) — `src/io/Ikbd.cpp`
+- **.trace()** (10 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
+- **Ikbd::sendAutoInput()** (10 connections) — `src/io/Ikbd.cpp`
+- **.pushRxDelayed()** (9 connections) — `src/io/Ikbd.hpp`
+- **.sendRelMousePacket()** (9 connections) — `src/io/Ikbd.hpp`
+- **.mouseEvent()** (8 connections) — `src/io/Ikbd.hpp`
+- **.pushRx()** (8 connections) — `src/io/Ikbd.hpp`
+- **.sendKeycodeJoystick()** (8 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onRxDeliver()** (8 connections) — `src/io/Ikbd.cpp`
+- **.ocfIndexAtOrBefore()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sciWakeCleared()** (7 connections) — `src/io/Ikbd.hpp`
+- **.sendCursorKeys()** (7 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::onLineIdle()** (7 connections) — `src/io/Ikbd.cpp`
+- **.emitButtonKeys()** (6 connections) — `src/io/Ikbd.hpp`
+- **.raiseIfReady()** (6 connections) — `src/io/Ikbd.hpp`
+- **.readJoystickState()** (6 connections) — `src/io/Ikbd.hpp`
+- **.scheduleKeycodePoll()** (6 connections) — `src/io/Ikbd.hpp`
+- **.sendAbsMousePos()** (6 connections) — `src/io/Ikbd.hpp`
+- **Ikbd::liftPause()** (6 connections) — `src/io/Ikbd.cpp`
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (41 shared connections)
-- [Community 138](Community_138.md) (20 shared connections)
-- [Community 702](Community_702.md) (6 shared connections)
-- [Community 617](Community_617.md) (5 shared connections)
-- [Community 179](Community_179.md) (5 shared connections)
-- [Community 163](Community_163.md) (4 shared connections)
-- [Community 91](Community_91.md) (3 shared connections)
-- [Community 448](Community_448.md) (3 shared connections)
-- [Community 128](Community_128.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 630](Community_630.md) (1 shared connections)
+- [Community 7](Community_7.md) (56 shared connections)
+- [Community 6](Community_6.md) (25 shared connections)
+- [Community 410](Community_410.md) (13 shared connections)
+- [Community 405](Community_405.md) (8 shared connections)
+- [Community 398](Community_398.md) (8 shared connections)
+- [Community 423](Community_423.md) (5 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 467](Community_467.md) (4 shared connections)
+- [Community 662](Community_662.md) (4 shared connections)
+- [Community 496](Community_496.md) (3 shared connections)
+- [Community 364](Community_364.md) (3 shared connections)
+- [Community 438](Community_438.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Crossbar.cpp`
-- `src/core/Crossbar.hpp`
-- `src/io/Dsp56001.hpp`
+- `CHANGELOG.md`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 128 (61%)
-- INFERRED: 82 (39%)
+- EXTRACTED: 217 (74%)
+- INFERRED: 77 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

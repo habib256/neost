@@ -1,26 +1,27 @@
 # Community 695
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **acsi** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ide** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **scsi** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **Lines** (6 connections) — `tests/gemdos_content_logic.cpp`
+- **.count()** (2 connections) — `tests/gemdos_content_logic.cpp`
+- **.Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **.~Lines()** (1 connections) — `tests/gemdos_content_logic.cpp`
+- **all** (1 connections) — `tests/gemdos_content_logic.cpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (2 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
+- [Community 430](Community_430.md) (2 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

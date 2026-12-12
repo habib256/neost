@@ -1,43 +1,45 @@
 # Community 243
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **LineTiming** (29 connections) — `src/core/Videl.hpp`
-- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
-- **clk25** (1 connections) — `src/core/Videl.hpp`
-- **cycles** (1 connections) — `src/core/Videl.hpp`
-- **deEnd** (1 connections) — `src/core/Videl.hpp`
-- **deStart** (1 connections) — `src/core/Videl.hpp`
-- **div** (1 connections) — `src/core/Videl.hpp`
-- **flags** (1 connections) — `src/core/Videl.hpp`
-- **hEnd** (1 connections) — `src/core/Videl.hpp`
-- **hStart** (1 connections) — `src/core/Videl.hpp`
-- **pixDen** (1 connections) — `src/core/Videl.hpp`
-- **pixels** (1 connections) — `src/core/Videl.hpp`
-- **pixNum** (1 connections) — `src/core/Videl.hpp`
-- **start** (1 connections) — `src/core/Videl.hpp`
-- **units** (1 connections) — `src/core/Videl.hpp`
-- **visEnd** (1 connections) — `src/core/Videl.hpp`
-- **visStart** (1 connections) — `src/core/Videl.hpp`
+- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
+- **main()** (14 connections) — `tools/run_fx68k_bench.py`
+- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
+- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
+- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
+- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
+- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
+- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
+- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
+- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
+- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
+- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
+- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
+- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
+- **Path** (2 connections)
+- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
+- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
+- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
 
 ## Relationships
 
-- [Community 167](Community_167.md) (7 shared connections)
-- [Community 193](Community_193.md) (2 shared connections)
-- [Community 162](Community_162.md) (2 shared connections)
-- [Community 113](Community_113.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
+- [Community 48](Community_48.md) (5 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 41](Community_41.md) (3 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Videl.hpp`
+- `tools/run_fx68k_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 49 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

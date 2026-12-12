@@ -33,5 +33,7 @@ uint16_t crc16(const uint8_t* buf, int n);
 // secteurs dans l'ordre angulaire. `trackLen` borne la piste relue (octets MFM d'un
 // tour) : ce qui dépasse n'a pas trouvé de place avant l'index.
 std::vector<Sector> parse(const uint8_t* raw, int n, int trackLen);
+// Octets d'un READ TRACK existant (STT) : aucun code de commande WRITE TRACK.
+std::vector<Sector> parseReadback(const uint8_t* raw, int length);
 
 } // namespace wdtrack

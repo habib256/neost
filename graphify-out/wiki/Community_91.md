@@ -1,78 +1,72 @@
 # Community 91
 
-> 96 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **Bus.hpp** (95 connections) — `src/core/Bus.hpp`
-- **Machine.hpp** (93 connections) — `src/core/Machine.hpp`
-- **StateArchive.hpp** (66 connections) — `src/core/StateArchive.hpp`
-- **functional** (55 connections)
-- **Bus.hpp** (54 connections) — `src/core/Bus.hpp`
-- **array** (47 connections)
-- **Machine.hpp** (36 connections) — `src/core/Machine.hpp`
-- **YM2149.hpp** (22 connections) — `src/core/YM2149.hpp`
-- **Ikbd.hpp** (20 connections) — `src/io/Ikbd.hpp`
-- **Mfp.hpp** (20 connections) — `src/io/Mfp.hpp`
-- **DmaSound.hpp** (16 connections) — `src/core/DmaSound.hpp`
-- **FalconIde.hpp** (16 connections) — `src/io/FalconIde.hpp`
-- **MidiAcia.hpp** (16 connections) — `src/io/MidiAcia.hpp`
-- **Rtc.hpp** (15 connections) — `src/io/Rtc.hpp`
-- **Shifter.hpp** (13 connections) — `src/core/Shifter.hpp`
-- **Rtc.hpp** (13 connections) — `src/io/Rtc.hpp`
-- **UltraSatan.hpp** (13 connections) — `src/io/UltraSatan.hpp`
-- **CdRom.hpp** (13 connections) — `src/io/CdRom.hpp`
-- **string_view** (13 connections)
-- **TtScsi.cpp** (12 connections) — `src/io/TtScsi.cpp`
-- **Crossbar.hpp** (12 connections) — `src/core/Crossbar.hpp`
-- **HayesModem.hpp** (12 connections) — `src/net/HayesModem.hpp`
-- **Isp1160.hpp** (11 connections) — `src/io/Isp1160.hpp`
-- **Blitter.hpp** (11 connections) — `src/core/Blitter.hpp`
-- **Scc.hpp** (11 connections) — `src/io/Scc.hpp`
-- *... and 71 more nodes in this community*
+- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
+- **.loadStateBody_()** (22 connections) — `src/core/Machine.hpp`
+- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **.ttRtc()** (15 connections) — `src/core/Bus.hpp`
+- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
+- **.falconNvram()** (14 connections) — `src/core/Bus.hpp`
+- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
+- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.enabled()** (11 connections) — `src/io/Ne2000.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
+- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
+- **loadRtcFromConfig()** (9 connections) — `src/gui/App.cpp`
+- **snapshotRtc()** (9 connections) — `src/gui/App.cpp`
+- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **.open()** (7 connections) — `src/net/NatBackend.hpp`
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (125 shared connections)
-- [Community 573](Community_573.md) (124 shared connections)
-- [Community 86](Community_86.md) (43 shared connections)
-- [Community 14](Community_14.md) (36 shared connections)
-- [Community 662](Community_662.md) (32 shared connections)
-- [Community 194](Community_194.md) (9 shared connections)
-- [Community 87](Community_87.md) (9 shared connections)
-- [Community 70](Community_70.md) (8 shared connections)
-- [Community 303](Community_303.md) (6 shared connections)
-- [Community 428](Community_428.md) (6 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 124](Community_124.md) (5 shared connections)
+- [Community 54](Community_54.md) (21 shared connections)
+- [Community 594](Community_594.md) (20 shared connections)
+- [Community 10](Community_10.md) (19 shared connections)
+- [Community 292](Community_292.md) (16 shared connections)
+- [Community 196](Community_196.md) (12 shared connections)
+- [Community 40](Community_40.md) (10 shared connections)
+- [Community 9](Community_9.md) (10 shared connections)
+- [Community 89](Community_89.md) (10 shared connections)
+- [Community 6](Community_6.md) (9 shared connections)
+- [Community 573](Community_573.md) (8 shared connections)
+- [Community 47](Community_47.md) (8 shared connections)
+- [Community 1](Community_1.md) (7 shared connections)
 
 ## Source Files
 
-- `src/core/AudioMix.cpp`
-- `src/core/Blitter.hpp`
+- `linux/README.md`
 - `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/EmuFiber.hpp`
+- `src/core/Cpu68k.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/core/Shifter.hpp`
-- `src/core/StateArchive.hpp`
-- `src/core/Videl.hpp`
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `src/headless/Server.hpp`
-- `src/io/CdImage.hpp`
-- `src/io/CdRom.hpp`
-- `src/io/Dsp56001.hpp`
-- `src/io/EscpModels.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 805 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 95 (32%)
+- INFERRED: 198 (68%)
 - AMBIGUOUS: 0 (0%)
 
 ---

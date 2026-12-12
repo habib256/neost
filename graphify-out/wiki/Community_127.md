@@ -1,61 +1,78 @@
 # Community 127
 
-> 110 nodes
+> 163 nodes
 
 ## Key Concepts
 
+- **cstdint** (184 connections)
+- **string** (167 connections)
 - **HeatMapView.hpp** (50 connections) — `src/core/HeatMapView.hpp`
 - **HeatMapView.hpp** (46 connections) — `src/core/HeatMapView.hpp`
-- **CellRange** (14 connections) — `src/core/HeatMapView.hpp`
-- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
-- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
-- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
-- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
-- **Column** (10 connections) — `src/core/HeatMapView.hpp`
-- **Axis** (9 connections) — `src/core/HeatMapView.hpp`
-- **AxisLabel** (9 connections) — `src/core/HeatMapView.hpp`
-- **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
-- **RangeSummary** (8 connections) — `src/core/HeatMapView.hpp`
-- **MapKey** (8 connections) — `src/core/HeatMapView.hpp`
-- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
-- **PageSpan** (7 connections) — `src/core/HeatMapView.hpp`
-- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
-- **shows()** (7 connections) — `src/core/HeatMapView.hpp`
-- **CanvasPoint** (6 connections) — `src/core/HeatMapView.hpp`
-- **testScreenSpot()** (6 connections) — `tests/heatmapview_logic.cpp`
-- **ComposeTap** (5 connections) — `src/core/HeatMapView.hpp`
-- **Rgb** (5 connections) — `src/core/HeatMapView.hpp`
-- **CellSpan** (5 connections) — `src/core/HeatMapView.hpp`
-- **WatchSpan** (5 connections) — `src/core/HeatMapView.hpp`
-- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
-- *... and 85 more nodes in this community*
+- **array** (45 connections)
+- **cstddef** (42 connections)
+- **libretro_frontier_logic.cpp** (29 connections) — `tests/libretro_frontier_logic.cpp`
+- **utility** (29 connections)
+- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
+- **Acsi.hpp** (19 connections) — `src/io/Acsi.hpp`
+- **Ikbd.hpp** (19 connections) — `src/io/Ikbd.hpp`
+- **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
+- **Osk.hpp** (18 connections) — `src/libretro/Osk.hpp`
+- **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
+- **InputMap.hpp** (17 connections) — `src/libretro/InputMap.hpp`
+- **Rtc.hpp** (15 connections) — `src/io/Rtc.hpp`
+- **Crossbar.hpp** (15 connections) — `src/core/Crossbar.hpp`
+- **StxImage.hpp** (15 connections) — `src/io/StxImage.hpp`
+- **Rewind.hpp** (14 connections) — `src/core/Rewind.hpp`
+- **FalconIde.hpp** (14 connections) — `src/io/FalconIde.hpp`
+- **Archive.hpp** (14 connections) — `src/util/Archive.hpp`
+- **MoiraSerialization.h** (13 connections) — `extern/moira/Moira/MoiraSerialization.h`
+- **CdRom.hpp** (13 connections) — `src/io/CdRom.hpp`
+- **FalconIde.hpp** (13 connections) — `src/io/FalconIde.hpp`
+- **HostFile.hpp** (13 connections) — `src/util/HostFile.hpp`
+- *... and 138 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (27 shared connections)
-- [Community 141](Community_141.md) (23 shared connections)
-- [Community 206](Community_206.md) (12 shared connections)
-- [Community 221](Community_221.md) (8 shared connections)
-- [Community 573](Community_573.md) (7 shared connections)
-- [Community 618](Community_618.md) (6 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 233](Community_233.md) (4 shared connections)
-- [Community 60](Community_60.md) (3 shared connections)
-- [Community 146](Community_146.md) (3 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
+- [Community 475](Community_475.md) (176 shared connections)
+- [Community 573](Community_573.md) (137 shared connections)
+- [Community 70](Community_70.md) (59 shared connections)
+- [Community 662](Community_662.md) (29 shared connections)
+- [Community 82](Community_82.md) (22 shared connections)
+- [Community 609](Community_609.md) (16 shared connections)
+- [Community 47](Community_47.md) (14 shared connections)
+- [Community 141](Community_141.md) (10 shared connections)
+- [Community 221](Community_221.md) (10 shared connections)
+- [Community 134](Community_134.md) (10 shared connections)
+- [Community 428](Community_428.md) (10 shared connections)
+- [Community 206](Community_206.md) (10 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
+- `extern/moira/Moira/MoiraDebugger.h`
+- `extern/moira/Moira/MoiraSerialization.h`
+- `src/android/AndroidMenu.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiZones.hpp`
+- `src/audio/Mt32Synth.hpp`
+- `src/core/BitmapView.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/DebugReport.hpp`
+- `src/core/FalconTrace.hpp`
+- `src/core/Framing.cpp`
+- `src/core/HeatMap.hpp`
 - `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `src/core/HeatSession.hpp`
+- `src/core/Rewind.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 229 (93%)
-- INFERRED: 17 (7%)
+- EXTRACTED: 1171 (100%)
+- INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

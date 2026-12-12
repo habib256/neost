@@ -105,9 +105,18 @@ On **Windows**, SmartScreen warns on first launch (*More info* → *Run anyway*)
 2. **Pick a model** in the toolbar: 520 ST, 1040 ST, Mega ST, 520 STE, 1040 STE, Mega STE,
    TT030, Falcon 030 or Falcon 040. One click sets the machine, RAM, fast RAM, CPU, the
    monitor it shipped with and a matching ROM, then restarts.
-3. **Insert a floppy.** Drop a `.st`, `.msa`, `.dim`, `.stx` or `.ipf` on the window, or
+3. **Insert a floppy.** Drop a `.st`, `.msa`, `.dim`, `.stt`, `.stx` or `.ipf` on the window, or
    open the **Floppies** window for the [bundled disks](#bundled-disks) and your own
    library.
+
+The **speed selector** in the desktop toolbar and on the web page sets the pace of
+the whole machine, from **25%** to **400%**. The CPU, video, audio and peripherals
+keep their timing relative to each other. NeoST starts at **100%**. The desktop
+also accepts `--speed PERCENT`.
+
+Steem **.STT** images mount write-protected. NeoST reads their sector directory and
+preserves raw track dumps for **Read Track**. Missing layout information uses
+nominal disk timing. Keep the image when moving a save state that refers to it.
 
 ### ROMs
 

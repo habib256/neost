@@ -1,19 +1,20 @@
 # Community 176
 
-> 33 nodes
+> 34 nodes
 
 ## Key Concepts
 
 - **Cas tranchés — diagnostics de terrain** (33 connections) — `docs/CASE_STUDIES.md`
+- **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
 - **Architecture** (8 connections) — `DEV.md`
 - **.runFrame()** (6 connections) — `src/core/Machine.hpp`
 - **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
 - **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
 - **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
-- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (4 connections) — `docs/CASE_STUDIES.md`
 - **TOS 2.06 : la VBL écrase le contexte sur la pile temporaire (2026-11-04)** (4 connections) — `docs/CASE_STUDIES.md`
 - **.stepInstruction()** (2 connections) — `src/core/Machine.hpp`
 - **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
+- **2026-12-10 — Tests BLiTTER de Cyprian : six sur six au pixel, bloquants de release** (2 connections) — `CHANGELOG.md`
 - **Punish Your Machine : ST Connexion sauve le MFP par impulsions de Timer A (2026-12-05)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Switchblade : une VBL du TOS acquitte le READ TRACK du chargeur (2026-11-04)** (2 connections) — `docs/CASE_STUDIES.md`
 - **Systematic Error : le masque Microwire écrit en plein décalage (2026-11-11)** (2 connections) — `docs/CASE_STUDIES.md`
@@ -28,23 +29,22 @@
 - **Ika : affichage du bus CPU** (1 connections) — `docs/CASE_STUDIES.md`
 - **Infinite Live : comparaison temporelle du scroll** (1 connections) — `docs/CASE_STUDIES.md`
 - **Le réflexe qui tranche le plus de cas : la RAM (puis la ROM)** (1 connections) — `docs/CASE_STUDIES.md`
-- **Lemmings : aligner le menu sur son entrée effective (2026-11-04)** (1 connections) — `docs/CASE_STUDIES.md`
-- *... and 8 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 6](Community_6.md) (3 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 194](Community_194.md) (2 shared connections)
+- [Community 242](Community_242.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
 - [Community 396](Community_396.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 143](Community_143.md) (1 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 725](Community_725.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,12 +52,13 @@
 - `DEV.md`
 - `docs/CASE_STUDIES.md`
 - `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
 - `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (52%)
-- INFERRED: 33 (48%)
+- EXTRACTED: 39 (52%)
+- INFERRED: 36 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -16,6 +16,7 @@
 #include "io/Fdc.hpp"
 #include "io/DiskImageCodec.hpp"
 #include "io/Mfp.hpp"
+#include "io/WrittenTrack.hpp"
 #include "core/StateArchive.hpp"
 #include <algorithm>
 #include <cstdio>
@@ -359,6 +360,82 @@ void stxReadOnlyCase(Checks& c, const fs::path& dir) {
     c.equal("STX lecture seule : pas de .wd1772", fs::exists(dir / "ro.wd1772"), false);
 }
 
+void sttCases(Checks& c, const fs::path& dir) {
+    // Deux secteurs en ordre d'ID non standard, sur une piste sans dump.
+    std::vector<uint8_t> disk = {'S','T','E','M',1,0,0,0,1,0,1,0,1,0,20,0,0,0,0,0};
+    std::vector<uint8_t> track = {'T','R','C','K',1,0,0,0,0,0,2,0};
+    for (uint8_t sector : {uint8_t(7), uint8_t(1)}) {
+        const uint8_t id[] = {0xA1,0xA1,0xA1,0xFE,0,0,sector,2};
+        const uint16_t crc = wdtrack::crc16(id, sizeof id);
+        const unsigned off = 32 + (sector == 7 ? 0 : 512);
+        track.insert(track.end(), {0,0,sector,2,uint8_t(crc >> 8),uint8_t(crc),
+                                   uint8_t(off),uint8_t(off >> 8),0,2});
+    }
+    track.insert(track.end(), 512, 0xA5);
+    track.insert(track.end(), 512, 0x5A);
+    disk[18] = uint8_t(track.size()); disk[19] = uint8_t(track.size() >> 8);
+    disk.insert(disk.end(), track.begin(), track.end());
+    const auto path = dir / "sectors.stt";
+    writeFile(path, disk);
+    Rig r;
+    r.fdc.setHostWriteBack(true);
+    c.equal("STT : fichier inscriptible monté en lecture seule", r.fdc.loadImage(path.string()), true);
+    r.select(5);
+    r.reg(4, 7); r.dma(false, 1);
+    c.equal("STT : lecture T0S7", r.cmd(false, 0x88) & 0x1C, 0);
+    c.equal("STT : premier secteur de la table", r.bus.ram[0x201FF], 0xA5);
+    r.reg(4, 1); r.dma(false, 1);
+    c.equal("STT : lecture T0S1", r.cmd(false, 0x88) & 0x1C, 0);
+    c.equal("STT : second secteur de la table (pas de pas de 12 octets)", r.bus.ram[0x201FF], 0x5A);
+    r.reg(4, 7); r.dma(true, 1);
+    c.equal("STT : WRITE SECTOR protégé", r.cmd(true, 0xA8) & 0x40, 0x40);
+    r.dma(true, 1);
+    c.equal("STT : WRITE TRACK protégé", r.cmd(true, 0xF8) & 0x40, 0x40);
+    c.equal("STT : fichier intact", readFile(path) == disk, true);
+    c.equal("STT : sans compagnon après écriture refusée", fs::exists(dir / "sectors.wd1772"), false);
+    const auto state = r.fdc.copyMedia(0);
+    r.fdc.eject(0);
+    c.equal("STT : un état remonte le support d'origine", r.fdc.restoreMedia(0, *state), true);
+
+    const auto broken = dir / "truncated.stt";
+    disk.pop_back();
+    writeFile(broken, disk);
+    c.equal("STT : piste tronquée refusée", r.fdc.loadImage(broken.string()), false);
+
+    // Le dump READ TRACK contient les marqueurs sur disque. Un $F5 du secteur
+    // est une donnée ordinaire à lire, même si WRITE TRACK le traiterait comme A1.
+    track = {'T','R','C','K',2,0,0,0,0,0,14,0,0,0};
+    track.insert(track.end(), 60, 0x4E);
+    const uint8_t id[] = {0xA1,0xA1,0xA1,0xFE,0,0,3,2};
+    track.insert(track.end(), std::begin(id), std::end(id));
+    auto addCrc = [&](std::size_t start) {
+        const uint16_t crc = wdtrack::crc16(track.data() + start, int(track.size() - start));
+        track.push_back(uint8_t(crc >> 8)); track.push_back(uint8_t(crc));
+    };
+    addCrc(74);
+    track.insert(track.end(), 12, 0);
+    const auto mark = track.size();
+    track.insert(track.end(), {0xA1,0xA1,0xA1,0xFB});
+    track.insert(track.end(), 512, 0xF5);
+    addCrc(mark);
+    track.resize(14 + 6268, 0x4E);
+    track[12] = uint8_t(6268); track[13] = uint8_t(6268 >> 8);
+    disk.resize(20);
+    disk[18] = uint8_t(track.size()); disk[19] = uint8_t(track.size() >> 8);
+    disk.insert(disk.end(), track.begin(), track.end());
+    const auto raw = dir / "raw.stt";
+    writeFile(raw, disk);
+    Rig rr;
+    c.equal("STT : piste brute sans table montée", rr.fdc.loadImage(raw.string()), true);
+    rr.select(5);
+    rr.reg(4, 3); rr.dma(false, 1);
+    c.equal("STT : lecture secteur depuis la piste brute", rr.cmd(false, 0x88) & 0x1C, 0);
+    c.equal("STT : $F5 préservé dans les données brutes", rr.bus.ram[0x201FF], 0xF5);
+    rr.dma(false, 13);
+    c.equal("STT : READ TRACK brut", rr.cmd(false, 0xE8) & 0x1C, 0);
+    c.equal("STT : synchro dans le dump brut", rr.bus.ram[0x2003C], 0xA1);
+}
+
 // Machine nue (ROM « BRA sur place »), comme machine_fdc_media_vbl_logic.
 std::unique_ptr<Machine> bareMachine() {
     auto m = std::make_unique<Machine>(1024u * 1024u, CpuCore::Moira, MachineType::Ste);
@@ -494,6 +571,7 @@ int testFdcMountGuards() {
     refusedSwapCases(c, dir.path);
     noDiskCases(c);
     stxReadOnlyCase(c, dir.path);
+    sttCases(c, dir.path);
     acsiStateCases(c, dir.path);
     stxOverlayStateCases(c, dir.path);
     std::fprintf(stderr, "[fdc-mount-guard] %d checks, %d FAIL\n", c.count, c.failures);

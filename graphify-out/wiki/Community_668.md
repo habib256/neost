@@ -1,25 +1,28 @@
 # Community 668
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **HeatHostScope** (4 connections) — `src/core/Bus.hpp`
-- **.HeatHostScope()** (2 connections) — `src/core/Bus.hpp`
-- **.~HeatHostScope()** (1 connections) — `src/core/Bus.hpp`
-- **saved** (1 connections) — `src/core/Bus.hpp`
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
+- **encode()** (2 connections) — `src/io/Mc146818.hpp`
+- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
+- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
+- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
 
 ## Relationships
 
-- [Community 14](Community_14.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `src/io/Mc146818.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

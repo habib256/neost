@@ -504,6 +504,7 @@ void Crossbar::slotDspXmit(unsigned slot, int64_t date) {
         if (dspSync_) dspSync_(date);
         if (!recHsFrame_) return;
         const uint32_t data = dsp_->ssiTransmit();
+        if (trace_) trace_->event(neost::FalconTrace::Dsp, neost::FalconTrace::DspTransmit, date, slot, data);
         recHsFrame_ = false;
         recordWord(uint16_t(data), date);
         return;
@@ -528,6 +529,7 @@ void Crossbar::dspXmitLoad(unsigned slot, int64_t date) {
     // des zéros. [F] Valeur du réseau (« 47K », illisible) et seuil de l'entrée du Crossbar
     // non relevés ; tranché par un relevé de la matrice sur un créneau désactivé.
     const uint32_t t = dsp_->ssiTransmit();
+    if (trace_) trace_->event(neost::FalconTrace::Dsp, neost::FalconTrace::DspTransmit, date, slot, t);
     xmitWord_ = (t & Dsp56001::kSsiHighZ) ? 0 : uint16_t(t);
     xmitLoaded_ = true;
 }
@@ -604,6 +606,7 @@ void Crossbar::toDspRecv(uint16_t word, bool frame, int64_t date) {
     // Un mot servi par la demande tenue (slotDmaPlay) est aussi un mot de handshake.
     if (!playHsFrame_ && !(playHandshakeToDsp() && playHsMaster_)) dsp_->ssiRxFrameSync(frame);
     playHsFrame_ = false;
+    if (trace_) trace_->event(neost::FalconTrace::Dsp, neost::FalconTrace::DspReceive, date, frame, word);
     dsp_->ssiReceive(word);
 }
 
@@ -634,6 +637,7 @@ void Crossbar::toRecord(uint16_t word, unsigned slot, int64_t date) {
 
 void Crossbar::recordWord(uint16_t word, int64_t date) {
     if (!rec_.running) return;
+    if (trace_) trace_->event(neost::FalconTrace::Dma, neost::FalconTrace::DmaRecord, date, rec_.addr, word);
     auto push = [&](uint8_t b) {
         // [B] Hardware.22 : « If it cannot get access to the system bus in time, data
         // will overflow » : octet perdu quand la FIFO est pleine.
@@ -676,6 +680,7 @@ void Crossbar::playRefill(int64_t date, bool force) {
         if (32 - play_.fifoCount < 2) break;
         const uint8_t hi = readByte ? readByte(play_.addr & 0xffffff) : 0;
         const uint8_t lo = readByte ? readByte((play_.addr + 1) & 0xffffff) : 0;
+        if (trace_) trace_->event(neost::FalconTrace::Dma, neost::FalconTrace::DmaRead, date, play_.addr, (hi << 8) | lo);
         play_.fifo[(play_.fifoRd + play_.fifoCount) & 31] = hi;
         play_.fifo[(play_.fifoRd + play_.fifoCount + 1) & 31] = lo;
         play_.fifoCount = uint8_t(play_.fifoCount + 2);

@@ -174,6 +174,7 @@ public:
     // IKBD_Reset (→ $F1 différé) et recopie des vecteurs reset $0-$7 en RAM.
     void reset() {
         abortParked_();   // une instruction garée (blit HOG) est coupée par le reset
+        bus.falconTrace.restart();
         cpu.heatNewEpoch();   // carte de chaleur : une nouvelle chronologie commence
         if (machineType_ == MachineType::Falcon) bus.resetFalconIo(/*cold=*/false);
         if (machineType_ == MachineType::Tt) {
@@ -214,6 +215,7 @@ public:
     // re-init OS) au lieu du boot à chaud d'un simple reset. Puis reset matériel.
     void hardReset() {
         abortParked_();
+        bus.falconTrace.restart();
         cpu.heatNewEpoch();
         bus.ram.assign(bus.ram.size(), 0);
         bus.ttRam.assign(bus.ttRam.size(), 0);

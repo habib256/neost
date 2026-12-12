@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **AndroidMenu** (44 connections) — `src/android/AndroidMenu.hpp`
-- **.draw()** (13 connections) — `src/android/AndroidMenu.hpp`
+- **.draw()** (12 connections) — `src/android/AndroidMenu.hpp`
 - **actionRow()** (4 connections) — `src/android/AndroidMenu.cpp`
 - **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
 - **main()** (3 connections) — `tests/android_menu_preview.cpp`
@@ -33,11 +33,13 @@
 
 ## Relationships
 
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 196](Community_196.md) (4 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
 - [Community 234](Community_234.md) (3 shared connections)
 - [Community 262](Community_262.md) (2 shared connections)
-- [Community 409](Community_409.md) (1 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (89%)
-- INFERRED: 7 (11%)
+- EXTRACTED: 57 (90%)
+- INFERRED: 6 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

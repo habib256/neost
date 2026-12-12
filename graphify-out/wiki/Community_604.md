@@ -1,29 +1,31 @@
 # Community 604
 
-> 7 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **string** (1 connections)
-- **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
-- **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
+- **ageText()** (3 connections) — `src/core/HeatMapView.cpp`
+- **string** (3 connections)
+- **Png** (1 connections) — `src/core/HeatMapView.hpp`
+- **Ppm** (1 connections) — `src/core/HeatMapView.hpp`
+- **Unknown** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Community 141](Community_141.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiDeviceProfiles.hpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (91%)
+- INFERRED: 1 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

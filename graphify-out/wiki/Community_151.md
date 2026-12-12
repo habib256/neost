@@ -1,10 +1,9 @@
 # Community 151
 
-> 61 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **run_falcon_dsp.py** (40 connections) — `tools/run_falcon_dsp.py`
 - **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
 - **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
 - **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
@@ -25,21 +24,24 @@
 - **.l()** (6 connections) — `tools/run_falcon_dsp.py`
 - **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
 - **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
-- **check_load()** (5 connections) — `tools/run_falcon_dsp.py`
 - **lod()** (5 connections) — `tools/run_falcon_dsp.py`
 - **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
 - **wave** (5 connections)
-- *... and 36 more nodes in this community*
+- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
+- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Community 154](Community_154.md) (23 shared connections)
-- [Community 3](Community_3.md) (8 shared connections)
-- [Community 646](Community_646.md) (8 shared connections)
-- [Community 142](Community_142.md) (7 shared connections)
-- [Community 412](Community_412.md) (5 shared connections)
-- [Community 18](Community_18.md) (3 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 154](Community_154.md) (21 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 142](Community_142.md) (4 shared connections)
+- [Community 159](Community_159.md) (2 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 131](Community_131.md) (1 shared connections)
+- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 162 (81%)
-- INFERRED: 37 (19%)
+- EXTRACTED: 128 (78%)
+- INFERRED: 37 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

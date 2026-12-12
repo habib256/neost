@@ -1252,6 +1252,36 @@ TOS 4.04 ses patches `TP_FIX_040` pour le 68040 (code `src/tos.c:268-458`, table
 condition `792-795`) : **rien de cela n'est copié**. EmuTOS
 512k est la ROM de ce profil.
 
+## Diagnostiquer un défaut intermittent dans Lockup
+
+Construire `neost-headless` et le web avec l'archive libre de Lockup. Le banc
+utilise la même ROM EmuTOS 512 Ko, le même disque de démarrage, 14 Mio et le
+moniteur RGB pour le natif et Chrome.
+
+```sh
+node tools/check_web_jspi.mjs --only falcontrace --trace-out /tmp/lockup-traces
+```
+
+Ajouter `--trace-desktop` après compilation de `neost` pour faire tourner le
+frontend de bureau comme référence native. Il démarre avec une configuration
+temporaire. Le test Chromium refait ensuite le démarrage avec un rAF à 30 Hz et
+des pauses de 95 ms sur le fil principal. Le débit de présentation et les
+sous-alimentations audio proviennent du navigateur et sont rapportés à part.
+
+Les traces comparent, pour chaque trame émulée, les dates relatives en cycles
+de bus et les valeurs des écritures VIDEL, des transferts DMA audio et des
+échanges du DSP (port hôte et SSI). Elles comparent aussi le framebuffer avant
+le recadrage et la présentation. Le banc signale les différences de pixels
+pendant l'amorçage. Dès l'activité conjointe DMA et DSP de Lockup, tout écart
+des pixels ou des événements fait échouer la comparaison.
+
+`--trace-detail N` ajoute les événements individuels de la trame N dans les
+journaux. Sur une session native hors du banc, `NEOST_FALCON_TRACE=1800:315`
+écrit les 1 800 premiers résumés et le détail de la trame 315 sur la sortie
+standard. Un nouveau démarrage recommence la numérotation. Cette comparaison
+mesure la reproductibilité entre frontends sur ce parcours. L'exactitude des
+événements du Falcon exige toujours une référence matérielle.
+
 ## Systèmes et pilotes réels
 
 `python3 tools/run_os_judges.py --media DIR` (hors paliers ; médias, licences et empreintes :

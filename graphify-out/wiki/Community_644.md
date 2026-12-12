@@ -4,19 +4,19 @@
 
 ## Key Concepts
 
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **Banc du blitter — NeoST contre `stBlitter.sv` et fx68k** (5 connections) — `docs/STBLITTER_BENCH.md`
+- **Ce que le banc a trouvé (2026-11-04)** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Ce qui manque** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Comment** (1 connections) — `docs/STBLITTER_BENCH.md`
+- **Pourquoi** (1 connections) — `docs/STBLITTER_BENCH.md`
 
 ## Relationships
 
-- [Community 319](Community_319.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtParams.h`
+- `docs/STBLITTER_BENCH.md`
 
 ## Audit Trail
 

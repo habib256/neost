@@ -1,32 +1,27 @@
 # Community 700
 
-> 3 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Fdc::syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.cpp`
-- **.setScsiLine()** (4 connections) — `src/io/Mfp.hpp`
-- **.irq()** (3 connections) — `src/io/Ncr5380.hpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **file** (1 connections) — `src/android/AndroidRoms.hpp`
+- **label** (1 connections) — `src/android/AndroidRoms.hpp`
+- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 12](Community_12.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 234](Community_234.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ncr5380.hpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (50%)
-- INFERRED: 5 (50%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

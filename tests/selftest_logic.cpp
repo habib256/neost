@@ -4842,6 +4842,20 @@ static void testPacing() {
     // --- 6. Rattrapage de cadence : dû, pas dû, et le PLAFOND ----------------
     {
         FramePacer f;
+        auto pal = [] { return int64_t(313 * 512); };
+        checkBool("vitesse 50% acceptée", f.setSpeed(50, 0), true);
+        checkInt("50% : premier pas", f.runDue(0, pal), 1);
+        checkInt("50% : à 20 ms, le périphérique attend encore", f.runDue(20, pal), 0);
+        checkInt("50% : à 40 ms, la trame suivante est due", f.runDue(40, pal), 1);
+        checkBool("vitesse 200% recale l'échéance", f.setSpeed(200, 200), true);
+        checkInt("200% : premier pas sans rattrapage fictif", f.runDue(200, pal), 1);
+        checkInt("200% : deux trames en vingt millisecondes", f.runDue(220, pal), 2);
+        checkInt("50% : deux fois plus d'échantillons par trame", guestAudioRate(48000, 50), 96000);
+        checkInt("200% : deux fois moins d'échantillons par trame", guestAudioRate(48000, 200), 24000);
+        checkBool("vitesse hors menu refusée", f.setSpeed(0, 0), false);
+    }
+    {
+        FramePacer f;
         int calls = 0;
         auto oneFrame = [&] { ++calls; return int64_t(313 * 512); };   // 19,978 ms
 

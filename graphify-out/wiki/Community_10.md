@@ -1,78 +1,74 @@
 # Community 10
 
-> 282 nodes
+> 202 nodes
 
 ## Key Concepts
 
-- **Machine** (362 connections) — `src/core/Machine.hpp`
-- **Machine.cpp** (110 connections) — `src/core/Machine.cpp`
-- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
+- **Machine** (328 connections) — `src/core/Machine.hpp`
 - **.stateMatchesSession_()** (24 connections) — `src/core/Machine.hpp`
-- **.loadStateBody_()** (22 connections) — `src/core/Machine.hpp`
 - **.loadStateWithMedia()** (21 connections) — `src/core/Machine.hpp`
-- **.saveState()** (21 connections) — `src/core/Machine.hpp`
-- **.appendMediaState_()** (20 connections) — `src/core/Machine.hpp`
-- **.loadState()** (19 connections) — `src/core/Machine.hpp`
-- **.parkedInInstruction()** (18 connections) — `src/core/Machine.hpp`
-- **.saveStateWithMedia()** (16 connections) — `src/core/Machine.hpp`
 - **size_t** (16 connections)
-- **.adjustMachineForTos()** (14 connections) — `src/core/Machine.hpp`
-- **.appendState_()** (13 connections) — `src/core/Machine.hpp`
-- **.setClocks()** (13 connections) — `src/core/Machine.hpp`
-- **Machine::stepInstruction()** (12 connections) — `src/core/Machine.cpp`
-- **Quartz** (11 connections) — `src/core/Pacing.hpp`
-- **.resolveQuartz()** (11 connections) — `src/core/Machine.hpp`
-- **.switchTos()** (11 connections) — `src/core/Machine.hpp`
-- **Machine::runFrameBody_()** (11 connections) — `src/core/Machine.cpp`
+- **.wakestate()** (15 connections) — `src/core/Shifter.hpp`
+- **string** (14 connections)
+- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
 - **stateCrc32()** (11 connections) — `src/core/Machine.cpp`
 - **string** (11 connections)
-- **Clavier, souris, joystick (ACIA 6850 / IKBD HD6301)** (11 connections) — `docs/IMPLEMENTED.md`
-- **.desktopMouseMove()** (10 connections) — `src/core/Machine.hpp`
-- **.sessionConfig()** (10 connections) — `src/core/Machine.hpp`
-- *... and 257 more nodes in this community*
+- **.setPrinterFile()** (10 connections) — `src/core/Machine.hpp`
+- **.stateWithMediaConfig()** (10 connections) — `src/core/Machine.hpp`
+- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
+- **loadWithSavedWakeState()** (10 connections) — `src/libretro/neost_libretro.cpp`
+- **.stateHeaderOk()** (9 connections) — `src/core/Machine.hpp`
+- **.armAudioClocks()** (9 connections) — `src/core/Machine.hpp`
+- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
+- **.loadStateFile()** (8 connections) — `src/core/Machine.hpp`
+- **.switchTosImage()** (8 connections) — `src/core/Machine.hpp`
+- **.disks()** (8 connections) — `src/io/FalconIde.hpp`
+- **.syncPrinterLine_()** (8 connections) — `src/core/Machine.hpp`
+- **printerApply()** (8 connections) — `src/gui/PrinterWindow.cpp`
+- **.readStateFile()** (7 connections) — `src/core/Machine.hpp`
+- **.setPrinterPages()** (7 connections) — `src/core/Machine.hpp`
+- **.stateFormatOk_()** (7 connections) — `src/core/Machine.hpp`
+- **.Rig()** (7 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- *... and 177 more nodes in this community*
 
 ## Relationships
 
-- [Community 594](Community_594.md) (56 shared connections)
-- [Community 113](Community_113.md) (32 shared connections)
-- [Community 6](Community_6.md) (31 shared connections)
-- [Community 292](Community_292.md) (30 shared connections)
-- [Community 481](Community_481.md) (21 shared connections)
-- [Community 27](Community_27.md) (19 shared connections)
-- [Community 9](Community_9.md) (15 shared connections)
-- [Community 79](Community_79.md) (14 shared connections)
-- [Community 303](Community_303.md) (13 shared connections)
-- [Community 19](Community_19.md) (12 shared connections)
-- [Community 163](Community_163.md) (12 shared connections)
-- [Community 194](Community_194.md) (12 shared connections)
+- [Community 6](Community_6.md) (74 shared connections)
+- [Community 594](Community_594.md) (50 shared connections)
+- [Community 9](Community_9.md) (26 shared connections)
+- [Community 292](Community_292.md) (23 shared connections)
+- [Community 609](Community_609.md) (21 shared connections)
+- [Community 91](Community_91.md) (19 shared connections)
+- [Community 62](Community_62.md) (14 shared connections)
+- [Community 377](Community_377.md) (13 shared connections)
+- [Community 54](Community_54.md) (12 shared connections)
+- [Community 47](Community_47.md) (11 shared connections)
+- [Community 27](Community_27.md) (9 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
 - `docs/HATARI_DIVERGENCES.md`
-- `docs/IMPLEMENTED.md`
-- `docs/PERFORMANCE.md`
-- `docs/TT_BRINGUP.md`
-- `src/core/Blitter.hpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/EmuFiber.cpp`
-- `src/core/EmuFiber.hpp`
 - `src/core/Machine.cpp`
 - `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/Pacing.hpp`
-- `src/core/Scheduler.hpp`
 - `src/core/Shifter.hpp`
-- `src/core/StateArchive.hpp`
-- `src/gui/App.cpp`
+- `src/gui/PrinterWindow.cpp`
 - `src/io/Dsp56001.hpp`
 - `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
+- `src/io/GemdosHd.hpp`
+- `src/io/Mfp.hpp`
+- `src/libretro/neost_libretro.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
+- `tests/shared_probe.cpp`
+- `tests/shared_probe_run.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 655 (66%)
-- INFERRED: 336 (34%)
+- EXTRACTED: 469 (71%)
+- INFERRED: 189 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

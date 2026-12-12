@@ -1,10 +1,9 @@
 # Community 88
 
-> 36 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
 - **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
 - **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
 - **Asm** (10 connections) — `tests/heatmap_logic.cpp`
@@ -12,7 +11,6 @@
 - **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
 - **lit()** (8 connections) — `tests/heatmap_logic.cpp`
 - **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
 - **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
 - **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
 - **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
@@ -29,32 +27,29 @@
 - **HeatMap** (2 connections)
 - **Kind** (2 connections)
 - **Machine** (2 connections)
-- *... and 11 more nodes in this community*
+- **.Asm()** (1 connections) — `tests/heatmap_logic.cpp`
+- **.here()** (1 connections) — `tests/heatmap_logic.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 221](Community_221.md) (12 shared connections)
-- [Community 9](Community_9.md) (10 shared connections)
-- [Community 141](Community_141.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
+- [Community 9](Community_9.md) (8 shared connections)
+- [Community 221](Community_221.md) (6 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 141](Community_141.md) (4 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 - [Community 468](Community_468.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 194](Community_194.md) (1 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
 - `tests/heatmap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (65%)
-- INFERRED: 37 (35%)
+- EXTRACTED: 67 (81%)
+- INFERRED: 16 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

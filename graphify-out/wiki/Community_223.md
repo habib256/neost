@@ -1,52 +1,44 @@
 # Community 223
 
-> 27 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **BareMoira** (28 connections) — `tools/moira_bare_bench.cpp`
-- **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
-- **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
-- **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
-- **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
-- **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
-- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
-- **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
-- **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
-- **vector** (1 connections)
-- **done** (1 connections) — `tools/moira_bare_bench.cpp`
-- **level** (1 connections) — `tools/moira_bare_bench.cpp`
-- **t** (1 connections) — `tools/moira_bare_bench.cpp`
-- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
-- **irqs** (1 connections) — `tools/moira_bare_bench.cpp`
-- **nEmit** (1 connections) — `tools/moira_bare_bench.cpp`
-- **out** (1 connections) — `tools/moira_bare_bench.cpp`
-- **ram** (1 connections) — `tools/moira_bare_bench.cpp`
-- **tOrigin** (1 connections) — `tools/moira_bare_bench.cpp`
-- *... and 2 more nodes in this community*
+- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
+- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
+- **testScreenSpot()** (6 connections) — `tests/heatmapview_logic.cpp`
+- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
+- **stScreenGeometry()** (4 connections) — `src/core/HeatMapView.cpp`
+- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
+- **base** (1 connections) — `src/core/HeatMapView.hpp`
+- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **lines** (1 connections) — `src/core/HeatMapView.hpp`
+- **planes** (1 connections) — `src/core/HeatMapView.hpp`
+- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
+- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
+- **block** (1 connections) — `src/core/HeatMapView.hpp`
+- **line** (1 connections) — `src/core/HeatMapView.hpp`
+- **plane** (1 connections) — `src/core/HeatMapView.hpp`
+- **shown** (1 connections) — `src/core/HeatMapView.hpp`
+- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
+- **x0** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (14 shared connections)
-- [Community 284](Community_284.md) (5 shared connections)
-- [Community 74](Community_74.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
+- [Community 141](Community_141.md) (5 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
 
 ## Source Files
 
-- `tools/moira_bare_bench.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `tests/heatmapview_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

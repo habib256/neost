@@ -395,6 +395,7 @@ static void runDueFrames(App& A) {
     auto& hayesModem = A.hayesModem;
     auto& emuNext = A.emuNext;
     A.drive->setGain(audio.masterVolume() * A.cfg.mixDrive);
+    A.drive->setSpeed(A.machineSpeed);
     A.drive->setMotor(machine.fdc.motorOn() && machine.fdc.selectedFloppyInserted());
     // RATTRAPAGE : on émule autant de trames que le temps réel l'exige depuis la
     // dernière itération (pattern émulateur classique). Une itération GUI coûte
@@ -427,7 +428,7 @@ static void runDueFrames(App& A) {
             machine.cpu.clearBreakpointHit();
             if (machine.bus.dsp) machine.dsp.resumeFromBreak();
             machine.runFrame();
-            audio.produceFrame(machine.frameCycles(), machine.sched.now());
+            audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
         }
         // Pas-à-pas INSTRUCTION : une seule instruction, ordonnanceur en lockstep
         // (pas de produceFrame — trop court, le son reste muet en pas-à-pas).
@@ -467,7 +468,7 @@ static void runDueFrames(App& A) {
 #endif
             if (machine.ne2000.enabled()) machine.ne2000.poll();   // trames RX → anneau
             // Sortie MIDI horodatée : cette trame DOIT commencer à emuNext (temps réel).
-            if (midiOut.anyOpen()) midiOut.anchor(machine.sched.now(), emuNext);
+            if (midiOut.anyOpen()) midiOut.anchor(machine.sched.now(), emuNext, A.machineSpeed);
             // Injections datées (harnais A8) — appliquées APRÈS le polling manettes
             // du tour (qui écrase le port 1) et AVANT l'émulation de la trame.
             for (const auto& [jf, jv] : A.joyAt)
@@ -511,7 +512,7 @@ static void runDueFrames(App& A) {
                 }
             }
             machine.runFrame();                          // une trame (timing + décodage)
-            audio.produceFrame(machine.frameCycles(), machine.sched.now());   // son de la trame → anneau (push)
+            audio.produceFrame(machine.frameCycles(), machine.sched.now(), A.machineSpeed);
             A.rewind.onFrame(machine);
             ++A.emuFrame;
             if (A.rewindAt > 0 && A.emuFrame == A.rewindAt) A.rewindReq = true;
@@ -559,7 +560,7 @@ static void runDueFrames(App& A) {
                 glfwSetWindowShouldClose(window, GLFW_TRUE);
             }
             emuNext += std::chrono::nanoseconds(
-                neost::pacing::frameNanos(machine.frameCycles()));   // A28 : Pacing.hpp
+                neost::pacing::frameNanos(machine.frameCycles(), A.machineSpeed));
             ++ran;
             if (machine.debugBreakHit()) {   // 68000/68030, ou DSP56001 (Falcon)
                 if (A.kiosk) {
@@ -943,7 +944,8 @@ static void drawToolbar(App& A, Frame& F) {
 
     const char* model = machineLabel(machine.machineType());
     const float pitch = buttonWidth + gap;
-    const float transportWidth = 10 * pitch - gap;
+    const float speedWidth = ImGui::CalcTextSize("400%").x + h + 2 * style.FramePadding.x;
+    const float transportWidth = 10 * pitch + speedWidth;
     // Menu des modèles (core/MachinePresets.hpp) : le bouton porte le nom court, à la
     // largeur du plus long (la barre ne bouge pas d'un modèle à l'autre) ; le menu ouvert,
     // plus large, donne le nom et la configuration de chaque modèle sur deux colonnes.
@@ -1020,6 +1022,26 @@ static void drawToolbar(App& A, Frame& F) {
     if (button(ICON_FA_SAVE, "Save state (Ctrl+Alt+F5)")) saveQuickState(A, "State saved");
     ImGui::SameLine();
     if (button(ICON_FA_FOLDER_OPEN, "Load state (Ctrl+Alt+F7)")) loadQuickState(A, "State restored");
+    ImGui::SameLine();
+
+    char speedLabel[12];
+    std::snprintf(speedLabel, sizeof speedLabel, "%d%%", A.machineSpeed);
+    ImGui::SetNextItemWidth(speedWidth);
+    if (ImGui::BeginCombo("##machineSpeed", speedLabel)) {
+        for (int percent : neost::pacing::kMachineSpeeds) {
+            char label[20];
+            std::snprintf(label, sizeof label, percent == 100 ? "%d%% (real time)" : "%d%%", percent);
+            const bool selected = A.machineSpeed == percent;
+            if (ImGui::Selectable(label, selected) && !selected) {
+                A.machineSpeed = percent;
+                A.emuNext = std::chrono::steady_clock::now();
+            }
+            if (selected) ImGui::SetItemDefaultFocus();
+        }
+        ImGui::EndCombo();
+    }
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
+        ImGui::SetTooltip("Speed of the whole machine, including peripherals");
     ImGui::SameLine();
 
     static float volBeforeMute = 1.0f;

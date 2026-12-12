@@ -1,40 +1,53 @@
 # Community 283
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
-- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
-- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
-- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
-- **.file()** (3 connections) — `tests/selftest_logic.cpp`
-- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
-- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
-- **vector** (3 connections)
-- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
-- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
-- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
-- **img** (1 connections) — `tests/selftest_logic.cpp`
-- **kData** (1 connections) — `tests/selftest_logic.cpp`
-- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
-- **next** (1 connections) — `tests/selftest_logic.cpp`
-- **slot** (1 connections) — `tests/selftest_logic.cpp`
+- **Labels** (10 connections) — `src/io/Ncr5380.hpp`
+- **.serializeIdentity()** (10 connections) — `src/io/Ncr5380.hpp`
+- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
+- **.serializeIdentity()** (9 connections) — `src/io/FalconIde.hpp`
+- **.imageFingerprint()** (7 connections) — `src/io/Acsi.hpp`
+- **.serializeIdentity()** (6 connections) — `src/io/TtScsi.hpp`
+- **.writeOverlay()** (3 connections) — `src/io/Acsi.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/FalconIde.hpp`
+- **.imageFingerprint()** (2 connections) — `src/io/Ncr5380.hpp`
+- **string** (2 connections)
+- **StateArchive** (2 connections)
+- **bounds** (1 connections) — `src/io/Ncr5380.hpp`
+- **changed** (1 connections) — `src/io/Ncr5380.hpp`
+- **media** (1 connections) — `src/io/Ncr5380.hpp`
+- **protocol** (1 connections) — `src/io/Ncr5380.hpp`
+- **size** (1 connections) — `src/io/Ncr5380.hpp`
+- **writeMode** (1 connections) — `src/io/Ncr5380.hpp`
 
 ## Relationships
 
-- [Community 194](Community_194.md) (3 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 292](Community_292.md) (7 shared connections)
+- [Community 103](Community_103.md) (6 shared connections)
+- [Community 548](Community_548.md) (5 shared connections)
+- [Community 64](Community_64.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 62](Community_62.md) (2 shared connections)
+- [Community 723](Community_723.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 172](Community_172.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/io/Acsi.hpp`
+- `src/io/FalconIde.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (55%)
+- INFERRED: 23 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,44 +1,48 @@
 # Community 205
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **check_shell_tools.py** (16 connections) — `tools/check_shell_tools.py`
+- **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
+- **flicker()** (7 connections) — `tools/ppm_flicker.py`
+- **PpmCases** (6 connections) — `tools/check_shell_tools.py`
+- **ppm()** (4 connections) — `tools/check_shell_tools.py`
+- **.frames()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_missing_frames_and_sizes()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_small_change_is_flicker()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_exit_codes()** (3 connections) — `tools/check_shell_tools.py`
+- **changed_pixels()** (3 connections) — `tools/ppm_flicker.py`
+- **read_ppm()** (3 connections) — `tools/ppm_flicker.py`
+- **main()** (2 connections) — `tools/ppm_flicker.py`
+- **.setUp()** (1 connections) — `tools/check_shell_tools.py`
+- **Régressions des scripts shell de mesure et de restauration, dans un faux dépôt…** (1 connections) — `tools/check_shell_tools.py`
+- **(largeur, hauteur, octets RVB) d'un PPM binaire 8 bits, ou ValueError.** (1 connections) — `tools/ppm_flicker.py`
+- **Compte les pixels qui changent entre captures PPM consécutives (flicker). Usage…** (1 connections) — `tools/ppm_flicker.py`
+- **Nombre de pixels différents, ou None si les deux images n'ont pas la même…** (1 connections) — `tools/ppm_flicker.py`
+- **(paires comparées, [(trame avant, trame après, pixels)]) sur les trames…** (1 connections) — `tools/ppm_flicker.py`
+- **tarfile** (1 connections)
 
 ## Relationships
 
-- [Community 195](Community_195.md) (4 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 18](Community_18.md) (3 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 131](Community_131.md) (2 shared connections)
+- [Community 351](Community_351.md) (2 shared connections)
+- [Community 412](Community_412.md) (1 shared connections)
+- [Community 565](Community_565.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `tools/check_shell_tools.py`
+- `tools/ppm_flicker.py`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 42 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

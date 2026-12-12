@@ -1,6 +1,6 @@
 # Community 124
 
-> 61 nodes
+> 62 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
 - **.write()** (6 connections) — `src/io/TtRtc.hpp`
 - **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
+- **charconv** (6 connections)
 - **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
 - **.connect()** (5 connections) — `src/io/TtRtc.hpp`
 - **.updating()** (5 connections) — `src/io/TtRtc.hpp`
@@ -28,22 +29,22 @@
 - **.decode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.encode()** (2 connections) — `src/io/TtRtc.hpp`
 - **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
-- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
-- *... and 36 more nodes in this community*
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
+- [Community 6](Community_6.md) (7 shared connections)
 - [Community 87](Community_87.md) (6 shared connections)
-- [Community 91](Community_91.md) (5 shared connections)
+- [Community 127](Community_127.md) (5 shared connections)
 - [Community 14](Community_14.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
 - [Community 292](Community_292.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 116](Community_116.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 185](Community_185.md) (1 shared connections)
+- [Community 165](Community_165.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 294](Community_294.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 113 (86%)
+- EXTRACTED: 118 (86%)
 - INFERRED: 19 (14%)
 - AMBIGUOUS: 0 (0%)
 

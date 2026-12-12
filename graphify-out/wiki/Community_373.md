@@ -16,6 +16,7 @@
 - **loadProfileInto()** (8 connections) — `src/gui/AppConfig.cpp`
 - **configFloat()** (7 connections) — `src/gui/AppConfig.cpp`
 - **trimConfigLine()** (7 connections) — `src/gui/AppConfig.cpp`
+- **testConfigWriteCreatesDir()** (7 connections) — `tests/selftest_logic.cpp`
 - **parseRtcConfig()** (6 connections) — `src/gui/AppConfig.cpp`
 - **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
 - **saveProfile()** (6 connections) — `src/gui/AppConfig.cpp`
@@ -28,23 +29,22 @@
 - **stateFilePath()** (5 connections) — `src/gui/AppConfig.cpp`
 - **configInt()** (4 connections) — `src/gui/AppConfig.cpp`
 - **crtF()** (4 connections) — `src/gui/AppConfig.cpp`
-- **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
 - *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 194](Community_194.md) (14 shared connections)
+- [Community 214](Community_214.md) (12 shared connections)
 - [Community 54](Community_54.md) (10 shared connections)
+- [Community 573](Community_573.md) (9 shared connections)
 - [Community 21](Community_21.md) (9 shared connections)
-- [Community 130](Community_130.md) (9 shared connections)
-- [Community 573](Community_573.md) (8 shared connections)
+- [Community 130](Community_130.md) (8 shared connections)
 - [Community 594](Community_594.md) (7 shared connections)
-- [Community 662](Community_662.md) (4 shared connections)
-- [Community 196](Community_196.md) (3 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 662](Community_662.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
 - [Community 234](Community_234.md) (2 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 134](Community_134.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 
 ## Source Files
 
@@ -58,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 134 (61%)
-- INFERRED: 86 (39%)
+- EXTRACTED: 137 (62%)
+- INFERRED: 85 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1744,6 +1744,7 @@ uint8_t Bus::rdCrossbar(uint32_t a) {
     return v;
 }
 void Bus::wrCrossbar(uint32_t a, uint8_t v) {
+    if (falconTrace.active()) falconTrace.event(neost::FalconTrace::Dma, neost::FalconTrace::RegisterWrite, cpu->busClockNow(), a, v);
     crossbar->write8(a, v);
     if (cpu) cpu->updateIpl();
 }
@@ -1759,16 +1760,22 @@ void Bus::wrFalconNvram(uint32_t a, uint8_t v) {
 // VIDEL : toute la plage du Shifter et la palette Falcon (lot A, core/Videl.cpp). La
 // taille de l'accès sert à la réplication des écritures d'octet dans la palette ST.
 uint8_t Bus::rdVidel(uint32_t a) { return videl().read8(a); }
-void Bus::wrVidel(uint32_t a, uint8_t v) { videl().write8(a, v, ioAccessWidth_); }
+void Bus::wrVidel(uint32_t a, uint8_t v) {
+    if (falconTrace.active())
+        falconTrace.event(neost::FalconTrace::Videl, neost::FalconTrace::RegisterWrite, cpu->busClockNow(), a, (ioAccessWidth_ << 8) | v);
+    videl().write8(a, v, ioAccessWidth_);
+}
 // Port hôte du DSP56001 : un octet par registre (lot B2, Machine::syncDsp).
 uint8_t Bus::rdDsp(uint32_t a) {
     if (dspSync) dspSync();
     const uint8_t v = dsp->hostRead8(a & 7);
+    if (falconTrace.active()) falconTrace.event(neost::FalconTrace::Dsp, neost::FalconTrace::DspHostRead, cpu->busClockNow(), a, v);
     if (dspHostChanged) dspHostChanged();
     return v;
 }
 void Bus::wrDsp(uint32_t a, uint8_t v) {
     if (dspSync) dspSync();
+    if (falconTrace.active()) falconTrace.event(neost::FalconTrace::Dsp, neost::FalconTrace::DspHostWrite, cpu->busClockNow(), a, v);
     dsp->hostWrite8(a & 7, v);
     if (dspHostChanged) dspHostChanged();
 }

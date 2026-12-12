@@ -1,6 +1,6 @@
 # Community 46
 
-> 45 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -21,7 +21,6 @@
 - **Shifter::renderFrame()** (7 connections) — `src/core/Shifter.cpp`
 - **2. Le profil de départ (boot TOS 1.62, 300 trames)** (7 connections) — `docs/PERFORMANCE.md`
 - **.finishFrame()** (6 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
 - **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
 - **.endVideoLine()** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
@@ -29,22 +28,23 @@
 - **.supportsPalTop()** (5 connections) — `src/core/Shifter.hpp`
 - **.beginFrame()** (4 connections) — `src/core/Shifter.hpp`
 - **.decodeWindowIndices()** (4 connections) — `src/core/Shifter.hpp`
-- *... and 20 more nodes in this community*
+- **.steBorderBytes()** (4 connections) — `src/core/Shifter.hpp`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (36 shared connections)
-- [Community 662](Community_662.md) (19 shared connections)
-- [Community 242](Community_242.md) (13 shared connections)
+- [Community 5](Community_5.md) (33 shared connections)
+- [Community 662](Community_662.md) (16 shared connections)
+- [Community 242](Community_242.md) (14 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
 - [Community 120](Community_120.md) (5 shared connections)
 - [Community 292](Community_292.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 262](Community_262.md) (3 shared connections)
-- [Community 113](Community_113.md) (3 shared connections)
-- [Community 350](Community_350.md) (3 shared connections)
+- [Community 396](Community_396.md) (3 shared connections)
+- [Community 609](Community_609.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 353](Community_353.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 255](Community_255.md) (2 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 
 ## Source Files
 
@@ -57,8 +57,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 145 (78%)
-- INFERRED: 42 (22%)
+- EXTRACTED: 137 (77%)
+- INFERRED: 42 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

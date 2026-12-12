@@ -1,57 +1,52 @@
 # Community 111
 
-> 40 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **run_etalons.py** (35 connections) — `tools/run_etalons.py`
-- **main()** (15 connections) — `tools/run_etalons.py`
-- **run_one()** (14 connections) — `tools/run_etalons.py`
-- **run_timed()** (10 connections) — `tools/run_etalons.py`
-- **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
-- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
-- **Path** (7 connections)
-- **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
-- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
-- **compare_shots()** (5 connections) — `tools/run_etalons.py`
-- **headless_cmd()** (5 connections) — `tools/run_etalons.py`
-- **missing_disk()** (5 connections) — `tools/run_etalons.py`
-- **oracle_blocker()** (5 connections) — `tools/run_etalons.py`
-- **run_hatari_oracle()** (5 connections) — `tools/run_etalons.py`
-- **verify_refs()** (5 connections) — `tools/run_etalons.py`
-- **oracle_env()** (4 connections) — `tools/run_etalons.py`
-- **_ref_content()** (4 connections) — `tools/run_etalons.py`
-- **resolve_ref()** (4 connections) — `tools/run_etalons.py`
-- **uses_media()** (4 connections) — `tools/run_etalons.py`
-- **ensure_disk()** (3 connections) — `tools/run_etalons.py`
-- **ladder_errors()** (3 connections) — `tools/run_etalons.py`
-- **load_manifest()** (3 connections) — `tools/run_etalons.py`
-- **_png_dims()** (3 connections) — `tools/run_etalons.py`
-- **rom_is_free()** (3 connections) — `tools/run_etalons.py`
-- **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
-- *... and 15 more nodes in this community*
+- **joy_core()** (14 connections) — `tools/run_libretro.py`
+- **press()** (13 connections) — `tools/run_libretro.py`
+- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
+- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
+- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
+- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
+- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
+- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
+- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
+- **joy_log()** (6 connections) — `tools/run_libretro.py`
+- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
+- **osk_flags()** (6 connections) — `tools/run_libretro.py`
+- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
+- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
+- **descriptor()** (5 connections) — `tools/run_libretro.py`
+- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
+- **fire()** (4 connections) — `tools/run_libretro.py`
+- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
+- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
+- **show_performance()** (2 connections) — `tools/run_libretro.py`
+- **shift()** (1 connections) — `tools/run_libretro.py`
+- **text_mask()** (1 connections) — `tools/run_libretro.py`
+- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
+- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
+- **Le Shift du clavier virtuel est indépendant de la touche physique.** (1 connections) — `tools/run_libretro.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 412](Community_412.md) (6 shared connections)
-- [Community 81](Community_81.md) (6 shared connections)
-- [Community 142](Community_142.md) (4 shared connections)
-- [Community 41](Community_41.md) (4 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
-- [Community 161](Community_161.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 646](Community_646.md) (22 shared connections)
+- [Community 136](Community_136.md) (6 shared connections)
+- [Community 58](Community_58.md) (5 shared connections)
+- [Community 159](Community_159.md) (3 shared connections)
+- [Community 303](Community_303.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/check_suite_result.py`
-- `tools/run_etalons.py`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 105 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 85 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

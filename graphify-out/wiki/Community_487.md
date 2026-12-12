@@ -1,10 +1,9 @@
 # Community 487
 
-> 61 nodes
+> 34 nodes
 
 ## Key Concepts
 
-- **GemdosHd.cpp** (111 connections) — `src/io/GemdosHd.cpp`
 - **.checkArea()** (19 connections) — `src/io/GemdosHd.hpp`
 - **ProcPaths** (11 connections) — `src/io/GemdosHd.hpp`
 - **.readLong()** (11 connections) — `src/io/GemdosHd.hpp`
@@ -28,34 +27,28 @@
 - **.writeByte()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeLong()** (4 connections) — `src/io/GemdosHd.hpp`
 - **.writeWord()** (4 connections) — `src/io/GemdosHd.hpp`
-- **GemdosHd::clearAllFileHandles()** (4 connections) — `src/io/GemdosHd.cpp`
-- *... and 36 more nodes in this community*
+- **GemdosHd::currentBasepage()** (4 connections) — `src/io/GemdosHd.cpp`
+- **.getValidFileHandle()** (3 connections) — `src/io/GemdosHd.hpp`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (48 shared connections)
 - [Community 723](Community_723.md) (29 shared connections)
-- [Community 9](Community_9.md) (9 shared connections)
-- [Community 446](Community_446.md) (7 shared connections)
-- [Community 229](Community_229.md) (5 shared connections)
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 662](Community_662.md) (4 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 70](Community_70.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
+- [Community 17](Community_17.md) (27 shared connections)
+- [Community 9](Community_9.md) (6 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 160](Community_160.md) (1 shared connections)
+- [Community 446](Community_446.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
 - `src/io/GemdosHd.cpp`
 - `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 188 (79%)
-- INFERRED: 50 (21%)
+- EXTRACTED: 79 (65%)
+- INFERRED: 43 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

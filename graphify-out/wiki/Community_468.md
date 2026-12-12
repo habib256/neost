@@ -1,6 +1,6 @@
 # Community 468
 
-> 23 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **Session** (15 connections) — `src/core/HeatSession.hpp`
 - **.frame()** (11 connections) — `src/core/HeatSession.hpp`
 - **.attachHeatMap()** (8 connections) — `src/core/Machine.hpp`
+- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
 - **Presence** (5 connections) — `src/core/HeatSession.hpp`
 - **.map()** (5 connections) — `src/core/HeatSession.hpp`
 - **.detach()** (4 connections) — `src/core/HeatSession.hpp`
@@ -21,6 +22,7 @@
 - **.Session()** (1 connections) — `src/core/HeatSession.hpp`
 - **.operator=()** (1 connections) — `src/core/HeatSession.hpp`
 - **unique_ptr** (1 connections)
+- **HeatMap** (1 connections)
 - **Closed** (1 connections) — `src/core/HeatSession.hpp`
 - **Hidden** (1 connections) — `src/core/HeatSession.hpp`
 - **Shown** (1 connections) — `src/core/HeatSession.hpp`
@@ -31,17 +33,20 @@
 ## Relationships
 
 - [Community 141](Community_141.md) (12 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
 - [Community 221](Community_221.md) (3 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 596](Community_596.md) (1 shared connections)
 
 ## Source Files
 
+- `src/core/Bus.hpp`
 - `src/core/HeatMap.hpp`
 - `src/core/HeatSession.hpp`
 - `src/core/Machine.hpp`
@@ -49,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (57%)
-- INFERRED: 25 (43%)
+- EXTRACTED: 36 (56%)
+- INFERRED: 28 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

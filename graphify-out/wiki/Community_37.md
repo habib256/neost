@@ -1,6 +1,6 @@
 # Community 37
 
-> 67 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **read_log()** (7 connections) — `tools/midi_compare.py`
 - **wr_vlq()** (7 connections) — `tools/midi_compare.py`
 - **main()** (7 connections) — `tools/midi_simplify.py`
-- **check_midi_performance()** (6 connections) — `tools/check_compare_titles.py`
 - **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
 - **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
 - **smf_track_events()** (6 connections) — `tools/midi_compare.py`
@@ -29,18 +28,17 @@
 - **to_smf()** (5 connections) — `tools/midi_compare.py`
 - **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
 - **short_name()** (5 connections) — `tools/midi_simplify.py`
-- *... and 42 more nodes in this community*
+- **.run_manifest()** (4 connections) — `tools/check_compare_titles.py`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 41](Community_41.md) (13 shared connections)
-- [Community 412](Community_412.md) (8 shared connections)
-- [Community 3](Community_3.md) (7 shared connections)
-- [Community 142](Community_142.md) (4 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 161](Community_161.md) (2 shared connections)
+- [Community 41](Community_41.md) (17 shared connections)
+- [Community 48](Community_48.md) (6 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 18](Community_18.md) (4 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
 - [Community 565](Community_565.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
 
 ## Source Files
 
@@ -50,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 172 (97%)
+- EXTRACTED: 174 (97%)
 - INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 

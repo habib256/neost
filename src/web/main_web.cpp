@@ -75,6 +75,7 @@ int    g_texW = 0, g_texH = 0;
 neost::FrameMixBuffers g_mixBuf;
 GmSynth g_midiSynth;
 uint32_t g_audioRate     = 0;      // 0 = sortie fermée (rien n'est produit)
+int g_machineSpeed = 100;
 neost::pacing::AudioPacer g_pacer;  // A28 : report fractionnaire + servo + rampe anti-clic
 int      g_queuedFrames  = 0;      // profondeur de la file de la page (frames)
 int      g_cushionFrames = 0;      // coussin visé (frames) — cf. neost_audio_open
@@ -418,8 +419,9 @@ void produceAudioFrame() {
     // de l'AudioContext et celle de la machine (elles ne sont PAS les mêmes).
     // A28 : le calcul est PARTAGÉ (core/Pacing.hpp) — il était recopié à
     // l'identique ici, dans le GUI natif et dans l'Android.
-    const int n = g_audioSinkPaces ? g_pacer.nominalSamplesForFrame(fc, g_audioRate)
-        : g_pacer.samplesForFrame(fc, g_audioRate, g_cushionFrames, g_queuedFrames);
+    const uint32_t guestRate = neost::pacing::guestAudioRate(g_audioRate, g_machineSpeed);
+    const int n = g_audioSinkPaces ? g_pacer.nominalSamplesForFrame(fc, guestRate)
+        : g_pacer.samplesForFrame(fc, guestRate, g_cushionFrames, g_queuedFrames);
     if (n <= 0) { neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf, 1.0f, 1.0f, m.falconAudio()); return; }
 
     // Chaîne PARTAGÉE avec le GUI et le headless (core/AudioMix.cpp) : YM horodaté,
@@ -427,7 +429,7 @@ void produceAudioFrame() {
     // le modèle courant — sur ST/Mega ST il n'y a pas de LMC, et son gain de
     // rattrapage ×2 doublerait un YM déjà à pleine échelle.
     float* st = neost::mixEmulatedFrame(m.psg, &m.dmasnd, machineHasDmaSound(m.bus.machine),
-                                        uint32_t(n), g_audioRate, fc, g_mixBuf, 1.0f, 1.0f,
+                                        uint32_t(n), guestRate, fc, g_mixBuf, 1.0f, 1.0f,
                                         m.falconAudio());
     if (!st) return;
 
@@ -634,6 +636,7 @@ void mainLoopBody() {
         announced = true;
         EM_ASM({ if (window.neostOnReady) window.neostOnReady(); });
     }
+    if (EM_ASM_INT({ return Module.neostBootPending ? 1 : 0; })) return;
     pollHostInput();
     // Aucune trame due (écran plus rapide que la machine) : rien de neuf à
     // montrer, on garde l'image précédente plutôt que de re-téléverser la même.
@@ -703,8 +706,9 @@ EM_JS(void, neost_jspi_start_loop, (), {
             // 4 trames par tour en rattrapage (FramePacer::kMaxCatchUp) : celle-ci,
             // puis 3 de plus que neost_jspi_park (core/EmuFiber.cpp) enchaîne sans
             // attendre tant qu'elles sont déjà dues.
-            if (Module.neostParkResolve && Module._neost_web_park_due(performance.now())) {
-                Module.neostParkBudget = 3;
+            const budget = Module.neostParkResolve ? Module._neost_web_park_due(performance.now()) : 0;
+            if (budget) {
+                Module.neostParkBudget = budget - 1;
                 const r = Module.neostParkResolve;
                 Module.neostParkResolve = null;
                 r();
@@ -793,7 +797,7 @@ EMSCRIPTEN_KEEPALIVE void neost_web_parked_frame() {
 // passage (rAF continue de tourner pendant le blit).
 EMSCRIPTEN_KEEPALIVE int neost_web_park_due(double nowMs) {
     pollHostInput();
-    return g_framePacer.due(nowMs, g_machine->frameCycles()) ? 1 : 0;
+    return g_framePacer.due(nowMs, g_machine->frameCycles()) ? g_framePacer.maxCatchUp() : 0;
 }
 
 // Reset À CHAUD (bouton RESET de la machine) : les puces repartent aux valeurs de
@@ -974,6 +978,18 @@ EMSCRIPTEN_KEEPALIVE int neost_set_autostart(const char* program) {
     auto normalized = GemdosHd::normalizeAutoStartProgram(program);
     if (normalized.empty()) return 0;
     g_autoStartProgram = std::move(normalized);
+    return 1;
+}
+
+// Arme la trace pour le prochain démarrage. Aucun tampon alloué dans le moteur.
+EMSCRIPTEN_KEEPALIVE void neost_set_falcon_trace(unsigned frames, unsigned detail) {
+    if (g_machine && frames <= 100000) g_machine->bus.falconTrace.configure(frames, detail);
+}
+
+EMSCRIPTEN_KEEPALIVE int neost_set_machine_speed(int percent) {
+    if (!g_framePacer.setSpeed(percent, emscripten_get_now())) return 0;
+    g_machineSpeed = percent;
+    g_queuedFrames = 0;
     return 1;
 }
 

@@ -132,7 +132,7 @@ public:
     void setLeadMs(int ms);
     int  leadMs() const { return leadMs_; }
     uint64_t lateBytes() const { return lateBytes_.load(std::memory_order_relaxed); }
-    void anchor(int64_t cycle, std::chrono::steady_clock::time_point hostTime);
+    void anchor(int64_t cycle, std::chrono::steady_clock::time_point hostTime, int speed = 100);
     void byteAt(uint8_t b, int64_t cycle);
 
     // --- MIDI Time Code tiré du transport du ST (cf. MidiTimecode.hpp) ----------
@@ -225,6 +225,7 @@ private:
     bool stop_ = false;
     int64_t anchorCycle_ = 0;
     std::chrono::steady_clock::time_point anchorHost_{};
+    int anchorSpeed_ = 100;
     bool anchored_ = false;
     std::mutex outMtx_;                         // protège synth_/src_ contre close pendant emit
     void workerLoop();

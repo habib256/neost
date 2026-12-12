@@ -1,27 +1,26 @@
 # Community 704
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **Crossbar::liveDate()** (3 connections) — `src/core/Crossbar.cpp`
-- **clock_** (2 connections) — `src/io/Ikbd.hpp`
+- **Checks** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.expect()** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **count** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **failures** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 133](Community_133.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.cpp`
-- `src/io/Ikbd.hpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (75%)
-- INFERRED: 1 (25%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

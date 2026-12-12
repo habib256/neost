@@ -1,10 +1,10 @@
 # Community 131
 
-> 70 nodes
+> 73 nodes
 
 ## Key Concepts
 
-- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **pathlib** (143 connections)
 - **P** (18 connections) — `tools/make_stcpu_rom.py`
 - **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
 - **run_stcpu_raster.py** (15 connections) — `tools/run_stcpu_raster.py`
@@ -21,35 +21,44 @@
 - **build()** (7 connections) — `tools/make_stcpu_raster.py`
 - **one()** (7 connections) — `tools/run_stcpu_raster.py`
 - **make_stcpu_snd.py** (7 connections) — `tools/make_stcpu_snd.py`
-- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
-- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
 - **check_dma_sound()** (6 connections) — `tools/run_stcpu_bench.py`
 - **main()** (6 connections) — `tools/run_stcpu_raster.py`
 - **main()** (6 connections) — `tools/run_vbl_entry_probe.py`
 - **program()** (6 connections) — `tools/run_vbl_entry_probe.py`
 - **make_rtl_screen.py** (6 connections) — `tools/make_rtl_screen.py`
 - **build()** (5 connections) — `tools/build_stcpu_bench.py`
-- *... and 45 more nodes in this community*
+- **boot_disk()** (5 connections) — `tools/make_rtl_screen.py`
+- **screen_words()** (5 connections) — `tools/make_rtl_screen.py`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 142](Community_142.md) (24 shared connections)
-- [Community 412](Community_412.md) (20 shared connections)
-- [Community 41](Community_41.md) (11 shared connections)
-- [Community 3](Community_3.md) (11 shared connections)
-- [Community 81](Community_81.md) (9 shared connections)
-- [Community 48](Community_48.md) (4 shared connections)
-- [Community 18](Community_18.md) (4 shared connections)
+- [Community 48](Community_48.md) (42 shared connections)
+- [Community 142](Community_142.md) (37 shared connections)
+- [Community 18](Community_18.md) (21 shared connections)
+- [Community 3](Community_3.md) (18 shared connections)
+- [Community 41](Community_41.md) (16 shared connections)
+- [Community 565](Community_565.md) (14 shared connections)
+- [Community 412](Community_412.md) (11 shared connections)
+- [Community 204](Community_204.md) (8 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
+- [Community 61](Community_61.md) (4 shared connections)
 
 ## Source Files
 
+- `linux/src/mkinitrd.py`
 - `tools/audit_vbl_witness.py`
 - `tools/build_stcpu_bench.py`
+- `tools/check_doc_anchors.py`
+- `tools/make_blankline_test.py`
+- `tools/make_doublerez_test.py`
 - `tools/make_rtl_screen.py`
 - `tools/make_stcpu_raster.py`
 - `tools/make_stcpu_rom.py`
 - `tools/make_stcpu_snd.py`
-- `tools/run_gstmcu_bench.py`
+- `tools/probe_video_load.py`
 - `tools/run_stcpu_bench.py`
 - `tools/run_stcpu_raster.py`
 - `tools/run_vbl_entry_probe.py`
@@ -57,8 +66,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 210 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 338 (99%)
+- INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

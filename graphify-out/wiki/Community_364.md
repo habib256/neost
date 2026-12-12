@@ -1,40 +1,61 @@
 # Community 364
 
-> 15 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **Rig** (16 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.receiveSerialByte()** (13 connections) — `src/io/Ikbd.hpp`
+- **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
+- **.cmd()** (3 connections) — `tests/ikbd_pause_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_mouse_monitor_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
+- **.command()** (3 connections) — `tests/ikbd_monitor_logic.cpp`
 - **.command()** (3 connections) — `tests/ikbd_keycode_logic.cpp`
+- **.dispatchCommand()** (2 connections) — `src/io/Ikbd.hpp`
 - **.count()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 - **.first()** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 - **initializer_list** (1 connections)
 - **pair** (1 connections)
 - **vector** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
+- **initializer_list** (1 connections)
 - **Ikbd** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
 - **got** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 - **ikbd** (1 connections) — `tests/ikbd_keycode_logic.cpp`
 - **live** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **mfp** (1 connections) — `tests/ikbd_keycode_logic.cpp`
-- **sched** (1 connections) — `tests/ikbd_keycode_logic.cpp`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
+- [Community 437](Community_437.md) (5 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 405](Community_405.md) (1 shared connections)
+- [Community 398](Community_398.md) (1 shared connections)
+- [Community 438](Community_438.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/Ikbd.hpp`
 - `tests/ikbd_keycode_logic.cpp`
+- `tests/ikbd_monitor_logic.cpp`
+- `tests/ikbd_mouse_monitor_logic.cpp`
+- `tests/ikbd_output_capacity_logic.cpp`
+- `tests/ikbd_pause_logic.cpp`
+- `tests/ikbd_response_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 31 (76%)
+- INFERRED: 10 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---
