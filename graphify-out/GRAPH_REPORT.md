@@ -1,7 +1,7 @@
 # Graph Report - neost  (2026-12-12)
 
 ## Corpus Check
-- 902 files · ~2,559,818 words
+- 902 files · ~2,559,734 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 100 file(s) not represented in the graph (top: (none) 12, .ppm 12, .patch 6)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `75e1a2da`
+- Built from commit: `e5431dff`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -3262,8 +3262,8 @@ Nodes (3): ScrollWrite, count, frameCycle
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Dsp56001::Core` connect `Dsp56001::Core` to `Dsp56001Ops.cpp`, `Dsp56001Sci.cpp`, `SpinKey`, `Ssi`, `runSeed`, `Dsp56001.cpp`, `Bus.hpp`, `.dsp_sub56`, `.read_memory`, `State`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+- **Why does `Machine` connect `Machine` to `Crossbar`, `Mfp`, `u64`, `DmaSound`, `.hardReset`, `Bus`, `main_android.cpp`, `appInit`, `Cpu68k`, `UltraSatan`, `MachineType`, `dsp56001_logic.cpp`, `.serializeState`, `Rig`, `adoptStateMachine`, `Bus.hpp`, `FdcRig`, `Rewind`, `neost_libretro.cpp`, `CartridgeKey`, `media_writeback_logic.cpp`, `Dsp56001`, `PortDevices`, `EmuFiber`, `watchrange_logic.cpp`, `retro_run`, `subprocess`, `Audio.hpp`, `.schedule`, `StxImage`, `testStateLost`, `Blitter`, `RuntimeOptions`, `retro_run`, `run`, `Session`, `Chantier CLOSURE (Sync) — état de l'enquête`, `algorithm`, `MidiInHost`, `testRtcElapsedDifferential`, `Machine::wireCrossbar`, `Acsi`, `.write16`, `Vidéo (Shifter)`, `.runTo`, `main`, `HeatMapWindow.cpp`?**
+  _High betweenness centrality (0.066) - this node is a cross-community bridge._
 - **Are the 29 inferred relationships involving `Fdc` (e.g. with `Machine::installSchedulerCallbacks()` and `.changeScsiCdRom()`) actually correct?**
   _`Fdc` has 29 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `setup_`, `ABCD`, `ABCD_LOOP` to the rest of the system?**
@@ -3271,8 +3271,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Instr` be split into smaller, more focused modules?**
   _Cohesion score 0.006734006734006734 - nodes in this community are weakly interconnected._
 - **Why does `Changelog — NeoST` connect `Changelog — NeoST` to `crossbar_logic.cpp`, `Crossbar`, `Mfp`, `Audit Hatari, passes 1 à 4 : l'inventaire et ses premiers correctifs (2026-06-15)`, `u64`, `Fdc.cpp`, `Ikbd`, `Fdc`, `VideoGlue`, `Bus`, `.hardReset`, `main_android.cpp`, `write_hard_disk`, `src_io_softfloatfpsp`, `appInit`, `main`, `Fpu`, `DmaSound`, `MidiAcia`, `videl_logic.cpp`, `Disque dur GEMDOS (émulation HD façon Hatari)`, `MachineType`, `Cpu68k`, `YM2149`, `cstdint`, `.serializeState`, `Moira — copie vendorisée (fork NeoST)`, `run_etalons.py`, `DataCycle`, `.mmuTranslate`, `adoptStateMachine`, `Blit HOG long sur le web et Android (2026-11-12)`, `neost_libretro.cpp`, `src_io_joystickinput`, `Chasse round 5 : le save-state acceptait une AUTRE ROM, et le harnais annonçait des écritures tronquées comme réussies (2026-09-02)`, `PortDevices`, `retro_run`, `presentFrame`, `CpuState`, `StxImage`, `main_web.cpp`, `.wrPsg`, `Horodatage MFP clarifié, sondes vidéo/FDC/blitter ajoutées (2026-10-19)`, `Blitter`, `Le halt du 68000 s'annonce (double faute de bus/adresse) (2026-08-25)`, `HostPath.cpp`, `Socket.cpp`, `string`, `.setCallback`, `MachinePreset`, `Chantier CLOSURE (Sync) — état de l'enquête`, `.geometry`, `A11 — l'oracle Hatari entre en CI, et sa première exécution trouve deux références non re-dérivables (2026-09-01)`, `Bus.cpp`, `algorithm`, `MidiInHost`, `Audio`, `Archive.cpp`, `BitmapView.cpp`, `Machine::wireCrossbar`, `Acsi`, `CLAUDE.md`, `StePads`, `testPacing`, `Évaluation d'architecture — regard extérieur après une journée dans le code (2026-08-28)`, `Ce qui est implémenté — par sous-système`, `Frontend & outillage`, `setMouseCaptured`, `AppConfig.cpp`, `FatImage`, `Mt32Synth`, `Cas tranchés — diagnostics de terrain`, `MoiraDataflow_cpp.h`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **Should `App` be split into smaller, more focused modules?**
   _Cohesion score 0.00881057268722467 - nodes in this community are weakly interconnected._
-- **Why does `Machine` connect `Machine` to `Crossbar`, `Mfp`, `u64`, `DmaSound`, `.hardReset`, `Bus`, `main_android.cpp`, `appInit`, `Cpu68k`, `UltraSatan`, `MachineType`, `dsp56001_logic.cpp`, `.serializeState`, `Rig`, `adoptStateMachine`, `Bus.hpp`, `FdcRig`, `Rewind`, `neost_libretro.cpp`, `CartridgeKey`, `media_writeback_logic.cpp`, `Dsp56001`, `PortDevices`, `EmuFiber`, `watchrange_logic.cpp`, `retro_run`, `subprocess`, `Audio.hpp`, `.schedule`, `StxImage`, `testStateLost`, `Blitter`, `RuntimeOptions`, `retro_run`, `run`, `Session`, `Chantier CLOSURE (Sync) — état de l'enquête`, `algorithm`, `MidiInHost`, `testRtcElapsedDifferential`, `Machine::wireCrossbar`, `Acsi`, `.write16`, `Vidéo (Shifter)`, `.runTo`, `main`, `HeatMapWindow.cpp`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+- **Why does `Dsp56001::Core` connect `Dsp56001::Core` to `Dsp56001Ops.cpp`, `Dsp56001Sci.cpp`, `SpinKey`, `Ssi`, `runSeed`, `Dsp56001.cpp`, `Bus.hpp`, `.dsp_sub56`, `.read_memory`, `State`?**
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
