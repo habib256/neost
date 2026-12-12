@@ -1,46 +1,48 @@
 # Community 359
 
-> 18 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **SampleRing** (17 connections) — `src/audio/SampleRing.hpp`
-- **.render()** (7 connections) — `src/audio/Audio.hpp`
-- **StereoClock** (6 connections) — `src/audio/SampleRing.hpp`
-- **.available()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pullAdaptiveStereo()** (4 connections) — `src/audio/SampleRing.hpp`
-- **.pull()** (3 connections) — `src/audio/SampleRing.hpp`
-- **.capacity()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.space()** (2 connections) — `src/audio/SampleRing.hpp`
-- **.SampleRing()** (1 connections) — `src/audio/SampleRing.hpp`
-- **atomic** (1 connections)
-- **vector** (1 connections)
-- **buf_** (1 connections) — `src/audio/SampleRing.hpp`
-- **mask_** (1 connections) — `src/audio/SampleRing.hpp`
-- **r_** (1 connections) — `src/audio/SampleRing.hpp`
-- **gain** (1 connections) — `src/audio/SampleRing.hpp`
-- **phase** (1 connections) — `src/audio/SampleRing.hpp`
-- **speed** (1 connections) — `src/audio/SampleRing.hpp`
-- **w_** (1 connections) — `src/audio/SampleRing.hpp`
+- **.loadOverlayBytes()** (12 connections) — `src/io/StxImage.hpp`
+- **.findOverlaySector()** (9 connections) — `src/io/StxImage.hpp`
+- **.findTrack()** (9 connections) — `src/io/StxImage.hpp`
+- **.addTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **.reinterpretSaveTrack()** (8 connections) — `src/io/StxImage.hpp`
+- **Track** (8 connections)
+- **matchCaptureSector()** (7 connections) — `src/io/StxImage.cpp`
+- **.bindCapturedWrite()** (6 connections) — `src/io/StxImage.hpp`
+- **.capturedTrack()** (5 connections) — `src/io/StxImage.hpp`
+- **.findSectorByPosition()** (5 connections) — `src/io/StxImage.hpp`
+- **.appendCapture()** (4 connections) — `src/io/StxImage.hpp`
+- **.clearTrackWrites()** (3 connections) — `src/io/StxImage.hpp`
+- **originalTrackBytes()** (3 connections) — `src/io/StxImage.cpp`
+- **Sector** (3 connections)
+- **rd16be()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32be()** (2 connections) — `src/io/StxImage.cpp`
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 94](Community_94.md) (4 shared connections)
-- [Community 215](Community_215.md) (3 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 662](Community_662.md) (15 shared connections)
+- [Community 67](Community_67.md) (10 shared connections)
+- [Community 635](Community_635.md) (4 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
+- [Community 12](Community_12.md) (2 shared connections)
+- [Community 504](Community_504.md) (2 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (76%)
-- INFERRED: 8 (24%)
+- EXTRACTED: 45 (67%)
+- INFERRED: 22 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

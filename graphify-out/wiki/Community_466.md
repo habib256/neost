@@ -1,34 +1,39 @@
 # Community 466
 
-> 10 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **build()** (10 connections) — `tools/make_selftest_cart.py`
-- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
-- **raw()** (3 connections) — `tools/make_selftest_cart.py`
-- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
-- **main()** (3 connections) — `tools/make_selftest_cart.py`
-- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
-- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
-- **br()** (1 connections) — `tools/make_selftest_cart.py`
-- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
-- **vec()** (1 connections) — `tools/make_selftest_cart.py`
+- **ModemPort** (17 connections) — `src/net/HayesModem.hpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.HayesModem()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (3 connections) — `src/net/HayesModem.hpp`
+- **unique_ptr** (3 connections)
+- **Mfp** (2 connections)
+- **.baud()** (1 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (1 connections) — `src/net/HayesModem.hpp`
+- **.toSt()** (1 connections) — `src/net/HayesModem.hpp`
+- **.dtr()** (1 connections) — `src/net/HayesModem.hpp`
+- **.setRi()** (1 connections) — `src/net/HayesModem.hpp`
+- **.~ModemPort()** (1 connections) — `src/net/HayesModem.hpp`
 
 ## Relationships
 
-- [Community 3](Community_3.md) (2 shared connections)
-- [Community 81](Community_81.md) (2 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
+- [Community 56](Community_56.md) (4 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_selftest_cart.py`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,36 +1,32 @@
 # Community 613
 
-> 10 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **.Ne2000()** (5 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::powerCycle()** (5 connections) — `src/io/Ne2000.cpp`
-- **.loadProm()** (4 connections) — `src/io/Ne2000.hpp`
-- **.powerUpConfig()** (3 connections) — `src/io/Ne2000.hpp`
-- **.setMac()** (3 connections) — `src/io/Ne2000.hpp`
-- **Ne2000::reset()** (3 connections) — `src/io/Ne2000.cpp`
-- **.loadProm()** (2 connections) — `src/io/Ne2000.hpp`
-- **.powerUpConfig()** (2 connections) — `src/io/Ne2000.hpp`
-- **.reset()** (2 connections) — `src/io/Ne2000.hpp`
-- **.nicReset()** (2 connections) — `src/net/NetBackend.hpp`
+- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
+- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
+- **ABS** (1 connections) — `src/io/Ikbd.hpp`
+- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
+- **OFF** (1 connections) — `src/io/Ikbd.hpp`
+- **REL** (1 connections) — `src/io/Ikbd.hpp`
 
 ## Relationships
 
-- [Community 89](Community_89.md) (9 shared connections)
-- [Community 299](Community_299.md) (3 shared connections)
-- [Community 291](Community_291.md) (1 shared connections)
+- [Community 7](Community_7.md) (2 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/Ne2000.cpp`
-- `src/io/Ne2000.hpp`
-- `src/net/NetBackend.hpp`
+- `CHANGELOG.md`
+- `src/io/Ikbd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (91%)
-- INFERRED: 2 (9%)
+- EXTRACTED: 7 (70%)
+- INFERRED: 3 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

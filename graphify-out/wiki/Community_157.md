@@ -1,6 +1,6 @@
 # Community 157
 
-> 26 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -23,38 +23,35 @@
 - **testFalconDspStreamResume()** (5 connections) — `tests/bus030_logic.cpp`
 - **testFalconDspWordWrite()** (5 connections) — `tests/bus030_logic.cpp`
 - **testTt()** (5 connections) — `tests/bus030_logic.cpp`
-- **10. Suites du Falcon et travaux communs** (5 connections) — `TODO.md`
+- **Machine** (3 connections)
 - **2026-12-10 — MOVE du 68030 au tableau du manuel, port du DSP recalé** (3 connections) — `CHANGELOG.md`
 - **MC68030, comparaisons et appels de sous-programmes (2026-12-11)** (3 connections) — `extern/moira/NEOST_VENDOR.md`
 - **vector** (2 connections)
 - **2026-12-04 — Cycles de bus du 68030 sur le Falcon et le TT** (2 connections) — `CHANGELOG.md`
-- **MC68030 : MOVE et MOVEA au tableau du 68030 (2026-12-10)** (2 connections) — `extern/moira/NEOST_VENDOR.md`
-- *... and 1 more nodes in this community*
+- **initializer_list** (1 connections)
 
 ## Relationships
 
 - [Community 153](Community_153.md) (8 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
 - [Community 130](Community_130.md) (2 shared connections)
-- [Community 133](Community_133.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
 - [Community 16](Community_16.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 588](Community_588.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 647](Community_647.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `TODO.md`
 - `extern/moira/NEOST_VENDOR.md`
 - `tests/bus030_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 86 (82%)
-- INFERRED: 19 (18%)
+- EXTRACTED: 85 (84%)
+- INFERRED: 16 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

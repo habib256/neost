@@ -1,71 +1,66 @@
 # Community 196
 
-> 122 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **PortDevices** (56 connections) — `src/io/PortDevices.hpp`
-- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
+- **PortDevices** (61 connections) — `src/io/PortDevices.hpp`
 - **PortDevices.cpp** (25 connections) — `src/io/PortDevices.cpp`
-- **Model** (17 connections) — `src/io/CartridgeKey.hpp`
-- **DongleTable.cpp** (17 connections) — `src/io/DongleTable.cpp`
 - **.at()** (16 connections) — `src/io/PortDevices.hpp`
 - **autoDongleSync()** (16 connections) — `src/gui/App.cpp`
-- **Device** (15 connections) — `src/io/PortDevices.hpp`
-- **DongleRule** (13 connections) — `src/io/DongleTable.hpp`
-- **.fits()** (12 connections) — `src/io/PortDevices.hpp`
+- **.fits()** (13 connections) — `src/io/PortDevices.hpp`
 - **.portsApply()** (12 connections) — `src/core/Machine.hpp`
 - **.plugPort()** (11 connections) — `src/core/Machine.hpp`
-- **consumeDongleRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **Port** (9 connections) — `src/io/PortDevices.hpp`
 - **.id()** (9 connections) — `src/io/PortDevices.hpp`
-- **parseDongleSetup()** (9 connections) — `src/io/DongleTable.cpp`
-- **parseDongleTable()** (9 connections) — `src/io/DongleTable.cpp`
-- **DongleSetup** (8 connections) — `src/io/DongleTable.hpp`
+- **.label()** (9 connections) — `src/io/PortDevices.hpp`
 - **.defaultPort()** (8 connections) — `src/io/PortDevices.hpp`
-- **.fromId()** (8 connections) — `src/io/PortDevices.hpp`
-- **.label()** (8 connections) — `src/io/PortDevices.hpp`
-- **.pressButton()** (8 connections) — `src/io/PortDevices.hpp`
-- **formatDongleSetup()** (8 connections) — `src/io/DongleTable.cpp`
 - **Device** (8 connections)
 - **Périphériques des ports — un par port : clés joystick / série, DAC Pro Sound, boutons (`--plug`, GUI Dongles)** (8 connections) — `docs/EXTENSIONS.md`
-- *... and 97 more nodes in this community*
+- **.plug()** (7 connections) — `src/io/PortDevices.hpp`
+- **.portId()** (7 connections) — `src/io/PortDevices.hpp`
+- **.installGpipHook()** (7 connections) — `src/core/Machine.hpp`
+- **Port** (6 connections)
+- **Entry** (5 connections) — `src/io/PortDevices.cpp`
+- **di()** (5 connections) — `src/io/PortDevices.cpp`
+- **neost_port_device_label()** (5 connections) — `src/web/main_web.cpp`
+- **.gpipRead()** (4 connections) — `src/io/PortDevices.hpp`
+- **.joyOverlay()** (4 connections) — `src/io/PortDevices.hpp`
+- **.onJoystick()** (4 connections) — `src/io/PortDevices.hpp`
+- **.hasButton()** (4 connections) — `src/io/PortDevices.hpp`
+- **.hasSerial()** (4 connections) — `src/io/PortDevices.hpp`
+- **.usesPortBDac()** (4 connections) — `src/io/PortDevices.hpp`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 91](Community_91.md) (12 shared connections)
-- [Community 20](Community_20.md) (11 shared connections)
-- [Community 86](Community_86.md) (10 shared connections)
-- [Community 10](Community_10.md) (10 shared connections)
-- [Community 62](Community_62.md) (9 shared connections)
+- [Community 214](Community_214.md) (13 shared connections)
+- [Community 182](Community_182.md) (11 shared connections)
+- [Community 481](Community_481.md) (9 shared connections)
 - [Community 6](Community_6.md) (9 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 49](Community_49.md) (7 shared connections)
-- [Community 170](Community_170.md) (6 shared connections)
-- [Community 558](Community_558.md) (5 shared connections)
-- [Community 54](Community_54.md) (5 shared connections)
-- [Community 409](Community_409.md) (4 shared connections)
+- [Community 62](Community_62.md) (7 shared connections)
+- [Community 10](Community_10.md) (7 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 117](Community_117.md) (6 shared connections)
+- [Community 68](Community_68.md) (6 shared connections)
+- [Community 151](Community_151.md) (5 shared connections)
+- [Community 354](Community_354.md) (4 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/EXTENSIONS.md`
+- `docs/IMPLEMENTED.md`
 - `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
 - `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/DongleTable.cpp`
-- `src/io/DongleTable.hpp`
-- `src/io/Mfp.hpp`
 - `src/io/PortDevices.cpp`
 - `src/io/PortDevices.hpp`
-- `tests/selftest_logic.cpp`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 271 (75%)
-- INFERRED: 91 (25%)
+- EXTRACTED: 150 (72%)
+- INFERRED: 57 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

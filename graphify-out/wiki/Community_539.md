@@ -4,32 +4,34 @@
 
 ## Key Concepts
 
-- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
-- **deliverScreenshot()** (4 connections) — `src/web/main_web.cpp`
-- **Plein écran WASM : zoom adaptatif (2026-08-11)** (4 connections) — `CHANGELOG.md`
-- **displaySize()** (3 connections) — `src/web/main_web.cpp`
-- **neost_screenshot()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_fullscreen()** (3 connections) — `src/web/main_web.cpp`
-- **syncCanvasSize()** (3 connections) — `src/web/main_web.cpp`
-- **drawScreen()** (2 connections) — `src/web/main_web.cpp`
-- **uploadFrame()** (2 connections) — `src/web/main_web.cpp`
+- **GmSynth.cpp** (17 connections) — `src/audio/GmSynth.cpp`
+- **sf2In()** (5 connections) — `src/audio/GmSynth.cpp`
+- **controlChange()** (4 connections) — `src/audio/GmSynth.cpp`
+- **GmSynth::panic()** (3 connections) — `src/audio/GmSynth.cpp`
+- **isSf2()** (3 connections) — `src/audio/GmSynth.cpp`
+- **path** (2 connections)
+- **tsf** (2 connections)
+- **GmSynth::GmSynth()** (1 connections) — `src/audio/GmSynth.cpp`
+- **vector** (1 connections)
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 389](Community_389.md) (2 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 43](Community_43.md) (1 shared connections)
+- [Community 118](Community_118.md) (7 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/audio/GmSynth.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (87%)
-- INFERRED: 3 (13%)
+- EXTRACTED: 26 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,37 @@
 # Community 549
 
-> 7 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
-- **vector** (2 connections)
-- **YM2149** (1 connections)
+- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
+- **testStxSectorDam()** (9 connections) — `tests/stx_sector_dam_logic.cpp`
+- **Checks** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **verifyTrack()** (5 connections) — `tests/stx_sector_dam_logic.cpp`
+- **formattedTrack()** (3 connections) — `tests/stx_sector_dam_logic.cpp`
+- **.equal()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **crc16()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **main()** (2 connections) — `tests/stx_sector_dam_logic.cpp`
+- **vector** (1 connections)
+- **count** (1 connections) — `tests/stx_sector_dam_logic.cpp`
+- **failures** (1 connections) — `tests/stx_sector_dam_logic.cpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
-- [Community 28](Community_28.md) (2 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 177](Community_177.md) (3 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ym_c10_noise_logic.cpp`
+- `tests/stx_sector_dam_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (70%)
-- INFERRED: 6 (30%)
+- EXTRACTED: 32 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

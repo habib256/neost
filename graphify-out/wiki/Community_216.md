@@ -1,6 +1,6 @@
 # Community 216
 
-> 53 nodes
+> 54 nodes
 
 ## Key Concepts
 
@@ -25,26 +25,26 @@
 - **outsidePoint()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **postMods()** (4 connections) — `src/gui/HeatMapHarness.cpp`
 - **push()** (4 connections) — `src/gui/HeatMapHarness.cpp`
+- **cfloat** (4 connections)
 - **KeyChar** (3 connections) — `src/gui/HeatMapHarness.cpp`
 - **buttonByName()** (3 connections) — `src/gui/HeatMapHarness.cpp`
 - **cellPoint()** (3 connections) — `src/gui/HeatMapHarness.cpp`
-- **heatHarnessInstall()** (3 connections) — `src/gui/HeatMapHarness.cpp`
-- *... and 28 more nodes in this community*
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 86](Community_86.md) (8 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 121](Community_121.md) (4 shared connections)
+- [Community 86](Community_86.md) (7 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 121](Community_121.md) (3 shared connections)
 - [Community 183](Community_183.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 321](Community_321.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
 - [Community 94](Community_94.md) (2 shared connections)
-- [Community 221](Community_221.md) (2 shared connections)
-- [Community 662](Community_662.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 352](Community_352.md) (1 shared connections)
-- [Community 580](Community_580.md) (1 shared connections)
-- [Community 173](Community_173.md) (1 shared connections)
+- [Community 187](Community_187.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 662](Community_662.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 137 (91%)
-- INFERRED: 13 (9%)
+- EXTRACTED: 140 (92%)
+- INFERRED: 13 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

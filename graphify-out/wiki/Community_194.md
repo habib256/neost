@@ -1,45 +1,67 @@
 # Community 194
 
-> 20 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
-- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
-- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
-- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
+- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
+- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
+- **.write8()** (11 connections) — `src/io/Rtc.hpp`
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
+- **.serialize()** (10 connections) — `src/io/Rtc.hpp`
+- **.setClock()** (10 connections) — `src/io/Rtc.hpp`
+- **testRtcSecond()** (8 connections) — `tests/selftest_logic.cpp`
+- **.read8()** (7 connections) — `src/io/Rtc.hpp`
+- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
+- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
+- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
+- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
+- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
+- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
+- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
+- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **now_** (3 connections) — `src/io/Rtc.hpp`
+- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 205](Community_205.md) (5 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 87](Community_87.md) (26 shared connections)
+- [Community 214](Community_214.md) (16 shared connections)
+- [Community 475](Community_475.md) (13 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 394](Community_394.md) (1 shared connections)
+- [Community 710](Community_710.md) (1 shared connections)
+- [Community 53](Community_53.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `src/core/Bus.hpp`
+- `src/io/Rtc.hpp`
+- `tests/rtc_bank_logic.cpp`
+- `tests/rtc_elapsed_differential_logic.cpp`
+- `tests/rtc_long_elapsed_logic.cpp`
+- `tests/rtc_long_phase_logic.cpp`
+- `tests/rtc_timer_logic.cpp`
+- `tests/rtc_write_only_logic.cpp`
+- `tests/selftest_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 68 (52%)
+- INFERRED: 62 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

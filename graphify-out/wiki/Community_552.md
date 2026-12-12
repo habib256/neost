@@ -1,33 +1,33 @@
 # Community 552
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **run_case()** (6 connections) — `tools/run_libretro.py`
-- **asan_env()** (5 connections) — `tools/run_libretro.py`
-- **asan_python()** (5 connections) — `tools/run_libretro.py`
-- **main()** (4 connections) — `tools/run_libretro.py`
-- **_worker()** (2 connections) — `tools/run_libretro.py`
-- **L'interpréteur à lancer sous ASan (module bâti avec -fsanitize=address). Sous…** (1 connections) — `tools/run_libretro.py`
-- **L'environnement d'un enfant sous ASan : runtime du compilateur injecté au…** (1 connections) — `tools/run_libretro.py`
+- **PriorityRig** (9 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.command()** (5 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.write()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.acknowledge()** (3 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.pop()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **.PriorityRig()** (2 connections) — `tests/scc_ack_priority_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_ack_priority_logic.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/scc_ack_priority_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

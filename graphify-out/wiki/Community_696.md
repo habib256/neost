@@ -1,23 +1,26 @@
 # Community 696
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_set_audio_sample()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_audio_sample_t** (1 connections)
+- **HeatAccess** (7 connections) — `src/core/Cpu68k.hpp`
+- **Data** (1 connections) — `src/core/Cpu68k.hpp`
+- **Fetch** (1 connections) — `src/core/Cpu68k.hpp`
+- **Outside** (1 connections) — `src/core/Cpu68k.hpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/core/Cpu68k.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

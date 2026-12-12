@@ -1,6 +1,6 @@
 # Bus
 
-> God node · 331 connections · `src/core/Bus.hpp`
+> God node · 332 connections · `src/core/Bus.hpp`
 
 **Community:** [Community 14](Community_14.md)
 
@@ -44,9 +44,9 @@
 - .write8() `EXTRACTED`
 - .read8() `EXTRACTED`
 - .read16() `EXTRACTED`
+- .videl() `EXTRACTED`
 - .normalizeAddress() `EXTRACTED`
 - .mmuTranslate() `EXTRACTED`
-- .videl() `EXTRACTED`
 - .read8Slow() `EXTRACTED`
 - .wide32() `EXTRACTED`
 - .busFault() `EXTRACTED`
@@ -82,7 +82,7 @@
 - FalconCpu `EXTRACTED`
 - namedRanges() `INFERRED`
 - CartDevice `EXTRACTED`
-- *…and 28 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 29 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

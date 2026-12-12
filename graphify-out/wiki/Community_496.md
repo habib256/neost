@@ -4,36 +4,33 @@
 
 ## Key Concepts
 
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **run_bin()** (5 connections) — `tools/run_server_equiv.py`
-- **run_cli()** (5 connections) — `tools/run_server_equiv.py`
-- **run_server()** (4 connections) — `tools/run_server_equiv.py`
-- **check()** (2 connections) — `tools/run_server_equiv.py`
-- **md5()** (2 connections) — `tools/run_server_equiv.py`
-- **Exception** (1 connections)
-- **Session serveur : rend la liste des réponses.** (1 connections) — `tools/run_server_equiv.py`
-- **Le binaire est sorti ≠ 0 : le message du binaire DOIT remonter, sinon le…** (1 connections) — `tools/run_server_equiv.py`
-- **Boucle --frames : la référence.** (1 connections) — `tools/run_server_equiv.py`
+- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **scc_rx_error_mode_logic.cpp** (6 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.resetError()** (3 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.ErrorModeRig()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **Scc** (1 connections)
+- **channel** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_error_mode_logic.cpp`
 
 ## Relationships
 
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 3](Community_3.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
+- [Community 85](Community_85.md) (8 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/run_server_equiv.py`
+- `tests/scc_rx_error_mode_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

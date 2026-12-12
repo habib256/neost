@@ -1,60 +1,66 @@
 # Community 24
 
-> 37 nodes
+> 74 nodes
 
 ## Key Concepts
 
-- **testBareBus()** (24 connections) — `tests/heatmap_logic.cpp`
-- **heatmap_logic.cpp** (20 connections) — `tests/heatmap_logic.cpp`
-- **testHuntFixes()** (14 connections) — `tests/heatmap_logic.cpp`
-- **Asm** (10 connections) — `tests/heatmap_logic.cpp`
-- **Prog** (10 connections) — `tests/heatmap_logic.cpp`
-- **testCpuProgram()** (9 connections) — `tests/heatmap_logic.cpp`
-- **lit()** (8 connections) — `tests/heatmap_logic.cpp`
-- **litCells()** (8 connections) — `tests/heatmap_logic.cpp`
-- **.setHeatSink()** (7 connections) — `src/core/Bus.hpp`
-- **bootAsm()** (6 connections) — `tests/heatmap_logic.cpp`
-- **bootMachine()** (6 connections) — `tests/heatmap_logic.cpp`
-- **testHeatMap()** (5 connections) — `tests/heatmap_logic.cpp`
-- **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
-- **bootRom()** (4 connections) — `tests/heatmap_logic.cpp`
-- **check()** (4 connections) — `tests/heatmap_logic.cpp`
-- **program()** (3 connections) — `tests/heatmap_logic.cpp`
-- **vector** (3 connections)
-- **R** (3 connections) — `tests/heatmap_logic.cpp`
-- **.w()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.l()** (2 connections) — `tests/heatmap_logic.cpp`
-- **.patchLong()** (2 connections) — `tests/heatmap_logic.cpp`
-- **size_t** (2 connections)
-- **unique_ptr** (2 connections)
-- **HeatMap** (2 connections)
-- **Kind** (2 connections)
-- *... and 12 more nodes in this community*
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_usatan_test.py** (18 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (17 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **run_mfp_iack_probe.py** (11 connections) — `tools/run_mfp_iack_probe.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **build()** (7 connections) — `tools/make_netusbee_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **check_output()** (7 connections) — `tools/run_mfp_iack_probe.py`
+- **main()** (7 connections) — `tools/run_mfp_iack_probe.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **prg()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- **build_prg()** (5 connections) — `tools/make_net_test.py`
+- **write_fs()** (5 connections) — `tools/make_usatan_test.py`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 221](Community_221.md) (10 shared connections)
-- [Community 141](Community_141.md) (8 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 468](Community_468.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 142](Community_142.md) (26 shared connections)
+- [Community 3](Community_3.md) (19 shared connections)
+- [Community 81](Community_81.md) (9 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
+- [Community 23](Community_23.md) (4 shared connections)
+- [Community 48](Community_48.md) (4 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 204](Community_204.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `tests/heatmap_logic.cpp`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_netusbee_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
+- `tools/run_mfp_iack_probe.py`
+- `tools/test_timing_oracle.py`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (65%)
-- INFERRED: 38 (35%)
+- EXTRACTED: 217 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

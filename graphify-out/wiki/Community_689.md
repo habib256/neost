@@ -4,23 +4,23 @@
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/Crossbar.hpp`
-- **Adc** (1 connections) — `src/core/Crossbar.hpp`
-- **DmaPlay** (1 connections) — `src/core/Crossbar.hpp`
-- **DspXmit** (1 connections) — `src/core/Crossbar.hpp`
-- **ExtIn** (1 connections) — `src/core/Crossbar.hpp`
+- **PalWrite** (5 connections) — `src/core/Videl.hpp`
+- **after** (1 connections) — `src/core/Videl.hpp`
+- **before** (1 connections) — `src/core/Videl.hpp`
+- **slot** (1 connections) — `src/core/Videl.hpp`
+- **x** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 133](Community_133.md) (2 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Crossbar.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

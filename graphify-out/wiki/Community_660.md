@@ -1,28 +1,27 @@
 # Community 660
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Phase** (7 connections) — `src/io/FalconIde.hpp`
-- **Busy** (1 connections) — `src/io/FalconIde.hpp`
-- **DataIn** (1 connections) — `src/io/FalconIde.hpp`
-- **DataOut** (1 connections) — `src/io/FalconIde.hpp`
-- **Idle** (1 connections) — `src/io/FalconIde.hpp`
-- **Packet** (1 connections) — `src/io/FalconIde.hpp`
+- **Vroom STE : vérifier la conduite et l'arrêt audio (2026-11-05)** (6 connections) — `docs/CASE_STUDIES.md`
+- **Autre échec : une interruption audio relance le timer arrêté** (1 connections) — `docs/CASE_STUDIES.md`
+- **Contre-épreuve des phases audio** (1 connections) — `docs/CASE_STUDIES.md`
+- **Croisement des deux images et des deux TOS (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
+- **Elite sous TOS 2.06 : intro qualifiée et course rejouée (2026-11-05)** (1 connections) — `docs/CASE_STUDIES.md`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 176](Community_176.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `docs/CASE_STUDIES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

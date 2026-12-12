@@ -1,28 +1,35 @@
 # Community 510
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **DateTime** (7 connections) — `src/io/UltraSatan.hpp`
-- **day** (1 connections) — `src/io/UltraSatan.hpp`
-- **hour** (1 connections) — `src/io/UltraSatan.hpp`
-- **min** (1 connections) — `src/io/UltraSatan.hpp`
-- **month** (1 connections) — `src/io/UltraSatan.hpp`
-- **sec** (1 connections) — `src/io/UltraSatan.hpp`
-- **year** (1 connections) — `src/io/UltraSatan.hpp`
+- **drive_memdiff.py** (9 connections) — `tools/drive_memdiff.py`
+- **main()** (7 connections) — `tools/drive_memdiff.py`
+- **Server** (6 connections) — `tools/drive_memdiff.py`
+- **runs()** (3 connections) — `tools/drive_memdiff.py`
+- **.cmd()** (3 connections) — `tools/drive_memdiff.py`
+- **.dump()** (3 connections) — `tools/drive_memdiff.py`
+- **parse_hex()** (2 connections) — `tools/drive_memdiff.py`
+- **read_word()** (2 connections) — `tools/drive_memdiff.py`
+- **.close()** (2 connections) — `tools/drive_memdiff.py`
+- **.__init__()** (1 connections) — `tools/drive_memdiff.py`
+- **Image mémoire [start, start+length) par tranches de 4 Ko.** (1 connections) — `tools/drive_memdiff.py`
+- **Adresses triées → plages contiguës [(début, fin)].** (1 connections) — `tools/drive_memdiff.py`
 
 ## Relationships
 
-- [Community 29](Community_29.md) (1 shared connections)
+- [Community 142](Community_142.md) (3 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/UltraSatan.hpp`
+- `tools/drive_memdiff.py`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

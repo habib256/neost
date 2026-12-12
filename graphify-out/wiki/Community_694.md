@@ -1,24 +1,31 @@
 # Community 694
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **retro_set_audio_sample_batch()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_audio_sample_batch_t** (1 connections)
+- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
+- **poke()** (5 connections) — `tests/cpu_glue_logic.cpp`
+- **W** (3 connections) — `tests/cpu_glue_logic.cpp`
+- **Machine** (2 connections)
+- **unique_ptr** (1 connections)
 
 ## Relationships
 
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 143](Community_143.md) (3 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (76%)
+- INFERRED: 4 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

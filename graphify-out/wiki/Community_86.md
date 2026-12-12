@@ -1,78 +1,78 @@
 # Community 86
 
-> 158 nodes
+> 131 nodes
 
 ## Key Concepts
 
-- **algorithm** (147 connections)
-- **AppLoop.cpp** (109 connections) — `src/gui/AppLoop.cpp`
-- **AppInit.cpp** (65 connections) — `src/gui/AppInit.cpp`
-- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
-- **App.hpp** (53 connections) — `src/gui/App.hpp`
+- **algorithm** (146 connections)
+- **cstring** (103 connections)
+- **Machine.hpp** (95 connections) — `src/core/Machine.hpp`
+- **filesystem** (86 connections)
+- **memory** (66 connections)
+- **fstream** (52 connections)
 - **cmath** (43 connections)
-- **ConfigWindow.cpp** (36 connections) — `src/gui/ConfigWindow.cpp`
-- **App.hpp** (35 connections) — `src/gui/App.hpp`
 - **MediaPages.cpp** (32 connections) — `src/gui/MediaPages.cpp`
 - **DebugWindows.cpp** (31 connections) — `src/gui/DebugWindows.cpp`
+- **chrono** (30 connections)
+- **libretro_frontier_logic.cpp** (29 connections) — `tests/libretro_frontier_logic.cpp`
 - **cctype** (27 connections)
+- **gemdos_content_logic.cpp** (24 connections) — `tests/gemdos_content_logic.cpp`
+- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
 - **HeatMapCanvas.cpp** (23 connections) — `src/gui/HeatMapCanvas.cpp`
-- **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
 - **iterator** (21 connections)
 - **imgui** (20 connections)
 - **KioskMenu.cpp** (19 connections) — `src/gui/KioskMenu.cpp`
 - **HeatReport.hpp** (18 connections) — `src/headless/HeatReport.hpp`
-- **Symbols.cpp** (18 connections) — `src/core/Symbols.cpp`
+- **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
+- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
 - **PrinterWindow.cpp** (17 connections) — `src/gui/PrinterWindow.cpp`
 - **AndroidMenu.cpp** (17 connections) — `src/android/AndroidMenu.cpp`
-- **Audio.cpp** (16 connections) — `src/audio/Audio.cpp`
-- **ChipWindows.cpp** (16 connections) — `src/gui/ChipWindows.cpp`
-- **DongleTable.hpp** (16 connections) — `src/io/DongleTable.hpp`
-- **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
-- **RomProbe.hpp** (14 connections) — `src/util/RomProbe.hpp`
-- *... and 133 more nodes in this community*
+- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
+- *... and 106 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (139 shared connections)
-- [Community 475](Community_475.md) (113 shared connections)
-- [Community 54](Community_54.md) (50 shared connections)
-- [Community 76](Community_76.md) (38 shared connections)
-- [Community 62](Community_62.md) (25 shared connections)
-- [Community 662](Community_662.md) (22 shared connections)
-- [Community 121](Community_121.md) (21 shared connections)
-- [Community 558](Community_558.md) (20 shared connections)
-- [Community 1](Community_1.md) (16 shared connections)
-- [Community 20](Community_20.md) (15 shared connections)
-- [Community 174](Community_174.md) (14 shared connections)
-- [Community 185](Community_185.md) (12 shared connections)
+- [Community 573](Community_573.md) (179 shared connections)
+- [Community 475](Community_475.md) (140 shared connections)
+- [Community 91](Community_91.md) (38 shared connections)
+- [Community 214](Community_214.md) (36 shared connections)
+- [Community 662](Community_662.md) (26 shared connections)
+- [Community 121](Community_121.md) (23 shared connections)
+- [Community 189](Community_189.md) (22 shared connections)
+- [Community 117](Community_117.md) (14 shared connections)
+- [Community 10](Community_10.md) (13 shared connections)
+- [Community 174](Community_174.md) (13 shared connections)
+- [Community 609](Community_609.md) (12 shared connections)
+- [Community 221](Community_221.md) (11 shared connections)
 
 ## Source Files
 
 - `src/android/AndroidMenu.cpp`
-- `src/android/AndroidMenu.hpp`
-- `src/android/main_android.cpp`
-- `src/audio/Audio.cpp`
 - `src/audio/DriveSound.cpp`
-- `src/audio/DriveSoundMix.cpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiDeviceProfiles.hpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/core/Framing.hpp`
-- `src/core/Symbols.cpp`
-- `src/core/Symbols.hpp`
-- `src/core/TosChoice.hpp`
-- `src/gui/App.hpp`
-- `src/gui/AppInit.cpp`
-- `src/gui/AppLoop.cpp`
+- `src/core/HeatMap.hpp`
+- `src/core/HeatSession.hpp`
+- `src/core/Machine.hpp`
 - `src/gui/ChipWindows.cpp`
-- `src/gui/ConfigWindow.cpp`
-- `src/gui/CrtEffectStack.h`
-- `src/gui/CrtParams.h`
+- `src/gui/CrtUi.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/DebugWindows.hpp`
+- `src/gui/HeatMapCanvas.cpp`
+- `src/gui/HeatMapWindowState.hpp`
+- `src/gui/KeyboardWindow.cpp`
+- `src/gui/KeyboardWindow.hpp`
+- `src/gui/KioskMenu.cpp`
+- `src/gui/MediaPages.cpp`
+- `src/gui/PrinterWindow.cpp`
+- `src/gui/StScreenView.cpp`
+- `src/gui/UiCommon.cpp`
+- `src/gui/UiCommon.hpp`
+- `src/headless/HeatReport.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1141 (100%)
-- INFERRED: 4 (0%)
+- EXTRACTED: 1221 (98%)
+- INFERRED: 25 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

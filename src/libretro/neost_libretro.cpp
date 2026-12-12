@@ -1662,7 +1662,7 @@ std::string tosLabel(const std::string& path, MachineType machine) {
 // =============================================================================
 //  Image : cadre, géométrie, aspect
 // =============================================================================
-struct Rect { int x, y, w, h; };
+using Rect = neost::ContentRegion;
 
 // Cadre de la trame selon l'option « Framing » (docs/LIBRETRO.md, « Zoom adaptatif »).
 // L'hystérésis de stContentRegion se compte en trames : on ne l'appelle QUE sur les
@@ -1671,14 +1671,14 @@ Rect frameRect(bool shown) {
     const Shifter& sh = g_s.machine->shifter;
     const int w = sh.width(), h = sh.height();
     Rect r{0, 0, w, h};
-    int cTop = 0, cH = h, cW = w;
+    Rect content = r;
     if (shown || (g_opt.framing == RuntimeOptions::Framing::Adaptive && g_s.rw == 0))
-        neost::stContentRegion(sh, g_s.latch, cTop, cH, cW);
+        content = neost::stContentRegion(sh, g_s.latch);
     switch (g_opt.framing) {
     case RuntimeOptions::Framing::Full:
         break;
     case RuntimeOptions::Framing::Active:
-        r = {(w - sh.activeWidth()) / 2, sh.activeTop(), sh.activeWidth(), sh.activeHeight()};
+        r = {sh.activeLeft(), sh.activeTop(), sh.activeWidth(), sh.activeHeight()};
         break;
     case RuntimeOptions::Framing::Crop240:
     case RuntimeOptions::Framing::Crop270:
@@ -1689,7 +1689,7 @@ Rect frameRect(bool shown) {
         break;
     case RuntimeOptions::Framing::Adaptive: {
         if (!shown && g_s.rw > 0) { r = {g_s.rx, g_s.ry, g_s.rw, g_s.rh}; break; }
-        r = {(w - cW) / 2, cTop, cW, cH};
+        r = content;
         const int margin = int(g_opt.overscanMargin);
         if (margin && !machineHas68030(g_s.machine->machineType())) {
             const int activeTop = sh.activeTop(), activeBottom = activeTop + sh.activeHeight();

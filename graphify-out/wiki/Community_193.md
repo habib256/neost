@@ -1,58 +1,54 @@
 # Community 193
 
-> 30 nodes
+> 35 nodes
 
 ## Key Concepts
 
-- **DmaSound.cpp** (50 connections) — `src/core/DmaSound.cpp`
-- **.mixSegment()** (9 connections) — `src/core/DmaSound.hpp`
-- **.mix()** (8 connections) — `src/core/DmaSound.hpp`
-- **.mixStereo()** (8 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::updateDac()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacHz()** (6 connections) — `src/core/DmaSound.cpp`
-- **dacRatio()** (6 connections) — `src/core/DmaSound.cpp`
-- **.capPullLR()** (5 connections) — `src/core/DmaSound.hpp`
-- **.applyToneStereo()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capPush()** (4 connections) — `src/core/DmaSound.hpp`
-- **.capRenderAvail()** (4 connections) — `src/core/DmaSound.hpp`
-- **.applyTone()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lmcYmFactor()** (3 connections) — `src/core/DmaSound.hpp`
-- **.lowPassPull()** (3 connections) — `src/core/DmaSound.hpp`
-- **.capAvail()** (3 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::onTaiRise()** (3 connections) — `src/core/DmaSound.cpp`
-- **shelf1()** (3 connections) — `src/core/DmaSound.cpp`
-- **.applyHpfMono()** (2 connections) — `src/core/DmaSound.hpp`
-- **.fifoPull()** (2 connections) — `src/core/DmaSound.hpp`
-- **.syncAudioFromCpu()** (2 connections) — `src/core/DmaSound.hpp`
-- **DmaSound::decodeMicrowire()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::fifoSetStereo()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::gainLeft()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::gainRight()** (2 connections) — `src/core/DmaSound.cpp`
-- **DmaSound::lmcYmFactor()** (2 connections) — `src/core/DmaSound.cpp`
-- *... and 5 more nodes in this community*
+- **HLine** (21 connections) — `src/core/Videl.hpp`
+- **Timing** (21 connections) — `src/core/Videl.hpp`
+- **.visibleWindow()** (7 connections) — `src/core/Videl.hpp`
+- **.divider()** (5 connections) — `src/core/Videl.hpp`
+- **.baseHz()** (4 connections) — `src/core/Videl.hpp`
+- **.unitToCycle()** (4 connections) — `src/core/Videl.hpp`
+- **Videl::layout()** (4 connections) — `src/core/Videl.cpp`
+- **Layout** (1 connections)
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cpp** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **half** (1 connections) — `src/core/Videl.hpp`
+- **hbb** (1 connections) — `src/core/Videl.hpp`
+- **hbe** (1 connections) — `src/core/Videl.hpp`
+- **len** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **uc** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **valid** (1 connections) — `src/core/Videl.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Videl.hpp`
+- **dbl** (1 connections) — `src/core/Videl.hpp`
+- **displayLines** (1 connections) — `src/core/Videl.hpp`
+- **dispStartLine** (1 connections) — `src/core/Videl.hpp`
+- **fieldHz** (1 connections) — `src/core/Videl.hpp`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 13](Community_13.md) (24 shared connections)
-- [Community 327](Community_327.md) (11 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 354](Community_354.md) (4 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 662](Community_662.md) (3 shared connections)
-- [Community 230](Community_230.md) (2 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 162](Community_162.md) (8 shared connections)
+- [Community 167](Community_167.md) (6 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 243](Community_243.md) (2 shared connections)
+- [Community 316](Community_316.md) (1 shared connections)
+- [Community 587](Community_587.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.cpp`
-- `src/core/DmaSound.hpp`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (81%)
-- INFERRED: 20 (19%)
+- EXTRACTED: 46 (81%)
+- INFERRED: 11 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

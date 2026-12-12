@@ -1,6 +1,6 @@
 # Community 164
 
-> 50 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,7 @@
 - **LookInStream_Read2()** (4 connections) — `extern/lzma/7zStream.c`
 - **SecToLook_Read()** (4 connections) — `extern/lzma/7zStream.c`
 - **SeqInStream_ReadByte()** (4 connections) — `extern/lzma/7zStream.c`
+- **7z.h** (4 connections) — `extern/lzma/7z.h`
 - **ISeqInStreamPtr** (4 connections)
 - **LookToRead2_Look_Exact()** (3 connections) — `extern/lzma/7zStream.c`
 - **LookToRead2_Look_Lookahead()** (3 connections) — `extern/lzma/7zStream.c`
@@ -28,33 +29,33 @@
 - **ESzSeek** (3 connections) — `extern/lzma/7zTypes.h`
 - **Int64** (3 connections) — `extern/lzma/7zTypes.h`
 - **SecToLook_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
-- **SecToRead_CreateVTable()** (2 connections) — `extern/lzma/7zStream.c`
-- *... and 25 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [Community 349](Community_349.md) (19 shared connections)
+- [Community 349](Community_349.md) (18 shared connections)
 - [Community 222](Community_222.md) (10 shared connections)
-- [Community 285](Community_285.md) (8 shared connections)
-- [Community 376](Community_376.md) (5 shared connections)
-- [Community 123](Community_123.md) (4 shared connections)
-- [Community 263](Community_263.md) (2 shared connections)
+- [Community 285](Community_285.md) (9 shared connections)
+- [Community 376](Community_376.md) (6 shared connections)
+- [Community 155](Community_155.md) (4 shared connections)
+- [Community 123](Community_123.md) (2 shared connections)
 - [Community 126](Community_126.md) (2 shared connections)
+- [Community 263](Community_263.md) (2 shared connections)
 - [Community 503](Community_503.md) (1 shared connections)
 - [Community 413](Community_413.md) (1 shared connections)
-- [Community 531](Community_531.md) (1 shared connections)
-- [Community 167](Community_167.md) (1 shared connections)
+- [Community 139](Community_139.md) (1 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
+- `extern/lzma/7z.h`
 - `extern/lzma/7zStream.c`
 - `extern/lzma/7zTypes.h`
 - `src/util/Archive.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 138 (99%)
+- EXTRACTED: 142 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

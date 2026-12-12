@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 367 connections · `src/core/Machine.hpp`
+> God node · 360 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -46,10 +46,10 @@
 - Machine::onHbl() `EXTRACTED`
 - .stateMatchesSession_() `EXTRACTED`
 - Machine::wireCrossbar() `EXTRACTED`
+- .loadStateBody_() `EXTRACTED`
 - .saveState() `EXTRACTED`
 - .loadStateWithMedia() `EXTRACTED`
 - .mouseEvent() `EXTRACTED`
-- .loadStateBody_() `EXTRACTED`
 - .appendMediaState_() `EXTRACTED`
 - .loadState() `EXTRACTED`
 - .scheduleFrameEvents() `EXTRACTED`
@@ -79,7 +79,7 @@
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
 - string `EXTRACTED`
-- *…and 53 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 46 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -1,44 +1,66 @@
 # Community 321
 
-> 8 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **Divergences NeoST ↔ MAME — plan mémoire, bus errors, DMA, SCC** (8 connections) — `docs/MAME_DIVERGENCES.md`
-- **.rdStePads()** (7 connections) — `src/core/Bus.hpp`
-- **Bus errors et décodage IO** (5 connections) — `docs/MAME_DIVERGENCES.md`
-- **Socle matériel (2026-12-04)** (3 connections) — `docs/FALCON_BRINGUP.md`
-- **2026-12-10 — Bus errors du TT et du Falcon rejoués, sources de grade A recensées** (2 connections) — `CHANGELOG.md`
-- **Sources et usages dans NeoST** (2 connections) — `docs/HARDWARE_SOURCES.md`
-- **Blitter** (1 connections) — `docs/MAME_DIVERGENCES.md`
-- **Écarts qu'une source de rang supérieur tranche** (1 connections) — `docs/MAME_DIVERGENCES.md`
+- **Cpu68k.cpp** (120 connections) — `src/core/Cpu68k.cpp`
+- **drawDebugger()** (26 connections) — `src/gui/DebugWindows.cpp`
+- **.addBusWaitCycles()** (15 connections) — `src/core/Cpu68k.hpp`
+- **.busClockNow()** (10 connections) — `src/core/Cpu68k.hpp`
+- **.triggerBusError()** (7 connections) — `src/core/Cpu68k.hpp`
+- **.setWatchRange()** (6 connections) — `src/core/Cpu68k.hpp`
+- **.clearWatchRange()** (5 connections) — `src/core/Cpu68k.hpp`
+- **.normalizeWatchRange()** (5 connections) — `src/core/Cpu68k.hpp`
+- **Fdc::registerWait()** (5 connections) — `src/io/Fdc.cpp`
+- **testFdcForceInterrupt()** (5 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **.clearBreakpoint()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.hasBreakpoint()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.watchRangeHit()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.watchRangeKind()** (4 connections) — `src/core/Cpu68k.hpp`
+- **.breakHit()** (4 connections) — `src/io/Dsp56001.hpp`
+- **Cpu68k::addAciaWaitCycles()** (4 connections) — `src/core/Cpu68k.cpp`
+- **Cpu68k::archState()** (4 connections) — `src/core/Cpu68k.cpp`
+- **Cpu68k::cyclesIntoInstr()** (4 connections) — `src/core/Cpu68k.cpp`
+- **Shifter::syncCpuBus()** (4 connections) — `src/core/Shifter.cpp`
+- **.breakpointByIndex()** (3 connections) — `src/core/Cpu68k.hpp`
+- **.clearWatchpoint()** (3 connections) — `src/core/Cpu68k.hpp`
+- **.setWatchpoint()** (3 connections) — `src/core/Cpu68k.hpp`
+- **.watchpointByIndex()** (3 connections) — `src/core/Cpu68k.hpp`
+- **.breakHitPc()** (3 connections) — `src/io/Dsp56001.hpp`
+- **.resumeFromBreak()** (3 connections) — `src/io/Dsp56001.hpp`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 205](Community_205.md) (2 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 225](Community_225.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 480](Community_480.md) (1 shared connections)
-- [Community 232](Community_232.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 27](Community_27.md) (58 shared connections)
+- [Community 325](Community_325.md) (16 shared connections)
+- [Community 4](Community_4.md) (10 shared connections)
+- [Community 481](Community_481.md) (8 shared connections)
+- [Community 179](Community_179.md) (7 shared connections)
+- [Community 71](Community_71.md) (6 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 662](Community_662.md) (4 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FALCON_BRINGUP.md`
-- `docs/HARDWARE_SOURCES.md`
-- `docs/MAME_DIVERGENCES.md`
-- `src/core/Bus.hpp`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Cpu68k.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/Shifter.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Fdc.cpp`
+- `tests/fdc_force_interrupt_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (59%)
-- INFERRED: 9 (41%)
+- EXTRACTED: 205 (78%)
+- INFERRED: 59 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,20 +1,28 @@
 # Community 357
 
-> 16 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **BitmapView.cpp** (16 connections) — `src/core/BitmapView.cpp`
 - **BitmapLayout** (11 connections) — `src/core/BitmapView.hpp`
+- **videlBitmapPalette()** (10 connections) — `src/core/BitmapView.cpp`
 - **bitmapPlanes()** (8 connections) — `src/core/BitmapView.cpp`
+- **videlBitmapLayout()** (8 connections) — `src/core/BitmapView.cpp`
+- **.reg16()** (6 connections) — `src/core/Videl.hpp`
 - **screenBitmapLayout()** (6 connections) — `src/core/BitmapView.cpp`
+- **.stCompatible()** (5 connections) — `src/core/Videl.hpp`
 - **decodeBitmap()** (5 connections) — `src/core/BitmapView.cpp`
+- **2026-12-04 — GUI, configuration et paquets du TT et du Falcon** (5 connections) — `CHANGELOG.md`
 - **bitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
 - **bitmapWidthPx()** (4 connections) — `src/core/BitmapView.cpp`
+- **.falconPaletteByte()** (3 connections) — `src/core/Videl.hpp`
 - **bitmapBytes()** (3 connections) — `src/core/BitmapView.cpp`
 - **bitmapGrayPalette()** (3 connections) — `src/core/BitmapView.cpp`
 - **bitmapPixelIndex()** (3 connections) — `src/core/BitmapView.cpp`
 - **ttBitmapLayout()** (3 connections) — `src/core/BitmapView.cpp`
+- **Interfaces** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **Videl** (2 connections)
 - **size_t** (1 connections)
 - **height** (1 connections) — `src/core/BitmapView.hpp`
 - **planes** (1 connections) — `src/core/BitmapView.hpp`
@@ -23,20 +31,31 @@
 
 ## Relationships
 
-- [Community 573](Community_573.md) (6 shared connections)
 - [Community 162](Community_162.md) (5 shared connections)
-- [Community 197](Community_197.md) (3 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 662](Community_662.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 167](Community_167.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 170](Community_170.md) (2 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/FALCON_BRINGUP.md`
 - `src/core/BitmapView.cpp`
 - `src/core/BitmapView.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 51 (74%)
+- INFERRED: 18 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

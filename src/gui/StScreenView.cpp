@@ -12,7 +12,6 @@
 
 #include "imgui.h"
 
-#include "core/Framing.hpp"
 #include "core/Machine.hpp"
 #include "gui/App.hpp"
 #include "gui/UiCommon.hpp"
@@ -60,66 +59,45 @@ GLuint crtApply(App& A, const GlScreen& s, int dstW, int dstH) {
     return out ? out : s.tex;
 }
 
-// Région de CONTENU (zoom adaptatif) : le calcul vit dans core/Framing.cpp,
-// PARTAGÉ avec le plein écran WASM — même règle, mêmes latches d'hystérésis.
-// Ici on ne garde que l'adaptation de signature (Machine& → Shifter&) et UN latch pour
-// tout le GUI : bureau et kiosk le partagent, l'aller-retour ne repart pas à froid.
-void stContentRegion(Machine& machine, int& cTop, int& cH, int& cW) {
-    static neost::FramingLatch latch;
-    neost::stContentRegion(machine.shifter, latch, cTop, cH, cW);
+namespace {
+
+struct ScreenFit {
+    float w, h;                 // dimensions affichées
+    float u0, v0, u1, v1;       // rectangle dans la texture du tampon
+    int fullW, fullH;           // taille de la passe CRT avant rognage
+};
+
+// Le Falcon et le TT affichent le rectangle actif à sa position réelle.
+// Sur ST, on peut encore montrer les bordures latérales si l'espace le permet.
+ScreenFit fitScreen(const GlScreen& s, neost::ContentRegion r, float areaW, float areaH,
+                    bool showSideBorders) {
+    const float scale = std::min(areaW / (r.w * s.sx), areaH / (r.h * s.sy));
+    const float stepX = s.sx * scale, stepY = s.sy * scale;
+    float left = float(r.x), width = float(r.w);
+    if (showSideBorders) {
+        width = std::clamp(areaW / stepX, width, float(s.w));
+        left = std::clamp(left + (r.w - width) * 0.5f, 0.f, s.w - width);
+    }
+    return {width * stepX, r.h * stepY,
+            left / s.w, float(r.y) / s.h, (left + width) / s.w, float(r.y + r.h) / s.h,
+            std::max(1, int(std::lround(s.w * stepX))),
+            std::max(1, int(std::lround(s.h * stepY)))};
 }
 
-// Rendu kiosk ADAPTATIF : on cale la région de contenu [cTop, cTop+cH) sur la
-// HAUTEUR de l'écran (ratio pixel gardé). Contenu court → gros zoom, les bordures
-// inutilisées débordent hors écran (rognées) → l'image remplit l'écran, peu de
-// bandes noires. Contenu plein-cadre/overscan → tient entier (pillarbox latéral).
-void drawStKiosk(App& A, GlScreen& s, int fbw, int fbh, int cTop, int cH, int cW) {
-    if (s.w <= 0 || s.h <= 0 || fbw <= 0 || fbh <= 0 || cH <= 0) return;
-    // En borne l'écran ST occupe tout le viewport : le rectangle de centrage des
-    // bandeaux (cf. App::stRectValid) est donc la fenêtre entière.
-    // En POINTS ImGui, pas en pixels du framebuffer (Retina : le double) : les bandeaux
-    // se centraient sur le coin bas-droit de l'écran.
+}  // namespace
+
+void drawStKiosk(App& A, const GlScreen& s, int fbw, int fbh, neost::ContentRegion content) {
+    if (s.w <= 0 || s.h <= 0 || fbw <= 0 || fbh <= 0 || content.w <= 0 || content.h <= 0)
+        return;
+    // Les bandeaux utilisent les points ImGui, indépendamment du facteur Retina.
     const ImVec2 disp = ImGui::GetIO().DisplaySize;
     A.stRectX0 = 0; A.stRectY0 = 0;
     A.stRectX1 = disp.x; A.stRectY1 = disp.y; A.stRectValid = true;
-    // Effets CRT « cadre complet » (v1) : la passe traite tout le buffer ST à la
-    // résolution écran (fbw×fbh, bornée), puis le zoom kiosk (viewport ci-dessous)
-    // cadre/rogne le résultat comme pour la texture brute. Le cadrage du quad
-    // reposant sur les UV (0..1 = cadre entier), la taille FBO ne change PAS le
-    // cadrage — juste la finesse d'anti-alias. Baril/vignette encadrent donc tout
-    // le cadre ST (bords courbés rognés hors écran en zoom fort — assumé v1).
-    // Aspect pixel : neost::displayScale (core/Framing), posé avec la texture.
-    const float sx = float(s.sx), sy = float(s.sy);
-    float scale = (float)fbh / (cH * sy);              // px écran par px ST logique (vertical)
-    // ⚠ BORNER PAR LA LARGEUR, exactement comme le chemin bureau. L'échelle ne se
-    // calculait que sur la HAUTEUR, et rien ne vérifiait que le contenu tenait en
-    // largeur : sur tout écran plus étroit que le contenu — une dalle 4:3, 5:4, un
-    // Pi sur un moniteur d'époque, une fenêtre borne redimensionnée — l'image était
-    // AMPUTÉE des deux côtés. Le commentaire du chemin bureau posait pourtant la
-    // règle en toutes lettres (« on préfère une bande haut/bas à une image
-    // amputée ») et supposait le cas absent en borne, « son écran étant plus large
-    // que haut » : c'est vrai du 16:9, faux dès qu'on descend sous ~16:10.
-    // Bornage défensif de cW comme côté bureau : le Glue LIVE peut le donner hors
-    // du buffer courant sur une trame de transition.
-    const float keepW = (float)std::max(1, std::min(cW, s.w));
-    const float maxScale = (float)fbw / (keepW * sx);
-    if (scale > maxScale) scale = maxScale;            // bande haut/bas plutôt qu'amputation
-    const float vw = s.w * sx * scale, vh = s.h * sy * scale;   // cadre COMPLET à cette échelle
-    // Passe CRT demandée à la taille du CADRE ENTIER À CE ZOOM, pas à celle de l'écran :
-    // le viewport ci-dessous étire ensuite le résultat d'un facteur s.h/cH, et un FBO
-    // calé sur l'écran voyait donc son masque triade et ses scanlines — calculés
-    // analytiquement pour un pas de 1 px écran — magnifiés d'autant, d'où moiré et
-    // perte d'alignement sur la grille du moniteur. C'est exactement la correction
-    // déjà appliquée au cadrage du bureau (cf. drawStScreen) ; les deux moitiés du
-    // zoom adaptatif sont maintenant cohérentes.
-    const GLuint t = crtApply(A, s, std::max(1, (int)std::lround(vw)),
-                                 std::max(1, (int)std::lround(vh)));
-    const float cc = cTop + cH / 2.0f;                 // ligne ST au centre du contenu
-    const float vy = fbh / 2.0f - vh * (1.0f - cc / s.h);       // centre le contenu à l'écran
-    const float vx = (fbw - vw) / 2.0f;
-    glViewport((int)std::lround(vx), (int)std::lround(vy),
-               (int)std::lround(vw), (int)std::lround(vh));
-    GlScreen::blitTexFullscreen(t);                    // le buffer déborde → GL rogne les bordures
+    const auto fit = fitScreen(s, content, float(fbw), float(fbh), !A.machine->shifter.hasNativeFrame());
+    const GLuint texture = crtApply(A, s, fit.fullW, fit.fullH);
+    glViewport(int(std::lround((fbw - fit.w) * 0.5f)), int(std::lround((fbh - fit.h) * 0.5f)),
+               std::max(1, int(std::lround(fit.w))), std::max(1, int(std::lround(fit.h))));
+    GlScreen::blitTexFullscreen(texture, fit.u0, fit.v0, fit.u1, fit.v1);
 }
 
 // Fenêtre de l'écran ST : fenêtre de BASE (toujours là, jamais au premier plan).
@@ -129,33 +107,16 @@ void drawStKiosk(App& A, GlScreen& s, int fbw, int fbh, int cTop, int cH, int cW
 // ×1/×2, mono ×1/×1 — l'écran actif occupe donc toujours ~640×400.
 // Le clic sur la molette ou Ctrl+Alt+G accroche/décroche la souris.
 //
-// [cTop, cTop+cH) = région de CONTENU (cf. stContentRegion) : le bureau applique le
-// MÊME zoom adaptatif que le kiosk, à ceci près qu'il le cadre en UV de l'image et
-// non en viewport GL — les bordures inutilisées sortent du cadre au lieu d'ajouter
-// des bandes noires. Zoom auto OFF → cTop=0, cH=hauteur du buffer (cadre entier).
 void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
-                  int cTop, int cH, int cW) {
-    // ANCRÉE : c'est le nœud qui donne position ET taille. On ne pose donc ni pos, ni
-    // taille, ni contrainte de ratio (elles se battraient avec le nœud — la fenêtre
-    // « pomperait » à chaque trame). L'image, elle, garde son ratio en letterbox.
-    // L'état d'ancrage n'est connu qu'APRÈS Begin() → on relit celui de la trame
-    // précédente (stable : un (dés)ancrage ne coûte qu'une trame de transition).
+                  neost::ContentRegion content) {
+    if (s.w <= 0 || s.h <= 0 || content.w <= 0 || content.h <= 0) return;
+    // Le nœud d'ancrage fixe la taille de la fenêtre. La contrainte de ratio
+    // n'est utile que pour une fenêtre flottante.
     static bool s_docked = false;
-    // Aspect pixel ST : la basse rés a des pixels 2× plus larges/hauts que la mono
-    // (320×200 et 640×400 couvrent la même surface écran). On dérive l'échelle des
-    // dimensions du buffer (overscan inclus) : largeur ×2 si ≤ 480 px (classe basse
-    // rés), hauteur ×2 si ≤ 300 lignes (classe 200 lignes).
-    // Règle commune : neost::displayScale (core/Framing), posée avec la texture ; elle
-    // suit aussi les lignes doublées du VIDEL.
-    const float sx = float(s.sx), sy = float(s.sy);
-    // Bornage défensif : la région vient du Glue LIVE, une trame de transition peut la
-    // donner hors du buffer courant (changement de résolution).
-    const int visTop = std::max(0, std::min(cTop, std::max(0, s.h - 1)));
-    const int visH   = std::max(1, std::min(cH, s.h - visTop));
-    // La taille « moniteur » se calcule sur la partie VISIBLE : c'est elle qui donne
-    // l'aspect à respecter et la contrainte de ratio de la fenêtre.
-    const float nativeW = s.w * sx, nativeH = visH * sy;
-    const float aspect  = (nativeH > 0.f) ? nativeW / nativeH : 4.f / 3.f;
+    const bool native = A.machine->shifter.hasNativeFrame();
+    const float nativeW = float((native ? content.w : s.w) * s.sx);
+    const float nativeH = float(content.h * s.sy);
+    const float aspect = nativeW / nativeH;
     static float s_aspect = aspect;   // capté pour le callback (mono/couleur → maj)
     s_aspect = aspect;
     if (!s_docked) {
@@ -189,73 +150,25 @@ void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
     ImGui::TextDisabled(captured ? "Mouse captured — middle-click or Ctrl+Alt+G to release"
                        : A.desktopMouse ? "Desktop mouse — point and click inside the image"
                                         : "Middle-click or Ctrl+Alt+G to capture the mouse");
-    // Cadrage de l'image dans la zone dispo. Deux régimes :
-    //  · Zoom auto (défaut) — RÈGLE DU KIOSK : l'échelle est pilotée par la HAUTEUR,
-    //    la région de contenu cale dessus, et la largeur en excès (bordures latérales)
-    //    est ROGNÉE aux UV au lieu d'ajouter des bandes. Si le cadre entier tient en
-    //    largeur à cette échelle, on retombe sur un pillarbox latéral — exactement les
-    //    deux cas de drawStKiosk, transposés du viewport GL aux UV.
-    //    PLANCHER DE LARGEUR (bureau uniquement) : la hauteur seule pilotant le zoom,
-    //    un panneau plus étroit que haut (docking : l'écran ST partage la fenêtre avec
-    //    la Configuration) rognait jusque DANS l'image — bureau GEM amputé de ses menus
-    //    « Bureau »/« Options », jeu coupé aux deux bords. L'échelle est donc bornée
-    //    pour que `cW` (zone active, ou buffer entier si une bordure est ouverte) tienne
-    //    toujours en largeur : on préfère une bande haut/bas à une image amputée. Le
-    //    kiosk applique DÉSORMAIS la même borne (elle lui manquait : l'hypothèse
-    //    « son écran est plus large que haut » tombe sous ~16:10).
-    //  · Zoom auto OFF : ancien comportement, cadre entier en letterbox, jamais rogné.
-    // Dans les deux cas le ratio pixel ST est respecté : l'image ne se déforme jamais.
     const ImVec2 avail = ImGui::GetContentRegionAvail();
-    const float availW = std::max(1.f, avail.x), availH = std::max(1.f, avail.y);
-    float dw, dh;
-    float u0 = 0.f, u1 = 1.f;
-    if (A.autoZoom) {
-        // Bornage défensif : cW vient du Glue LIVE comme cTop/cH (une trame de
-        // transition peut le donner hors du buffer courant).
-        const float keepW = (float)std::max(1, std::min(cW, s.w));
-        float scale = availH / (visH * sy);                // px écran par px ST (vertical)
-        const float maxScale = availW / (keepW * sx);      // au-delà, on rognerait l'image
-        if (scale > maxScale) scale = maxScale;
-        dh = visH * sy * scale;                            // ≤ availH (bandes si borné)
-        const float fullW = s.w * sx * scale;              // cadre ENTIER à cette échelle
-        if (fullW > availW) {                              // déborde → on rogne les côtés
-            const float visW = availW / (sx * scale);      // largeur ST réellement montrée
-            u0 = 0.5f - visW / (2.f * s.w);
-            u1 = 0.5f + visW / (2.f * s.w);
-            dw = availW;
-        } else {
-            dw = fullW;                                    // tient → pillarbox latéral
-        }
-    } else {
-        dw = availW; dh = dw / aspect;
-        if (dh > availH) { dh = availH; dw = dh * aspect; }   // limité par la hauteur
-    }
-    dw = std::max(1.f, dw); dh = std::max(1.f, dh);
-    // Centre l'image dans la zone dispo (bandes égales si la fenêtre n'a pas le ratio).
+    const auto fit = fitScreen(s, content, std::max(1.f, avail.x), std::max(1.f, avail.y), !native);
+    const int dstW = std::max(1, int(std::lround(fit.w)));
+    const int dstH = std::max(1, int(std::lround(fit.h)));
     const ImVec2 cur = ImGui::GetCursorPos();
-    ImGui::SetCursorPos(ImVec2(cur.x + (avail.x - dw) * 0.5f,
-                               cur.y + (avail.y - dh) * 0.5f));
-    const float v0 = (float)visTop / (float)s.h;
-    const float v1 = (float)(visTop + visH) / (float)s.h;
-    // Passe CRT (ou texture brute si off/indispo). La passe traite TOUJOURS le cadre
-    // complet (comme en kiosk) : on lui demande donc la taille qu'aurait le cadre
-    // ENTIER à ce zoom, pour que la portion visible garde la densité demandée au lieu
-    // d'être sous-échantillonnée. Le cadrage, lui, se fait aux UV.
-    const int dstW = (int)std::lround(dw), dstH = (int)std::lround(dh);
-    const int fboW = (int)std::lround(dw / std::max(0.001f, u1 - u0));
-    const int fboH = (int)std::lround(dh / std::max(0.001f, v1 - v0));
-    const ImTextureID id = (ImTextureID)(intptr_t)crtApply(A, s, std::max(1, fboW), std::max(1, fboH));
+    ImGui::SetCursorPos(ImVec2(cur.x + (avail.x - dstW) * 0.5f,
+                               cur.y + (avail.y - dstH) * 0.5f));
+    const ImTextureID id = (ImTextureID)(intptr_t)crtApply(A, s, fit.fullW, fit.fullH);
     { static const bool dz = std::getenv("NEOST_SCALE_DIAG") != nullptr;
       static int n = 0;
       if (dz && n < 6) { ++n;
-        const float srcRows = (v1 - v0) * (float)s.h;      // lignes SOURCE montrées
+        const float srcRows = (fit.v1 - fit.v0) * (float)s.h;      // lignes SOURCE montrées
         std::fprintf(stderr, "[scale] image %dx%d px ecran pour %.1f lignes source"
                      " -> %.4f px/ligne (%s)\n", dstW, dstH, srcRows,
                      srcRows > 0 ? dstH / srcRows : 0.f,
                      (srcRows > 0 && std::fabs(dstH / srcRows - std::round(dstH / srcRows)) < 0.01f)
                         ? "ENTIER" : "NON ENTIER -> lignes dupliquees inegalement");
       } }
-    ImGui::Image(id, ImVec2((float)dstW, (float)dstH), ImVec2(u0, v0), ImVec2(u1, v1));
+    ImGui::Image(id, ImVec2((float)dstW, (float)dstH), ImVec2(fit.u0, fit.v0), ImVec2(fit.u1, fit.v1));
     // Rectangle EFFECTIF de l'image ST (cf. App::stRectValid) : les bandeaux qui
     // parlent de la machine se centrent dessus, pas sur la fenêtre entière.
     { const ImVec2 a = ImGui::GetItemRectMin(), b = ImGui::GetItemRectMax();
@@ -264,7 +177,7 @@ void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
     auto& pointer = A.desktopPointer;
     pointer.x0 = A.stRectX0; pointer.y0 = A.stRectY0;
     pointer.x1 = A.stRectX1; pointer.y1 = A.stRectY1;
-    pointer.u0 = u0; pointer.u1 = u1; pointer.v0 = v0; pointer.v1 = v1;
+    pointer.u0 = fit.u0; pointer.u1 = fit.u1; pointer.v0 = fit.v0; pointer.v1 = fit.v1;
     pointer.barrel = A.crtOn && A.crt.available() ? A.crtParams.barrel : 0;
     pointer.bufferW = s.w; pointer.bufferH = s.h;
     pointer.left = A.machine->shifter.activeLeft(); pointer.top = A.machine->shifter.activeTop();

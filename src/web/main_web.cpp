@@ -83,11 +83,6 @@ bool     g_driveMotorAudible = false;
 float    g_masterVol     = 1.0f;   // volume maître utilisateur (0..1)
 uint32_t g_audioUnderruns = 0;     // signalés par la page (diagnostic)
 
-// Plein écran (posé par le shell sur fullscreenchange) : l'image passe alors en
-// ZOOM ADAPTATIF — cadrée sur la région de contenu (règle du kiosk, calcul
-// partagé core/Framing), buffer entier dès qu'une démo ouvre les bordures.
-bool   g_fullscreen = false;
-
 // Zoom adaptatif : cadrer sur la ZONE ACTIVE, y compris en fenêtré par défaut.
 // Le cadrage évolue aussi quand une démo ouvre les bordures.
 bool   g_autoZoom = true;
@@ -657,33 +652,17 @@ void presentFrame() {
     // Région de contenu calculée à CHAQUE trame rendue, plein écran ou non :
     // l'hystérésis se compte en trames, et le passage en plein écran hérite
     // ainsi d'un latch déjà à jour au lieu de partir à froid.
-    int cTop = 0, cH = h, cW = w;
     static neost::FramingLatch framing;   // la page n'a qu'une machine, qu'un affichage
-    neost::stContentRegion(g_machine->shifter, framing, cTop, cH, cW);
-
-    float u0 = 0.f, v0 = 0.f, u1 = 1.f, v1 = 1.f;
-    int viewW = w, viewH = h;
-    if (g_fullscreen || g_autoZoom) {
-        // Bornage défensif, comme le bureau : la région vient du Glue LIVE, une
-        // trame de transition (changement de résolution) peut la donner hors du
-        // buffer courant.
-        const int visTop = std::max(0, std::min(cTop, std::max(0, h - 1)));
-        const int visH   = std::max(1, std::min(cH, h - visTop));
-        const int visW   = std::max(1, std::min(cW, w));
-        const int visX   = (w - visW) / 2;             // zone active centrée
-        u0 = float(visX) / float(w);   u1 = float(visX + visW) / float(w);
-        v0 = float(visTop) / float(h); v1 = float(visTop + visH) / float(h);
-        viewW = visW; viewH = visH;
-        g_viewX = visX; g_viewY = visTop;
-    } else {
-        g_viewX = 0; g_viewY = 0;
-    }
-    g_viewW = viewW; g_viewH = viewH;
+    const auto content = neost::stContentRegion(g_machine->shifter, framing);
+    const auto view = g_autoZoom ? content : neost::ContentRegion{0, 0, w, h};
+    g_viewX = view.x; g_viewY = view.y;
+    g_viewW = view.w; g_viewH = view.h;
     if (g_shotPending) deliverScreenshot();
     int dispW = 0, dispH = 0;
-    displaySize(viewW, viewH, dispW, dispH);
+    displaySize(view.w, view.h, dispW, dispH);
     if (!syncCanvasSize(dispW, dispH)) return;
-    drawScreen(u0, v0, u1, v1, dispW, dispH);
+    drawScreen(float(view.x) / w, float(view.y) / h,
+               float(view.x + view.w) / w, float(view.y + view.h) / h, dispW, dispH);
     glfwSwapBuffers(g_window);
 }
 
@@ -1010,10 +989,6 @@ EMSCRIPTEN_KEEPALIVE void neost_set_joy_deadzone(float dz) {
 // fréquence réelle : 48 000 chez les uns, 44 100 chez les autres) et annonce le
 // coussin qu'elle tient. Tant que ce n'est pas fait, rien n'est produit — mais les
 // horodatages sont drainés à chaque trame (cf. produceAudioFrame).
-// Le shell nous signale l'état plein écran (fullscreenchange) : c'est LUI qui
-// sait, le port GLFW d'Emscripten ne voit pas un requestFullscreen fait en JS.
-EMSCRIPTEN_KEEPALIVE void neost_set_fullscreen(int on) { g_fullscreen = (on != 0); }
-
 // Zoom adaptatif (cadrage sur la zone active) — actif par défaut, cf. g_autoZoom.
 // Le couper redonne le buffer entier, bordures noires comprises.
 EMSCRIPTEN_KEEPALIVE void neost_set_auto_zoom(int on) { g_autoZoom = (on != 0); }

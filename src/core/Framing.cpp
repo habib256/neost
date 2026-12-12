@@ -11,7 +11,6 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
-#include <cstdlib>
 
 #include "core/Shifter.hpp"
 
@@ -26,28 +25,19 @@ namespace {
 constexpr int kSideNum = 1, kSideDen = 4;
 }  // namespace
 
-void stContentRegion(const Shifter& sh, FramingLatch& latch, int& cTop, int& cH, int& cW) {
+ContentRegion stContentRegion(const Shifter& sh, FramingLatch& latch) {
+    const int W = sh.width(), H = sh.height();
     if (sh.hasNativeFrame()) {
-        // VIDEL (Falcon) et TT : le cadre suit la zone active de l'image présentée, comme
-        // sur un ST — jusqu'au 2026-12-09 il montrait le tampon entier, bordures comprises,
-        // et l'autozoom paraissait sans effet sur Falcon (rapport de l'auteur, Beams et
-        // Lockup). Pas d'hystérésis : la zone active vient des registres du VIDEL ou du
-        // mode du TT, pas d'une détection de bordure ouverte. Le rognage horizontal des
-        // frontaux est CENTRÉ : des bordures inégales (RGB ST basse : 44 et 56 points)
-        // élargissent la largeur gardée de leur écart, pour ne jamais couper l'image.
+        // VIDEL (Falcon) et TT : suivre la position et la taille de l'image active.
+        // Le VIDEL peut placer le début du DE loin du centre du tampon.
         latch.reset();
-        const int W = sh.width(), H = sh.height();
-        const int aw = sh.activeWidth(), ah = sh.activeHeight();
-        const int left = sh.activeLeft(), right = W - left - aw;
-        if (aw <= 0 || ah <= 0 || left < 0 || right < 0 || sh.activeTop() < 0
-            || sh.activeTop() + ah > H) {
-            cTop = 0; cH = H; cW = W;                       // géométrie incohérente : tout
-            return;
-        }
-        cTop = sh.activeTop();
-        cH = ah;
-        cW = std::min(W, aw + 2 * std::abs(left - right));
-        return;
+        const int left = sh.videlColumnUnits() ? sh.videlContentLeft() : sh.activeLeft();
+        const int width = sh.videlColumnUnits() ? sh.videlContentRight() - left : sh.activeWidth();
+        const ContentRegion active{left, sh.activeTop(), width, sh.activeHeight()};
+        if (active.x < 0 || active.y < 0 || active.w <= 0 || active.h <= 0 ||
+            active.w > W - active.x || active.h > H - active.y)
+            return {0, 0, W, H};
+        return active;
     }
     int&  overscanLatch = latch.overscanLatch;
     int&  openStreak    = latch.openStreak;
@@ -79,10 +69,8 @@ void stContentRegion(const Shifter& sh, FramingLatch& latch, int& cTop, int& cH,
     if (overscanLatch == 0) {                       // régime normal : zone active
         latchTop = latchBot = 0; latchWide = false;
         // (openStreak n'est PAS remis ici : il suit l'état de la Glue, pas le verrou.)
-        cTop = sh.activeTop();
-        cH   = sh.activeHeight();
-        cW   = std::max(1, sh.activeWidth());
-        return;
+        const int activeW = std::max(1, sh.activeWidth());
+        return {(W - activeW) / 2, sh.activeTop(), activeW, sh.activeHeight()};
     }
 
     // --- VERTICAL : ce que la Glue AFFICHE réellement ---------------------------
@@ -120,7 +108,6 @@ void stContentRegion(const Shifter& sh, FramingLatch& latch, int& cTop, int& cH,
     // telle quelle : son image occupe l'écran entier par construction.
     const int aTop = sh.activeTop(), aBot = aTop + sh.activeHeight();
     const uint32_t* px = sh.pixels();
-    const int W = sh.width();
     auto blackRows = [&](int y0, int y1) {
         for (int y = y0; y < y1; ++y) {
             const uint32_t* r = px + static_cast<std::size_t>(y) * W;
@@ -150,21 +137,17 @@ void stContentRegion(const Shifter& sh, FramingLatch& latch, int& cTop, int& cH,
     }
     latchWide = latchWide || wide;
 
-    cTop = std::clamp(aTop + latchTop, 0, sh.height() - 1);
-    cH   = std::clamp(aTop + latchBot - cTop, 1, sh.height() - cTop);
-    cW   = std::max(1, latchWide ? sh.width() : sh.activeWidth());
+    const int top = std::clamp(aTop + latchTop, 0, H - 1);
+    const int height = std::clamp(aTop + latchBot - top, 1, H - top);
+    const int width = std::max(1, latchWide ? W : sh.activeWidth());
+    return {(W - width) / 2, top, width, height};
 }
 
-// Facteurs d'aspect (cf. Framing.hpp). Largeur : un tampon de 480 points au plus est de
-// la classe basse résolution, pixels deux fois plus larges. Hauteur : l'image du VIDEL dit
-// combien de lignes de moniteur couvre chacune de ses lignes (Shifter::videlRowUnits) ;
-// ailleurs, un tampon de 300 lignes au plus est de la classe 200 lignes. Jusqu'au
-// 2026-12-09, la règle des dimensions servait aussi au VIDEL : une image doublée de 100
-// lignes sur RGB sortait deux fois trop plate.
+// Le VIDEL expose l'aspect de la trame présentée. ST/TT suivent leurs classes de résolution.
 void displayScale(const Shifter& sh, int& sx, int& sy) {
-    sx = sh.width() <= 480 ? 2 : 1;
-    const int units = sh.videlRowUnits();
-    sy = units > 0 ? units : (sh.height() <= 300 ? 2 : 1);
+    const int cols = sh.videlColumnUnits(), rows = sh.videlRowUnits();
+    sx = cols > 0 ? cols : (sh.width() <= 480 ? 2 : 1);
+    sy = rows > 0 ? rows : (sh.height() <= 300 ? 2 : 1);
 }
 
 }  // namespace neost

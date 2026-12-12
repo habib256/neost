@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **VideoCounter** (30 connections) — `src/core/Shifter.hpp`
+- **VideoCounter** (29 connections) — `src/core/Shifter.hpp`
 - **Shifter::reset()** (8 connections) — `src/core/Shifter.cpp`
 - **WriteMode** (5 connections) — `src/core/Shifter.hpp`
 - **Shifter::restartVideoCounter()** (3 connections) — `src/core/VideoCounter.cpp`
@@ -30,17 +30,14 @@
 
 ## Relationships
 
-- [Community 46](Community_46.md) (6 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 46](Community_46.md) (5 shared connections)
+- [Community 242](Community_242.md) (5 shared connections)
+- [Community 5](Community_5.md) (4 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 - [Community 662](Community_662.md) (2 shared connections)
-- [Community 242](Community_242.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 - [Community 219](Community_219.md) (1 shared connections)
-- [Community 396](Community_396.md) (1 shared connections)
-- [Community 186](Community_186.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 37 (79%)
-- INFERRED: 10 (21%)
+- EXTRACTED: 36 (78%)
+- INFERRED: 10 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -13,10 +13,10 @@
 
 #include <cstdint>
 
+#include "core/Framing.hpp"
 #include "gui/GlHeaders.hpp"
 
 struct App;
-class Machine;
 
 // --- Écran ST : téléverse le framebuffer ARGB du Shifter dans une texture GL.
 //  L'affichage se fait ensuite dans une fenêtre ImGui "Atari ST Screen" (via
@@ -52,7 +52,8 @@ struct GlScreen {
     // glLoadMatrixf) et sans toucher aux piles — qui peuvent être pleines : une pile
     // laissée décalée par un rappel de dessin d'ImGui rendait le plein écran et la
     // borne noirs pour toute la session (cf. HeatMapCanvas.cpp, glowBlendOff).
-    static void blitTexFullscreen(GLuint t) {
+    static void blitTexFullscreen(GLuint t, float u0 = 0.f, float v0 = 0.f,
+                                           float u1 = 1.f, float v1 = 1.f) {
         GLint mode = GL_MODELVIEW;
         glGetIntegerv(GL_MATRIX_MODE, &mode);
         GLfloat proj[16], view[16];
@@ -65,10 +66,10 @@ struct GlScreen {
         glBindTexture(GL_TEXTURE_2D, t);
         glEnable(GL_TEXTURE_2D);
         glBegin(GL_QUADS);
-            glTexCoord2f(0.f, 1.f); glVertex2f(-1.f, -1.f);
-            glTexCoord2f(1.f, 1.f); glVertex2f( 1.f, -1.f);
-            glTexCoord2f(1.f, 0.f); glVertex2f( 1.f,  1.f);
-            glTexCoord2f(0.f, 0.f); glVertex2f(-1.f,  1.f);
+            glTexCoord2f(u0, v1); glVertex2f(-1.f, -1.f);
+            glTexCoord2f(u1, v1); glVertex2f( 1.f, -1.f);
+            glTexCoord2f(u1, v0); glVertex2f( 1.f,  1.f);
+            glTexCoord2f(u0, v0); glVertex2f(-1.f,  1.f);
         glEnd();
         glDisable(GL_TEXTURE_2D);
         glLoadMatrixf(view);
@@ -82,14 +83,8 @@ struct GlScreen {
 // l'écran ST brut (s.tex) si les effets sont off, indisponibles ou si process()
 // échoue — passthrough sans surprise. dstW×dstH = taille écran cible.
 GLuint crtApply(App& A, const GlScreen& s, int dstW, int dstH);
-// Région de CONTENU (zoom adaptatif) : le calcul vit dans core/Framing.cpp,
-// PARTAGÉ avec le plein écran WASM — même règle, mêmes latches d'hystérésis.
-void stContentRegion(Machine& machine, int& cTop, int& cH, int& cW);
-// Rendu borne : viewport GL, contenu calé sur la hauteur de l'écran.
-// `cW` = largeur de contenu (zone active, ou buffer entier si une bordure est
-// ouverte). Elle manquait, et son absence AMPUTAIT l'image sur tout écran plus
-// étroit que le contenu — cf. StScreenView.cpp.
-void drawStKiosk(App& A, GlScreen& s, int fbw, int fbh, int cTop, int cH, int cW);
+// Rendu borne : viewport GL et UV du contenu.
+void drawStKiosk(App& A, const GlScreen& s, int fbw, int fbh, neost::ContentRegion content);
 // Rendu bureau : fenêtre ImGui de BASE, même zoom adaptatif cadré en UV.
 void drawStScreen(App& A, const GlScreen& s, bool captured, float topOffset,
-                  int cTop, int cH, int cW);
+                  neost::ContentRegion content);

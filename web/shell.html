@@ -797,6 +797,7 @@
 
     window.neostOnReady = function () {
       ready = true;
+      Module.ccall('neost_set_auto_zoom', null, ['number'], [zoomOn ? 1 : 0]);
       updateMouseControls();
       populateProfiles();
       onFullscreenChange();
@@ -1401,16 +1402,13 @@
       leaveFullscreen();
       focusScreen();
     });
-    // Plein écran ⇒ ZOOM ADAPTATIF côté cœur (cadrage sur la zone active, comme
-    // le mode borne du bureau ; cadre entier dès qu'une démo ouvre les bordures).
-    // L'écouteur couvre AUSSI la sortie par Échap, que le bouton ne voit pas.
+    // L'écouteur libère la souris à la sortie par Échap, que le bouton ne voit pas.
     var wasFullscreen = false;
     function onFullscreenChange() {
       var active = isFullscreen();
       if (wasFullscreen && !active && document.pointerLockElement === canvasEl)
         document.exitPointerLock();
       wasFullscreen = active;
-      if (ready) Module.ccall('neost_set_fullscreen', null, ['number'], [active ? 1 : 0]);
     }
     window.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && document.getElementById('bezel').classList.contains('immersive'))

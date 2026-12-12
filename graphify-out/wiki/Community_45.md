@@ -1,46 +1,50 @@
 # Community 45
 
-> 55 nodes
+> 72 nodes
 
 ## Key Concepts
 
 - **Isp1160** (83 connections) — `src/io/Isp1160.hpp`
+- **.attach()** (9 connections) — `src/io/Isp1160.hpp`
+- **.cartRead()** (7 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::dataPortRead()** (6 connections) — `src/io/Isp1160.cpp`
+- **.dataPortWrite()** (5 connections) — `src/io/Isp1160.hpp`
+- **.finishFifo()** (4 connections) — `src/io/Isp1160.hpp`
+- **.trace()** (4 connections) — `src/io/Isp1160.hpp`
 - **.writeReg()** (4 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::poll()** (4 connections) — `src/io/Isp1160.cpp`
 - **.setClock()** (4 connections) — `src/io/Isp1160.hpp`
 - **.portPower()** (3 connections) — `src/io/Isp1160.hpp`
+- **.readReg()** (3 connections) — `src/io/Isp1160.hpp`
 - **.softReset()** (3 connections) — `src/io/Isp1160.hpp`
+- **.sync()** (3 connections) — `src/io/Isp1160.hpp`
+- **.is32()** (3 connections) — `src/io/Isp1160.hpp`
 - **Isp1160::reset()** (3 connections) — `src/io/Isp1160.cpp`
 - **Isp1160::sync()** (3 connections) — `src/io/Isp1160.cpp`
+- **.dataPortRead()** (2 connections) — `src/io/Isp1160.hpp`
 - **.poll()** (2 connections) — `src/io/Isp1160.hpp`
+- **.updateIrq()** (2 connections) — `src/io/Isp1160.hpp`
+- **.irqAsserted()** (2 connections) — `src/io/Isp1160.hpp`
+- **Isp1160::softReset()** (2 connections) — `src/io/Isp1160.cpp`
+- **Isp1160::updateIrq()** (2 connections) — `src/io/Isp1160.cpp`
 - **function** (2 connections)
 - **.reset()** (1 connections) — `src/io/Isp1160.hpp`
-- **vector** (1 connections)
-- **atl_** (1 connections) — `src/io/Isp1160.hpp`
-- **atlbuflen_** (1 connections) — `src/io/Isp1160.hpp`
-- **atlPending_** (1 connections) — `src/io/Isp1160.hpp`
-- **atlRd_** (1 connections) — `src/io/Isp1160.hpp`
-- **atlWr_** (1 connections) — `src/io/Isp1160.hpp`
-- **bufstat_** (1 connections) — `src/io/Isp1160.hpp`
-- **CHIP_ID** (1 connections) — `src/io/Isp1160.hpp`
-- **clock_** (1 connections) — `src/io/Isp1160.hpp`
-- **cmd_** (1 connections) — `src/io/Isp1160.hpp`
-- **cmdIsWrite_** (1 connections) — `src/io/Isp1160.hpp`
-- **cmdstat_** (1 connections) — `src/io/Isp1160.hpp`
-- **control_** (1 connections) — `src/io/Isp1160.hpp`
-- **DATA_READ** (1 connections) — `src/io/Isp1160.hpp`
-- **devices_** (1 connections) — `src/io/Isp1160.hpp`
-- *... and 30 more nodes in this community*
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 562](Community_562.md) (22 shared connections)
-- [Community 91](Community_91.md) (7 shared connections)
+- [Community 662](Community_662.md) (14 shared connections)
+- [Community 562](Community_562.md) (6 shared connections)
+- [Community 9](Community_9.md) (4 shared connections)
+- [Community 354](Community_354.md) (3 shared connections)
+- [Community 481](Community_481.md) (2 shared connections)
 - [Community 22](Community_22.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 - [Community 378](Community_378.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 - [Community 292](Community_292.md) (1 shared connections)
-- [Community 155](Community_155.md) (1 shared connections)
-- [Community 71](Community_71.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 85 (90%)
-- INFERRED: 9 (10%)
+- EXTRACTED: 103 (82%)
+- INFERRED: 22 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

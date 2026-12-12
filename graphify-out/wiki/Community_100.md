@@ -32,7 +32,7 @@
 
 ## Relationships
 
-- [Community 205](Community_205.md) (5 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
 - [Community 20](Community_20.md) (5 shared connections)
 - [Community 383](Community_383.md) (2 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)

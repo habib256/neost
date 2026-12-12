@@ -419,18 +419,19 @@ public:
     int activeWidth() const { return hasNativeFrame() ? nativeActiveW_ : rasterWidth(); }
     int activeLeft() const { return hasNativeFrame() ? nativeActiveX_ : activeX_; }
     int activeTop()  const { return hasNativeFrame() ? nativeActiveY_ : activeY_; }
+    int videlContentLeft() const { return nativeVidelLeft_; }
+    int videlContentRight() const { return nativeVidelRight_; }
     int palTopBackgroundRows() const {
         return !hasNativeFrame() && supportsPalTop() ? activeY_ - kBorderTopLines : 0;
     }
-    // Hauteur à l'écran d'une ligne de l'image du VIDEL, en lignes d'un moniteur 31 kHz
-    // (l'unité où 640 × 400 remplit l'écran, celle de neost::displayScale). 0 hors image
-    // du VIDEL. Cf. Shifter.cpp pour la règle et ses sources.
-    int videlRowUnits() const;
+    // Aspect d'un pixel de la dernière image VIDEL. Zéro hors image du VIDEL.
+    int videlColumnUnits() const { return !ttFrame_ && hasNativeFrame() ? nativeVidelColumnUnits_ : 0; }
+    int videlRowUnits() const { return !ttFrame_ && hasNativeFrame() ? nativeVidelRowUnits_ : 0; }
     // Lignes rendues par le chemin raster programmé par Machine.
     int rasterLines() const { return nativeTiming() ? ttGeometry_.displayLines : curAH_; }
     // État du Falcon (lot K) : trame du VIDEL côté Shifter (géométrie verrouillée, cadence),
     // après le VIDEL lui-même (Bus::serializeFalcon), dont l'image redevient celle affichée.
-    void serializeVidelFrame(StateArchive& ar);
+    void serializeVidelFrame(StateArchive& ar, bool hasPixelUnits);
     bool videlFrameShown();          // l'image affichée est celle que la reprise re-dériverait
     // La trame COURANTE retire-t-elle une bordure (overscan démo : haut/bas via
     // glue_.vOverscan, gauche/droite via glue_.bordersTrick) ? Signal MATÉRIEL de la Glue,
@@ -894,6 +895,7 @@ private:
     bool nativeTiming() const { return ttFrame_ || videlFrame_; }
     void beginVidelFrame();
     void finishVidelFrame();
+    void presentVidelFrame(bool retainField);
     void blankVidelFrame();
     Geometry ttGeometry_{};
     unsigned ttResolution_ = 0;
@@ -905,6 +907,8 @@ private:
     int nativeWidth_ = 0, nativeHeight_ = 0;
     // Zone active dans l'image native (bordures du VIDEL ; 0 et toute l'image sur TT).
     int nativeActiveX_ = 0, nativeActiveY_ = 0, nativeActiveW_ = 0, nativeActiveH_ = 0;
+    uint8_t nativeVidelColumnUnits_ = 0, nativeVidelRowUnits_ = 0;
+    int nativeVidelLeft_ = 0, nativeVidelRight_ = 0;
 
     Bus&          bus_;
     int           curW_ = 0, curH_ = 0;     // dimensions du buffer (overscan inclus)

@@ -1,68 +1,62 @@
 # Community 114
 
-> 41 nodes
+> 44 nodes
 
 ## Key Concepts
 
-- **.writeAcsi()** (18 connections) — `src/io/Fdc.hpp`
-- **Fdc::acsiDmaTransfer()** (17 connections) — `src/io/Fdc.cpp`
-- **4. FDC / DMA disque / ACSI (fdc.c, floppy.c, floppies/*, hdc.c)** (13 connections) — `docs/HATARI_MAPPING.md`
-- **.fdcSetIrq()** (11 connections) — `src/io/Fdc.hpp`
-- **.stealBusCycles()** (10 connections) — `src/core/Bus.hpp`
-- **.billDmaCycles()** (10 connections) — `src/io/Fdc.hpp`
-- **.setIntrqLine()** (10 connections) — `src/io/Fdc.hpp`
-- **.megaSteCacheFlushIfEnabled()** (10 connections) — `src/core/Bus.hpp`
-- **dmaAddressMask()** (10 connections) — `src/io/Fdc.cpp`
-- **.dmaFixtureTransfer()** (8 connections) — `src/io/Fdc.hpp`
-- **Refermés** (8 connections) — `docs/HATARI_DIVERGENCES.md`
-- **Fdc::fifoPull()** (7 connections) — `src/io/Fdc.cpp`
-- **.writeDmaAddressByte()** (6 connections) — `src/io/Fdc.hpp`
-- **Le palier P1 de l'audit est soldé : A16-A24, neuf corrections en une passe (2026-08-27)** (6 connections) — `CHANGELOG.md`
-- **3. FDC WD1772, DMA, STX, IPF — `Fdc.cpp`, `StxImage.cpp`, `WrittenTrack.cpp`, `IpfImage.cpp` ↔ `fdc.c`, `floppies/stx.c`, `msa.c`, `dim.c`, `ipf.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **4. ACSI — `Acsi.cpp`, `Fdc.cpp` ↔ `hdc.c`** (6 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.clearHdcIrq()** (4 connections) — `src/io/Fdc.hpp`
-- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
-- **hasStxSignature()** (4 connections) — `src/io/Fdc.cpp`
-- **size_t** (4 connections)
-- **Bus prêté à un DMA, BR/BG (2026-11-11)** (4 connections) — `docs/FX68K_BENCH.md`
-- **.acsiDmaTransfer()** (3 connections) — `src/io/Fdc.hpp`
-- **.noteFifoFlush()** (3 connections) — `src/io/Fdc.hpp`
-- **.updateReadAddress()** (3 connections) — `src/io/Fdc.hpp`
-- **.writeTrackBuffer()** (3 connections) — `src/io/Fdc.hpp`
-- *... and 16 more nodes in this community*
+- **HayesModem.cpp** (37 connections) — `src/net/HayesModem.cpp`
+- **SccModemPort** (14 connections) — `src/net/HayesModem.cpp`
+- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
+- **HayesModem::poll()** (13 connections) — `src/net/HayesModem.cpp`
+- **.onTx()** (12 connections) — `src/net/HayesModem.hpp`
+- **.sendStr()** (12 connections) — `src/net/HayesModem.hpp`
+- **.hangup()** (11 connections) — `src/net/HayesModem.hpp`
+- **.execute()** (9 connections) — `src/net/HayesModem.hpp`
+- **mtrace()** (9 connections) — `src/net/HayesModem.cpp`
+- **.listen()** (8 connections) — `src/net/HayesModem.hpp`
+- **.onDtr()** (8 connections) — `src/net/HayesModem.hpp`
+- **makeSccModemPort()** (8 connections) — `src/net/HayesModem.cpp`
+- **.out()** (7 connections) — `src/net/HayesModem.hpp`
+- **HayesModem::answer()** (7 connections) — `src/net/HayesModem.cpp`
+- **HayesModem::pollRing()** (7 connections) — `src/net/HayesModem.cpp`
+- **string** (7 connections)
+- **dial_** (6 connections) — `src/net/HayesModem.hpp`
+- **.dropIncoming()** (6 connections) — `src/net/HayesModem.hpp`
+- **makeMfpModemPort()** (6 connections) — `src/net/HayesModem.cpp`
+- **.onPortA()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setAllowedDomains()** (5 connections) — `src/net/HayesModem.hpp`
+- **.setDcd()** (5 connections) — `src/net/HayesModem.cpp`
+- **.cancelDial()** (4 connections) — `src/net/HayesModem.hpp`
+- **.baud()** (4 connections) — `src/net/HayesModem.cpp`
+- **.setRi()** (4 connections) — `src/net/HayesModem.cpp`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Community 18](Community_18.md) (28 shared connections)
-- [Community 12](Community_12.md) (19 shared connections)
-- [Community 103](Community_103.md) (13 shared connections)
-- [Community 205](Community_205.md) (7 shared connections)
-- [Community 214](Community_214.md) (6 shared connections)
-- [Community 499](Community_499.md) (6 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
-- [Community 67](Community_67.md) (3 shared connections)
+- [Community 56](Community_56.md) (29 shared connections)
+- [Community 85](Community_85.md) (7 shared connections)
+- [Community 151](Community_151.md) (6 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 466](Community_466.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 42](Community_42.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 551](Community_551.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/FX68K_BENCH.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HATARI_MAPPING.md`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/StxImage.hpp`
+- `src/gui/App.cpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 80 (47%)
-- INFERRED: 92 (53%)
+- EXTRACTED: 122 (69%)
+- INFERRED: 55 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

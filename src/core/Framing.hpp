@@ -44,11 +44,9 @@ class Shifter;
 
 namespace neost {
 
-// [cTop, cTop+cH) = lignes de contenu du buffer ST. cW = largeur (en px du
-// buffer) qui doit RESTER visible : la zone active seule en régime normal (les
-// bordures latérales sont du décor, rognables), le buffer entier dès qu'une
-// bordure est ouverte (l'image déborde alors DANS les bordures). Les frontends
-// s'en servent comme plancher : ils n'amputent jamais l'image elle-même.
+// Rectangle de contenu en pixels du tampon présenté, bord droit et bas exclus.
+struct ContentRegion { int x = 0, y = 0, w = 0, h = 0; };
+
 // Hystérésis du cadrage (cf. Framing.cpp). Un par affichage ; reset() pour repartir
 // à froid (nouveau jeu, nouvelle machine).
 struct FramingLatch {
@@ -59,7 +57,7 @@ struct FramingLatch {
     void reset() { *this = FramingLatch{}; }
 };
 
-void stContentRegion(const Shifter& sh, FramingLatch& latch, int& cTop, int& cH, int& cW);
+ContentRegion stContentRegion(const Shifter& sh, FramingLatch& latch);
 
 // Facteurs d'aspect de l'image présentée : un point du tampon couvre sx × sy points d'un
 // écran de 640 × 400 (moniteur monochrome, VGA). Règle commune du GUI, de la borne, du web,

@@ -1,24 +1,27 @@
 # Community 679
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_state_replay()** (4 connections) — `tools/run_libretro.py`
-- **scripted()** (1 connections) — `tools/run_libretro.py`
-- **Un état repris rejoue à l'identique (exécution anticipée, retour arrière,…** (1 connections) — `tools/run_libretro.py`
+- **Monitor** (6 connections) — `src/core/Videl.hpp`
+- **Mono** (1 connections) — `src/core/Videl.hpp`
+- **Rgb** (1 connections) — `src/core/Videl.hpp`
+- **Tv** (1 connections) — `src/core/Videl.hpp`
+- **Vga** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 162](Community_162.md) (1 shared connections)
+- [Community 170](Community_170.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

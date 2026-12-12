@@ -1,78 +1,78 @@
 # Community 573
 
-> 200 nodes
+> 204 nodes
 
 ## Key Concepts
 
-- **cstdint** (190 connections)
+- **cstdint** (189 connections)
 - **string** (173 connections)
-- **Bus.hpp** (97 connections) — `src/core/Bus.hpp`
-- **StateArchive.hpp** (66 connections) — `src/core/StateArchive.hpp`
-- **functional** (55 connections)
+- **AppLoop.cpp** (109 connections) — `src/gui/AppLoop.cpp`
+- **App.cpp** (71 connections) — `src/gui/App.cpp`
+- **main_headless.cpp** (70 connections) — `src/headless/main_headless.cpp`
+- **AppInit.cpp** (65 connections) — `src/gui/AppInit.cpp`
+- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
 - **MachineType.hpp** (54 connections) — `src/core/MachineType.hpp`
-- **Bus.hpp** (51 connections) — `src/core/Bus.hpp`
-- **Machine.hpp** (48 connections) — `src/core/Machine.hpp`
-- **array** (46 connections)
-- **cstddef** (44 connections)
-- **Cpu68k.hpp** (33 connections) — `src/core/Cpu68k.hpp`
-- **libretro_frontier_logic.cpp** (30 connections) — `tests/libretro_frontier_logic.cpp`
-- **HeatMapWindowState.hpp** (24 connections) — `src/gui/HeatMapWindowState.hpp`
+- **App.hpp** (54 connections) — `src/gui/App.hpp`
+- **array** (45 connections)
+- **cstddef** (43 connections)
+- **App.hpp** (36 connections) — `src/gui/App.hpp`
+- **ConfigWindow.cpp** (35 connections) — `src/gui/ConfigWindow.cpp`
+- **MidiEndpoint.hpp** (28 connections) — `src/audio/MidiEndpoint.hpp`
 - **AppConfig.hpp** (23 connections) — `src/gui/AppConfig.hpp`
-- **YM2149.hpp** (22 connections) — `src/core/YM2149.hpp`
-- **Shifter.hpp** (21 connections) — `src/core/Shifter.hpp`
-- **Acsi.hpp** (20 connections) — `src/io/Acsi.hpp`
-- **Ikbd.hpp** (20 connections) — `src/io/Ikbd.hpp`
-- **Mfp.hpp** (20 connections) — `src/io/Mfp.hpp`
-- **ConfigWindow.hpp** (19 connections) — `src/gui/ConfigWindow.hpp`
+- **StKeys.hpp** (23 connections) — `src/gui/StKeys.hpp`
+- **MidiInHost.hpp** (22 connections) — `src/audio/MidiInHost.hpp`
+- **MidiOutHost.hpp** (19 connections) — `src/audio/MidiOutHost.hpp`
 - **Osk.hpp** (18 connections) — `src/libretro/Osk.hpp`
+- **ConfigWindow.hpp** (17 connections) — `src/gui/ConfigWindow.hpp`
+- **ConfigWindow.hpp** (17 connections) — `src/gui/ConfigWindow.hpp`
 - **InputMap.hpp** (17 connections) — `src/libretro/InputMap.hpp`
+- **GemdosHd.hpp** (17 connections) — `src/io/GemdosHd.hpp`
+- **MidiTimecode.hpp** (17 connections) — `src/audio/MidiTimecode.hpp`
 - **deque** (17 connections)
-- **Cpu68k.hpp** (16 connections) — `src/core/Cpu68k.hpp`
-- **DmaSound.hpp** (16 connections) — `src/core/DmaSound.hpp`
-- *... and 175 more nodes in this community*
+- *... and 179 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (276 shared connections)
-- [Community 86](Community_86.md) (139 shared connections)
-- [Community 76](Community_76.md) (62 shared connections)
-- [Community 662](Community_662.md) (44 shared connections)
-- [Community 20](Community_20.md) (26 shared connections)
-- [Community 96](Community_96.md) (24 shared connections)
-- [Community 214](Community_214.md) (22 shared connections)
-- [Community 14](Community_14.md) (19 shared connections)
-- [Community 352](Community_352.md) (15 shared connections)
-- [Community 79](Community_79.md) (14 shared connections)
-- [Community 558](Community_558.md) (12 shared connections)
-- [Community 625](Community_625.md) (12 shared connections)
+- [Community 86](Community_86.md) (179 shared connections)
+- [Community 475](Community_475.md) (144 shared connections)
+- [Community 91](Community_91.md) (76 shared connections)
+- [Community 54](Community_54.md) (51 shared connections)
+- [Community 189](Community_189.md) (50 shared connections)
+- [Community 662](Community_662.md) (28 shared connections)
+- [Community 62](Community_62.md) (27 shared connections)
+- [Community 214](Community_214.md) (26 shared connections)
+- [Community 76](Community_76.md) (24 shared connections)
+- [Community 1](Community_1.md) (19 shared connections)
+- [Community 117](Community_117.md) (18 shared connections)
+- [Community 93](Community_93.md) (18 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
 - `extern/moira/Moira/MoiraSerialization.h`
+- `src/BuildInfo.hpp`
+- `src/android/AndroidMenu.hpp`
+- `src/android/main_android.cpp`
+- `src/audio/Audio.cpp`
+- `src/audio/Audio.hpp`
 - `src/audio/DriveSound.hpp`
 - `src/audio/DriveSoundMix.hpp`
 - `src/audio/GmSynth.hpp`
+- `src/audio/MidiAlsa.hpp`
+- `src/audio/MidiDeviceProfiles.hpp`
+- `src/audio/MidiEndpoint.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/audio/MidiOutHost.hpp`
+- `src/audio/MidiTimecode.hpp`
 - `src/audio/MidiZones.hpp`
 - `src/audio/Mt32Synth.hpp`
-- `src/core/AudioMix.cpp`
-- `src/core/AudioMix.hpp`
-- `src/core/BitmapView.hpp`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/CartDevice.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/Crossbar.hpp`
-- `src/core/DebugReport.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/EmuFiber.hpp`
-- `src/core/Framing.cpp`
-- `src/core/HeatMap.hpp`
-- `src/core/HeatSession.hpp`
+- `src/audio/SampleRing.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1684 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 1778 (100%)
+- INFERRED: 5 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

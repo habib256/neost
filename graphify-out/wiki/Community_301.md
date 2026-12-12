@@ -1,6 +1,6 @@
 # Community 301
 
-> 22 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.reg()** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.Tt()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.read()** (7 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.command()** (6 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.write()** (5 connections) — `tests/tt_scsi_overlay_logic.cpp`
@@ -16,6 +17,7 @@
 - **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **.in()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **.setWriteOverlay()** (4 connections) — `src/io/Ncr5380.hpp`
 - **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
 - **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
@@ -29,19 +31,26 @@
 
 ## Relationships
 
-- [Community 475](Community_475.md) (7 shared connections)
-- [Community 558](Community_558.md) (4 shared connections)
+- [Community 86](Community_86.md) (7 shared connections)
+- [Community 303](Community_303.md) (3 shared connections)
 - [Community 10](Community_10.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
 
 ## Source Files
 
+- `src/io/Ncr5380.hpp`
 - `tests/tt_scsi_overlay_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 53 (82%)
+- INFERRED: 12 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,28 +1,40 @@
 # Community 587
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (1 connections)
-- **Sector** (1 connections)
+- **.startLine()** (10 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **.vblAtLine()** (5 connections) — `src/core/Videl.hpp`
+- **VIDEL** (5 connections) — `docs/FALCON_BRINGUP.md`
+- **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (5 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.onHbl()** (2 connections) — `src/core/Machine.hpp`
+- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 170](Community_170.md) (5 shared connections)
+- [Community 162](Community_162.md) (4 shared connections)
+- [Community 167](Community_167.md) (4 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 243](Community_243.md) (2 shared connections)
+- [Community 193](Community_193.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 668](Community_668.md) (1 shared connections)
+- [Community 350](Community_350.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
+- `docs/FALCON_BRINGUP.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `src/core/Machine.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (34%)
+- INFERRED: 19 (66%)
 - AMBIGUOUS: 0 (0%)
 
 ---

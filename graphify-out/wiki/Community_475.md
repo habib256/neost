@@ -1,78 +1,78 @@
 # Community 475
 
-> 202 nodes
+> 184 nodes
 
 ## Key Concepts
 
 - **cstdio** (289 connections)
-- **vector** (268 connections)
+- **vector** (267 connections)
 - **Mfp.hpp** (96 connections) — `src/io/Mfp.hpp`
-- **Machine.hpp** (86 connections) — `src/core/Machine.hpp`
-- **filesystem** (86 connections)
 - **Pacing.hpp** (75 connections) — `src/core/Pacing.hpp`
 - **Scheduler.hpp** (67 connections) — `src/core/Scheduler.hpp`
-- **memory** (66 connections)
-- **fstream** (52 connections)
-- **Fdc.hpp** (47 connections) — `src/io/Fdc.hpp`
 - **Scc.hpp** (47 connections) — `src/io/Scc.hpp`
+- **Fdc.hpp** (46 connections) — `src/io/Fdc.hpp`
 - **YM2149.hpp** (39 connections) — `src/core/YM2149.hpp`
-- **Blitter.cpp** (31 connections) — `src/core/Blitter.cpp`
 - **utility** (30 connections)
-- **ipf_image_logic.cpp** (28 connections) — `tests/ipf_image_logic.cpp`
 - **Ikbd.hpp** (28 connections) — `src/io/Ikbd.hpp`
-- **cdrom_logic.cpp** (18 connections) — `tests/cdrom_logic.cpp`
-- **tt_scsi_overlay_logic.cpp** (18 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **stx_sector_dam_logic.cpp** (18 connections) — `tests/stx_sector_dam_logic.cpp`
-- **state_lost_logic.cpp** (18 connections) — `tests/state_lost_logic.cpp`
+- **Acsi.hpp** (20 connections) — `src/io/Acsi.hpp`
 - **MoiraDebugger.h** (17 connections) — `extern/moira/Moira/MoiraDebugger.h`
 - **DmaSound.hpp** (17 connections) — `src/core/DmaSound.hpp`
 - **fdc_timing_logic.cpp** (17 connections) — `tests/fdc_timing_logic.cpp`
-- **falcon_ide_logic.cpp** (17 connections) — `tests/falcon_ide_logic.cpp`
 - **MidiAcia.hpp** (17 connections) — `src/io/MidiAcia.hpp`
-- *... and 177 more nodes in this community*
+- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
+- **initializer_list** (16 connections)
+- **Rtc.hpp** (15 connections) — `src/io/Rtc.hpp`
+- **acsi_write_destination_logic.cpp** (15 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc_force_interrupt_logic.cpp** (14 connections) — `tests/fdc_force_interrupt_logic.cpp`
+- **fdc_acsi_logic.cpp** (14 connections) — `tests/fdc_acsi_logic.cpp`
+- **acsi_transfer_logic.cpp** (14 connections) — `tests/acsi_transfer_logic.cpp`
+- **fdc_track_id_location_logic.cpp** (14 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **fdc_register_logic.cpp** (13 connections) — `tests/fdc_register_logic.cpp`
+- **stx_written_track_logic.cpp** (13 connections) — `tests/stx_written_track_logic.cpp`
+- *... and 159 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (276 shared connections)
-- [Community 20](Community_20.md) (171 shared connections)
-- [Community 86](Community_86.md) (113 shared connections)
-- [Community 662](Community_662.md) (56 shared connections)
-- [Community 76](Community_76.md) (41 shared connections)
-- [Community 85](Community_85.md) (41 shared connections)
-- [Community 96](Community_96.md) (22 shared connections)
-- [Community 71](Community_71.md) (21 shared connections)
-- [Community 9](Community_9.md) (14 shared connections)
-- [Community 252](Community_252.md) (14 shared connections)
-- [Community 352](Community_352.md) (13 shared connections)
-- [Community 78](Community_78.md) (12 shared connections)
+- [Community 573](Community_573.md) (144 shared connections)
+- [Community 86](Community_86.md) (140 shared connections)
+- [Community 214](Community_214.md) (99 shared connections)
+- [Community 91](Community_91.md) (76 shared connections)
+- [Community 20](Community_20.md) (49 shared connections)
+- [Community 189](Community_189.md) (45 shared connections)
+- [Community 85](Community_85.md) (21 shared connections)
+- [Community 662](Community_662.md) (20 shared connections)
+- [Community 103](Community_103.md) (15 shared connections)
+- [Community 76](Community_76.md) (14 shared connections)
+- [Community 194](Community_194.md) (13 shared connections)
+- [Community 187](Community_187.md) (13 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `extern/moira/Moira/MoiraDebugger.h`
-- `src/core/Blitter.cpp`
 - `src/core/Blitter.hpp`
 - `src/core/DmaSound.hpp`
-- `src/core/Machine.hpp`
 - `src/core/Pacing.hpp`
 - `src/core/Scheduler.hpp`
 - `src/core/YM2149.hpp`
+- `src/io/Acsi.hpp`
 - `src/io/Fdc.hpp`
 - `src/io/Ikbd.hpp`
 - `src/io/Mfp.hpp`
 - `src/io/MidiAcia.hpp`
+- `src/io/Rtc.hpp`
 - `src/io/Scc.hpp`
 - `src/io/WrittenTrack.hpp`
+- `src/util/Log.cpp`
 - `tests/acia_odd_byte_logic.cpp`
-- `tests/acsi_transfer_logic.cpp`
-- `tests/acsi_write_destination_logic.cpp`
-- `tests/blitter_reset_instruction_logic.cpp`
-- `tests/blitter_reset_retention_logic.cpp`
+- `tests/acsi_capacity_limit_logic.cpp`
+- `tests/acsi_large_bounds_logic.cpp`
+- `tests/acsi_partitions_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 1912 (99%)
-- INFERRED: 17 (1%)
+- EXTRACTED: 1544 (99%)
+- INFERRED: 16 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
