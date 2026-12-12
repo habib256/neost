@@ -1,47 +1,51 @@
 # Community 283
 
-> 21 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
-- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
-- **testScreenSpot()** (6 connections) — `tests/heatmapview_logic.cpp`
-- **CellSpan** (5 connections) — `src/core/HeatMapView.hpp`
-- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
-- **stScreenGeometry()** (4 connections) — `src/core/HeatMapView.cpp`
-- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
-- **end** (1 connections) — `src/core/HeatMapView.hpp`
-- **first** (1 connections) — `src/core/HeatMapView.hpp`
-- **base** (1 connections) — `src/core/HeatMapView.hpp`
-- **fetchBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **lines** (1 connections) — `src/core/HeatMapView.hpp`
-- **planes** (1 connections) — `src/core/HeatMapView.hpp`
-- **shiftPx** (1 connections) — `src/core/HeatMapView.hpp`
-- **strideBytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **block** (1 connections) — `src/core/HeatMapView.hpp`
-- **line** (1 connections) — `src/core/HeatMapView.hpp`
-- **plane** (1 connections) — `src/core/HeatMapView.hpp`
-- **shown** (1 connections) — `src/core/HeatMapView.hpp`
-- **skipped** (1 connections) — `src/core/HeatMapView.hpp`
-- **x0** (1 connections) — `src/core/HeatMapView.hpp`
+- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Relationships
 
-- [Community 625](Community_625.md) (6 shared connections)
-- [Community 141](Community_141.md) (5 shared connections)
-- [Community 82](Community_82.md) (4 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `tests/stx_raw_track_wrap_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (86%)
-- INFERRED: 5 (14%)
+- EXTRACTED: 37 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

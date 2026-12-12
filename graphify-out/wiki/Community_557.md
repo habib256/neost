@@ -1,34 +1,37 @@
 # Community 557
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **SystemVariable** (8 connections) — `src/core/HeatMapView.hpp`
-- **systemVariables()** (5 connections) — `src/core/HeatMapView.cpp`
-- **testSystemVariables()** (5 connections) — `tests/heatmapview_logic.cpp`
-- **systemVariableAt()** (4 connections) — `src/core/HeatMapView.cpp`
-- **addr** (1 connections) — `src/core/HeatMapView.hpp`
-- **bytes** (1 connections) — `src/core/HeatMapView.hpp`
-- **name** (1 connections) — `src/core/HeatMapView.hpp`
-- **what** (1 connections) — `src/core/HeatMapView.hpp`
+- **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
+- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
+- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
+- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
+- **0.7.2.md** (2 connections) — `docs/release-notes/0.7.2.md`
+- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
+- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
+- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 141](Community_141.md) (3 shared connections)
-- [Community 625](Community_625.md) (2 shared connections)
+- [Community 232](Community_232.md) (4 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.cpp`
-- `src/core/HeatMapView.hpp`
-- `tests/heatmapview_logic.cpp`
+- `docs/archive/RELEASES_PASSEES.md`
+- `docs/release-notes/0.6.3.md`
+- `docs/release-notes/0.6.4.md`
+- `docs/release-notes/0.6.5.md`
+- `docs/release-notes/0.7.0.md`
+- `docs/release-notes/0.7.2.md`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

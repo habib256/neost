@@ -1,51 +1,64 @@
 # Community 187
 
-> 25 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **Rig** (28 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **live** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **psg** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
-- **sched** (1 connections) — `tests/stx_raw_track_wrap_logic.cpp`
+- **Server.cpp** (18 connections) — `src/headless/Server.cpp`
+- **gemdos_process_logic.cpp** (16 connections) — `tests/gemdos_process_logic.cpp`
+- **JoyScript.hpp** (16 connections) — `src/util/JoyScript.hpp`
+- **stblitter_bench.cpp** (12 connections) — `tools/stblitter_bench.cpp`
+- **stcpu_bench.cpp** (11 connections) — `tools/stcpu_bench.cpp`
+- **cerrno** (8 connections)
+- **Server.hpp** (7 connections) — `src/headless/Server.hpp`
+- **parse()** (6 connections) — `src/util/JoyScript.hpp`
+- **parseHexU32()** (5 connections) — `src/util/JoyScript.hpp`
+- **verilated** (4 connections)
+- **testGemdosProcess()** (3 connections) — `tests/gemdos_process_logic.cpp`
+- **halfCycle()** (3 connections) — `tools/stblitter_bench.cpp`
+- **observe()** (3 connections) — `tools/stblitter_bench.cpp`
+- **main()** (3 connections) — `tools/stcpu_bench.cpp`
+- **csignal** (3 connections)
+- **bitFor()** (2 connections) — `src/util/JoyScript.hpp`
+- **hexDigit()** (2 connections) — `src/util/JoyScript.hpp`
+- **isBlank()** (2 connections) — `src/util/JoyScript.hpp`
+- **main()** (2 connections) — `tests/gemdos_process_logic.cpp`
+- **main()** (2 connections) — `tools/stblitter_bench.cpp`
+- **ramWord()** (2 connections) — `tools/stblitter_bench.cpp`
+- **tick()** (2 connections) — `tools/stcpu_bench.cpp`
+- **unsignedArg()** (2 connections) — `tools/stcpu_bench.cpp`
+- **string** (2 connections)
+- **wait** (2 connections)
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 205](Community_205.md) (5 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 573](Community_573.md) (15 shared connections)
+- [Community 475](Community_475.md) (13 shared connections)
+- [Community 102](Community_102.md) (8 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
+- [Community 352](Community_352.md) (3 shared connections)
+- [Community 662](Community_662.md) (3 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 189](Community_189.md) (2 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_raw_track_wrap_logic.cpp`
+- `src/headless/Server.cpp`
+- `src/headless/Server.hpp`
+- `src/util/JoyScript.hpp`
+- `tests/gemdos_process_logic.cpp`
+- `tools/stblitter_bench.cpp`
+- `tools/stcpu_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 100 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

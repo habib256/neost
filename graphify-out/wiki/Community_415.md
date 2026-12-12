@@ -1,38 +1,37 @@
 # Community 415
 
-> 16 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **FatImage** (16 connections) — `tests/selftest_logic.cpp`
-- **.fat()** (4 connections) — `tests/selftest_logic.cpp`
-- **.folder()** (4 connections) — `tests/selftest_logic.cpp`
-- **.entry()** (3 connections) — `tests/selftest_logic.cpp`
-- **.file()** (3 connections) — `tests/selftest_logic.cpp`
-- **.catalog()** (3 connections) — `tests/selftest_logic.cpp`
-- **.pick()** (3 connections) — `tests/selftest_logic.cpp`
-- **vector** (3 connections)
-- **.FatImage()** (2 connections) — `tests/selftest_logic.cpp`
-- **.autoFolder()** (2 connections) — `tests/selftest_logic.cpp`
-- **.bootable()** (1 connections) — `tests/selftest_logic.cpp`
-- **img** (1 connections) — `tests/selftest_logic.cpp`
-- **kData** (1 connections) — `tests/selftest_logic.cpp`
-- **kRoot** (1 connections) — `tests/selftest_logic.cpp`
-- **next** (1 connections) — `tests/selftest_logic.cpp`
-- **slot** (1 connections) — `tests/selftest_logic.cpp`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **condition_variable** (1 connections)
+- **mutex** (1 connections)
+- **size_t** (1 connections)
+- **pthread_t** (1 connections)
+- **cv** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
+- **host** (1 connections) — `src/core/EmuFiber.cpp`
+- **m** (1 connections) — `src/core/EmuFiber.cpp`
+- **map** (1 connections) — `src/core/EmuFiber.cpp`
+- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
+- **quit** (1 connections) — `src/core/EmuFiber.cpp`
+- **thread** (1 connections) — `src/core/EmuFiber.cpp`
+- **ucontext_t** (1 connections)
 
 ## Relationships
 
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 246](Community_246.md) (1 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/selftest_logic.cpp`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

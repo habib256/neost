@@ -1,25 +1,29 @@
 # Community 693
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_video_wake_state()** (4 connections) — `tools/run_libretro.py`
-- **measured()** (1 connections) — `tools/run_libretro.py`
-- **WSDETECT mesure la ligne composée dans le vrai chemin vidéo du cœur libretro.** (1 connections) — `tools/run_libretro.py`
+- **.readButtonsDip()** (4 connections) — `src/io/StePads.hpp`
+- **.sel()** (4 connections) — `src/io/StePads.hpp`
+- **.readDirections()** (3 connections) — `src/io/StePads.hpp`
+- **.fireButtons()** (2 connections) — `src/io/StePads.hpp`
+- **.stickData()** (2 connections) — `src/io/StePads.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 106](Community_106.md) (5 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/StePads.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (82%)
+- INFERRED: 2 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

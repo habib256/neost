@@ -1,31 +1,56 @@
 # Community 37
 
-> 7 nodes
+> 69 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **vector** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **compare()** (8 connections) — `tools/midi_compare.py`
+- **read_log()** (7 connections) — `tools/midi_compare.py`
+- **wr_vlq()** (7 connections) — `tools/midi_compare.py`
+- **main()** (7 connections) — `tools/midi_simplify.py`
+- **.assert_sound_option_rejected()** (6 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_default_tempo_before_first_change()** (6 connections) — `tools/check_compare_titles.py`
+- **smf_track_events()** (6 connections) — `tools/midi_compare.py`
+- **.test_midi_system_status_cancels_running_status()** (5 connections) — `tools/check_compare_titles.py`
+- **.test_simplifier_keeps_trailing_rest()** (5 connections) — `tools/check_compare_titles.py`
+- **main()** (5 connections) — `tools/midi_compare.py`
+- **rd_vlq()** (5 connections) — `tools/midi_compare.py`
+- **smf_tracks()** (5 connections) — `tools/midi_compare.py`
+- **to_smf()** (5 connections) — `tools/midi_compare.py`
+- **clamp_tempo()** (5 connections) — `tools/midi_simplify.py`
+- **short_name()** (5 connections) — `tools/midi_simplify.py`
+- **.run_manifest()** (4 connections) — `tools/check_compare_titles.py`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 41](Community_41.md) (12 shared connections)
+- [Community 142](Community_142.md) (9 shared connections)
+- [Community 3](Community_3.md) (6 shared connections)
+- [Community 81](Community_81.md) (4 shared connections)
+- [Community 61](Community_61.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `tools/check_compare_titles.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 171 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,26 +1,31 @@
 # Community 632
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **HeatMapWindow.hpp** (7 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatMapWindow.hpp** (6 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindowDeleter** (4 connections) — `src/gui/HeatMapWindow.hpp`
+- **App** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **HeatWindow** (2 connections) — `src/gui/HeatMapWindow.hpp`
+- **Machine** (2 connections) — `src/gui/HeatMapWindow.hpp`
 
 ## Relationships
 
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `src/gui/HeatMapWindow.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

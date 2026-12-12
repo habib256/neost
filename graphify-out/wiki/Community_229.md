@@ -20,13 +20,11 @@
 
 ## Relationships
 
+- [Community 723](Community_723.md) (10 shared connections)
 - [Community 17](Community_17.md) (8 shared connections)
-- [Community 487](Community_487.md) (5 shared connections)
-- [Community 723](Community_723.md) (4 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 211](Community_211.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
-- [Community 183](Community_183.md) (1 shared connections)
+- [Community 423](Community_423.md) (1 shared connections)
+- [Community 117](Community_117.md) (1 shared connections)
 - [Community 14](Community_14.md) (1 shared connections)
 
 ## Source Files

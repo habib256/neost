@@ -1,45 +1,32 @@
 # Community 531
 
-> 19 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **hatari_stubs.c** (15 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **prelude.h** (6 connections) — `tools/crossbar_diff/prelude.h`
-- **stdint** (4 connections)
-- **stdio** (4 connections)
-- **stdbool** (3 connections)
-- **dsp56k_disasm()** (2 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **dsp56k_disasm_reg_compare()** (2 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **FILE** (2 connections)
-- **Log_Printf()** (1 connections) — `tools/crossbar_diff/prelude.h`
-- **DebugUI()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **dsp56k_disasm_init()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **dsp56k_disasm_reg_save()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **dsp56k_getInstructionText()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **DSP_SsiTransmit_SC1()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **DSP_SsiTransmit_SC2()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **Log_Printf()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **Log_ResetMsgRepeat()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **Log_Trace()** (1 connections) — `tools/dsp_lockstep/hatari_stubs.c`
-- **stdarg** (1 connections)
+- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
+- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
+- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
+- **len** (1 connections) — `src/core/Cpu68k.cpp`
+- **pc** (1 connections) — `src/core/Cpu68k.cpp`
+- **pending** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
+- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
 
 ## Relationships
 
-- [Community 123](Community_123.md) (2 shared connections)
-- [Community 83](Community_83.md) (2 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 164](Community_164.md) (1 shared connections)
-- [Community 349](Community_349.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
+- [Community 321](Community_321.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/crossbar_diff/prelude.h`
-- `tools/dsp_lockstep/hatari_stubs.c`
+- `src/core/Cpu68k.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

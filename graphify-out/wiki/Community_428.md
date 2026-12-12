@@ -1,46 +1,51 @@
 # Community 428
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
-- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
-- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
-- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **system_error** (5 connections)
-- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
-- **string** (4 connections)
-- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
-- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
-- **function** (1 connections)
-- **string** (1 connections)
-- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
-- **env** (1 connections) — `src/util/ConfigPath.hpp`
-- **exists** (1 connections) — `src/util/ConfigPath.hpp`
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
+- **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
+- **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **cassert** (7 connections)
+- **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
+- **.sectorsCountView()** (4 connections) — `src/io/StxImage.hpp`
+- **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
+- **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
+- **vector** (3 connections)
+- **MoiraCore68000.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68000.cpp`
+- **MoiraCore68010.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68010.cpp`
+- **MoiraCore68020.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68020.cpp`
 
 ## Relationships
 
-- [Community 75](Community_75.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 16](Community_16.md) (4 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
+- [Community 561](Community_561.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ConfigPath.cpp`
-- `src/util/ConfigPath.hpp`
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
+- `src/io/StxImage.hpp`
+- `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 48 (92%)
+- INFERRED: 4 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

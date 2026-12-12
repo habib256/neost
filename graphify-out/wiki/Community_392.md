@@ -1,43 +1,44 @@
 # Community 392
 
-> 12 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **.serialize()** (13 connections) — `src/core/DmaSound.hpp`
-- **Rig** (11 connections) — `tests/dmasound_mono_logic.cpp`
-- **.save()** (5 connections) — `tests/dmasound_mono_logic.cpp`
-- **.load()** (4 connections) — `tests/dmasound_mono_logic.cpp`
-- **vector** (2 connections)
-- **StateArchive** (1 connections)
-- **Bus** (1 connections)
-- **DmaSound** (1 connections)
-- **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **sched** (1 connections) — `tests/dmasound_mono_logic.cpp`
-- **snd** (1 connections) — `tests/dmasound_mono_logic.cpp`
+- **applyPolledKeys()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **array** (7 connections)
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **polledKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
+- **readKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **releaseKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **RETRO_CALLCONV onKeyboard()** (4 connections) — `src/libretro/neost_libretro.cpp`
+- **resyncKeyboard()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **scancodeFor()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **setKeyboardKey()** (3 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_set_controller_port_device()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 292](Community_292.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 332](Community_332.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 354](Community_354.md) (1 shared connections)
+- [Community 609](Community_609.md) (13 shared connections)
+- [Community 239](Community_239.md) (2 shared connections)
+- [Community 273](Community_273.md) (2 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
+- [Community 183](Community_183.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
+- [Community 230](Community_230.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/DmaSound.hpp`
-- `tests/dmasound_mono_logic.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (62%)
-- INFERRED: 11 (38%)
+- EXTRACTED: 38 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

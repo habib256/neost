@@ -1,6 +1,6 @@
 # Community 373
 
-> 41 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **loadProfileInto()** (8 connections) — `src/gui/AppConfig.cpp`
 - **configFloat()** (7 connections) — `src/gui/AppConfig.cpp`
 - **trimConfigLine()** (7 connections) — `src/gui/AppConfig.cpp`
-- **testConfigWriteCreatesDir()** (7 connections) — `tests/selftest_logic.cpp`
 - **parseRtcConfig()** (6 connections) — `src/gui/AppConfig.cpp`
 - **saveProfile()** (6 connections) — `src/gui/AppConfig.cpp`
 - **Profils de réglages nommés (2026-08-10)** (6 connections) — `CHANGELOG.md`
@@ -29,22 +28,23 @@
 - **decodeRecords()** (4 connections) — `src/gui/AppConfig.cpp`
 - **formatChannelMask()** (4 connections) — `src/gui/AppConfig.cpp`
 - **listProfiles()** (4 connections) — `src/gui/AppConfig.cpp`
-- *... and 16 more nodes in this community*
+- **mouseSpeedOf()** (4 connections) — `src/gui/AppConfig.cpp`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (14 shared connections)
+- [Community 214](Community_214.md) (13 shared connections)
+- [Community 54](Community_54.md) (10 shared connections)
 - [Community 21](Community_21.md) (8 shared connections)
-- [Community 54](Community_54.md) (6 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 558](Community_558.md) (4 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 475](Community_475.md) (4 shared connections)
+- [Community 86](Community_86.md) (7 shared connections)
+- [Community 481](Community_481.md) (5 shared connections)
+- [Community 130](Community_130.md) (5 shared connections)
 - [Community 573](Community_573.md) (4 shared connections)
-- [Community 662](Community_662.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
 - [Community 94](Community_94.md) (2 shared connections)
-- [Community 170](Community_170.md) (2 shared connections)
-- [Community 588](Community_588.md) (2 shared connections)
+- [Community 117](Community_117.md) (2 shared connections)
+- [Community 234](Community_234.md) (2 shared connections)
+- [Community 607](Community_607.md) (2 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 128 (68%)
-- INFERRED: 59 (32%)
+- EXTRACTED: 123 (68%)
+- INFERRED: 58 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

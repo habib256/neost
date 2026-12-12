@@ -1,25 +1,28 @@
 # Community 628
 
-> 4 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/blitter_rmw_logic.cpp`
-- **.equal()** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **count** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **failures** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **DacSample** (5 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::pendingDac()** (4 connections) — `src/core/Crossbar.cpp`
+- **vector** (1 connections)
+- **date** (1 connections) — `src/core/Crossbar.hpp`
+- **left** (1 connections) — `src/core/Crossbar.hpp`
+- **right** (1 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 133](Community_133.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

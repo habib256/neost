@@ -1,30 +1,28 @@
 # Community 676
 
-> 3 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **.sendByte()** (6 connections) — `src/net/MidiRing.hpp`
-- **.flush()** (4 connections) — `src/net/MidiRing.hpp`
-- **MidiRing::close()** (3 connections) — `src/net/MidiRing.cpp`
+- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
+- **Next** (1 connections) — `src/libretro/Osk.hpp`
+- **Previous** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
+- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
 
 ## Relationships
 
-- [Community 70](Community_70.md) (3 shared connections)
-- [Community 470](Community_470.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/MidiRing.cpp`
-- `src/net/MidiRing.hpp`
+- `src/libretro/Osk.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (55%)
-- INFERRED: 5 (45%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

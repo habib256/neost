@@ -4,41 +4,48 @@
 
 ## Key Concepts
 
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
+- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
+- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
+- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
+- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
+- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
+- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
+- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
+- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
+- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
+- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
+- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
+- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
+- **tonePeriod()** (2 connections) — `src/core/YM2149.cpp`
+- **array** (2 connections)
+- **vector** (2 connections)
 - **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
 
 ## Relationships
 
-- [Community 205](Community_205.md) (4 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 28](Community_28.md) (23 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 662](Community_662.md) (2 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `tests/ym_c10_noise_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (85%)
-- INFERRED: 5 (15%)
+- EXTRACTED: 58 (83%)
+- INFERRED: 12 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,23 +1,25 @@
 # Community 698
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **retro_set_input_state()** (2 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_input_state_t** (1 connections)
+- **MenuKey** (4 connections) — `src/android/AndroidMenu.hpp`
+- **click** (1 connections) — `src/android/AndroidMenu.hpp`
+- **label** (1 connections) — `src/android/AndroidMenu.hpp`
+- **scancode** (1 connections) — `src/android/AndroidMenu.hpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/neost_libretro.cpp`
+- `src/android/AndroidMenu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

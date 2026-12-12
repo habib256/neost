@@ -1,16 +1,12 @@
 # Community 143
 
-> 76 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Fpu** (56 connections) — `src/io/Fpu.hpp`
 - **Fpu.cpp** (36 connections) — `src/io/Fpu.cpp`
 - **.command()** (17 connections) — `src/io/Fpu.hpp`
-- **Ext** (14 connections) — `src/io/Fpu.hpp`
-- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
 - **.encodeFmt()** (10 connections) — `src/io/Fpu.hpp`
-- **After** (9 connections) — `src/io/Fpu.hpp`
 - **.decodeFmt()** (9 connections) — `src/io/Fpu.hpp`
 - **.setIdle()** (9 connections) — `src/io/Fpu.hpp`
 - **.completeInput()** (8 connections) — `src/io/Fpu.hpp`
@@ -19,45 +15,46 @@
 - **.checkException()** (7 connections) — `src/io/Fpu.hpp`
 - **.read8()** (7 connections) — `src/io/Fpu.hpp`
 - **.sfStatus()** (7 connections) — `src/io/Fpu.hpp`
-- **boot()** (7 connections) — `tests/cpu_glue_logic.cpp`
-- **testCpuGlue()** (7 connections) — `tests/cpu_glue_logic.cpp`
 - **.armOut()** (6 connections) — `src/io/Fpu.hpp`
 - **.reset()** (6 connections) — `src/io/Fpu.hpp`
 - **.startMoveOut()** (6 connections) — `src/io/Fpu.hpp`
 - **.armIn()** (5 connections) — `src/io/Fpu.hpp`
-- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
 - **.restoreHeader()** (5 connections) — `src/io/Fpu.hpp`
-- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
-- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
-- *... and 51 more nodes in this community*
+- **.condition()** (4 connections) — `src/io/Fpu.hpp`
+- **.fmtLen()** (4 connections) — `src/io/Fpu.hpp`
+- **get32()** (4 connections) — `src/io/Fpu.cpp`
+- **put32()** (4 connections) — `src/io/Fpu.cpp`
+- **.rdFpu()** (3 connections) — `src/core/Bus.hpp`
+- **.wrFpu()** (3 connections) — `src/core/Bus.hpp`
+- **get64()** (3 connections) — `src/io/Fpu.cpp`
+- **put64()** (3 connections) — `src/io/Fpu.cpp`
+- **Status** (1 connections)
 
 ## Relationships
 
-- [Community 15](Community_15.md) (5 shared connections)
-- [Community 475](Community_475.md) (5 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 197](Community_197.md) (2 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 662](Community_662.md) (2 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 545](Community_545.md) (1 shared connections)
-- [Community 111](Community_111.md) (1 shared connections)
+- [Community 288](Community_288.md) (19 shared connections)
+- [Community 445](Community_445.md) (18 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 694](Community_694.md) (3 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 596](Community_596.md) (2 shared connections)
+- [Community 481](Community_481.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 197](Community_197.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 189](Community_189.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HATARI_MAPPING.md`
 - `src/core/Bus.hpp`
 - `src/io/Fpu.cpp`
 - `src/io/Fpu.hpp`
-- `tests/cpu_glue_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 144 (71%)
-- INFERRED: 59 (29%)
+- EXTRACTED: 75 (62%)
+- INFERRED: 46 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

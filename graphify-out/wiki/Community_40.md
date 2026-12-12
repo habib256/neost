@@ -1,6 +1,6 @@
 # Community 40
 
-> 55 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **Options** (6 connections) — `src/net/NatBackend.hpp`
 - **nat_backend_test.cpp** (6 connections) — `tests/nat_backend_test.cpp`
 - **.recv()** (4 connections) — `src/net/NatBackend.hpp`
+- **App::neBackend()** (4 connections) — `src/gui/App.cpp`
 - **impl_** (4 connections) — `src/net/NatBackend.hpp`
 - **.send()** (3 connections) — `src/net/NatBackend.hpp`
 - **string** (3 connections)
@@ -28,32 +29,30 @@
 - **.isOpen()** (1 connections) — `src/net/NatBackend.hpp`
 - **.isOpen()** (1 connections) — `src/net/NatBackend.hpp`
 - **.nicReset()** (1 connections) — `src/net/NatBackend.hpp`
-- **.nicReset()** (1 connections) — `src/net/NatBackend.hpp`
-- *... and 30 more nodes in this community*
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 91](Community_91.md) (11 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 437](Community_437.md) (4 shared connections)
+- [Community 354](Community_354.md) (11 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 505](Community_505.md) (4 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 - [Community 662](Community_662.md) (1 shared connections)
-- [Community 96](Community_96.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 
+- `src/gui/App.cpp`
 - `src/net/NatBackend.cpp`
 - `src/net/NatBackend.hpp`
 - `tests/nat_backend_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (91%)
-- INFERRED: 8 (9%)
+- EXTRACTED: 88 (92%)
+- INFERRED: 8 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

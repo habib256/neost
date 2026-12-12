@@ -1,70 +1,78 @@
 # Community 214
 
-> 96 nodes
+> 174 nodes
 
 ## Key Concepts
 
-- **Bus.cpp** (131 connections) — `src/core/Bus.cpp`
-- **testTosImageLoad()** (64 connections) — `tests/selftest_logic.cpp`
-- **machineHas68030()** (46 connections) — `src/core/MachineType.hpp`
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **.normalizeAddress()** (26 connections) — `src/core/Bus.hpp`
-- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
-- **.read8Slow()** (22 connections) — `src/core/Bus.hpp`
-- **testFalcon040Profile()** (21 connections) — `tests/selftest_logic.cpp`
-- **.busFault()** (20 connections) — `src/core/Bus.hpp`
-- **.wide32()** (20 connections) — `src/core/Bus.hpp`
-- **.peek8()** (17 connections) — `src/core/Bus.hpp`
-- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
-- **.read32()** (15 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (14 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (14 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **.loadTos()** (12 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
-- *... and 71 more nodes in this community*
+- **main()** (247 connections) — `tests/selftest_logic.cpp`
+- **.saver()** (129 connections) — `src/core/StateArchive.hpp`
+- **.loader()** (128 connections) — `src/core/StateArchive.hpp`
+- **selftest_logic.cpp** (123 connections) — `tests/selftest_logic.cpp`
+- **checkBool()** (52 connections) — `tests/selftest_logic.cpp`
+- **checkStr()** (26 connections) — `tests/selftest_logic.cpp`
+- **testPortDevices()** (25 connections) — `tests/selftest_logic.cpp`
+- **checkHex()** (22 connections) — `tests/selftest_logic.cpp`
+- **Disquette (FDC WD1772 + DMA)** (22 connections) — `docs/IMPLEMENTED.md`
+- **checkInt()** (21 connections) — `tests/selftest_logic.cpp`
+- **testMidiZones()** (17 connections) — `tests/selftest_logic.cpp`
+- **testMidiInJitter()** (12 connections) — `tests/selftest_logic.cpp`
+- **testGmSynth()** (11 connections) — `tests/selftest_logic.cpp`
+- **testMidiHomonymes()** (11 connections) — `tests/selftest_logic.cpp`
+- **testYmDacContinuity()** (11 connections) — `tests/selftest_logic.cpp`
+- **testYmEventDomain()** (11 connections) — `tests/selftest_logic.cpp`
+- **testCdRom()** (10 connections) — `tests/cdrom_logic.cpp`
+- **testMfpVectorRegister()** (10 connections) — `tests/mfp_vector_register_logic.cpp`
+- **testDebuggerSymbols()** (10 connections) — `tests/selftest_logic.cpp`
+- **.byte()** (9 connections) — `src/audio/MidiMessageParser.hpp`
+- **testYmFixedVolume()** (9 connections) — `tests/selftest_logic.cpp`
+- **testMidiRx()** (8 connections) — `tests/midi_rx_logic.cpp`
+- **.tryPop()** (7 connections) — `src/audio/MidiInHost.hpp`
+- **.setPortBDac()** (7 connections) — `src/core/YM2149.hpp`
+- **testAcsiWriteDestination()** (7 connections) — `tests/acsi_write_destination_logic.cpp`
+- *... and 149 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (91 shared connections)
-- [Community 9](Community_9.md) (39 shared connections)
-- [Community 197](Community_197.md) (25 shared connections)
-- [Community 20](Community_20.md) (24 shared connections)
-- [Community 573](Community_573.md) (22 shared connections)
-- [Community 27](Community_27.md) (16 shared connections)
-- [Community 10](Community_10.md) (13 shared connections)
-- [Community 19](Community_19.md) (12 shared connections)
-- [Community 170](Community_170.md) (12 shared connections)
-- [Community 71](Community_71.md) (8 shared connections)
-- [Community 594](Community_594.md) (8 shared connections)
-- [Community 141](Community_141.md) (7 shared connections)
+- [Community 475](Community_475.md) (99 shared connections)
+- [Community 20](Community_20.md) (90 shared connections)
+- [Community 86](Community_86.md) (36 shared connections)
+- [Community 481](Community_481.md) (35 shared connections)
+- [Community 9](Community_9.md) (29 shared connections)
+- [Community 573](Community_573.md) (26 shared connections)
+- [Community 85](Community_85.md) (20 shared connections)
+- [Community 292](Community_292.md) (18 shared connections)
+- [Community 194](Community_194.md) (16 shared connections)
+- [Community 467](Community_467.md) (16 shared connections)
+- [Community 196](Community_196.md) (13 shared connections)
+- [Community 373](Community_373.md) (13 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HYPOTHESES_ST.md`
 - `docs/IMPLEMENTED.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/MachineType.hpp`
-- `src/gui/DebugWindows.cpp`
-- `tests/mmu_logic.cpp`
-- `tests/selftest_logic.cpp`
+- `src/audio/GmSynth.hpp`
+- `src/audio/MidiInHost.hpp`
+- `src/audio/MidiMessageParser.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/YM2149.hpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/blitter_reset_instruction_logic.cpp`
+- `tests/cdrom_logic.cpp`
+- `tests/crossbar_logic.cpp`
+- `tests/dmasound_microwire_byte_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
+- `tests/dmasound_state_bounds_logic.cpp`
+- `tests/falcon_ide_logic.cpp`
+- `tests/fdc_acsi_logic.cpp`
+- `tests/fdc_media_change_logic.cpp`
+- `tests/gemdos_dta_reuse_logic.cpp`
+- `tests/gemdos_snapshot_logic.cpp`
+- `tests/ikbd_acia_format_logic.cpp`
+- `tests/ikbd_acia_init_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 301 (42%)
-- INFERRED: 422 (58%)
+- EXTRACTED: 754 (68%)
+- INFERRED: 356 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

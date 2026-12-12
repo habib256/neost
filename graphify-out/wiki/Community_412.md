@@ -4,39 +4,36 @@
 
 ## Key Concepts
 
-- **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.precision()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- **.Scope()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **.operator=()** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **restoreFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedFlags** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedLimits** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedMode** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **savedPrecision** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **DOUBLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **EXTENDED** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
-- **SINGLE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
+- **flicker()** (7 connections) — `tools/ppm_flicker.py`
+- **PpmCases** (6 connections) — `tools/check_shell_tools.py`
+- **ppm()** (4 connections) — `tools/check_shell_tools.py`
+- **.frames()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_missing_frames_and_sizes()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_small_change_is_flicker()** (4 connections) — `tools/check_shell_tools.py`
+- **.test_exit_codes()** (3 connections) — `tools/check_shell_tools.py`
+- **changed_pixels()** (3 connections) — `tools/ppm_flicker.py`
+- **read_ppm()** (3 connections) — `tools/ppm_flicker.py`
+- **main()** (2 connections) — `tools/ppm_flicker.py`
+- **.setUp()** (1 connections) — `tools/check_shell_tools.py`
+- **(largeur, hauteur, octets RVB) d'un PPM binaire 8 bits, ou ValueError.** (1 connections) — `tools/ppm_flicker.py`
+- **Compte les pixels qui changent entre captures PPM consécutives (flicker). Usage…** (1 connections) — `tools/ppm_flicker.py`
+- **Nombre de pixels différents, ou None si les deux images n'ont pas la même…** (1 connections) — `tools/ppm_flicker.py`
+- **(paires comparées, [(trame avant, trame après, pixels)]) sur les trames…** (1 connections) — `tools/ppm_flicker.py`
 
 ## Relationships
 
-- [Community 63](Community_63.md) (7 shared connections)
-- [Community 36](Community_36.md) (5 shared connections)
-- [Community 98](Community_98.md) (4 shared connections)
-- [Community 284](Community_284.md) (1 shared connections)
+- [Community 142](Community_142.md) (5 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/FPU/FPU.h`
-- `extern/moira/Moira/FPU/FpuEnv.h`
+- `tools/check_shell_tools.py`
+- `tools/ppm_flicker.py`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (81%)
-- INFERRED: 6 (19%)
+- EXTRACTED: 29 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

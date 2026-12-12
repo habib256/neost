@@ -1,57 +1,61 @@
 # Community 354
 
-> 18 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **mixEmulatedFrame()** (21 connections) — `src/core/AudioMix.cpp`
-- **Cartographie Hatari ↔ NeoST — audit de correspondance** (13 connections) — `docs/HATARI_MAPPING.md`
-- **.applyHpfStereo()** (7 connections) — `src/core/DmaSound.hpp`
-- **Prochains travaux de précision** (6 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **5. PSG / YM2149 (psg.c, sound.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **6. Son DMA STE / Microwire / LMC1992 (dmaSnd.c)** (6 connections) — `docs/HATARI_MAPPING.md`
-- **.onHbl()** (4 connections) — `src/core/Machine.hpp`
-- **.clearEvents()** (4 connections) — `src/core/DmaSound.hpp`
-- **.clearEvents()** (4 connections) — `src/core/YM2149.hpp`
-- **1. Bus & mémoire (ioMem.c, cpu/memory.c, stMemory.c)** (4 connections) — `docs/HATARI_MAPPING.md`
-- **Audit de cartographie Hatari ↔ NeoST — tables du 2026-07-08 (archive)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **P4 — Audio (registre-exactitude et chaîne STE)** (3 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **.onHbl()** (2 connections) — `src/core/DmaSound.hpp`
-- **Page Sound : mixeur par source + choix MT-32 / CM-32L (2026-08-21)** (2 connections) — `CHANGELOG.md`
-- **DmaSound** (1 connections)
-- **YM2149** (1 connections)
-- **✗ Candidats réfutés (mémo anti-faux-positifs)** (1 connections) — `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- **Suites de cet audit** (1 connections) — `docs/HATARI_MAPPING.md`
+- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
+- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
+- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
+- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
+- **.etherApply()** (10 connections) — `src/gui/App.hpp`
+- **.natApply()** (10 connections) — `src/gui/App.hpp`
+- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
+- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
+- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
+- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
+- **.open()** (7 connections) — `src/net/NatBackend.hpp`
+- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
+- **.disableEtherNec()** (6 connections) — `src/core/Machine.hpp`
+- **NatBackend::available()** (6 connections) — `src/net/NatBackend.cpp`
+- **.lastError()** (6 connections) — `src/net/NatBackend.hpp`
+- **NetBackend** (5 connections) — `src/io/Ne2000.hpp`
+- **.setEnabled()** (5 connections) — `src/io/Isp1160.hpp`
+- **.setEnabled()** (3 connections) — `src/io/Ne2000.hpp`
+- **.backend()** (2 connections) — `src/io/Ne2000.hpp`
+- **Options** (1 connections)
 
 ## Relationships
 
-- [Community 193](Community_193.md) (4 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
-- [Community 118](Community_118.md) (4 shared connections)
-- [Community 133](Community_133.md) (4 shared connections)
-- [Community 71](Community_71.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 28](Community_28.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
-- [Community 232](Community_232.md) (2 shared connections)
-- [Community 197](Community_197.md) (2 shared connections)
-- [Community 327](Community_327.md) (2 shared connections)
+- [Community 40](Community_40.md) (11 shared connections)
+- [Community 9](Community_9.md) (8 shared connections)
+- [Community 481](Community_481.md) (7 shared connections)
+- [Community 89](Community_89.md) (6 shared connections)
+- [Community 54](Community_54.md) (6 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 1](Community_1.md) (4 shared connections)
+- [Community 196](Community_196.md) (4 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 45](Community_45.md) (3 shared connections)
+- [Community 151](Community_151.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/AudioMix.cpp`
-- `src/core/DmaSound.hpp`
 - `src/core/Machine.hpp`
-- `src/core/YM2149.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CartridgeKey.hpp`
+- `src/io/Isp1160.hpp`
+- `src/io/Ne2000.hpp`
+- `src/net/NatBackend.cpp`
+- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (49%)
-- INFERRED: 37 (51%)
+- EXTRACTED: 47 (39%)
+- INFERRED: 72 (61%)
 - AMBIGUOUS: 0 (0%)
 
 ---

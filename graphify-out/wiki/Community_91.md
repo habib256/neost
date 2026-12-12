@@ -1,73 +1,78 @@
 # Community 91
 
-> 48 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **.restartLostSession_()** (36 connections) — `src/core/Machine.hpp`
-- **.mouseEvent()** (21 connections) — `src/core/Machine.hpp`
-- **netusbeeSelfTest()** (20 connections) — `src/headless/main_headless.cpp`
-- **App::applyPeripherals()** (18 connections) — `src/gui/App.cpp`
-- **.keyEvent()** (16 connections) — `src/core/Machine.hpp`
-- **.netUsbeeApply()** (15 connections) — `src/gui/App.hpp`
-- **.setDongle()** (15 connections) — `src/core/Machine.hpp`
-- **SessionConfig** (12 connections) — `src/core/Machine.hpp`
-- **.enabled()** (12 connections) — `src/io/Isp1160.hpp`
-- **.setColorMonitor()** (12 connections) — `src/io/Mfp.hpp`
-- **consumeUsbNatRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **natSelfTest()** (12 connections) — `src/headless/main_headless.cpp`
-- **.attached()** (11 connections) — `src/io/CartridgeKey.hpp`
-- **.etherApply()** (10 connections) — `src/gui/App.hpp`
-- **.natApply()** (10 connections) — `src/gui/App.hpp`
-- **enecSelfTest()** (10 connections) — `src/headless/main_headless.cpp`
-- **.enableEtherNec()** (9 connections) — `src/core/Machine.hpp`
-- **App::hardwareOptionsApply()** (8 connections) — `src/gui/App.cpp`
-- **.setFastFdc()** (8 connections) — `src/io/Fdc.hpp`
-- **.enableNetUsbee()** (8 connections) — `src/core/Machine.hpp`
-- **.netUsbeeEnabled()** (8 connections) — `src/core/Machine.hpp`
-- **.setBackend()** (8 connections) — `src/io/Ne2000.hpp`
-- **.open()** (7 connections) — `src/net/NatBackend.hpp`
-- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
-- **.disableNetUsbee()** (7 connections) — `src/core/Machine.hpp`
-- *... and 23 more nodes in this community*
+- **StateArchive.hpp** (65 connections) — `src/core/StateArchive.hpp`
+- **functional** (54 connections)
+- **Machine.hpp** (34 connections) — `src/core/Machine.hpp`
+- **Shifter.hpp** (23 connections) — `src/core/Shifter.hpp`
+- **YM2149.hpp** (22 connections) — `src/core/YM2149.hpp`
+- **Ikbd.hpp** (20 connections) — `src/io/Ikbd.hpp`
+- **Mfp.hpp** (20 connections) — `src/io/Mfp.hpp`
+- **DmaSound.hpp** (16 connections) — `src/core/DmaSound.hpp`
+- **MidiAcia.hpp** (16 connections) — `src/io/MidiAcia.hpp`
+- **AudioMix.hpp** (15 connections) — `src/core/AudioMix.hpp`
+- **Rtc.hpp** (13 connections) — `src/io/Rtc.hpp`
+- **UltraSatan.hpp** (13 connections) — `src/io/UltraSatan.hpp`
+- **Crossbar.hpp** (12 connections) — `src/core/Crossbar.hpp`
+- **HayesModem.hpp** (12 connections) — `src/net/HayesModem.hpp`
+- **Isp1160.hpp** (11 connections) — `src/io/Isp1160.hpp`
+- **Blitter.hpp** (11 connections) — `src/core/Blitter.hpp`
+- **Scc.hpp** (11 connections) — `src/io/Scc.hpp`
+- **AudioMix.hpp** (11 connections) — `src/core/AudioMix.hpp`
+- **Dsp56001.hpp** (11 connections) — `src/io/Dsp56001.hpp`
+- **Dsp56001Core.hpp** (10 connections) — `src/io/Dsp56001Core.hpp`
+- **Crossbar.hpp** (10 connections) — `src/core/Crossbar.hpp`
+- **EscpPrinter.hpp** (10 connections) — `src/io/EscpPrinter.hpp`
+- **DspSsiLink** (9 connections) — `src/io/Dsp56001.hpp`
+- **shifter_state_geometry_logic.cpp** (9 connections) — `tests/shifter_state_geometry_logic.cpp`
+- **Dsp56001.hpp** (9 connections) — `src/io/Dsp56001.hpp`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (29 shared connections)
-- [Community 558](Community_558.md) (16 shared connections)
-- [Community 54](Community_54.md) (13 shared connections)
-- [Community 196](Community_196.md) (12 shared connections)
-- [Community 40](Community_40.md) (11 shared connections)
-- [Community 47](Community_47.md) (8 shared connections)
-- [Community 1](Community_1.md) (7 shared connections)
-- [Community 45](Community_45.md) (7 shared connections)
-- [Community 89](Community_89.md) (7 shared connections)
-- [Community 562](Community_562.md) (6 shared connections)
-- [Community 62](Community_62.md) (6 shared connections)
-- [Community 49](Community_49.md) (6 shared connections)
+- [Community 475](Community_475.md) (76 shared connections)
+- [Community 573](Community_573.md) (76 shared connections)
+- [Community 86](Community_86.md) (38 shared connections)
+- [Community 189](Community_189.md) (14 shared connections)
+- [Community 14](Community_14.md) (11 shared connections)
+- [Community 214](Community_214.md) (8 shared connections)
+- [Community 662](Community_662.md) (7 shared connections)
+- [Community 133](Community_133.md) (6 shared connections)
+- [Community 94](Community_94.md) (6 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 128](Community_128.md) (5 shared connections)
+- [Community 76](Community_76.md) (5 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
+- `src/core/AudioMix.cpp`
+- `src/core/AudioMix.hpp`
+- `src/core/Blitter.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/DmaSound.hpp`
+- `src/core/EmuFiber.hpp`
 - `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/CartridgeKey.hpp`
-- `src/io/Fdc.hpp`
+- `src/core/PsgAdcTap.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/StateArchive.hpp`
+- `src/core/YM2149.cpp`
+- `src/core/YM2149.hpp`
+- `src/io/Dsp56001.hpp`
+- `src/io/Dsp56001Core.hpp`
+- `src/io/Dsp56001Disasm.cpp`
+- `src/io/EscpModels.hpp`
+- `src/io/EscpPrinter.hpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
 - `src/io/Isp1160.hpp`
-- `src/io/Mfp.hpp`
-- `src/io/Ne2000.hpp`
-- `src/io/UsbDevice.hpp`
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (35%)
-- INFERRED: 197 (65%)
+- EXTRACTED: 447 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,41 +1,38 @@
 # Community 381
 
-> 16 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **ppm_flicker.py** (8 connections) — `tools/ppm_flicker.py`
-- **flicker()** (7 connections) — `tools/ppm_flicker.py`
-- **PpmCases** (6 connections) — `tools/check_shell_tools.py`
-- **ppm()** (4 connections) — `tools/check_shell_tools.py`
-- **.frames()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_missing_frames_and_sizes()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_small_change_is_flicker()** (4 connections) — `tools/check_shell_tools.py`
-- **.test_exit_codes()** (3 connections) — `tools/check_shell_tools.py`
-- **changed_pixels()** (3 connections) — `tools/ppm_flicker.py`
-- **read_ppm()** (3 connections) — `tools/ppm_flicker.py`
-- **main()** (2 connections) — `tools/ppm_flicker.py`
-- **.setUp()** (1 connections) — `tools/check_shell_tools.py`
-- **(largeur, hauteur, octets RVB) d'un PPM binaire 8 bits, ou ValueError.** (1 connections) — `tools/ppm_flicker.py`
-- **Compte les pixels qui changent entre captures PPM consécutives (flicker). Usage…** (1 connections) — `tools/ppm_flicker.py`
-- **Nombre de pixels différents, ou None si les deux images n'ont pas la même…** (1 connections) — `tools/ppm_flicker.py`
-- **(paires comparées, [(trame avant, trame après, pixels)]) sur les trames…** (1 connections) — `tools/ppm_flicker.py`
+- **EchoClockRig** (13 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **testSccEchoTxClock()** (9 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.receiveSource()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.available()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **main()** (2 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
+- **Scheduler** (1 connections)
+- **Source** (1 connections)
+- **channel** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **output** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scc** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (3 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 85](Community_85.md) (5 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 214](Community_214.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/check_shell_tools.py`
-- `tools/ppm_flicker.py`
+- `tests/scc_echo_tx_clock_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 23 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

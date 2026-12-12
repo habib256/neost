@@ -1,58 +1,78 @@
 # Community 303
 
-> 22 nodes
+> 84 nodes
 
 ## Key Concepts
 
-- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **changeCd()** (11 connections) — `src/libretro/neost_libretro.cpp`
-- **size_t** (10 connections)
+- **consumeMediaRequests()** (53 connections) — `src/gui/AppLoop.cpp`
+- **App::applyConfig()** (43 connections) — `src/gui/App.cpp`
+- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
+- **machineName()** (17 connections) — `src/core/MachineType.hpp`
+- **Bus::peripheralReset()** (14 connections) — `src/core/Bus.cpp`
+- **string** (14 connections)
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **machineHasDmaScsi()** (13 connections) — `src/core/MachineType.hpp`
+- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
+- **.mount()** (12 connections) — `src/io/TtScsi.hpp`
+- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
+- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
+- **.cdRomId()** (10 connections) — `src/io/Ncr5380.hpp`
+- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
+- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
 - **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
-- **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
-- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **EmbeddedTos** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine::cdAudioPlaying()** (6 connections) — `src/core/Machine.cpp`
-- **bytes** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **key** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **label** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
-- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **.changeScsiCdRom()** (9 connections) — `src/core/Machine.hpp`
+- **romLoadable()** (9 connections) — `src/gui/App.cpp`
+- **string** (9 connections)
+- **Types de machine & mémoire** (9 connections) — `docs/IMPLEMENTED.md`
+- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
+- **.connectScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Community 79](Community_79.md) (14 shared connections)
-- [Community 558](Community_558.md) (10 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 239](Community_239.md) (2 shared connections)
-- [Community 609](Community_609.md) (2 shared connections)
-- [Community 129](Community_129.md) (2 shared connections)
-- [Community 273](Community_273.md) (2 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 53](Community_53.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 10](Community_10.md) (44 shared connections)
+- [Community 54](Community_54.md) (26 shared connections)
+- [Community 481](Community_481.md) (19 shared connections)
+- [Community 42](Community_42.md) (14 shared connections)
+- [Community 64](Community_64.md) (14 shared connections)
+- [Community 573](Community_573.md) (12 shared connections)
+- [Community 548](Community_548.md) (11 shared connections)
+- [Community 117](Community_117.md) (11 shared connections)
+- [Community 14](Community_14.md) (10 shared connections)
+- [Community 94](Community_94.md) (10 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 79](Community_79.md) (8 shared connections)
 
 ## Source Files
 
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
+- `src/android/main_android.cpp`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
 - `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/Shifter.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/PrinterWindow.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/CdRom.hpp`
 - `src/io/FalconIde.hpp`
+- `src/io/Fdc.hpp`
 - `src/io/Ncr5380.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (66%)
-- INFERRED: 24 (34%)
+- EXTRACTED: 187 (41%)
+- INFERRED: 270 (59%)
 - AMBIGUOUS: 0 (0%)
 
 ---

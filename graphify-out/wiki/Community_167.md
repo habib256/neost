@@ -4,58 +4,57 @@
 
 ## Key Concepts
 
-- **MidiInHost.cpp** (34 connections) — `src/audio/MidiInHost.cpp`
-- **.setDevices()** (15 connections) — `src/audio/MidiInHost.hpp`
-- **.pushForTest()** (10 connections) — `src/audio/MidiInHost.hpp`
-- **.feed()** (8 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::sources()** (8 connections) — `src/audio/MidiInHost.cpp`
-- **vector** (7 connections)
-- **.deviceForTest()** (6 connections) — `src/audio/MidiInHost.hpp`
-- **DWORD** (6 connections) — `extern/lzma/7zTypes.h`
-- **InBuffer** (5 connections) — `src/audio/MidiInHost.cpp`
-- **.emitMessage()** (5 connections) — `src/audio/MidiInHost.hpp`
-- **displayName()** (5 connections) — `src/audio/MidiInHost.cpp`
-- **uniqueId()** (5 connections) — `src/audio/MidiInHost.cpp`
-- **.closeDevice()** (4 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::openNames()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **MidiInHost::readerLoop()** (4 connections) — `src/audio/MidiInHost.cpp`
-- **size_t** (4 connections)
-- **Device** (4 connections)
-- **.enqueue()** (3 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::available()** (3 connections) — `src/audio/MidiInHost.cpp`
-- **string** (3 connections)
-- **asoundlib** (3 connections)
-- **MIDIPacketList** (2 connections) — `src/audio/MidiInHost.hpp`
-- **.readerLoop()** (2 connections) — `src/audio/MidiInHost.hpp`
-- **.sortDevices()** (2 connections) — `src/audio/MidiInHost.hpp`
-- **MidiInHost::closeBackend()** (2 connections) — `src/audio/MidiInHost.cpp`
+- **Videl.cpp** (63 connections) — `src/core/Videl.cpp`
+- **LineMode** (14 connections) — `src/core/Videl.hpp`
+- **.renderPixels()** (11 connections) — `src/core/Videl.hpp`
+- **.currentMode()** (10 connections) — `src/core/Videl.hpp`
+- **.read8()** (10 connections) — `src/core/Videl.hpp`
+- **.borderColor()** (9 connections) — `src/core/Videl.hpp`
+- **.lineFetch()** (8 connections) — `src/core/Videl.hpp`
+- **.ramWait16()** (8 connections) — `src/core/Videl.hpp`
+- **Videl::counter()** (8 connections) — `src/core/Videl.cpp`
+- **.bppOf()** (7 connections) — `src/core/Videl.hpp`
+- **.lineAdvance()** (6 connections) — `src/core/Videl.hpp`
+- **.lineDisplayed()** (6 connections) — `src/core/Videl.hpp`
+- **.locate()** (6 connections) — `src/core/Videl.hpp`
+- **beam_** (6 connections) — `src/core/Videl.hpp`
+- **.beamInDe()** (5 connections) — `src/core/Videl.hpp`
+- **.lineAddress()** (5 connections) — `src/core/Videl.hpp`
+- **Videl::logBorder()** (5 connections) — `src/core/Videl.cpp`
+- **.falconArgb()** (4 connections) — `src/core/Videl.hpp`
+- **.logPalette()** (4 connections) — `src/core/Videl.hpp`
+- **.read8Const()** (4 connections) — `src/core/Videl.hpp`
+- **Videl::bpp()** (4 connections) — `src/core/Videl.cpp`
+- **Videl::latchMode()** (4 connections) — `src/core/Videl.cpp`
+- **.counter()** (3 connections) — `src/core/Videl.hpp`
+- **.liveLinesPerFrame()** (3 connections) — `src/core/Videl.hpp`
+- **.writeSt8260()** (3 connections) — `src/core/Videl.hpp`
 - *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 220](Community_220.md) (17 shared connections)
-- [Community 76](Community_76.md) (4 shared connections)
-- [Community 93](Community_93.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Community 139](Community_139.md) (4 shared connections)
-- [Community 52](Community_52.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 126](Community_126.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 96](Community_96.md) (2 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
-- [Community 264](Community_264.md) (1 shared connections)
+- [Community 162](Community_162.md) (30 shared connections)
+- [Community 243](Community_243.md) (19 shared connections)
+- [Community 170](Community_170.md) (17 shared connections)
+- [Community 193](Community_193.md) (6 shared connections)
+- [Community 587](Community_587.md) (4 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 662](Community_662.md) (2 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 360](Community_360.md) (1 shared connections)
 
 ## Source Files
 
-- `extern/lzma/7zTypes.h`
-- `src/audio/MidiInHost.cpp`
-- `src/audio/MidiInHost.hpp`
+- `src/core/Videl.cpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (82%)
-- INFERRED: 20 (18%)
+- EXTRACTED: 118 (74%)
+- INFERRED: 41 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

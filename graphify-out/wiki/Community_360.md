@@ -1,47 +1,47 @@
 # Community 360
 
-> 11 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **7. 📦 Livraison et interface** (5 connections) — `TODO.md`
-- **string** (4 connections)
-- **2026-11-25 — Libretro : le cœur `neost_libretro`** (4 connections) — `CHANGELOG.md`
-- **AndroidMenu::refresh()** (3 connections) — `src/android/AndroidMenu.cpp`
-- **lowerOf()** (3 connections) — `src/io/MediaScan.cpp`
-- **Passe de cohérence doc ↔ code (2026-08-19)** (3 connections) — `CHANGELOG.md`
-- **size_t** (1 connections)
-- **vector** (1 connections)
+- **.presentVidelFrame()** (13 connections) — `src/core/Shifter.hpp`
+- **.serializeVidelFrame()** (12 connections) — `src/core/Shifter.hpp`
+- **Shifter::videlFrameShown()** (10 connections) — `src/core/Shifter.cpp`
+- **pixelUnits()** (9 connections) — `src/core/Shifter.cpp`
+- **.pictureHorizontalSpan()** (6 connections) — `src/core/Videl.hpp`
+- **VidelPixelUnits** (4 connections) — `src/core/Shifter.cpp`
+- **.pictureHeight()** (4 connections) — `src/core/Videl.hpp`
+- **.hasPicture()** (3 connections) — `src/core/Videl.hpp`
+- **.blankVidelFrame()** (2 connections) — `src/core/Shifter.hpp`
+- **.videlFrameShown()** (2 connections) — `src/core/Shifter.hpp`
+- **.framePixelCycles()** (2 connections) — `src/core/Videl.hpp`
+- **StateArchive** (2 connections)
+- **Videl** (1 connections)
+- **x** (1 connections) — `src/core/Shifter.cpp`
+- **y** (1 connections) — `src/core/Shifter.cpp`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (5 shared connections)
-- [Community 130](Community_130.md) (2 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 409](Community_409.md) (1 shared connections)
+- [Community 170](Community_170.md) (8 shared connections)
+- [Community 292](Community_292.md) (6 shared connections)
+- [Community 662](Community_662.md) (5 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
+- [Community 162](Community_162.md) (4 shared connections)
+- [Community 243](Community_243.md) (3 shared connections)
+- [Community 14](Community_14.md) (3 shared connections)
+- [Community 167](Community_167.md) (1 shared connections)
 - [Community 262](Community_262.md) (1 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 152](Community_152.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
-- [Community 215](Community_215.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `src/android/AndroidMenu.cpp`
-- `src/io/MediaScan.cpp`
+- `src/core/Shifter.cpp`
+- `src/core/Shifter.hpp`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (62%)
-- INFERRED: 12 (38%)
+- EXTRACTED: 25 (46%)
+- INFERRED: 29 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

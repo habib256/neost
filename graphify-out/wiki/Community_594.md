@@ -1,69 +1,66 @@
 # Community 594
 
-> 45 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **.reconfigure()** (54 connections) — `src/core/Machine.hpp`
-- **Machine::Machine()** (25 connections) — `src/core/Machine.cpp`
-- **FalconCpu** (16 connections) — `src/core/MachineType.hpp`
-- **machineHasDmaSound()** (14 connections) — `src/core/MachineType.hpp`
-- **CpuCore** (11 connections) — `src/core/Cpu68k.hpp`
-- **.setFalconCpu()** (11 connections) — `src/core/Machine.hpp`
-- **.parseCore()** (9 connections) — `src/core/Cpu68k.hpp`
-- **machineHasScc()** (9 connections) — `src/core/MachineType.hpp`
-- **.applyAudioPath()** (8 connections) — `src/core/Machine.hpp`
-- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
-- **falconCpuIs040()** (7 connections) — `src/core/MachineType.hpp`
-- **.coreName()** (6 connections) — `src/core/Cpu68k.hpp`
-- **.core()** (6 connections) — `src/core/Cpu68k.hpp`
-- **falconCpuName()** (6 connections) — `src/core/MachineType.hpp`
-- **Audit Hatari, 10ᵉ passe : le banc Super Hang-On, la chaîne son STE et sa chasse, en détail (2026-08-06/07)** (6 connections) — `CHANGELOG.md`
-- **.setFalconCpu()** (5 connections) — `src/core/Cpu68k.hpp`
-- **.falcon040()** (5 connections) — `src/core/Bus.hpp`
-- **.setHpfBypass()** (5 connections) — `src/core/YM2149.hpp`
-- **produceAudioFrame()** (5 connections) — `src/android/main_android.cpp`
-- **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
-- **machineHasDsp()** (5 connections) — `src/core/MachineType.hpp`
-- **drawNetworkPage()** (5 connections) — `src/gui/MediaPages.cpp`
-- **.powerOnDsp()** (4 connections) — `src/core/Machine.hpp`
-- **.setFalcon040()** (4 connections) — `src/core/Bus.hpp`
-- **.setFalconCpu()** (4 connections) — `src/core/Bus.hpp`
-- *... and 20 more nodes in this community*
+- **machineHas68030()** (46 connections) — `src/core/MachineType.hpp`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
+- **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **tosFileUnsupportedMachine()** (10 connections) — `src/gui/App.cpp`
+- **machineSummary()** (10 connections) — `src/gui/MachineSummary.hpp`
+- **size_t** (10 connections)
+- **tosUnsupportedMachine()** (9 connections) — `src/core/MachineType.hpp`
+- **readTosInfo()** (8 connections) — `src/core/TosChoice.cpp`
+- **2. Plan mémoire figé** (8 connections) — `docs/HYPOTHESES_ST.md`
+- **tosHeaderIsEmuTos()** (7 connections) — `src/core/MachineType.hpp`
+- **tosHeaderVersion()** (6 connections) — `src/core/MachineType.hpp`
+- **string** (6 connections)
+- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
+- **Bus::buildIoFault()** (5 connections) — `src/core/Bus.cpp`
+- **parseRamBytesOrZero()** (5 connections) — `src/core/MachineType.hpp`
+- **ramDisplayName()** (5 connections) — `src/core/MachineType.hpp`
+- **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
+- **.cpuFastLimitNow()** (4 connections) — `src/core/Bus.hpp`
+- **.mmuConfNow()** (4 connections) — `src/core/Bus.hpp`
+- **mmuFastLimit_** (4 connections) — `src/core/Bus.hpp`
+- **.read16FastRam()** (4 connections) — `src/core/Bus.hpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 10](Community_10.md) (24 shared connections)
-- [Community 27](Community_27.md) (17 shared connections)
-- [Community 19](Community_19.md) (12 shared connections)
-- [Community 573](Community_573.md) (11 shared connections)
-- [Community 14](Community_14.md) (9 shared connections)
-- [Community 558](Community_558.md) (8 shared connections)
-- [Community 214](Community_214.md) (8 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 71](Community_71.md) (7 shared connections)
-- [Community 94](Community_94.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
+- [Community 14](Community_14.md) (32 shared connections)
+- [Community 573](Community_573.md) (13 shared connections)
+- [Community 19](Community_19.md) (11 shared connections)
+- [Community 117](Community_117.md) (10 shared connections)
+- [Community 481](Community_481.md) (9 shared connections)
+- [Community 79](Community_79.md) (7 shared connections)
+- [Community 303](Community_303.md) (5 shared connections)
+- [Community 10](Community_10.md) (5 shared connections)
+- [Community 9](Community_9.md) (5 shared connections)
+- [Community 296](Community_296.md) (4 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 195](Community_195.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/android/main_android.cpp`
+- `docs/HATARI_MAPPING.md`
+- `docs/HYPOTHESES_ST.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Cpu68k.cpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
 - `src/core/MachineType.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/MediaPages.cpp`
+- `src/core/TosChoice.cpp`
+- `src/gui/App.cpp`
+- `src/gui/MachineSummary.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 101 (44%)
-- INFERRED: 131 (56%)
+- EXTRACTED: 74 (38%)
+- INFERRED: 121 (62%)
 - AMBIGUOUS: 0 (0%)
 
 ---

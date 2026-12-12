@@ -1,18 +1,16 @@
 # Community 434
 
-> 28 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **** (28 connections) — `src/io/JoystickInput.hpp`
 - **** (14 connections) — `src/io/StJoyBits.hpp`
-- **10. GEMDOS HD / cartouche / RTC / SCU / joysticks (gemdos.c, cart.c, rtc.c, scu_vme.c, joy.c)** (8 connections) — `docs/HATARI_MAPPING.md`
 - **compose()** (7 connections) — `src/io/JoystickInput.hpp`
 - **debug()** (4 connections) — `src/io/JoystickInput.hpp`
 - **readStick()** (4 connections) — `src/io/JoystickInput.hpp`
 - **resolveAssign()** (4 connections) — `src/io/JoystickInput.hpp`
 - **Dongles joystick au bon port ; tir au clavier sur Alt droit (2026-11-13)** (4 connections) — `CHANGELOG.md`
-- **.serialize()** (3 connections) — `src/io/GemdosHd.hpp`
 - **composeAux()** (3 connections) — `src/io/JoystickInput.hpp`
 - **readStickRaw()** (3 connections) — `src/io/JoystickInput.hpp`
 - **kbdBit()** (2 connections) — `src/io/JoystickInput.hpp`
@@ -29,35 +27,33 @@
 - **FIRE** (1 connections) — `src/io/StJoyBits.hpp`
 - **LEFT** (1 connections) — `src/io/StJoyBits.hpp`
 - **RIGHT** (1 connections) — `src/io/StJoyBits.hpp`
-- *... and 3 more nodes in this community*
+- **UP** (1 connections) — `src/io/StJoyBits.hpp`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (6 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
 - [Community 183](Community_183.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
 - [Community 68](Community_68.md) (1 shared connections)
 - [Community 294](Community_294.md) (1 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 247](Community_247.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 585](Community_585.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `docs/HATARI_MAPPING.md`
-- `src/io/GemdosHd.hpp`
 - `src/io/JoystickInput.hpp`
 - `src/io/StJoyBits.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (86%)
-- INFERRED: 9 (14%)
+- EXTRACTED: 49 (89%)
+- INFERRED: 6 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---
