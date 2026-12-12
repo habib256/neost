@@ -34,6 +34,7 @@
 #include <vector>
 
 #include "core/MachineType.hpp"
+#include "core/Framing.hpp"
 #include "core/Symbols.hpp"       // SymbolTable (débogueur)
 #include "core/Rewind.hpp"        // anneau du retour arrière
 #include "gui/AppConfig.hpp"      // Config (neost.cfg)
@@ -115,6 +116,7 @@ struct App {
     // même cadrage que la borne. OFF = cadre complet fixe (pillarbox, rien ne déborde).
     // Bascule : Ctrl+Alt+F10 en borne, menu Résolution au bureau.
     bool autoZoom = true;
+    neost::FramingLatch framing;
 
     // ─── Sensibilité de la souris ÉMULÉE ─────────────────────────────────────
     // Facteur appliqué au delta de la souris HÔTE avant qu'il n'atteigne l'IKBD.

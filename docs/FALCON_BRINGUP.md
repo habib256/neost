@@ -494,6 +494,19 @@ Compteurs et cadence :
 
 Image :
 
+- L'autozoom centre le rectangle actif à ses coordonnées dans la dernière
+  image présentée. Le cadre englobe les lignes dont le DE déborde du
+  rectangle nominal et laisse de côté les bordures latérales inutilisées.
+  Le rapport horizontal suit le diviseur de pixel. Le rapport
+  vertical tient compte du doublement, de l'entrelacement et de la famille de
+  fréquence ligne. Les deux sont mémorisés avec l'image terminée et restent
+  stables pendant la préparation de la suivante. L'ouverture de bordures des
+  ST conserve son propre suivi. Sans autozoom, l'image entière est visible,
+  y compris en plein écran sur le web.
+- Rejeu avec `NEOST_FRAMING_DIAG=1` : Lockup conserve 320 × 200 sur
+  3 297 trames RGB et 3 226 trames VGA après le démarrage. Sur Beams,
+  une ligne décalée élargit le cadre à 337 pixels sur une trame. Le
+  changement reste visible dans la trace sans rognage de la ligne.
 - 1, 2, 4, 8 plans et 16 bits. Le mode overlay ([B] Toolkit Video.1,
   RRRRRGGGGGXBBBBB) retire le bit X du vert. Palette ST (12 bits) après une écriture de
   `$FF8260`, palette Falcon après `$FF8266` ([D] Hatari, [C] EmuTOS `use_ste_palette`).
@@ -780,8 +793,11 @@ Mega STE et TT ne change pas : les sections du Falcon ne s’écrivent que sur c
   donc dans l’état (1,23 Mo en VGA 640 × 480). Le cœur libretro réserve dans sa borne
   l’image la plus grande que le VIDEL présente (2048 × 1024). En pleine trame, l’image
   affichée (celle de la trame précédente, que le VIDEL redessine) l’accompagne quand elle
-  en diffère, pour qu’une reprise montre ce que montrait la sauvegarde ; le tampon ARGB du
-  Shifter ST, inutile au Falcon, n’y est plus (format v75).
+  en diffère, pour qu’une reprise montre ce que montrait la sauvegarde. Ce
+  tampon présenté porte aussi son aspect et ses limites de cadrage depuis la
+  v93. Les états v91 et v92 utilisent la géométrie enregistrée quand ces
+  données manquent.
+  Le tampon ARGB du Shifter ST, inutile au Falcon, n’y est plus depuis la v75.
 - Au chargement, les lignes GPIP5 (IDE, SCSI) et GPIP7 (SNDINT) sont re-dérivées des
   puces, au dernier niveau qu’elles ont signalé, et posées sans front
   (`Mfp::restoreFalconLines`) : un front déjà vu est dans l’IPR restauré. GPIP3 (DSPINT du

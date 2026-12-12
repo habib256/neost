@@ -558,6 +558,7 @@ int appInit(App& A, int argc, char** argv) {
             std::fprintf(stderr, "[main] quartz: %s (CPU %lld Hz)\n",
                          neost::pacing::quartzInfo(q).label, (long long)neost::pacing::cpuHzInt());
     }
+    A.framing.reset();
     A.machine = std::make_unique<Machine>(parseRamBytes(cfg.mem), Cpu68k::parseCore(cfg.cpu),
                                           machType0);   // RAM + cœur + modèle (cfg, ajusté au TOS)
     Machine& machine = *A.machine;

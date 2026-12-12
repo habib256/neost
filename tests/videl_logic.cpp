@@ -11,6 +11,9 @@
 //  les décalages de pipeline de Hatari, bordures et zone active doivent remplir la
 //  fenêtre de blanking HBE…HBB, ce qui teste la conversion des unités en pixels.
 // =============================================================================
+#include "core/Bus.hpp"
+#include "core/Framing.hpp"
+#include "core/Shifter.hpp"
 #include "core/StateArchive.hpp"
 #include "core/Videl.hpp"
 
@@ -931,6 +934,66 @@ void testSerialize() {
     check("trame : image forgée refusée", lf.ok(), 0);
 }
 
+void testFraming() {
+    Bus bus;
+    bus.machine = MachineType::Falcon;
+    bus.ram.assign(1u << 20, 0);
+    Shifter sh(bus);
+    Videl& v = bus.videl();
+    neost::FramingLatch latch;
+
+    program(v, kPal[1], Videl::Monitor::Rgb);
+    sh.beginFrame();
+    sh.finishFrame();
+    const auto crop = neost::stContentRegion(sh, latch);
+    check("cadrage RGB : bordures asymétriques", sh.activeLeft() != sh.width() - sh.activeLeft() - sh.activeWidth(), 1);
+    check("cadrage RGB : début horizontal du DE", crop.x, sh.activeLeft());
+    check("cadrage RGB : largeur active", crop.w, 320);
+    check("cadrage RGB : début vertical du DE", crop.y, sh.activeTop());
+    check("cadrage RGB : hauteur active", crop.h, sh.activeHeight());
+    sh.beginFrame();
+    w16(v, 0x88, uint16_t(kPal[1].hdb - 8));
+    v.startLine(v.frameTiming().dispStartLine);
+    sh.renderLine(0);
+    sh.finishFrame();
+    const auto shifted = neost::stContentRegion(sh, latch);
+    check("cadrage RGB : inclut la ligne décalée à gauche", shifted.x < crop.x, 1);
+    check("cadrage RGB : conserve la limite droite de l'image", shifted.x + shifted.w, crop.x + crop.w);
+    check("cadrage RGB : origine de la souris inchangée", sh.activeLeft(), crop.x);
+
+    Entry doubled = kVga[4];
+    doubled.mode |= VERTICAL;
+    program(v, doubled, Videl::Monitor::Vga);
+    sh.beginFrame();
+    sh.finishFrame();
+    check("cadrage VGA : lignes doublées", sh.videlRowUnits(), 2);
+    check("cadrage VGA : diviseur horizontal", sh.videlColumnUnits(), 2);
+    program(v, kVga[4], Videl::Monitor::Vga);
+    sh.beginFrame();
+    check("cadrage VGA : hauteur précédente pendant la transition", sh.videlRowUnits(), 2);
+
+    std::vector<uint8_t> blob;
+    { auto ar = StateArchive::saver(blob); sh.serializeVidelFrame(ar, true); }
+    Shifter restored(bus);
+    auto ar = StateArchive::loader(blob.data(), blob.size());
+    restored.serializeVidelFrame(ar, true);
+    check("cadrage VGA : état de transition chargé", ar.ok() && ar.consumed(), 1);
+    check("cadrage VGA : aspect préservé dans l'état", restored.videlRowUnits(), 2);
+    sh.finishFrame();
+    check("cadrage VGA : hauteur mise à jour à la fin de la trame", sh.videlRowUnits(), 1);
+
+    program(v, kVga[5], Videl::Monitor::Vga);
+    w16(v, 0x10, 20);  // 320 pixels dans une trame cadencée à une horloge par pixel
+    w16(v, 0x84, 0x16);
+    w16(v, 0x86, 0x50);
+    sh.beginFrame();
+    sh.finishFrame();
+    int sx = 0, sy = 0;
+    neost::displayScale(sh, sx, sy);
+    check("cadrage VGA : largeur du tampon étroit", sh.width(), 320);
+    check("cadrage VGA : pixel étroit malgré le petit tampon", sx, 1);
+}
+
 }  // namespace
 
 int testVidel() {
@@ -944,5 +1007,6 @@ int testVidel() {
     testVerticalLive();
     testBorders();
     testSerialize();
+    testFraming();
     return g_failures;
 }

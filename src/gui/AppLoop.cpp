@@ -111,8 +111,7 @@ using namespace neost::appconfig;
 struct Frame {
     // Framebuffer hôte, et région de contenu / cadrage du zoom adaptatif.
     int fbw = 0, fbh = 0;
-    int cTop = 0, cH = 0, cW = 0;
-    int kTop = 0, kH = 0, kW = 0;
+    neost::ContentRegion screenRegion;
     // Requêtes appliquées en fin de tour, hors rendu ImGui.
     bool reqReset = false, reqHardReset = false, reqRebuild = false;
     // Hard reset demandé par l'UTILISATEUR (menu, barre, borne) — et non conséquence
@@ -670,12 +669,6 @@ static void beginDraw(App& A, Frame& F) {
     GlScreen& screen = *A.screen;
     int& fbw = F.fbw;
     int& fbh = F.fbh;
-    int& cTop = F.cTop;
-    int& cH = F.cH;
-    int& cW = F.cW;
-    int& kTop = F.kTop;
-    int& kH = F.kH;
-    int& kW = F.kW;
     screen.update(machine.shifter.pixels(), machine.shifter.width(), machine.shifter.height());
     neost::displayScale(machine.shifter, screen.sx, screen.sy);
 
@@ -685,14 +678,9 @@ static void beginDraw(App& A, Frame& F) {
     else         glClearColor(0.10f, 0.10f, 0.12f, 1.f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    // Région de contenu du zoom adaptatif — commune au kiosk et au bureau.
-    // Appelée à CHAQUE trame même zoom coupé : ses latches d'hystérésis sont des
-    // statiques de fonction, et les sauter les GÈLERAIT à leur dernière valeur —
-    // à la réactivation, un latch resté armé sur une démo overscan afficherait le
-    // buffer entier pendant ~30 trames avant de retomber d'un coup.
-    stContentRegion(machine, cTop, cH, cW);
-    kTop = 0; kH = machine.shifter.height(); kW = machine.shifter.width();
-    if (A.autoZoom) { kTop = cTop; kH = cH; kW = cW; }
+    // Suivre l'hystérésis de l'overscan même quand le zoom est coupé.
+    const auto content = neost::stContentRegion(machine.shifter, A.framing);
+    F.screenRegion = A.autoZoom ? content : neost::ContentRegion{0, 0, screen.w, screen.h};
 }
 
 // Dessin : dossiers et profils dans le `static ConfigUi` (un seul pour la vie
@@ -1935,9 +1923,6 @@ static void drawSideWindows(App& A, Frame& F) {
 static void drawDesktopChrome(App& A, Frame& F) {
     Machine& machine = *A.machine;
     GlScreen& screen = *A.screen;
-    int& kTop = F.kTop;
-    int& kH = F.kH;
-    int& kW = F.kW;
     ConfigUi& cfgUi = *F.cfgUi;
     const float& menuH = F.menuH;
     const float& toolH = F.toolH;
@@ -1952,7 +1937,7 @@ static void drawDesktopChrome(App& A, Frame& F) {
     renderDockSpace(A, A.dockOn);
 
     // --- Fenêtre écran (base) + fenêtres masquables ----------------------
-    drawStScreen(A, screen, A.mouseCaptured, menuH + toolH, kTop, kH, kW);
+    drawStScreen(A, screen, A.mouseCaptured, menuH + toolH, F.screenRegion);
 
     syncConfigUi(A, F);
 
@@ -2512,11 +2497,8 @@ static void renderImGui(App& A, Frame& F) {
     GlScreen& screen = *A.screen;
     int& fbw = F.fbw;
     int& fbh = F.fbh;
-    int& kTop = F.kTop;
-    int& kH = F.kH;
-    int& kW = F.kW;
     ImGui::Render();
-    if (A.kiosk || A.fullscreen) drawStKiosk(A, screen, fbw, fbh, kTop, kH, kW);
+    if (A.kiosk || A.fullscreen) drawStKiosk(A, screen, fbw, fbh, F.screenRegion);
     ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
 }
 

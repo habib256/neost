@@ -1675,6 +1675,22 @@ async function main() {
       await cdp.ev('document.exitFullscreen()');
       check(await waitFor(() => cdp.ev('!document.pointerLockElement'), true), 'full screen: leaving releases the mouse');
       check(await waitFor(size, '640x480'), 'full screen: windowed canvas keeps the current resolution');
+
+      await loadPage(cdp, base, '?demo=lockup', {});
+      const width = () => cdp.ev('Module.canvas.width');
+      if (!await waitFor(width, 640, 4)) throw new Error('Lockup RGB crop did not become 640 pixels wide');
+      await cdp.ev("document.getElementById('btnZoom').click()");
+      check(await waitFor(width, 840, 4), 'Falcon RGB: disabling the crop restores the 420-pixel buffer');
+      await cdp.send('Page.bringToFront');
+      await cdp.send('Runtime.evaluate', {
+        expression: "document.getElementById('btnFullscreen').click()", userGesture: true,
+      });
+      check(await waitFor(() => cdp.ev('!!document.fullscreenElement'), true),
+            'Falcon RGB: enters fullscreen with auto zoom off');
+      check(await waitFor(width, 840, 4), 'Falcon RGB: fullscreen respects auto zoom off');
+      await cdp.ev("document.getElementById('btnZoom').click()");
+      check(await waitFor(width, 640, 4), 'Falcon RGB: fullscreen crops exactly the 320 active pixels');
+      await cdp.ev('document.exitFullscreen()');
     }
     if (want('fiber0')) {
       const jspi = await loadPage(cdp, base, '?machine=ste&fiber=0', {});

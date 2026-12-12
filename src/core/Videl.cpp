@@ -686,6 +686,26 @@ void Videl::lineSpan(const LineTiming& lt, int& x0, int& x1) const {
     x1 = int(std::clamp<int64_t>(b, x0, L.width));
 }
 
+void Videl::pictureHorizontalSpan(int& left, int& right) const {
+    const Layout& l = frame_.layout;
+    left = l.left;
+    right = l.left + l.xsize;
+    const Timing& t = frame_.timing;
+    if (!l.valid || !t.valid || t.lineEndCycle <= t.lineStartCycle) return;
+    const int first = t.dispStartLine;
+    const int end = std::min(int(lines_.size()), first + (l.interlace ? (l.ysize + 1 - field_) / 2 : l.ysize));
+    for (int line = std::max(0, first); line < end; ++line) {
+        const auto& timing = lines_[size_t(line)];
+        if ((timing.flags & (kLineDisplay | kLineBlank)) != kLineDisplay || lineIsFrame(timing)) continue;
+        int x0, x1;
+        lineSpan(timing, x0, x1);
+        if (x1 > x0) {
+            left = std::min(left, x0);
+            right = std::max(right, x1);
+        }
+    }
+}
+
 // -----------------------------------------------------------------------------
 //  Trame et rendu
 // -----------------------------------------------------------------------------

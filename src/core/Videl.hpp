@@ -145,6 +145,7 @@ public:
     void beginFrame(int64_t busHz);
     const Timing& frameTiming() const { return frame_.timing; }
     const Layout& frameLayout() const { return frame_.layout; }
+    int framePixelCycles() const { return frame_.refCpp; }
     int field() const { return field_; }
     // Rend la ligne affichée `y` (0 … displayLines − 1), à la fin de son DE : mode latché
     // au début du DE, palette rejouée au pixel (écritures datées pendant le DE).
@@ -158,6 +159,8 @@ public:
     const std::vector<uint32_t>& picture() const { return picture_; }
     int pictureWidth() const { return picW_; }
     int pictureHeight() const { return picH_; }
+    // Étendue horizontale du DE, bord droit exclu, sur les lignes de l'image.
+    void pictureHorizontalSpan(int& left, int& right) const;
     int activeLeft() const { return frame_.layout.left; }
     int activeTop() const { return frame_.layout.top; }
 

@@ -1496,9 +1496,9 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 92; // second mot en cache du flux ST-RAM → DSP
+static constexpr uint16_t kStateVersion = 93; // aspect de la dernière image VIDEL
 static bool supportedStateVersion(uint16_t version) {
-    return version == 91 || version == kStateVersion;
+    return version >= 91 && version <= kStateVersion;
 }
 // Deux bits libres dans les flags de configuration. L'ancien état par défaut
 // (WS3 = 0) garde le même format et la même empreinte.
@@ -1855,7 +1855,7 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         }
         mapAt("falcon-bus", ar.saveSize());
         bus.serializeFalcon(ar);
-        shifter.serializeVidelFrame(ar);
+        shifter.serializeVidelFrame(ar, version >= 93);
         mapAt("crossbar", ar.saveSize());
         xbar.serialize(ar);
         // Horloge du Crossbar : comme celle du DSP, un now_ forgé loin derrière (avec ses

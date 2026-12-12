@@ -169,6 +169,8 @@ void Shifter::reset() {
     ttFrame_ = false;
     videlFrame_ = videlCadence_ = false;
     nativeActiveX_ = nativeActiveY_ = nativeActiveW_ = nativeActiveH_ = 0;
+    nativeVidelColumnUnits_ = nativeVidelRowUnits_ = 0;
+    nativeVidelLeft_ = nativeVidelRight_ = 0;
     ttResolution_ = 0;
     ttFrameBase_ = ttHeldColor_ = 0;
     ttDrawLine_ = -1;
@@ -790,13 +792,39 @@ void Shifter::serializeTtVideo(StateArchive& ar) {
                  "TT scanout lies outside ST-RAM");
 }
 
-// État du Falcon (lot K). Appelé par Machine après Bus::serializeFalcon : le VIDEL est déjà
-// rechargé. La géométrie se sérialise telle quelle et non re-dérivée des registres : ceux-ci
-// ont pu changer depuis le début de la trame. L'image affichée (nativeFrame_) : à une
-// frontière de trame, c'est l'image du VIDEL, qu'elle recopie à la reprise ; en pleine
-// trame (débogueur), c'est celle de la trame précédente, que le VIDEL redessine déjà : elle
-// voyage alors dans l'état (format v75), sans quoi la reprise montrerait l'image en cours
-// jusqu'à la fin de la trame.
+// Hauteur à l'écran d'une ligne de l'image du VIDEL (cf. Shifter.hpp). Trois facteurs :
+//  · lignes doublées (VMD bit 0) : chaque ligne de données est balayée deux fois ;
+//  · moniteur 15 kHz (RGB, TV) : une ligne y couvre la hauteur de deux lignes d'un VGA à
+//    31 kHz, comme les 200 lignes de la basse résolution ST couvrent l'écran ;
+//  · entrelacé (VMD bit 1) : l'image présentée porte les deux trames, chacune de ses lignes
+//    ne couvre qu'une demi-ligne de balayage.
+// [B] Spécification Falcon 1992 § 4.4.2 (registres verticaux en demi-lignes) ; [D] Hatari
+//     VIDEL_getScreenHeight @ a03cd7c3 et [C] EmuTOS get_videl_height : hauteur divisée par
+//     2 hors entrelacé puis par 2 en lignes doublées — les mêmes sources que Videl::layout.
+//     Le facteur 15 kHz reprend la règle des 200 lignes du ST (cf. displayScale). [F] Le
+//     seuil de 22 kHz entre moniteurs 15 et 31 kHz est choisi ici, entre les deux familles.
+// Sonolumineszenz (Avena) : 384 × 100 doublé sur RGB, soit 200 lignes de balayage ;
+// l'image sortait aplatie de moitié (bandeau) tant que l'affichage ignorait le doublement.
+namespace {
+struct VidelPixelUnits { uint8_t x, y; };
+
+VidelPixelUnits pixelUnits(const Videl& v) {
+    const Videl::Layout& L = v.frameLayout();
+    const Videl::Timing& t = v.frameTiming();
+    if (!L.valid || !t.valid || t.lineHz <= 0) return {0, 0};
+    const bool rgbRate = t.lineHz < 22000.0;
+    int y = std::max(1, L.dbl) * (rgbRate ? 2 : 1);
+    if (L.interlace) y = std::max(1, y / 2);
+    // Largeur : le diviseur du pixel est verrouillé par le VIDEL (VMD $FF82C2).
+    // Les modes TOS 640 colonnes utilisent deux horloges en RGB, une en VGA.
+    // À 15 kHz, le diviseur 1 donne donc un demi-point, représenté en doublant y.
+    const int cpp = v.framePixelCycles();
+    if (rgbRate && cpp == 1) y *= 2;
+    const int x = rgbRate ? std::max(1, cpp / 2) : cpp;
+    return {uint8_t(x), uint8_t(y)};
+}
+}  // namespace
+
 bool Shifter::videlFrameShown() {
     Videl& v = bus_.videl();
     if (!videlFrame_) return nativeFrame_.empty() && nativeWidth_ == 0 && nativeHeight_ == 0;
@@ -808,12 +836,20 @@ bool Shifter::videlFrameShown() {
                            [](uint32_t c) { return c == 0xFF000000u; });
     }
     const Videl::Layout& L = v.frameLayout();
-    return nativeWidth_ == v.pictureWidth() && nativeHeight_ == v.pictureHeight()
+    const auto units = pixelUnits(v);
+    int left = L.left, right = L.left + L.xsize;
+    if (videlCadence_) v.pictureHorizontalSpan(left, right);
+    return nativeVidelColumnUnits_ == units.x && nativeVidelRowUnits_ == units.y
+        && nativeVidelLeft_ == left && nativeVidelRight_ == right
+        && nativeWidth_ == v.pictureWidth() && nativeHeight_ == v.pictureHeight()
         && nativeActiveX_ == L.left && nativeActiveY_ == L.top && nativeActiveW_ == L.xsize
         && nativeActiveH_ == L.ysize && nativeFrame_ == v.picture();
 }
 
-void Shifter::serializeVidelFrame(StateArchive& ar) {
+// Machine recharge d'abord le VIDEL. Si son image diffère de la dernière
+// trame affichée (débogueur en pleine trame), l'état contient aussi la géométrie,
+// le tampon présenté et, depuis la v93, son aspect.
+void Shifter::serializeVidelFrame(StateArchive& ar, bool hasPixelUnits) {
     if (bus_.machine != MachineType::Falcon) return;
     ar(videlFrame_); ar(videlCadence_); ar(videlHz_);
     Geometry& g = ttGeometry_;
@@ -824,6 +860,26 @@ void Shifter::serializeVidelFrame(StateArchive& ar) {
     if (own) {
         ar(nativeWidth_); ar(nativeHeight_);
         ar(nativeActiveX_); ar(nativeActiveY_); ar(nativeActiveW_); ar(nativeActiveH_);
+        if (hasPixelUnits) {
+            ar(nativeVidelColumnUnits_);
+            ar(nativeVidelRowUnits_);
+            ar(nativeVidelLeft_); ar(nativeVidelRight_);
+            const auto x = nativeVidelColumnUnits_, y = nativeVidelRowUnits_;
+            ar.check((x == 0 && y == 0) ||
+                     ((x == 1 || x == 2 || x == 4) && (y == 1 || y == 2 || y == 4 || y == 8)),
+                     "VIDEL pixel units out of range");
+            ar.check(nativeVidelLeft_ >= 0 && nativeVidelLeft_ <= nativeActiveX_ &&
+                     int64_t(nativeActiveX_) + nativeActiveW_ <= nativeVidelRight_ &&
+                     nativeVidelRight_ <= nativeWidth_, "VIDEL content bounds out of range");
+        } else if (ar.loading()) {
+            // Anciens états : le mode du VIDEL courant est la seule référence disponible.
+            const auto units = videlFrame_ ? pixelUnits(bus_.videl()) : VidelPixelUnits{0, 0};
+            nativeVidelColumnUnits_ = units.x;
+            nativeVidelRowUnits_ = units.y;
+            nativeVidelLeft_ = nativeActiveX_;
+            nativeVidelRight_ = int(std::clamp<int64_t>(int64_t(nativeActiveX_) + nativeActiveW_,
+                                                       0, kFalconMaxWidth));
+        }
         ar.podVec(nativeFrame_);
     }
     if (!ar.loading()) return;
@@ -850,45 +906,14 @@ void Shifter::serializeVidelFrame(StateArchive& ar) {
     if (!ar.ok()) return;
     ttFrame_ = false;
     if (own) return;
-    Videl& v = bus_.videl();
-    const Videl::Layout& L = v.frameLayout();
     if (!videlFrame_) {
         nativeFrame_.clear();
         nativeWidth_ = nativeHeight_ = 0;
+        nativeVidelColumnUnits_ = nativeVidelRowUnits_ = 0;
+        nativeVidelLeft_ = nativeVidelRight_ = 0;
         return;
     }
-    if (!v.hasPicture()) { blankVidelFrame(); return; }
-    nativeFrame_ = v.picture();
-    nativeWidth_ = v.pictureWidth();
-    nativeHeight_ = v.pictureHeight();
-    nativeActiveX_ = L.left;
-    nativeActiveY_ = L.top;
-    nativeActiveW_ = L.xsize;
-    nativeActiveH_ = L.ysize;
-}
-
-// Hauteur à l'écran d'une ligne de l'image du VIDEL (cf. Shifter.hpp). Trois facteurs :
-//  · lignes doublées (VMD bit 0) : chaque ligne de données est balayée deux fois ;
-//  · moniteur 15 kHz (RGB, TV) : une ligne y couvre la hauteur de deux lignes d'un VGA à
-//    31 kHz, comme les 200 lignes de la basse résolution ST couvrent l'écran ;
-//  · entrelacé (VMD bit 1) : l'image présentée porte les deux trames, chacune de ses lignes
-//    ne couvre qu'une demi-ligne de balayage.
-// [B] Spécification Falcon 1992 § 4.4.2 (registres verticaux en demi-lignes) ; [D] Hatari
-//     VIDEL_getScreenHeight @ a03cd7c3 et [C] EmuTOS get_videl_height : hauteur divisée par
-//     2 hors entrelacé puis par 2 en lignes doublées — les mêmes sources que Videl::layout.
-//     Le facteur 15 kHz reprend la règle des 200 lignes du ST (cf. displayScale). [F] Le
-//     seuil de 22 kHz entre moniteurs 15 et 31 kHz est choisi ici, entre les deux familles.
-// Sonolumineszenz (Avena) : 384 × 100 doublé sur RGB, soit 200 lignes de balayage ;
-// l'image sortait aplatie de moitié (bandeau) tant que l'affichage ignorait le doublement.
-int Shifter::videlRowUnits() const {
-    if (!videlFrame_ || !hasNativeFrame()) return 0;
-    const Videl& v = bus_.videl();
-    const Videl::Layout& L = v.frameLayout();
-    const Videl::Timing& t = v.frameTiming();
-    if (!L.valid || !t.valid || t.lineHz <= 0) return 0;
-    int units = std::max(1, L.dbl) * (t.lineHz < 22000.0 ? 2 : 1);
-    if (L.interlace) units = std::max(1, units / 2);
-    return units;
+    presentVidelFrame(false);
 }
 
 // --- Falcon : trame du VIDEL (lot A) -----------------------------------------------
@@ -934,14 +959,31 @@ void Shifter::blankVidelFrame() {
     nativeActiveX_ = nativeActiveY_ = 0;
     nativeActiveW_ = w;
     nativeActiveH_ = h;
+    nativeVidelColumnUnits_ = nativeVidelRowUnits_ = 0;
+    nativeVidelLeft_ = 0;
+    nativeVidelRight_ = w;
 }
 
 void Shifter::finishVidelFrame() {
     Videl& v = bus_.videl();
-    const Videl::Layout& L = v.frameLayout();
     if (!videlCadence_) v.renderAll(bus_.ram.data(), bus_.ram.size());
     v.finishFrame();
+    presentVidelFrame(true);
+}
+
+void Shifter::presentVidelFrame(bool retainField) {
+    const Videl& v = bus_.videl();
     if (!v.hasPicture()) { blankVidelFrame(); return; }
+    const Videl::Layout& L = v.frameLayout();
+    int left = L.left, right = L.left + L.xsize;
+    if (videlCadence_) v.pictureHorizontalSpan(left, right);
+    // L'autre champ reste dans le tampon quand le mode entrelacé se poursuit.
+    if (retainField && videlCadence_ && L.interlace && nativeWidth_ == L.width && nativeHeight_ == L.height &&
+        nativeActiveX_ == L.left && nativeActiveY_ == L.top && nativeActiveW_ == L.xsize &&
+        nativeActiveH_ == L.ysize) {
+        left = std::min(left, nativeVidelLeft_);
+        right = std::max(right, nativeVidelRight_);
+    }
     nativeFrame_ = v.picture();
     nativeWidth_ = v.pictureWidth();
     nativeHeight_ = v.pictureHeight();
@@ -949,6 +991,11 @@ void Shifter::finishVidelFrame() {
     nativeActiveY_ = L.top;
     nativeActiveW_ = L.xsize;
     nativeActiveH_ = L.ysize;
+    const auto units = pixelUnits(v);
+    nativeVidelColumnUnits_ = units.x;
+    nativeVidelRowUnits_ = units.y;
+    nativeVidelLeft_ = left;
+    nativeVidelRight_ = right;
 }
 
 static int diagnosticCapturePan() {

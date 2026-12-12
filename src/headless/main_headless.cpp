@@ -4618,16 +4618,19 @@ int main(int argc, char** argv) {
         { static const bool dz = std::getenv("NEOST_FRAMING_DIAG") != nullptr;
           static neost::FramingLatch framing;
           if (dz) {
-            int ct = 0, ch = 0, cw = 0;
-            neost::stContentRegion(machine.shifter, framing, ct, ch, cw);
+            const auto view = neost::stContentRegion(machine.shifter, framing);
+            int sx = 0, sy = 0;
+            neost::displayScale(machine.shifter, sx, sy);
             std::fprintf(stderr,
                 "[frm] f=%d act=%d+%d live=%d+%d open=%d(side=%d/%d) buf=%dx%d"
-                " -> top=%d h=%d w=%d\n",
+                " -> top=%d h=%d w=%d x=%d scale=%dx%d activeX=%d activeW=%d\n",
                 frame, machine.shifter.activeTop(), machine.shifter.activeHeight(),
                 machine.shifter.snapLiveTop(), machine.shifter.snapLiveHeight(),
                 machine.shifter.snapBordersOpen() ? 1 : 0,
                 machine.shifter.snapSideTrickLines(), machine.shifter.snapLiveHeight(),
-                machine.shifter.width(), machine.shifter.height(), ct, ch, cw);
+                machine.shifter.width(), machine.shifter.height(),
+                view.y, view.h, view.w, view.x, sx, sy,
+                machine.shifter.activeLeft(), machine.shifter.activeWidth());
           } }
         // Son et capture périodique de la trame AVANT les arrêts : la trame d'un --break
         // a bien été jouée (le CPU s'est figé en cours de route, les puces ont fini la
