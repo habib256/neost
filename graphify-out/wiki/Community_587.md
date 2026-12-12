@@ -1,29 +1,31 @@
 # Community 587
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **writeHeatImage()** (6 connections) — `src/headless/HeatReport.hpp`
-- **HeatMap** (2 connections)
-- **Machine** (1 connections)
-- **Options** (1 connections)
+- **make_spec512_view.py** (8 connections) — `tools/make_spec512_view.py`
+- **dbra()** (3 connections) — `tools/make_spec512_view.py`
+- **w()** (3 connections) — `tools/make_spec512_view.py`
+- **bcc_s()** (2 connections) — `tools/make_spec512_view.py`
+- **l()** (2 connections) — `tools/make_spec512_view.py`
+- **label()** (2 connections) — `tools/make_spec512_view.py`
+- **wsum()** (2 connections) — `tools/make_spec512_view.py`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 141](Community_141.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `src/headless/HeatReport.hpp`
+- `tools/make_spec512_view.py`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (71%)
-- INFERRED: 2 (29%)
+- EXTRACTED: 12 (80%)
+- INFERRED: 3 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

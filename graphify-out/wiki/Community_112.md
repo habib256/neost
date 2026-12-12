@@ -1,6 +1,6 @@
 # Community 112
 
-> 130 nodes
+> 129 nodes
 
 ## Key Concepts
 
@@ -29,30 +29,31 @@
 - **.changeOfFlow()** (7 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::completeBusError()** (7 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::execDbcc()** (7 connections) — `extern/moira/Moira/MoiraExec_cpp.h`
-- *... and 105 more nodes in this community*
+- *... and 104 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (100 shared connections)
+- [Community 2](Community_2.md) (97 shared connections)
 - [Community 16](Community_16.md) (21 shared connections)
-- [Community 424](Community_424.md) (19 shared connections)
-- [Community 74](Community_74.md) (13 shared connections)
+- [Community 424](Community_424.md) (18 shared connections)
+- [Community 125](Community_125.md) (12 shared connections)
+- [Community 74](Community_74.md) (12 shared connections)
 - [Community 370](Community_370.md) (11 shared connections)
-- [Community 125](Community_125.md) (11 shared connections)
 - [Community 4](Community_4.md) (8 shared connections)
 - [Community 63](Community_63.md) (8 shared connections)
-- [Community 391](Community_391.md) (7 shared connections)
-- [Community 97](Community_97.md) (4 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
+- [Community 391](Community_391.md) (6 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
 - [Community 284](Community_284.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/FALCON_BRINGUP.md`
+- `CHANGELOG.md`
 - `extern/moira/Moira/FPU/FPU.h`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
+- `extern/moira/Moira/MoiraExceptions_cpp.h`
 - `extern/moira/Moira/MoiraExecFPU_cpp.h`
 - `extern/moira/Moira/MoiraExecMMU_cpp.h`
 - `extern/moira/Moira/MoiraExec_cpp.h`
@@ -61,8 +62,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 257 (55%)
-- INFERRED: 213 (45%)
+- EXTRACTED: 256 (55%)
+- INFERRED: 207 (45%)
 - AMBIGUOUS: 0 (0%)
 
 ---

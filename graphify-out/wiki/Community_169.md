@@ -1,64 +1,50 @@
 # Community 169
 
-> 41 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **Shifter::glueSelfTest()** (26 connections) — `src/core/VideoGlue.cpp`
-- **.renderLine()** (15 connections) — `src/core/Shifter.hpp`
-- **Shifter::renderGlueFrame()** (13 connections) — `src/core/Shifter.cpp`
-- **Shifter::finishFrame()** (12 connections) — `src/core/Shifter.cpp`
-- **.resizeFor()** (11 connections) — `src/core/Shifter.hpp`
-- **Shifter::beginFrame()** (10 connections) — `src/core/Shifter.cpp`
-- **.decodeLineIndices()** (9 connections) — `src/core/Shifter.hpp`
-- **.stColorToArgb()** (9 connections) — `src/core/Shifter.hpp`
-- **Shifter::spec512SelfTest()** (9 connections) — `src/core/Shifter.cpp`
-- **.syncGlueFrame()** (8 connections) — `src/core/Shifter.hpp`
-- **.bordered()** (8 connections) — `src/core/Shifter.hpp`
-- **.scrollCounterAdvance()** (7 connections) — `src/core/Shifter.hpp`
-- **.rasterWidth()** (7 connections) — `src/core/Shifter.hpp`
-- **Shifter::renderFrame()** (7 connections) — `src/core/Shifter.cpp`
-- **2. Le profil de départ (boot TOS 1.62, 300 trames)** (7 connections) — `docs/PERFORMANCE.md`
-- **.finishFrame()** (6 connections) — `src/core/Shifter.hpp`
-- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
-- **.commitAnchor()** (5 connections) — `src/core/Shifter.hpp`
-- **.endVideoLine()** (5 connections) — `src/core/Shifter.hpp`
-- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::Shifter()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::commitScanline()** (5 connections) — `src/core/VideoCounter.cpp`
-- **.supportsPalTop()** (5 connections) — `src/core/Shifter.hpp`
-- **.beginFrame()** (4 connections) — `src/core/Shifter.hpp`
-- **.decodeWindowIndices()** (4 connections) — `src/core/Shifter.hpp`
-- *... and 16 more nodes in this community*
+- **Rig** (22 connections) — `tests/blitter_rmw_logic.cpp`
+- **MegaSteRig** (12 connections) — `tests/blitter_rmw_logic.cpp`
+- **.romWord()** (2 connections) — `tests/blitter_rmw_logic.cpp`
+- **Blitter** (2 connections)
+- **Bus** (2 connections)
+- **Cpu68k** (2 connections)
+- **Scheduler** (2 connections)
+- **Mfp** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **blitter** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **cpu** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **dueCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **events** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **mfp** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **readCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **scheduler** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **serviceCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **videoEvents** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeBeforeService** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **writeCycle** (1 connections) — `tests/blitter_rmw_logic.cpp`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (34 shared connections)
-- [Community 466](Community_466.md) (17 shared connections)
-- [Community 214](Community_214.md) (15 shared connections)
-- [Community 114](Community_114.md) (6 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
-- [Community 120](Community_120.md) (5 shared connections)
-- [Community 292](Community_292.md) (5 shared connections)
-- [Community 396](Community_396.md) (3 shared connections)
-- [Community 197](Community_197.md) (3 shared connections)
-- [Community 9](Community_9.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
+- [Community 467](Community_467.md) (3 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/LIBRETRO.md`
-- `docs/PERFORMANCE.md`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
+- `tests/blitter_rmw_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 135 (74%)
-- INFERRED: 47 (26%)
+- EXTRACTED: 35 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

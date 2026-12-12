@@ -33,16 +33,12 @@
 
 ## Relationships
 
-- [Community 81](Community_81.md) (11 shared connections)
-- [Community 123](Community_123.md) (6 shared connections)
+- [Community 81](Community_81.md) (15 shared connections)
+- [Community 646](Community_646.md) (9 shared connections)
 - [Community 565](Community_565.md) (5 shared connections)
 - [Community 48](Community_48.md) (4 shared connections)
-- [Community 176](Community_176.md) (2 shared connections)
 - [Community 41](Community_41.md) (2 shared connections)
-- [Community 401](Community_401.md) (2 shared connections)
 - [Community 38](Community_38.md) (2 shared connections)
-- [Community 131](Community_131.md) (2 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files
 

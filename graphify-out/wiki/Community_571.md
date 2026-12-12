@@ -1,28 +1,32 @@
 # Community 571
 
-> 6 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Source** (6 connections) — `src/core/HeatMap.hpp`
-- **Blitter** (1 connections) — `src/core/HeatMap.hpp`
-- **Disk** (1 connections) — `src/core/HeatMap.hpp`
-- **Host** (1 connections) — `src/core/HeatMap.hpp`
-- **None** (1 connections) — `src/core/HeatMap.hpp`
-- **Sound** (1 connections) — `src/core/HeatMap.hpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **hashImageBytes()** (7 connections) — `src/util/ImageKey.hpp`
+- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
+- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
+- **path** (2 connections)
+- **string** (2 connections)
+- **size_t** (1 connections)
 
 ## Relationships
 
-- [Community 221](Community_221.md) (1 shared connections)
+- [Community 79](Community_79.md) (6 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 235](Community_235.md) (4 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMap.hpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (54%)
+- INFERRED: 11 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

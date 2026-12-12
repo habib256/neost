@@ -4,32 +4,34 @@
 
 ## Key Concepts
 
-- **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
-- **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
-- **.event()** (5 connections) — `src/gui/StKeys.hpp`
-- **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
-- **.physical()** (2 connections) — `src/gui/StKeys.hpp`
-- **.press()** (2 connections) — `src/gui/StKeys.hpp`
-- **.held()** (1 connections) — `src/gui/StKeys.hpp`
-- **.release()** (1 connections) — `src/gui/StKeys.hpp`
-- **array** (1 connections)
-- **KeyCount** (1 connections)
-- **held_** (1 connections) — `src/gui/StKeys.hpp`
+- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **DateTime** (2 connections)
+- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
+- **Rtc** (1 connections)
 
 ## Relationships
 
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 239](Community_239.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
+- [Community 87](Community_87.md) (4 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeys.hpp`
+- `tests/rtc_long_elapsed_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (65%)
+- INFERRED: 9 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

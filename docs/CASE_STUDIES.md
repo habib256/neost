@@ -1610,6 +1610,25 @@ capture [A]. Ils font partie du signal à restituer. Les cinq secondes
 silencieuses relevées dans NeoST concernent le démarrage de la machine,
 avant la musique. Le contrôle des ruptures de la sortie hôte utilise le
 compteur d'épuisement du tampon et celui des échantillons jetés.
+
+La piste stéréo à 48 kHz de la vidéo a été alignée par corrélation sur
+le WAV de NeoST (TOS 4.04, VGA). Les bandes-son se recalent avec
+31,715 s de décalage. Entre 12,34 et 13,04 s dans la vidéo, le bruit
+d'intro mesure −23,3 / −25,9 dB RMS (gauche / droite) par rapport à
+la musique entre 14,29 et 23,29 s. NeoST donnait −21,5 / −24,4 dB.
+Sur le pic vers 12,74 s, l'écart était de 3,5 / 3,7 dB.
+
+La capture montre environ 6 dB de graves supplémentaires par rapport
+au médium et concorde avec le
+[Falcon030 Developer Support Package, « Stereo Headphone Output »](https://www.atarimania.com/documents/Atari-Falcon030-Developer-Support-Package.pdf#page=59).
+Le rendu casque du Falcon applique donc, après le codec, une
+approximation du renfort analogique avec un pôle à 200 Hz, ajusté sur
+la piste de la vidéo. Elle ramène l'intro à −22,9 / −25,8 dB RMS et
+réduit l'écart sur le pic à 0,9 / 1,5 dB. Le gain maximal est normalisé
+à 1 pour garder la marge de sortie hôte. Le déséquilibre résiduel entre
+canaux et le niveau absolu dépendent aussi de la chaîne de capture,
+dont le réglage n'est pas connu.
+
 Les dates de HEN, DSACK0 et de la mise à jour de RX restent à relever sur
 le matériel, voir « Cycles de bus du 68030 sur le Falcon et le TT » dans
 le plan de travail.

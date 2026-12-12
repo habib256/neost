@@ -1,46 +1,40 @@
 # Community 252
 
-> 20 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **EventRig** (13 connections) — `tests/fdc_timing_logic.cpp`
-- **CpuRig** (13 connections) — `tests/fdc_timing_logic.cpp`
-- **.CpuRig()** (4 connections) — `tests/fdc_timing_logic.cpp`
-- **Bus** (2 connections)
-- **Fdc** (2 connections)
-- **Mfp** (2 connections)
-- **YM2149** (2 connections)
-- **Cpu68k** (1 connections)
+- **StopRig** (13 connections) — `tests/scc_rx_stop_logic.cpp`
+- **testSccRxStop()** (9 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.write()** (4 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.transmit()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.status()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **.pop()** (3 connections) — `tests/scc_rx_stop_logic.cpp`
+- **main()** (2 connections) — `tests/scc_rx_stop_logic.cpp`
+- **vector** (1 connections)
+- **Scc** (1 connections)
 - **Scheduler** (1 connections)
-- **bus** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **cpu** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **bus** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **live** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_timing_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_timing_logic.cpp`
+- **channel** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **output** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scc** (1 connections) — `tests/scc_rx_stop_logic.cpp`
+- **scheduler** (1 connections) — `tests/scc_rx_stop_logic.cpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 243](Community_243.md) (2 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 579](Community_579.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fdc_timing_logic.cpp`
+- `tests/scc_rx_stop_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 23 (82%)
+- INFERRED: 5 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

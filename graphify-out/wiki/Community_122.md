@@ -1,13 +1,12 @@
 # Community 122
 
-> 35 nodes
+> 30 nodes
 
 ## Key Concepts
 
 - **fuzz_diskimage.cpp** (42 connections) — `tests/fuzz_diskimage.cpp`
 - **main()** (16 connections) — `tests/fuzz_diskimage.cpp`
 - **vector** (16 connections)
-- **IpfImage.hpp** (13 connections) — `src/io/IpfImage.hpp`
 - **Rng** (8 connections) — `tests/fuzz_diskimage.cpp`
 - **seedWd1772()** (8 connections) — `tests/fuzz_diskimage.cpp`
 - **fuzzFdc()** (7 connections) — `tests/fuzz_diskimage.cpp`
@@ -22,39 +21,37 @@
 - **put32()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **seedGzip()** (5 connections) — `tests/fuzz_diskimage.cpp`
 - **validStx()** (5 connections) — `tests/fuzz_diskimage.cpp`
-- **** (4 connections) — `src/io/IpfImage.hpp`
 - **fail()** (4 connections) — `tests/fuzz_diskimage.cpp`
 - **mutate()** (4 connections) — `tests/fuzz_diskimage.cpp`
 - **readBytes()** (4 connections) — `tests/fuzz_diskimage.cpp`
 - **string** (4 connections)
 - **fuzzArchive()** (3 connections) — `tests/fuzz_diskimage.cpp`
 - **fuzzIpf()** (3 connections) — `tests/fuzz_diskimage.cpp`
-- *... and 10 more nodes in this community*
+- **wrBe32()** (3 connections) — `tests/fuzz_diskimage.cpp`
+- **rdBe32()** (2 connections) — `tests/fuzz_diskimage.cpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 475](Community_475.md) (8 shared connections)
-- [Community 86](Community_86.md) (6 shared connections)
+- [Community 475](Community_475.md) (9 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
 - [Community 248](Community_248.md) (3 shared connections)
-- [Community 65](Community_65.md) (3 shared connections)
-- [Community 499](Community_499.md) (2 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
 - [Community 376](Community_376.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 362](Community_362.md) (2 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
 - [Community 166](Community_166.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
 - [Community 171](Community_171.md) (1 shared connections)
-- [Community 610](Community_610.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
+- [Community 362](Community_362.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/IpfImage.hpp`
 - `tests/fuzz_diskimage.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (97%)
-- INFERRED: 4 (3%)
+- EXTRACTED: 104 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

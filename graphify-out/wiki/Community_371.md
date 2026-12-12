@@ -1,33 +1,47 @@
 # Community 371
 
-> 10 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **Port** (7 connections) — `src/audio/MidiAlsa.hpp`
-- **enumerate()** (6 connections) — `src/audio/MidiAlsa.hpp`
-- **endpoints()** (4 connections) — `src/audio/MidiAlsa.hpp`
-- **cardLongname()** (3 connections) — `src/audio/MidiAlsa.hpp`
-- **vector** (2 connections)
-- **string** (1 connections)
-- **snd_seq_t** (1 connections)
-- **client** (1 connections) — `src/audio/MidiAlsa.hpp`
-- **ep** (1 connections) — `src/audio/MidiAlsa.hpp`
-- **port** (1 connections) — `src/audio/MidiAlsa.hpp`
+- **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
+- **.render()** (5 connections) — `src/audio/DriveSound.hpp`
+- **.onEvent()** (5 connections) — `src/audio/DriveSoundMix.hpp`
+- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
+- **.mix()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **.setMotor()** (4 connections) — `src/audio/DriveSoundMix.hpp`
+- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
+- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
+- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
+- **vector** (3 connections)
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 93](Community_93.md) (3 shared connections)
+- [Community 47](Community_47.md) (5 shared connections)
+- [Community 434](Community_434.md) (5 shared connections)
+- [Community 296](Community_296.md) (4 shared connections)
+- [Community 215](Community_215.md) (3 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 502](Community_502.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 294](Community_294.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiAlsa.hpp`
+- `src/audio/DriveSound.hpp`
+- `src/audio/DriveSoundMix.hpp`
+- `src/core/Rewind.hpp`
+- `tests/libretro_frontier_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 25 (62%)
+- INFERRED: 15 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

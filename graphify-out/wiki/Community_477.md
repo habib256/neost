@@ -1,36 +1,32 @@
 # Community 477
 
-> 12 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
-- **crc32()** (7 connections) — `src/util/Crc32.cpp`
-- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
-- **size_t** (5 connections)
-- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
-- **tables()** (4 connections) — `src/util/Crc32.cpp`
-- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
-- **Tables** (3 connections) — `src/util/Crc32.cpp`
-- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
-- **multModP()** (3 connections) — `src/util/Crc32.cpp`
-- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
-- **t** (1 connections) — `src/util/Crc32.cpp`
+- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **w()** (4 connections) — `tools/make_poll_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
+- **bra_s()** (2 connections) — `tools/make_poll_test.py`
+- **l()** (2 connections) — `tools/make_poll_test.py`
+- **label()** (2 connections) — `tools/make_poll_test.py`
+- **wsum()** (2 connections) — `tools/make_poll_test.py`
 
 ## Relationships
 
-- [Community 362](Community_362.md) (2 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 3](Community_3.md) (4 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Crc32.cpp`
+- `tools/make_poll_test.py`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 14 (78%)
+- INFERRED: 4 (22%)
 - AMBIGUOUS: 0 (0%)
 
 ---

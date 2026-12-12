@@ -1,57 +1,53 @@
 # Community 136
 
-> 48 nodes
+> 32 nodes
 
 ## Key Concepts
 
-- **Frame** (75 connections) — `src/gui/AppLoop.cpp`
-- **sameHostFile()** (5 connections) — `src/gui/AppLoop.cpp`
-- **string** (2 connections)
-- **array** (1 connections)
-- **ConfigUi** (1 connections)
-- **cfgUi** (1 connections) — `src/gui/AppLoop.cpp`
-- **cH** (1 connections) — `src/gui/AppLoop.cpp`
-- **color** (1 connections) — `src/gui/AppLoop.cpp`
-- **cTop** (1 connections) — `src/gui/AppLoop.cpp`
-- **cW** (1 connections) — `src/gui/AppLoop.cpp`
-- **fbh** (1 connections) — `src/gui/AppLoop.cpp`
-- **fbw** (1 connections) — `src/gui/AppLoop.cpp`
-- **kH** (1 connections) — `src/gui/AppLoop.cpp`
-- **kTop** (1 connections) — `src/gui/AppLoop.cpp`
-- **kW** (1 connections) — `src/gui/AppLoop.cpp`
-- **menuH** (1 connections) — `src/gui/AppLoop.cpp`
-- **presetBootMode** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqCdAudio** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEject** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectAcsi** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectB** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectCart** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectGemdos** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectIde** (1 connections) — `src/gui/AppLoop.cpp`
-- **reqEjectScsi** (1 connections) — `src/gui/AppLoop.cpp`
-- *... and 23 more nodes in this community*
+- **BareMoira** (28 connections) — `tools/moira_bare_bench.cpp`
+- **.read16()** (9 connections) — `tools/moira_bare_bench.cpp`
+- **.write16()** (8 connections) — `tools/moira_bare_bench.cpp`
+- **.emit()** (8 connections) — `tools/moira_bare_bench.cpp`
+- **IrqMode** (7 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **.read8()** (7 connections) — `tools/moira_bare_bench.cpp`
+- **.write8()** (7 connections) — `tools/moira_bare_bench.cpp`
+- **.berrWindow()** (6 connections) — `tools/moira_bare_bench.cpp`
+- **.busError()** (6 connections) — `tools/moira_bare_bench.cpp`
+- **.fc()** (5 connections) — `tools/moira_bare_bench.cpp`
+- **IrqEv** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.readIrqVector()** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.read16OnReset()** (4 connections) — `tools/moira_bare_bench.cpp`
+- **.read32()** (3 connections) — `tools/moira_bare_bench.cpp`
+- **.write32()** (3 connections) — `tools/moira_bare_bench.cpp`
+- **.BareMoira()** (1 connections) — `tools/moira_bare_bench.cpp`
+- **vector** (1 connections)
+- **AUTO** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **SPURIOUS** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **UNINITIALIZED** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **USER** (1 connections) — `extern/moira/Moira/MoiraTypes.h`
+- **done** (1 connections) — `tools/moira_bare_bench.cpp`
+- **level** (1 connections) — `tools/moira_bare_bench.cpp`
+- **t** (1 connections) — `tools/moira_bare_bench.cpp`
+- **irqIdx** (1 connections) — `tools/moira_bare_bench.cpp`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (21 shared connections)
-- [Community 182](Community_182.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 543](Community_543.md) (1 shared connections)
-- [Community 196](Community_196.md) (1 shared connections)
-- [Community 359](Community_359.md) (1 shared connections)
-- [Community 45](Community_45.md) (1 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
+- [Community 2](Community_2.md) (14 shared connections)
+- [Community 284](Community_284.md) (5 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 4](Community_4.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/AppLoop.cpp`
+- `extern/moira/Moira/MoiraTypes.h`
+- `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 80 (100%)
+- EXTRACTED: 75 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

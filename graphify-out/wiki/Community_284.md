@@ -1,6 +1,6 @@
 # Community 284
 
-> 186 nodes
+> 198 nodes
 
 ## Key Concepts
 
@@ -18,9 +18,10 @@
 - **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **.translate()** (11 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **.lookupShort()** (10 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **ByteReader** (9 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **.atcFind()** (9 connections) — `extern/moira/Moira/MMU/MMU040.h`
 - **MMU.h** (9 connections) — `extern/moira/Moira/MMU/MMU.h`
-- **7. Le 68030 du TT et du Falcon (2026-12-04)** (9 connections) — `docs/PERFORMANCE.md`
+- **ByteWriter** (8 connections) — `extern/moira/Moira/MoiraSerialization.h`
 - **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **.atcInsert()** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
 - **.peek()** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
@@ -28,27 +29,25 @@
 - **pageMask** (8 connections) — `extern/moira/Moira/MMU/MMU030.cpp`
 - **MMUModel** (7 connections) — `extern/moira/Moira/MMU/MMU.h`
 - **.atcFind()** (7 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **.translateSlow()** (7 connections) — `extern/moira/Moira/MMU/MMU040.h`
-- *... and 161 more nodes in this community*
+- *... and 173 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (57 shared connections)
-- [Community 16](Community_16.md) (16 shared connections)
+- [Community 2](Community_2.md) (55 shared connections)
+- [Community 16](Community_16.md) (22 shared connections)
 - [Community 4](Community_4.md) (11 shared connections)
-- [Community 391](Community_391.md) (9 shared connections)
-- [Community 370](Community_370.md) (8 shared connections)
-- [Community 74](Community_74.md) (7 shared connections)
-- [Community 134](Community_134.md) (7 shared connections)
+- [Community 134](Community_134.md) (8 shared connections)
 - [Community 125](Community_125.md) (6 shared connections)
+- [Community 370](Community_370.md) (6 shared connections)
+- [Community 136](Community_136.md) (5 shared connections)
+- [Community 98](Community_98.md) (4 shared connections)
 - [Community 424](Community_424.md) (4 shared connections)
-- [Community 127](Community_127.md) (4 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 109](Community_109.md) (2 shared connections)
+- [Community 153](Community_153.md) (3 shared connections)
+- [Community 391](Community_391.md) (3 shared connections)
+- [Community 412](Community_412.md) (3 shared connections)
 
 ## Source Files
 
-- `docs/PERFORMANCE.md`
 - `extern/moira/Moira/MMU/MMU.h`
 - `extern/moira/Moira/MMU/MMU030.cpp`
 - `extern/moira/Moira/MMU/MMU030.h`
@@ -58,17 +57,19 @@
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
 - `extern/moira/Moira/MoiraDataflow_cpp.h`
-- `extern/moira/Moira/MoiraExceptions_cpp.h`
 - `extern/moira/Moira/MoiraInterface.h`
+- `extern/moira/Moira/MoiraMacros.h`
+- `extern/moira/Moira/MoiraSerialization.h`
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/Moira/StrWriter.h`
+- `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
 - `tools/moira_bare_bench.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 418 (86%)
-- INFERRED: 69 (14%)
+- EXTRACTED: 437 (87%)
+- INFERRED: 64 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

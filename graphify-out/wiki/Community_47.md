@@ -1,62 +1,71 @@
 # Community 47
 
-> 50 nodes
+> 88 nodes
 
 ## Key Concepts
 
+- **main()** (95 connections) — `src/headless/main_headless.cpp`
 - **Rewind** (35 connections) — `src/core/Rewind.hpp`
-- **testMediaState()** (17 connections) — `tests/libretro_frontier_logic.cpp`
+- **Tracer** (25 connections) — `src/core/Tracer.hpp`
+- **drawStatusBar()** (20 connections) — `src/gui/AppLoop.cpp`
+- **parseRamBytes()** (17 connections) — `src/core/MachineType.hpp`
 - **.onFrame()** (16 connections) — `src/core/Rewind.hpp`
 - **.stepBack()** (16 connections) — `src/core/Rewind.hpp`
 - **.blocker()** (15 connections) — `src/core/Rewind.hpp`
 - **Rewind.cpp** (11 connections) — `src/core/Rewind.cpp`
+- **ramLabel()** (10 connections) — `src/core/MachineType.hpp`
+- **size_t** (10 connections)
 - **Snap** (8 connections) — `src/core/Rewind.hpp`
-- **.setEnabled()** (8 connections) — `src/core/Rewind.hpp`
-- **.count()** (8 connections) — `src/core/Rewind.hpp`
+- **parseFalconCpu()** (8 connections) — `src/core/MachineType.hpp`
+- **pickMachineForRom()** (8 connections) — `src/gui/ConfigWindow.cpp`
+- **.active()** (7 connections) — `src/io/GemdosHd.hpp`
+- **machineForcedByTos()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **machineLabel()** (7 connections) — `src/gui/ConfigWindow.cpp`
+- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
 - **.setBudget()** (6 connections) — `src/core/Rewind.hpp`
-- **writeFile()** (5 connections) — `tests/libretro_frontier_logic.cpp`
-- **.acsiActive()** (4 connections) — `src/io/Fdc.hpp`
-- **Rewind::bytes()** (4 connections) — `src/core/Rewind.cpp`
-- **readFile()** (4 connections) — `tests/libretro_frontier_logic.cpp`
-- **.trim()** (3 connections) — `src/core/Rewind.hpp`
-- **.stxWrites()** (3 connections) — `src/io/Fdc.hpp`
-- **.setInterval()** (3 connections) — `src/core/Rewind.hpp`
-- **makeImage()** (3 connections) — `tests/libretro_frontier_logic.cpp`
-- **size_t** (3 connections)
-- **vector** (3 connections)
-- **Machine** (3 connections)
-- **.trim()** (2 connections) — `src/core/Rewind.hpp`
-- **.mediaGeneration()** (2 connections) — `src/io/Fdc.hpp`
-- **.stxCommandActive()** (2 connections) — `src/io/Fdc.hpp`
-- **Rewind::clear()** (2 connections) — `src/core/Rewind.cpp`
-- *... and 25 more nodes in this community*
+- **string** (6 connections)
+- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
+- **.open()** (5 connections) — `src/core/Tracer.hpp`
+- **parseRamBytesOrZero()** (5 connections) — `src/core/MachineType.hpp`
+- **ramDisplayName()** (5 connections) — `src/core/MachineType.hpp`
+- **argInt()** (5 connections) — `src/headless/main_headless.cpp`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [Community 54](Community_54.md) (11 shared connections)
-- [Community 558](Community_558.md) (10 shared connections)
-- [Community 65](Community_65.md) (9 shared connections)
-- [Community 62](Community_62.md) (6 shared connections)
-- [Community 215](Community_215.md) (5 shared connections)
-- [Community 174](Community_174.md) (5 shared connections)
-- [Community 499](Community_499.md) (4 shared connections)
-- [Community 12](Community_12.md) (4 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 59](Community_59.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
-- [Community 118](Community_118.md) (1 shared connections)
+- [Community 86](Community_86.md) (24 shared connections)
+- [Community 558](Community_558.md) (21 shared connections)
+- [Community 54](Community_54.md) (16 shared connections)
+- [Community 196](Community_196.md) (15 shared connections)
+- [Community 10](Community_10.md) (14 shared connections)
+- [Community 303](Community_303.md) (9 shared connections)
+- [Community 214](Community_214.md) (9 shared connections)
+- [Community 20](Community_20.md) (7 shared connections)
+- [Community 79](Community_79.md) (6 shared connections)
+- [Community 49](Community_49.md) (6 shared connections)
+- [Community 70](Community_70.md) (6 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
 
 ## Source Files
 
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/MachineType.hpp`
 - `src/core/Rewind.cpp`
 - `src/core/Rewind.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/Tracer.cpp`
+- `src/core/Tracer.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/gui/ConfigWindow.cpp`
+- `src/headless/main_headless.cpp`
 - `src/io/Fdc.hpp`
-- `tests/libretro_frontier_logic.cpp`
+- `src/io/GemdosHd.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 81 (57%)
-- INFERRED: 61 (43%)
+- EXTRACTED: 193 (56%)
+- INFERRED: 154 (44%)
 - AMBIGUOUS: 0 (0%)
 
 ---

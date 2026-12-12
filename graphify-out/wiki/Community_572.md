@@ -1,28 +1,32 @@
 # Community 572
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (1 connections)
-- **Sector** (1 connections)
+- **machine_timer_b_aer_logic.cpp** (9 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **Checks** (4 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **testMachineTimerBAer()** (3 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **main()** (2 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **.equal()** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **count** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
+- **failures** (1 connections) — `tests/machine_timer_b_aer_logic.cpp`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

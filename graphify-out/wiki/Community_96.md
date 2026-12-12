@@ -1,52 +1,65 @@
 # Community 96
 
-> 30 nodes
+> 62 nodes
 
 ## Key Concepts
 
-- **** (35 connections) — `src/io/Fdc.cpp`
-- **CMD_BIT_HEADLOAD** (1 connections) — `src/io/Fdc.cpp`
-- **CMD_BIT_MULTI** (1 connections) — `src/io/Fdc.cpp`
-- **CMD_BIT_SPINUP** (1 connections) — `src/io/Fdc.cpp`
-- **CMD_BIT_UPDATETRACK** (1 connections) — `src/io/Fdc.cpp`
-- **CMD_BIT_VERIFY** (1 connections) — `src/io/Fdc.cpp`
-- **DMA_A0** (1 connections) — `src/io/Fdc.cpp`
-- **DMA_A1** (1 connections) — `src/io/Fdc.cpp`
-- **DMA_CSACSI** (1 connections) — `src/io/Fdc.cpp`
-- **DMA_FLOPPY** (1 connections) — `src/io/Fdc.cpp`
-- **DMA_SCREG** (1 connections) — `src/io/Fdc.cpp`
-- **DMA_WRBIT** (1 connections) — `src/io/Fdc.cpp`
-- **INT_COND_IMMEDIATE** (1 connections) — `src/io/Fdc.cpp`
-- **INT_COND_IP** (1 connections) — `src/io/Fdc.cpp`
-- **IRQ_COMPLETE** (1 connections) — `src/io/Fdc.cpp`
-- **IRQ_FORCED** (1 connections) — `src/io/Fdc.cpp`
-- **IRQ_HDC** (1 connections) — `src/io/Fdc.cpp`
-- **IRQ_INDEX** (1 connections) — `src/io/Fdc.cpp`
-- **IRQ_OTHER** (1 connections) — `src/io/Fdc.cpp`
-- **STR_BUSY** (1 connections) — `src/io/Fdc.cpp`
-- **STR_CRC** (1 connections) — `src/io/Fdc.cpp`
-- **STR_DRQ** (1 connections) — `src/io/Fdc.cpp`
-- **STR_INDEX** (1 connections) — `src/io/Fdc.cpp`
-- **STR_LOST** (1 connections) — `src/io/Fdc.cpp`
-- **STR_MOTOR** (1 connections) — `src/io/Fdc.cpp`
-- *... and 5 more nodes in this community*
+- **Fdc.hpp** (52 connections) — `src/io/Fdc.hpp`
+- **StxImage.cpp** (44 connections) — `src/io/StxImage.cpp`
+- **Unknowns.hpp** (24 connections) — `src/util/Unknowns.hpp`
+- **.parse()** (9 connections) — `src/io/StxImage.hpp`
+- **WrittenTrack.hpp** (8 connections) — `src/io/WrittenTrack.hpp`
+- **Site** (7 connections) — `src/util/Unknowns.hpp`
+- **.buildSectorsSimple()** (5 connections) — `src/io/StxImage.hpp`
+- **registry()** (5 connections) — `src/util/Unknowns.hpp`
+- **Registrar** (4 connections) — `src/util/Unknowns.hpp`
+- **Bus** (4 connections) — `src/io/Fdc.hpp`
+- **Mfp** (4 connections) — `src/io/Fdc.hpp`
+- **YM2149** (4 connections) — `src/io/Fdc.hpp`
+- **.Fdc()** (4 connections) — `src/io/Fdc.hpp`
+- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
+- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
+- **crc16()** (3 connections) — `src/io/StxImage.cpp`
+- **writeReport()** (3 connections) — `src/util/Unknowns.hpp`
+- **.Registrar()** (2 connections) — `src/util/Unknowns.hpp`
+- **rd16le()** (2 connections) — `src/io/StxImage.cpp`
+- **rd32le()** (2 connections) — `src/io/StxImage.cpp`
+- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
+- **repoPath()** (2 connections) — `src/util/Unknowns.hpp`
+- **StxImage::sides()** (1 connections) — `src/io/StxImage.cpp`
+- **StxImage::tracksPerSide()** (1 connections) — `src/io/StxImage.cpp`
+- **initializer_list** (1 connections)
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 475](Community_475.md) (20 shared connections)
+- [Community 283](Community_283.md) (14 shared connections)
+- [Community 573](Community_573.md) (13 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 86](Community_86.md) (6 shared connections)
+- [Community 481](Community_481.md) (6 shared connections)
+- [Community 67](Community_67.md) (4 shared connections)
+- [Community 635](Community_635.md) (4 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
 - [Community 499](Community_499.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 376](Community_376.md) (1 shared connections)
 
 ## Source Files
 
 - `src/io/Fdc.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/StxImage.cpp`
+- `src/io/StxImage.hpp`
+- `src/io/WrittenTrack.cpp`
+- `src/io/WrittenTrack.hpp`
+- `src/util/Unknowns.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 161 (98%)
+- INFERRED: 4 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

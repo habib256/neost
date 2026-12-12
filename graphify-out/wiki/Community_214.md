@@ -1,65 +1,73 @@
 # Community 214
 
-> 56 nodes
+> 92 nodes
 
 ## Key Concepts
 
-- **VideoGlue.cpp** (37 connections) — `src/core/VideoGlue.cpp`
-- **.geometry()** (25 connections) — `src/core/Shifter.hpp`
-- **Shifter::endVideoLine()** (14 connections) — `src/core/VideoCounter.cpp`
-- **lineLenAttrEnv()** (12 connections) — `src/core/ShifterInternal.hpp`
-- **.nativeTiming()** (11 connections) — `src/core/Shifter.hpp`
-- **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
-- **liveFrameClock_** (9 connections) — `src/core/Shifter.hpp`
-- **.geometryFor()** (8 connections) — `src/core/Shifter.hpp`
-- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchReplay()** (7 connections) — `src/core/VideoGlue.cpp`
-- **.videoRead16At()** (6 connections) — `src/core/Bus.hpp`
-- **.geometry()** (6 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::fetchWindowFrom()** (6 connections) — `src/core/VideoGlue.cpp`
-- **.frameTimingChanged()** (6 connections) — `src/core/Shifter.hpp`
-- **.liveLineLength()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::timerBFrameCycleForLine()** (6 connections) — `src/core/VideoGlue.cpp`
-- **Mode** (5 connections) — `src/core/Shifter.hpp`
-- **.realLinePos()** (5 connections) — `src/core/Shifter.hpp`
-- **Shifter::beamLineActive()** (5 connections) — `src/core/VideoCounter.cpp`
-- **Shifter::geometry()** (5 connections) — `src/core/Shifter.cpp`
-- **Shifter::outsideHorizontalDe()** (5 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::recordSyncWrite()** (5 connections) — `src/core/VideoGlue.cpp`
-- **Shifter::writeShifterRes()** (5 connections) — `src/core/VideoGlue.cpp`
-- **.frame()** (4 connections) — `src/core/Shifter.hpp`
-- *... and 31 more nodes in this community*
+- **machineHas68030()** (46 connections) — `src/core/MachineType.hpp`
+- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
+- **.normalizeAddress()** (26 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
+- **.read8Slow()** (22 connections) — `src/core/Bus.hpp`
+- **.busFault()** (20 connections) — `src/core/Bus.hpp`
+- **.wide32()** (20 connections) — `src/core/Bus.hpp`
+- **.peek8()** (17 connections) — `src/core/Bus.hpp`
+- **.dmaWrite8()** (16 connections) — `src/core/Bus.hpp`
+- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
+- **.dmaRead8()** (15 connections) — `src/core/Bus.hpp`
+- **.loadTosImage()** (14 connections) — `src/core/Bus.hpp`
+- **.peekMapped8()** (14 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (14 connections) — `src/core/Bus.hpp`
+- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
+- **.hostRamPtr()** (13 connections) — `src/core/Bus.hpp`
+- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
+- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
+- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
+- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
+- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
+- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
+- **.addressMask()** (10 connections) — `src/core/Bus.hpp`
+- **memConfigForBytes()** (10 connections) — `src/core/MachineType.hpp`
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [Community 5](Community_5.md) (39 shared connections)
-- [Community 169](Community_169.md) (15 shared connections)
-- [Community 114](Community_114.md) (12 shared connections)
-- [Community 466](Community_466.md) (11 shared connections)
-- [Community 197](Community_197.md) (9 shared connections)
-- [Community 19](Community_19.md) (7 shared connections)
-- [Community 396](Community_396.md) (6 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Community 120](Community_120.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 543](Community_543.md) (2 shared connections)
+- [Community 14](Community_14.md) (97 shared connections)
+- [Community 9](Community_9.md) (24 shared connections)
+- [Community 20](Community_20.md) (15 shared connections)
+- [Community 27](Community_27.md) (11 shared connections)
+- [Community 86](Community_86.md) (11 shared connections)
+- [Community 303](Community_303.md) (10 shared connections)
+- [Community 558](Community_558.md) (10 shared connections)
+- [Community 47](Community_47.md) (9 shared connections)
+- [Community 141](Community_141.md) (7 shared connections)
+- [Community 5](Community_5.md) (7 shared connections)
+- [Community 13](Community_13.md) (7 shared connections)
+- [Community 573](Community_573.md) (6 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/HATARI_DIVERGENCES.md`
+- `docs/HYPOTHESES_ST.md`
+- `docs/IMPLEMENTED.md`
+- `docs/MAME_DIVERGENCES.md`
+- `docs/PERFORMANCE.md`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/Shifter.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/ShifterInternal.hpp`
-- `src/core/VideoCounter.cpp`
-- `src/core/VideoGlue.cpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
+- `src/core/MachineType.hpp`
+- `src/core/TosChoice.cpp`
+- `src/gui/DebugWindows.cpp`
+- `src/gui/MachineSummary.hpp`
+- `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 162 (79%)
-- INFERRED: 44 (21%)
+- EXTRACTED: 196 (36%)
+- INFERRED: 353 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

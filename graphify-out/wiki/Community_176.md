@@ -1,60 +1,58 @@
 # Community 176
 
-> 50 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **write_floppy()** (41 connections) — `tools/run_libretro.py`
-- **case_drive_overlay()** (11 connections) — `tools/run_libretro.py`
-- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
-- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
-- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
-- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
-- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
-- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
-- **case_autorun()** (5 connections) — `tools/run_libretro.py`
-- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
-- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
-- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
-- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
-- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
-- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
-- **setup()** (4 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
-- **_env()** (4 connections) — `tools/run_libretro.py`
-- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
-- **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
-- **frames_to_title()** (3 connections) — `tools/run_libretro.py`
-- **floppy()** (3 connections) — `tools/run_libretro.py`
-- **badge()** (2 connections) — `tools/run_libretro.py`
-- *... and 25 more nodes in this community*
+- **TtLan** (18 connections) — `src/headless/TtLan.hpp`
+- **TtLan.cpp** (14 connections) — `src/headless/TtLan.cpp`
+- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
+- **TtLan.hpp** (7 connections) — `src/headless/TtLan.hpp`
+- **.open()** (6 connections) — `src/headless/TtLan.hpp`
+- **Scc** (5 connections) — `src/headless/TtLan.hpp`
+- **YM2149** (5 connections) — `src/headless/TtLan.hpp`
+- **.send()** (5 connections) — `src/headless/TtLan.hpp`
+- **.portALines()** (5 connections) — `src/core/YM2149.hpp`
+- **TtLan::poll()** (4 connections) — `src/headless/TtLan.cpp`
+- **.lanSelected()** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- **.TtLan()** (3 connections) — `src/headless/TtLan.hpp`
+- **TtLan::lanSelected()** (3 connections) — `src/headless/TtLan.cpp`
+- **endpoint()** (3 connections) — `src/headless/TtLan.cpp`
+- **.lanSelected()** (1 connections) — `src/headless/TtLan.hpp`
+- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
+- **.poll()** (1 connections) — `src/headless/TtLan.hpp`
+- **.operator=()** (1 connections) — `src/headless/TtLan.hpp`
+- **TtLan::~TtLan()** (1 connections) — `src/headless/TtLan.cpp`
+- **vector** (1 connections)
+- **sockaddr_in** (1 connections)
+- **socket_** (1 connections) — `src/headless/TtLan.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (35 shared connections)
-- [Community 123](Community_123.md) (15 shared connections)
-- [Community 81](Community_81.md) (5 shared connections)
-- [Community 186](Community_186.md) (3 shared connections)
-- [Community 213](Community_213.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 39](Community_39.md) (2 shared connections)
-- [Community 565](Community_565.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 95](Community_95.md) (2 shared connections)
-- [Community 418](Community_418.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 270](Community_270.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 400](Community_400.md) (1 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `tools/run_libretro.py`
+- `src/core/YM2149.hpp`
+- `src/headless/TtLan.cpp`
+- `src/headless/TtLan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 138 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 51 (84%)
+- INFERRED: 10 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

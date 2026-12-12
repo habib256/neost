@@ -1,17 +1,21 @@
 # Community 412
 
-> 57 nodes
+> 63 nodes
 
 ## Key Concepts
 
 - **FpuEnv** (135 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **Scope** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **Precision** (11 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.flags()** (6 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
+- **.collectFlags()** (5 connections) — `extern/moira/Moira/FPU/FPU.h`
+- **.toInt64Truncated()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.setPrecision()** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **.toInt64()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **FpuEnv::asin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **FpuEnv::atan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **FpuEnv::atanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- **.clearFlags()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **FpuEnv::cos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **FpuEnv::cosh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **FpuEnv::etox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
@@ -24,24 +28,21 @@
 - **.serialize()** (4 connections) — `extern/moira/Moira/FPU/FpuEnv.h`
 - **FpuEnv::sin()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
 - **FpuEnv::sincos()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tan()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tanh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::tentox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **FpuEnv::twotox()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
-- **.serialize()** (2 connections) — `extern/moira/Moira/FPU/FPU.h`
-- *... and 32 more nodes in this community*
+- **FpuEnv::sinh()** (4 connections) — `extern/moira/Moira/FPU/FpuEnvMath.cpp`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [Community 202](Community_202.md) (57 shared connections)
-- [Community 63](Community_63.md) (50 shared connections)
-- [Community 36](Community_36.md) (25 shared connections)
-- [Community 98](Community_98.md) (16 shared connections)
-- [Community 97](Community_97.md) (3 shared connections)
-- [Community 284](Community_284.md) (2 shared connections)
+- [Community 202](Community_202.md) (67 shared connections)
+- [Community 63](Community_63.md) (57 shared connections)
+- [Community 36](Community_36.md) (24 shared connections)
+- [Community 98](Community_98.md) (11 shared connections)
+- [Community 284](Community_284.md) (3 shared connections)
 - [Community 8](Community_8.md) (2 shared connections)
+- [Community 97](Community_97.md) (2 shared connections)
+- [Community 74](Community_74.md) (2 shared connections)
+- [Community 186](Community_186.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)
-- [Community 74](Community_74.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 192 (88%)
-- INFERRED: 25 (12%)
+- EXTRACTED: 203 (86%)
+- INFERRED: 34 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---
