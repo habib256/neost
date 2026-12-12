@@ -1513,7 +1513,7 @@ static uint32_t cartFingerprint(const std::vector<uint8_t>& cart) {
 // A17 (2026-08-27) : le numéro de version vivait EN DUR à deux endroits (écriture ici,
 // contrôle dans loadStateFile) — et ils s'étaient déjà désynchronisés : le message de
 // rejet annonçait « writes v16 » alors que le build écrivait v17. Constante unique.
-static constexpr uint16_t kStateVersion = 93; // aspect de la dernière image VIDEL
+static constexpr uint16_t kStateVersion = 94; // compteur vidéo STE réécrit en pleine ligne
 static bool supportedStateVersion(uint16_t version) {
     return version >= 91 && version <= kStateVersion;
 }
@@ -1833,7 +1833,9 @@ void Machine::serializeState(StateArchive& ar, bool hostFiles) {
         ar.check(cpuNow - now <= slack && now - cpuNow <= slack,
                  "Cpu68k : horloge du CPU désancrée de l'horloge maître");
     }
-    shifter.serialize(ar);  mapAt("mfp",     ar.saveSize());
+    shifter.serialize(ar);
+    if (version >= 94) shifter.serializeCounterWrites(ar);
+    mapAt("mfp",     ar.saveSize());
     mfp.serialize(ar);
     if (machineType_ == MachineType::Tt) {
         mfpTt.serialize(ar);

@@ -38,6 +38,32 @@ int testMmioFidelity() {
         sh.write8(0xFF8203, 0x56);
         check(counter() == 0x13400, "base write outside VSYNC does not reload counter");
     }
+    // Compteur vidéo du STE écrit pendant l'affichage. [B] Atari, STE Developer Addendum, 25 mai 1989, « Video
+    // Modifications » ; dates [D-RTL] tools/run_stcpu_counter_write.py. POV 136 reconnaît le STE à la relecture.
+    for (MachineType profile : {MachineType::St, MachineType::Ste}) {
+        const bool ste = profile == MachineType::Ste;
+        Bus bus;
+        bus.machine = profile;
+        Shifter sh(bus);
+        auto counter = [&] {
+            return (uint32_t(sh.read8(0xFF8205)) << 16)
+                 | (uint32_t(sh.read8(0xFF8207)) << 8) | sh.read8(0xFF8209);
+        };
+        int64_t fc = 0;
+        sh.setBeamClock([&] { return fc; });
+        sh.videoBase = 0x10000;
+        sh.beginFrame();
+        fc = 63 * 512 + 202;                               // écriture au cycle 200 : 45 mots restent à lire
+        sh.write8(0xFF8209, 0x00);
+        sh.write8(0xFF8205, 0x4D);
+        check(sh.read8(0xFF8205) == (ste ? 0x0D : 0x01), "mid-line counter write reads back at once on STE only");
+        fc = 63 * 512 + 480;
+        check(counter() == (ste ? 0x0D005Au : 0x0100A0u), "remaining words are counted from the new address");
+        fc = 64 * 512 + 10;                                // début de ligne : la ligne 63 est finie
+        sh.write8(0xFF820F, 5);
+        fc = 64 * 512 + 480;
+        check(counter() == (ste ? 0x0D005Au + 160 + 10 : 0x010140u), "LINEWID written at line start spares the line before");
+    }
     constexpr uint32_t base = 0xFF8A00;
     for (MachineType profile : {MachineType::MegaSt, MachineType::Ste, MachineType::MegaSte}) {
         Bus bus;

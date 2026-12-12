@@ -460,6 +460,20 @@ Les étapes réalisables sans permission, les auteurs à solliciter (constats se
 engagement public) et les recherches restées sans réponse sont au [`TODO.md`](../TODO.md) § 5,
 « Sources de grade A à exploiter ».
 
+## Vidéos de vrais Atari : VideoDB de DHS (2026-12-12)
+
+La VideoDB de Dead Hackers Society (<http://dhs.nu/video.php>, Anders Eriksson) indique pour chaque vidéo la source de
+la capture. Sur 938 fiches, 252 viennent d'un Atari ST, STE, Mega STE ou Falcon, en vidéo composite PAL ou VGA ; les
+autres viennent surtout d'Hatari et ne prouvent rien. L'index est dans [`data/dhs_videodb_atari.tsv`](../data/dhs_videodb_atari.tsv) :
+numéro, titre, machine, adresse, remarque. Les vidéos ne sont pas versionnées.
+
+Grade A rapporté. Une vidéo composite prouve qu'un écran marche sur la machine nommée, montre l'ordre des plans, les
+bordures ouvertes et les décalages entre lignes. Elle ne donne ni le pixel absolu ni la couleur exacte. Une fiche peut
+aussi annoncer un défaut de la machine : pour *Omega Demo* (n° 51), « the fullscreen part isn't 100% working on my
+machines ».
+
+Premier usage : *Death of the Left Border* (n° 129, STE), même image que NeoST en STE. Hatari y garde une rustine.
+
 ## Relevés recueillis dans les fils (2026-12-10)
 
 Recueillis en invité dans le texte des fils d'atari-forum ; les pièces jointes (programmes,

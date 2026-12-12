@@ -113,6 +113,13 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   compte est la date du retour en basse résolution (cycle 8, 12 ou 16). La Terre d’E605 (Light, 1992), le félin de
   Big Wobble et l’écran Tekila de Delirious Demos IV s’affichent enfin ; trois nouveaux étalons les gardent. Tekila est
   attestée sur un vrai STE.
+- **Compteur vidéo du STE écrit pendant l’affichage.** Les mots restants de la ligne viennent de la nouvelle adresse, la
+  largeur de ligne s’ajoute ensuite, et la relecture rend aussitôt la valeur écrite. Une écriture en tout début de
+  ligne ne retombe plus sur la ligne précédente. Jugé au pixel sur image aléatoire par
+  `tools/run_stcpu_counter_write.py`, 36 cas identiques. Le défileur de Kryos (ICE) est lisible, POV 136 reconnaît le
+  STE, et la dernière ligne d’E605 et de Tekila est juste. États au format v94.
+- **Vidéos de vrais Atari.** `data/dhs_videodb_atari.tsv` recense 252 captures de la VideoDB de DHS faites sur ST, STE, Mega STE
+  et Falcon. *Death of the Left Border* sur STE y est identique à NeoST.
 - **YM2149.** `MOVEM` paie 4 cycles tous les quatre mots : treize instructions au cycle relevé sur un STF.
 - **WD1772.** Chaque `$F5` de `WRITE TRACK` recharge le CRC. Un secteur réécrit apparaît enfin dans la piste brute d’une
   image STX, dont le premier octet de synchro n’est jamais `$A1` sur les disquettes relevées.

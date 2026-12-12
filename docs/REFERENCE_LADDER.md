@@ -19,7 +19,7 @@ Du plus fort au plus faible. Les chiffres sont recomptés par `tools/check_doc_c
 | `rom` | C | Verdict d'un programme ou d'une ROM Atari | 0 étalons |
 | `rtl` | D | Simulation d'un RTL dérivé du silicium ou d'un schéma | 7 étalons |
 | `hatari` | D | Capture de l'Hatari épinglé | 50 étalons |
-| `snapshot` | aucun | Self-capture NeoST : non-régression, aucune preuve | 19 étalons |
+| `snapshot` | aucun | Self-capture NeoST : non-régression, aucune preuve | 20 étalons |
 
 ## Les verdicts hors étalons pixel
 

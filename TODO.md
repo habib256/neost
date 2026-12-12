@@ -186,11 +186,14 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   Big Wobble et Tekila, cette dernière attestée sur un vrai STE). À 20 cycles le modèle donne un autre alignement, non
   porté : aucun logiciel connu. Tranché par : une capture de ces lignes sur un STE. La suite naturelle est la logique
   de recharge du Shifter (item ci-dessous), qui calculerait tous les cas.
-- **STE : écritures du compteur vidéo pendant DE** · P2 ⭘ · [B] — Atari, *STE Developer Addendum*, 25 mai 1989,
-  « Video Modifications », p. PDF 7 : l'écriture agit immédiatement ; RTL (`gstmcu.v:1069-1090`) et Steem d'accord.
-  L'adresse de fin de ligne est juste, mais le reste de la ligne en cours garde l'ancienne adresse à l'écran. Dater au
-  banc fx68k/GSTMCU le strobe de chaque octet de `MOVE.B` et `MOVEP`, puis servir les mots restants depuis la nouvelle
-  adresse. Témoins nommés par Steem : TalkTalk 2, VibeCoding, Tekila.
+- **STE : juger NeoST sur les vidéos de vrais Atari de la VideoDB de DHS** · P2 ⭘ · [A] rapporté — 252 captures
+  ([`data/dhs_videodb_atari.tsv`](data/dhs_videodb_atari.tsv) : 148 ST, STE et Mega STE, 104 Falcon). *Death of the Left Border* sur
+  STE concorde (2026-12-12). À faire d'abord : *{Closure}* sur un vrai STE (`w1h-LmqgGZU`), qui départage le pixel du
+  cas `HI_STAB` ; *Bad Taste* (Mega STE), *Pacemaker*, *Atari STe 20 year megademo*. La vidéo composite ne donne pas le
+  pixel absolu, seulement l'ordre des plans et les écarts entre lignes.
+- **STE : basse et moyenne résolution sur une même ligne** · P2 ⭘ · [D-RTL] — VibeCoding (Defence Force, source publique
+  Dhebug/Sommarhack-2025) : la moitié droite est un texte en moyenne résolution, encore illisible depuis que le
+  compteur écrit en pleine ligne est juste (2026-12-12). Aussi *Snork* (écran DNT) et *Double Rez Trouble*.
 - **Retraits de bordure : phase de rechargement du Shifter** · P2 ⭘ · [F] — balayer la bascule MED et le retrait court STE avec scroll 336 dans le banc au pixel. Comparer les décalages au modèle `shifter_video.v` @ `4a6db7cc` [D-RTL], puis les vérifier sur le fer. Gardes : No Cooper, Punish Your Machine et les démos DHS. [Banc CPU + GSTMCU](docs/STCPU_BENCH.md)
 - **Démos de bordures encore à reproduire** · P3 ⏸ média · [F] — obtenir les démos libres Death of the Left Border (TNT), Gen4 Demo et HighResMode (Paradox). Relever respectivement le retrait sans stabilisateur, le réveil de STOP avant le retrait haut et la phase MED sur une ligne STE de 508 cycles. Hatari @ `36a8acf0` fournit des points de comparaison. [Écarts Hatari](docs/HATARI_DIVERGENCES.md)
 - **Vidéo — mesures sur Atari** · P2 ⏸ matériel · [F] — comportement électrique de
@@ -485,7 +488,7 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 - **Monter les snapshots** · P3 ⭘ · `snapshot` → `rtl`/`hatari` — `blankline_stop_ste` et `blankline_node_late_ste` sont montés en `rtl`
   (2026-11-12). `freq_switch` et `blankline_*_st` n'ont pas de modèle ST ; `closure` et `overscan_top`
   s'expliquent déjà face à Hatari (A41, définitif pour les 27 px de la ligne 0).
-- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **51 étalons pixel sur 76** tournent
+- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **51 étalons pixel sur 77** tournent
   sans TOS Atari. Les trois `spectrum512_diapo*` restent des SKIP recensés (migration EmuTOS
   réfutée, ne pas retenter) ; leur motif est rendu par `spec512_view`. `union_demo` → ci-dessus.
 - **Suite de tests d'Hatari : restes** · P2 ⏸ source — `run_hatari_suite.py` rejoue cycles, blitter,
