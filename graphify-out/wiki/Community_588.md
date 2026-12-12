@@ -1,31 +1,28 @@
 # Community 588
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **.operator==()** (1 connections) — `src/io/GemdosContent.hpp`
-- **ctime** (1 connections) — `src/io/GemdosContent.hpp`
-- **dev** (1 connections) — `src/io/GemdosContent.hpp`
-- **ino** (1 connections) — `src/io/GemdosContent.hpp`
-- **mtime** (1 connections) — `src/io/GemdosContent.hpp`
-- **ok** (1 connections) — `src/io/GemdosContent.hpp`
-- **size** (1 connections) — `src/io/GemdosContent.hpp`
+- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **.Rig()** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **Blitter** (1 connections)
+- **Bus** (1 connections)
+- **blitter** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
+- **bus** (1 connections) — `tests/blitter_reset_retention_logic.cpp`
 
 ## Relationships
 
-- [Community 306](Community_306.md) (1 shared connections)
-- [Community 333](Community_333.md) (1 shared connections)
-- [Community 410](Community_410.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `tests/blitter_reset_retention_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

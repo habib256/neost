@@ -1,11 +1,10 @@
 # Community 275
 
-> 19 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **SaveSector** (17 connections) — `src/io/StxImage.hpp`
-- **.sectorsView()** (8 connections) — `src/io/StxImage.hpp`
 - **vector** (7 connections)
 - **SaveTrack** (5 connections) — `src/io/StxImage.hpp`
 - **.sttBytes()** (2 connections) — `src/io/StxImage.hpp`
@@ -27,14 +26,10 @@
 ## Relationships
 
 - [Community 67](Community_67.md) (4 shared connections)
-- [Community 298](Community_298.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 152](Community_152.md) (2 shared connections)
+- [Community 499](Community_499.md) (2 shared connections)
+- [Community 298](Community_298.md) (2 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 201](Community_201.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
-- [Community 402](Community_402.md) (1 shared connections)
+- [Community 152](Community_152.md) (1 shared connections)
 - [Community 549](Community_549.md) (1 shared connections)
 - [Community 88](Community_88.md) (1 shared connections)
 
@@ -44,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 28 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

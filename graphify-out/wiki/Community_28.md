@@ -1,6 +1,6 @@
 # Community 28
 
-> 85 nodes
+> 80 nodes
 
 ## Key Concepts
 
@@ -13,10 +13,7 @@
 - **.nextResampleWeightedN()** (6 connections) — `src/core/YM2149.hpp`
 - **.renderHost()** (6 connections) — `src/core/YM2149.hpp`
 - **.tapRaw()** (6 connections) — `src/core/YM2149.hpp`
-- **.applyLpfStf250()** (5 connections) — `src/core/YM2149.hpp`
 - **.ensureMargin()** (5 connections) — `src/core/YM2149.hpp`
-- **.rdPsg()** (4 connections) — `src/core/Bus.hpp`
-- **.read8()** (4 connections) — `src/core/YM2149.hpp`
 - **YM2149::tick250()** (4 connections) — `src/core/YM2149.cpp`
 - **.applyPwm250()** (3 connections) — `src/core/YM2149.hpp`
 - **.dacTable()** (3 connections) — `src/core/YM2149.hpp`
@@ -24,41 +21,42 @@
 - **.dacRaw()** (3 connections) — `src/core/YM2149.hpp`
 - **portALineSink_** (3 connections) — `src/core/YM2149.hpp`
 - **.envWaves()** (2 connections) — `src/core/YM2149.hpp`
-- **.select()** (2 connections) — `tests/stx_absent_track_logic.cpp`
 - **.setFalconClk2()** (2 connections) — `src/core/YM2149.hpp`
 - **.setPortReadHook()** (2 connections) — `src/core/YM2149.hpp`
 - **fixedToSample()** (2 connections) — `src/core/YM2149.cpp`
 - **rndCompute()** (2 connections) — `src/core/YM2149.cpp`
-- *... and 60 more nodes in this community*
+- **sampleToFixed()** (2 connections) — `src/core/YM2149.cpp`
+- **cycleClock_** (2 connections) — `src/core/YM2149.hpp`
+- **portAsink_** (2 connections) — `src/core/YM2149.hpp`
+- **portBsink_** (2 connections) — `src/core/YM2149.hpp`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 325](Community_325.md) (22 shared connections)
-- [Community 402](Community_402.md) (10 shared connections)
+- [Community 398](Community_398.md) (21 shared connections)
+- [Community 13](Community_13.md) (10 shared connections)
 - [Community 467](Community_467.md) (9 shared connections)
-- [Community 381](Community_381.md) (6 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 408](Community_408.md) (3 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 174](Community_174.md) (2 shared connections)
+- [Community 214](Community_214.md) (8 shared connections)
+- [Community 635](Community_635.md) (4 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 408](Community_408.md) (4 shared connections)
 - [Community 594](Community_594.md) (2 shared connections)
 - [Community 196](Community_196.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 635](Community_635.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 471](Community_471.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Bus.hpp`
 - `src/core/YM2149.cpp`
 - `src/core/YM2149.hpp`
 - `src/headless/main_headless.cpp`
-- `tests/stx_absent_track_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 138 (66%)
-- INFERRED: 71 (34%)
+- EXTRACTED: 133 (67%)
+- INFERRED: 66 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

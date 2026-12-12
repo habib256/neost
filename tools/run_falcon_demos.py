@@ -353,9 +353,19 @@ TITLES = {
     "delta":    dict(machine="falcon", rom="tos404.img", dir="falcon/delta", prg="DEMO.TOS",
                      opts=["--key-hold", "10", "--keys-at", "2000", "1", "--keys-at", "4600", "a"],
                      frames={5400: "b8bffac14fb7c153", 7200: "8ebe08ee42fe8395"}),
-    # Troisième passe (2026-12-04, branche demos3) : titres stables du corpus pas encore
-    # rejoués. Les recettes à la souris (Lost Blubb, X-tasie) et Agony (nom de module tapé)
-    # n'y sont pas ; Entracte non plus (il rend la main, TODO « Cycles de bus du 68030 »).
+    # Lost Blubb : déplacer le pointeur sur START, puis cliquer.
+    # Captures de la silhouette, de la danseuse sur fond irisé et de la route.
+    "lost-blubb": dict(machine="falcon", rom="tos404.img", dir="falcon/blubb/LOSTBLUB", prg="LOSTBLUB.PRG",
+                       opts=["--mouse-at", "2400", "R" * 22 + "D" * 13 + "...111"],
+                       frames={3900: "ea0a099ae5af891d", 5700: "70b38c557995146b", 7200: "2af247b368b3d2fa"}),
+    # X-tasie : déplacer la mire, revenir au centre et valider. Logo, tunnel et sphère avec cube.
+    "xtasie":   dict(machine="falcon", rom="tos404.img", dir="falcon/xtasie", prg="XTASIE.TOS",
+                     opts=["--mouse-at", "2400", "RDUL...111"],
+                     frames={3600: "941c86314c384d8a", 4500: "ebd65f44bd53d14c", 6000: "75675efb8df172e1"}),
+    # Agony 1.3 attend le nom complet du module, puis Retour. Logo, crédits et dégradé.
+    "agony":    dict(machine="falcon", rom="tos404.img", dir="falcon/agony/agony", prg="AGONY.TOS",
+                     opts=["--key-hold", "10", "--keys-at", "2400", "spread.ntk\n"],
+                     frames={3300: "66920b918bbd62c6", 3600: "ae3efcd1477a3f87", 5400: "868323280c828416"}),
     "in2ition": dict(machine="falcon", rom="tos404.img", dir="falcon/in2ition/in2ition", prg="DEMO.TOS",
                      opts=["--fpu", "68882"], frames={3000: "264bcc4615dd8ebc", 4800: "4f4ee2c126b785c9"}),
     "joy":      dict(machine="falcon", rom="tos404.img", dir="falcon/joy11", prg="JOY_RGB.PRG",

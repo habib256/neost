@@ -1,62 +1,56 @@
 # Community 182
 
-> 34 nodes
+> 29 nodes
 
 ## Key Concepts
 
-- **mountHardDisk()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **notify()** (26 connections) — `src/libretro/neost_libretro.cpp`
-- **optionValue()** (23 connections) — `src/libretro/neost_libretro.cpp`
-- **applyLiveOptions()** (21 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingHardware()** (17 connections) — `src/libretro/neost_libretro.cpp`
-- **logf()** (15 connections) — `src/libretro/neost_libretro.cpp`
-- **checkBootFailed()** (13 connections) — `src/libretro/neost_libretro.cpp`
-- **checkMissingMemory()** (12 connections) — `src/libretro/neost_libretro.cpp`
-- **fallbackFirmware()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_load_game()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **undoRestartFor()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_game_info** (8 connections) — `src/libretro/libretro.h`
-- **readRuntimeOptions()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **publishMemoryMap()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **restartSnapshot()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **HardDiskSlots** (6 connections) — `src/libretro/neost_libretro.cpp`
-- **.setForceWriteProtect()** (5 connections) — `src/io/Fdc.hpp`
-- **falconOutputOption()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **loadContentOrDrop()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **retro_cheat_set()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **tosAvailableFor()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateHostKeyboard()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **unsignedOption()** (4 connections) — `src/libretro/neost_libretro.cpp`
-- **audioRateOption()** (3 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-12-03 — Cœur libretro : clavier virtuel, manettes, triches, options, shaders** (3 connections) — `CHANGELOG.md`
-- *... and 9 more nodes in this community*
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **appimage_ls.py** (9 connections) — `tools/appimage_ls.py`
+- **zlib** (9 connections)
+- **names_of()** (7 connections) — `tools/appimage_ls.py`
+- **metadata()** (6 connections) — `tools/appimage_ls.py`
+- **squashfs()** (6 connections) — `tools/check_net_helpers.py`
+- **main()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **write_ref()** (6 connections) — `tools/run_gstmcu_bench.py`
+- **AppImageCases** (5 connections) — `tools/check_net_helpers.py`
+- **.names()** (5 connections) — `tools/check_net_helpers.py`
+- **analyse()** (5 connections) — `tools/run_gstmcu_bench.py`
+- **make_screen()** (5 connections) — `tools/run_gstmcu_bench.py`
+- **superblock()** (4 connections) — `tools/appimage_ls.py`
+- **.test_inflated_block_is_bounded()** (4 connections) — `tools/check_net_helpers.py`
+- **.test_names_are_listed()** (3 connections) — `tools/check_net_helpers.py`
+- **.test_tables_outside_the_file()** (3 connections) — `tools/check_net_helpers.py`
+- **build()** (3 connections) — `tools/run_gstmcu_bench.py`
+- **falling()** (3 connections) — `tools/run_gstmcu_bench.py`
+- **physical()** (3 connections) — `tools/run_gstmcu_bench.py`
+- **main()** (2 connections) — `tools/appimage_ls.py`
+- **check_dtack()** (2 connections) — `tools/run_gstmcu_bench.py`
+- **rising()** (2 connections) — `tools/run_gstmcu_bench.py`
+- **runs()** (1 connections) — `tools/run_gstmcu_bench.py`
+- **Path** (1 connections)
+- **Offset du superbloc squashfs 4.0/gzip, ou None.** (1 connections) — `tools/appimage_ls.py`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Community 609](Community_609.md) (41 shared connections)
-- [Community 48](Community_48.md) (40 shared connections)
-- [Community 611](Community_611.md) (10 shared connections)
-- [Community 677](Community_677.md) (9 shared connections)
-- [Community 446](Community_446.md) (6 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 594](Community_594.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 69](Community_69.md) (4 shared connections)
-- [Community 42](Community_42.md) (4 shared connections)
-- [Community 12](Community_12.md) (3 shared connections)
-- [Community 428](Community_428.md) (3 shared connections)
+- [Community 36](Community_36.md) (10 shared connections)
+- [Community 3](Community_3.md) (8 shared connections)
+- [Community 131](Community_131.md) (3 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 51](Community_51.md) (2 shared connections)
+- [Community 61](Community_61.md) (2 shared connections)
+- [Community 327](Community_327.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Fdc.hpp`
-- `src/libretro/libretro.h`
-- `src/libretro/neost_libretro.cpp`
+- `tools/appimage_ls.py`
+- `tools/check_net_helpers.py`
+- `tools/run_gstmcu_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 164 (77%)
-- INFERRED: 48 (23%)
+- EXTRACTED: 76 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

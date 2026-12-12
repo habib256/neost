@@ -1,43 +1,36 @@
 # Community 394
 
-> 12 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **PlayerOptions.cpp** (12 connections) — `src/libretro/PlayerOptions.cpp`
-- **PlayerOptions.hpp** (9 connections) — `src/libretro/PlayerOptions.hpp`
-- **L()** (3 connections) — `src/libretro/PlayerOptions.hpp`
-- **percent()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **readPlayerOptions()** (3 connections) — `src/libretro/PlayerOptions.cpp`
-- **french()** (2 connections) — `src/libretro/PlayerOptions.cpp`
-- **applyStereoSeparation()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **setFrench()** (1 connections) — `src/libretro/PlayerOptions.cpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **OptionGetter** (1 connections)
-- **OptionGetter** (1 connections) — `src/libretro/PlayerOptions.hpp`
+- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
+- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
+- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
+- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
+- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
+- **softfloat** (1 connections)
 
 ## Relationships
 
+- [Community 15](Community_15.md) (3 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
-- [Community 368](Community_368.md) (2 shared connections)
-- [Community 329](Community_329.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
-- [Community 638](Community_638.md) (1 shared connections)
+- [Community 398](Community_398.md) (2 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
+- [Community 233](Community_233.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/PlayerOptions.cpp`
-- `src/libretro/PlayerOptions.hpp`
+- `tests/fpu_decimal_oracle.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

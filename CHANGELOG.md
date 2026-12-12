@@ -73,6 +73,13 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-12 — Rejeu de Lost Blubb, X-tasie et Agony
+
+- Le banc Falcon/TT pilote le menu de Lost Blubb et le centrage de X-tasie à la souris.
+  Il saisit `spread.ntk` puis Retour dans Agony 1.3. Chaque parcours contrôle trois
+  captures de scènes avec des empreintes de régression (`snapshot`).
+  [Études de cas](docs/CASE_STUDIES.md#démos-falcon-et-tt-2026-12-04)
+
 ## 2026-12-12 — Son de bureau et transferts graphiques de Lockup
 
 - La capture de Lockup sur Falcon030 de série contient des craquements à

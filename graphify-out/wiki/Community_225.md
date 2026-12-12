@@ -1,23 +1,18 @@
 # Community 225
 
-> 25 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **Falcon030** (18 connections) — `docs/FALCON_BRINGUP.md`
-- **.startLine()** (10 connections) — `src/core/Videl.hpp`
-- **.onHbl()** (5 connections) — `src/core/Machine.hpp`
-- **.vblAtLine()** (5 connections) — `src/core/Videl.hpp`
-- **VIDEL** (5 connections) — `docs/FALCON_BRINGUP.md`
-- **VIDEL — `Videl.cpp` ↔ `falcon/videl.c` @ a03cd7c3 (ne pas réaligner)** (5 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.restoreFalconLines()** (4 connections) — `src/io/Mfp.hpp`
-- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (4 connections) — `docs/CASE_STUDIES.md`
+- **testFalconHostBusCycles()** (13 connections) — `tests/dsp56001_logic.cpp`
+- **Cycles de bus du 68030** (5 connections) — `docs/FALCON_BRINGUP.md`
 - **Falcon à 68040 générique** (4 connections) — `docs/FALCON_BRINGUP.md`
-- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
+- **Port hôte vu du 68030** (3 connections) — `docs/FALCON_BRINGUP.md`
+- **2026-12-04 — Falcon030 : le port hôte du DSP au rythme du 68030** (2 connections) — `CHANGELOG.md`
 - **Audio CD** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Démarrer jusqu’au bureau** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Lecteur de CD-ROM** (2 connections) — `docs/FALCON_BRINGUP.md`
-- **Sauvegardes d’état** (2 connections) — `docs/FALCON_BRINGUP.md`
 - **Ce que montre le banc (2026-12-05)** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Critères de clôture du premier jalon** (1 connections) — `docs/FALCON_BRINGUP.md`
 - **Diagnostiquer un défaut intermittent dans Lockup** (1 connections) — `docs/FALCON_BRINGUP.md`
@@ -32,32 +27,29 @@
 
 ## Relationships
 
-- [Community 167](Community_167.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 170](Community_170.md) (4 shared connections)
-- [Community 162](Community_162.md) (3 shared connections)
-- [Community 481](Community_481.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 635](Community_635.md) (1 shared connections)
-- [Community 193](Community_193.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 163](Community_163.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 402](Community_402.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
 - [Community 214](Community_214.md) (1 shared connections)
-- [Community 176](Community_176.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 - [Community 69](Community_69.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/CASE_STUDIES.md`
+- `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `src/core/Machine.hpp`
-- `src/core/Videl.hpp`
-- `src/io/Mfp.hpp`
+- `tests/dsp56001_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (59%)
-- INFERRED: 23 (41%)
+- EXTRACTED: 28 (65%)
+- INFERRED: 15 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

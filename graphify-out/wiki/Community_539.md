@@ -1,32 +1,30 @@
 # Community 539
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **HeatExecState** (11 connections) — `src/core/Cpu68k.cpp`
-- **epoch** (1 connections) — `src/core/Cpu68k.cpp`
-- **kLenSlots** (1 connections) — `src/core/Cpu68k.cpp`
-- **len** (1 connections) — `src/core/Cpu68k.cpp`
-- **pc** (1 connections) — `src/core/Cpu68k.cpp`
-- **pending** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotExt** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotLen** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotOp** (1 connections) — `src/core/Cpu68k.cpp`
-- **slotPc** (1 connections) — `src/core/Cpu68k.cpp`
+- **DebugWindows.hpp** (10 connections) — `src/gui/DebugWindows.hpp`
+- **DebugWindows.hpp** (8 connections) — `src/gui/DebugWindows.hpp`
+- **App** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
+- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
+- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
 
 ## Relationships
 
-- [Community 66](Community_66.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.cpp`
+- `src/gui/DebugWindows.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

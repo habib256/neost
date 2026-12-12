@@ -1,50 +1,42 @@
 # Community 325
 
-> 18 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **YM2149.cpp** (31 connections) — `src/core/YM2149.cpp`
-- **render()** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **ym_c10_noise_logic.cpp** (8 connections) — `tests/ym_c10_noise_logic.cpp`
-- **.applyRegs()** (6 connections) — `src/core/YM2149.hpp`
-- **.synthBlock()** (5 connections) — `src/core/YM2149.hpp`
-- **.synthesize()** (5 connections) — `src/core/YM2149.hpp`
-- **.updateFromRegs()** (5 connections) — `src/core/YM2149.hpp`
-- **YM2149::envWaves()** (4 connections) — `src/core/YM2149.cpp`
-- **setReg()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **testYmC10Noise()** (4 connections) — `tests/ym_c10_noise_logic.cpp`
-- **YM2149::dacTable()** (3 connections) — `src/core/YM2149.cpp`
-- **YM2149::tapApplyRegs()** (3 connections) — `src/core/YM2149.cpp`
-- **swing()** (3 connections) — `tests/ym_c10_noise_logic.cpp`
-- **mergeVoice()** (2 connections) — `src/core/YM2149.cpp`
-- **tonePeriod()** (2 connections) — `src/core/YM2149.cpp`
-- **array** (2 connections)
-- **vector** (2 connections)
-- **YM2149** (1 connections)
+- **MoiraInfo_cpp.h** (11 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::availabilityMask()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isAvailable()** (7 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::isValidExt()** (5 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **.availabilityMask()** (3 connections) — `extern/moira/Moira/Moira.h`
+- **Moira::getAddrMask()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasFPU()** (3 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Mode** (3 connections)
+- **Moira::getCacrMask()** (2 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasCPI()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasExternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasInternalFPU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
+- **Moira::hasMMU()** (1 connections) — `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Relationships
 
-- [Community 28](Community_28.md) (22 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 398](Community_398.md) (3 shared connections)
-- [Community 402](Community_402.md) (2 shared connections)
-- [Community 467](Community_467.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 381](Community_381.md) (1 shared connections)
+- [Community 2](Community_2.md) (8 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 16](Community_16.md) (2 shared connections)
+- [Community 424](Community_424.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/YM2149.cpp`
-- `src/core/YM2149.hpp`
-- `tests/ym_c10_noise_logic.cpp`
+- `extern/moira/Moira/Moira.h`
+- `extern/moira/Moira/MoiraInfo_cpp.h`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (83%)
-- INFERRED: 12 (17%)
+- EXTRACTED: 27 (82%)
+- INFERRED: 6 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

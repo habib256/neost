@@ -1,33 +1,28 @@
 # Community 633
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **MouseMode** (7 connections) — `src/io/Ikbd.hpp`
-- **Relecture adversariale pré-release (2026-08-01)** (4 connections) — `CHANGELOG.md`
-- **ABS** (1 connections) — `src/io/Ikbd.hpp`
-- **CURSOR** (1 connections) — `src/io/Ikbd.hpp`
-- **OFF** (1 connections) — `src/io/Ikbd.hpp`
-- **REL** (1 connections) — `src/io/Ikbd.hpp`
+- **OutputFilter** (6 connections) — `src/libretro/neost_libretro.cpp`
+- **dc** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **highHz** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **low** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **lowHz** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 423](Community_423.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/io/Ikbd.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (70%)
-- INFERRED: 3 (30%)
+- EXTRACTED: 6 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

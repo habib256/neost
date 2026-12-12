@@ -1,60 +1,62 @@
 # Community 95
 
-> 41 nodes
+> 48 nodes
 
 ## Key Concepts
 
 - **.code()** (75 connections) — `tools/run_falcon_dsp.py`
 - **make_freqswitch_test.py** (9 connections) — `tools/make_freqswitch_test.py`
 - **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **make_poll_test.py** (9 connections) — `tools/make_poll_test.py`
+- **make_poll_entry_test.py** (9 connections) — `tools/make_poll_entry_test.py`
 - **make_respulse_test.py** (9 connections) — `tools/make_respulse_test.py`
 - **make_spec512_test.py** (9 connections) — `tools/make_spec512_test.py`
+- **make_disk()** (8 connections) — `tools/make_doublerez_test.py`
+- **lines()** (5 connections) — `tools/make_doublerez_test.py`
+- **relative()** (4 connections) — `tools/make_doublerez_test.py`
+- **w()** (4 connections) — `tools/make_doublerez_test.py`
 - **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_poll_test.py`
+- **w()** (4 connections) — `tools/make_poll_entry_test.py`
 - **w()** (4 connections) — `tools/make_respulse_test.py`
+- **delay()** (3 connections) — `tools/make_doublerez_test.py`
+- **label()** (3 connections) — `tools/make_doublerez_test.py`
 - **dbra()** (3 connections) — `tools/make_freqswitch_test.py`
 - **w()** (3 connections) — `tools/make_freqswitch_test.py`
 - **dbra()** (3 connections) — `tools/make_overscan_lr.py`
 - **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_poll_test.py`
-- **lea_pc()** (3 connections) — `tools/make_poll_test.py`
+- **dbra()** (3 connections) — `tools/make_poll_entry_test.py`
+- **lea_pc()** (3 connections) — `tools/make_poll_entry_test.py`
 - **dbra()** (3 connections) — `tools/make_respulse_test.py`
 - **lea_pc()** (3 connections) — `tools/make_respulse_test.py`
 - **dbra()** (3 connections) — `tools/make_spec512_test.py`
 - **w()** (3 connections) — `tools/make_spec512_test.py`
-- **bcc_s()** (2 connections) — `tools/make_freqswitch_test.py`
-- **bra_s()** (2 connections) — `tools/make_freqswitch_test.py`
-- **l()** (2 connections) — `tools/make_freqswitch_test.py`
-- **label()** (2 connections) — `tools/make_freqswitch_test.py`
-- **wsum()** (2 connections) — `tools/make_freqswitch_test.py`
-- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
-- *... and 16 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [Community 3](Community_3.md) (51 shared connections)
+- [Community 3](Community_3.md) (48 shared connections)
 - [Community 177](Community_177.md) (11 shared connections)
-- [Community 485](Community_485.md) (5 shared connections)
-- [Community 36](Community_36.md) (5 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
 - [Community 108](Community_108.md) (4 shared connections)
-- [Community 641](Community_641.md) (2 shared connections)
+- [Community 496](Community_496.md) (4 shared connections)
+- [Community 485](Community_485.md) (3 shared connections)
+- [Community 613](Community_613.md) (2 shared connections)
 - [Community 131](Community_131.md) (1 shared connections)
 - [Community 691](Community_691.md) (1 shared connections)
 
 ## Source Files
 
+- `tools/make_doublerez_test.py`
 - `tools/make_freqswitch_test.py`
 - `tools/make_overscan_lr.py`
-- `tools/make_poll_test.py`
+- `tools/make_poll_entry_test.py`
 - `tools/make_respulse_test.py`
 - `tools/make_spec512_test.py`
 - `tools/run_falcon_dsp.py`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (48%)
-- INFERRED: 74 (52%)
+- EXTRACTED: 83 (53%)
+- INFERRED: 74 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

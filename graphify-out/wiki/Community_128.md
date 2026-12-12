@@ -1,6 +1,6 @@
 # Community 128
 
-> 41 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -29,37 +29,35 @@
 - **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (6 connections) — `docs/PERFORMANCE.md`
 - **checkNear()** (5 connections) — `tests/crossbar_logic.cpp`
 - **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
-- *... and 16 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Community 163](Community_163.md) (30 shared connections)
-- [Community 133](Community_133.md) (9 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 127](Community_127.md) (5 shared connections)
-- [Community 179](Community_179.md) (5 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 594](Community_594.md) (2 shared connections)
+- [Community 163](Community_163.md) (28 shared connections)
+- [Community 179](Community_179.md) (8 shared connections)
+- [Community 133](Community_133.md) (7 shared connections)
+- [Community 69](Community_69.md) (6 shared connections)
+- [Community 402](Community_402.md) (4 shared connections)
+- [Community 214](Community_214.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 398](Community_398.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 69](Community_69.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
+- [Community 225](Community_225.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
 - `docs/FALCON_BRINGUP.md`
 - `docs/PERFORMANCE.md`
-- `src/core/Bus.hpp`
-- `src/core/Crossbar.hpp`
 - `src/io/Dsp56001.hpp`
 - `tests/crossbar_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 134 (60%)
-- INFERRED: 90 (40%)
+- EXTRACTED: 129 (60%)
+- INFERRED: 87 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

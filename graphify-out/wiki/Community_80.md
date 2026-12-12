@@ -1,6 +1,6 @@
 # Community 80
 
-> 53 nodes
+> 57 nodes
 
 ## Key Concepts
 
@@ -18,32 +18,32 @@
 - **stage_tails()** (6 connections) — `tools/libretro_fuzz.py`
 - **state_core()** (6 connections) — `tools/libretro_fuzz.py`
 - **state_report()** (6 connections) — `tools/libretro_fuzz.py`
+- **Log** (5 connections) — `tools/libretro_fuzz.py`
 - **digest()** (5 connections) — `tools/libretro_fuzz.py`
 - **main()** (5 connections) — `tools/libretro_fuzz.py`
 - **same_state()** (5 connections) — `tools/libretro_fuzz.py`
 - **stage_chaos()** (5 connections) — `tools/libretro_fuzz.py`
 - **asan_env()** (5 connections) — `tools/run_libretro.py`
-- **asan_python()** (5 connections) — `tools/run_libretro.py`
 - **first_diff()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_cheats()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_content()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_profiles()** (4 connections) — `tools/libretro_fuzz.py`
 - **fresh()** (4 connections) — `tools/libretro_fuzz.py`
-- *... and 28 more nodes in this community*
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (8 shared connections)
+- [Community 646](Community_646.md) (11 shared connections)
 - [Community 58](Community_58.md) (7 shared connections)
-- [Community 142](Community_142.md) (4 shared connections)
+- [Community 36](Community_36.md) (5 shared connections)
 - [Community 32](Community_32.md) (3 shared connections)
-- [Community 206](Community_206.md) (3 shared connections)
 - [Community 39](Community_39.md) (2 shared connections)
+- [Community 206](Community_206.md) (2 shared connections)
 - [Community 303](Community_303.md) (2 shared connections)
-- [Community 454](Community_454.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
 - [Community 113](Community_113.md) (1 shared connections)
 - [Community 81](Community_81.md) (1 shared connections)
+- [Community 18](Community_18.md) (1 shared connections)
+- [Community 304](Community_304.md) (1 shared connections)
 - [Community 51](Community_51.md) (1 shared connections)
 
 ## Source Files
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 140 (99%)
+- EXTRACTED: 144 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

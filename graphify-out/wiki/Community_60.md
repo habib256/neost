@@ -1,11 +1,12 @@
 # Community 60
 
-> 113 nodes
+> 114 nodes
 
 ## Key Concepts
 
 - **HeatWindow** (126 connections) — `src/gui/HeatMapWindowState.hpp`
 - **HarnessStep** (4 connections) — `src/gui/HeatMapWindowState.hpp`
+- **Layout** (2 connections)
 - **deque** (1 connections)
 - **function** (1 connections)
 - **pair** (1 connections)
@@ -28,19 +29,21 @@
 - **dockLogged** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **dockWatch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 - **dragArmed** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **dragButton** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- *... and 88 more nodes in this community*
+- *... and 89 more nodes in this community*
 
 ## Relationships
 
-- [Community 662](Community_662.md) (5 shared connections)
 - [Community 82](Community_82.md) (3 shared connections)
 - [Community 388](Community_388.md) (2 shared connections)
 - [Community 146](Community_146.md) (2 shared connections)
 - [Community 618](Community_618.md) (2 shared connections)
+- [Community 662](Community_662.md) (2 shared connections)
+- [Community 141](Community_141.md) (1 shared connections)
+- [Community 221](Community_221.md) (1 shared connections)
 - [Community 552](Community_552.md) (1 shared connections)
+- [Community 223](Community_223.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 391](Community_391.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 129 (100%)
+- EXTRACTED: 130 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

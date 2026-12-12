@@ -33,10 +33,10 @@
 
 - [Community 98](Community_98.md) (6 shared connections)
 - [Community 74](Community_74.md) (4 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
 - [Community 424](Community_424.md) (3 shared connections)
 - [Community 145](Community_145.md) (3 shared connections)
 - [Community 2](Community_2.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
 - [Community 109](Community_109.md) (2 shared connections)
 - [Community 553](Community_553.md) (2 shared connections)
 - [Community 284](Community_284.md) (1 shared connections)

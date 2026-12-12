@@ -1,6 +1,6 @@
 # Community 37
 
-> 34 nodes
+> 33 nodes
 
 ## Key Concepts
 
@@ -22,26 +22,25 @@
 - **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
 - **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
 - **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **Path** (2 connections)
 - **one()** (1 connections) — `tools/run_falcon_demos.py`
 - **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
 - **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
 - **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
 - **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
 - **Démos de la scène sur le STE, le Falcon030 et le TT030 : lancement par le…** (1 connections) — `tools/run_falcon_demos.py`
-- *... and 9 more nodes in this community*
+- **--desk-mode : bureau de TOS 4 dans un mode Falcon (Cycedelic Knockout refuse le…** (1 connections) — `tools/run_falcon_demos.py`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 454](Community_454.md) (7 shared connections)
+- [Community 36](Community_36.md) (15 shared connections)
 - [Community 32](Community_32.md) (6 shared connections)
-- [Community 142](Community_142.md) (6 shared connections)
 - [Community 565](Community_565.md) (5 shared connections)
 - [Community 81](Community_81.md) (4 shared connections)
 - [Community 159](Community_159.md) (2 shared connections)
-- [Community 412](Community_412.md) (2 shared connections)
+- [Community 171](Community_171.md) (2 shared connections)
+- [Community 18](Community_18.md) (2 shared connections)
 - [Community 51](Community_51.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
 - [Community 646](Community_646.md) (1 shared connections)
 
 ## Source Files

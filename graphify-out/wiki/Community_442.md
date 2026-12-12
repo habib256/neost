@@ -1,36 +1,37 @@
 # Community 442
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
-- **Frame** (6 connections) — `src/core/Shifter.hpp`
-- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
-- **displayLines** (1 connections) — `src/core/Shifter.hpp`
-- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
-- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
-- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
-- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
-- **geo** (1 connections) — `src/core/Shifter.hpp`
-- **mode** (1 connections) — `src/core/Shifter.hpp`
-- **startRes** (1 connections) — `src/core/Shifter.hpp`
-- **sync** (1 connections) — `src/core/Shifter.hpp`
+- **RELEASES_PASSEES.md** (8 connections) — `docs/archive/RELEASES_PASSEES.md`
+- **0.6.3.md** (2 connections) — `docs/release-notes/0.6.3.md`
+- **0.6.4.md** (2 connections) — `docs/release-notes/0.6.4.md`
+- **0.6.5.md** (2 connections) — `docs/release-notes/0.6.5.md`
+- **0.7.0.md** (2 connections) — `docs/release-notes/0.7.0.md`
+- **0.7.2.md** (2 connections) — `docs/release-notes/0.7.2.md`
+- **NeoST 0.6.3 — NetUSBee USB and built-in networking** (1 connections) — `docs/release-notes/0.6.3.md`
+- **NeoST 0.6.4** (1 connections) — `docs/release-notes/0.6.4.md`
+- **NeoST 0.6.5** (1 connections) — `docs/release-notes/0.6.5.md`
 
 ## Relationships
 
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 398](Community_398.md) (1 shared connections)
+- [Community 232](Community_232.md) (4 shared connections)
+- [Community 369](Community_369.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
+- `docs/archive/RELEASES_PASSEES.md`
+- `docs/release-notes/0.6.3.md`
+- `docs/release-notes/0.6.4.md`
+- `docs/release-notes/0.6.5.md`
+- `docs/release-notes/0.7.0.md`
+- `docs/release-notes/0.7.2.md`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 13 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

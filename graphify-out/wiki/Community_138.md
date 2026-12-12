@@ -1,22 +1,14 @@
 # Community 138
 
-> 38 nodes
+> 30 nodes
 
 ## Key Concepts
 
 - **FalconTrace** (21 connections) — `src/core/FalconTrace.hpp`
 - **Kind** (9 connections) — `src/core/FalconTrace.hpp`
-- **.rdDsp()** (9 connections) — `src/core/Bus.hpp`
-- **.wrDsp()** (8 connections) — `src/core/Bus.hpp`
 - **Channel** (7 connections) — `src/core/FalconTrace.hpp`
-- **.wrCrossbar()** (6 connections) — `src/core/Bus.hpp`
-- **.wrVidel()** (6 connections) — `src/core/Bus.hpp`
-- **.active()** (6 connections) — `src/core/FalconTrace.hpp`
-- **.hostRead8()** (5 connections) — `src/io/Dsp56001.hpp`
 - **.restart()** (4 connections) — `src/core/FalconTrace.hpp`
 - **Lane** (3 connections) — `src/core/FalconTrace.hpp`
-- **dspHostChanged** (3 connections) — `src/core/Bus.hpp`
-- **dspSync** (3 connections) — `src/core/Bus.hpp`
 - **.setTrace()** (2 connections) — `src/core/Crossbar.hpp`
 - **.configure()** (2 connections) — `src/core/FalconTrace.hpp`
 - **.finish()** (2 connections) — `src/core/FalconTrace.hpp`
@@ -29,34 +21,34 @@
 - **detail_** (1 connections) — `src/core/FalconTrace.hpp`
 - **frame_** (1 connections) — `src/core/FalconTrace.hpp`
 - **DmaRead** (1 connections) — `src/core/FalconTrace.hpp`
-- *... and 13 more nodes in this community*
+- **DmaRecord** (1 connections) — `src/core/FalconTrace.hpp`
+- **DspHostRead** (1 connections) — `src/core/FalconTrace.hpp`
+- **DspHostWrite** (1 connections) — `src/core/FalconTrace.hpp`
+- **DspReceive** (1 connections) — `src/core/FalconTrace.hpp`
+- **DspTransmit** (1 connections) — `src/core/FalconTrace.hpp`
+- **Framebuffer** (1 connections) — `src/core/FalconTrace.hpp`
+- **RegisterWrite** (1 connections) — `src/core/FalconTrace.hpp`
+- **count** (1 connections) — `src/core/FalconTrace.hpp`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Community 133](Community_133.md) (9 shared connections)
-- [Community 14](Community_14.md) (7 shared connections)
-- [Community 127](Community_127.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 163](Community_163.md) (2 shared connections)
-- [Community 296](Community_296.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
+- [Community 133](Community_133.md) (4 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 402](Community_402.md) (2 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
 - [Community 6](Community_6.md) (1 shared connections)
-- [Community 128](Community_128.md) (1 shared connections)
-- [Community 170](Community_170.md) (1 shared connections)
-- [Community 77](Community_77.md) (1 shared connections)
-- [Community 179](Community_179.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
 - `src/core/Crossbar.hpp`
 - `src/core/FalconTrace.hpp`
-- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (65%)
-- INFERRED: 27 (35%)
+- EXTRACTED: 39 (93%)
+- INFERRED: 3 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

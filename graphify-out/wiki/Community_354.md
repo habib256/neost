@@ -1,39 +1,34 @@
 # Community 354
 
-> 17 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **HeatViewKey** (18 connections) — `src/gui/HeatMapWindowState.hpp`
-- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **cumulative** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **epoch** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **frozen** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **horizon** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **layoutSig** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **maxRef** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **panX** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **panY** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **show** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **sx** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **sy** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **trail** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
-- **zoom** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconOutput** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttFastRam** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMem** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
+- **ttOutput** (1 connections) — `src/android/AndroidRoms.hpp`
 
 ## Relationships
 
-- [Community 146](Community_146.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
+- [Community 604](Community_604.md) (7 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapWindowState.hpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
