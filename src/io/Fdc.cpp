@@ -1858,13 +1858,10 @@ uint8_t Fdc::readTrackST(uint8_t track, uint8_t side) {
     if (drive_[driveSel_].imgType == FloppyDisk::IMG_STX) return readTrackStx(track, side);
     if (auto* ov = stOverrideHere()) {
         // Relecture du flux écrit, comme le WD1772 l'a enregistré : $F5 → $A1 (CRC
-        // préchargé au premier), $F6 → $C2, $F7 → les deux octets de CRC calculés.
+        // préchargé à chaque fois), $F6 → $C2, $F7 → les deux octets de CRC calculés.
         // [B] WD177X-00 p. 1-13 (table), p. 1-15 (qui imprime FF pour F7, coquille face à la table).
-        // ⚠ [B] p. 1-13, 1-15 : CHAQUE $F5 initialise le CRC, pas le seul premier d'une suite. Écart
-        // non corrigé, sans effet sur les 3 $F5 exacts qu'exige la p. 1-18. Hors de ce format, ce que
-        // vaut le CRC est [F] : tranché par un format à 1 ou 2 $F5 relu sur un vrai 1772.
+        // [B] p. 1-13, 1-15 : CHAQUE $F5 initialise le CRC (valeur : WrittenTrack.hpp, kCrcAfterSync).
         uint16_t crc = 0xFFFF;
-        bool prevF5 = false;
         auto upd = [&](uint8_t b) {
             crc ^= uint16_t(b) << 8;
             for (int k = 0; k < 8; ++k)
@@ -1872,8 +1869,7 @@ uint8_t Fdc::readTrackST(uint8_t track, uint8_t side) {
         };
         for (uint8_t b : ov->raw) {
             if (bufferSize() >= bytesPerTrack()) break;
-            if (b == 0xF5) { if (!prevF5) crc = 0xFFFF; upd(0xA1); bufferAdd(0xA1); prevF5 = true; continue; }
-            prevF5 = false;
+            if (b == 0xF5) { crc = wdtrack::kCrcAfterSync; bufferAdd(0xA1); continue; }
             if (b == 0xF7) { bufferAdd(uint8_t(crc >> 8)); bufferAdd(uint8_t(crc)); continue; }
             const uint8_t v = (b == 0xF6) ? 0xC2 : b;
             upd(v); bufferAdd(v);
@@ -2457,9 +2453,12 @@ static std::vector<uint8_t> stxTrackWithSectorWrites(
     };
     std::vector<Patch> patches;
     auto byte = [&](size_t pos) { return bytes[pos % length]; };
+    // Le premier octet de synchro d'un READ TRACK réel n'est pas $A1 : le séparateur se cale dessus.
+    // [A] Pistes brutes de 21 images STX relevées sur de vraies disquettes (2026-12-12) : sur 18 300
+    //     marques de données, $14 (82 %), $C2 ou $E1, jamais $A1 ; l'ID varie davantage. Les deux
+    //     suivants sont $A1. Le CRC, lui, couvre bien A1 A1 A1 ([B] WD177X-00 p. 1-18).
     auto sync = [&](size_t pos, uint8_t mark) {
-        return byte(pos) == 0xA1 && byte(pos + 1) == 0xA1
-            && byte(pos + 2) == 0xA1 && byte(pos + 3) == mark;
+        return byte(pos + 1) == 0xA1 && byte(pos + 2) == 0xA1 && byte(pos + 3) == mark;
     };
     for (const auto& sector : track.sectors) {
         if (sector.saveIndex < 0 || size_t(sector.saveIndex) >= writes.size()
@@ -2476,6 +2475,7 @@ static std::vector<uint8_t> stxTrackWithSectorWrites(
         if (!sync(start, 0xFE)) continue;
         uint8_t header[8];
         for (size_t i = 0; i < 8; ++i) header[i] = byte(start + i);
+        header[0] = 0xA1;                                // cf. sync
         if (header[4] != sector.idTrack || header[5] != sector.idHead
                 || header[6] != sector.idSector || header[7] != sector.idSize
                 || byte(start + 8) != uint8_t(sector.idCrc >> 8)
@@ -2497,6 +2497,7 @@ static std::vector<uint8_t> stxTrackWithSectorWrites(
         if (!completeDump && start % length + (end - start) > length) continue;
         std::vector<uint8_t> record(4 + size);
         for (size_t i = 0; i < record.size(); ++i) record[i] = byte(dam + i);
+        record[0] = 0xA1;                                // cf. sync
         if (!std::equal(record.begin() + 4, record.end(), sector.pData)) continue;
         const uint16_t stored = (uint16_t(byte(end - 2)) << 8) | byte(end - 1);
         // Secteur à erreur CRC données (CRC sans RNF) : le CRC du dump est faux par

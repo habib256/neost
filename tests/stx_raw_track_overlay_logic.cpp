@@ -90,6 +90,12 @@ uint16_t checksum(const uint8_t* bytes, size_t size) {
     }
     return value;
 }
+// CRC d'un champ de la piste brute : la synchro compte A1 A1 A1, quel que soit l'octet relu.
+uint16_t fieldChecksum(const uint8_t* bytes, size_t size) {
+    std::vector<uint8_t> field(bytes, bytes + size);
+    field[0] = 0xA1;
+    return checksum(field.data(), size);
+}
 void put16(std::vector<uint8_t>& out, unsigned value) {
     out.push_back(uint8_t(value)); out.push_back(uint8_t(value >> 8));
 }
@@ -109,6 +115,10 @@ std::vector<uint8_t> dumpTrack() {
         std::fill_n(dump.begin()+dam+1, 512, uint8_t(0x31+sector));
         crc = checksum(dump.data()+dam-3, 516);
         dump[dam+513] = uint8_t(crc >> 8); dump[dam+514] = uint8_t(crc);
+        // Premier octet de synchro tel qu'un lecteur réel le rend : le CRC compte $A1, la piste
+        // brute porte $14, $C2 ou $E1 selon la phase (relevé sur 21 images STX).
+        dump[id-4] = sector ? 0xC2 : 0x14;
+        dump[dam-3] = sector ? 0xE1 : 0x14;
     }
     return dump;
 }
@@ -189,7 +199,7 @@ int testStxRawTrackOverlay() {
                 size_t dam = 140+(sector-1)*1000;
                 expected[dam] = sector==1?0xF8:0xFB;
                 std::fill_n(expected.begin()+dam+1,512,uint8_t(0x71+sector));
-                auto crc=checksum(expected.data()+dam-3,516);
+                auto crc=fieldChecksum(expected.data()+dam-3,516);
                 expected[dam+513]=uint8_t(crc>>8); expected[dam+514]=uint8_t(crc);
             }
             checkDump(checks,rig,expected);

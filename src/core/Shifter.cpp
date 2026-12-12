@@ -553,20 +553,34 @@ int Shifter::decodeLineIndices(int y, uint8_t* idx) const {
 int Shifter::steBorderBytes(uint32_t bm) {
     // Priorités des branches de recopie Hatari [D] video.c:4020-4075 @ f0736b24. Le retrait
     // court STE LOW se cumule avec +8 octets, pas le retrait MED ni LEFT_PLUS_2.
-    return (bm & (glue::LEFT_OFF | glue::LEFT_OFF_MED | glue::LEFT_OFF_2_STE_MED
-                  | glue::LEFT_PLUS_2)) ? 0 : 8;
+    // Le retrait long précharge un mot, en mode 336 px comme avec le scroll fin (cf. prefetchBytes).
+    if (bm & glue::LEFT_OFF) return 2;
+    return (bm & (glue::LEFT_OFF_MED | glue::LEFT_OFF_2_STE_MED | glue::LEFT_PLUS_2)) ? 0 : 8;
+}
+
+// Octets de plus lus par le scroll fin avec prefetch ($FF8265) : un mot par plan. Le retrait
+// gauche ouvre la ligne en haute résolution, où un mot suffit : 2 octets, pas 8 (ligne de
+// 230 + 2 = 232 octets).
+// [D] Hatari video.c:4233-4240 @ 36a8acf0 (« we don't add 8 bytes (see above), but 2 », limité à
+//     la ligne de 230 octets) ; [D] Steem SSE 4.2.1 glue.cpp:712 @ SVN r1514 (haute résolution au
+//     début de DE, bordure droite ouverte ou non).
+// [D-RTL] GSTMCU @ 4a6db7cc (transcription du schéma ST-4081) : sans NOSCROLL, la haute résolution
+//     avance DE d'un seul étage (gstmcu.v:892). Compteur lu par fx68k en fin de ligne, 2026-12-12 :
+//     186 octets sans préchargement, 188 avec, en scroll fin comme en mode 336 px.
+// [F] Aucune mesure sur un STE. Tranché par : $FF8205-09 relus après une telle ligne.
+int Shifter::prefetchBytes(uint32_t bm, Mode mode) {
+    if (bm & glue::LEFT_OFF) return 2;
+    return mode == Mode::Medium ? 4 : 8;
 }
 
 int Shifter::scrollCounterAdvance(int scanline) const {
-    if (steBorderFlag_ && frameMode_ != Mode::High) {
-        const uint32_t bm = scanline >= 0 && scanline < static_cast<int>(glue_.lines.size())
-            ? glue_.lines[scanline].borderMask : 0;
-        return steBorderBytes(bm);
-    }
+    const uint32_t bm = scanline >= 0 && scanline < static_cast<int>(glue_.lines.size())
+        ? glue_.lines[scanline].borderMask : 0;
+    if (steBorderFlag_ && frameMode_ != Mode::High) return steBorderBytes(bm);
     if (!hwScrollCount) return 0;
     if (frameMode_ == Mode::High) return 2;
     if (!hwScrollPrefetch) return 0;
-    return frameMode_ == Mode::Medium ? 4 : 8;
+    return prefetchBytes(bm, frameMode_);
 }
 
 // Décode UNE scanline active (display-enable) avec l'état COURANT des registres
@@ -1855,7 +1869,7 @@ void Shifter::renderGlueFrame() {
         //   0 sur ST/STF (chemin historique inchangé).
         if (lineHasDE && !vblank) {
             const int extra = lineBorder ? steBorderBytes(bm)
-                : (lineScroll && linePref ? (frameMode_ == Mode::Medium ? 4 : 8) : 0);
+                : (lineScroll && linePref ? prefetchBytes(bm, frameMode_) : 0);
             addr += static_cast<uint32_t>(glueLineBytes(sl) + static_cast<int>(lineWidth) * 2 + extra);
         }
         // Ajustement « Shifter arrêté » en fin de ligne du stop (≙ vc_.stopInc du

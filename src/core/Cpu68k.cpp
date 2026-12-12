@@ -2402,14 +2402,24 @@ void Cpu68k::addBusWaitCycles(int n) {
     state_->moira->setClock(state_->moira->getClock() + cpuTicks(state_->cpuMul, n));
 }
 
-// Wait states YM2149 PSG (port Hatari psg.c:PSG_WaitState). 4 cycles au PREMIER accès
-// de l'instruction ; les accès suivants de la MÊME instruction n'ajoutent rien (le cas
-// movem +4 cyc tous les 4 accès est omis : aucun logiciel réel n'accède au PSG via movem).
-void Cpu68k::addPsgWaitCycles() {
+// Wait states YM2149 PSG : 4 cycles au PREMIER accès de l'instruction. MOVEM en paie 4 de
+// plus tous les quatre mots ; les autres instructions n'en touchent pas plus de quatre.
+// [A] rapporté, sans machine nommée : Hatari psg.c:118-148 et :469 @ 36a8acf0 (« verified wait
+//     states », « measured on real STF ») — movem.l d1,(a1) 16+4 … movem.l d0-d7,(a1) 72+16.
+// Logiciels concernés (opcode MOVEM vers $FF8800 trouvé dans leurs disques) : Stormlord, Wings
+// of Death, Rick Dangerous II, Enchanted Land.
+// [F] Non modélisé : clr.b (a1) y est relevé à 12+8 (4 en lecture, 4 en écriture).
+void Cpu68k::addPsgWaitCycles(uint32_t addr) {
     if (instrStartClock_ != psgPrevInstrClock_) {         // nouvelle instruction → 4 cyc
         psgPrevInstrClock_ = instrStartClock_;
+        psgInstrWords_ = 1;
         addBusWaitCycles(4);
+        return;
     }
+    if (addr & 1) return;                                 // second octet du même mot
+    const uint16_t op = state_->moira->getIRD();
+    const bool movem = (op & 0xFB80) == 0x4880 && (op & 0x38) != 0;   // mode 0 : EXT
+    if (movem && psgInstrWords_++ % 4 == 0) addBusWaitCycles(4);
 }
 
 // Wait state MFP 68901 (port Hatari mfp.c : M68000_WaitState(4) sur CHAQUE handler de

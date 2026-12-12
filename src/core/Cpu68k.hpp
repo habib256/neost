@@ -188,7 +188,7 @@ public:
     //  - MFP 68901   : 4 cyc à CHAQUE accès registre (port M68000_WaitState(4)).
     //  - ACIA 6850   : 6 cyc à chaque accès + synchro E-Clock (0..8 cyc, port
     //    ACIA_AddWaitCycles) au PREMIER accès de l'instruction seulement.
-    void addPsgWaitCycles();
+    void addPsgWaitCycles(uint32_t addr);
     void addMfpWaitCycles();
     void addAciaWaitCycles();
 
@@ -432,6 +432,7 @@ private:
     // valeur à la dernière mémorisée pour savoir s'il s'agit du 1er accès de l'instr.
     // (équivaut au test `PrevClock != CyclesGlobalClockCounter` de Hatari).
     int64_t instrStartClock_   = -1;   // horloge au début de l'instruction en cours
+    int     psgInstrWords_ = 0;        // mots PSG déjà lus ou écrits par l'instruction (MOVEM)
     int64_t psgPrevInstrClock_ = -1;   // instr. du dernier accès PSG (wait 4 cyc)
     int64_t aciaPrevInstrClock_ = -1;  // instr. du dernier accès ACIA (synchro E-Clock)
 

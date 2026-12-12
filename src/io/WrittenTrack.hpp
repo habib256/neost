@@ -30,6 +30,16 @@ struct Sector {
 // [B] WD177X-00 p. 1-3 : G(x) = x^16 + x^12 + x^5 + 1, préchargé à un.
 uint16_t crc16(const uint8_t* buf, int n);
 
+// Registre de CRC après CHAQUE $F5 de WRITE TRACK : CRC de A1 A1 A1 depuis 0xFFFF, quel que
+// soit le nombre de $F5. Les trois $F5 du format usuel donnent la même valeur que la somme
+// octet par octet ; avec quatre ou plus, le CRC écrit se relit juste.
+// [B] WD177X-00 p. 1-13 (« F5 : Write A1 in MFM, Preset CRC ») et p. 1-15 (« by receipt of F5
+//     in MFM ») : le préchargement se répète à chaque $F5.
+// [D] Valeur : Steem SSE 4.2.1 fdc.cpp, TWD1772Crc::Reset @ SVN r1514 (« the same no matter how
+//     many address marks (Dragonflight) »). Le $FFFF de la fiche, pris à la lettre à chaque $F5,
+//     rendrait faux le format à trois $F5 de la p. 1-18.
+constexpr uint16_t kCrcAfterSync = 0xCDB4;
+
 // Flux WRITE TRACK brut (`raw`, `n` octets tels qu'écrits par le programme) →
 // secteurs dans l'ordre angulaire. `trackLen` borne la piste relue (octets MFM d'un
 // tour) : ce qui dépasse n'a pas trouvé de place avant l'index.

@@ -354,13 +354,13 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
         // Offset intra-ligne UNIQUEMENT si la ligne courante n'a pas déjà été rendue
         // (la < vc_.lineY = bordure droite : le stride de la ligne est déjà accumulé).
         if (la < disp2 && laEff >= lineY) {
-            // Port FIDÈLE de Video_CalculateAddress ([D] video.c:1600 @ f0736b24, 2026-07-02) :
-            // pour l'intra-ligne, Hatari NE lit PAS DisplayStart/EndCycle de la Glue —
-            // il RECONSTRUIT le départ (ds) et la TAILLE (CurSize) depuis le
-            // borderMask :  LEFT_OFF → ds = LINE_START_CYCLE_71 = **0** (pas le
-            // HDE_On_Hi=4 de la Glue !), LEFT_PLUS_2 → 52 ; fin = ds + CurSize×2
-            // avec CurSize par la table de bordures (fullscreen = 230). L'ancienne
-            // version NeoST (ds = displayStartCycle, taille = (End−Start)/2 = 229)
+            // Départ (ds) et taille de la ligne depuis le borderMask, comme Video_CalculateAddress
+            // ([D] video.c:1600 @ f0736b24) : fin = ds + taille × 2, par la table de bordures
+            // (fullscreen = 230). Le retrait gauche part du cycle 4, date d'ouverture du DE.
+            // [D-RTL] GSTMCU @ 4a6db7cc (transcription du schéma ST-4081) lu par fx68k, compteur
+            // relevé tous les 16 cycles de la ligne, 2026-12-12. Hatari part du cycle 0 et retire
+            // 2 octets : même valeur pendant la ligne, 2 octets de moins une fois le DE fermé.
+            // L'ancienne version NeoST (ds = displayStartCycle, taille = (End−Start)/2 = 229)
             // était fausse de 2-4 octets sur les lignes à tricks → le stabilisateur
             // beam-sync d'Enchanted Land en jeu (poll $8209 sur lignes fullscreen)
             // se calait −16 cyc vs Hatari (freq 360/368 au lieu de 376/384) → ses
@@ -380,7 +380,8 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
                     bm = lineMask;
                     leftOff = (bm & glue::LEFT_OFF) != 0;
                     int curSize = 160;                                // BORDERBYTES_NORMAL
-                    if (leftOff)                       curSize += 26; // BORDERBYTES_LEFT
+                    const bool preload = glue.steBorder() || glue.scrollPrefetch();
+                    if (leftOff)                       curSize += 26 + (preload ? 2 : 0);
                     // Retrait gauche COURT du STE : +20 o comme les autres masques
                     // ([D] video.c:1514-1517 @ f0736b24, BORDERBYTES_LEFT_2_STE). Il manquait ici
                     // alors que glueLineBytes() le crédite déjà — la ligne faisait
@@ -388,7 +389,7 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
                     // l'offset intra-ligne, et la borne de gel LineEndCycle tombait
                     // 40 cycles trop tôt. Ordre repris d'Hatari : LEFT_OFF garde la
                     // priorité, LEFT_PLUS_2 reste APRÈS les variantes STE.
-                    else if (bm & glue::LEFT_OFF_2_STE) curSize += 20 + (glue.steBorder() ? 8 : 0);
+                    else if (bm & glue::LEFT_OFF_2_STE) curSize += 20 + (preload ? 8 : 0);
                     else if (bm & glue::LEFT_OFF_2_STE_MED) curSize += 20;
                     else if (bm & glue::LEFT_PLUS_2)   curSize += 2;
                     else if (glue.steBorder())        curSize += 8;
@@ -398,8 +399,11 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
                     else if (bm & glue::RIGHT_OFF)     curSize += 44; // BORDERBYTES_RIGHT
                     if (bm & glue::RIGHT_OFF_FULL)     curSize += 22; // BORDERBYTES_RIGHT_FULL
                     if (bm & glue::LEFT_PLUS_2)        ds = 52;       // LINE_START_CYCLE_60
-                    else if (leftOff)                  ds = 0;        // LINE_START_CYCLE_71
-                    else if (glue.steBorder() || glue.scrollPrefetch()) ds = lineStart - 16;
+                    else if (leftOff)                  ds = preload ? 0 : 4;   // HDE_On en haute résolution, un mot plus tôt avec préchargement
+                    // Retrait court du STE : 20 octets, donc 40 cycles plus tôt ; le préchargement
+                    // du scroll fin en ajoute 16 ([D-RTL] même relevé).
+                    else if (bm & glue::LEFT_OFF_2_STE) ds = lineStart - 40 - (preload ? 16 : 0);
+                    else if (preload)                  ds = lineStart - 16;
                     lineBytes = curSize;
                 }
             }
@@ -417,9 +421,6 @@ uint32_t VideoCounter::read(int64_t fc, GlueView& glue, bool lineLenRead) const 
             }
             int nb = (Xc - ds) >> 1;                    // 2 cycles par octet
             nb &= ~1;                                   // le shifter lit par MOTS
-            // Bordure gauche ouverte : 2 octets de moins que la valeur théorique
-            // (26 octets non multiples de 4 cycles) — SANS garde nb>0, comme Hatari.
-            if (leftOff) nb -= 2;
             if (bm & glue::NO_DE) nb = 0;
             addr += static_cast<uint32_t>(nb);
         }

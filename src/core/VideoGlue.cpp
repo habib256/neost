@@ -1496,7 +1496,7 @@ bool Shifter::glueSelfTest() {
         chk("left2ste 336 DE_start", glue_.lines[100].displayStartCycle, T.Preload_Start_Hi);
         chk("left2ste 336 extra", scrollCounterAdvance(100), 8);
         run({ {100,2,1,0x02}, {100,8,1,0x00} });
-        chk("leftoff 336 no extra", scrollCounterAdvance(100), 0);
+        chk("leftoff 336 one word", scrollCounterAdvance(100), 2);
         steBorderFlag_ = false;
 
         // Latch 336 px et save-state : mêmes MMIO que le programme oracle.
@@ -1540,6 +1540,16 @@ bool Shifter::glueSelfTest() {
         chk("8264 keeps prefetch", hwScrollPrefetch, true);
         chk("8264 offset", hwScrollCount, 3);
         chk("8264 stride prefetch", scrollCounterAdvance(), 8);
+        // Ligne ouverte en haute résolution (retrait gauche) : un mot, pas un par plan (E605, STE).
+        if (glue_.lines.size() <= 100) glue_.lines.resize(101);
+        {
+            const uint32_t saved = glue_.lines[100].borderMask;
+            glue_.lines[100].borderMask = glue::LEFT_OFF;
+            chk("leftoff prefetch 1 word", scrollCounterAdvance(100), 2);
+            glue_.lines[100].borderMask = glue::RIGHT_OFF;
+            chk("rightoff prefetch 4 words", scrollCounterAdvance(100), 8);
+            glue_.lines[100].borderMask = saved;
+        }
         // … et sans $FF8265 > 0 préalable (NOSCROLL = 1 depuis le reset) : pas de prefetch.
         reset(); sync = 2; beginFrame(); write8(0xFF8264, 3);
         chk("8264 no prefetch", hwScrollPrefetch, false);

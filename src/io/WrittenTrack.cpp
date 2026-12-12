@@ -47,7 +47,6 @@ std::vector<uint8_t> readback(const uint8_t* raw, int n, int trackLen, std::vect
     std::vector<uint8_t> disk, sync;                   // octets relus, 1 = A1 de synchro
     disk.reserve(size_t(std::max(trackLen, 0)));
     uint16_t crc = 0xFFFF;
-    bool prevF5 = false;
     auto upd = [&](uint8_t b) {
         crc ^= uint16_t(b) << 8;
         for (int k = 0; k < 8; ++k)
@@ -56,8 +55,7 @@ std::vector<uint8_t> readback(const uint8_t* raw, int n, int trackLen, std::vect
     auto put = [&](uint8_t b, uint8_t s) { disk.push_back(b); sync.push_back(s); };
     for (int i = 0; i < n && int(disk.size()) < trackLen; ++i) {
         const uint8_t b = raw[i];
-        if (b == 0xF5) { if (!prevF5) crc = 0xFFFF; upd(0xA1); put(0xA1, 1); prevF5 = true; continue; }
-        prevF5 = false;
+        if (b == 0xF5) { crc = kCrcAfterSync; put(0xA1, 1); continue; }
         if (b == 0xF7) { const uint16_t c = crc; put(uint8_t(c >> 8), 0); put(uint8_t(c), 0); continue; }
         const uint8_t v = (b == 0xF6) ? 0xC2 : b;
         upd(v); put(v, b == 0xF6 ? 2 : 0);

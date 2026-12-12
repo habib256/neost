@@ -391,6 +391,8 @@ FULL = FAST + [
     ("spec512-truth", "Images Spectrum 512 contre leur décodage (logiciel réel, 0 pixel faux)",
      [sys.executable, str(TOOLS / "run_spec512_truth.py")]),
     # Une écriture du CPU, la trame qui sort : NeoST contre les RTL, pixel par pixel.
+    ("stcpu-counter", "Compteur vidéo du STE, bordure gauche ouverte et scroll fin (fx68k + GSTMCU)",
+     [sys.executable, str(TOOLS / "run_stcpu_counter.py")]),
     ("stcpu-raster", "Banc au pixel (fx68k + GSTMCU, une impulsion 60 Hz à chaque date)",
      [sys.executable, str(TOOLS / "run_stcpu_raster.py")]),
     # Machine GLUE du STE contre le modèle : une impulsion à chaque phase de la ligne.
