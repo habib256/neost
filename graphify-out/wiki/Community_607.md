@@ -1,12 +1,13 @@
 # Community 607
 
-> 17 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **EnvOverrides** (9 connections) — `src/gui/AppConfig.hpp`
 - **MidiInDev** (9 connections) — `src/gui/AppConfig.hpp`
 - **MidiOutDev** (6 connections) — `src/gui/AppConfig.hpp`
+- **persistableConfig()** (6 connections) — `src/gui/AppConfig.cpp`
 - **string** (4 connections)
 - **vector** (2 connections)
 - **channel** (1 connections) — `src/gui/AppConfig.hpp`
@@ -24,21 +25,24 @@
 
 ## Relationships
 
-- [Community 21](Community_21.md) (4 shared connections)
+- [Community 21](Community_21.md) (5 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 223](Community_223.md) (1 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 354](Community_354.md) (1 shared connections)
 
 ## Source Files
 
+- `src/gui/AppConfig.cpp`
 - `src/gui/AppConfig.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 28 (90%)
+- INFERRED: 3 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

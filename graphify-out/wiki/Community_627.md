@@ -1,27 +1,29 @@
 # Community 627
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_mouse_source_tuning()** (5 connections) — `tools/run_libretro.py`
-- **move()** (3 connections) — `tools/run_libretro.py`
-- **cursor()** (2 connections) — `tools/run_libretro.py`
-- **Mesure le mouvement reçu par GEM sur les deux manettes et la souris hôte.** (1 connections) — `tools/run_libretro.py`
+- **Mc146818.hpp** (7 connections) — `src/io/Mc146818.hpp`
+- **encode()** (2 connections) — `src/io/Mc146818.hpp`
+- **encodeHour()** (2 connections) — `src/io/Mc146818.hpp`
+- **alarmMatches()** (1 connections) — `src/io/Mc146818.hpp`
+- **periodicTicks()** (1 connections) — `src/io/Mc146818.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 116](Community_116.md) (1 shared connections)
+- [Community 124](Community_124.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/io/Mc146818.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

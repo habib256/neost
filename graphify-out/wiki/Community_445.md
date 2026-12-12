@@ -1,32 +1,34 @@
 # Community 445
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
-- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
-- **l()** (2 connections) — `tools/make_overscan_lr.py`
-- **label()** (2 connections) — `tools/make_overscan_lr.py`
-- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
+- **PsgResetRig** (12 connections) — `tests/psg_reset_logic.cpp`
+- **.write()** (2 connections) — `tests/psg_reset_logic.cpp`
+- **vector** (1 connections)
+- **Bus** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portACalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **portBCalls** (1 connections) — `tests/psg_reset_logic.cpp`
+- **printed** (1 connections) — `tests/psg_reset_logic.cpp`
+- **psg** (1 connections) — `tests/psg_reset_logic.cpp`
 
 ## Relationships
 
-- [Community 26](Community_26.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_overscan_lr.py`
+- `tests/psg_reset_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

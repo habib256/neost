@@ -1,43 +1,37 @@
 # Community 230
 
-> 18 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
-- **main()** (14 connections) — `tools/run_fx68k_bench.py`
-- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
-- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
-- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
-- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
-- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
-- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
-- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
-- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
-- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
-- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
-- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
-- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
-- **Path** (2 connections)
-- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
-- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
-- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
+- **impl_** (16 connections) — `src/core/EmuFiber.hpp`
+- **condition_variable** (1 connections)
+- **mutex** (1 connections)
+- **size_t** (1 connections)
+- **pthread_t** (1 connections)
+- **cv** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiber** (1 connections) — `src/core/EmuFiber.cpp`
+- **fiberTurn** (1 connections) — `src/core/EmuFiber.cpp`
+- **host** (1 connections) — `src/core/EmuFiber.cpp`
+- **m** (1 connections) — `src/core/EmuFiber.cpp`
+- **map** (1 connections) — `src/core/EmuFiber.cpp`
+- **mapBytes** (1 connections) — `src/core/EmuFiber.cpp`
+- **quit** (1 connections) — `src/core/EmuFiber.cpp`
+- **thread** (1 connections) — `src/core/EmuFiber.cpp`
+- **ucontext_t** (1 connections)
 
 ## Relationships
 
-- [Community 81](Community_81.md) (5 shared connections)
-- [Community 131](Community_131.md) (4 shared connections)
-- [Community 107](Community_107.md) (4 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 111](Community_111.md) (2 shared connections)
+- [Community 59](Community_59.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_fx68k_bench.py`
+- `src/core/EmuFiber.cpp`
+- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

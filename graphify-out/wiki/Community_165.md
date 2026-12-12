@@ -1,6 +1,6 @@
 # Community 165
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
 - **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
 - **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **3. Réglages de la borne — `/etc/neost-kiosk.conf`** (2 connections) — `packaging/raspberry/README.md`
 - **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
 - **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
 - **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
@@ -23,10 +24,10 @@
 
 ## Relationships
 
-- [Community 94](Community_94.md) (2 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
+- [Community 558](Community_558.md) (3 shared connections)
+- [Community 118](Community_118.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
-- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
@@ -34,8 +35,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (81%)
-- INFERRED: 4 (19%)
+- EXTRACTED: 17 (77%)
+- INFERRED: 5 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

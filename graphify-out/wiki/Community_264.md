@@ -1,41 +1,39 @@
 # Community 264
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.load()** (6 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.save()** (5 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.responseDue()** (3 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **vector** (2 connections)
-- **Ikbd** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **k** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **live** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **m** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
-- **s** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **Ext** (14 connections) — `src/io/Fpu.hpp`
+- **.genOp()** (14 connections) — `src/io/Fpu.hpp`
+- **.dToExt()** (5 connections) — `src/io/Fpu.hpp`
+- **.romConstant()** (5 connections) — `src/io/Fpu.hpp`
+- **.setCC()** (5 connections) — `src/io/Fpu.hpp`
+- **.toE()** (5 connections) — `src/io/Fpu.hpp`
+- **.toF()** (4 connections) — `src/io/Fpu.hpp`
+- **11. FPU 68881 — opérations et conversions (actualisé le 2026-10-18)** (4 connections) — `docs/HATARI_MAPPING.md`
+- **.extToD()** (3 connections) — `src/io/Fpu.hpp`
+- **.Ext()** (1 connections) — `src/io/Fpu.hpp`
+- **man** (1 connections) — `src/io/Fpu.hpp`
+- **pad_** (1 connections) — `src/io/Fpu.hpp`
+- **se** (1 connections) — `src/io/Fpu.hpp`
 
 ## Relationships
 
-- [Community 37](Community_37.md) (6 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 197](Community_197.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
+- [Community 143](Community_143.md) (18 shared connections)
+- [Community 159](Community_159.md) (8 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_cpu_serial_logic.cpp`
+- `docs/HATARI_MAPPING.md`
+- `src/io/Fpu.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (68%)
-- INFERRED: 9 (32%)
+- EXTRACTED: 30 (65%)
+- INFERRED: 16 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

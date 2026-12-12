@@ -1,34 +1,37 @@
 # Community 451
 
-> 7 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
-- **neost_load_state()** (4 connections) — `src/web/main_web.cpp`
-- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
-- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
-- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
-- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
-- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
+- **CartDevice** (10 connections) — `src/core/CartDevice.hpp`
+- **.addCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.refreshUds()** (6 connections) — `src/core/Bus.hpp`
+- **.removeCartDevice()** (6 connections) — `src/core/Bus.hpp`
+- **.rom3Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.rom4Read()** (1 connections) — `src/core/CartDevice.hpp`
+- **.udsCycle()** (1 connections) — `src/core/CartDevice.hpp`
+- **.wantsUds()** (1 connections) — `src/core/CartDevice.hpp`
+- **.~CartDevice()** (1 connections) — `src/core/CartDevice.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (10 shared connections)
-- [Community 319](Community_319.md) (2 shared connections)
-- [Community 372](Community_372.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 14](Community_14.md) (4 shared connections)
+- [Community 49](Community_49.md) (3 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 594](Community_594.md) (2 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/core/Bus.hpp`
+- `src/core/CartDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (86%)
-- INFERRED: 3 (14%)
+- EXTRACTED: 16 (70%)
+- INFERRED: 7 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

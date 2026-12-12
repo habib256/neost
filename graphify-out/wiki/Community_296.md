@@ -1,39 +1,39 @@
 # Community 296
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **stx_deleted_track_logic.cpp** (16 connections) — `tests/stx_deleted_track_logic.cpp`
-- **testStxDeletedTrack()** (7 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Checks** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **verifyTrack()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **formattedTrack()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **crc16()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **main()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.equal()** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **vector** (1 connections)
-- **count** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **failures** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **DriveSoundMix.cpp** (15 connections) — `src/audio/DriveSoundMix.cpp`
+- **.load()** (10 connections) — `src/audio/DriveSoundMix.hpp`
+- **.readWav()** (7 connections) — `src/audio/DriveSoundMix.hpp`
+- **joinLoop()** (3 connections) — `src/audio/DriveSoundMix.cpp`
+- **shapeClip()** (3 connections) — `src/audio/DriveSoundMix.cpp`
+- **vector** (3 connections)
+- **.reset()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **.loaded()** (2 connections) — `src/audio/DriveSoundMix.hpp`
+- **DriveSoundMix::reset()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le16()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **le32()** (2 connections) — `src/audio/DriveSoundMix.cpp`
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 215](Community_215.md) (5 shared connections)
+- [Community 371](Community_371.md) (4 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 174](Community_174.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stx_deleted_track_logic.cpp`
+- `src/audio/DriveSoundMix.cpp`
+- `src/audio/DriveSoundMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 29 (85%)
+- INFERRED: 5 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

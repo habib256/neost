@@ -1,6 +1,6 @@
 # Community 353
 
-> 21 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -8,10 +8,8 @@
 - **Précision cycle — modèle, acquis, restant (oracle : Hatari)** (7 connections) — `docs/CYCLE_ACCURACY.md`
 - **2. Le modèle d'Hatari (l'architecture cible)** (6 connections) — `docs/CYCLE_ACCURACY.md`
 - **.syncFrameEnd_()** (5 connections) — `src/core/Machine.hpp`
-- **.commitScanline()** (4 connections) — `src/core/Shifter.hpp`
 - **3. Ce qui est ACQUIS (phases 0-6 + extensions)** (4 connections) — `docs/CYCLE_ACCURACY.md`
 - **Geometry** (3 connections) — `tools/libretro_frontend.py`
-- **P1 — Registres vidéo STE : 2 restes** (2 connections) — `docs/CYCLE_ACCURACY.md`
 - **P2 — Restes vidéo « plan »** (2 connections) — `docs/CYCLE_ACCURACY.md`
 - **P3 — Précision « démos extrêmes »** (2 connections) — `docs/CYCLE_ACCURACY.md`
 - **1. Pourquoi — le timing au cycle change le comportement** (1 connections) — `docs/CYCLE_ACCURACY.md`
@@ -28,29 +26,25 @@
 
 ## Relationships
 
-- [Community 114](Community_114.md) (3 shared connections)
-- [Community 197](Community_197.md) (2 shared connections)
+- [Community 5](Community_5.md) (5 shared connections)
 - [Community 39](Community_39.md) (1 shared connections)
-- [Community 169](Community_169.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 558](Community_558.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/CYCLE_ACCURACY.md`
 - `src/core/Machine.hpp`
-- `src/core/Shifter.hpp`
 - `tools/libretro_frontend.py`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (71%)
-- INFERRED: 10 (29%)
+- EXTRACTED: 22 (73%)
+- INFERRED: 8 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,13 +1,15 @@
 # Community 52
 
-> 18 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **Device** (16 connections) — `src/audio/MidiInHost.hpp`
+- **KeyZone** (14 connections) — `src/audio/MidiZones.hpp`
 - **Want** (9 connections) — `src/audio/MidiInHost.hpp`
 - **string** (3 connections)
 - **vector** (3 connections)
+- **.operator==()** (1 connections) — `src/audio/MidiZones.hpp`
 - **closing** (1 connections) — `src/audio/MidiInHost.hpp`
 - **configIndex** (1 connections) — `src/audio/MidiInHost.hpp`
 - **forceChannel** (1 connections) — `src/audio/MidiInHost.hpp`
@@ -22,21 +24,26 @@
 - **name** (1 connections) — `src/audio/MidiInHost.hpp`
 - **uid** (1 connections) — `src/audio/MidiInHost.hpp`
 - **zones** (1 connections) — `src/audio/MidiInHost.hpp`
+- **channel** (1 connections) — `src/audio/MidiZones.hpp`
+- **hi** (1 connections) — `src/audio/MidiZones.hpp`
+- **lo** (1 connections) — `src/audio/MidiZones.hpp`
+- **transpose** (1 connections) — `src/audio/MidiZones.hpp`
 
 ## Relationships
 
-- [Community 220](Community_220.md) (5 shared connections)
-- [Community 223](Community_223.md) (2 shared connections)
+- [Community 220](Community_220.md) (8 shared connections)
+- [Community 223](Community_223.md) (4 shared connections)
+- [Community 607](Community_607.md) (1 shared connections)
 - [Community 101](Community_101.md) (1 shared connections)
-- [Community 139](Community_139.md) (1 shared connections)
 
 ## Source Files
 
 - `src/audio/MidiInHost.hpp`
+- `src/audio/MidiZones.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
+- EXTRACTED: 39 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

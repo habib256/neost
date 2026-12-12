@@ -1,51 +1,45 @@
 # Community 194
 
-> 41 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **osk_core()** (17 connections) — `tools/run_libretro.py`
-- **osk_typed()** (17 connections) — `tools/run_libretro.py`
-- **osk_parts()** (10 connections) — `tools/run_libretro.py`
-- **play()** (10 connections) — `tools/run_libretro.py`
-- **case_osk_runahead()** (8 connections) — `tools/run_libretro.py`
-- **osk_script()** (7 connections) — `tools/run_libretro.py`
-- **case_osk_help_release()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_one_shot()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_state()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_timing()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_type()** (6 connections) — `tools/run_libretro.py`
-- **case_state_callback_key()** (6 connections) — `tools/run_libretro.py`
-- **case_osk_closed_image()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_help_pause()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_media_menu()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_make()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_layout()** (4 connections) — `tools/run_libretro.py`
-- **show_and_type()** (4 connections) — `tools/run_libretro.py`
-- **case_osk_pointer()** (4 connections) — `tools/run_libretro.py`
-- **case_mouse_held_across_reset()** (3 connections) — `tools/run_libretro.py`
-- **after()** (2 connections) — `tools/run_libretro.py`
-- **block()** (2 connections) — `tools/run_libretro.py`
-- **hold()** (2 connections) — `tools/run_libretro.py`
-- **Un bouton et la touche hôte qui se recouvrent ne tapent qu'un seul caractère.** (1 connections) — `tools/run_libretro.py`
-- **Caractères rangés par le programme témoin (la plus longue des copies en RAM).** (1 connections) — `tools/run_libretro.py`
-- *... and 16 more nodes in this community*
+- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_transfer_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_transfer_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_transfer_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **live** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_transfer_logic.cpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (22 shared connections)
-- [Community 195](Community_195.md) (6 shared connections)
-- [Community 288](Community_288.md) (3 shared connections)
-- [Community 123](Community_123.md) (2 shared connections)
+- [Community 205](Community_205.md) (5 shared connections)
+- [Community 467](Community_467.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `tests/acsi_transfer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

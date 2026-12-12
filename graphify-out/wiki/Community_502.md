@@ -1,37 +1,39 @@
 # Community 502
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **.falconAudio()** (6 connections) — `src/core/Machine.hpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **2026-11-27 — Restes de la chasse : TAI au RESET, états forgés, web, fuzz des archives** (4 connections) — `CHANGELOG.md`
-- **filterAudio()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **FdcSound** (14 connections) — `src/io/Fdc.hpp`
+- **.onEvent()** (4 connections) — `src/audio/DriveSound.hpp`
+- **Index** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOff** (1 connections) — `src/io/Fdc.hpp`
+- **MotorOn** (1 connections) — `src/io/Fdc.hpp`
+- **Seek** (1 connections) — `src/io/Fdc.hpp`
+- **Step** (1 connections) — `src/io/Fdc.hpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (5 shared connections)
-- [Community 558](Community_558.md) (2 shared connections)
-- [Community 121](Community_121.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 62](Community_62.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 174](Community_174.md) (2 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 371](Community_371.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
+- [Community 96](Community_96.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 - [Community 373](Community_373.md) (1 shared connections)
-- [Community 376](Community_376.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/core/Machine.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/audio/DriveSound.hpp`
+- `src/io/Fdc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (50%)
-- INFERRED: 10 (50%)
+- EXTRACTED: 14 (82%)
+- INFERRED: 3 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

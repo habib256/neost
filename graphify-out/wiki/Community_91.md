@@ -1,51 +1,62 @@
 # Community 91
 
-> 23 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **.close()** (2 connections) — `src/core/Tracer.hpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
-- **ownsFile_** (1 connections) — `src/core/Tracer.hpp`
+- **.write8()** (39 connections) — `src/io/Scc.hpp`
+- **ErrorModeRig** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **Rig** (11 connections) — `tests/selftest_scc.cpp`
+- **testSccRxErrorMode()** (11 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **ExtendedRig** (7 connections) — `tests/scc_extended_read_logic.cpp`
+- **scc_rx_error_mode_logic.cpp** (6 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.write()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.lockError()** (5 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.read()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
+- **.write()** (4 connections) — `tests/scc_extended_read_logic.cpp`
+- **.pending()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.pop()** (4 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.read()** (3 connections) — `tests/scc_extended_read_logic.cpp`
+- **.wr()** (3 connections) — `tests/selftest_scc.cpp`
+- **.rr()** (3 connections) — `tests/selftest_scc.cpp`
+- **.resetError()** (3 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.ErrorModeRig()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **.extended()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **.ExtendedRig()** (2 connections) — `tests/scc_extended_read_logic.cpp`
+- **.command()** (2 connections) — `tests/selftest_scc.cpp`
+- **.arm()** (2 connections) — `tests/selftest_scc.cpp`
+- **main()** (2 connections) — `tests/scc_rx_error_mode_logic.cpp`
+- **Scc** (1 connections)
+- **scc** (1 connections) — `tests/scc_extended_read_logic.cpp`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Community 558](Community_558.md) (6 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 243](Community_243.md) (11 shared connections)
+- [Community 579](Community_579.md) (8 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 85](Community_85.md) (4 shared connections)
+- [Community 242](Community_242.md) (3 shared connections)
+- [Community 20](Community_20.md) (3 shared connections)
+- [Community 252](Community_252.md) (2 shared connections)
+- [Community 270](Community_270.md) (2 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 359](Community_359.md) (1 shared connections)
+- [Community 462](Community_462.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
+- `src/io/Scc.hpp`
+- `tests/scc_extended_read_logic.cpp`
+- `tests/scc_rx_error_mode_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (77%)
-- INFERRED: 10 (23%)
+- EXTRACTED: 51 (52%)
+- INFERRED: 47 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

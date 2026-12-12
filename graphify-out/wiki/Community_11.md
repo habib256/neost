@@ -1,11 +1,10 @@
 # Community 11
 
-> 130 nodes
+> 129 nodes
 
 ## Key Concepts
 
-- **ConfigUi** (138 connections) — `src/gui/ConfigWindow.hpp`
-- **Machine** (2 connections) — `src/gui/ConfigWindow.hpp`
+- **ConfigUi** (139 connections) — `src/gui/ConfigWindow.hpp`
 - **array** (1 connections)
 - **vector** (1 connections)
 - **cartsDir** (1 connections) — `src/gui/ConfigWindow.hpp`
@@ -29,14 +28,15 @@
 - **midiLateBytes** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **midiNetEdit** (1 connections) — `src/gui/ConfigWindow.hpp`
 - **midiNetInit** (1 connections) — `src/gui/ConfigWindow.hpp`
-- *... and 105 more nodes in this community*
+- **midiNetLost** (1 connections) — `src/gui/ConfigWindow.hpp`
+- *... and 104 more nodes in this community*
 
 ## Relationships
 
+- [Community 86](Community_86.md) (3 shared connections)
 - [Community 472](Community_472.md) (2 shared connections)
 - [Community 93](Community_93.md) (2 shared connections)
 - [Community 607](Community_607.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
 - [Community 300](Community_300.md) (1 shared connections)
 - [Community 21](Community_21.md) (1 shared connections)
 

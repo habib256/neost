@@ -1,6 +1,6 @@
 # Community 141
 
-> 72 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -26,25 +26,25 @@
 - **benchMachine()** (15 connections) — `tests/heatmapview_logic.cpp`
 - **testHotList()** (15 connections) — `tests/heatmapview_logic.cpp`
 - **testPartialCompose()** (15 connections) — `tests/heatmapview_logic.cpp`
-- **testRoundTrips()** (15 connections) — `tests/heatmapview_logic.cpp`
 - **describeBus()** (14 connections) — `src/core/HeatMapView.cpp`
+- **testLabelsAndMinimap()** (14 connections) — `tests/heatmapview_logic.cpp`
 - **testMachineIoBlocks()** (14 connections) — `tests/heatmapview_logic.cpp`
-- *... and 47 more nodes in this community*
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [Community 82](Community_82.md) (96 shared connections)
-- [Community 221](Community_221.md) (40 shared connections)
-- [Community 206](Community_206.md) (23 shared connections)
-- [Community 625](Community_625.md) (16 shared connections)
-- [Community 643](Community_643.md) (12 shared connections)
+- [Community 82](Community_82.md) (102 shared connections)
+- [Community 625](Community_625.md) (34 shared connections)
+- [Community 121](Community_121.md) (24 shared connections)
+- [Community 221](Community_221.md) (19 shared connections)
+- [Community 206](Community_206.md) (18 shared connections)
+- [Community 24](Community_24.md) (10 shared connections)
+- [Community 233](Community_233.md) (10 shared connections)
 - [Community 468](Community_468.md) (9 shared connections)
-- [Community 233](Community_233.md) (7 shared connections)
-- [Community 9](Community_9.md) (7 shared connections)
-- [Community 558](Community_558.md) (6 shared connections)
-- [Community 14](Community_14.md) (6 shared connections)
-- [Community 86](Community_86.md) (6 shared connections)
-- [Community 121](Community_121.md) (5 shared connections)
+- [Community 214](Community_214.md) (7 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 557](Community_557.md) (3 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 243 (48%)
-- INFERRED: 268 (52%)
+- EXTRACTED: 275 (50%)
+- INFERRED: 279 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,12 +1,13 @@
 # Community 226
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
 - **r9 — Accélérateurs 68040 et 68060 du Falcon030 : étude de faisabilité** (8 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **2. TOS et ROM** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **5. Manques dans Moira (épingle `5011f37f` + patches NeoST)** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- **6. Côté machine NeoST** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **1. Inventaire des cartes** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - **3. Documents constructeurs et sources primaires** (3 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
@@ -31,11 +32,14 @@
 
 ## Relationships
 
-- [Community 125](Community_125.md) (2 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
 - [Community 232](Community_232.md) (1 shared connections)
 - [Community 63](Community_63.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 125](Community_125.md) (1 shared connections)
+- [Community 180](Community_180.md) (1 shared connections)
+- [Community 214](Community_214.md) (1 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 27 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 27 (82%)
+- INFERRED: 6 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

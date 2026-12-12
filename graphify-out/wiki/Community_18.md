@@ -1,33 +1,65 @@
 # Community 18
 
-> 9 nodes
+> 82 nodes
 
 ## Key Concepts
 
-- **Rig** (9 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **.finish()** (5 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **vector** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **Source** (1 connections)
-- **mfp** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **scheduler** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
-- **sent** (1 connections) — `tests/mfp_internal_loopback_logic.cpp`
+- **Asm** (41 connections) — `tools/make_usatan_test.py`
+- **make_usatan_test.py** (18 connections) — `tools/make_usatan_test.py`
+- **build_floppy()** (17 connections) — `tools/make_usatan_test.py`
+- **make_mfp_iack_probe.py** (17 connections) — `tools/make_mfp_iack_probe.py`
+- **make_gemdos_irq_test.py** (14 connections) — `tools/make_gemdos_irq_test.py`
+- **run_nat_sting.py** (14 connections) — `tools/run_nat_sting.py`
+- **check_server_media.py** (12 connections) — `tools/check_server_media.py`
+- **main()** (10 connections) — `tools/check_server_media.py`
+- **make_sting_test.py** (10 connections) — `tools/make_sting_test.py`
+- **main()** (9 connections) — `tools/run_nat_sting.py`
+- **make_net_test.py** (9 connections) — `tools/make_net_test.py`
+- **make_reloc_probe.py** (9 connections) — `tools/make_reloc_probe.py`
+- **make_usatan_hd.py** (9 connections) — `tools/make_usatan_hd.py`
+- **build_code()** (8 connections) — `tools/make_gemdos_irq_test.py`
+- **generate()** (8 connections) — `tools/make_mfp_iack_probe.py`
+- **.w()** (8 connections) — `tools/make_usatan_test.py`
+- **replace_program()** (8 connections) — `tools/run_nat_sting.py`
+- **build_floppy()** (7 connections) — `tools/make_sting_test.py`
+- **build()** (7 connections) — `tools/make_usatan_hd.py`
+- **build_prg()** (7 connections) — `tools/make_usatan_test.py`
+- **build_prg()** (6 connections) — `tools/make_sting_test.py`
+- **.l32()** (6 connections) — `tools/make_usatan_test.py`
+- **Session** (5 connections) — `tools/check_server_media.py`
+- **build_code()** (5 connections) — `tools/make_sting_test.py`
+- **cartridge()** (5 connections) — `tools/make_mfp_iack_probe.py`
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [Community 37](Community_37.md) (3 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 197](Community_197.md) (1 shared connections)
+- [Community 81](Community_81.md) (30 shared connections)
+- [Community 3](Community_3.md) (22 shared connections)
+- [Community 38](Community_38.md) (6 shared connections)
+- [Community 204](Community_204.md) (5 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/mfp_internal_loopback_logic.cpp`
+- `tools/check_server_media.py`
+- `tools/make_gemdos_irq_test.py`
+- `tools/make_mfp_iack_probe.py`
+- `tools/make_net_test.py`
+- `tools/make_reloc_probe.py`
+- `tools/make_sting_test.py`
+- `tools/make_usatan_hd.py`
+- `tools/make_usatan_test.py`
+- `tools/run_nat_sting.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (77%)
-- INFERRED: 3 (23%)
+- EXTRACTED: 231 (95%)
+- INFERRED: 12 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

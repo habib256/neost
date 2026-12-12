@@ -1,6 +1,6 @@
 # Community 85
 
-> 94 nodes
+> 93 nodes
 
 ## Key Concepts
 
@@ -10,11 +10,10 @@
 - **.updateSerial()** (22 connections) — `src/io/Scc.hpp`
 - **.updateRR0()** (18 connections) — `src/io/Scc.hpp`
 - **.queueSdlcFrame()** (17 connections) — `src/io/Scc.hpp`
-- **.receiveByte()** (17 connections) — `src/io/Scc.hpp`
 - **.onBrgEvent()** (16 connections) — `src/io/Scc.hpp`
-- **.setLoopback()** (15 connections) — `src/io/Scc.hpp`
 - **.processTX()** (14 connections) — `src/io/Scc.hpp`
 - **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
+- **.updateBrg()** (12 connections) — `src/io/Scc.hpp`
 - **.updateIRQ()** (12 connections) — `src/io/Scc.hpp`
 - **.writeDataReg()** (12 connections) — `src/io/Scc.hpp`
 - **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
@@ -29,22 +28,23 @@
 - **.setDcdInput()** (8 connections) — `src/io/Scc.hpp`
 - **.transmitAllowed()** (8 connections) — `src/io/Scc.hpp`
 - **.updateRR3Bit()** (8 connections) — `src/io/Scc.hpp`
-- *... and 69 more nodes in this community*
+- **.updateRR0Clear()** (8 connections) — `src/io/Scc.hpp`
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- [Community 20](Community_20.md) (24 shared connections)
-- [Community 243](Community_243.md) (23 shared connections)
-- [Community 377](Community_377.md) (18 shared connections)
-- [Community 197](Community_197.md) (12 shared connections)
-- [Community 558](Community_558.md) (5 shared connections)
-- [Community 37](Community_37.md) (5 shared connections)
-- [Community 475](Community_475.md) (3 shared connections)
-- [Community 400](Community_400.md) (3 shared connections)
-- [Community 56](Community_56.md) (3 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
+- [Community 243](Community_243.md) (40 shared connections)
+- [Community 6](Community_6.md) (15 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 270](Community_270.md) (4 shared connections)
+- [Community 377](Community_377.md) (4 shared connections)
+- [Community 42](Community_42.md) (4 shared connections)
+- [Community 579](Community_579.md) (4 shared connections)
+- [Community 91](Community_91.md) (4 shared connections)
+- [Community 594](Community_594.md) (4 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 643](Community_643.md) (3 shared connections)
+- [Community 400](Community_400.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,12 +53,11 @@
 - `docs/MAME_DIVERGENCES.md`
 - `src/io/Scc.cpp`
 - `src/io/Scc.hpp`
-- `src/net/HayesModem.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 221 (52%)
-- INFERRED: 201 (48%)
+- EXTRACTED: 222 (53%)
+- INFERRED: 193 (47%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Machine
 
-> God node · 366 connections · `src/core/Machine.hpp`
+> God node · 367 connections · `src/core/Machine.hpp`
 
 **Community:** [Community 10](Community_10.md)
 
@@ -74,12 +74,12 @@
 - testStateLost() `INFERRED`
 - PsgAdcTap `EXTRACTED`
 - adoptStateMachine() `INFERRED`
-- FalconAudio `EXTRACTED`
 - testHostileStates() `INFERRED`
 - testDataCycle030() `INFERRED`
 - testDataCycleNested030() `INFERRED`
 - string `EXTRACTED`
-- *…and 52 more `references` connection(s) not listed (lowest-degree first to go)*
+- FalconAudio `EXTRACTED`
+- *…and 53 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

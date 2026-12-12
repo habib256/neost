@@ -1,27 +1,28 @@
 # Community 644
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
-- **ImDrawList** (3 connections)
-- **ImDrawCmd** (2 connections)
+- **testSccAsync()** (5 connections) — `tests/scc_async_logic.cpp`
+- **scc_async_logic.cpp** (4 connections) — `tests/scc_async_logic.cpp`
+- **main()** (2 connections) — `tests/scc_async_logic.cpp`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
-- `src/gui/HeatMapCanvas.cpp`
+- `tests/scc_async_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (62%)
+- INFERRED: 3 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

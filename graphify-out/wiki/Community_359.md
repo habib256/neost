@@ -1,56 +1,47 @@
 # Community 359
 
-> 18 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
-- **string** (9 connections)
-- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
-- **.acsiMountedPath()** (7 connections) — `src/io/Fdc.hpp`
-- **.replaceAcsiImage()** (7 connections) — `src/io/Fdc.hpp`
-- **.mountAcsi()** (6 connections) — `src/io/Fdc.hpp`
-- **.attachUltraSatan()** (4 connections) — `src/io/Fdc.hpp`
-- **.disableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
-- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
-- **.ultraSatanEnabled()** (4 connections) — `src/core/Machine.hpp`
-- **.inquiryName()** (4 connections) — `src/io/UltraSatan.hpp`
-- **.detachUltraSatan()** (3 connections) — `src/io/Fdc.hpp`
-- **.setAcsiOverlayOrigin()** (3 connections) — `src/io/Fdc.hpp`
-- **.mountedCompanionPath()** (2 connections) — `src/io/Fdc.hpp`
-- **string** (2 connections)
-- **UltraSatan** (1 connections)
+- **main()** (19 connections) — `tests/hayes_modem_logic.cpp`
+- **.setConnectorForTest()** (4 connections) — `src/net/HayesModem.hpp`
+- **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
+- **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
+- **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
+- **.connected()** (2 connections) — `src/net/HayesModem.hpp`
+- **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
+- **.ringing()** (2 connections) — `src/net/HayesModem.hpp`
+- **expect()** (2 connections) — `tests/hayes_modem_logic.cpp`
+- **Connector** (1 connections)
 
 ## Relationships
 
-- [Community 12](Community_12.md) (9 shared connections)
-- [Community 103](Community_103.md) (6 shared connections)
-- [Community 182](Community_182.md) (5 shared connections)
-- [Community 558](Community_558.md) (5 shared connections)
-- [Community 54](Community_54.md) (4 shared connections)
+- [Community 56](Community_56.md) (6 shared connections)
+- [Community 158](Community_158.md) (4 shared connections)
+- [Community 400](Community_400.md) (3 shared connections)
 - [Community 86](Community_86.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
-- [Community 29](Community_29.md) (3 shared connections)
-- [Community 1](Community_1.md) (2 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 227](Community_227.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 91](Community_91.md) (1 shared connections)
+- [Community 579](Community_579.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Machine.hpp`
-- `src/gui/App.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/headless/main_headless.cpp`
-- `src/io/Fdc.hpp`
-- `src/io/UltraSatan.hpp`
+- `src/io/Scc.hpp`
+- `src/net/HayesModem.cpp`
+- `src/net/HayesModem.hpp`
+- `tests/hayes_modem_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (43%)
-- INFERRED: 43 (57%)
+- EXTRACTED: 18 (51%)
+- INFERRED: 17 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---
