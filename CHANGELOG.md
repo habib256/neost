@@ -99,6 +99,14 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-12 — Virtual Escape (Equinox) parmi les étalons
+
+Deux scènes de la démo, aux trames 9600 et 17600, sont identiques à Hatari @ 36a8acf0 sous EmuTOS
+192 Ko sur Mega ST. Sous TOS 1.02 sur ST, dix écrans concordent aussi, du titre au générique.
+Le chargeur lance l’écran caché si `$FFFC02` vaut `$01` (Échap). Sur un ST, EmuTOS et TOS 2.06 y laissent
+les secondes de l’horloge du clavier : une lecture à la seconde 1 suffit à ouvrir cet écran. NeoST, dont
+l’horloge est réglée dès la mise sous tension, y tombe au démarrage headless avec deux lecteurs.
+
 ## 2026-12-12 — NetUSBee sous FreeMiNT sur le Falcon 040
 
 `tools/run_os_judges.py --media DIR --only mint-netusbee` démarre `mint040` avec la NE2000,
@@ -114,6 +122,13 @@ arrive à `bash`, et n’arrive pas sans `keyboard.udd`. Aucun changement de l�
 archives vérifiées par SHA-256, extraction lisible des archives d’Atari, fichiers d’une
 disquette MSA compris. Les dossiers et les programmes se trouvent sans tenir compte de la
 casse. Essayé sur un volume sensible à la casse : les 41 titres sont en place.
+
+Les empreintes de 34 titres dataient d’avant les corrections des 11 et 12 décembre (68030,
+port DSP, contention du VIDEL, bordures PAL) et sont relevées de nouveau. Le binaire du
+10 décembre (`d822391f`) retrouve les siennes sur le corpus téléchargé. Comparées image par
+image, les deux versions montrent les mêmes scènes dans le même ordre, avec un décalage de
+l’animation ; Super Scaler ne change que de hauteur (276 → 285 lignes). Trois trames qui jugeaient
+peu de chose sont déplacées : Terrorise Your Soul 5550, Enraged 6080, Autowaschen 4900.
 [Corpus](docs/TEST_SOFTWARE.md#démos-falcon-et-tt-2026-12-04)
 
 ## 2026-12-12 — ChuChu Rocket hors du dépôt, CI de nouveau verte

@@ -1,5 +1,5 @@
 {
- "_comment": "Logiciels étalons NeoST — freeware / domaine public uniquement. Voir docs/TEST_SOFTWARE.md. ⚠ COUVERTURE (71 étalons machine, recompté 2026-12-05 — chiffres gardés par tools/check_doc_claims.py) : ste ×35 / st ×34 / megast ×2 ; 512k ×46 / 1m ×18 / 4m ×4 / 2m ×3. ROM : etos256us ×11, tos102uk ×9, tos162us ×1, etos192fr ×21, etos256fr ×15, tos100uk ×1, tos104uk ×5, tos106uk ×1, tos162uk ×5, tos205fr ×1, tos206uk ×1 (les ROM Atari absentes sont sautées et recensées). Les étalons boot_tos* couvrent le démarrage jusqu'au bureau de chaque TOS présent, Mega ST compris, le 2026-11-04 : c'est tout ce qu'ils disent de ces configurations. Le MegaSTE, lui, est gardé DEPUIS le 2026-08-27 par tools/run_megaste_diag.py (suite Q du diagnostic Field Service, palier full), hors de ce manifeste. Les 4 étalons à disque généré (overscan_top, trace_odd, scroll_8264/65) ont été migrés sur EmuTOS le 2026-08-19 : leur secteur de boot est autonome, l'image ne dépend pas du TOS — vérifié à 0 px des deux côtés, oracle Hatari inclus. A10, 2026-08-28 : 3 DÉMOS de plus migrées (cuddly_demos, nocooper, nocooper_greetings) — elles bootent depuis le disque, seule la durée du boot change, et la référence commise est INCHANGÉE (0 px). Les 3 étalons spec512 NE migrent PAS (leur diapo est lancée par un dossier AUTO qu'EmuTOS n'exécute pas jusqu'au bout — réfuté à l'oracle, cf. leur rom_note) : leur couverture est RENDUE par spec512_bands, étalon GÉNÉRÉ (tools/make_spec512_test.py, secteur de boot autonome, 0 px contre l'oracle Hatari). La ROM fixe la fréquence de balayage (suffixe us = 60 Hz, uk/fr/de/es = 50 Hz) et cela CHANGE l'image des démos : les images Spectrum 512 sont calculées pour le 50 Hz et sortent déchirées en NTSC, sur ST comme sur STE, identiquement sous Hatari (fidèle, pas un bug) 2026-08-30 : closure POSÉE (Sync, écran 153 couleurs, ST 1 Mo, etos192fr) — ref_kind SNAPSHOT et non oracle, à dessein : l'oracle Hatari diverge de 64,15 %, mais la cause est GÉOMÉTRIQUE et mesurée (palettes identiques ; un décalage de +4 px ST ramène l'écart à 3,20 %, ±1 px le fait remonter à ~29 %) — c'est la signature d'A40 (glue::LEFT_OFF). Poser l'oracle aurait figé l'écart ; cf. son ref_note. 2026-08-30, A40 SOLDÉ : le décalage de 4 px de closure était le retrait gauche MED (LEFT_OFF_MED) — corrigé, oracle 64,08 % -> 0,02 % (27 px ligne 0, suivi en A41), référence reposée et oracle Hatari commis à côté (tests/reference/closure_oracle.png). Les 144 px d'overscan_top, eux, sont un ARTEFACT DE RECOPIE D'HATARI (masque Glue identique des deux côtés) : cet étalon reste snapshot définitivement, cf. son ref_note. 2026-09-02 : dmasnd_poll POSÉE (STE 1 Mo, etos256us) — poll serré du compteur de trame du son DMA, le seul étalon qui contraigne la QUANTIFICATION HBL du refill FIFO. ref_kind SNAPSHOT et non oracle pour une raison inédite dans ce manifeste : Hatari NE SE REPRODUIT PAS LUI-MÊME dessus (664 à 1432 px entre deux runs identiques selon les options son), sa consommation DAC dépendant d'un accumulateur fractionnaire qui court depuis le démarrage de l'émulateur — donc de la durée de boot, tirée au sort. Le débit MOYEN, lui, est identique des deux côtés (382 octets sur la fenêtre) ; cf. son ref_note.",
+ "_comment": "Logiciels étalons NeoST — freeware / domaine public uniquement. Voir docs/TEST_SOFTWARE.md. ⚠ COUVERTURE (73 étalons machine, recompté 2026-12-12 — chiffres gardés par tools/check_doc_claims.py) : ste ×35 / st ×34 / megast ×4 ; 512k ×46 / 1m ×20 / 4m ×4 / 2m ×3. ROM : etos256us ×11, tos102uk ×9, tos162us ×1, etos192fr ×23, etos256fr ×15, tos100uk ×1, tos104uk ×5, tos106uk ×1, tos162uk ×5, tos205fr ×1, tos206uk ×1 (les ROM Atari absentes sont sautées et recensées). Les étalons boot_tos* couvrent le démarrage jusqu'au bureau de chaque TOS présent, Mega ST compris, le 2026-11-04 : c'est tout ce qu'ils disent de ces configurations. Le MegaSTE, lui, est gardé DEPUIS le 2026-08-27 par tools/run_megaste_diag.py (suite Q du diagnostic Field Service, palier full), hors de ce manifeste. Les 4 étalons à disque généré (overscan_top, trace_odd, scroll_8264/65) ont été migrés sur EmuTOS le 2026-08-19 : leur secteur de boot est autonome, l'image ne dépend pas du TOS — vérifié à 0 px des deux côtés, oracle Hatari inclus. A10, 2026-08-28 : 3 DÉMOS de plus migrées (cuddly_demos, nocooper, nocooper_greetings) — elles bootent depuis le disque, seule la durée du boot change, et la référence commise est INCHANGÉE (0 px). Les 3 étalons spec512 NE migrent PAS (leur diapo est lancée par un dossier AUTO qu'EmuTOS n'exécute pas jusqu'au bout — réfuté à l'oracle, cf. leur rom_note) : leur couverture est RENDUE par spec512_bands, étalon GÉNÉRÉ (tools/make_spec512_test.py, secteur de boot autonome, 0 px contre l'oracle Hatari). La ROM fixe la fréquence de balayage (suffixe us = 60 Hz, uk/fr/de/es = 50 Hz) et cela CHANGE l'image des démos : les images Spectrum 512 sont calculées pour le 50 Hz et sortent déchirées en NTSC, sur ST comme sur STE, identiquement sous Hatari (fidèle, pas un bug) 2026-08-30 : closure POSÉE (Sync, écran 153 couleurs, ST 1 Mo, etos192fr) — ref_kind SNAPSHOT et non oracle, à dessein : l'oracle Hatari diverge de 64,15 %, mais la cause est GÉOMÉTRIQUE et mesurée (palettes identiques ; un décalage de +4 px ST ramène l'écart à 3,20 %, ±1 px le fait remonter à ~29 %) — c'est la signature d'A40 (glue::LEFT_OFF). Poser l'oracle aurait figé l'écart ; cf. son ref_note. 2026-08-30, A40 SOLDÉ : le décalage de 4 px de closure était le retrait gauche MED (LEFT_OFF_MED) — corrigé, oracle 64,08 % -> 0,02 % (27 px ligne 0, suivi en A41), référence reposée et oracle Hatari commis à côté (tests/reference/closure_oracle.png). Les 144 px d'overscan_top, eux, sont un ARTEFACT DE RECOPIE D'HATARI (masque Glue identique des deux côtés) : cet étalon reste snapshot définitivement, cf. son ref_note. 2026-09-02 : dmasnd_poll POSÉE (STE 1 Mo, etos256us) — poll serré du compteur de trame du son DMA, le seul étalon qui contraigne la QUANTIFICATION HBL du refill FIFO. ref_kind SNAPSHOT et non oracle pour une raison inédite dans ce manifeste : Hatari NE SE REPRODUIT PAS LUI-MÊME dessus (664 à 1432 px entre deux runs identiques selon les options son), sa consommation DAC dépendant d'un accumulateur fractionnaire qui court depuis le démarrage de l'émulateur — donc de la durée de boot, tirée au sort. Le débit MOYEN, lui, est identique des deux côtés (382 octets sur la fenêtre) ; cf. son ref_note.",
  "etalons": [
   {
    "id": "glue_selftest",
@@ -1727,6 +1727,40 @@
      57
     ]
    ]
+  },
+  {
+   "id": "virtual_escape_glenz",
+   "name": "Virtual Escape — glenz vector",
+   "subsystem": "integration/demos",
+   "rom": "roms/etos192fr.img",
+   "disk": "disks/etalons/demos/Virtual Escape - Equinox (ST 512KB).msa",
+   "machine": "megast",
+   "mem": "1m",
+   "cpu": "moira",
+   "frames": 9600,
+   "frame": 9600,
+   "crop": "buffer_noled",
+   "max_diff_px": 0,
+   "ref_kind": "hatari",
+   "ref_note": "Oracle Hatari @ 36a8acf0 (--cpu-exact on --compatible on, HATARI_SEED=1), capturé le 2026-12-12 par tools/compare_titles.py : VBL 9601 identique à la trame NeoST 9600. Mega ST à dessein : sur un ST, EmuTOS lit l'horloge du clavier au démarrage et l'octet des secondes reste dans $FFFC02 ; s'il vaut 1, le chargeur (cmpi.b #1,$FFFFFC02) croit Échap enfoncée et lance l'écran caché. Le Mega ST a son horloge à part. Sous TOS 1.02 sur ST, dix écrans de 2400 à 20800 concordent aussi (0,0 %).",
+   "media_sha256": "1c07dc09b42d1531ba60739c8f275e93d55dd690a850ab1879689a27ec47bd40"
+  },
+  {
+   "id": "virtual_escape_end",
+   "name": "Virtual Escape — sphère et texte de fin",
+   "subsystem": "integration/demos",
+   "rom": "roms/etos192fr.img",
+   "disk": "disks/etalons/demos/Virtual Escape - Equinox (ST 512KB).msa",
+   "machine": "megast",
+   "mem": "1m",
+   "cpu": "moira",
+   "frames": 17600,
+   "frame": 17600,
+   "crop": "buffer_noled",
+   "max_diff_px": 0,
+   "ref_kind": "hatari",
+   "ref_note": "Oracle Hatari @ 36a8acf0 (--cpu-exact on --compatible on, HATARI_SEED=1), capturé le 2026-12-12 par tools/compare_titles.py : VBL 17613 identique à la trame NeoST 17600. Toute la démo a défilé, chargements de disquette compris. Mega ST à dessein : sur un ST, EmuTOS lit l'horloge du clavier au démarrage et l'octet des secondes reste dans $FFFC02 ; s'il vaut 1, le chargeur (cmpi.b #1,$FFFFFC02) croit Échap enfoncée et lance l'écran caché. Le Mega ST a son horloge à part. Sous TOS 1.02 sur ST, dix écrans de 2400 à 20800 concordent aussi (0,0 %).",
+   "media_sha256": "1c07dc09b42d1531ba60739c8f275e93d55dd690a850ab1879689a27ec47bd40"
   }
  ]
 }

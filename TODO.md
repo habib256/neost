@@ -467,7 +467,7 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 - **Monter les snapshots** · P3 ⭘ · `snapshot` → `rtl`/`hatari` — `blankline_stop_ste` et `blankline_node_late_ste` sont montés en `rtl`
   (2026-11-12). `freq_switch` et `blankline_*_st` n'ont pas de modèle ST ; `closure` et `overscan_top`
   s'expliquent déjà face à Hatari (A41, définitif pour les 27 px de la ligne 0).
-- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **47 étalons pixel sur 71** tournent
+- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **49 étalons pixel sur 73** tournent
   sans TOS Atari. Les trois `spectrum512_diapo*` restent des SKIP recensés (migration EmuTOS
   réfutée, ne pas retenter) ; leur motif est rendu par `spec512_view`. `union_demo` → ci-dessus.
 - **Suite de tests d'Hatari : restes** · P2 ⏸ source — `run_hatari_suite.py` rejoue cycles, blitter,
@@ -643,6 +643,22 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
   FTP, aux ports des clients AERA ; les services lourds (images, scripts, PDF) restent à une
   AERA externe. Lire d'abord le protocole d'EWeb sur le fil, avec la vraie passerelle.
 
+- **Cartes graphiques VME : Nova, ET4000, Mach32** · P2 ⏸ source · [E → B] — GEM, XaAES et MagiC en haute
+  résolution sur Mega STE et TT030 ; leur absence écarte les usages « station de travail ».
+  *En place* : le SCU (masques, interrupteur et niveaux 5, 6 et 3 du VME, `io/Scu`) et l'inhibition
+  du cache du 68030 sur la fenêtre `$FE000000` du TT (`Cpu68k.cpp`). *Absent* : toute carte ; un accès au
+  connecteur rend une erreur de bus, verdict attendu des diagnostics sans carte.
+  *Ailleurs* : Hatari @ 36a8acf0 n'émule pas non plus de carte VME. Il offre des résolutions VDI étendues en
+  modifiant le TOS (option absente de NeoST, [correspondances](docs/HATARI_MAPPING.md)).
+  *Étapes* : 1. fenêtres A16/A24 du Mega STE et du TT, acquittement et vecteur d'interruption sur le `Bus` ;
+  2. une seule puce, l'ET4000 (registres VGA, banques, modes 8 et 16 bits), affichée à la place du Shifter ;
+  3. un pilote Nova réel sous TOS, puis XaAES sous FreeMiNT ; 4. le blitter de la Mach32 ensuite.
+  Tranché par : la fiche Tseng ET4000, le plan d'adresses et les interruptions d'une Nova (schéma ou relevé).
+- **Cartouches Ultimate Ripper et Multiface ST** · P3 ⏸ média — les boutons et leurs lignes d'interruption sont
+  émulés (`--plug`, `multiface` et `urc`) ; aucune des deux ROM n'a encore tourné. Vérifier gel, menu et
+  reprise avec un dump fourni par l'utilisateur (`--cart`). Les clés Cubase 2 et 3 et Notator existent ; pour
+  les autres logiciels musicaux, partir de l'[inventaire des clés](docs/EXTENSIONS.md#inventaire-des-dongles-st-connus-recherche-2026-08-23-et-pourquoi-le-reste-nest-pas-émulé).
+
 ### Station MIDI
 Cas visé : le ST mène la séance (Cubase, Notator), un Mac porte les AU/VST. La sortie est au
 niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
@@ -752,6 +768,21 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 - **Notarisation macOS** · P2 ⏸ décision (99 $/an) — `.app` scellé ad hoc ; manque Developer ID.
   Signature du `.zip` Windows écartée (token HSM, SmartScreen = un clic). Une future
   intégration JIT nécessitera de revoir le hardened runtime (`allow-jit`). → `docs/RELEASE.md`
+
+### Scène démo et outils de développement
+
+- **NeoST dans les chaînes d'outils Atari** · P2 ⭘ — faire de NeoST l'émulateur qu'on lance depuis son
+  éditeur ou son `Makefile`, avec vasm, gcc-m68k et rmac/rln. En main : `--symbols` (table `nm`, symboles DRI et
+  GST d'un exécutable TOS), `--break-sym`, `--watch`, `--server`
+  ([protocole](docs/SERVER.md#5-le-mode-serveur----server)), carte de chaleur, rejeu déterministe.
+  Manquent, dans cet ordre : les symboles DWARF (fichier et ligne) ; des commandes de débogage dans `--server` (arrêt sur symbole, pas, registres, mémoire,
+  carte de chaleur) ; un pont MCP au-dessus ; un exemple complet par chaîne d'outils. Clôture : assembler, lancer,
+  s'arrêter sur un symbole et lire une variable en une commande, vérifié au palier `fast`.
+- **Retours de la scène démo** · P2 ⏸ auteur — l'avis technique qui compte sur ST et Falcon vient des codeurs bas niveau :
+  Paulo Simoes (*The Overscan Demos*, HWTST), Troed/Sync (*Closure*), Leonard/Oxygene, Evl/DHS, mikro
+  (FreeMiNT, CT60), Thomas Huth et Nicolas Pomarède (Hatari). Préparer de quoi juger sur pièces : écarts avec
+  Hatari documentés, mesures de vraies machines, cas reproductibles en une commande. C'est l'auteur qui
+  prend contact et décide du moment ; chaque retour entre ici comme un cas à reproduire ou une mesure [A].
 
 ### Cœur libretro
 
@@ -1088,7 +1119,7 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
 - **Falcon à 68060 : socle Moira puis CT60/CT63** · P3 ⏸ cœur — reprendre les étapes de l'étude r9 dans cet ordre.
   1. Implémenter et valider dans Moira le modèle 68060, ses trames, sa MMU et son FPU, avec les tests Motorola et les tests différentiels disponibles.
   2. Démarrer EmuTOS 512 Kio sur un Falcon générique avec `060sp.prg` et vérifier la reprise d'état.
-  3. Modéliser la carte CT60/CT63 selon le guide de Czuba [B] : plan mémoire, flash, SPD et bascule 030/060 ; vérifier le démarrage du CT60 TOS, puis dater les accès à la carte mère sur une carte réelle [F].
+  3. Modéliser la carte CT60/CT63 selon le guide de Czuba [B] : plan mémoire, flash, SPD et bascule 030/060 ; vérifier le démarrage du CT60 TOS, puis dater les accès à la carte mère sur une carte réelle [F]. Cible demandée par l'auteur (2026-12-12) : une vraie CT60/CT63, avec ses registres, son horloge réglable, sa NVRAM et sa SDRAM, à la place du « Falcon + 68040 générique ». Dépend de l'étape 1, donc de Moira.
 - **Afterburner040** · P3 ⏸ source — obtenir un manuel, un schéma ou un relevé de carte pour établir le plan FastRAM, les registres et l'arbitrage du bus. Les pilotes `AB40_*.PRG` peuvent préciser le contrat logiciel [C].
 - **Démos Falcon et TT : titres restants du corpus** · P2 ⏸ matériel · [F → A] — mesurer la
   hauteur du premier plasma de Chaos A.D. sur un Falcon030 RGB. Capturer le champ entier

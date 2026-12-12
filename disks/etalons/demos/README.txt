@@ -27,6 +27,11 @@ parties/2022/sillyventure22/st_ste_demo/what_if_game.zip. ST 4 Mo, TOS 1.04 UK o
 EmuTOS 192 Ko. Conteneur FAT12 : GAME.PRG dans AUTO\, WHAT.IF et WIG_PRE.NFO à la
 racine, octets inchangés. Espace quand le Fuji de l'écran de contrôle rebondit sans à-coups.
 
+Virtual Escape (Equinox, 1999 ; code Keops et Starlion, graphismes Nova, musiques Furax, Jedi
+et Mad Max, ajoutée le 2026-12-12) : scene.org, demos/groups/equinox/virtual.zip
+8a1f73d6b944572b51adad739f92ded02f84a70b7134064f4e682fa84dd98f0b, image .msa inchangée.
+Échap tenue au démarrage lance l'écran caché.
+
 La référence de non-régression ne valide pas le rendu matériel.
 Ika présente actuellement des rayures à la place du busdisplay attendu.
 Consulter docs/TEST_SOFTWARE.md et tools/etalons.json pour les scènes couvertes.
