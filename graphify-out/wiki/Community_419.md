@@ -1,37 +1,45 @@
 # Community 419
 
-> 11 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **WireTrace** (10 connections) — `src/net/NatBackend.cpp`
-- **.validDomains()** (6 connections) — `src/net/NatBackend.hpp`
-- **.frame()** (4 connections) — `src/net/NatBackend.cpp`
-- **.dotted()** (3 connections) — `src/net/NatBackend.cpp`
-- **.qname()** (3 connections) — `src/net/NatBackend.cpp`
-- **string** (3 connections)
-- **.rd16()** (2 connections) — `src/net/NatBackend.cpp`
-- **map** (1 connections)
-- **time_point** (1 connections)
-- **asked** (1 connections) — `src/net/NatBackend.cpp`
-- **on** (1 connections) — `src/net/NatBackend.cpp`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.prepare()** (4 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.data()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.ack()** (3 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.advance()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.start()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.irq()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.address()** (2 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **fdc** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **live** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **mfp** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **psg** (1 connections) — `tests/acsi_write_destination_logic.cpp`
+- **sched** (1 connections) — `tests/acsi_write_destination_logic.cpp`
 
 ## Relationships
 
-- [Community 40](Community_40.md) (4 shared connections)
-- [Community 572](Community_572.md) (1 shared connections)
-- [Community 212](Community_212.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 214](Community_214.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/net/NatBackend.cpp`
-- `src/net/NatBackend.hpp`
+- `tests/acsi_write_destination_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (79%)
+- INFERRED: 7 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

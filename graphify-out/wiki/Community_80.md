@@ -1,6 +1,6 @@
 # Community 80
 
-> 54 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -21,7 +21,6 @@
 - **main()** (5 connections) — `tools/libretro_fuzz.py`
 - **same_state()** (5 connections) — `tools/libretro_fuzz.py`
 - **stage_chaos()** (5 connections) — `tools/libretro_fuzz.py`
-- **asan_env()** (5 connections) — `tools/run_libretro.py`
 - **asan_python()** (5 connections) — `tools/run_libretro.py`
 - **first_diff()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_cheats()** (4 connections) — `tools/libretro_fuzz.py`
@@ -29,20 +28,21 @@
 - **stage_profiles()** (4 connections) — `tools/libretro_fuzz.py`
 - **fresh()** (4 connections) — `tools/libretro_fuzz.py`
 - **stage_states()** (4 connections) — `tools/libretro_fuzz.py`
-- *... and 29 more nodes in this community*
+- **tail()** (4 connections) — `tools/libretro_fuzz.py`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
 - [Community 646](Community_646.md) (7 shared connections)
 - [Community 58](Community_58.md) (6 shared connections)
-- [Community 39](Community_39.md) (5 shared connections)
-- [Community 478](Community_478.md) (4 shared connections)
-- [Community 113](Community_113.md) (2 shared connections)
+- [Community 36](Community_36.md) (4 shared connections)
+- [Community 478](Community_478.md) (3 shared connections)
+- [Community 32](Community_32.md) (2 shared connections)
 - [Community 303](Community_303.md) (2 shared connections)
-- [Community 36](Community_36.md) (2 shared connections)
-- [Community 157](Community_157.md) (2 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
-- [Community 327](Community_327.md) (1 shared connections)
+- [Community 91](Community_91.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 39](Community_39.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 136 (100%)
+- EXTRACTED: 130 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

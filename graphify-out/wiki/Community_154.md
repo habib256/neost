@@ -17,13 +17,11 @@
 ## Relationships
 
 - [Community 284](Community_284.md) (4 shared connections)
+- [Community 127](Community_127.md) (4 shared connections)
+- [Community 16](Community_16.md) (3 shared connections)
 - [Community 215](Community_215.md) (3 shared connections)
-- [Community 391](Community_391.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
-- [Community 127](Community_127.md) (2 shared connections)
-- [Community 16](Community_16.md) (1 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 - [Community 424](Community_424.md) (1 shared connections)
 
 ## Source Files

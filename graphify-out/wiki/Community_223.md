@@ -1,58 +1,64 @@
 # Community 223
 
-> 24 nodes
+> 31 nodes
 
 ## Key Concepts
 
-- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
-- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
-- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
-- **.write()** (6 connections) — `src/io/TtRtc.hpp`
-- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
-- **charconv** (6 connections)
-- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
-- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
-- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
-- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
-- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
-- **.now()** (3 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
-- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
-- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
-- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
-- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
-- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
-- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
-- **DateTime** (1 connections)
+- **.onSerialEvent()** (27 connections) — `src/io/Scc.hpp`
+- **.receiveByte()** (17 connections) — `src/io/Scc.hpp`
+- **testSccAutoEcho()** (17 connections) — `tests/scc_auto_echo_logic.cpp`
+- **testSccRxParity()** (15 connections) — `tests/scc_rx_parity_logic.cpp`
+- **testSccExtStatus()** (14 connections) — `tests/scc_ext_status_logic.cpp`
+- **.serialize()** (13 connections) — `src/io/Scc.hpp`
+- **.sdlcMode()** (12 connections) — `src/io/Scc.hpp`
+- **.setScheduler()** (12 connections) — `src/io/Scc.hpp`
+- **.deliverByte()** (11 connections) — `src/io/Scc.hpp`
+- **.serialPeriod()** (11 connections) — `src/io/Scc.hpp`
+- **.receiveAllowed()** (10 connections) — `src/io/Scc.hpp`
+- **.setSerialSink()** (9 connections) — `src/io/Scc.hpp`
+- **.asyncBaud()** (7 connections) — `src/io/Scc.hpp`
+- **.startRxFrame()** (6 connections) — `src/io/Scc.hpp`
+- **.Rig()** (6 connections) — `tests/scc_serial_logic.cpp`
+- **.rtxcClock()** (6 connections) — `src/io/Scc.hpp`
+- **PinClock** (5 connections) — `src/io/Scc.hpp`
+- **.localLoopbackOnly()** (5 connections) — `src/io/Scc.hpp`
+- **.pclkHz()** (5 connections) — `src/io/Scc.hpp`
+- **.echoByteAllowed()** (4 connections) — `src/io/Scc.hpp`
+- **.Rig()** (4 connections) — `tests/selftest_scc.cpp`
+- **dmaRequestSink_** (4 connections) — `src/io/Scc.hpp`
+- **.trxcClock()** (3 connections) — `src/io/Scc.hpp`
+- **main()** (2 connections) — `tests/scc_auto_echo_logic.cpp`
+- **main()** (2 connections) — `tests/scc_ext_status_logic.cpp`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [Community 124](Community_124.md) (23 shared connections)
-- [Community 6](Community_6.md) (6 shared connections)
-- [Community 177](Community_177.md) (5 shared connections)
-- [Community 472](Community_472.md) (3 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 729](Community_729.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 736](Community_736.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 300](Community_300.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
+- [Community 85](Community_85.md) (64 shared connections)
+- [Community 87](Community_87.md) (14 shared connections)
+- [Community 194](Community_194.md) (11 shared connections)
+- [Community 81](Community_81.md) (9 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 214](Community_214.md) (5 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 543](Community_543.md) (3 shared connections)
+- [Community 290](Community_290.md) (3 shared connections)
+- [Community 491](Community_491.md) (3 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
+- [Community 292](Community_292.md) (3 shared connections)
 
 ## Source Files
 
-- `src/io/TtRtc.cpp`
-- `src/io/TtRtc.hpp`
+- `src/io/Scc.hpp`
+- `tests/scc_auto_echo_logic.cpp`
+- `tests/scc_ext_status_logic.cpp`
+- `tests/scc_rx_parity_logic.cpp`
+- `tests/scc_serial_logic.cpp`
+- `tests/selftest_scc.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (81%)
-- INFERRED: 17 (19%)
+- EXTRACTED: 60 (32%)
+- INFERRED: 127 (68%)
 - AMBIGUOUS: 0 (0%)
 
 ---

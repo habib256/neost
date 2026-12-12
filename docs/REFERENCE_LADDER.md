@@ -17,9 +17,9 @@ Du plus fort au plus faible. Les chiffres sont recomptés par `tools/check_doc_c
 | `hardware` | A | Relevé sur machine réelle, propre ou publié par un tiers nommé | 0 étalons |
 | `primary` | B | Attendu calculé depuis une fiche, un schéma, une netlist Atari | 0 étalons |
 | `rom` | C | Verdict d'un programme ou d'une ROM Atari | 0 étalons |
-| `rtl` | D | Simulation d'un RTL dérivé du silicium ou d'un schéma | 7 étalons |
-| `hatari` | D | Capture de l'Hatari épinglé | 50 étalons |
-| `snapshot` | aucun | Self-capture NeoST : non-régression, aucune preuve | 20 étalons |
+| `rtl` | D | Simulation d'un RTL dérivé du silicium ou d'un schéma | 8 étalons |
+| `hatari` | D | Capture de l'Hatari épinglé | 49 étalons |
+| `snapshot` | aucun | Self-capture NeoST : non-régression, aucune preuve | 21 étalons |
 
 ## Les verdicts hors étalons pixel
 

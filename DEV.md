@@ -33,6 +33,8 @@ src/
                             machine, wakeup state (port de Hatari video.c).
     VideoGlue.cpp           Sa MACHINE À ÉTATS : DE/HBL, retraits de bordure, Timer B.
     VideoCounter.cpp        Compteur vidéo ($FF8205/07/09), avance du faisceau, restart.
+    ShifterPixels.hpp       Le Shifter au pas de 32 MHz : mots reçus → indices de couleur.
+    ShifterMixed.cpp        Trames truquées du STE rendues par ShifterPixels.
     ShifterInternal.hpp     Outillage commun aux trois unités ci-dessus (non public).
     MmuGlue.hpp             Le MMU + la « colle système » ($FF8001). ⚠ CE N'EST PAS le
                             GLUE vidéo — il s'appelait Glue.hpp et induisait en erreur.

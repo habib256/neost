@@ -180,20 +180,38 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   (2026-11-11) : palette 0 tant qu'aucune mesure ni document ne tranche ; passer au noir
   déplacerait les références `hatari` à bordure visible. Tranche : une capture sur machine.
   ⚠ Le schéma 4118 est le shifter de la Panther ; aucun schéma du Shifter ST n'est disponible.
-- **Closure : ligne stabilisée en haute résolution** · P2 ⏸ matériel · [F] · 2026-12-05 — la ligne `hi@0 · 50 Hz@8 · lo@16` (STE) / `hi@4 · 50 Hz@12 · lo@20` (WS2) est recopiée en ligne stabilisée (`HI_STAB`, étalons `closure_ste`, `closure_ws2`). Restent inconnus : (1) le pixel du STE, décalage −7 (banc RTL corrigé de 2 à 4 cycles) contre −6 (Hatari), image entière à 1 px ; (2) la fenêtre : seuls 16 cycles sont reconnus, le RTL corrigé rend une autre géométrie à 20 et une ligne instable à 24 ; (3) la géométrie WS2, reprise du stab moyen sans modèle du STF, alors que l'auteur annonce WS2 « depending on Shifter state » (STNICCC 2015, diapo 20) ; (4) le défaut rapporté sur un vrai 1040 STe (Buckethead, pouet 2017-02-18 : lignes noires de ~32 px toutes les 2-3 lignes, écran non nommé), que rien ne modélise (sous-état « every other 16 pixels black » ?). Tranche : une capture vidéo de Closure sur un vrai STE et sur un STF en WS2 (aucune trouvée : la vidéo MiSTer `LUEsgcTHlDI` tourne sur le cœur FX CAST en mode ST). Sondes : `NEOST_F` `glue.hi_stab_window`, `shifter.hi_stab_ste_geometry`, `shifter.hi_stab_stf_geometry`. → `docs/CLOSURE_CHANTIER.md` § Cycle 8
-- **STE, plein écran avec scroll fin : colonne absolue et autres dates** · P3 ⏸ matériel · [F] — réglé quand la basse
-  résolution revient au cycle 8, 12 ou 16 (`tools/run_stcpu_shifter.py`, 20 cas identiques au modèle ; étalons E605,
-  Big Wobble et Tekila, cette dernière attestée sur un vrai STE). À 20 cycles le modèle donne un autre alignement, non
-  porté : aucun logiciel connu. Tranché par : une capture de ces lignes sur un STE. La suite naturelle est la logique
-  de recharge du Shifter (item ci-dessous), qui calculerait tous les cas.
+- **Closure : ligne stabilisée en haute résolution, restes** · P3 ⏸ matériel · [F] · 2026-12-12 — le STE est tranché : sur
+  la capture d'un vrai STE (VideoDB de DHS n° 799), le logo est net, à 0,2 px de NeoST, et remplit la ligne jusqu'à la
+  colonne 416 ([dossier](docs/CLOSURE_CHANTIER.md)). Restent la géométrie du STF en WS2, reprise du stab moyen, et le défaut
+  rapporté sur un vrai 1040 STe (Buckethead, pouet 2017-02-18 : lignes noires de ~32 px, écran non nommé). Tranché
+  par : une capture de Closure sur un STF en WS2.
+- **STE, plein écran avec scroll fin : colonne absolue** · P3 ⏸ matériel · [F] — les mots, les colonnes entre elles et le
+  bord gauche masqué (une à deux dizaines de colonnes) suivent le modèle du Shifter. Sur un vrai STE, la même logique
+  donne le bon bord pour le retrait court (VibeCoding) ; pour la ligne de 230 octets elle n'est pas vérifiée. Tranché
+  par : une capture de Tekila ou d'E605 où l'on voit la bordure gauche.
+- **Delirious Demos IV : Vodka et Fulltrax plantent** · P2 ⭘ · [F] — Tekila et La Miga Demo tournent. Vodka se décompresse
+  par-dessus son décompacteur (`$61A`, A5 descend jusqu'à `$61E`), Fulltrax saute en `$400A` sur des données ; même
+  arrêt avec 1, 2 et 4 Mo, et pour quatre angles de disquette (`--fdc-seed`). Hatari donne les deux écrans en défaut. Le
+  chargeur écrit le numéro de secteur après la commande de lecture ([D] Hatari `fdc.c:4715-4717 @ 36a8acf0`). Les deux
+  images connues (no-fragments, Fujiology) sont identiques piste par piste. Comparer les secteurs lus au catalogue du
+  disque, puis dater l'écriture de `$FF8604` face à l'en-tête trouvé. Chemin : Espace, double-clic sur DISQUE A, Espace,
+  puis sur la carte flèche gauche à 14040 (32 trames) et Espace à 14121 pour Vodka.
 - **STE : juger NeoST sur les vidéos de vrais Atari de la VideoDB de DHS** · P2 ⭘ · [A] rapporté — 252 captures
-  ([`data/dhs_videodb_atari.tsv`](data/dhs_videodb_atari.tsv) : 148 ST, STE et Mega STE, 104 Falcon). *Death of the Left Border* sur
-  STE concorde (2026-12-12). À faire d'abord : *{Closure}* sur un vrai STE (`w1h-LmqgGZU`), qui départage le pixel du
-  cas `HI_STAB` ; *Bad Taste* (Mega STE), *Pacemaker*, *Atari STe 20 year megademo*. La vidéo composite ne donne pas le
+  ([`data/dhs_videodb_atari.tsv`](data/dhs_videodb_atari.tsv) : 148 ST, STE et Mega STE, 104 Falcon). Concordent le 2026-12-12 : *Death of the
+  Left Border* et *{Closure}* (STE, au cinquième de pixel), *Pacemaker* (STE) et *Bad Taste* (Mega STE), scène par scène
+  jusqu'à la fin. À faire : *Atari STe 20 year megademo* (fiche n° 258, fichier absent du serveur ce jour-là). La vidéo composite ne donne pas le
   pixel absolu, seulement l'ordre des plans et les écarts entre lignes.
-- **STE : basse et moyenne résolution sur une même ligne** · P2 ⭘ · [D-RTL] — VibeCoding (Defence Force, source publique
-  Dhebug/Sommarhack-2025) : la moitié droite est un texte en moyenne résolution, encore illisible depuis que le
-  compteur écrit en pleine ligne est juste (2026-12-12). Aussi *Snork* (écran DNT) et *Double Rez Trouble*.
+- **STE : régimes stables du Shifter** · P3 ⏸ matériel · [F] · 2026-12-12 — le modèle du Shifter
+  (`src/core/ShifterMixed.cpp`) rend les trames truquées du STE ; 32 formes de lignes identiques au modèle matériel
+  (`tools/run_stcpu_lines.py`), VibeCoding et {Closure} jugées sur vrai STE. Reste une forme, la moyenne résolution posée
+  dès le début d'une ligne ordinaire : le Shifter y a plusieurs régimes stables et le résultat dépend de tout ce qui
+  précède. Tranché par : une capture de cette ligne sur un STE, après un démarrage à froid.
+- **GLUE : haute résolution tenue plus de 24 cycles** · P2 ⭘ · [D-RTL] contre [D] — 460 → 508 et 0 → 48 : NeoST (règles
+  d'Hatari) masque une ligne et compte d'autres octets que le GSTMCU. Ces trames gardent l'ancienne recopie, faute de
+  longueur de ligne sûre. Comparer les bords du DE au banc, puis chercher un logiciel réel qui tranche.
+- **Coût du modèle du Shifter sur les petites machines** · P2 ⭘ — 1,8 ms par trame truquée sur un Mac M1 ; à mesurer sur
+  Raspberry Pi 4 et 5 avant d'annoncer la borne. Piste : sauter les lignes sans DE et traiter un groupe de seize pixels
+  d'un coup quand rien ne change.
 - **Retraits de bordure : phase de rechargement du Shifter** · P2 ⭘ · [F] — balayer la bascule MED et le retrait court STE avec scroll 336 dans le banc au pixel. Comparer les décalages au modèle `shifter_video.v` @ `4a6db7cc` [D-RTL], puis les vérifier sur le fer. Gardes : No Cooper, Punish Your Machine et les démos DHS. [Banc CPU + GSTMCU](docs/STCPU_BENCH.md)
 - **Démos de bordures encore à reproduire** · P3 ⏸ média · [F] — obtenir les démos libres Death of the Left Border (TNT), Gen4 Demo et HighResMode (Paradox). Relever respectivement le retrait sans stabilisateur, le réveil de STOP avant le retrait haut et la phase MED sur une ligne STE de 508 cycles. Hatari @ `36a8acf0` fournit des points de comparaison. [Écarts Hatari](docs/HATARI_DIVERGENCES.md)
 - **Vidéo — mesures sur Atari** · P2 ⏸ matériel · [F] — comportement électrique de
@@ -360,6 +378,16 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   quartz de 4 MHz, soit 1026,7 cycles du CPU PAL : 27 cycles de plus par octet. Tranche : le
   quartz sur le schéma de la carte ST, ou le document Atari du protocole IKBD ; puis A/B de la
   porte et des parcours.
+- **Cœur HD6301 du clavier** · P2 ⭘ *(piste 6 de l'auteur, 2026-12-12)* — exécuter le vrai programme du clavier au lieu de
+  l'imiter. Supprime les deux dernières rustines par titre de NeoST ([inventaire](docs/RUSTINES.md)) : les programmes envoyés au
+  6301 (Froggies, Transbeauce 2, Dragonnels, Chaos A.D., Audio Sculpture), reconnus par empreinte, et le paquet de `$14`.
+  - **Puce** : HD6301V1, 4 Ko de ROM, 128 octets de RAM, SCI, timer, ports 1 à 4 ; jeu d'instructions et cycles dans la
+    fiche Hitachi ([B], déjà citée dans `src/io/Ikbd.cpp`).
+  - **ROM** : elle appartient à Atari et reste locale, comme les TOS. Sans elle, garder le modèle actuel, qui reste
+    le réglage par défaut ; l'option se propose quand l'image est là (empreinte vérifiée).
+  - **Étapes** : cœur et autotests par instruction ; ROM seule contre le modèle actuel sur tous les octets des bancs
+    `ikbd-*` ; puis les cinq titres sans leur empreinte ; enfin Utopos et Double Bubble.
+  - **Clôture** : les cinq titres et les deux jeux passent, empreintes retirées quand la ROM est présente.
 - **Firmware IKBD, restes face à la ROM** · P3 ⭘ — `$19` suit la ROM depuis le 2026-11-12. Restent : code 6301
   custom (`Execute`) sans cœur HD6301 ; délais de `$18` comptés sur la ROM, pas mesurés sur un IKBD ; [F] latence
   du tour de boucle de `$19` et valeur de `$9F` à l'entrée. Pour `$14`, remplacer l'émission immédiate et la scrutation espacée par l'anti-rebond sur les tics OCF de la ROM ([C] HD6301V1, `$F681–$F6C0`, `$FE67–$FE6C`, `$FA47–$FA58`) ; vérifier la latence et rejouer Utopos et Double Bubble.
@@ -488,7 +516,7 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 - **Monter les snapshots** · P3 ⭘ · `snapshot` → `rtl`/`hatari` — `blankline_stop_ste` et `blankline_node_late_ste` sont montés en `rtl`
   (2026-11-12). `freq_switch` et `blankline_*_st` n'ont pas de modèle ST ; `closure` et `overscan_top`
   s'expliquent déjà face à Hatari (A41, définitif pour les 27 px de la ligne 0).
-- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **51 étalons pixel sur 77** tournent
+- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **51 étalons pixel sur 78** tournent
   sans TOS Atari. Les trois `spectrum512_diapo*` restent des SKIP recensés (migration EmuTOS
   réfutée, ne pas retenter) ; leur motif est rendu par `spec512_view`. `union_demo` → ci-dessus.
 - **Suite de tests d'Hatari : restes** · P2 ⏸ source — `run_hatari_suite.py` rejoue cycles, blitter,
@@ -804,6 +832,19 @@ niveau (gigue σ 0,4-1,7 ms, `run_midi_sequencer.py`).
 - **Symboles DWARF** · P2 ⭘ — `--symbols` lit les tables `nm` et les symboles DRI et GST, pas le DWARF. Lire la
   correspondance adresse → fichier et ligne d'un ELF de gcc-m68k ou de vasm, puis l'afficher dans le débogueur, les
   traces et la carte de chaleur. Clôture : s'arrêter sur `fichier.c:ligne`.
+- **NatFeats (Native Features)** · P2 ⭘ *(demandé par l'auteur le 2026-12-12)* — n'existe pas dans NeoST. Interface
+  commune à ARAnyM et Hatari : un programme de l'Atari appelle l'émulateur par deux opcodes illégaux, `$7300` (demander
+  l'identifiant d'une fonction par son nom) et `$7301` (l'appeler), arguments sur la pile, résultat dans D0. [D] Hatari
+  `src/debug/natfeats.c:295-420 @ 36a8acf0`.
+  - **D'abord** `NF_NAME`, `NF_VERSION`, `NF_STDERR`, `NF_CYCLES`, `NF_EXIT`, `NF_SHUTDOWN`, `NF_DEBUGGER` et
+    `NF_FASTFORWARD`. EmuTOS, FreeMiNT et Linux/m68k savent y écrire leurs messages : un journal de démarrage
+    lisible, et des tests qui s'arrêtent seuls avec un code de retour.
+  - **Ensuite, au choix** : disque (`NF_SCSIDRV` d'Hatari), réseau et fichiers de l'hôte (côté ARAnyM).
+  - **Contraintes** : désactivé par défaut, car un vrai 68000 prend une exception « instruction illégale » sur ces
+    opcodes ; brancher par l'exception, sans toucher à Moira ; contrôler chaque adresse reçue, MMU comprise ; garder les
+    appels réservés au superviseur ; jamais de commande de l'hôte (`NF_COMMAND` est désactivé chez Hatari aussi).
+  - **Clôture** : le programme de test d'Hatari (`extern/hatari/tests/natfeats`) passe, EmuTOS écrit dans le journal, et
+    sans l'option l'exception reste celle du vrai processeur.
 - **Exemples par chaîne d'outils** · P3 ⭘ — vasm, gcc-m68k et rmac/rln : un projet minimal et une commande qui
   assemble, lance NeoST, s'arrête sur un symbole et lit une variable.
 - **Installer son TOS sans chercher** · P3 ⭘ *(proposé)* — les paquets livrent EmuTOS et aucun TOS d'Atari, sous droits :

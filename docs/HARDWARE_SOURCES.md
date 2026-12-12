@@ -472,7 +472,15 @@ bordures ouvertes et les décalages entre lignes. Elle ne donne ni le pixel abso
 aussi annoncer un défaut de la machine : pour *Omega Demo* (n° 51), « the fullscreen part isn't 100% working on my
 machines ».
 
-Premier usage : *Death of the Left Border* (n° 129, STE), même image que NeoST en STE. Hatari y garde une rustine.
+Usages : *Death of the Left Border* (n° 129, STE), même image que NeoST en STE, où Hatari garde une rustine ;
+*{Closure}* (n° 799, STE), mesurée au cinquième de pixel ([dossier](CLOSURE_CHANTIER.md)) ; *Pacemaker* (n° 145, STE) et *Bad
+Taste* (n° 199, Mega STE), mêmes scènes dans le même ordre jusqu'à la fin.
+
+**VibeCoding, capture OSSC de l'auteur.** Dbug (Defence Force) a filmé sa démo sur son STE à travers un OSSC
+(<https://www.youtube.com/watch?v=ePhfz3L7GmA>, source : README de <https://github.com/Dhebug/Sommarhack-2025>). C'est la seule
+capture numérique connue d'une ligne à deux résolutions. À 1080p, 4,503 px de vidéo par pixel ST en largeur et 3,744
+en hauteur. Elle montre les parasites entre les deux moitiés, dus au temps de bascule du Shifter : NeoST les retrouve
+ligne par ligne, à quelques pixels près.
 
 ## Relevés recueillis dans les fils (2026-12-10)
 

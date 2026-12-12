@@ -1,35 +1,49 @@
 # Community 541
 
-> 7 nodes
+> 12 nodes
 
 ## Key Concepts
 
+- **MoiraCore_cpp.h** (19 connections) — `extern/moira/Moira/MoiraCore_cpp.h`
 - **stx_writetrack_test.cpp** (14 connections) — `tests/stx_writetrack_test.cpp`
 - **main()** (7 connections) — `tests/stx_writetrack_test.cpp`
+- **cassert** (7 connections)
 - **forgeFlux()** (5 connections) — `tests/stx_writetrack_test.cpp`
 - **add()** (4 connections) — `tests/stx_writetrack_test.cpp`
 - **expect()** (3 connections) — `tests/stx_writetrack_test.cpp`
 - **forgeStx()** (3 connections) — `tests/stx_writetrack_test.cpp`
 - **vector** (3 connections)
+- **MoiraCore68000.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68000.cpp`
+- **MoiraCore68010.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68010.cpp`
+- **MoiraCore68020.cpp** (1 connections) — `extern/moira/Moira/MoiraCore68020.cpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 79](Community_79.md) (1 shared connections)
+- [Community 475](Community_475.md) (5 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 16](Community_16.md) (4 shared connections)
+- [Community 127](Community_127.md) (3 shared connections)
+- [Community 275](Community_275.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 472](Community_472.md) (1 shared connections)
-- [Community 391](Community_391.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 284](Community_284.md) (1 shared connections)
+- [Community 424](Community_424.md) (1 shared connections)
+- [Community 74](Community_74.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
+- `extern/moira/Moira/MoiraCore68000.cpp`
+- `extern/moira/Moira/MoiraCore68010.cpp`
+- `extern/moira/Moira/MoiraCore68020.cpp`
+- `extern/moira/Moira/MoiraCore_cpp.h`
 - `tests/stx_writetrack_test.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (92%)
-- INFERRED: 2 (8%)
+- EXTRACTED: 47 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

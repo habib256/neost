@@ -1,55 +1,56 @@
 # Community 121
 
-> 67 nodes
+> 96 nodes
 
 ## Key Concepts
 
 - **HeatMapWindow.cpp** (57 connections) — `src/gui/HeatMapWindow.cpp`
+- **Region** (39 connections) — `src/core/HeatMap.hpp`
 - **drawHeatMapWindow()** (28 connections) — `src/gui/HeatMapWindow.cpp`
 - **heatCanvas()** (27 connections) — `src/gui/HeatMapCanvas.cpp`
 - **inspector()** (24 connections) — `src/gui/HeatMapWindow.cpp`
 - **toolbar()** (19 connections) — `src/gui/HeatMapWindow.cpp`
+- **HeatMap.cpp** (19 connections) — `src/core/HeatMap.cpp`
 - **HeatWindow** (18 connections)
 - **statusLine()** (17 connections) — `src/gui/HeatMapWindow.cpp`
 - **App** (14 connections)
+- **.count()** (12 connections) — `src/core/HeatMap.hpp`
+- **.stamp()** (12 connections) — `src/core/HeatMap.hpp`
 - **.frameCycles()** (12 connections) — `src/core/Machine.hpp`
 - **heatOpenCell()** (12 connections) — `src/gui/HeatMapWindow.cpp`
+- **.masterSource()** (10 connections) — `src/core/HeatMap.hpp`
+- **composeSet()** (10 connections) — `src/gui/HeatMapCanvas.cpp`
 - **gotoText()** (10 connections) — `src/gui/HeatMapWindow.cpp`
-- **.nameFor()** (9 connections) — `src/core/Symbols.hpp`
+- **.lastPc()** (9 connections) — `src/core/HeatMap.hpp`
 - **exportMap()** (9 connections) — `src/gui/HeatMapWindow.cpp`
 - **freezeNow()** (9 connections) — `src/gui/HeatMapWindow.cpp`
 - **heatSetWatch()** (9 connections) — `src/gui/HeatMapWindow.cpp`
 - **unfreeze()** (9 connections) — `src/gui/HeatMapWindow.cpp`
 - **string** (9 connections)
 - **Machine** (9 connections)
-- **heatJump()** (8 connections) — `src/gui/HeatMapCanvas.cpp`
-- **heatMapWindowSync()** (8 connections) — `src/gui/HeatMapWindow.cpp`
-- **keyboard()** (8 connections) — `src/gui/HeatMapWindow.cpp`
-- **heatRegionName()** (7 connections) — `src/gui/HeatMapCanvas.cpp`
-- **clearMap()** (7 connections) — `src/gui/HeatMapWindow.cpp`
-- **heatWatchKind()** (7 connections) — `src/gui/HeatMapWindow.cpp`
-- **navigate()** (7 connections) — `src/gui/HeatMapWindow.cpp`
-- *... and 42 more nodes in this community*
+- **.findPage()** (8 connections) — `src/core/HeatMap.hpp`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [Community 221](Community_221.md) (20 shared connections)
-- [Community 557](Community_557.md) (13 shared connections)
-- [Community 27](Community_27.md) (9 shared connections)
-- [Community 54](Community_54.md) (7 shared connections)
-- [Community 185](Community_185.md) (6 shared connections)
-- [Community 82](Community_82.md) (6 shared connections)
-- [Community 472](Community_472.md) (4 shared connections)
-- [Community 416](Community_416.md) (4 shared connections)
+- [Community 221](Community_221.md) (24 shared connections)
+- [Community 141](Community_141.md) (23 shared connections)
+- [Community 557](Community_557.md) (17 shared connections)
+- [Community 82](Community_82.md) (11 shared connections)
+- [Community 573](Community_573.md) (11 shared connections)
+- [Community 185](Community_185.md) (9 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 213](Community_213.md) (6 shared connections)
+- [Community 216](Community_216.md) (5 shared connections)
+- [Community 244](Community_244.md) (5 shared connections)
+- [Community 707](Community_707.md) (5 shared connections)
 - [Community 65](Community_65.md) (4 shared connections)
-- [Community 509](Community_509.md) (4 shared connections)
-- [Community 573](Community_573.md) (4 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
 
 ## Source Files
 
+- `src/core/HeatMap.cpp`
+- `src/core/HeatMap.hpp`
 - `src/core/Machine.hpp`
-- `src/core/Symbols.hpp`
 - `src/gui/DebugWindows.cpp`
 - `src/gui/HeatMapCanvas.cpp`
 - `src/gui/HeatMapWindow.cpp`
@@ -57,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 229 (73%)
-- INFERRED: 85 (27%)
+- EXTRACTED: 313 (75%)
+- INFERRED: 107 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

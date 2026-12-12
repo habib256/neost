@@ -1,43 +1,51 @@
 # Community 296
 
-> 15 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
-- **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **string** (3 connections)
-- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
-- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
-- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
-- **map** (1 connections)
-- **size_t** (1 connections)
-- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
-- **files_** (1 connections) — `src/io/GemdosContent.hpp`
-- **path_** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
-- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
+- **Mt32Synth.cpp** (21 connections) — `src/audio/Mt32Synth.cpp`
+- **NeostReport** (8 connections) — `src/audio/Mt32Synth.cpp`
+- **.open()** (7 connections) — `src/audio/Mt32Synth.hpp`
+- **loadRom()** (5 connections) — `src/audio/Mt32Synth.cpp`
+- **freeRom()** (4 connections) — `src/audio/Mt32Synth.cpp`
+- **.parse()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **.render()** (3 connections) — `src/audio/Mt32Synth.hpp`
+- **Mt32Synth::close()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **report()** (3 connections) — `src/audio/Mt32Synth.cpp`
+- **.printDebug()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::clearEvents()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::panic()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **dataBytesFor()** (2 connections) — `src/audio/Mt32Synth.cpp`
+- **string** (2 connections)
+- **ROMImage** (2 connections)
+- **.showLCDMessage()** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **Mt32Synth::Mt32Synth()** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **path** (1 connections)
+- **ReportHandler** (1 connections)
+- **va_list** (1 connections)
+- **foreignSysexSeen_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **last_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **repeats_** (1 connections) — `src/audio/Mt32Synth.cpp`
+- **mt32emu** (1 connections)
 
 ## Relationships
 
-- [Community 333](Community_333.md) (10 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 454](Community_454.md) (1 shared connections)
+- [Community 62](Community_62.md) (10 shared connections)
+- [Community 707](Community_707.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
 - [Community 573](Community_573.md) (1 shared connections)
-- [Community 229](Community_229.md) (1 shared connections)
-- [Community 321](Community_321.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/GemdosContent.hpp`
+- `src/audio/Mt32Synth.cpp`
+- `src/audio/Mt32Synth.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 45 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

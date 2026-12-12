@@ -1,6 +1,6 @@
 # Community 41
 
-> 87 nodes
+> 80 nodes
 
 ## Key Concepts
 
@@ -21,35 +21,33 @@
 - **.didAccessBus()** (7 connections) — `src/core/Cpu68k.cpp`
 - **Moira::write()** (6 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Mode** (6 connections)
-- **Ce que NeoST attend du cœur** (6 connections) — `docs/CPU_SWAP_GATE.md`
 - **Watchpoints sur adresses normalisées, flux d'instructions strict (2026-11-30, chasse)** (6 connections) — `extern/moira/NEOST_VENDOR.md`
 - **.translate()** (5 connections) — `extern/moira/Moira/Moira.h`
-- **.getIRD()** (5 connections) — `extern/moira/Moira/Moira.h`
 - **Moira::read()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::readAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeAcrossPages()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
 - **Moira::writeLongSplit()** (5 connections) — `extern/moira/Moira/MoiraDataflow_cpp.h`
-- *... and 62 more nodes in this community*
+- **WRITE()** (5 connections) — `extern/moira/Moira/MoiraALU_cpp.h`
+- **7. Synthèse** (5 connections) — `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (51 shared connections)
-- [Community 125](Community_125.md) (16 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
+- [Community 2](Community_2.md) (53 shared connections)
+- [Community 125](Community_125.md) (15 shared connections)
+- [Community 112](Community_112.md) (11 shared connections)
 - [Community 16](Community_16.md) (10 shared connections)
 - [Community 26](Community_26.md) (9 shared connections)
-- [Community 391](Community_391.md) (6 shared connections)
-- [Community 424](Community_424.md) (6 shared connections)
+- [Community 424](Community_424.md) (7 shared connections)
 - [Community 284](Community_284.md) (6 shared connections)
-- [Community 153](Community_153.md) (5 shared connections)
+- [Community 391](Community_391.md) (5 shared connections)
 - [Community 74](Community_74.md) (5 shared connections)
+- [Community 153](Community_153.md) (3 shared connections)
 - [Community 134](Community_134.md) (3 shared connections)
 - [Community 215](Community_215.md) (2 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/CPU_SWAP_GATE.md`
 - `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
 - `extern/moira/Moira/Moira.h`
 - `extern/moira/Moira/MoiraALU_cpp.h`
@@ -57,12 +55,11 @@
 - `extern/moira/Moira/MoiraTypes.h`
 - `extern/moira/NEOST_VENDOR.md`
 - `src/core/Cpu68k.cpp`
-- `src/core/EmuFiber.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 175 (62%)
-- INFERRED: 108 (38%)
+- EXTRACTED: 166 (62%)
+- INFERRED: 102 (38%)
 - AMBIGUOUS: 0 (0%)
 
 ---

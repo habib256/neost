@@ -419,6 +419,13 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
   (`VideoCounter::read`). Hatari part du cycle 0 et retire 2 octets (`video.c:1566-1569 @ 36a8acf0`) : 2 octets de
   moins une fois le DE fermé. Avec scroll fin ou mode 336 px, le retrait long précharge 2 octets (`Shifter::prefetchBytes`) ;
   Hatari le fait sur la ligne de 230 octets avec scroll fin seulement. Banc `tools/run_stcpu_counter.py`.
+- **Pixels des trames truquées du STE** · écart voulu · 2026-12-12 — `src/core/ShifterMixed.cpp` suit le Shifter période par
+  période (transcription de `gstshifter.v` et `shifter_video.v` @ 4a6db7cc, logique relevée sur la puce décapsulée), là
+  où Hatari recopie des octets avec un décalage par type de ligne (`video.c:3850-4423 @ 36a8acf0`). Basse et moyenne
+  résolution sur une même ligne, plans après une ligne sans stabilisateur, état gardé d'une trame à l'autre, bord
+  gauche avec scroll fin. [A] rapporté : VibeCoding contre la capture OSSC de son auteur ; [D-RTL]
+  `tools/run_stcpu_lines.py`, 32 cas, trame entière identique. Hatari annonce VibeCoding, Double Rez Trouble et Snork mal
+  rendus (doc/compatibility.html). `NEOST_SHIFTER_MODEL=0` rend l'ancienne recopie.
 - **Compteur vidéo du STE écrit pendant l'affichage** · écart voulu · 2026-12-12 — l'écriture agit aussitôt : les mots
   restants de la ligne viennent de la nouvelle adresse, puis LINEWID s'ajoute ; la relecture rend la nouvelle valeur
   (`Shifter::writeVideoCounterByte`). Hatari (`video.c:5177 @ 36a8acf0`) garde l'adresse absolue dès la fin nominale du DE.

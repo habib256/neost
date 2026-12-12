@@ -629,3 +629,25 @@ capture de Closure sur un vrai STE et sur un STF en WS2.
 NEOST_RENDER_ALL=1` sur un `--load-state` d'une trame (masques par ligne ; la capture d'une
 trame rejouée depuis un état sort noire, prendre la capture d'un run continu) ; Hatari par
 point d'arrêt `b VBL = N :once :file f.cmd`, `f.cmd` = `screenshot <png>`, sans déplacer HOME.
+
+## Cycle 9 (2026-12-12) : mesure sur la capture d'un vrai STE
+
+La VideoDB de DHS (n° 799, « Capture source : Atari STe composite video », YouTube `w1h-LmqgGZU`, 1080p à 50 images/s) montre
+la démo entière sur un vrai STE. Le grand logo y est net : la haute résolution tenue 16 cycles stabilise bien la ligne.
+
+**Étalonnage.** La page de texte n'a aucune ligne truquée. Ajustée sur l'image de NeoST par corrélation, elle donne
+3,5764 px de vidéo par pixel ST en largeur, 3,962 en hauteur ; les trois tiers de l'écran s'accordent à 0,05 px.
+
+**Logo.** Six images, de 25 à 44 s, retrouvées sans ambiguïté dans la suite de NeoST (période de 512 trames, corrélation
+0,990 à 0,996). Seul le décalage horizontal est libre :
+
+| Géométrie | Écart avec le vrai STE |
+|---|---|
+| NeoST, −4 octets et −7 px | 0,15 à 0,2 px, de la colonne 0 à la colonne 368 |
+| Hatari @ 36a8acf0, −6 / −10 (un pixel plus à droite) | 0,8 px |
+
+**Bordure droite.** Le logo remplit la ligne jusqu'à la colonne 416 ± 0,3, alors que la page blanche continue au-delà : c'est
+la fin de l'image, pas celle de la capture. NeoST laissait 11 colonnes de fond, reprises d'Hatari ; elles sont
+retirées, et le contenu de ces colonnes concorde. Grade A rapporté. [F] Pixel absolu par rapport à la synchro : le
+composite ne le donne pas.
+

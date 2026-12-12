@@ -27,11 +27,11 @@
 
 ## Relationships
 
-- [Community 472](Community_472.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
 - [Community 214](Community_214.md) (2 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 

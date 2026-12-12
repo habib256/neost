@@ -118,6 +118,14 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   ligne ne retombe plus sur la ligne précédente. Jugé au pixel sur image aléatoire par
   `tools/run_stcpu_counter_write.py`, 36 cas identiques. Le défileur de Kryos (ICE) est lisible, POV 136 reconnaît le
   STE, et la dernière ligne d’E605 et de Tekila est juste. États au format v94.
+- **Le Shifter du STE, période par période.** Les trames truquées du STE ne passent plus par une recopie réglée ligne type
+  par ligne type, mais par un modèle de la puce : mots reçus, rechargement, scroll, pixels en route vers l’écran, état
+  gardé d’une trame à l’autre. Basse et moyenne résolution cohabitent sur une même ligne : VibeCoding (Defence Force)
+  s’affiche comme sur la capture OSSC de son auteur, parasites compris, et les deux moitiés de Double Rez Trouble (DHS)
+  sont lisibles. `tools/run_stcpu_lines.py` : 32 formes de lignes, trame entière identique au modèle matériel. États au
+  format v95. Coût : 1,8 ms par trame truquée sur un Mac M1.
+- **Closure jugée sur un vrai STE.** La capture de la VideoDB de DHS départage NeoST et Hatari : écart de 0,2 pixel pour
+  NeoST, 0,8 pour Hatari. La ligne stabilisée en haute résolution n’efface plus ses 11 dernières colonnes.
 - **Vidéos de vrais Atari.** `data/dhs_videodb_atari.tsv` recense 252 captures de la VideoDB de DHS faites sur ST, STE, Mega STE
   et Falcon. *Death of the Left Border* sur STE y est identique à NeoST.
 - **YM2149.** `MOVEM` paie 4 cycles tous les quatre mots : treize instructions au cycle relevé sur un STF.

@@ -1,62 +1,56 @@
 # Community 157
 
-> 66 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **os** (101 connections)
 - **run_os_judges.py** (34 connections) — `tools/run_os_judges.py`
 - **case_mint_netusbee()** (14 connections) — `tools/run_os_judges.py`
-- **make_ref_traces.py** (14 connections) — `tools/make_ref_traces.py`
-- **run_server_equiv.py** (14 connections) — `tools/run_server_equiv.py`
 - **case_netbsd()** (12 connections) — `tools/run_os_judges.py`
-- **random** (10 connections)
-- **capture()** (9 connections) — `tools/make_ref_traces.py`
 - **case_mint()** (9 connections) — `tools/run_os_judges.py`
-- **Server** (8 connections) — `tools/drive_explore.py`
-- **main()** (8 connections) — `tools/drive_explore.py`
 - **headless()** (7 connections) — `tools/run_os_judges.py`
 - **case_hddriver()** (7 connections) — `tools/run_os_judges.py`
 - **mint_tree()** (7 connections) — `tools/run_os_judges.py`
-- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
-- **main()** (6 connections) — `tools/make_ref_traces.py`
 - **main()** (6 connections) — `tools/run_os_judges.py`
 - **media()** (6 connections) — `tools/run_os_judges.py`
-- **main()** (6 connections) — `tools/run_server_equiv.py`
 - **TcpPeer** (5 connections) — `tools/run_os_judges.py`
-- **EmulatorFailed** (5 connections) — `tools/run_server_equiv.py`
-- **build()** (5 connections) — `tools/make_blitter_programs.py`
-- **entry_args()** (5 connections) — `tools/make_ref_traces.py`
 - **judge_mint()** (5 connections) — `tools/run_os_judges.py`
 - **launcher()** (5 connections) — `tools/run_os_judges.py`
-- *... and 41 more nodes in this community*
+- **make_image()** (5 connections) — `tools/run_os_judges.py`
+- **mp_probe()** (5 connections) — `tools/run_os_judges.py`
+- **rom()** (5 connections) — `tools/run_os_judges.py`
+- **mget()** (4 connections) — `tools/run_os_judges.py`
+- **prg()** (4 connections) — `tools/run_os_judges.py`
+- **usb_file()** (4 connections) — `tools/run_os_judges.py`
+- **words()** (4 connections) — `tools/run_os_judges.py`
+- **sha256()** (3 connections) — `tools/run_os_judges.py`
+- **typed()** (2 connections) — `tools/run_os_judges.py`
+- **.__init__()** (1 connections) — `tools/run_os_judges.py`
+- **.run()** (1 connections) — `tools/run_os_judges.py`
+- **CompletedProcess** (1 connections)
+- **Reçoit NETUSBEE_DATA octets puis répond leur MD5 (32 caractères).** (1 connections) — `tools/run_os_judges.py`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 478](Community_478.md) (45 shared connections)
-- [Community 39](Community_39.md) (18 shared connections)
-- [Community 86](Community_86.md) (12 shared connections)
-- [Community 3](Community_3.md) (12 shared connections)
-- [Community 327](Community_327.md) (10 shared connections)
-- [Community 61](Community_61.md) (7 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 131](Community_131.md) (7 shared connections)
-- [Community 51](Community_51.md) (5 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
-- [Community 73](Community_73.md) (3 shared connections)
+- [Community 478](Community_478.md) (10 shared connections)
+- [Community 36](Community_36.md) (8 shared connections)
+- [Community 3](Community_3.md) (7 shared connections)
+- [Community 91](Community_91.md) (4 shared connections)
 - [Community 565](Community_565.md) (3 shared connections)
+- [Community 412](Community_412.md) (2 shared connections)
+- [Community 204](Community_204.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/drive_explore.py`
-- `tools/make_blitter_programs.py`
-- `tools/make_ref_traces.py`
 - `tools/run_os_judges.py`
-- `tools/run_server_equiv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 288 (100%)
+- EXTRACTED: 99 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
