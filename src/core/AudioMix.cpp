@@ -44,8 +44,10 @@ float* mixEmulatedFrame(YM2149& psg, DmaSound* dma, bool dmaOn,
             for (uint32_t i = 0; i < frames; ++i)
                 ym[i] += falcon->audioIn(falcon->t0 + span * int64_t(i) / int64_t(frames));
         }
-        falcon->crossbar->render(st, ym, frames, falcon->t0, falcon->t1,
-                                 Crossbar::Output(falcon->output <= 2 ? falcon->output : 0));
+        const auto output = Crossbar::Output(falcon->output <= 2 ? falcon->output : 0);
+        falcon->crossbar->render(st, ym, frames, falcon->t0, falcon->t1, output);
+        if (output == Crossbar::Output::Headphone)
+            falcon->crossbar->applyHeadphoneResponse(st, frames, sampleRate);
     } else if (dmaOn && dma) {
         // (2) DMA STE horodaté → L/R ; le fader DMA est appliqué DANS mixSegment, sur la
         //     seule voie DMA — le YM et le bit de mixage LMC (YM+DMA / DMA seul) restent

@@ -962,12 +962,32 @@ void testRender() {
         checkNear("production : haut-parleur ouvert", mix(Crossbar::Output::Speaker), 0.5, 1e-4);
         p.x.setSpeakerGate(true);
         checkNear("production : haut-parleur coupé par XSPKON", mix(Crossbar::Output::Speaker), 0.0, 1e-9);
-        checkNear("production : casque non coupé", mix(Crossbar::Output::Headphone), 0.5, 1e-4);
+        checkNear("production : casque non coupé, première réponse du filtre",
+                  mix(Crossbar::Output::Headphone), 0.25646, 1e-4);
     }
     // Codec muet (p = 6) : tout est silencieux, PSG compris.
     b.w8(0x35, 6);
     b.x.render(st2.data(), ym, 4, 3072, 3328);
     checkNear("muet", std::fabs(st2[0]) + std::fabs(st2[1]), 0.0, 1e-9);
+}
+
+void testHeadphoneResponse() {
+    Crossbar x;
+    constexpr unsigned rate = 48000, frames = 4800;
+    std::vector<float> st(2 * frames);
+    for (unsigned i = 0; i < frames; ++i) {
+        const double phase = 2.0 * 3.14159265358979323846 * i / rate;
+        st[2 * i] = float(std::sin(100 * phase));
+        st[2 * i + 1] = float(std::sin(1000 * phase));
+    }
+    x.applyHeadphoneResponse(st.data(), frames / 2, rate);
+    x.applyHeadphoneResponse(st.data() + frames, frames / 2, rate);
+    double bass = 0.0, mid = 0.0;
+    for (unsigned i = frames / 2; i < frames; ++i) {
+        bass += st[2 * i] * st[2 * i];
+        mid += st[2 * i + 1] * st[2 * i + 1];
+    }
+    checkNear("casque : équilibre 100 Hz / 1 kHz", 10 * std::log10(bass / mid), 4.77, 0.15);
 }
 
 // ---- Sauvegarde d'état : aller-retour au milieu d'une lecture ----------------------------
@@ -1146,6 +1166,7 @@ int testCrossbar() {
     testSsiEightSlots();
     testRegisters();
     testRender();
+    testHeadphoneResponse();
     testSerialize();
     testAdcInputs();
     testAdcPsgRecord();

@@ -153,6 +153,8 @@ public:
     // de l'atténuation sont pris à leur valeur courante pour toute la trame.
     void render(float* st, const float* ym, uint32_t frames, int64_t t0, int64_t t1,
                 Output out = Output::Headphone);
+    // Étape analogique de la sortie casque d'origine, après le codec.
+    void applyHeadphoneResponse(float* st, uint32_t frames, uint32_t sampleRate);
     // Jette les paires DAC datées < upTo sans rendre (audio arrêté).
     void discardAudio(int64_t upTo);
 
@@ -293,6 +295,7 @@ private:
     int16_t outL_ = 0, outR_ = 0;        // valeur DAC tenue côté rendu
 
     // ---- Non sérialisé ----
+    std::array<float, 2> headphoneLow_{};   // mémoire du filtre analogique de rendu
     bool dirty_ = false;                 // domaines à recalculer
     int64_t notified_ = INT64_MIN;       // dernière échéance annoncée par onNextEvent
     // Cache de nextEvent() (hors état) : le minimum des dates des domaines, recalculé

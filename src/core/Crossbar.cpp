@@ -95,6 +95,7 @@ void Crossbar::reset() {
     adcL_ = adcR_ = 0;
     dacL_ = dacR_ = dacPendL_ = 0;
     ringW_ = ringR_ = 0; outL_ = outR_ = 0;
+    headphoneLow_.fill(0.0f);
     // Lignes au repos ([D] Hatari crossbar.c:368-372 : SNDINT et SOUNDINT hauts).
     const bool wasS = sndint_, wasT = soundint_;
     sndint_ = soundint_ = true;
@@ -1005,6 +1006,7 @@ void Crossbar::write8(uint32_t addr, uint8_t v) {
 void Crossbar::render(float* st, const float* ym, uint32_t frames, int64_t t0, int64_t t1,
                       Output out) {
     if (frames == 0 || t1 <= t0) { discardAudio(t1); return; }
+    if (out != Output::Headphone) headphoneLow_.fill(0.0f);
     const float gL = kAdcGain[(gain39_ >> 4) & 15] / 16384.0f;
     const float gR = kAdcGain[gain39_ & 15] / 16384.0f;
     const float aL = kDacAtten[(atten3a_ >> 8) & 15] / 65536.0f;
@@ -1061,7 +1063,32 @@ void Crossbar::render(float* st, const float* ym, uint32_t frames, int64_t t0, i
     }
 }
 
+void Crossbar::applyHeadphoneResponse(float* st, uint32_t frames, uint32_t sampleRate) {
+    if (!sampleRate || codecMuted()) {
+        headphoneLow_.fill(0.0f);
+        return;
+    }
+    // [B] Atari Falcon030 Developer Support Package, « Stereo Headphone Output » :
+    // l'ampli d'origine renforce les graves d'environ 6 dB autour de 100 Hz,
+    // avec un effet négligeable vers 1 kHz. [A] Capture VGA de Lockup (CASE_STUDIES.md) :
+    // l'écart de niveau relatif est reproduit par un plateau à un pôle vers 200 Hz.
+    // Normaliser le gain maximal à 1 conserve la marge de la sortie hôte.
+    constexpr double kPoleRadians = 2.0 * 3.14159265358979323846 * 200.0;
+    const float alpha = float(-std::expm1(-kPoleRadians / sampleRate));
+    for (uint32_t i = 0; i < frames; ++i) {
+        for (size_t ch = 0; ch < headphoneLow_.size(); ++ch) {
+            float& x = st[2 * i + ch];
+            float& low = headphoneLow_[ch];
+            low += alpha * (x - low);
+            x = 0.5f * (x + low);
+        }
+    }
+    for (float& low : headphoneLow_)
+        if (std::abs(low) < 1e-12f) low = 0.0f;
+}
+
 void Crossbar::discardAudio(int64_t upTo) {
+    headphoneLow_.fill(0.0f);
     while (ringR_ < ringW_) {
         const DacSample& e = ring_[ringR_ & (kDacRing - 1)];
         if (e.date >= upTo) break;
@@ -1138,6 +1165,7 @@ void Crossbar::serialize(StateArchive& ar) {
     if (ar.loading() && ar.ok()) {
         ringR_ = ringW_ = 0;
         for (const DacSample& e : pend) { ring_[ringW_ & (kDacRing - 1)] = e; ++ringW_; }
+        headphoneLow_.fill(0.0f);
         dirty_ = false;
         notified_ = INT64_MIN;
     }
