@@ -2778,3 +2778,16 @@ et des messages de commit vers ses anciennes sections se lisent ainsi :
 | Falcon030 : socle, DSP56001, Crossbar | § 17 |
 | Sections datées du 2026-11-03 au 2026-11-12 (MFP, SCC, ACIA, WD1772, STE/DHS, TOS) | sous-système de la puce |
 | Documents internes périmés supprimés | en-tête |
+
+### Lockup et les interruptions rapides du DSP56001
+
+La démo originale exécute un `JCLR` de deux mots pendant que son vecteur
+de transmission alimente le port hôte. Si la recherche du vecteur remplace
+le deuxième mot, le DSP abandonne l'instruction et la reprend au retour
+(Motorola DSP56000/DSP56001 User's Manual, §8.2.3). NeoST applique cette
+règle aux sauts sur bit périphérique avant la lecture du port. Une lecture
+anticipée de HRX aurait consommé le mot. Le test DSP vérifie cet effet de
+bord. Dans Lockup, compter la branche entière à ce stade retardait le mot
+suivant et produisait des traits horizontaux. Les captures Firefox montrent
+les anneaux, le logo et les cubes après correction. La phase exacte des
+transferts de cette démo reste à mesurer sur Falcon physique.

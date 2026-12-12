@@ -408,6 +408,18 @@ void Dsp56001::Core::dsp56k_execute_instruction()
 	S.cur_inst_len = 1;
 	S.instr_cycle = 2;
 
+    // [B] DSP56000/56001 UM §8.2.3 : si le premier mot du vecteur prend la
+    // place de l'extension d'une instruction, celle-ci est abandonnée, puis
+    // relue au retour. Au dernier préchargement avant le vecteur (étape 4),
+    // les sauts sur bit périphérique JCLR/JSET/JSCLR/JSSET attendent tous
+    // leur destination en P:PC+1. Ne pas encore lire le périphérique (HRX
+    // notamment se vide à la lecture), ni avancer le PC ou la boucle DO.
+    if (S.interrupt_state == DSP_INTERRUPT_DISABLED && S.interrupt_pipeline_count == 4 &&
+        !S.loop_rep && (S.cur_inst & 0xfec080) == 0x0a8080) {
+        dsp_postexecute_interrupts();
+        return;
+    }
+
 	if (S.cur_inst < 0x100000) {
 		value = (S.cur_inst >> 11) & (BITMASK(6) << 3);
 		value += (S.cur_inst >> 5) & BITMASK(3);
