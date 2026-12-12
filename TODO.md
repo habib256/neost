@@ -29,7 +29,7 @@ Ces cinq propositions restent à arbitrer. Les critères et dépendances de chaq
 | # | Chantier | Pourquoi maintenant | Premier pas | Items |
 | --- | --- | --- | --- | --- |
 | 1 | **Cache à écriture différée du 68040** | [A] juillet 2026 (debian-68k, CT60) : ataboot sans `cpusha` ne démarre plus Linux sur un vrai 040/060, et passe dans NeoST, dont les caches sont toujours cohérents (`Cpu68k.cpp:382`). Le Falcon 040 est désormais un modèle du menu. | Modéliser le cache de données 040 en copy-back, en accord avec Dirk (Moira amont ou patch consigné dans `docs/CPU_SWAP_GATE.md`). Juge prêt : l'ataboot Debian brut doit échouer, le corrigé passer. | Falcon à 68040 générique : restes |
-| 2 | **Démos du Falcon comme juges** | Les démos DSP sont ce qu'on lance en premier sur un Falcon ; Hatari y est faible. Elles tranchent le DSP, le Crossbar et le VIDEL d'un coup. | Écrire les parcours clavier et souris des titres sans empreinte, puis isoler le plasma de Chaos A.D. | Démos Falcon et TT : titres restants du corpus · DSP56001 et Crossbar |
+| 2 | **Démos du Falcon comme juges** | Les démos DSP sont ce qu'on lance en premier sur un Falcon ; Hatari y est faible. Elles tranchent le DSP, le Crossbar et le VIDEL d'un coup. | Capturer le premier plasma de Chaos A.D. sur un Falcon030 RGB pour mesurer sa hauteur. | Démos Falcon et TT : titres restants du corpus · DSP56001 et Crossbar |
 | 3 | **NetUSBee sous FreeMiNT sur le Falcon 040** | Le cas `mint-falcon040` fournit un démarrage reproductible sous MiNT. | Valider le pilote NetUSBee et un échange réseau depuis MiNT. | NetUSBee : validation MiNT et matériel |
 | 4 | **Kit de mesure pour les possesseurs** | Le code compte 23 affirmations [A] pour 403 [F] ; tout le § 1 et l'IACK du MFP attendent un vrai TT, Falcon ou Mega STE. | Réunir cartouches de mesure et protocoles en une image disque avec un rapport à renvoyer. | Kit de mesure pour les possesseurs de TT, Falcon et Mega STE |
 | 5 | **Horloge vidéo externe du Falcon** | Matériel d'époque (BlowUP030, adaptateur 3-in-1) qui ouvre 800 × 600 à 1024 × 768 ; le menu de résolution du 2026-12-09 en est la suite logique. | Extension « oscillateur externe » sur la broche 15, puis la pénurie de bande passante du VIDEL. | Horloge vidéo externe : adaptateur 3-in-1 et BlowUP030 |
@@ -1100,10 +1100,10 @@ du profil utilisable. Les extensions ci-dessous viennent après la feuille de ro
   2. Démarrer EmuTOS 512 Kio sur un Falcon générique avec `060sp.prg` et vérifier la reprise d'état.
   3. Modéliser la carte CT60/CT63 selon le guide de Czuba [B] : plan mémoire, flash, SPD et bascule 030/060 ; vérifier le démarrage du CT60 TOS, puis dater les accès à la carte mère sur une carte réelle [F].
 - **Afterburner040** · P3 ⏸ source — obtenir un manuel, un schéma ou un relevé de carte pour établir le plan FastRAM, les registres et l'arbitrage du bus. Les pilotes `AB40_*.PRG` peuvent préciser le contrat logiciel [C].
-- **Démos Falcon et TT : titres restants du corpus** · P2 ⭘ — corpus et verdicts dans
-  [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) § *Démos Falcon et TT*. Restent : le plasma de
-  Chaos A.D. ; Lost Blubb, X-tasie et Agony n'ont pas d'empreintes (recettes à la souris ou au
-  clavier à écrire). Rejouer chaque nouvelle recette avec `tools/run_falcon_demos.py --corpus`.
+- **Démos Falcon et TT : titres restants du corpus** · P2 ⏸ matériel · [F → A] — mesurer la
+  hauteur du premier plasma de Chaos A.D. sur un Falcon030 RGB. Capturer le champ entier
+  avec les deux cadres et consigner le mode vidéo et le chemin de capture.
+  [Corpus et verdicts](docs/CASE_STUDIES.md#démos-falcon-et-tt-2026-12-04)
 - **Cadence du handshake DMA → DSP** · P3 ⭘ — NeoST livre un mot par créneau de la trame
   continue (deux par trame en stéréo) ; le fer en livre un toutes les 18 périodes du bit
   ([B] Toolkit Hardware.29, horloge gatée), soit environ sept par trame. Lockup, qui décode

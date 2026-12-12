@@ -1537,7 +1537,7 @@ et Sonolumineszenz en dépendaient.
 | Papa Was A Bladerunner (EKO) | ✅ intro, cube texturé, défilé de cubes | ✅ |
 | Sonolumineszenz 1.2 (Avena), Espace | ✅ paysage, poissons, baleine, période blanche (notée aussi par Hatari), logo Avena ; titre défilant sans saut depuis la VBL au VBB (2026-12-09, section suivante) | ✅ |
 | Warum, Autowaschen Verboten (Lazer) | ✅ logo Lazer, cercles, fil de fer ; damier et titre | ✅ |
-| Agony (DNT Crew), « spread.ntk » tapé | ✅ « presents », logo en flammes, crédits, dégradés (jusqu'à 5 000) | VFC incomplet selon sa table |
+| Agony (DNT Crew), « spread.ntk » tapé | ✅ « presents », logo en flammes, crédits, dégradés. Étalon `agony` aux trames 3 300, 3 600 et 5 400. | VFC incomplet selon sa table |
 | Yepyha (Toons) | ✅ neige, logo Toons, ballons, salle en fil de fer, escargot (jusqu'à 4 800) | ✅ |
 | in2ition (Mystic Bytes, FPU) | ✅ mêmes écrans (logo, bokeh, titres) | ✅ |
 | Joy (New Beat) | ✅ logos New Beat et Joy animés | ✅ |
@@ -1552,8 +1552,8 @@ et Sonolumineszenz en dépendaient.
 | Monscape (Escape, TT ECL) | FIDÈLE (rangée du tableau de tête) : tourne depuis `AUTO` | idem |
 | Elegant Machinery (Evolution, TT, 32 Mio de TT-RAM) | ✅ cubes, logo Evolution, titre sur image ; exige plus de 16 Mio (piste de 24,5 Mio en mémoire) : carte de tiers (`--tt-ram 32m`) | ✅ avec 28, 32 ou 64 Mio |
 | TT-Noise (KÜA, TT) | écran gris = Hatari : la démo écrit le compteur vidéo `$FF8205/07`, « RO » au manuel du TT (p. 24 du PDF), donc sans effet ; FIDÈLE au manuel [B], sans preuve que l'auteur l'ait vue tourner sur le fer | idem |
-| Lost Blubb (Lazer), souris sur START | ✅ silhouettes, tunnels, danseuse, route, grilles, étoiles jusqu'à 8 400 | non piloté |
-| X-tasie (Trio), centrage à la souris puis clic | ✅ l'écran de centrage suit la souris d'un bloc ; parodie Windows 95, logo, tunnel, sphère, salutations, placage de textures | non piloté (sa table : défaut VIDEL au déplacement) |
+| Lost Blubb (Lazer), souris sur START | ✅ silhouettes, tunnels, danseuse, route, grilles, étoiles jusqu'à 8 400. Étalon `lost-blubb` aux trames 3 900, 5 700 et 7 200. | non piloté |
+| X-tasie (Trio), centrage à la souris puis clic | ✅ l'écran de centrage suit la souris d'un bloc ; parodie Windows 95, logo, tunnel, sphère, salutations, placage de textures. Étalon `xtasie` aux trames 3 600, 4 500 et 6 000. | non piloté (sa table : défaut VIDEL au déplacement) |
 | Entracte (EXA) | ❌ retour au bureau : son test de cycles ($1F400) veut 16 641-16 896 tours d'une boucle par trame, NeoST en fait 13 314 (TODO « Cycles de bus du 68030 sur le Falcon ») | ❌ 26 637 tours, même retour |
 | Silly Venture 2k19 invitro (Mystic Bytes), 14 Mio | ✅ étoile, logos, orc, plasma « RZOG PLAZMA », défileur | « plasma faux » selon sa table |
 | Stocasto (NoCrew) | ✅ boules, cube, damier, défileur ; fond bleu-violet, comme la vidéo citée par Hatari | fond noir |
