@@ -1,28 +1,25 @@
 # Community 707
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **stkeyboard_layout_logic.cpp** (7 connections) — `tests/stkeyboard_layout_logic.cpp`
-- **testStKeyboardLayout()** (3 connections) — `tests/stkeyboard_layout_logic.cpp`
-- **check()** (2 connections) — `tests/stkeyboard_layout_logic.cpp`
+- **Dsp56001::Core::dsp_update_rn_bitreverse()** (3 connections) — `src/io/Dsp56001Ops.cpp`
+- **reverse16()** (2 connections) — `src/io/Dsp56001Ops.cpp`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (2 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
+- [Community 33](Community_33.md) (2 shared connections)
+- [Community 31](Community_31.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/stkeyboard_layout_logic.cpp`
+- `src/io/Dsp56001Ops.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

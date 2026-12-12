@@ -1,25 +1,39 @@
 # Community 189
 
-> 4 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/blitter_rmw_logic.cpp`
-- **.equal()** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **count** (1 connections) — `tests/blitter_rmw_logic.cpp`
-- **failures** (1 connections) — `tests/blitter_rmw_logic.cpp`
+- **Options** (19 connections) — `src/core/HeatMapView.hpp`
+- **bottomUp** (1 connections) — `src/core/HeatMapView.hpp`
+- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
+- **fadeFrames** (1 connections) — `src/core/HeatMapView.hpp`
+- **fill** (1 connections) — `src/core/HeatMapView.hpp`
+- **glow** (1 connections) — `src/core/HeatMapView.hpp`
+- **inspector** (1 connections) — `src/core/HeatMapView.hpp`
+- **minimap** (1 connections) — `src/core/HeatMapView.hpp`
+- **regions** (1 connections) — `src/core/HeatMapView.hpp`
+- **rowCells** (1 connections) — `src/core/HeatMapView.hpp`
+- **show** (1 connections) — `src/core/HeatMapView.hpp`
+- **showCartIo** (1 connections) — `src/core/HeatMapView.hpp`
+- **showRom** (1 connections) — `src/core/HeatMapView.hpp`
+- **showTtRam** (1 connections) — `src/core/HeatMapView.hpp`
+- **stRamBanks** (1 connections) — `src/core/HeatMapView.hpp`
+- **symbols** (1 connections) — `src/core/HeatMapView.hpp`
+- **trail** (1 connections) — `src/core/HeatMapView.hpp`
+- **video** (1 connections) — `src/core/HeatMapView.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 127](Community_127.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/blitter_rmw_logic.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

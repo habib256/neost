@@ -1,51 +1,65 @@
 # Community 113
 
-> 25 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **Rig** (27 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_deleted_track_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **live** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **psg** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_deleted_track_logic.cpp`
-- **sched** (1 connections) — `tests/stx_deleted_track_logic.cpp`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (17 connections) — `DEV.md`
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **.setSecondCycles()** (12 connections) — `src/io/Rtc.hpp`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **Machine::finalizeFrame_()** (8 connections) — `src/core/Machine.cpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- **.liveLineDisplayed()** (8 connections) — `src/core/Shifter.hpp`
+- **.videlGrid()** (8 connections) — `src/core/Shifter.hpp`
+- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
+- **.videlLine()** (7 connections) — `src/core/Shifter.hpp`
+- **kHblOff()** (7 connections) — `src/core/Machine.cpp`
+- **.timerBStartOfLine()** (6 connections) — `src/io/Mfp.hpp`
+- **.rasterLines()** (6 connections) — `src/core/Shifter.hpp`
+- **.syncDsp()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPos()** (5 connections) — `src/core/Machine.hpp`
+- **.timerBPosLine()** (5 connections) — `src/core/Machine.hpp`
+- **.rollFrameInInstruction_()** (4 connections) — `src/core/Machine.hpp`
+- **.videlVblAt()** (4 connections) — `src/core/Shifter.hpp`
+- **.rtcSecondCycles_()** (3 connections) — `src/core/Machine.hpp`
+- **.endTimeslice()** (2 connections) — `src/core/Cpu68k.hpp`
+- **.requestParkedAbort()** (2 connections) — `src/core/Machine.hpp`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 195](Community_195.md) (5 shared connections)
-- [Community 20](Community_20.md) (5 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 10](Community_10.md) (32 shared connections)
+- [Community 6](Community_6.md) (19 shared connections)
+- [Community 5](Community_5.md) (10 shared connections)
+- [Community 242](Community_242.md) (9 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 87](Community_87.md) (7 shared connections)
+- [Community 7](Community_7.md) (6 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 350](Community_350.md) (3 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 394](Community_394.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/stx_deleted_track_logic.cpp`
+- `DEV.md`
+- `src/core/Cpu68k.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Shifter.hpp`
+- `src/io/Mfp.hpp`
+- `src/io/Rtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 64 (37%)
+- INFERRED: 109 (63%)
 - AMBIGUOUS: 0 (0%)
 
 ---

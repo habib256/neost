@@ -1,6 +1,6 @@
 # Community 545
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
 - **.rdScu()** (3 connections) — `src/core/Bus.hpp`
 - **.read8()** (3 connections) — `src/io/Scu.hpp`
+- **Le Bus** (3 connections) — `DEV.md`
 - **.write8()** (2 connections) — `src/io/Scu.hpp`
 - **tag** (1 connections) — `src/core/Bus.hpp`
 - **valid** (1 connections) — `src/core/Bus.hpp`
@@ -28,23 +29,22 @@
 - **vmeIntState** (1 connections) — `src/io/Scu.hpp`
 - **Ajouter / modifier un composant** (1 connections) — `DEV.md`
 - **Bisect** (1 connections) — `DEV.md`
-- **Builds spécialisés** (1 connections) — `DEV.md`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (4 shared connections)
-- [Community 65](Community_65.md) (4 shared connections)
+- [Community 14](Community_14.md) (9 shared connections)
 - [Community 481](Community_481.md) (2 shared connections)
 - [Community 27](Community_27.md) (2 shared connections)
-- [Community 292](Community_292.md) (2 shared connections)
 - [Community 143](Community_143.md) (2 shared connections)
 - [Community 91](Community_91.md) (1 shared connections)
 - [Community 237](Community_237.md) (1 shared connections)
 - [Community 17](Community_17.md) (1 shared connections)
-- [Community 229](Community_229.md) (1 shared connections)
+- [Community 499](Community_499.md) (1 shared connections)
+- [Community 71](Community_71.md) (1 shared connections)
 - [Community 42](Community_42.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 40 (62%)
-- INFERRED: 24 (38%)
+- EXTRACTED: 40 (61%)
+- INFERRED: 26 (39%)
 - AMBIGUOUS: 0 (0%)
 
 ---

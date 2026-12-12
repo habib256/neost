@@ -4,55 +4,46 @@
 
 ## Key Concepts
 
-- **main_android.cpp** (55 connections) — `src/android/main_android.cpp`
-- **Audio.hpp** (15 connections) — `src/audio/Audio.hpp`
-- **atomic** (13 connections)
-- **Audio.hpp** (12 connections) — `src/audio/Audio.hpp`
-- **SampleRing.hpp** (10 connections) — `src/audio/SampleRing.hpp`
-- **compile()** (4 connections) — `src/android/main_android.cpp`
-- **stScancodeForSdl()** (4 connections) — `src/android/main_android.cpp`
-- **DmaSound** (3 connections) — `src/audio/Audio.hpp`
-- **YM2149** (3 connections) — `src/audio/Audio.hpp`
-- **drawScreen()** (3 connections) — `src/android/main_android.cpp`
-- **initGl()** (3 connections) — `src/android/main_android.cpp`
-- **positionalForSdl()** (3 connections) — `src/android/main_android.cpp`
-- **audioCallback()** (2 connections) — `src/android/main_android.cpp`
-- **displaySize()** (2 connections) — `src/android/main_android.cpp`
-- **SDL_Keysym** (1 connections)
-- **SDL_Scancode** (1 connections)
-- **GLenum** (1 connections)
-- **GLuint** (1 connections)
-- **Uint8** (1 connections)
-- **imgui_impl_opengl3** (1 connections)
-- **imgui_impl_sdl2** (1 connections)
-- **sdl** (1 connections)
-- **sdl_opengles2** (1 connections)
+- **Rig** (26 connections) — `tests/fdc_media_change_logic.cpp`
+- **.reg()** (6 connections) — `tests/fdc_media_change_logic.cpp`
+- **.read()** (5 connections) — `tests/fdc_media_change_logic.cpp`
+- **.mode()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.data()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/fdc_media_change_logic.cpp`
+- **.select()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.irq()** (3 connections) — `tests/fdc_media_change_logic.cpp`
+- **.pending()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.finish()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **.address()** (2 connections) — `tests/fdc_media_change_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **fdc** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **live** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **mfp** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **psg** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **pulses** (1 connections) — `tests/fdc_media_change_logic.cpp`
+- **sched** (1 connections) — `tests/fdc_media_change_logic.cpp`
 
 ## Relationships
 
-- [Community 62](Community_62.md) (26 shared connections)
-- [Community 573](Community_573.md) (17 shared connections)
-- [Community 91](Community_91.md) (12 shared connections)
-- [Community 94](Community_94.md) (9 shared connections)
-- [Community 475](Community_475.md) (8 shared connections)
-- [Community 142](Community_142.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
-- [Community 262](Community_262.md) (1 shared connections)
-- [Community 303](Community_303.md) (1 shared connections)
-- [Community 481](Community_481.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 20](Community_20.md) (5 shared connections)
+- [Community 195](Community_195.md) (5 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/main_android.cpp`
-- `src/audio/Audio.hpp`
-- `src/audio/SampleRing.hpp`
+- `tests/fdc_media_change_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 111 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 34 (79%)
+- INFERRED: 9 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,25 +1,26 @@
 # Community 644
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **case_auto_insert_b()** (5 connections) — `tools/run_libretro.py`
-- **drive()** (2 connections) — `tools/run_libretro.py`
-- **swap_in_a()** (2 connections) — `tools/run_libretro.py`
-- **La disquette sœur va dans B lors de l'insertion en A et se restaure avec l'état.** (1 connections) — `tools/run_libretro.py`
+- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
+- **Aperture** (1 connections) — `src/gui/CrtParams.h`
+- **Dot** (1 connections) — `src/gui/CrtParams.h`
+- **Off** (1 connections) — `src/gui/CrtParams.h`
+- **Triad** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 319](Community_319.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/gui/CrtParams.h`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

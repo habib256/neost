@@ -1,30 +1,33 @@
 # Community 496
 
-> 8 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **Kind** (10 connections) — `tests/ipf_image_logic.cpp`
-- **BAD_DATA_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
-- **BAD_ID_CRC** (1 connections) — `tests/ipf_image_logic.cpp`
-- **DELETED** (1 connections) — `tests/ipf_image_logic.cpp`
-- **NO_DAM** (1 connections) — `tests/ipf_image_logic.cpp`
-- **NORMAL** (1 connections) — `tests/ipf_image_logic.cpp`
-- **WEAK** (1 connections) — `tests/ipf_image_logic.cpp`
-- **WEAK_BYTE** (1 connections) — `tests/ipf_image_logic.cpp`
+- **HostFile.cpp** (11 connections) — `src/util/HostFile.cpp`
+- **reserveStage()** (5 connections) — `src/util/HostFile.cpp`
+- **replaceContents()** (4 connections) — `src/util/HostFile.cpp`
+- **string** (4 connections)
+- **probeWritableDirectory()** (3 connections) — `src/util/HostFile.cpp`
+- **ownerWritable()** (2 connections) — `src/util/HostFile.cpp`
+- **sameFile()** (2 connections) — `src/util/HostFile.cpp`
+- **size_t** (1 connections)
+- **error_code** (1 connections)
+- **path** (1 connections)
 
 ## Relationships
 
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ipf_image_logic.cpp`
+- `src/util/HostFile.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

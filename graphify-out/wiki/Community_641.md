@@ -1,22 +1,22 @@
 # Community 641
 
-> 4 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
-- **file** (1 connections) — `src/android/AndroidRoms.hpp`
-- **label** (1 connections) — `src/android/AndroidRoms.hpp`
-- **machine** (1 connections) — `src/android/AndroidRoms.hpp`
+- **Kind** (5 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **FINITE** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **INF** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **NaN** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
+- **ZERO** (1 connections) — `extern/moira/Moira/FPU/FpuEnv.cpp`
 
 ## Relationships
 
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 234](Community_234.md) (1 shared connections)
+- [Community 145](Community_145.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
+- `extern/moira/Moira/FPU/FpuEnv.cpp`
 
 ## Audit Trail
 

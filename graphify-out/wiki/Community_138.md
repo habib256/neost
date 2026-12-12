@@ -1,53 +1,62 @@
 # Community 138
 
-> 36 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **joy_core()** (14 connections) — `tools/run_libretro.py`
-- **press()** (13 connections) — `tools/run_libretro.py`
-- **case_input_autofire()** (7 connections) — `tools/run_libretro.py`
-- **case_input_devices()** (7 connections) — `tools/run_libretro.py`
-- **case_input_keys()** (7 connections) — `tools/run_libretro.py`
-- **case_input_direction_routes()** (6 connections) — `tools/run_libretro.py`
-- **case_input_ports()** (6 connections) — `tools/run_libretro.py`
-- **case_input_profile()** (6 connections) — `tools/run_libretro.py`
-- **case_performance_counters()** (6 connections) — `tools/run_libretro.py`
-- **joy_log()** (6 connections) — `tools/run_libretro.py`
-- **keyboard_modifiers()** (6 connections) — `tools/run_libretro.py`
-- **osk_flags()** (6 connections) — `tools/run_libretro.py`
-- **case_input_generic_analog()** (5 connections) — `tools/run_libretro.py`
-- **case_osk_shared_key()** (5 connections) — `tools/run_libretro.py`
-- **descriptor()** (5 connections) — `tools/run_libretro.py`
-- **case_keyboard_shared_sources()** (4 connections) — `tools/run_libretro.py`
-- **fire()** (4 connections) — `tools/run_libretro.py`
-- **case_keyboard_alias()** (3 connections) — `tools/run_libretro.py`
-- **case_playlist_hotkey_single_image()** (3 connections) — `tools/run_libretro.py`
-- **show_performance()** (2 connections) — `tools/run_libretro.py`
-- **shift()** (1 connections) — `tools/run_libretro.py`
-- **text_mask()** (1 connections) — `tools/run_libretro.py`
-- **Le BIOS doit voir Ctrl tant qu'au moins une des deux touches physiques reste…** (1 connections) — `tools/run_libretro.py`
-- **Le clavier et un bouton de manette tiennent la même touche Atari.** (1 connections) — `tools/run_libretro.py`
-- **Le Shift du clavier virtuel est indépendant de la touche physique.** (1 connections) — `tools/run_libretro.py`
-- *... and 11 more nodes in this community*
+- **.write8()** (16 connections) — `src/core/Crossbar.hpp`
+- **.frameLines()** (10 connections) — `src/core/Crossbar.hpp`
+- **.attachDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.notifyNext()** (7 connections) — `src/core/Crossbar.hpp`
+- **.startPlay()** (7 connections) — `src/core/Crossbar.hpp`
+- **.playHandshakeToDsp()** (7 connections) — `src/core/Crossbar.hpp`
+- **.endOfFrame()** (6 connections) — `src/core/Crossbar.hpp`
+- **.playRefill()** (6 connections) — `src/core/Crossbar.hpp`
+- **.recordFlush()** (6 connections) — `src/core/Crossbar.hpp`
+- **.hsDspShift()** (6 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::reset()** (6 connections) — `src/core/Crossbar.cpp`
+- **.stopRecord()** (5 connections) — `src/core/Crossbar.hpp`
+- **.attachSsi()** (5 connections) — `src/io/Dsp56001.hpp`
+- **.wrCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.setExternalClockHz()** (4 connections) — `src/core/Crossbar.hpp`
+- **.startRecord()** (4 connections) — `src/core/Crossbar.hpp`
+- **.stopPlay()** (4 connections) — `src/core/Crossbar.hpp`
+- **Crossbar::codecReset()** (3 connections) — `src/core/Crossbar.cpp`
+- **onSndint** (3 connections) — `src/core/Crossbar.hpp`
+- **onSoundint** (3 connections) — `src/core/Crossbar.hpp`
+- **.codecReset()** (2 connections) — `src/core/Crossbar.hpp`
+- **.reconfigure()** (2 connections) — `src/core/Crossbar.hpp`
+- **readByte** (2 connections) — `src/core/Crossbar.hpp`
+- **writeByte** (2 connections) — `src/core/Crossbar.hpp`
+- **function** (1 connections)
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [Community 646](Community_646.md) (22 shared connections)
-- [Community 136](Community_136.md) (6 shared connections)
-- [Community 58](Community_58.md) (5 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 405](Community_405.md) (1 shared connections)
-- [Community 293](Community_293.md) (1 shared connections)
+- [Community 133](Community_133.md) (22 shared connections)
+- [Community 26](Community_26.md) (20 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 128](Community_128.md) (2 shared connections)
+- [Community 448](Community_448.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 317](Community_317.md) (1 shared connections)
+- [Community 617](Community_617.md) (1 shared connections)
+- [Community 157](Community_157.md) (1 shared connections)
+- [Community 218](Community_218.md) (1 shared connections)
+- [Community 556](Community_556.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Bus.hpp`
+- `src/core/Crossbar.cpp`
+- `src/core/Crossbar.hpp`
+- `src/io/Dsp56001.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 48 (51%)
+- INFERRED: 46 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

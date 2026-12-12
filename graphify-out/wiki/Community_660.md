@@ -4,26 +4,23 @@
 
 ## Key Concepts
 
-- **FalconIdePort** (7 connections) — `src/core/Bus.hpp`
-- **.ideRead8()** (2 connections) — `src/core/Bus.hpp`
-- **.ideWrite8()** (2 connections) — `src/core/Bus.hpp`
-- **.~FalconIdePort()** (1 connections) — `src/core/Bus.hpp`
+- **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CENTEK, GemBench et les notes de crossbar.c** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **CoreMark de Christian Zietz, le plus facile à lancer** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
+- **NemBench 2.1, le plus riche** (1 connections) — `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Relationships
 
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 181](Community_181.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
+- `docs/archive/recherche-2026-12-10/rapport.md`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (78%)
-- INFERRED: 2 (22%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

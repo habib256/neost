@@ -7,8 +7,8 @@
 - **machineIsSte()** (27 connections) — `src/core/MachineType.hpp`
 - **Timing** (23 connections) — `src/core/VideoGlue.hpp`
 - **timing()** (8 connections) — `src/core/VideoGlue.hpp`
+- **.resetGlue()** (5 connections) — `src/core/Shifter.hpp`
 - **VideoGlue::updateGlueRes()** (4 connections) — `src/core/VideoGlue.cpp`
-- **3. Types de machine** (4 connections) — `docs/HYPOTHESES_ST.md`
 - **VideoGlue::updateGlueState()** (3 connections) — `src/core/VideoGlue.cpp`
 - **VideoGlue::vblankAtLine()** (3 connections) — `src/core/VideoGlue.cpp`
 - **.claimsStePads()** (2 connections) — `src/core/Bus.hpp`
@@ -33,22 +33,21 @@
 
 ## Relationships
 
-- [Community 242](Community_242.md) (4 shared connections)
-- [Community 662](Community_662.md) (3 shared connections)
-- [Community 10](Community_10.md) (3 shared connections)
+- [Community 662](Community_662.md) (7 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 113](Community_113.md) (3 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 242](Community_242.md) (2 shared connections)
 - [Community 19](Community_19.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
+- [Community 262](Community_262.md) (2 shared connections)
+- [Community 10](Community_10.md) (2 shared connections)
 - [Community 79](Community_79.md) (2 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Community 396](Community_396.md) (2 shared connections)
-- [Community 262](Community_262.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 467](Community_467.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/HYPOTHESES_ST.md`
 - `src/core/Bus.hpp`
 - `src/core/MachineType.hpp`
 - `src/core/Shifter.hpp`
@@ -57,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (49%)
-- INFERRED: 34 (51%)
+- EXTRACTED: 35 (51%)
+- INFERRED: 33 (49%)
 - AMBIGUOUS: 0 (0%)
 
 ---

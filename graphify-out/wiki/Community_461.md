@@ -1,36 +1,38 @@
 # Community 461
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **testTtScsiOverlay()** (9 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **Bytes** (8 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.save()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **.load()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **readAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **writeAll()** (4 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **sector()** (3 connections) — `tests/tt_scsi_overlay_logic.cpp`
-- **path** (3 connections)
-- **check()** (2 connections) — `tests/tt_scsi_overlay_logic.cpp`
+- **privateCopy()** (11 connections) — `src/libretro/neost_libretro.cpp`
+- **fileImageKey()** (11 connections) — `src/util/ImageKey.hpp`
+- **neostSaveDir()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **resolveForeignDisk()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **insideSaveDir()** (7 connections) — `src/libretro/neost_libretro.cpp`
+- **imageKey()** (5 connections) — `src/util/ImageKey.hpp`
+- **imageNameHash()** (5 connections) — `src/util/ImageKey.hpp`
+- **2026-11-30 — libretro : reprise d'état sous Windows** (3 connections) — `CHANGELOG.md`
+- **path** (2 connections)
+- **string** (2 connections)
 
 ## Relationships
 
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 301](Community_301.md) (5 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
+- [Community 79](Community_79.md) (15 shared connections)
+- [Community 609](Community_609.md) (10 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
+- [Community 235](Community_235.md) (3 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/tt_scsi_overlay_logic.cpp`
+- `CHANGELOG.md`
+- `src/libretro/neost_libretro.cpp`
+- `src/util/ImageKey.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 38 (79%)
+- INFERRED: 10 (21%)
 - AMBIGUOUS: 0 (0%)
 
 ---

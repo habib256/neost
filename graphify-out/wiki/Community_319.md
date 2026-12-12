@@ -1,44 +1,46 @@
 # Community 319
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **ConfigPath.cpp** (10 connections) — `src/util/ConfigPath.cpp`
-- **Probe** (9 connections) — `src/util/ConfigPath.hpp`
-- **resolve()** (6 connections) — `src/util/ConfigPath.cpp`
-- **userConfigDir()** (5 connections) — `src/util/ConfigPath.cpp`
-- **system_error** (5 connections)
-- **profilesDirFor()** (4 connections) — `src/util/ConfigPath.cpp`
-- **string** (4 connections)
-- **insideAppBundle()** (3 connections) — `src/util/ConfigPath.cpp`
-- **systemProbe()** (2 connections) — `src/util/ConfigPath.cpp`
-- **function** (1 connections)
-- **string** (1 connections)
-- **dirWritable** (1 connections) — `src/util/ConfigPath.hpp`
-- **env** (1 connections) — `src/util/ConfigPath.hpp`
-- **exists** (1 connections) — `src/util/ConfigPath.hpp`
+- **CrtParams** (22 connections) — `src/gui/CrtParams.h`
+- **.setParams()** (3 connections) — `src/gui/CrtEffectStack.h`
+- **.getParams()** (2 connections) — `src/gui/CrtEffectStack.h`
+- **barrel** (1 connections) — `src/gui/CrtParams.h`
+- **brightness** (1 connections) — `src/gui/CrtParams.h`
+- **centerLighting** (1 connections) — `src/gui/CrtParams.h`
+- **contrast** (1 connections) — `src/gui/CrtParams.h`
+- **hue** (1 connections) — `src/gui/CrtParams.h`
+- **luminanceGain** (1 connections) — `src/gui/CrtParams.h`
+- **persistence** (1 connections) — `src/gui/CrtParams.h`
+- **phosphorGamma** (1 connections) — `src/gui/CrtParams.h`
+- **saturation** (1 connections) — `src/gui/CrtParams.h`
+- **scanlines** (1 connections) — `src/gui/CrtParams.h`
+- **shadowMaskStrength** (1 connections) — `src/gui/CrtParams.h`
+- **sharpness** (1 connections) — `src/gui/CrtParams.h`
 
 ## Relationships
 
-- [Community 573](Community_573.md) (3 shared connections)
-- [Community 75](Community_75.md) (3 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 43](Community_43.md) (3 shared connections)
+- [Community 644](Community_644.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 21](Community_21.md) (1 shared connections)
+- [Community 583](Community_583.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 377](Community_377.md) (1 shared connections)
+- [Community 325](Community_325.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/ConfigPath.cpp`
-- `src/util/ConfigPath.hpp`
+- `src/gui/CrtEffectStack.h`
+- `src/gui/CrtParams.h`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 22 (88%)
+- INFERRED: 3 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

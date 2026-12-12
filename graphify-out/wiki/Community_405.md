@@ -1,42 +1,47 @@
 # Community 405
 
-> 17 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **state_diff()** (14 connections) — `tools/run_libretro.py`
-- **case_state_audio_phase()** (5 connections) — `tools/run_libretro.py`
-- **case_state_input_edges()** (5 connections) — `tools/run_libretro.py`
-- **case_state_touch_replay()** (5 connections) — `tools/run_libretro.py`
-- **case_state_line_a_lookup()** (4 connections) — `tools/run_libretro.py`
-- **case_state_save_dir_form()** (4 connections) — `tools/run_libretro.py`
-- **state_tail()** (3 connections) — `tools/run_libretro.py`
-- **next_blocks()** (1 connections) — `tools/run_libretro.py`
-- **press()** (1 connections) — `tools/run_libretro.py`
-- **replay()** (1 connections) — `tools/run_libretro.py`
-- **Un toucher avant une reprise d'état ne change pas la trame rejouée : le…** (1 connections) — `tools/run_libretro.py`
-- **Le tableau Line-A du bureau se cherche dans la RAM à chaque appel : une copie…** (1 connections) — `tools/run_libretro.py`
-- **Tiroir et fraction d'échantillon portés en fin d'état.** (1 connections) — `tools/run_libretro.py`
-- **Ce qui diffère entre deux états : la machine (NSTM) ou la fin du tampon.** (1 connections) — `tools/run_libretro.py`
-- **La fraction d'échantillon au moment de la sauvegarde survit au retour arrière.** (1 connections) — `tools/run_libretro.py`
-- **Les entrées passent au ST par leurs fronts : un état porte ceux que…** (1 connections) — `tools/run_libretro.py`
-- **Dossier des sauvegardes sous une forme non normale (« …/saves/. » ici ; sous…** (1 connections) — `tools/run_libretro.py`
+- **parseCommandLine()** (9 connections) — `src/gui/AppInit.cpp`
+- **A9 — `main.cpp` passe de 5 100 lignes à 28 (2026-08-30)** (7 connections) — `CHANGELOG.md`
+- **Bug hunt sur les travaux du 27-30 août : quatre bugs, quatre correctifs, quatre tests (2026-08-30)** (4 connections) — `CHANGELOG.md`
+- **.midiLearnUids()** (3 connections) — `src/gui/App.hpp`
+- **clampAudioLatencyMs()** (3 connections) — `src/gui/AppConfig.hpp`
+- **heatMapScriptCommandValid()** (2 connections) — `src/gui/HeatMapHarness.cpp`
+- **App** (2 connections)
+- **Et les trois avertissements que personne ne voyait plus** (2 connections) — `CHANGELOG.md`
+- **string** (1 connections)
+- **vector** (1 connections)
+- **Et une affirmation fausse trouvée en corrigeant ces renvois** (1 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (12 shared connections)
-- [Community 136](Community_136.md) (3 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
-- [Community 138](Community_138.md) (1 shared connections)
+- [Community 594](Community_594.md) (3 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 130](Community_130.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 583](Community_583.md) (1 shared connections)
+- [Community 216](Community_216.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Community 94](Community_94.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `CHANGELOG.md`
+- `src/gui/App.hpp`
+- `src/gui/AppConfig.hpp`
+- `src/gui/AppInit.cpp`
+- `src/gui/HeatMapHarness.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 13 (52%)
+- INFERRED: 12 (48%)
 - AMBIGUOUS: 0 (0%)
 
 ---

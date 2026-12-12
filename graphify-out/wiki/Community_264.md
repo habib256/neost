@@ -1,12 +1,13 @@
 # Community 264
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **HeldKeys** (8 connections) — `src/gui/StKeys.hpp`
 - **DesktopKeyboard** (6 connections) — `src/gui/StKeys.hpp`
 - **.event()** (5 connections) — `src/gui/StKeys.hpp`
+- **.release()** (3 connections) — `src/gui/StKeys.hpp`
 - **.onScreen()** (2 connections) — `src/gui/StKeys.hpp`
 - **.physical()** (2 connections) — `src/gui/StKeys.hpp`
 - **.press()** (2 connections) — `src/gui/StKeys.hpp`
@@ -19,8 +20,8 @@
 ## Relationships
 
 - [Community 573](Community_573.md) (2 shared connections)
+- [Community 93](Community_93.md) (2 shared connections)
 - [Community 239](Community_239.md) (1 shared connections)
-- [Community 93](Community_93.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,8 +29,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

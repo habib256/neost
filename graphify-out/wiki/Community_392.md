@@ -1,6 +1,6 @@
 # Community 392
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.listenPort()** (4 connections) — `src/net/HayesModem.hpp`
 - **.rxRoom()** (3 connections) — `src/net/HayesModem.cpp`
 - **.hostRxRoom()** (3 connections) — `src/io/Scc.hpp`
+- **dialCmd()** (3 connections) — `tests/hayes_modem_logic.cpp`
 - **peerSeesEof()** (3 connections) — `tests/hayes_modem_logic.cpp`
 - **.connected()** (2 connections) — `src/net/HayesModem.hpp`
 - **.dataMode()** (2 connections) — `src/net/HayesModem.hpp`
@@ -19,14 +20,13 @@
 ## Relationships
 
 - [Community 56](Community_56.md) (6 shared connections)
+- [Community 70](Community_70.md) (5 shared connections)
 - [Community 114](Community_114.md) (4 shared connections)
-- [Community 76](Community_76.md) (4 shared connections)
+- [Community 85](Community_85.md) (3 shared connections)
 - [Community 215](Community_215.md) (2 shared connections)
 - [Community 28](Community_28.md) (2 shared connections)
-- [Community 270](Community_270.md) (2 shared connections)
 - [Community 118](Community_118.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
 - [Community 227](Community_227.md) (1 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
 
@@ -39,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 18 (51%)
-- INFERRED: 17 (49%)
+- EXTRACTED: 20 (54%)
+- INFERRED: 17 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

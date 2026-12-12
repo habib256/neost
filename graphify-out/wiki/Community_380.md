@@ -1,6 +1,6 @@
 # Community 380
 
-> 29 nodes
+> 31 nodes
 
 ## Key Concepts
 
@@ -11,6 +11,7 @@
 - **string** (12 connections)
 - **.l()** (11 connections) — `tests/gemdos_names_logic.cpp`
 - **.w()** (10 connections) — `tests/gemdos_names_logic.cpp`
+- **.Rig()** (7 connections) — `tests/gemdos_names_logic.cpp`
 - **.create()** (7 connections) — `tests/gemdos_names_logic.cpp`
 - **.write()** (7 connections) — `tests/gemdos_names_logic.cpp`
 - **.attrib()** (7 connections) — `tests/gemdos_names_logic.cpp`
@@ -25,17 +26,19 @@
 - **.close()** (4 connections) — `tests/gemdos_names_logic.cpp`
 - **.trip()** (4 connections) — `tests/gemdos_names_logic.cpp`
 - **contents()** (4 connections) — `tests/gemdos_names_logic.cpp`
+- **path** (2 connections)
 - **initializer_list** (1 connections)
 - **unique_ptr** (1 connections)
-- **Bus** (1 connections)
-- **Cpu68k** (1 connections)
-- *... and 4 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
 - [Community 9](Community_9.md) (10 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 214](Community_214.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
+- [Community 594](Community_594.md) (1 shared connections)
+- [Community 194](Community_194.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 94 (90%)
-- INFERRED: 11 (10%)
+- EXTRACTED: 95 (86%)
+- INFERRED: 16 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

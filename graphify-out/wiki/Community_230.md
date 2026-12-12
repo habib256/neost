@@ -1,49 +1,49 @@
 # Community 230
 
-> 15 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
-- **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
-- **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
-- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
-- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
-- **neost_set_dongles()** (4 connections) — `src/web/main_web.cpp`
-- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
-- **neost_press_port_button()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_joy_deadzone()** (3 connections) — `src/web/main_web.cpp`
-- **neost_set_mono()** (3 connections) — `src/web/main_web.cpp`
-- **function** (2 connections)
+- **FalconAudio** (15 connections) — `src/core/AudioMix.hpp`
+- **AudioMix.hpp** (15 connections) — `src/core/AudioMix.hpp`
+- **AudioMix.hpp** (11 connections) — `src/core/AudioMix.hpp`
+- **FrameMixBuffers** (8 connections) — `src/core/AudioMix.hpp`
+- **Crossbar** (3 connections) — `src/core/AudioMix.hpp`
+- **DmaSound** (2 connections) — `src/core/AudioMix.hpp`
+- **YM2149** (2 connections) — `src/core/AudioMix.hpp`
+- **function** (1 connections)
+- **vector** (1 connections)
+- **audioIn** (1 connections) — `src/core/AudioMix.hpp`
+- **crossbar** (1 connections) — `src/core/AudioMix.hpp`
+- **lineIn** (1 connections) — `src/core/AudioMix.hpp`
+- **output** (1 connections) — `src/core/AudioMix.hpp`
+- **t0** (1 connections) — `src/core/AudioMix.hpp`
+- **t1** (1 connections) — `src/core/AudioMix.hpp`
+- **st** (1 connections) — `src/core/AudioMix.hpp`
+- **ym** (1 connections) — `src/core/AudioMix.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (24 shared connections)
-- [Community 303](Community_303.md) (5 shared connections)
-- [Community 42](Community_42.md) (2 shared connections)
-- [Community 64](Community_64.md) (2 shared connections)
-- [Community 196](Community_196.md) (2 shared connections)
-- [Community 445](Community_445.md) (2 shared connections)
-- [Community 541](Community_541.md) (2 shared connections)
-- [Community 548](Community_548.md) (1 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Community 252](Community_252.md) (1 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
+- [Community 91](Community_91.md) (5 shared connections)
+- [Community 94](Community_94.md) (3 shared connections)
+- [Community 475](Community_475.md) (3 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
+- [Community 262](Community_262.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
+- [Community 609](Community_609.md) (1 shared connections)
+- [Community 68](Community_68.md) (1 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `src/web/main_web.cpp`
+- `src/core/AudioMix.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 46 (75%)
-- INFERRED: 15 (25%)
+- EXTRACTED: 45 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

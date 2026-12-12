@@ -1,6 +1,6 @@
 # Community 438
 
-> 18 nodes
+> 17 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **.due()** (4 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.cmd()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.data()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
-- **.queued()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.fullRdr()** (3 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.drainKeys()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
 - **.froggies()** (2 connections) — `tests/ikbd_output_capacity_logic.cpp`
@@ -25,13 +24,10 @@
 
 ## Relationships
 
+- [Community 20](Community_20.md) (4 shared connections)
 - [Community 7](Community_7.md) (4 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
 - [Community 467](Community_467.md) (1 shared connections)
-- [Community 334](Community_334.md) (1 shared connections)
-- [Community 214](Community_214.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,8 +35,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 25 (81%)
+- INFERRED: 6 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

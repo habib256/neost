@@ -1,6 +1,6 @@
 # Community 234
 
-> 31 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **string** (10 connections)
 - **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
 - **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
 - **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
 - **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
 - **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
@@ -28,23 +29,19 @@
 - **cd** (1 connections) — `src/android/AndroidRoms.hpp`
 - **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
 - **falconMem** (1 connections) — `src/android/AndroidRoms.hpp`
-- **falconMonitor** (1 connections) — `src/android/AndroidRoms.hpp`
-- *... and 6 more nodes in this community*
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [Community 214](Community_214.md) (7 shared connections)
-- [Community 573](Community_573.md) (5 shared connections)
-- [Community 92](Community_92.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 194](Community_194.md) (7 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
 - [Community 594](Community_594.md) (2 shared connections)
-- [Community 226](Community_226.md) (2 shared connections)
-- [Community 91](Community_91.md) (2 shared connections)
-- [Community 409](Community_409.md) (1 shared connections)
+- [Community 373](Community_373.md) (2 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
-- [Community 65](Community_65.md) (1 shared connections)
-- [Community 158](Community_158.md) (1 shared connections)
+- [Community 296](Community_296.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (80%)
-- INFERRED: 18 (20%)
+- EXTRACTED: 76 (81%)
+- INFERRED: 18 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

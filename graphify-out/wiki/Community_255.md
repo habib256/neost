@@ -1,51 +1,59 @@
 # Community 255
 
-> 15 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **.write8()** (19 connections) — `src/core/Shifter.hpp`
-- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **.ioAccessWidth()** (10 connections) — `src/core/Bus.hpp`
+- **Ce qui est implémenté — par sous-système** (18 connections) — `docs/IMPLEMENTED.md`
+- **.recordColorWrite()** (9 connections) — `src/core/Shifter.hpp`
 - **.ttVideoMode()** (9 connections) — `src/core/Bus.hpp`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **.steVpaVoidWait()** (6 connections) — `src/core/Bus.hpp`
+- **Shifter::writeVideoCounterByte()** (7 connections) — `src/core/VideoCounter.cpp`
 - **.renderTtLine()** (6 connections) — `src/core/Shifter.hpp`
-- **.syncTtPaletteToSt()** (5 connections) — `src/core/Bus.hpp`
 - **.wrShifter()** (5 connections) — `src/core/Bus.hpp`
-- **ttBitmapPalette()** (4 connections) — `src/core/BitmapView.cpp`
-- **.ttVideoPalette()** (3 connections) — `src/core/Bus.hpp`
-- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **Bus** (2 connections)
-- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
+- **Shifter::beginTtFrame()** (5 connections) — `src/core/Shifter.cpp`
+- **.beamPos()** (4 connections) — `src/core/Shifter.hpp`
+- **Shifter::beforeTtPaletteChange()** (4 connections) — `src/core/Shifter.cpp`
+- **Blitter** (4 connections) — `docs/IMPLEMENTED.md`
+- **Validé** (4 connections) — `docs/IMPLEMENTED.md`
+- **.beamLineActive()** (3 connections) — `src/core/Shifter.hpp`
+- **.configureTtFrame()** (3 connections) — `src/core/Shifter.hpp`
+- **Ports, cartouches et clés** (3 connections) — `docs/IMPLEMENTED.md`
+- **.baseWritten()** (2 connections) — `src/core/Shifter.hpp`
+- **hblShorten_** (2 connections) — `src/core/Shifter.hpp`
+- **2026-12-10 — Tests BLiTTER de Cyprian : six sur six au pixel, bloquants de release** (2 connections) — `CHANGELOG.md`
+- **FPU MC68881** (2 connections) — `docs/IMPLEMENTED.md`
+- **Rechargement du compteur pendant VSYNC (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
+- **Réveil STOP avec HBL préarmée (2026-11-15)** (1 connections) — `docs/IMPLEMENTED.md`
 
 ## Relationships
 
-- [Community 65](Community_65.md) (12 shared connections)
-- [Community 14](Community_14.md) (9 shared connections)
-- [Community 5](Community_5.md) (9 shared connections)
-- [Community 242](Community_242.md) (3 shared connections)
-- [Community 357](Community_357.md) (3 shared connections)
-- [Community 124](Community_124.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 662](Community_662.md) (2 shared connections)
+- [Community 5](Community_5.md) (11 shared connections)
+- [Community 14](Community_14.md) (6 shared connections)
+- [Community 662](Community_662.md) (6 shared connections)
+- [Community 242](Community_242.md) (6 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 394](Community_394.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 353](Community_353.md) (2 shared connections)
-- [Community 195](Community_195.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 272](Community_272.md) (2 shared connections)
+- [Community 357](Community_357.md) (2 shared connections)
+- [Community 120](Community_120.md) (2 shared connections)
+- [Community 71](Community_71.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/BitmapView.cpp`
+- `CHANGELOG.md`
+- `docs/IMPLEMENTED.md`
 - `src/core/Bus.hpp`
-- `src/core/MmuGlue.hpp`
+- `src/core/Shifter.cpp`
 - `src/core/Shifter.hpp`
+- `src/core/VideoCounter.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (33%)
-- INFERRED: 53 (67%)
+- EXTRACTED: 49 (54%)
+- INFERRED: 42 (46%)
 - AMBIGUOUS: 0 (0%)
 
 ---

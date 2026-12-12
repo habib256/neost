@@ -1,26 +1,34 @@
 # Community 697
 
-> 4 nodes
+> 3 nodes
 
 ## Key Concepts
 
-- **case_disk_control_state()** (5 connections) — `tools/run_libretro.py`
-- **legacy()** (1 connections) — `tools/run_libretro.py`
-- **tray()** (1 connections) — `tools/run_libretro.py`
-- **Les états rétablissent le disque monté, le tiroir et la sélection en attente.** (1 connections) — `tools/run_libretro.py`
+- **machineHasCrossbar()** (5 connections) — `src/core/MachineType.hpp`
+- **.claimsCrossbar()** (4 connections) — `src/core/Bus.hpp`
+- **.decodes()** (4 connections) — `src/core/Crossbar.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (2 shared connections)
+- [Community 14](Community_14.md) (2 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 133](Community_133.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 10](Community_10.md) (1 shared connections)
+- [Community 481](Community_481.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Bus.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/MachineType.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 8 (73%)
+- INFERRED: 3 (27%)
 - AMBIGUOUS: 0 (0%)
 
 ---

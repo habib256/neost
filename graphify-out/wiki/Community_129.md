@@ -1,27 +1,21 @@
 # Community 129
 
-> 77 nodes
+> 72 nodes
 
 ## Key Concepts
 
 - **CdImage** (42 connections) — `src/io/CdImage.hpp`
 - **CdImage.cpp** (31 connections) — `src/io/CdImage.cpp`
 - **Track** (21 connections) — `src/io/CdImage.hpp`
+- **.insert()** (16 connections) — `src/io/CdRom.hpp`
 - **.openCue()** (10 connections) — `src/io/CdImage.hpp`
 - **string** (9 connections)
 - **.open()** (8 connections) — `src/io/CdImage.hpp`
 - **.readRaw()** (7 connections) — `src/io/CdImage.hpp`
-- **.putQ()** (7 connections) — `src/io/CdRom.hpp`
 - **File** (6 connections) — `src/io/CdImage.hpp`
 - **Session** (6 connections) — `src/io/CdImage.hpp`
-- **.lbaToMsf()** (6 connections) — `src/io/CdImage.hpp`
-- **.buildStreamBlock()** (6 connections) — `src/io/CdRom.hpp`
 - **string** (6 connections)
 - **Mode** (5 connections) — `src/io/CdImage.hpp`
-- **.indexAt()** (5 connections) — `src/io/CdImage.hpp`
-- **.lengthToMsf()** (5 connections) — `src/io/CdImage.hpp`
-- **.readUser()** (5 connections) — `src/io/CdImage.hpp`
-- **.trackByNumber()** (5 connections) — `src/io/CdImage.hpp`
 - **.path()** (5 connections) — `src/io/CdImage.hpp`
 - **.sessions()** (5 connections) — `src/io/CdImage.hpp`
 - **.path()** (5 connections) — `src/io/CdRom.hpp`
@@ -29,21 +23,27 @@
 - **.fail()** (4 connections) — `src/io/CdImage.hpp`
 - **.openIso()** (4 connections) — `src/io/CdImage.hpp`
 - **.readFile()** (4 connections) — `src/io/CdImage.hpp`
-- *... and 52 more nodes in this community*
+- **.swap()** (4 connections) — `src/io/CdImage.hpp`
+- **parseMsf()** (4 connections) — `src/io/CdImage.cpp`
+- **parseNum()** (4 connections) — `src/io/CdImage.cpp`
+- **words()** (4 connections) — `src/io/CdImage.cpp`
+- **vector** (4 connections)
+- **.catalog()** (3 connections) — `src/io/CdImage.hpp`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (37 shared connections)
+- [Community 53](Community_53.md) (35 shared connections)
+- [Community 548](Community_548.md) (5 shared connections)
+- [Community 662](Community_662.md) (3 shared connections)
 - [Community 91](Community_91.md) (2 shared connections)
-- [Community 573](Community_573.md) (2 shared connections)
 - [Community 86](Community_86.md) (2 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
 - [Community 333](Community_333.md) (1 shared connections)
-- [Community 103](Community_103.md) (1 shared connections)
-- [Community 117](Community_117.md) (1 shared connections)
+- [Community 64](Community_64.md) (1 shared connections)
 - [Community 609](Community_609.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
 - [Community 196](Community_196.md) (1 shared connections)
-- [Community 662](Community_662.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 148 (83%)
-- INFERRED: 31 (17%)
+- EXTRACTED: 138 (82%)
+- INFERRED: 31 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,59 +1,64 @@
 # Community 18
 
-> 53 nodes
+> 69 nodes
 
 ## Key Concepts
 
-- **Fdc::updateReadTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateWriteTrack()** (17 connections) — `src/io/Fdc.cpp`
-- **.nextSectorID()** (16 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateReadAddress()** (15 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateReadSectors()** (15 connections) — `src/io/Fdc.cpp`
-- **.writeSectorST()** (14 connections) — `src/io/Fdc.hpp`
-- **.updateStr()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateWriteSectors()** (14 connections) — `src/io/Fdc.cpp`
-- **.cmdComplete()** (13 connections) — `src/io/Fdc.hpp`
-- **.setMotorOn()** (13 connections) — `src/io/Fdc.hpp`
-- **.transferDelay()** (13 connections) — `src/io/Fdc.hpp`
-- **Fdc::writeTrackBuffer()** (13 connections) — `src/io/Fdc.cpp`
-- **.readTrackST()** (12 connections) — `src/io/Fdc.hpp`
-- **.bufferAdd()** (11 connections) — `src/io/Fdc.hpp`
-- **.fifoPush()** (11 connections) — `src/io/Fdc.hpp`
-- **Fdc::updateRestore()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateSeek()** (11 connections) — `src/io/Fdc.cpp`
-- **Fdc::updateStep()** (11 connections) — `src/io/Fdc.cpp`
-- **.readAddressST()** (10 connections) — `src/io/Fdc.hpp`
-- **.spinWaitDelay()** (10 connections) — `src/io/Fdc.hpp`
-- **.selectedHeadPresent()** (10 connections) — `src/io/Fdc.hpp`
-- **.readSectorST()** (9 connections) — `src/io/Fdc.hpp`
-- **.bufferSize()** (9 connections) — `src/io/Fdc.hpp`
-- **.parseWrittenTrack()** (8 connections) — `src/io/Fdc.hpp`
-- **.readSectorStx()** (8 connections) — `src/io/Fdc.hpp`
-- *... and 28 more nodes in this community*
+- **os** (97 connections)
+- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
+- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
+- **root_sector()** (12 connections) — `tools/make_hd_image.py`
+- **main()** (10 connections) — `tools/run_falcon_ide.py`
+- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
+- **generate()** (9 connections) — `tools/make_hd_image.py`
+- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
+- **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **random** (9 connections)
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **part_type()** (8 connections) — `tools/make_hd_image.py`
+- **write_image()** (8 connections) — `tools/make_hd_image.py`
+- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **run()** (7 connections) — `tools/make_hd_image.py`
+- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **find_donor()** (6 connections) — `tools/make_hd_image.py`
+- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
+- **run_batched()** (6 connections) — `tools/make_hd_image.py`
+- **build()** (5 connections) — `tools/make_blitter_programs.py`
+- **read_fat16_file()** (5 connections) — `tools/make_hd_image.py`
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (66 shared connections)
-- [Community 499](Community_499.md) (59 shared connections)
-- [Community 195](Community_195.md) (4 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 214](Community_214.md) (2 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
-- [Community 462](Community_462.md) (1 shared connections)
-- [Community 467](Community_467.md) (1 shared connections)
-- [Community 408](Community_408.md) (1 shared connections)
-- [Community 174](Community_174.md) (1 shared connections)
-- [Community 613](Community_613.md) (1 shared connections)
+- [Community 142](Community_142.md) (42 shared connections)
+- [Community 412](Community_412.md) (20 shared connections)
+- [Community 204](Community_204.md) (16 shared connections)
+- [Community 646](Community_646.md) (12 shared connections)
+- [Community 3](Community_3.md) (11 shared connections)
+- [Community 41](Community_41.md) (8 shared connections)
+- [Community 38](Community_38.md) (7 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 81](Community_81.md) (6 shared connections)
+- [Community 24](Community_24.md) (6 shared connections)
+- [Community 61](Community_61.md) (5 shared connections)
+- [Community 131](Community_131.md) (4 shared connections)
 
 ## Source Files
 
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `tools/drive_explore.py`
+- `tools/make_blitter_programs.py`
+- `tools/make_hd_image.py`
+- `tools/run_falcon_ide.py`
+- `tools/run_falcon_scsi.py`
+- `tools/run_falcon_state.py`
 
 ## Audit Trail
 
-- EXTRACTED: 220 (74%)
-- INFERRED: 76 (26%)
+- EXTRACTED: 313 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
