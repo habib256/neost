@@ -1704,11 +1704,17 @@ void Shifter::renderGlueFrame() {
         //     t=29658) ; [D-RTL] shifter_video.v @ 4a6db7cc, mots et colonnes relevés sur image aléatoire
         //     pour $FF8265 = 1, 5 et 15 (tools/run_stcpu_shifter.py), lignes sans scroll en témoin.
         // [A] rapporté : lignes de 230 octets avec scroll sur un vrai STE, Delirious Demo IV (Tekila),
-        //     « this one also works on my STE » (S. Seagal, atari-forum p=285614, 2015).
-        // [F] Colonne exacte sur un STE. Tranché par : une capture d'une telle ligne.
+        //     « this one also works on my STE » (S. Seagal, atari-forum p=285614, 2015). Ses lignes (508 → 12)
+        //     changent de scroll à chaque ligne : contour lisse ici, donc colonnes justes entre elles.
+        // [F] Colonne absolue sur un STE. Tranché par : une capture d'une telle ligne.
         if (lineScroll && linePref && !lineMed && !lineBorder && machineIsSte(bus_.machine)) {
             if (bm & glue::HI_STAB)       { NEOST_F("shifter.leftoff_preload_ste"); medSrcBytes -= 6; }
-            else if (bm & glue::LEFT_OFF) { NEOST_F("shifter.leftoff_preload_ste"); medSrcBytes -= 8; shEff -= 4; }
+            else if (bm & glue::LEFT_OFF) {
+                NEOST_F("shifter.leftoff_preload_ste");
+                const bool lo12 = (bm & glue::LEFT_OFF_LO12) != 0;   // basse rendue au cycle 12 : deux mots de plus
+                medSrcBytes -= lo12 ? 12 : 8;
+                shEff       -= lo12 ? 11 : 4;
+            }
         }
         // Source des pixels : la CAPTURE datée au faisceau de cette scanline si elle
         // existe (cf. lineSnap_ — seul l'échantillon voit un sprite dessiné puis
@@ -1796,7 +1802,7 @@ void Shifter::renderGlueFrame() {
             static constexpr int backgroundRight[] = {49, 51, 55, 53, 54};
             static constexpr int graphicsRight[] = {40, 42, 41, 42, 41};
             const int state = bus_.machine == MachineType::Ste ? 0 : wakestate();
-            const bool stabilized = bm == (glue::LEFT_OFF | glue::RIGHT_OFF)
+            const bool stabilized = (bm & ~glue::LEFT_OFF_LO12) == (glue::LEFT_OFF | glue::RIGHT_OFF)
                 && glue_.lines[sl].lateResolution == VideoGlue::LateResolution::Stabilized;
             const bool shortSte = bus_.machine == MachineType::Ste
                 && bm == (glue::LEFT_OFF_2_STE | glue::RIGHT_OFF)

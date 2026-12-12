@@ -5,8 +5,9 @@ Un programme de 68000 trace 60 lignes de 230 octets (retraits gauche et droit, s
 ALÉATOIRE, avec $FF8265 à 0, 1, 5 ou 15. Pour quelques lignes, l'outil retrouve dans la mémoire les mots et la
 colonne qui expliquent les pixels, chez le modèle puis chez NeoST, et compare. Aucune démo n'entre en jeu.
 
-Trois formes : classique (haute 0 → 8, stabilisateur 444-456) ; haute posée à 504 sur la ligne précédente,
-stabilisateur tenu 16 cycles (440-456) ; haute tenue 16 cycles (0 → 16). Les lignes sans scroll servent de
+Cinq formes : classique (haute 0 → 8, stabilisateur 444-456) ; haute posée à 504 sur la ligne précédente,
+stabilisateur tenu 16 cycles (440-456) ; basse rendue au cycle 12, haute posée à 0 ou à 508 ; haute tenue
+16 cycles (0 → 16). La date du retour en basse résolution fait la différence, pas la durée. Les lignes sans scroll servent de
 témoin : leur recopie est réglée sur de vraies démos, et le modèle y concorde.
 
 Échelon `rtl`, grade D : shifter_video.v @ 4a6db7cc suit la logique relevée par ijor sur la puce décapsulée,
@@ -46,6 +47,8 @@ HI, LO, F60, F50 = 0x1684, 0x1685, 0x1885, 0x1884    # move.b d4/d5,(a3) ; move.
 SHAPES = {
     "classique 0-8": (352, [(0, HI), (8, LO), (376, F60), (384, F50), (444, HI), (456, LO)]),
     "504-8, stab 440-456": (344, [(0, HI), (16, LO), (384, F60), (400, F50), (448, HI), (464, LO)]),
+    "haute 0-12": (352, [(0, HI), (12, LO), (376, F60), (384, F50), (444, HI), (456, LO)]),
+    "508-12": (348, [(0, HI), (16, LO), (380, F60), (388, F50), (448, HI), (460, LO)]),
     "haute 0-16": (352, [(0, HI), (16, LO), (376, F60), (384, F50), (444, HI), (456, LO)]),
 }
 SCROLLS = (0, 1, 5, 15)

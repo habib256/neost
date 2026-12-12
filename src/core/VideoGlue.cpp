@@ -1048,6 +1048,14 @@ void VideoGlue::updateGlueRes(int line, int lineCycles, int prevRes, int newRes)
         GL.borderMask = (GL.borderMask & ~LEFT_OFF) | LEFT_OFF_MED | HI_STAB;
         GL.displayPixelShift = 0;
     }
+    // Bordure ouverte, basse résolution rendue au cycle 12 et non 8 : ligne classique sans scroll fin, autre
+    // alignement des plans quand le STE précharge un mot (cf. Shifter::renderGlueFrame). Seule la date du
+    // retour compte, pas la durée : [D-RTL] 0 → 12 et 508 → 12 identiques (tools/run_stcpu_shifter.py).
+    if (prevRes == 2 && newRes == 0 && lineCycles == LINE_LEFT_LOW_12 && (GL.borderMask & LEFT_OFF)
+        && machineIsSte(*machine)) {
+        NEOST_F("glue.left_low_12");
+        GL.borderMask |= LEFT_OFF_LO12;
+    }
 }
 
 // Hardscroll 4 px « LO/MED/LO » de Paulo Simoes (beescrn4.prg, shforstv) : la moyenne
@@ -1486,6 +1494,22 @@ bool Shifter::glueSelfTest() {
     chk("histab DE_start", glue_.lines[100].displayStartCycle, T.HDE_On_Hi);
     run({ {100,0,1,0x02}, {100,8,0,0x02}, {100,20,1,0x00} });
     chk("histab 20 mask", (glue_.lines[100].borderMask & (glue::LEFT_OFF | glue::HI_STAB)), glue::LEFT_OFF);
+    // Basse rendue au cycle 12 (Big Wobble, Tekila) : retrait simple, qualifié sur STE seulement ; à 8, rien.
+    {
+        const MachineType old = bus_.machine;
+        for (const MachineType m : { MachineType::Ste, MachineType::St }) {
+            bus_.machine = m;
+            run({ {100,0,1,0x02}, {100,12,1,0x00} });
+            chk("low12 mask", glue_.lines[100].borderMask & (glue::LEFT_OFF | glue::LEFT_OFF_LO12),
+                glue::LEFT_OFF | (m == MachineType::Ste ? glue::LEFT_OFF_LO12 : 0));
+            run({ {99,508,1,0x02}, {100,12,1,0x00} });
+            chk("low12 508 mask", glue_.lines[100].borderMask & (glue::LEFT_OFF | glue::LEFT_OFF_LO12),
+                glue::LEFT_OFF | (m == MachineType::Ste ? glue::LEFT_OFF_LO12 : 0));
+            run({ {100,0,1,0x02}, {100,8,1,0x00} });
+            chk("low8 mask", glue_.lines[100].borderMask & (glue::LEFT_OFF | glue::LEFT_OFF_LO12), glue::LEFT_OFF);
+        }
+        bus_.machine = old;
+    }
 
     // 12. STE seulement — retrait gauche COURT (LEFT_OFF_2_STE) : hi-rés @ 2 puis
     // lo-rés PILE au cycle 4 (HDE_On_Hi) → +20 octets, DE_start 16, écran −8 px.

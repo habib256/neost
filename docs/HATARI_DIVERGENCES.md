@@ -419,8 +419,10 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
   (`VideoCounter::read`). Hatari part du cycle 0 et retire 2 octets (`video.c:1566-1569 @ 36a8acf0`) : 2 octets de
   moins une fois le DE fermé. Avec scroll fin ou mode 336 px, le retrait long précharge 2 octets (`Shifter::prefetchBytes`) ;
   Hatari le fait sur la ligne de 230 octets avec scroll fin seulement. Banc `tools/run_stcpu_counter.py`.
-- **Quirks E605/Tekila sur `$FF8205/07/09` pendant DE** · non repris · basse — exceptions par opcode d'Hatari
-  (FIXME, partielles). Le phénomène matériel est au TODO ; [inventaire des rustines](RUSTINES.md).
+- **Quirks E605/Tekila sur `$FF8205/07/09` pendant DE** · écart voulu · 2026-12-12 — Hatari reconnaît les opcodes
+  (`video.c:5321-5343 @ 36a8acf0`, FIXME). NeoST date le mot préchargé et le retour en basse résolution
+  (`Shifter::renderGlueFrame`) : les deux écrans s'affichent sans rustine ([inventaire](RUSTINES.md)). Sur Big Wobble,
+  même ligne, Hatari affiche d'autres plans. [D-RTL] `tools/run_stcpu_shifter.py` ; [A] rapporté pour Tekila.
 - **V2, restes** · ouvert · basse — hack « TEMP » DOLB d'Hatari (`video.c:1841-1854 @ 36a8acf0`,
   reniflage de PC, non portable, média absent) ; rendu med 640 natif dans une trame mixte
   (buffer 416, réduction ×2 documentée). Les deux hacks Closure (WS2, STE) sont remplacés par

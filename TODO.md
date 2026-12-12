@@ -24,7 +24,7 @@ Dans cet ordre. Les critères et dépendances de chaque chantier figurent dans s
 
 | # | Axe | Pourquoi | Premier chantier | Items |
 | --- | --- | --- | --- | --- |
-| 1 | **Fidélité du STE sur documents Atari** | Deux écarts se tranchent avec les sources en main. | Écritures du compteur vidéo en cours de ligne, jugées par *E605* et *Tekila* ; puis le retard de TAI. | § 3.1 « STE : écritures du compteur vidéo pendant DE » · § 3.4 « Retard de TAI par le 74LS164 U900 sur STE » |
+| 1 | **Fidélité du STE sur documents Atari** | Deux écarts se tranchent avec les sources en main. | Le retard de TAI (plein écran avec scroll fin réglé le 2026-12-12 : *E605*, *Big Wobble*, *Tekila*). | § 3.1 « STE : écritures du compteur vidéo pendant DE » · § 3.4 « Retard de TAI par le 74LS164 U900 sur STE » |
 | 2 | **Preuve croisée à plusieurs émulateurs** | Hatari est le seul témoin automatique ; Steem SSE est un code indépendant. | Comparer le code et le comportement de Steem SSE 4.2.1 ; puis recenser les grades au palier `fast`. | § 5.1 « Steem SSE, second témoin » · § 5.4 « Recensement des grades du code » |
 | 3 | **Station de travail : TT, Mega STE, FreeMiNT** | FreeMiNT, XaAES, réseau et USB fonctionnent ; il manque la haute résolution en couleurs. | Réunir les documents de l'ET4000 et de la Nova, puis une seule carte VME. | § 6 « Cartes graphiques VME » |
 | 4 | **Accès sans installation : web et libretro** | Un onglet fermé par erreur perd le travail sur C: et D:. | Garder `/hd` dans le navigateur ; puis RetroArch sur des appareils. | § 7 « Web : le travail des étudiants survit au rechargement » · « Le module dans un vrai RetroArch » |
@@ -181,11 +181,11 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   déplacerait les références `hatari` à bordure visible. Tranche : une capture sur machine.
   ⚠ Le schéma 4118 est le shifter de la Panther ; aucun schéma du Shifter ST n'est disponible.
 - **Closure : ligne stabilisée en haute résolution** · P2 ⏸ matériel · [F] · 2026-12-05 — la ligne `hi@0 · 50 Hz@8 · lo@16` (STE) / `hi@4 · 50 Hz@12 · lo@20` (WS2) est recopiée en ligne stabilisée (`HI_STAB`, étalons `closure_ste`, `closure_ws2`). Restent inconnus : (1) le pixel du STE, décalage −7 (banc RTL corrigé de 2 à 4 cycles) contre −6 (Hatari), image entière à 1 px ; (2) la fenêtre : seuls 16 cycles sont reconnus, le RTL corrigé rend une autre géométrie à 20 et une ligne instable à 24 ; (3) la géométrie WS2, reprise du stab moyen sans modèle du STF, alors que l'auteur annonce WS2 « depending on Shifter state » (STNICCC 2015, diapo 20) ; (4) le défaut rapporté sur un vrai 1040 STe (Buckethead, pouet 2017-02-18 : lignes noires de ~32 px toutes les 2-3 lignes, écran non nommé), que rien ne modélise (sous-état « every other 16 pixels black » ?). Tranche : une capture vidéo de Closure sur un vrai STE et sur un STF en WS2 (aucune trouvée : la vidéo MiSTer `LUEsgcTHlDI` tourne sur le cœur FX CAST en mode ST). Sondes : `NEOST_F` `glue.hi_stab_window`, `shifter.hi_stab_ste_geometry`, `shifter.hi_stab_stf_geometry`. → `docs/CLOSURE_CHANTIER.md` § Cycle 8
-- **STE, plein écran avec scroll fin : colonne exacte et autres durées** · P3 ⏸ matériel · [F] — réglé pour la haute
-  résolution 0 → 8, 504 → 8 et 0 → 16 (`tools/run_stcpu_shifter.py`, 12 cas identiques au modèle ; E605 s'affiche).
-  À 12 et 20 cycles le modèle donne d'autres alignements, non portés : la date où le Shifter voit la bascule y est
-  réglée à la main. Tranché par : une capture de ces lignes sur un STE. La suite naturelle est la logique de
-  recharge du Shifter (item ci-dessous), qui calculerait tous les cas.
+- **STE, plein écran avec scroll fin : colonne absolue et autres dates** · P3 ⏸ matériel · [F] — réglé quand la basse
+  résolution revient au cycle 8, 12 ou 16 (`tools/run_stcpu_shifter.py`, 20 cas identiques au modèle ; étalons E605,
+  Big Wobble et Tekila, cette dernière attestée sur un vrai STE). À 20 cycles le modèle donne un autre alignement, non
+  porté : aucun logiciel connu. Tranché par : une capture de ces lignes sur un STE. La suite naturelle est la logique
+  de recharge du Shifter (item ci-dessous), qui calculerait tous les cas.
 - **STE : écritures du compteur vidéo pendant DE** · P2 ⭘ · [B] — Atari, *STE Developer Addendum*, 25 mai 1989,
   « Video Modifications », p. PDF 7 : l'écriture agit immédiatement ; RTL (`gstmcu.v:1069-1090`) et Steem d'accord.
   L'adresse de fin de ligne est juste, mais le reste de la ligne en cours garde l'ancienne adresse à l'écran. Dater au
@@ -485,7 +485,7 @@ silicium que ces sources tranchent vivent sous leur puce, au § 3.
 - **Monter les snapshots** · P3 ⭘ · `snapshot` → `rtl`/`hatari` — `blankline_stop_ste` et `blankline_node_late_ste` sont montés en `rtl`
   (2026-11-12). `freq_switch` et `blankline_*_st` n'ont pas de modèle ST ; `closure` et `overscan_top`
   s'expliquent déjà face à Hatari (A41, définitif pour les 27 px de la ligne 0).
-- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **49 étalons pixel sur 73** tournent
+- **A10 — étalons adossés à une ROM Atari** · P3 ◐ — **51 étalons pixel sur 76** tournent
   sans TOS Atari. Les trois `spectrum512_diapo*` restent des SKIP recensés (migration EmuTOS
   réfutée, ne pas retenter) ; leur motif est rendu par `spec512_view`. `union_demo` → ci-dessus.
 - **Suite de tests d'Hatari : restes** · P2 ⏸ source — `run_hatari_suite.py` rejoue cycles, blitter,
