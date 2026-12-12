@@ -582,6 +582,8 @@ private:
     StxImage::Sector* foundStxSector();
     uint8_t  writeTrackStx();                   // WRITE TRACK sur STX (flux brut conservé)
     void     stxPersist(FloppyDisk& dk);        // recopie les overlays dans le .wd1772
+    bool     saveStt(FloppyDisk& dk, const std::vector<uint8_t>& image);
+    uint8_t  installSttWrite(FloppyDisk& dk, std::unique_ptr<StxImage> image);
 
     // --- Tampon de transfert FDC↔DMA (cf. Hatari FDC_Buffer_*) ----------------
     // Chaque octet porte un TIMING (cycles FDC) : 256/densité pour .ST (bufferAdd),

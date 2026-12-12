@@ -17,6 +17,7 @@ namespace wdtrack {
 struct Sector {
     uint8_t tr = 0, hd = 0, sr = 0, sz = 2;
     int     idPos = 0;                  // position de l'IDAM ($FE) sur la piste relue
+    int     dataPos = -1;               // position de la DAM ($FB ou $F8)
     uint16_t idCrc = 0;                 // deux octets de CRC relus après l'ID
     bool    idCrcOk = true;             // CRC d'ID juste
     bool    hasData = true;             // marque de données trouvée dans la fenêtre
@@ -33,6 +34,10 @@ uint16_t crc16(const uint8_t* buf, int n);
 // secteurs dans l'ordre angulaire. `trackLen` borne la piste relue (octets MFM d'un
 // tour) : ce qui dépasse n'a pas trouvé de place avant l'index.
 std::vector<Sector> parse(const uint8_t* raw, int n, int trackLen);
+// Produit les octets qui figureraient dans READ TRACK après WRITE TRACK. Si
+// demandé, décode les champs avec les marques de synchro encore disponibles.
+std::vector<uint8_t> readback(const uint8_t* raw, int n, int trackLen,
+                              std::vector<Sector>* fields = nullptr);
 // Octets d'un READ TRACK existant (STT) : aucun code de commande WRITE TRACK.
 std::vector<Sector> parseReadback(const uint8_t* raw, int length);
 

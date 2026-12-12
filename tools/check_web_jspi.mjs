@@ -745,6 +745,59 @@ async function main() {
              && Date.now() < refused) await sleep(50);
       check(await cdp.ev("driveA === '/uploads/track.stt' && !Module.FS.analyzePath('/uploads/broken.stt').exists"),
             'STT: truncated image is refused and leaves the mounted disk intact');
+
+      // Une table à un secteur, puis un PRG GEMDOS qui appelle XBIOS Flopwr.
+      // Le FDC écrit dans MEMFS, et Download A doit exporter ce même STEM.
+      const disk = Buffer.alloc(20 + 22 + 512);
+      disk.set([0x53,0x54,0x45,0x4d,1,0,0,0,1,0,1,0,1,0,20,0,0,0,0,0], 0);
+      disk.writeUInt16LE(22 + 512, 18);
+      disk.set([0x54,0x52,0x43,0x4b,1,0,22,0,0,0,1,0,0,0,1,2], 20);
+      let crc = 0xffff;
+      for (const byte of [0xa1,0xa1,0xa1,0xfe,0,0,1,2]) {
+        crc ^= byte << 8;
+        for (let bit = 0; bit < 8; ++bit) crc = ((crc << 1) ^ ((crc & 0x8000) ? 0x1021 : 0)) & 0xffff;
+      }
+      disk.writeUInt16BE(crc, 36);
+      disk.writeUInt16LE(22, 38);
+      disk.writeUInt16LE(512, 40);
+      const code = [
+        0x3f3c, 1, 0x4267, 0x4267, 0x3f3c, 1, 0x4267, // count, side, track, sector, drive
+        0x42a7, 0x487a, 16,                            // filler long, PEA payload(PC)
+        0x3f3c, 9, 0x4e4e, 0x4fef, 20,               // XBIOS Flopwr, libère la pile
+        0x4267, 0x4e41,                                // Pterm0
+      ];
+      const program = Buffer.alloc(28 + code.length * 2 + 512, 0x9b);
+      program.fill(0, 0, 28);
+      program.writeUInt16BE(0x601a, 0);
+      program.writeUInt32BE(program.length - 28, 2);
+      program.writeUInt16BE(1, 26);
+      code.forEach((op, i) => program.writeUInt16BE(op, 28 + i * 2));
+      await submit(disk, 'writable.stt');
+      const mountEnd = Date.now() + 5000;
+      while (await cdp.ev("driveA !== '/uploads/writable.stt'") && Date.now() < mountEnd) await sleep(50);
+      await cdp.ev(`(() => {
+        fsMkdirs('/hd/C');
+        Module.FS.writeFile('/hd/C/WRITE.PRG',
+          Uint8Array.from(atob('${program.toString('base64')}'), ch => ch.charCodeAt(0)));
+        document.getElementById('hdAuto').value = 'C:\\\\WRITE.PRG';
+        return hdMount('STT write test');
+      })()`);
+      const pathStt = '/uploads/writable.stt';
+      const persisted = `Module.FS.readFile('${pathStt}').at(-1) === 0x9b`;
+      const writeEnd = Date.now() + 25000;
+      while (!(await cdp.ev(persisted)) && Date.now() < writeEnd) await sleep(100);
+      check(await cdp.ev(persisted), 'STT: the guest writes into the mounted STEM file');
+      const downloaded = await cdp.ev(`(async () => {
+        const click = HTMLAnchorElement.prototype.click;
+        const create = URL.createObjectURL;
+        let name, blob;
+        HTMLAnchorElement.prototype.click = function () { name = this.download; };
+        URL.createObjectURL = function (b) { blob = b; return create.call(URL, b); };
+        try { document.getElementById('btnDownloadA').click(); }
+        finally { HTMLAnchorElement.prototype.click = click; URL.createObjectURL = create; }
+        return name === 'writable.stt' && new Uint8Array(await blob.arrayBuffer()).at(-1) === 0x9b;
+      })()`);
+      check(downloaded, 'STT: Download A exports the rewritten .stt');
     }
     if (want('nominal')) {
       const s60 = await blit('nominal 60 Hz', '?machine=ste', {}, bootHog);

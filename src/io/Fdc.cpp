@@ -892,7 +892,7 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
     }
 
     if (stx) {
-        dk.hostWriteBack = !isStt;
+        dk.hostWriteBack = true;
         touchMedia(dk);
         dk.image.clear();
         dk.hostImage.clear();
@@ -900,6 +900,7 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         dk.sides   = stx->sides();
         const int tps = stx->tracksPerSide();
         dk.stx     = std::move(stx);
+        if (isStt) dk.hostImage = dk.stx->sttBytes();
         dk.raw     = false;
         dk.path    = path;
         if (sched_) {                            // changement de média à chaud (cf. plus bas)
@@ -911,7 +912,7 @@ bool Fdc::loadImage(const std::string& path, int drive, bool probe) {
         // Floppy_IsWriteProtected à tous les formats, STX compris ([D] floppy.c:205-225
         // @ f0736b24, mode automatique : stat() de sFileName). Une .stx mise en lecture
         // seule par l'utilisateur restait inscriptible — et son .wd1772 grossissait.
-        dk.writeProtect = isStt || !hostFileWritable(path);
+        dk.writeProtect = !hostFileWritable(path);
         updateFloppyDensity(drive & 1);
         // Fichier compagnon des écritures (cf. Hatari STX_FileNameToSave) : on
         // remplace l'extension .stx (ou .ipf) par .wd1772 et on recharge les
@@ -2260,6 +2261,16 @@ uint8_t Fdc::writeSectorStx(int size) {
     // 1-12) ; le secteur prend la taille annoncée par l'ID ([B] p. 1-5).
     if ((sec.fdcStatus & StxImage::FLAG_RNF) && (sec.fdcStatus & StxImage::FLAG_CRC)) return STR_RNF;
     if (sec.sectorSize == 0) sec.sectorSize = uint16_t(128u << (sec.idSize & 3));
+    if (dk.stx->isStt()) {
+        const auto* t = dk.stx->findTrack(dk.headTrack, side_);
+        const auto index = unsigned(found - t->sectors.data());
+        std::vector<uint8_t> data(sec.sectorSize);
+        for (int i = 0; i < size && i < sec.sectorSize; ++i) data[i] = bufferReadBytePos(i);
+        auto image = std::make_unique<StxImage>();
+        if (!dk.stx->writeSttSector(dk.headTrack, side_, index, data, (cr_ & 1) ? 0xF8 : 0xFB, *image))
+            return STR_RNF;
+        return installSttWrite(dk, std::move(image));
+    }
     // CRC seul (sans RNF) = erreur CRC du champ DONNÉES ([B] WD177X-00 p. 1-18, S3). Le WD1772 ne
     // contrôle que le CRC du champ ID ([B] p. 1-9, 1-10 ; concordant, [D] MAME wd_fdc.cpp:1028-1043
     // @ ce391499d37d, write_sector_continue, puis 2290-2313, champ données et CRC neufs) puis
@@ -2318,6 +2329,12 @@ uint8_t Fdc::writeSectorStx(int size) {
 // DATA et perd l'écriture : défaut, non reproduit (B > D).
 uint8_t Fdc::writeTrackStx() {
     FloppyDisk& dk = drive_[driveSel_];
+    if (dk.stx->isStt()) {
+        auto image = std::make_unique<StxImage>();
+        if (!dk.stx->writeSttTrack(dk.headTrack, side_, {buf_.begin(), buf_.end()}, *image))
+            return STR_LOST;
+        return installSttWrite(dk, std::move(image));
+    }
     StxImage::Track* t = dk.stx->findTrack(dk.headTrack, side_);
     if (!t) {
         t = dk.stx->addTrack(dk.headTrack, side_);
@@ -2341,10 +2358,42 @@ uint8_t Fdc::writeTrackStx() {
     return 0;
 }
 
+static bool sttBackingUnchanged(const std::string& path, const std::vector<uint8_t>& expected) {
+    std::ifstream file(path, std::ios::binary | std::ios::ate);
+    if (!file || file.tellg() != std::streamoff(expected.size())) return false;
+    std::vector<uint8_t> contents(expected.size());
+    file.seekg(0);
+    return bool(file.read(reinterpret_cast<char*>(contents.data()), contents.size())) && contents == expected;
+}
+
+bool Fdc::saveStt(FloppyDisk& dk, const std::vector<uint8_t>& image) {
+    std::string why;
+    if (!sttBackingUnchanged(dk.path, dk.hostImage)) {
+        why = "backing file removed or modified";
+    } else if (dk.hostImage == image) {
+        return true;
+    } else if (neost::hostfile::replaceContents(dk.path, image.data(), image.size(), why)) {
+        dk.hostImage = image;
+        return true;
+    }
+    neost::log::err("[FDC] STT writes NOT persisted (%s: %s)\n", dk.path.c_str(), why.c_str());
+    return false;
+}
+
+uint8_t Fdc::installSttWrite(FloppyDisk& dk, std::unique_ptr<StxImage> image) {
+    if (hostWriteBack_ && dk.hostWriteBack && !saveStt(dk, image->sttBytes())) return STR_WPRT;
+    dk.stx = std::move(image);
+    dk.sides = dk.stx->sides();
+    updateFloppyDensity(driveSel_);
+    touchMedia(dk);
+    return 0;
+}
+
 void Fdc::persistDisk(int drive) {
     FloppyDisk& dk = drive_[drive & 1];
     if (!dk.present() || !hostWriteBack_ || !dk.hostWriteBack) return;
     if (!dk.stx) { writeBack(dk, 0, dk.image.size()); return; }
+    if (dk.stx->isStt()) { saveStt(dk, dk.stx->sttBytes()); return; }
     if (dk.wd1772Path.empty() || !hostFileWritable(dk.path)) return;
     std::string why;   // replaceWd1772 garde les blocs d'un autre dump du même nom
     if (!dk.stx->replaceWd1772(dk.wd1772Path, &why))
@@ -2494,7 +2543,9 @@ uint8_t Fdc::readTrackStx(int track, int side) {
     }
     if (auto* capture = dk.stx->capturedTrack(*t, captureTurn(t->captureTurns))) t = capture;
     if (t->pTrackImage && !t->writeReinterpreted) {     // conserver la disposition originale
-        auto bytes = stxTrackWithSectorWrites(*t, dk.stx->saveSectors);
+        auto bytes = dk.stx->isStt()
+            ? std::vector<uint8_t>(t->pTrackImage, t->pTrackImage + t->trackImageSize)
+            : stxTrackWithSectorWrites(*t, dk.stx->saveSectors);
         if (t->capturedTrackStable.size() == bytes.size())
             for (std::size_t i = 0; i < bytes.size(); ++i) {
                 const auto mask = t->capturedTrackStable[i];
@@ -4050,16 +4101,14 @@ void Fdc::onFalconScsiEvent() {
 
 // =============================================================================
 //  Retour arrière : copie et restauration d'un média (cf. Fdc.hpp, core/Rewind.hpp).
-//  Un STX ne copie que son chemin : ses overlays d'écriture ne se recopient pas, et
-//  Rewind ne revient jamais avant la dernière écriture STX (stxWrites).
+//  Le STT vient avec son image STEM. STX/IPF/CTR gardent leur chemin et l'overlay.
 // =============================================================================
 struct Fdc::MediaCopy {
     uint64_t    gen = 0;
     std::string path;                                   // "" = lecteur vide
     bool        stx = false;
     bool        hostWriteBack = true;                   // réglage de la disquette (cf. FloppyDisk)
-    // Contenu .ST ; pour une STX/IPF, son overlay d'écriture au format .wd1772 (vide :
-    // aucune écriture).
+    // Contenu .ST ou .STT ; pour une STX/IPF, overlay d'écriture au format .wd1772.
     std::vector<uint8_t> image;
     std::map<int, FloppyDisk::StOverrideTrack> stOverride;
     bool        overlayKnown = true;                    // faux : état v1, overlay STX non porté
@@ -4076,7 +4125,7 @@ std::shared_ptr<const Fdc::MediaCopy> Fdc::copyMedia(int drive) const {
         copy->image      = dk.image;
         copy->stOverride = dk.stOverride;
     } else if (dk.stx) {
-        copy->image = dk.stx->overlayBytes();
+        copy->image = dk.stx->isStt() ? dk.stx->sttBytes() : dk.stx->overlayBytes();
     }
     return copy;
 }
@@ -4131,6 +4180,7 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
         bool hostWriteBack = false;
         bool hostAlreadyRestored = false;
         bool persistOverlay = false;
+        bool persistStt = false;
         std::size_t first = 0, end = 0;             // plage à persister
     };
     Pending pending[2]{};
@@ -4165,7 +4215,22 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
         }
         next.hostWriteBack = copy->hostWriteBack && (copy->gen != kForeignGen || src->hostWriteBack);
         const bool mayWriteHost = hostWriteBack_ && next.hostWriteBack;
-        if (copy->stx) {
+        if (copy->stx && src->stx->isStt()) {
+            // Les états produits lorsque le STT était en lecture seule portent
+            // un overlay vide : dans ce cas le fichier monté est la référence.
+            if (copy->image.empty()) continue;
+            if (!StxImage::hasSttSignature(copy->image.data(), copy->image.size())
+                    || copy->image.size() > 8u * 1024 * 1024) return false;
+            if (copy->image != src->stx->sttBytes()) {
+                next.overlay = std::make_unique<StxImage>();
+                if (!next.overlay->parse(copy->image)) return false;
+            }
+            next.persistStt = mayWriteHost && copy->image != src->hostImage && hostFileWritable(path);
+            if (next.persistStt && !sttBackingUnchanged(path, src->hostImage)) {
+                neost::log::err("[FDC] state refused: backing STT image changed: %s\n", path.c_str());
+                return false;
+            }
+        } else if (copy->stx) {
             if (copy->overlayKnown && src->stx->overlayBytes() != copy->image) {
                 next.overlay = std::make_unique<StxImage>();
                 if (!src->stx->copyBaseTo(*next.overlay)
@@ -4224,7 +4289,7 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
 
     const bool remount = pending[0].mount || pending[1].mount;
     const auto writesHost = [](const Pending& next) {
-        return next.persistOverlay || next.first < next.end;
+        return next.persistOverlay || next.persistStt || next.first < next.end;
     };
     if (remount || writesHost(pending[0]) || writesHost(pending[1])) {
         const auto& x = pending[0].mount ? *pending[0].mount : drive_[0];
@@ -4294,6 +4359,7 @@ bool Fdc::restoreMediaPair(const MediaCopy* a, const MediaCopy* b,
                                     dk.wd1772Path.c_str(), why.c_str());
             }
         }
+        if (next.persistStt) saveStt(dk, copy.image);
         if (next.setImage) {
             dk.image = std::move(next.image);
             dk.stOverride = std::move(next.overrides);
@@ -4369,10 +4435,14 @@ void Fdc::writeMedia(StateArchive& ar, int drive) const {
     std::vector<uint8_t> none;
     std::map<int, FloppyDisk::StOverrideTrack> noOverride;
     const bool body = present && !stx;
-    // STX/IPF : l'overlay d'écriture (format .wd1772) tient la place de l'image.
-    std::vector<uint8_t> overlay;
-    if (present && stx && dk.stx) overlay = dk.stx->overlayBytes();
-    ar.vec(body ? const_cast<std::vector<uint8_t>&>(dk.image) : (stx ? overlay : none));
+    // STX/IPF : overlay .wd1772. STT : conteneur STEM complet.
+    if (body) ar.vec(const_cast<std::vector<uint8_t>&>(dk.image));
+    else if (present && stx && dk.stx && dk.stx->isStt())
+        ar.vec(const_cast<std::vector<uint8_t>&>(dk.stx->sttBytes()));
+    else {
+        if (present && stx && dk.stx) none = dk.stx->overlayBytes();
+        ar.vec(none);
+    }
     archOverrides(ar, body ? const_cast<std::map<int, FloppyDisk::StOverrideTrack>&>(dk.stOverride)
                            : noOverride);
 }

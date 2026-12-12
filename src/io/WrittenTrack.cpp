@@ -38,6 +38,12 @@ uint16_t crc16(const uint8_t* buf, int n) {
 // pas de données (MAME : SEARCH_ADDRESS_MARK_DATA_FAILED, :1983-2000). Un champ données
 // coupé par l'index se relit sur le début de la piste, réécrit depuis : CRC faux.
 std::vector<Sector> parse(const uint8_t* raw, int n, int trackLen) {
+    std::vector<Sector> fields;
+    readback(raw, n, trackLen, &fields);
+    return fields;
+}
+
+std::vector<uint8_t> readback(const uint8_t* raw, int n, int trackLen, std::vector<Sector>* fields) {
     std::vector<uint8_t> disk, sync;                   // octets relus, 1 = A1 de synchro
     disk.reserve(size_t(std::max(trackLen, 0)));
     uint16_t crc = 0xFFFF;
@@ -57,7 +63,8 @@ std::vector<Sector> parse(const uint8_t* raw, int n, int trackLen) {
         upd(v); put(v, b == 0xF6 ? 2 : 0);
     }
     if (int(disk.size()) > trackLen) { disk.resize(size_t(trackLen)); sync.resize(size_t(trackLen)); }
-    return decode(disk.data(), sync.data(), int(disk.size()));
+    if (fields) *fields = decode(disk.data(), sync.data(), int(disk.size()));
+    return disk;
 }
 
 std::vector<Sector> parseReadback(const uint8_t* raw, int length) {
@@ -93,6 +100,7 @@ static std::vector<Sector> decode(const uint8_t* disk, const uint8_t* sync, int 
             const uint8_t mark = disk[size_t(q + 3)];
             if (mark == 0xFB || mark == 0xF8) {
                 s.hasData = true;
+                s.dataPos = q + 3;
                 s.deleted = mark == 0xF8;
                 std::vector<uint8_t> rec(size_t(4 + dataLen));
                 for (int k = 0; k < 4 + dataLen; ++k) rec[size_t(k)] = at(q + k);

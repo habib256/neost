@@ -379,7 +379,7 @@ void sttCases(Checks& c, const fs::path& dir) {
     writeFile(path, disk);
     Rig r;
     r.fdc.setHostWriteBack(true);
-    c.equal("STT : fichier inscriptible monté en lecture seule", r.fdc.loadImage(path.string()), true);
+    c.equal("STT : montage", r.fdc.loadImage(path.string()), true);
     r.select(5);
     r.reg(4, 7); r.dma(false, 1);
     c.equal("STT : lecture T0S7", r.cmd(false, 0x88) & 0x1C, 0);
@@ -387,15 +387,49 @@ void sttCases(Checks& c, const fs::path& dir) {
     r.reg(4, 1); r.dma(false, 1);
     c.equal("STT : lecture T0S1", r.cmd(false, 0x88) & 0x1C, 0);
     c.equal("STT : second secteur de la table (pas de pas de 12 octets)", r.bus.ram[0x201FF], 0x5A);
+    const auto before = r.fdc.copyMedia(0);
+    std::fill_n(r.bus.ram.begin() + 0x20000, 512, 0x69);
     r.reg(4, 7); r.dma(true, 1);
-    c.equal("STT : WRITE SECTOR protégé", r.cmd(true, 0xA8) & 0x40, 0x40);
-    r.dma(true, 1);
-    c.equal("STT : WRITE TRACK protégé", r.cmd(true, 0xF8) & 0x40, 0x40);
-    c.equal("STT : fichier intact", readFile(path) == disk, true);
-    c.equal("STT : sans compagnon après écriture refusée", fs::exists(dir / "sectors.wd1772"), false);
-    const auto state = r.fdc.copyMedia(0);
-    r.fdc.eject(0);
-    c.equal("STT : un état remonte le support d'origine", r.fdc.restoreMedia(0, *state), true);
+    c.equal("STT : WRITE SECTOR", r.cmd(true, 0xA8) & 0x5C, 0);
+    const auto written = readFile(path);
+    c.equal("STT : conteneur original mis à jour", written != disk && !written.empty() && written[0] == 'S', true);
+    c.equal("STT : sans fichier compagnon", fs::exists(dir / "sectors.wd1772"), false);
+    std::vector<uint8_t> state;
+    { StateArchive ar = StateArchive::saver(state); r.fdc.writeMedia(ar, 0); }
+    c.equal("STT : retour arrière restaure le fichier", r.fdc.restoreMedia(0, *before) && readFile(path) == disk, true);
+    StateArchive ar = StateArchive::loader(state.data(), state.size());
+    const auto after = Fdc::readMediaCopy(ar);
+    c.equal("STT : état restaure le fichier écrit", after && r.fdc.restoreMedia(0, *after)
+            && readFile(path) == written, true);
+
+    Rig reopened;
+    c.equal("STT : réouverture de la disquette écrite", reopened.fdc.loadImage(path.string()), true);
+    reopened.select(5);
+    reopened.reg(4, 7); reopened.dma(false, 1);
+    c.equal("STT : secteur écrit relu", reopened.cmd(false, 0x88) & 0x1C, 0);
+    c.equal("STT : contenu persisté", reopened.bus.ram[0x201FF], 0x69);
+    reopened.reg(4, 1); reopened.dma(false, 1);
+    c.equal("STT : autre secteur intact", reopened.cmd(false, 0x88) & 0x1C, 0);
+    c.equal("STT : données voisines intactes", reopened.bus.ram[0x201FF], 0x5A);
+    reopened.reg(4, 7); reopened.dma(true, 1);
+    c.equal("STT : écriture en mémoire seule", reopened.cmd(true, 0xA8) & 0x5C, 0);
+    c.equal("STT : --disk-ro laisse l'original intact", readFile(path) == written, true);
+
+    std::error_code ec;
+    fs::permissions(path, fs::perms::owner_write | fs::perms::group_write | fs::perms::others_write,
+                    fs::perm_options::remove, ec);
+    Rig protectedDisk;
+    c.equal("STT : fichier hôte lecture seule monté", protectedDisk.fdc.loadImage(path.string()), true);
+    protectedDisk.select(5);
+    protectedDisk.reg(4, 7); protectedDisk.dma(true, 1);
+    c.equal("STT : fichier hôte lecture seule protégé par le WD1772", protectedDisk.cmd(true, 0xA8) & 0x40, 0x40);
+    fs::permissions(path, fs::perms::owner_write, fs::perm_options::add, ec);
+
+    // Changer le fichier hors de l'émulateur pendant qu'il est monté.
+    writeFile(path, disk);
+    r.reg(4, 7); r.dma(true, 1);
+    c.equal("STT : remplacement externe signalé au FDC", r.cmd(true, 0xA8) & 0x40, 0x40);
+    c.equal("STT : fichier remplacé par un autre processus préservé", readFile(path) == disk, true);
 
     const auto broken = dir / "truncated.stt";
     disk.pop_back();
@@ -426,6 +460,7 @@ void sttCases(Checks& c, const fs::path& dir) {
     const auto raw = dir / "raw.stt";
     writeFile(raw, disk);
     Rig rr;
+    rr.fdc.setHostWriteBack(true);
     c.equal("STT : piste brute sans table montée", rr.fdc.loadImage(raw.string()), true);
     rr.select(5);
     rr.reg(4, 3); rr.dma(false, 1);
@@ -434,6 +469,50 @@ void sttCases(Checks& c, const fs::path& dir) {
     rr.dma(false, 13);
     c.equal("STT : READ TRACK brut", rr.cmd(false, 0xE8) & 0x1C, 0);
     c.equal("STT : synchro dans le dump brut", rr.bus.ram[0x2003C], 0xA1);
+
+    std::fill_n(rr.bus.ram.begin() + 0x20000, 512, 0x9B);
+    rr.reg(4, 3); rr.dma(true, 1);
+    c.equal("STT : WRITE SECTOR avec DAM effacée sur dump brut", rr.cmd(true, 0xA9) & 0x5C, 0);
+    Rig rawReopened;
+    c.equal("STT : réouverture après retouche de la piste brute", rawReopened.fdc.loadImage(raw.string()), true);
+    rawReopened.select(5);
+    rawReopened.reg(4, 3); rawReopened.dma(false, 1);
+    c.equal("STT : DAM effacée préservée", rawReopened.cmd(false, 0x88) & 0x3C, 0x20);
+    c.equal("STT : données de la piste brute modifiées", rawReopened.bus.ram[0x201FF], 0x9B);
+    auto firstTrack = [](const std::vector<uint8_t>& image) {
+        const auto offset = unsigned(image.at(14)) | (unsigned(image.at(15)) << 8)
+                          | (unsigned(image.at(16)) << 16) | (unsigned(image.at(17)) << 24);
+        const auto length = unsigned(image.at(18)) | (unsigned(image.at(19)) << 8);
+        if (offset > image.size() || length > image.size() - offset) return std::vector<uint8_t>{};
+        return std::vector<uint8_t>(image.begin() + offset, image.begin() + offset + length);
+    };
+    const auto untouched = firstTrack(readFile(raw));
+
+    // FORMAT sur une face absente : le fichier doit acquérir deux faces et
+    // le flux reçu du FDC doit devenir un dump READ TRACK, CRC inclus.
+    std::vector<uint8_t> flux(60, 0x4E);
+    flux.insert(flux.end(), 12, 0);
+    flux.insert(flux.end(), {0xF5,0xF5,0xF5,0xFE,0,1,6,2,0xF7});
+    flux.insert(flux.end(), 12, 0);
+    flux.insert(flux.end(), {0xF5,0xF5,0xF5,0xFB});
+    flux.insert(flux.end(), 512, 0xD6);
+    flux.push_back(0xF7);
+    flux.resize(6656, 0x4E);
+    std::copy(flux.begin(), flux.end(), rr.bus.ram.begin() + 0x20000);
+    rr.select(4); rr.dma(true, 13);
+    c.equal("STT : WRITE TRACK sur la deuxième face", rr.cmd(true, 0xF8) & 0x5C, 0);
+    c.equal("STT : enregistrement de l'autre face identique octet par octet",
+            !untouched.empty() && firstTrack(readFile(raw)) == untouched, true);
+    Rig formatted;
+    c.equal("STT : réouverture après formatage", formatted.fdc.loadImage(raw.string()), true);
+    formatted.select(4);
+    formatted.reg(4, 6); formatted.dma(false, 1);
+    c.equal("STT : secteur formaté sur la deuxième face", formatted.cmd(false, 0x88) & 0x1C, 0);
+    c.equal("STT : données du formatage relues", formatted.bus.ram[0x201FF], 0xD6);
+    formatted.select(5);
+    formatted.reg(4, 3); formatted.dma(false, 1);
+    c.equal("STT : première face inchangée par le formatage de l'autre", formatted.cmd(false, 0x88) & 0x3C, 0x20);
+    c.equal("STT : données de l'autre face préservées", formatted.bus.ram[0x201FF], 0x9B);
 }
 
 // Machine nue (ROM « BRA sur place »), comme machine_fdc_media_vbl_logic.
