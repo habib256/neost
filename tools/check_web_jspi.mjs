@@ -1389,9 +1389,19 @@ async function main() {
               }
             }
           }
-          return equal && peak===0.75 && maxStep<=0.75/fade+1e-6 && sink.underruns===2 && fallback.underruns===2;
+          const adaptive = {queue:[new Float32Array([0,0,1,-1,2,-2]),
+                                  new Float32Array([3,-3,4,-4,5,-5,6,-6,7,-7,8,-8,9,-9])],
+                            off:0, queued:10, primed:true, fadeLevel:1, fadeFrames:1,
+                            cushionFrames:20, adaptiveRate:true, rate:0.75, phase:0.5,
+                            rateSlew:0, underruns:0};
+          const left=new Float32Array(8), right=new Float32Array(8);
+          readStereoQueue(adaptive, left.subarray(0,4), right.subarray(0,4));
+          readStereoQueue(adaptive, left.subarray(4), right.subarray(4));
+          const continuous = left.every((sample,i) => sample===0.5+i*0.75 && right[i]===-sample);
+          return equal && peak===0.75 && maxStep<=0.75/fade+1e-6 && sink.underruns===2 &&
+            fallback.underruns===2 && continuous && adaptive.underruns===0;
         })()`);
-        check(result, 'audio: smooth starvation and restart, intact stereo block boundary at ' + rate + ' Hz');
+        check(result, 'audio: smooth restart and continuous stereo across block boundaries at ' + rate + ' Hz');
       }
     }
     if (want('trackpad') && browser === 'chrome') {

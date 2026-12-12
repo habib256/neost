@@ -608,7 +608,7 @@
       { id: 'sono', title: 'Sonolumineszenz — Avena (Falcon030)', hd: 'demos/sono1_2.zip',
         boot: 'C:\\SL1_2.PRG', machine: 'falcon', mem: '4m', monitor: 'rgb',
         rom: '/roms/etos512us.img', hint: 'Press Space on the title screen.' },
-      { id: 'lockup', audioCushionMs: 240, stretchAudio: true, title: 'Lockup — Mystic Bytes (Falcon030)', hd: 'demos/lockup_v13.zip',
+      { id: 'lockup', audioCushionMs: 240, adaptiveAudioRate: true, title: 'Lockup — Mystic Bytes (Falcon030)', hd: 'demos/lockup_v13.zip',
         boot: 'C:\\DEMO.TOS', machine: 'falcon', mem: '14m', monitor: 'rgb',
         rom: '/roms/etos512us.img' },
       { id: 'electric', title: 'Electric Night — Dune (Falcon030)', hd: 'demos/electric.zip',
@@ -921,31 +921,53 @@
     // le rendu — ne coupe plus le son, le coussin l'absorbe). Repli automatique sur
     // ScriptProcessorNode (déprécié, thread principal) pour les navigateurs anciens.
     var au = { ctx: null, node: null, worklet: false, queue: [], off: 0, queued: 0,
-               cushionFrames: 0, primed: false, fadeLevel: 0, underruns: 0, cushionMs: (demo && demo.audioCushionMs) || 90 };
+               cushionFrames: 0, primed: false, fadeLevel: 0, underruns: 0,
+               adaptiveRate: !!(demo && demo.adaptiveAudioRate), rate: 1, phase: 0,
+               cushionMs: (demo && demo.audioCushionMs) || 90 };
 
     // Même lecture stéréo pour les deux sorties Web Audio. Si la réserve touche
     // à sa fin, rejoindre zéro sur 3 ms, même à cheval sur deux callbacks. À la
-    // reprise, remonter progressivement. À débit normal, les échantillons passent
-    // à gain unitaire, y compris à la jonction de deux trames du Falcon.
+    // reprise, remonter progressivement. Si le navigateur présente un retard
+    // durable et que la réserve baisse, ralentir progressivement la lecture
+    // de Lockup. Le curseur fractionnaire continue à travers les blocs.
     function readStereoQueue(state, left, right) {
       if (!state.primed && state.queued < state.cushionFrames) {
         left.fill(0); right.fill(0);
         return;
       }
       state.primed = true;
+      var targetRate = state.adaptiveRate
+        ? Math.max(0.5, Math.min(1, state.queued / (state.cushionFrames * 0.7))) : 1;
       for (var i = 0; i < left.length; i++) {
         if (!state.queued) {
           left.fill(0, i); right.fill(0, i);
           state.primed = false;
           state.fadeLevel = 0;
+          state.rate = 1;
+          state.phase = 0;
           state.underruns++;
           return;
         }
         var block = state.queue[0], pos = state.off * 2;
         state.fadeLevel = Math.min(state.fadeLevel + 1, state.fadeFrames, state.queued - 1);
         var gain = state.fadeLevel / state.fadeFrames;
-        left[i] = block[pos] * gain;
-        right[i] = block[pos + 1] * gain;
+        var l = block[pos], r = block[pos + 1];
+        if (state.adaptiveRate) {
+          var next = block, nextPos = pos + 2;
+          if (nextPos === block.length) { next = state.queue[1]; nextPos = 0; }
+          if (next) {
+            l += (next[nextPos] - l) * state.phase;
+            r += (next[nextPos + 1] - r) * state.phase;
+          }
+          state.rate += (targetRate - state.rate) * state.rateSlew;
+          state.phase += state.rate;
+        }
+        left[i] = l * gain;
+        right[i] = r * gain;
+        if (state.adaptiveRate) {
+          if (state.phase < 1) continue;
+          state.phase -= 1;
+        }
         state.queued--;
         if (++state.off * 2 === block.length) { state.queue.shift(); state.off = 0; }
       }
@@ -961,9 +983,12 @@
       '    this.queue = []; this.off = 0; this.queued = 0; this.primed = false;',
       '    this.underruns = 0; this.ticks = 0;',
       '    this.fadeLevel = 0; this.fadeFrames = Math.max(1, Math.round(sampleRate * 0.003));',
-      '    this.cushionFrames = (o.processorOptions && o.processorOptions.cushion) | 0;',
+      '    const options = o.processorOptions;',
+      '    this.cushionFrames = options.cushion;',
+      '    this.adaptiveRate = options.adaptiveRate;',
+      '    this.rate = 1; this.phase = 0; this.rateSlew = 1 / (sampleRate * 0.1);',
       '    this.port.onmessage = (e) => {',
-      '      if (e.data === "flush") { this.queue.length = 0; this.off = 0; this.queued = 0; this.primed = false; this.fadeLevel = 0; return; }',
+      '      if (e.data === "flush") { this.queue.length = 0; this.off = 0; this.queued = 0; this.primed = false; this.fadeLevel = 0; this.rate = 1; this.phase = 0; return; }',
       '      this.queue.push(e.data); this.queued += e.data.length >> 1;',
       '    };',
       '  }',
@@ -991,6 +1016,7 @@
       if (!au.ctx || au.node) return;
       var rate = au.ctx.sampleRate;
       au.fadeFrames = Math.max(1, Math.round(rate * 0.003));
+      au.rateSlew = 1 / (rate * 0.1);
       au.cushionFrames = Math.round(rate * au.cushionMs / 1000);
       var midiGain = demo ? (demo.midiGain ?? 0.9) : 0.9;
       Module.ccall('neost_audio_open', null, ['number', 'number', 'number'], [rate, au.cushionMs, midiGain]);
@@ -1001,7 +1027,7 @@
           URL.revokeObjectURL(url);
           var node = new AudioWorkletNode(au.ctx, 'neost-sink', {
             numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2],
-            processorOptions: { cushion: au.cushionFrames }
+            processorOptions: { cushion: au.cushionFrames, adaptiveRate: au.adaptiveRate }
           });
           node.port.onmessage = function (e) {
             au.queued = e.data.q; au.underruns = e.data.u;
@@ -1035,38 +1061,6 @@
       console.log('[NeoST] audio: ScriptProcessorNode (fallback) ' + rate + ' Hz stereo');
     }
 
-    // Quand le DSP du Falcon prend du retard, rallonger un bloc stéréo par
-    // recouvrement de deux fragments semblables, sans changer leur fréquence.
-    // La file déclenche le rattrapage uniquement sous son seuil de réserve.
-    function bufferedAudioBlock(input, frames) {
-      var missing = au.cushionFrames * 0.8 - au.queued;
-      var overlap = Math.round(au.ctx.sampleRate * 0.004);
-      var splice = frames - overlap;
-      var extra = Math.min(splice, Math.round(missing * 0.16));
-      if (extra < overlap || splice < overlap) return new Float32Array(input);
-
-      var radius = Math.floor(overlap / 2);
-      var best = extra, minError = Infinity;
-      for (var lag = Math.max(1, extra - radius); lag <= Math.min(splice, extra + radius); lag++) {
-        var error = 0;
-        for (var j = 0; j < overlap; j += 4) {
-          var a = (splice + j) * 2, b = a - lag * 2;
-          var l = input[a] - input[b], r = input[a + 1] - input[b + 1];
-          error += l * l + r * r;
-        }
-        if (error < minError) { minError = error; best = lag; }
-      }
-      var output = new Float32Array((frames + best) * 2);
-      output.set(input.subarray(0, splice * 2));
-      output.set(input.subarray((splice - best) * 2), splice * 2);
-      for (var i = 0; i < overlap; i++) {
-        var pos = (splice + i) * 2, weight = i / (overlap - 1);
-        output[pos] = input[pos] + weight * (output[pos] - input[pos]);
-        output[pos + 1] = input[pos + 1] + weight * (output[pos + 1] - input[pos + 1]);
-      }
-      return output;
-    }
-
     // Appelée par le cœur à CHAQUE trame émulée (cf. produceAudioFrame) : `ptr`
     // pointe un bloc stéréo entrelacé de `frames` échantillons dans le heap WASM.
     // On COPIE : le heap peut être déplacé par une croissance mémoire, et le worklet
@@ -1078,14 +1072,12 @@
       // sinon elle grossit de ~380 Ko par seconde d'attente.
       if (au.ctx.state !== 'running') { au.queued = 0; return; }
       var i0 = ptr >> 2;
-      var input = Module.HEAPF32.subarray(i0, i0 + frames * 2);
-      var buf = demo && demo.stretchAudio ? bufferedAudioBlock(input, frames) : new Float32Array(input);
-      var outputFrames = buf.length >> 1;
+      var buf = new Float32Array(Module.HEAPF32.subarray(i0, i0 + frames * 2));
       if (au.worklet) {
         au.node.port.postMessage(buf, [buf.buffer]);
-        au.queued += outputFrames;
+        au.queued += frames;
       } else {
-        au.queue.push(buf); au.queued += outputFrames;
+        au.queue.push(buf); au.queued += frames;
         // Même garde-fou que le worklet : au-delà d'une seconde en file, on jette
         // le plus ancien (le début du bloc courant est déjà consommé → au.off).
         while (au.queued > au.ctx.sampleRate) {
