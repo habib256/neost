@@ -1655,6 +1655,14 @@ public:
                 const int slot = int((getClock() + g_cur->cpuBias) & 7);
                 if (slot) sync(8 - slot);
             }
+        } else if (g_cur->cpuMul == 2 && g_cur->bus->machine == MachineType::MegaSt) {
+            // [F] Accélération générique du Mega ST : le 68000 double sa fréquence,
+            // les accès à la carte mère gardent leur durée nominale de quatre cycles bus.
+            // Aucun accélérateur réel n'est modélisé. Une mesure sur une carte donnée
+            // serait nécessaire pour préciser les états d'attente et leur phase.
+            const int slot = int((getClock() + g_cur->cpuBias + 2 * g_ramSlotPhase) & 7);
+            if (g_ramSlot && addr < 0x400000u && slot) sync(8 - slot);
+            sync(4);
         } else {
             alignRamBus(addr);
         }

@@ -8,14 +8,16 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
+MUSIC_TRACKS = [f'E1M{i}' for i in range(1, 10)] + ['WIB', 'INTRO', 'VICTOR', 'READ_M', 'GLOAD']
+
+
 def shareware_resources(base):
     """Extrait les titres, les instruments et les partitions Falcon du premier épisode."""
     data = base.read('BM102U.WAD')
     count, directory = struct.unpack_from('<II', data, 4)
     resources = {}
     instruments = False
-    tracks = {f'Z_E1M{i}'.encode() for i in range(1, 10)}
-    tracks.update((b'Z_WIB', b'Z_INTRO', b'Z_VICTOR', b'Z_READ_M', b'Z_GLOAD'))
+    tracks = {f'Z_{track}'.encode() for track in MUSIC_TRACKS}
     titles = {b'TITLE320', b'TITLE384', b'TITLE416'}
     for offset, size, name in struct.iter_unpack('<II8s', data[directory:directory + 16 * count]):
         name = name.rstrip(b'\0')
@@ -63,6 +65,8 @@ def make_disk(base, accel, wad, notice, output, drive_export=None):
     # VGA standard, colonnes pleine largeur pour le canevas du navigateur.
     cfg = cfg.replace(b'xdetaillevel 1', b'xdetaillevel 0')
     cfg = cfg.replace(b'vga_refresh_tweaks 1', b'vga_refresh_tweaks 0')
+    # Le lecteur web raccorde le port MIDI Atari à sa banque General MIDI.
+    cfg = cfg.replace(b'music_replay_mode 1', b'music_replay_mode 2')
     files = {
         'BM102U.WAD': shareware_resources(base), 'DOOM1.WAD': wad, 'BADMOOD.TOS': program, 'DEFAULT.CFG': cfg,
         'DOOM-LIC.TXT': notice, 'ACCEL.TXT': accel.read('accel.txt'),
@@ -76,6 +80,12 @@ def make_disk(base, accel, wad, notice, output, drive_export=None):
     # Le moteur construit ses ressources à la demande dans ces répertoires.
     for name in ('FLT/', 'SPR/', 'TEX/', 'MUS/', 'VALID.TAG'):
         files['BMC/0202B492/' + name] = b''
+    # Le lecteur MIDI ouvre directement les pistes NKT de BadMooD et leurs banques
+    # BNK dans le cache. Reprendre celles de BM201_base pour ce titre et cet épisode.
+    for track in MUSIC_TRACKS:
+        for extension in ('BNK', 'NKT'):
+            name = f'MUS/D_{track}.{extension}'
+            files['BMC/0202B492/' + name] = base.read('BMC/02029157/' + name)
     if drive_export:
         with ZipFile(drive_export) as drive:
             if drive.read('C/DOOM1.WAD') != wad or drive.read('C/BADMOOD.TOS') != program:

@@ -765,8 +765,10 @@ if(EMSCRIPTEN)
 
     # gui/StKeys : clavier partagé bureau/web (A21) — seul fichier de gui/ compilé ici,
 # il ne dépend que du GLFW d'Emscripten.
-    add_executable(neost-web src/web/main_web.cpp src/gui/StKeys.cpp src/gui/StKeysSymbolic.cpp)
+    add_executable(neost-web src/web/main_web.cpp src/gui/StKeys.cpp src/gui/StKeysSymbolic.cpp
+        src/audio/GmSynth.cpp)
     target_link_libraries(neost-web PRIVATE neost_core)
+    target_include_directories(neost-web PRIVATE extern/tsf)
     set_source_files_properties(src/web/main_web.cpp
         PROPERTIES COMPILE_OPTIONS "${NEOST_STRICT_OPTS}")
     set_target_properties(neost-web PROPERTIES
@@ -832,6 +834,7 @@ if(EMSCRIPTEN)
         roms/etos512us.img
         roms/etos512fr.img
         roms/drivesound
+        roms/gm/TimGM6mb.sf2
         disks/diskA.st
         disks/cubase_lite.st)
     if(NOT NEOST_PACKAGE_NO_ATARI_TOS)
@@ -884,7 +887,6 @@ if(EMSCRIPTEN)
         "Suretrip 49 percent - Checkpoint (ST 1MB).msa|suretrip49.msa"
         "The Overscan Demos - Paulo Simoes (ST 1MB).st|overscan_demos.st"
         "Ika I Compofylla - Newline (ST 1MB).st|ika_compofylla.st"
-        "shforstv - Paulo Simoes (ST 1MB).st|shforstv.st"
         "what.if.game - Sync (ST 4MB).st|whatifgame.st")
     foreach(entry IN LISTS NEOST_WEB_CATALOG_DEMOS)
         string(REPLACE "|" ";" pair "${entry}")

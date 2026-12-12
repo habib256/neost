@@ -32,6 +32,7 @@
 #include <string>
 #include <vector>
 
+#include "audio/GmSynth.hpp"
 #include "core/AudioMix.hpp"
 #include "core/Framing.hpp"
 #include "core/Machine.hpp"
@@ -72,6 +73,7 @@ int    g_texW = 0, g_texH = 0;
 // à leur cycle. La page ne fait plus que mettre en file et sortir — elle nous
 // renvoie la profondeur de sa file, dont on asservit le débit.
 neost::FrameMixBuffers g_mixBuf;
+GmSynth g_midiSynth;
 uint32_t g_audioRate     = 0;      // 0 = sortie fermée (rien n'est produit)
 neost::pacing::AudioPacer g_pacer;  // A28 : report fractionnaire + servo + rampe anti-clic
 int      g_queuedFrames  = 0;      // profondeur de la file de la page (frames)
@@ -425,6 +427,8 @@ void produceAudioFrame() {
                                         m.falconAudio());
     if (!st) return;
 
+    g_midiSynth.render(st, n, m.sched.now() - fc, fc);
+
     // Volume maître en RAMPE sur le bloc (un saut poserait une marche par bloc :
     // clic audible au mute et « zipper » en glissant le curseur), puis clamp.
     g_pacer.applyMasterVolume(st, n, g_masterVol);
@@ -514,6 +518,23 @@ void whenUnparked(std::function<void()> order) {
     });
 }
 
+void configureMegaCpu(Machine& machine) {
+    if (machine.bus.machine == MachineType::MegaSt) {
+        machine.cpu.setBusSpeed(true);
+        std::fprintf(stderr, "[web] Mega ST: 68000 at 16 MHz\n");
+    } else if (machine.bus.machine == MachineType::MegaSte) {
+        machine.bus.write8(0xff8e21, 3);
+        std::fprintf(stderr, "[web] Mega STE: 68000 at 16 MHz with cache\n");
+    }
+}
+
+void warmBoot() {
+    g_midiSynth.clearEvents();
+    g_midiSynth.panic();
+    g_machine->reset();
+    configureMegaCpu(*g_machine);
+}
+
 void coldBoot() {
     // La cartouche GEMDOS se monte hors exécution, avant que le TOS n'en lance
     // le C-INIT. Le bureau TOS lira ensuite son INF et lancera le programme.
@@ -524,7 +545,10 @@ void coldBoot() {
         else gemdos.setAutoStart(g_autoStartProgram);
         g_rewind.clear();  // changement de la cartouche ou de l'INF de boot
     }
+    g_midiSynth.clearEvents();
+    g_midiSynth.panic();
     g_machine->hardReset();
+    configureMegaCpu(*g_machine);
 }
 
 void presentFrame();
@@ -788,7 +812,7 @@ EMSCRIPTEN_KEEPALIVE int neost_web_park_due(double nowMs) {
 // reset, la RAM est CONSERVÉE — le TOS voit son « memvalid » intact et refait un
 // boot court.
 EMSCRIPTEN_KEEPALIVE void neost_reset() {
-    if (g_machine) whenUnparked([] { g_machine->reset(); });
+    if (g_machine) whenUnparked(warmBoot);
 }
 
 // Reset À FROID (power-cycle) : efface la ST-RAM, donc le TOS refait un boot
@@ -842,7 +866,7 @@ EMSCRIPTEN_KEEPALIVE int neost_load_tos(const char* path) {
 EMSCRIPTEN_KEEPALIVE void neost_set_mono(int mono) {
     if (!g_machine) return;
     g_machine->mfp.setColorMonitor(mono == 0);
-    whenUnparked([] { g_machine->reset(); });
+    whenUnparked(warmBoot);
 }
 
 // Monte une image déjà écrite dans le FS virtuel (cf. shell : dépôt de fichier
@@ -987,6 +1011,8 @@ EMSCRIPTEN_KEEPALIVE void neost_set_auto_zoom(int on) { g_autoZoom = (on != 0); 
 
 EMSCRIPTEN_KEEPALIVE void neost_audio_open(int rate, int cushionMs) {
     if (rate <= 0) return;
+    if (!g_midiSynth.isOpen() && !g_midiSynth.open("/roms/gm/TimGM6mb.sf2", uint32_t(rate)))
+        std::fprintf(stderr, "[gm] %s\n", g_midiSynth.lastError().c_str());
     if (cushionMs < 20)  cushionMs = 20;
     if (cushionMs > 250) cushionMs = 250;
     g_audioRate     = static_cast<uint32_t>(rate);
@@ -999,7 +1025,11 @@ EMSCRIPTEN_KEEPALIVE void neost_audio_open(int rate, int cushionMs) {
 
 // Ferme la sortie (onglet muet, échec Web Audio) : la production s'arrête, le cœur
 // continue de tourner. Rouvrir avec neost_audio_open repart d'un coussin neuf.
-EMSCRIPTEN_KEEPALIVE void neost_audio_close() { g_audioRate = 0; g_queuedFrames = 0; }
+EMSCRIPTEN_KEEPALIVE void neost_audio_close() {
+    g_audioRate = 0;
+    g_queuedFrames = 0;
+    g_midiSynth.close();
+}
 
 // La page annonce ce qu'il lui reste en file (frames par canal) : c'est l'entrée de
 // l'asservissement de débit. `underruns` = compteur cumulé, pour le diagnostic.
@@ -1559,7 +1589,8 @@ int main(int argc, char** argv) {
         return {};
     });
 
-    machine.reset();
+    machine.midi.setMidiSinkTimed([](uint8_t b, int64_t cycle) { g_midiSynth.byteAt(b, cycle); });
+    warmBoot();
 
     initGl();
 
