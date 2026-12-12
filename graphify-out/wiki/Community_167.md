@@ -1,56 +1,56 @@
 # Community 167
 
-> 26 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **Tracer** (25 connections) — `src/core/Tracer.hpp`
-- **Tracer.cpp** (7 connections) — `src/core/Tracer.cpp`
-- **.onInstruction()** (5 connections) — `src/core/Tracer.hpp`
-- **.open()** (5 connections) — `src/core/Tracer.hpp`
-- **.setTracer()** (4 connections) — `src/core/Cpu68k.hpp`
-- **.close()** (3 connections) — `src/core/Tracer.hpp`
-- **.setCpu()** (3 connections) — `src/core/Tracer.hpp`
-- **.~Tracer()** (3 connections) — `src/core/Tracer.hpp`
-- **.close()** (2 connections) — `src/core/Tracer.hpp`
-- **.onInterrupt()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer::close()** (2 connections) — `src/core/Tracer.cpp`
-- **.instructionCount()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogInterrupts()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs()** (2 connections) — `src/core/Tracer.hpp`
-- **.setLogRegs030()** (2 connections) — `src/core/Tracer.hpp`
-- **Tracer** (2 connections)
-- **.isOpen()** (1 connections) — `src/core/Tracer.hpp`
-- **string** (1 connections)
-- **FILE** (1 connections)
-- **count_** (1 connections) — `src/core/Tracer.hpp`
-- **cpu_** (1 connections) — `src/core/Tracer.hpp`
-- **f_** (1 connections) — `src/core/Tracer.hpp`
-- **logIrq_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs_** (1 connections) — `src/core/Tracer.hpp`
-- **logRegs030_** (1 connections) — `src/core/Tracer.hpp`
-- *... and 1 more nodes in this community*
+- **LineTiming** (29 connections) — `src/core/Videl.hpp`
+- **.startLine()** (9 connections) — `src/core/Videl.hpp`
+- **.verticalFlags()** (7 connections) — `src/core/Videl.hpp`
+- **.lineIsFrame()** (6 connections) — `src/core/Videl.hpp`
+- **.lineBordersAsFrame()** (5 connections) — `src/core/Videl.hpp`
+- **.vblAtLine()** (5 connections) — `src/core/Videl.hpp`
+- **VIDEL** (5 connections) — `docs/FALCON_BRINGUP.md`
+- **.linePixel()** (3 connections) — `src/core/Videl.hpp`
+- **Sonolumineszenz et Electric Night : la VBL du VIDEL au VBB (2026-12-09)** (3 connections) — `docs/CASE_STUDIES.md`
+- **.linePixels()** (2 connections) — `src/core/Videl.hpp`
+- **clk25** (1 connections) — `src/core/Videl.hpp`
+- **cycles** (1 connections) — `src/core/Videl.hpp`
+- **deEnd** (1 connections) — `src/core/Videl.hpp`
+- **deStart** (1 connections) — `src/core/Videl.hpp`
+- **div** (1 connections) — `src/core/Videl.hpp`
+- **flags** (1 connections) — `src/core/Videl.hpp`
+- **hEnd** (1 connections) — `src/core/Videl.hpp`
+- **hStart** (1 connections) — `src/core/Videl.hpp`
+- **pixDen** (1 connections) — `src/core/Videl.hpp`
+- **pixels** (1 connections) — `src/core/Videl.hpp`
+- **pixNum** (1 connections) — `src/core/Videl.hpp`
+- **start** (1 connections) — `src/core/Videl.hpp`
+- **units** (1 connections) — `src/core/Videl.hpp`
+- **visEnd** (1 connections) — `src/core/Videl.hpp`
+- **visStart** (1 connections) — `src/core/Videl.hpp`
 
 ## Relationships
 
-- [Community 19](Community_19.md) (6 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 27](Community_27.md) (4 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
+- [Community 183](Community_183.md) (13 shared connections)
+- [Community 162](Community_162.md) (9 shared connections)
+- [Community 170](Community_170.md) (3 shared connections)
+- [Community 155](Community_155.md) (3 shared connections)
+- [Community 197](Community_197.md) (2 shared connections)
+- [Community 128](Community_128.md) (1 shared connections)
+- [Community 225](Community_225.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Cpu68k.hpp`
-- `src/core/Tracer.cpp`
-- `src/core/Tracer.hpp`
+- `docs/CASE_STUDIES.md`
+- `docs/FALCON_BRINGUP.md`
+- `src/core/Videl.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 39 (78%)
-- INFERRED: 11 (22%)
+- EXTRACTED: 41 (67%)
+- INFERRED: 20 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

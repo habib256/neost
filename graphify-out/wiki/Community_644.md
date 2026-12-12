@@ -1,27 +1,26 @@
 # Community 644
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **MediaAction** (6 connections) — `src/libretro/Osk.hpp`
-- **Next** (1 connections) — `src/libretro/Osk.hpp`
-- **Previous** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleDrive** (1 connections) — `src/libretro/Osk.hpp`
-- **ToggleTray** (1 connections) — `src/libretro/Osk.hpp`
+- **glowBlendOff()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **glowBlendOn()** (3 connections) — `src/gui/HeatMapCanvas.cpp`
+- **ImDrawList** (3 connections)
+- **ImDrawCmd** (2 connections)
 
 ## Relationships
 
-- [Community 102](Community_102.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 121](Community_121.md) (1 shared connections)
 
 ## Source Files
 
-- `src/libretro/Osk.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

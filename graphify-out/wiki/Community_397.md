@@ -1,37 +1,34 @@
 # Community 397
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **testRtcLongElapsed()** (11 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **rtc_long_elapsed_logic.cpp** (7 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Checks** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.date()** (5 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **afterEpoch()** (3 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **.equal()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **DateTime** (2 connections)
-- **count** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **failures** (1 connections) — `tests/rtc_long_elapsed_logic.cpp`
-- **Rtc** (1 connections)
+- **build()** (10 connections) — `tools/make_selftest_cart.py`
+- **make_selftest_cart.py** (5 connections) — `tools/make_selftest_cart.py`
+- **raw()** (3 connections) — `tools/make_selftest_cart.py`
+- **stritem()** (3 connections) — `tools/make_selftest_cart.py`
+- **main()** (3 connections) — `tools/make_selftest_cart.py`
+- **lbl()** (2 connections) — `tools/make_selftest_cart.py`
+- **raw32()** (2 connections) — `tools/make_selftest_cart.py`
+- **br()** (1 connections) — `tools/make_selftest_cart.py`
+- **imm_addr()** (1 connections) — `tools/make_selftest_cart.py`
+- **vec()** (1 connections) — `tools/make_selftest_cart.py`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (4 shared connections)
-- [Community 100](Community_100.md) (4 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 3](Community_3.md) (2 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/rtc_long_elapsed_logic.cpp`
+- `tools/make_selftest_cart.py`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (65%)
-- INFERRED: 9 (35%)
+- EXTRACTED: 18 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

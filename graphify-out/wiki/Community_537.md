@@ -1,45 +1,38 @@
 # Community 537
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
-- **testAndroidRoms()** (19 connections) — `tests/selftest_logic.cpp`
-- **string** (10 connections)
-- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
-- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
-- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
-- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
-- **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **fdc_sector_size_switch_logic.cpp** (15 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **testFdcSectorSizeSwitch()** (6 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **Checks** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **saveImage()** (4 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **sourceImage()** (3 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **.equal()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **main()** (2 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **vector** (2 connections)
+- **path** (1 connections)
+- **count** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Relationships
 
-- [Community 496](Community_496.md) (9 shared connections)
-- [Community 19](Community_19.md) (8 shared connections)
-- [Community 20](Community_20.md) (7 shared connections)
-- [Community 186](Community_186.md) (2 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 32](Community_32.md) (2 shared connections)
-- [Community 65](Community_65.md) (2 shared connections)
-- [Community 677](Community_677.md) (1 shared connections)
+- [Community 475](Community_475.md) (6 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
+- [Community 65](Community_65.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 293](Community_293.md) (1 shared connections)
 
 ## Source Files
 
-- `src/android/AndroidRoms.hpp`
-- `tests/selftest_logic.cpp`
+- `tests/fdc_sector_size_switch_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 51 (74%)
-- INFERRED: 18 (26%)
+- EXTRACTED: 25 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

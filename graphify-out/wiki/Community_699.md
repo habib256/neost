@@ -4,22 +4,25 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/acsi_transfer_logic.cpp`
-- **.expect()** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **count** (1 connections) — `tests/acsi_transfer_logic.cpp`
-- **failures** (1 connections) — `tests/acsi_transfer_logic.cpp`
+- **.parseSpec()** (7 connections) — `src/io/UsbDevice.hpp`
+- **.attach()** (4 connections) — `src/io/UsbDevice.hpp`
+- **string** (2 connections)
+- **Kind** (2 connections)
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 447](Community_447.md) (2 shared connections)
+- [Community 22](Community_22.md) (2 shared connections)
+- [Community 45](Community_45.md) (2 shared connections)
+- [Community 558](Community_558.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/acsi_transfer_logic.cpp`
+- `src/io/UsbDevice.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

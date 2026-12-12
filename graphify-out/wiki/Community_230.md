@@ -1,70 +1,44 @@
 # Community 230
 
-> 110 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **.write16()** (62 connections) — `src/core/Bus.hpp`
-- **.write32()** (50 connections) — `src/core/Bus.hpp`
-- **Rig** (27 connections) — `tests/gemdos_process_logic.cpp`
-- **Rig** (19 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.setReg()** (19 connections) — `src/core/Cpu68k.hpp`
-- **.setSr()** (17 connections) — `src/core/Cpu68k.hpp`
-- **.setDirectory()** (17 connections) — `src/io/GemdosHd.hpp`
-- **.trap()** (17 connections) — `tests/gemdos_process_logic.cpp`
-- **Rig** (15 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.handleOpcode()** (15 connections) — `src/io/GemdosHd.hpp`
-- **.reg()** (14 connections) — `src/core/Cpu68k.hpp`
-- **.trap()** (14 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **Rig** (13 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Rig** (11 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.Rig()** (9 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.trap()** (9 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.trap()** (9 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.cartRelaunch()** (9 connections) — `tests/gemdos_process_logic.cpp`
-- **.Rig()** (8 connections) — `tests/gemdos_process_logic.cpp`
-- **.trap()** (8 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **.list()** (8 connections) — `tests/gemdos_directory_entries_logic.cpp`
-- **Rig** (7 connections) — `tests/blitter_reset_retention_logic.cpp`
-- **.Rig()** (7 connections) — `tests/gemdos_dta_reuse_logic.cpp`
-- **.string()** (7 connections) — `tests/gemdos_snapshot_logic.cpp`
-- **.Rig()** (7 connections) — `tests/gemdos_names_logic.cpp`
-- *... and 85 more nodes in this community*
+- **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
+- **main()** (14 connections) — `tools/run_fx68k_bench.py`
+- **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
+- **compare()** (5 connections) — `tools/run_fx68k_bench.py`
+- **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
+- **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
+- **parse()** (4 connections) — `tools/run_fx68k_bench.py`
+- **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
+- **cut()** (2 connections) — `tools/run_fx68k_bench.py`
+- **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
+- **need_rebuild()** (2 connections) — `tools/run_fx68k_bench.py`
+- **signature()** (2 connections) — `tools/run_fx68k_bench.py`
+- **skip()** (2 connections) — `tools/run_fx68k_bench.py`
+- **variants()** (2 connections) — `tools/run_fx68k_bench.py`
+- **Path** (2 connections)
+- **Même suite d'accès, puis mêmes INTERVALLES entre accès consécutifs. Comparer…** (1 connections) — `tools/run_fx68k_bench.py`
+- **(PC empilé, date de la 1re écriture de trame), la date étant relative au 1er…** (1 connections) — `tools/run_fx68k_bench.py`
+- **Pour chaque instant T de montée de la broche : quelle frontière prend l'IRQ,…** (1 connections) — `tools/run_fx68k_bench.py`
 
 ## Relationships
 
-- [Community 51](Community_51.md) (33 shared connections)
-- [Community 41](Community_41.md) (12 shared connections)
-- [Community 27](Community_27.md) (12 shared connections)
-- [Community 71](Community_71.md) (8 shared connections)
-- [Community 430](Community_430.md) (8 shared connections)
-- [Community 380](Community_380.md) (8 shared connections)
-- [Community 487](Community_487.md) (7 shared connections)
-- [Community 17](Community_17.md) (6 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
-- [Community 38](Community_38.md) (3 shared connections)
-- [Community 723](Community_723.md) (3 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
+- [Community 131](Community_131.md) (4 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
+- [Community 111](Community_111.md) (2 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/io/GemdosHd.hpp`
-- `tests/blitter_reset_retention_logic.cpp`
-- `tests/fdc_timing_logic.cpp`
-- `tests/gemdos_content_logic.cpp`
-- `tests/gemdos_directory_entries_logic.cpp`
-- `tests/gemdos_drive_mapping_logic.cpp`
-- `tests/gemdos_dta_reuse_logic.cpp`
-- `tests/gemdos_names_logic.cpp`
-- `tests/gemdos_process_logic.cpp`
-- `tests/gemdos_snapshot_logic.cpp`
+- `tools/run_fx68k_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 166 (44%)
-- INFERRED: 212 (56%)
+- EXTRACTED: 49 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

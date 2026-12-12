@@ -1,45 +1,38 @@
 # Community 402
 
-> 19 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.dma()** (4 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **live** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Les extensions, une par une** (10 connections) — `docs/EXTENSIONS.md`
+- **Clé Steinberg — dongle Cubase sur le port cartouche (`--dongle`, GUI Dongles)** (3 connections) — `docs/EXTENSIONS.md`
+- **EtherNEC — NE2000 sur le port cartouche (`--ethernec`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **Modem Hayes sur RS-232 (`--modem`, GUI Network)** (2 connections) — `docs/EXTENSIONS.md`
+- **Recette de capture matérielle (à faire quand une clé et un logiciel sont réunis)** (2 connections) — `docs/EXTENSIONS.md`
+- **UltraSatan — interface SD/MMC sur le bus ACSI (`--ultrasatan`, GUI Hard disks)** (2 connections) — `docs/EXTENSIONS.md`
+- **NetUSBee — NE2000 + hôte USB ISP1160 sur le port cartouche (`--netusbee`, GUI Network)** (1 connections) — `docs/EXTENSIONS.md`
+- **Oracle : trace de référence et rejeu (`--key-log`, `--key-replay`)** (1 connections) — `docs/EXTENSIONS.md`
+- **Tests UltraSatan + NetUSBee** (1 connections) — `docs/EXTENSIONS.md`
 
 ## Relationships
 
-- [Community 467](Community_467.md) (5 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
-- [Community 171](Community_171.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
-- [Community 187](Community_187.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 196](Community_196.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 49](Community_49.md) (1 shared connections)
+- [Community 103](Community_103.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_mount_guard_logic.cpp`
+- `docs/EXTENSIONS.md`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (83%)
-- INFERRED: 6 (17%)
+- EXTRACTED: 12 (75%)
+- INFERRED: 4 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

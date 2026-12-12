@@ -1,51 +1,77 @@
 # Community 197
 
-> 22 nodes
+> 75 nodes
 
 ## Key Concepts
 
-- **MoiraExecMMU_cpp.h** (14 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.isValidExtMMU()** (11 connections) — `extern/moira/Moira/Moira.h`
-- **MmuReg** (8 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **Moira::execPMove()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidExtMMU()** (5 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **.mmuFC()** (4 connections) — `extern/moira/Moira/Moira.h`
-- **Moira::execPFlush()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPLoad()** (4 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPFlusha()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPTest40()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::mmuFC()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::translate()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **isExecutablePMove()** (3 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::execPGen()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **Moira::isValidMovecReg()** (2 connections) — `extern/moira/Moira/MoiraExecMMU_cpp.h`
-- **CRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **MMUSR** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **SRP** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TC** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT0** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
-- **TT1** (1 connections) — `extern/moira/Moira/MMU/MMU030.h`
+- **.liveNow()** (97 connections) — `src/core/Scheduler.hpp`
+- **.schedule()** (55 connections) — `src/core/Scheduler.hpp`
+- **.cancel()** (48 connections) — `src/core/Scheduler.hpp`
+- **Machine::installSchedulerCallbacks()** (46 connections) — `src/core/Machine.cpp`
+- **.now()** (36 connections) — `src/core/Scheduler.hpp`
+- **Machine::onHbl()** (24 connections) — `src/core/Machine.cpp`
+- **.firingDue()** (23 connections) — `src/core/Scheduler.hpp`
+- **.scheduleFrameEvents()** (19 connections) — `src/core/Machine.hpp`
+- **.retargetTimerB()** (18 connections) — `src/core/Machine.hpp`
+- **Modèle d'horloge (`Machine::runFrame`)** (17 connections) — `DEV.md`
+- **testBlitterRmw()** (14 connections) — `tests/blitter_rmw_logic.cpp`
+- **.setXsint()** (13 connections) — `src/core/DmaSound.hpp`
+- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
+- **Audit Hatari, 5ᵉ passe : statuts remis en phase, chantiers Super Hang-On et Rick Dangerous (2026-07-07, complétée le 2026-07-08)** (12 connections) — `CHANGELOG.md`
+- **Machine::onTimerB()** (11 connections) — `src/core/Machine.cpp`
+- **Ikbd::bootRom()** (10 connections) — `src/io/Ikbd.cpp`
+- **Machine::retimeVidelLine_()** (10 connections) — `src/core/Machine.cpp`
+- **.reset()** (9 connections) — `src/core/DmaSound.hpp`
+- **.armTbiEdge()** (9 connections) — `src/core/Machine.hpp`
+- **.lineStartAt_()** (9 connections) — `src/core/Machine.hpp`
+- **.onTbiPulseMode()** (9 connections) — `src/core/Machine.hpp`
+- **.hblankAt()** (9 connections) — `src/io/Mfp.hpp`
+- **Blitter::start()** (9 connections) — `src/core/Blitter.cpp`
+- **Machine::onTbiEdge()** (9 connections) — `src/core/Machine.cpp`
+- **Machine::onRender()** (8 connections) — `src/core/Machine.cpp`
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (18 shared connections)
-- [Community 112](Community_112.md) (4 shared connections)
-- [Community 284](Community_284.md) (3 shared connections)
-- [Community 16](Community_16.md) (2 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
-- [Community 370](Community_370.md) (1 shared connections)
+- [Community 6](Community_6.md) (64 shared connections)
+- [Community 7](Community_7.md) (37 shared connections)
+- [Community 37](Community_37.md) (36 shared connections)
+- [Community 10](Community_10.md) (33 shared connections)
+- [Community 13](Community_13.md) (29 shared connections)
+- [Community 215](Community_215.md) (20 shared connections)
+- [Community 191](Community_191.md) (17 shared connections)
+- [Community 5](Community_5.md) (15 shared connections)
+- [Community 25](Community_25.md) (15 shared connections)
+- [Community 558](Community_558.md) (14 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
+- [Community 71](Community_71.md) (13 shared connections)
 
 ## Source Files
 
-- `extern/moira/Moira/MMU/MMU030.h`
-- `extern/moira/Moira/Moira.h`
-- `extern/moira/Moira/MoiraExecMMU_cpp.h`
+- `CHANGELOG.md`
+- `DEV.md`
+- `src/core/Blitter.cpp`
+- `src/core/Cpu68k.hpp`
+- `src/core/DmaSound.cpp`
+- `src/core/DmaSound.hpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/core/Scheduler.hpp`
+- `src/core/Shifter.hpp`
+- `src/core/VideoGlue.cpp`
+- `src/io/FalconIde.cpp`
+- `src/io/Ikbd.cpp`
+- `src/io/Ikbd.hpp`
+- `src/io/Mfp.cpp`
+- `src/io/Mfp.hpp`
+- `src/io/MidiAcia.cpp`
+- `tests/blitter_rmw_logic.cpp`
+- `tests/machine_timer_b_aer_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (74%)
-- INFERRED: 15 (26%)
+- EXTRACTED: 188 (30%)
+- INFERRED: 431 (70%)
 - AMBIGUOUS: 0 (0%)
 
 ---

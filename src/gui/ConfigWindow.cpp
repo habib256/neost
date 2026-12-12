@@ -15,6 +15,7 @@
 
 #include "imgui.h"
 
+#include "audio/Audio.hpp"
 #include "audio/MidiDeviceProfiles.hpp"
 #include "audio/MidiInHost.hpp"
 #include "audio/Mt32Synth.hpp"
@@ -706,16 +707,17 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
         ImGui::Separator();
         // Réglage MÉMORISÉ (drivesound=) — il ne l'était pas : la case se cochait, se
         // décochait, et repartait à « on » au lancement suivant.
+        const bool falcon = ui.machine && ui.machine->machineType() == MachineType::Falcon;
         ImGui::BeginDisabled(!ui.driveSoundAvail);
         if (ImGui::Checkbox("Floppy drive sound", &ui.driveSound)) ui.cfgDirty = true;
         ImGui::EndDisabled();
         if (!ui.driveSoundAvail)
-            ImGui::TextDisabled("(samples not found in roms/drivesound/)");
+            ImGui::TextDisabled("Floppy drive effects unavailable.");
         ImGui::Separator();
         ImGui::TextDisabled("Audio latency is set at launch (--audio-latency MS, stored");
         ImGui::TextDisabled("in neost.cfg): changing it live would rebuild the audio");
         ImGui::TextDisabled("ring mid-playback.");
-        ImGui::Text("Target cushion: %d ms", cfg.audioLatencyMs);
+        ImGui::Text("Target cushion: %u ms", Audio::effectiveLatencyMs(uint32_t(cfg.audioLatencyMs), falcon));
         // --- Mixeur : un fader par source de NeoST ---------------------------------
         ImGui::Separator();
         ImGui::TextDisabled("Mixer (per-source gains, 100 %% = as on the hardware)");
@@ -733,7 +735,7 @@ void drawConfigWindow(App& A, ConfigUi& ui) {
                                                || ui.machine->machineType() == MachineType::MegaSte);
             fader("YM2149 (PSG)", ui.mixYm, true, nullptr);
             fader("DMA sound (STE)", ui.mixDma, isSte, "(ST: no DMA sound)");
-            fader("Floppy drive", ui.mixDrive, ui.driveSoundAvail, "(no samples)");
+            fader("Floppy drive", ui.mixDrive, ui.driveSoundAvail, "(unavailable)");
             fader("Roland MT-32 / CM-32L", ui.mixMt32, Mt32Synth::available(), "(no libmt32emu)");
             // Le DLSMusicDevice macOS sort HORS mixeur (AUGraph → sortie système) :
             // le fader ne vaut que pour le chemin TinySoundFont, mixé ici.

@@ -1,59 +1,35 @@
 # Community 273
 
-> 66 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **write_prg()** (76 connections) — `tools/run_libretro.py`
-- **write_hard_disk()** (17 connections) — `tools/run_libretro.py`
-- **hd_writer_prg()** (11 connections) — `tools/run_libretro.py`
-- **case_hard_disk_old_state()** (9 connections) — `tools/run_libretro.py`
-- **case_falcon_ide()** (8 connections) — `tools/run_libretro.py`
-- **case_hard_disk_runahead()** (7 connections) — `tools/run_libretro.py`
-- **case_hard_disk_state()** (7 connections) — `tools/run_libretro.py`
-- **case_falcon_ide_order()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_restart_runahead()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disk_standalone()** (6 connections) — `tools/run_libretro.py`
-- **case_hard_disks_write_back()** (6 connections) — `tools/run_libretro.py`
-- **case_zip_hard_disk_state()** (6 connections) — `tools/run_libretro.py`
-- **bconout_midi()** (5 connections) — `tools/run_libretro.py`
-- **case_hard_disk()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_hidden()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_loopback()** (5 connections) — `tools/run_libretro.py`
-- **case_midi_out()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_keyboard()** (5 connections) — `tools/run_libretro.py`
-- **case_restart_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_blitter_megast_fallback()** (4 connections) — `tools/run_libretro.py`
-- **case_blitter_ste()** (4 connections) — `tools/run_libretro.py`
-- **case_fast_floppy_idle()** (4 connections) — `tools/run_libretro.py`
-- **case_midi_in()** (4 connections) — `tools/run_libretro.py`
-- **case_needs_ste()** (4 connections) — `tools/run_libretro.py`
-- **case_probe_kept()** (4 connections) — `tools/run_libretro.py`
-- *... and 41 more nodes in this community*
+- **VideoGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **Frame** (6 connections) — `src/core/Shifter.hpp`
+- **cyclesPerLine** (1 connections) — `src/core/Shifter.hpp`
+- **displayLines** (1 connections) — `src/core/Shifter.hpp`
+- **dispStartLine** (1 connections) — `src/core/Shifter.hpp`
+- **lineEndCycle** (1 connections) — `src/core/Shifter.hpp`
+- **linesPerFrame** (1 connections) — `src/core/Shifter.hpp`
+- **lineStartCycle** (1 connections) — `src/core/Shifter.hpp`
+- **geo** (1 connections) — `src/core/Shifter.hpp`
+- **mode** (1 connections) — `src/core/Shifter.hpp`
+- **startRes** (1 connections) — `src/core/Shifter.hpp`
+- **sync** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 646](Community_646.md) (54 shared connections)
-- [Community 81](Community_81.md) (15 shared connections)
-- [Community 69](Community_69.md) (7 shared connections)
-- [Community 131](Community_131.md) (6 shared connections)
-- [Community 543](Community_543.md) (6 shared connections)
-- [Community 146](Community_146.md) (5 shared connections)
-- [Community 576](Community_576.md) (3 shared connections)
-- [Community 153](Community_153.md) (2 shared connections)
-- [Community 204](Community_204.md) (2 shared connections)
-- [Community 61](Community_61.md) (2 shared connections)
-- [Community 418](Community_418.md) (2 shared connections)
-- [Community 80](Community_80.md) (2 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
+- [Community 396](Community_396.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 194 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

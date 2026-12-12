@@ -1,27 +1,35 @@
 # Community 303
 
-> 5 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Dest** (5 connections) — `src/audio/MidiOutHost.hpp`
-- **string** (3 connections)
-- **channels** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **name** (1 connections) — `src/audio/MidiOutHost.hpp`
-- **uid** (1 connections) — `src/audio/MidiOutHost.hpp`
+- **RestartUndo** (17 connections) — `src/libretro/neost_libretro.cpp`
+- **bootExpected** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **forcedMachine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machine** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **machineForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ram** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **ramForced** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **restarts** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **rom** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **tosOverride** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **triedTos** (1 connections) — `src/libretro/neost_libretro.cpp`
+- **valid** (1 connections) — `src/libretro/neost_libretro.cpp`
 
 ## Relationships
 
-- [Community 44](Community_44.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 79](Community_79.md) (4 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 239](Community_239.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/MidiOutHost.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,33 +1,35 @@
 # Community 550
 
-> 7 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **gemdos_drive_mapping_logic.cpp** (11 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **Checks** (4 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **testGemdosDriveMapping()** (3 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **main()** (2 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **.equal()** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **count** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
-- **failures** (1 connections) — `tests/gemdos_drive_mapping_logic.cpp`
+- **Rig** (11 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.start()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **.due()** (2 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **Bus** (1 connections)
+- **DmaSound** (1 connections)
+- **Scheduler** (1 connections)
+- **bus** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **live** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **scheduler** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
+- **sound** (1 connections) — `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
-- [Community 230](Community_230.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/gemdos_drive_mapping_logic.cpp`
+- `tests/dmasound_microwire_timing_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 11 (85%)
+- INFERRED: 2 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,65 +1,56 @@
 # Community 359
 
-> 34 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **Scu** (17 connections) — `src/io/Scu.hpp`
-- **DEV.md — Guide développeur NeoST** (14 connections) — `DEV.md`
-- **Chasse round 2 : 6 défauts de plus, dont un trou dans le correctif du matin (2026-09-01)** (11 connections) — `CHANGELOG.md`
-- **Architecture** (8 connections) — `DEV.md`
-- **MmuGlue** (7 connections) — `src/core/MmuGlue.hpp`
-- **Référence d’implémentation : composant NeoST ↔ Hatari** (7 connections) — `DEV.md`
-- **MegaSteCache** (5 connections) — `src/core/Bus.hpp`
-- **.wrScu()** (4 connections) — `src/core/Bus.hpp`
-- **.trap()** (4 connections) — `src/io/GemdosHd.hpp`
-- **.runFrame()** (4 connections) — `src/core/Machine.hpp`
-- **Disque dur GEMDOS (`GemdosHd`)** (4 connections) — `DEV.md`
-- **.rdScu()** (3 connections) — `src/core/Bus.hpp`
-- **.read8()** (3 connections) — `src/io/Scu.hpp`
-- **Le Bus** (3 connections) — `DEV.md`
-- **.read8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/core/MmuGlue.hpp`
-- **.write8()** (2 connections) — `src/io/Scu.hpp`
-- **tag** (1 connections) — `src/core/Bus.hpp`
-- **valid** (1 connections) — `src/core/Bus.hpp`
-- **value** (1 connections) — `src/core/Bus.hpp`
-- **memConfig_** (1 connections) — `src/core/MmuGlue.hpp`
-- **gpr1** (1 connections) — `src/io/Scu.hpp`
-- **gpr2** (1 connections) — `src/io/Scu.hpp`
-- **sysInterrupter** (1 connections) — `src/io/Scu.hpp`
-- **sysIntMask** (1 connections) — `src/io/Scu.hpp`
-- *... and 9 more nodes in this community*
+- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
+- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
+- **App::usatanApply()** (9 connections) — `src/gui/App.cpp`
+- **string** (9 connections)
+- **.unmountAcsi()** (8 connections) — `src/io/Fdc.hpp`
+- **.acsiMountedPath()** (7 connections) — `src/io/Fdc.hpp`
+- **.replaceAcsiImage()** (7 connections) — `src/io/Fdc.hpp`
+- **.mountAcsi()** (6 connections) — `src/io/Fdc.hpp`
+- **.attachUltraSatan()** (4 connections) — `src/io/Fdc.hpp`
+- **.disableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
+- **.enableUltraSatan()** (4 connections) — `src/core/Machine.hpp`
+- **.ultraSatanEnabled()** (4 connections) — `src/core/Machine.hpp`
+- **.inquiryName()** (4 connections) — `src/io/UltraSatan.hpp`
+- **.detachUltraSatan()** (3 connections) — `src/io/Fdc.hpp`
+- **.setAcsiOverlayOrigin()** (3 connections) — `src/io/Fdc.hpp`
+- **.mountedCompanionPath()** (2 connections) — `src/io/Fdc.hpp`
+- **string** (2 connections)
+- **UltraSatan** (1 connections)
 
 ## Relationships
 
-- [Community 41](Community_41.md) (7 shared connections)
-- [Community 14](Community_14.md) (5 shared connections)
-- [Community 143](Community_143.md) (3 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 10](Community_10.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 38](Community_38.md) (2 shared connections)
-- [Community 103](Community_103.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Community 237](Community_237.md) (1 shared connections)
+- [Community 12](Community_12.md) (9 shared connections)
+- [Community 103](Community_103.md) (6 shared connections)
+- [Community 182](Community_182.md) (5 shared connections)
+- [Community 558](Community_558.md) (5 shared connections)
+- [Community 54](Community_54.md) (4 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 29](Community_29.md) (3 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 262](Community_262.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `src/core/Bus.hpp`
 - `src/core/Machine.hpp`
-- `src/core/MmuGlue.hpp`
-- `src/io/GemdosHd.hpp`
-- `src/io/Scu.hpp`
+- `src/gui/App.cpp`
+- `src/gui/AppLoop.cpp`
+- `src/headless/main_headless.cpp`
+- `src/io/Fdc.hpp`
+- `src/io/UltraSatan.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (56%)
-- INFERRED: 37 (44%)
+- EXTRACTED: 33 (43%)
+- INFERRED: 43 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

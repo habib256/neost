@@ -1,26 +1,26 @@
 # Community 706
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_acsi_logic.cpp`
-- **.expect()** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **count** (1 connections) — `tests/fdc_acsi_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_acsi_logic.cpp`
+- **.neBackend()** (2 connections) — `src/gui/App.hpp`
+- **Slirp : le « dernier pas » est clos — 5/5, le coupable était Little Snitch (2026-08-27)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_acsi_logic.cpp`
+- `CHANGELOG.md`
+- `src/gui/App.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

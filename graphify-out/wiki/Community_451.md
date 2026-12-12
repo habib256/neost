@@ -1,37 +1,34 @@
 # Community 451
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **fpu_decimal_oracle.cpp** (14 connections) — `tests/fpu_decimal_oracle.cpp`
-- **check()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **main()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedOutput()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **raw()** (6 connections) — `tests/fpu_decimal_oracle.cpp`
-- **oracleStatus()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **packedInput()** (5 connections) — `tests/fpu_decimal_oracle.cpp`
-- **flags()** (4 connections) — `tests/fpu_decimal_oracle.cpp`
-- **random64()** (2 connections) — `tests/fpu_decimal_oracle.cpp`
-- **softfloat** (1 connections)
+- **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
+- **neost_load_state()** (4 connections) — `src/web/main_web.cpp`
+- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
+- **neost_rewind()** (4 connections) — `src/web/main_web.cpp`
+- **stepRewind()** (4 connections) — `src/web/main_web.cpp`
+- **Retour arrière sur le web et Android (2026-11-11)** (4 connections) — `CHANGELOG.md`
+- **neost_set_rewind()** (3 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 15](Community_15.md) (3 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 127](Community_127.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 289](Community_289.md) (1 shared connections)
+- [Community 68](Community_68.md) (10 shared connections)
+- [Community 319](Community_319.md) (2 shared connections)
+- [Community 372](Community_372.md) (1 shared connections)
+- [Community 130](Community_130.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fpu_decimal_oracle.cpp`
+- `CHANGELOG.md`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 18 (86%)
+- INFERRED: 3 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

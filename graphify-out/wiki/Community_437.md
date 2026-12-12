@@ -1,34 +1,30 @@
 # Community 437
 
-> 10 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **DebugWindows.hpp** (10 connections) — `src/gui/DebugWindows.hpp`
-- **DebugWindows.hpp** (8 connections) — `src/gui/DebugWindows.hpp`
-- **dataCallback()** (3 connections) — `src/audio/Audio.cpp`
-- **App** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Bus** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Cpu68k** (2 connections) — `src/gui/DebugWindows.hpp`
-- **GLFWwindow** (2 connections) — `src/gui/DebugWindows.hpp`
-- **Machine** (2 connections) — `src/gui/DebugWindows.hpp`
-- **ma_device** (1 connections)
-- **ma_uint32** (1 connections)
+- **HeatDockState** (9 connections) — `src/gui/HeatMapWindowState.hpp`
+- **.operator==()** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **docked** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **h** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **node** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **w** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **x** (1 connections) — `src/gui/HeatMapWindowState.hpp`
+- **y** (1 connections) — `src/gui/HeatMapWindowState.hpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
+- [Community 60](Community_60.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
-- `src/audio/Audio.cpp`
-- `src/gui/DebugWindows.hpp`
+- `src/gui/HeatMapWindowState.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

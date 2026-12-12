@@ -1,6 +1,6 @@
 # Cpu68k
 
-> God node · 308 connections · `src/core/Cpu68k.hpp`
+> God node · 313 connections · `src/core/Cpu68k.hpp`
 
 **Community:** [Community 27](Community_27.md)
 
@@ -22,13 +22,13 @@
 - aciaPrevInstrClock_ `EXTRACTED`
 
 ### method
-- Regs030 `EXTRACTED`
 - .run() `EXTRACTED`
+- Regs030 `EXTRACTED`
 - Regs030 `EXTRACTED`
 - .setReg() `EXTRACTED`
 - .setSr() `EXTRACTED`
-- .addBusWaitCycles() `EXTRACTED`
 - .reg() `EXTRACTED`
+- .addBusWaitCycles() `EXTRACTED`
 - ArchState `EXTRACTED`
 - ArchState `EXTRACTED`
 - .activate() `EXTRACTED`
@@ -39,33 +39,33 @@
 - .setMegaSteSpeed() `EXTRACTED`
 - .rebaseQuantumAndSync() `EXTRACTED`
 - .parseCore() `EXTRACTED`
+- .setBreakpoint() `EXTRACTED`
 - Cpu68k::raiseVbl() `EXTRACTED`
 - Cpu68k::raiseHbl() `EXTRACTED`
-- .triggerBusError() `EXTRACTED`
 - *…and 170 more `method` connection(s) not listed (lowest-degree first to go)*
 
 ### references
 - .serializeState() `INFERRED`
-- main() `INFERRED`
+- testTosImageLoad() `INFERRED`
 - .hardReset() `INFERRED`
+- main() `INFERRED`
 - .reconfigure() `INFERRED`
 - .reset() `INFERRED`
 - Machine::installSchedulerCallbacks() `INFERRED`
+- runDueFrames() `INFERRED`
 - .restartLostSession_() `INFERRED`
 - retro_run() `INFERRED`
-- runDueFrames() `INFERRED`
 - drawHeatMapWindow() `INFERRED`
 - drawDebugger() `INFERRED`
 - run() `INFERRED`
 - Machine::onHbl() `INFERRED`
 - Machine::wireCrossbar() `INFERRED`
 - .loadStateBody_() `INFERRED`
+- testFalcon040Profile() `INFERRED`
 - dspTab() `INFERRED`
 - .retargetTimerB() `INFERRED`
 - checkMissingHardware() `INFERRED`
-- testFalconWiring() `INFERRED`
-- .trap() `INFERRED`
-- *…and 87 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 92 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

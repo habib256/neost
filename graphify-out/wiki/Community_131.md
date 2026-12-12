@@ -1,56 +1,75 @@
 # Community 131
 
-> 34 nodes
+> 119 nodes
 
 ## Key Concepts
 
-- **run_falcon_demos.py** (32 connections) — `tools/run_falcon_demos.py`
-- **desktop_mode()** (10 connections) — `tools/run_falcon_demos.py`
-- **run_title_args()** (10 connections) — `tools/run_falcon_demos.py`
-- **case_fread_all()** (8 connections) — `tools/run_falcon_demos.py`
-- **case_auto_desktop()** (7 connections) — `tools/run_falcon_demos.py`
-- **case_relative_open()** (7 connections) — `tools/run_falcon_demos.py`
-- **run()** (7 connections) — `tools/run_falcon_demos.py`
-- **run_title()** (6 connections) — `tools/run_falcon_demos.py`
-- **falcon_nvram_hex()** (5 connections) — `tools/run_falcon_demos.py`
-- **frame_hash()** (5 connections) — `tools/run_falcon_demos.py`
-- **dominant_share()** (4 connections) — `tools/run_falcon_demos.py`
-- **fread_all_program()** (4 connections) — `tools/run_falcon_demos.py`
-- **main()** (4 connections) — `tools/run_falcon_demos.py`
-- **case_desk_mode()** (3 connections) — `tools/run_falcon_demos.py`
-- **case_user_inf()** (3 connections) — `tools/run_falcon_demos.py`
-- **launcher_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **mode_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **relative_open_program()** (3 connections) — `tools/run_falcon_demos.py`
-- **Path** (2 connections)
-- **one()** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : Fread avec une longueur de -1 lit jusqu'à la fin du fichier. [C] TOS…** (1 connections) — `tools/run_falcon_demos.py`
-- **TOS 4.0x : le bureau de --auto s'ouvre en ST basse, quel que soit le mode de…** (1 connections) — `tools/run_falcon_demos.py`
-- **Vsetmode(-1) relu par un programme lancé du bureau : mot en $600, « MODE » en…** (1 connections) — `tools/run_falcon_demos.py`
-- **Mode Vsetmode du bureau de --auto (RGB, NVRAM $00A2) ; None si le programme n'a…** (1 connections) — `tools/run_falcon_demos.py`
-- **Démos de la scène sur le STE, le Falcon030 et le TT030 : lancement par le…** (1 connections) — `tools/run_falcon_demos.py`
-- *... and 9 more nodes in this community*
+- **shutil** (102 connections)
+- **run_gstmcu_bench.py** (19 connections) — `tools/run_gstmcu_bench.py`
+- **P** (18 connections) — `tools/make_stcpu_rom.py`
+- **rank_unknowns.py** (17 connections) — `tools/rank_unknowns.py`
+- **audit_vbl_witness.py** (16 connections) — `tools/audit_vbl_witness.py`
+- **run_stblitter_bench.py** (16 connections) — `tools/run_stblitter_bench.py`
+- **sensitivity_unknown.py** (16 connections) — `tools/sensitivity_unknown.py`
+- **run_stcpu_raster.py** (15 connections) — `tools/run_stcpu_raster.py`
+- **run_stcpu_bench.py** (14 connections) — `tools/run_stcpu_bench.py`
+- **run_vbl_entry_probe.py** (14 connections) — `tools/run_vbl_entry_probe.py`
+- **make_stcpu_rom.py** (13 connections) — `tools/make_stcpu_rom.py`
+- **run_hatari_suite.py** (13 connections) — `tools/run_hatari_suite.py`
+- **main()** (11 connections) — `tools/audit_vbl_witness.py`
+- **main()** (11 connections) — `tools/drive_oracle.py`
+- **main()** (11 connections) — `tools/run_stblitter_bench.py`
+- **concurrent_futures** (11 connections)
+- **drive_oracle.py** (10 connections) — `tools/drive_oracle.py`
+- **make_stcpu_raster.py** (10 connections) — `tools/make_stcpu_raster.py`
+- **main()** (9 connections) — `tools/run_stcpu_bench.py`
+- **build_stcpu_bench.py** (9 connections) — `tools/build_stcpu_bench.py`
+- **DriverChecks** (8 connections) — `tools/test_stcpu_driver.py`
+- **run_auto()** (8 connections) — `tools/run_hatari_suite.py`
+- **movebi()** (8 connections) — `tools/make_stcpu_rom.py`
+- **run_wsdetect.py** (8 connections) — `tools/run_wsdetect.py`
+- **build()** (7 connections) — `tools/make_stcpu_raster.py`
+- *... and 94 more nodes in this community*
 
 ## Relationships
 
-- [Community 576](Community_576.md) (11 shared connections)
-- [Community 273](Community_273.md) (6 shared connections)
-- [Community 565](Community_565.md) (5 shared connections)
+- [Community 81](Community_81.md) (87 shared connections)
+- [Community 111](Community_111.md) (32 shared connections)
+- [Community 41](Community_41.md) (29 shared connections)
+- [Community 565](Community_565.md) (15 shared connections)
+- [Community 3](Community_3.md) (14 shared connections)
+- [Community 38](Community_38.md) (13 shared connections)
+- [Community 39](Community_39.md) (5 shared connections)
 - [Community 48](Community_48.md) (4 shared connections)
-- [Community 401](Community_401.md) (4 shared connections)
-- [Community 81](Community_81.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 213](Community_213.md) (2 shared connections)
-- [Community 646](Community_646.md) (1 shared connections)
+- [Community 230](Community_230.md) (4 shared connections)
+- [Community 576](Community_576.md) (4 shared connections)
+- [Community 24](Community_24.md) (3 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
 
 ## Source Files
 
-- `tools/run_falcon_demos.py`
+- `tools/audit_vbl_witness.py`
+- `tools/build_stcpu_bench.py`
+- `tools/drive_oracle.py`
+- `tools/make_rtl_screen.py`
+- `tools/make_stcpu_raster.py`
+- `tools/make_stcpu_rom.py`
+- `tools/make_stcpu_snd.py`
+- `tools/rank_unknowns.py`
+- `tools/run_gstmcu_bench.py`
+- `tools/run_hatari_suite.py`
+- `tools/run_stblitter_bench.py`
+- `tools/run_stcpu_bench.py`
+- `tools/run_stcpu_raster.py`
+- `tools/run_vbl_entry_probe.py`
+- `tools/run_wsdetect.py`
+- `tools/sensitivity_unknown.py`
+- `tools/test_stcpu_driver.py`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 450 (99%)
+- INFERRED: 5 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

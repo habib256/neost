@@ -1,37 +1,59 @@
 # Community 625
 
-> 9 nodes
+> 124 nodes
 
 ## Key Concepts
 
-- **stkeyboard_layout_logic.cpp** (7 connections) — `tests/stkeyboard_layout_logic.cpp`
-- **StKeyboardLayout.hpp** (6 connections) — `src/gui/StKeyboardLayout.hpp`
-- **testStKeyboardLayout()** (3 connections) — `tests/stkeyboard_layout_logic.cpp`
-- **StKeyboardLayout.cpp** (3 connections) — `src/gui/StKeyboardLayout.cpp`
-- **keyCount()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **keys()** (2 connections) — `src/gui/StKeyboardLayout.cpp`
-- **check()** (2 connections) — `tests/stkeyboard_layout_logic.cpp`
-- **size_t** (1 connections)
-- **Key** (1 connections)
+- **HeatMapView.hpp** (50 connections) — `src/core/HeatMapView.hpp`
+- **HeatMapView.hpp** (46 connections) — `src/core/HeatMapView.hpp`
+- **Options** (19 connections) — `src/core/HeatMapView.hpp`
+- **ScreenGeometry** (12 connections) — `src/core/HeatMapView.hpp`
+- **RegionSpan** (11 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (11 connections) — `src/core/HeatMapView.hpp`
+- **NamedRange** (11 connections) — `src/core/HeatMapView.hpp`
+- **ScreenSpot** (10 connections) — `src/core/HeatMapView.hpp`
+- **Column** (10 connections) — `src/core/HeatMapView.hpp`
+- **Axis** (9 connections) — `src/core/HeatMapView.hpp`
+- **AxisLabel** (9 connections) — `src/core/HeatMapView.hpp`
+- **ComposeStats** (9 connections) — `src/core/HeatMapView.hpp`
+- **SystemVariable** (8 connections) — `src/core/HeatMapView.hpp`
+- **RangeSummary** (8 connections) — `src/core/HeatMapView.hpp`
+- **MapKey** (8 connections) — `src/core/HeatMapView.hpp`
+- **PageSpan** (7 connections) — `src/core/HeatMapView.hpp`
+- **ExportType** (7 connections) — `src/core/HeatMapView.hpp`
+- **CanvasPoint** (6 connections) — `src/core/HeatMapView.hpp`
+- **ComposeTap** (5 connections) — `src/core/HeatMapView.hpp`
+- **Rgb** (5 connections) — `src/core/HeatMapView.hpp`
+- **CellSpan** (5 connections) — `src/core/HeatMapView.hpp`
+- **WatchSpan** (5 connections) — `src/core/HeatMapView.hpp`
+- **screenCells()** (5 connections) — `src/core/HeatMapView.cpp`
+- **registerRegion()** (3 connections) — `src/core/HeatMapView.hpp`
+- **spotCell()** (3 connections) — `src/core/HeatMapView.cpp`
+- *... and 99 more nodes in this community*
 
 ## Relationships
 
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
-- [Community 374](Community_374.md) (1 shared connections)
+- [Community 82](Community_82.md) (22 shared connections)
+- [Community 141](Community_141.md) (16 shared connections)
+- [Community 206](Community_206.md) (15 shared connections)
+- [Community 86](Community_86.md) (10 shared connections)
+- [Community 643](Community_643.md) (8 shared connections)
+- [Community 573](Community_573.md) (4 shared connections)
+- [Community 233](Community_233.md) (4 shared connections)
+- [Community 146](Community_146.md) (3 shared connections)
+- [Community 221](Community_221.md) (3 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 475](Community_475.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/StKeyboardLayout.cpp`
-- `src/gui/StKeyboardLayout.hpp`
-- `tests/stkeyboard_layout_logic.cpp`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (94%)
-- INFERRED: 1 (6%)
+- EXTRACTED: 233 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # Community 128
 
-> 41 nodes
+> 44 nodes
 
 ## Key Concepts
 
@@ -26,29 +26,30 @@
 - **movepReg()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testRates()** (8 connections) — `tests/crossbar_logic.cpp`
 - **testSerialize()** (7 connections) — `tests/crossbar_logic.cpp`
+- **Démos Falcon et TT (2026-12-04)** (6 connections) — `docs/CASE_STUDIES.md`
 - **8. Sonolumineszenz dans le GUI d'un MacBook Air (2026-12-10)** (6 connections) — `docs/PERFORMANCE.md`
 - **jclrPp()** (5 connections) — `tests/crossbar_logic.cpp`
-- **Rattrapage du DSP : ce qui coûtait, ce qui a été allégé (2026-12-10)** (5 connections) — `docs/PERFORMANCE.md`
-- *... and 16 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
 - [Community 163](Community_163.md) (34 shared connections)
+- [Community 133](Community_133.md) (9 shared connections)
 - [Community 179](Community_179.md) (7 shared connections)
-- [Community 133](Community_133.md) (7 shared connections)
-- [Community 10](Community_10.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
+- [Community 215](Community_215.md) (4 shared connections)
 - [Community 475](Community_475.md) (4 shared connections)
 - [Community 621](Community_621.md) (3 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
+- [Community 10](Community_10.md) (3 shared connections)
+- [Community 65](Community_65.md) (3 shared connections)
 - [Community 77](Community_77.md) (2 shared connections)
-- [Community 51](Community_51.md) (2 shared connections)
-- [Community 62](Community_62.md) (2 shared connections)
-- [Community 18](Community_18.md) (2 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
+- `docs/CASE_STUDIES.md`
 - `docs/FALCON_BRINGUP.md`
 - `docs/PERFORMANCE.md`
 - `src/io/Dsp56001.hpp`
@@ -57,8 +58,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 130 (58%)
-- INFERRED: 96 (42%)
+- EXTRACTED: 134 (58%)
+- INFERRED: 97 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---

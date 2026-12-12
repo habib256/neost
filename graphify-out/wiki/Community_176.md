@@ -1,55 +1,60 @@
 # Community 176
 
-> 25 nodes
+> 50 nodes
 
 ## Key Concepts
 
-- **DriveSound** (23 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound.cpp** (11 connections) — `src/audio/DriveSound.cpp`
-- **.init()** (5 connections) — `src/audio/DriveSound.hpp`
-- **.onEvent()** (5 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound.hpp** (5 connections) — `src/audio/DriveSound.hpp`
-- **.mix()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.motorStop()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.shutdown()** (3 connections) — `src/audio/DriveSound.hpp`
-- **.~DriveSound()** (3 connections) — `src/audio/DriveSound.hpp`
-- **DriveSound::motorStop()** (2 connections) — `src/audio/DriveSound.cpp`
-- **DriveSound::shutdown()** (2 connections) — `src/audio/DriveSound.cpp`
-- **miniaudio** (2 connections)
-- **.motorStop()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.enabled()** (1 connections) — `src/audio/DriveSound.hpp`
-- **.ok()** (1 connections) — `src/audio/DriveSound.hpp`
-- **string** (1 connections)
-- **string** (1 connections)
-- **clickPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **engine_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motor_** (1 connections) — `src/audio/DriveSound.hpp`
-- **motorPlaying_** (1 connections) — `src/audio/DriveSound.hpp`
-- **seekPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **startupPath_** (1 connections) — `src/audio/DriveSound.hpp`
-- **tick_** (1 connections) — `src/audio/DriveSound.hpp`
+- **write_floppy()** (41 connections) — `tools/run_libretro.py`
+- **case_drive_overlay()** (11 connections) — `tools/run_libretro.py`
+- **fat12_volume()** (10 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_a_disconnect()** (8 connections) — `tools/run_libretro.py`
+- **_floppy_io_prg()** (8 connections) — `tools/run_libretro.py`
+- **case_floppy_drive_heads()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_selective_protection()** (7 connections) — `tools/run_libretro.py`
+- **case_floppy_write_options()** (7 connections) — `tools/run_libretro.py`
+- **case_autorun_other_disk()** (6 connections) — `tools/run_libretro.py`
+- **case_autorun()** (5 connections) — `tools/run_libretro.py`
+- **case_autorun_runahead()** (5 connections) — `tools/run_libretro.py`
+- **case_media_namesakes()** (5 connections) — `tools/run_libretro.py`
+- **case_personal_save_floppy()** (5 connections) — `tools/run_libretro.py`
+- **case_playlist_hatarib()** (5 connections) — `tools/run_libretro.py`
+- **case_tos_fallback()** (5 connections) — `tools/run_libretro.py`
+- **_floppy_probe_result()** (5 connections) — `tools/run_libretro.py`
+- **case_archive_as_disk()** (4 connections) — `tools/run_libretro.py`
+- **setup()** (4 connections) — `tools/run_libretro.py`
+- **case_netplay_join_after_restart()** (4 connections) — `tools/run_libretro.py`
+- **_env()** (4 connections) — `tools/run_libretro.py`
+- **2026-11-25 — Libretro : disques durs, toucher, un invité rejoint l'hôte** (4 connections) — `CHANGELOG.md`
+- **case_fast_floppy()** (3 connections) — `tools/run_libretro.py`
+- **frames_to_title()** (3 connections) — `tools/run_libretro.py`
+- **floppy()** (3 connections) — `tools/run_libretro.py`
+- **badge()** (2 connections) — `tools/run_libretro.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 38](Community_38.md) (5 shared connections)
-- [Community 32](Community_32.md) (4 shared connections)
-- [Community 475](Community_475.md) (2 shared connections)
-- [Community 94](Community_94.md) (1 shared connections)
-- [Community 281](Community_281.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
+- [Community 646](Community_646.md) (35 shared connections)
+- [Community 123](Community_123.md) (15 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
+- [Community 186](Community_186.md) (3 shared connections)
+- [Community 213](Community_213.md) (2 shared connections)
+- [Community 142](Community_142.md) (2 shared connections)
+- [Community 39](Community_39.md) (2 shared connections)
+- [Community 565](Community_565.md) (2 shared connections)
+- [Community 204](Community_204.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 418](Community_418.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 
 ## Source Files
 
-- `src/audio/DriveSound.cpp`
-- `src/audio/DriveSound.hpp`
+- `CHANGELOG.md`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (86%)
-- INFERRED: 7 (14%)
+- EXTRACTED: 138 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

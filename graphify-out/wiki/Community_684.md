@@ -4,24 +4,22 @@
 
 ## Key Concepts
 
-- **PageSpan** (7 connections) — `src/core/HeatMapView.hpp`
-- **end** (1 connections) — `src/core/HeatMapView.hpp`
-- **first** (1 connections) — `src/core/HeatMapView.hpp`
-- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **Checks** (4 connections) — `tests/fdc_register_logic.cpp`
+- **.equal()** (1 connections) — `tests/fdc_register_logic.cpp`
+- **count** (1 connections) — `tests/fdc_register_logic.cpp`
+- **failures** (1 connections) — `tests/fdc_register_logic.cpp`
 
 ## Relationships
 
-- [Community 557](Community_557.md) (2 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `tests/fdc_register_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

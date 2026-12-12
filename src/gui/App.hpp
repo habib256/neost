@@ -402,11 +402,8 @@ struct App {
     neost::appconfig::Config cfg;          // la config de TRAVAIL (cf. cfgPristine)
     // ⚠ L'ORDRE de ces membres est un CONTRAT, pas une présentation : c'est l'ordre
     // de construction de l'ancien main(), et la destruction le déroule À L'ENVERS.
-    // `audio` doit mourir AVANT `drive`, `mt32` et `machine` — son thread mixe
-    // DriveSound et le MT-32 par pointeur brut et lit machine.psg/dmasnd ; détruit
-    // en dernier, il jouerait une trame sur des objets déjà morts (bug attrapé par
-    // le bug hunt du 2026-08-30 : la première version de cette structure avait mis
-    // `audio` en deuxième). `hayesModem` référence machine.mfp : avant `machine`.
+    // `audio` doit être détruit avant les synthés MIDI et `machine`, qu'il
+    // référence. `hayesModem` référence machine.mfp : avant `machine`.
     std::unique_ptr<Machine>        machine;
     std::unique_ptr<HayesModem>     hayesModem;   // nul tant que le modem est OFF
     std::string modemPortBuilt, modemListenBuilt; // port effectif et écoute du modem branché
@@ -428,7 +425,7 @@ struct App {
     std::unique_ptr<HeatWindow, HeatWindowDeleter> heatWin;
     // Fréquence de sortie RÉELLE (le périphérique en négocie une — cf. Audio::rate()).
     uint32_t audioRate = 48000;
-    bool driveSoundAvail = false;          // échantillons roms/drivesound/ chargés
+    bool driveSoundAvail = false;          // échantillons chargés et sortie hôte ouverte
     bool driveSoundOn    = false;          // …et le réglage drivesound= les demande
     // Cadence : échéance réelle de la PROCHAINE trame émulée (cf. la boucle).
     std::chrono::steady_clock::time_point emuNext{};

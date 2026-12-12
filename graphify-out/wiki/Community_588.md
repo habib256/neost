@@ -1,22 +1,21 @@
 # Community 588
 
-> 5 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ShadowMask** (5 connections) — `src/gui/CrtParams.h`
-- **Aperture** (1 connections) — `src/gui/CrtParams.h`
-- **Dot** (1 connections) — `src/gui/CrtParams.h`
-- **Off** (1 connections) — `src/gui/CrtParams.h`
-- **Triad** (1 connections) — `src/gui/CrtParams.h`
+- **Entry** (5 connections) — `src/io/PortDevices.cpp`
+- **id** (1 connections) — `src/io/PortDevices.cpp`
+- **label** (1 connections) — `src/io/PortDevices.cpp`
+- **port** (1 connections) — `src/io/PortDevices.cpp`
 
 ## Relationships
 
-- [Community 161](Community_161.md) (1 shared connections)
+- [Community 196](Community_196.md) (2 shared connections)
 
 ## Source Files
 
-- `src/gui/CrtParams.h`
+- `src/io/PortDevices.cpp`
 
 ## Audit Trail
 

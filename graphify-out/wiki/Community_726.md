@@ -4,18 +4,18 @@
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/ikbd_response_logic.cpp`
-- **.equal()** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **count** (1 connections) — `tests/ikbd_response_logic.cpp`
-- **failures** (1 connections) — `tests/ikbd_response_logic.cpp`
+- **retro_device_power** (4 connections) — `src/libretro/libretro.h`
+- **percent** (1 connections) — `src/libretro/libretro.h`
+- **seconds** (1 connections) — `src/libretro/libretro.h`
+- **state** (1 connections) — `src/libretro/libretro.h`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 83](Community_83.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/ikbd_response_logic.cpp`
+- `src/libretro/libretro.h`
 
 ## Audit Trail
 

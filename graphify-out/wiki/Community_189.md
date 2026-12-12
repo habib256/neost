@@ -1,71 +1,56 @@
 # Community 189
 
-> 54 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **retro_run()** (34 connections) — `src/libretro/neost_libretro.cpp`
-- **Machine** (25 connections)
-- **Où en est le cœur** (16 connections) — `docs/LIBRETRO.md`
-- **Face à hatariB (2026-12-03)** (10 connections) — `docs/LIBRETRO.md`
-- **.setWriteOverlay()** (9 connections) — `src/io/Acsi.hpp`
-- **areSiblingImages()** (9 connections) — `src/io/MediaScan.cpp`
-- **retro_serialize_size()** (9 connections) — `src/libretro/neost_libretro.cpp`
-- **.setOverlayOrigin()** (8 connections) — `src/io/Acsi.hpp`
-- **scanDiskImages()** (8 connections) — `src/io/MediaScan.cpp`
-- **applyPointer()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **presentAudio()** (8 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramFromMachine()** (7 connections) — `src/libretro/neost_libretro.cpp`
-- **.desktopMousePosition()** (6 connections) — `src/core/Machine.hpp`
-- **.setMediaPathResolver()** (6 connections) — `src/io/Fdc.hpp`
-- **.falconAudio()** (6 connections) — `src/core/Machine.hpp`
-- **2026-11-27 — Trois passes adversariales de chasse aux défauts : cinq corrigés** (6 connections) — `CHANGELOG.md`
-- **.motorOn()** (5 connections) — `src/io/Fdc.hpp`
-- **.setForceWriteProtect()** (5 connections) — `src/io/Fdc.hpp`
-- **commonPrefixLenCI()** (5 connections) — `src/io/MediaScan.cpp`
-- **bootPhase()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **drainAudio()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **hasBatteryNvram()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **ttNvramToMachine()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **updateDriveLeds()** (5 connections) — `src/libretro/neost_libretro.cpp`
-- **Synchronisation CPU dans Vector Rally et Obsession** (5 connections) — `docs/LIBRETRO.md`
-- *... and 29 more nodes in this community*
+- **AndroidRoms.hpp** (24 connections) — `src/android/AndroidRoms.hpp`
+- **AndroidHw** (19 connections) — `src/android/AndroidRoms.hpp`
+- **string** (10 connections)
+- **parseAndroidHw()** (7 connections) — `src/android/AndroidRoms.hpp`
+- **parseAndroidRomChoice()** (7 connections) — `src/android/AndroidRoms.hpp`
+- **AndroidRom** (5 connections) — `src/android/AndroidRoms.hpp`
+- **AndroidMenu::refreshDrives()** (5 connections) — `src/android/AndroidMenu.cpp`
+- **androidRamBytes()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **androidTrim()** (5 connections) — `src/android/AndroidRoms.hpp`
+- **lowerOf()** (4 connections) — `src/android/AndroidMenu.cpp`
+- **androidCdExt()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidColorMonitor()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidHardDiskExt()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidRomIndex()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidTtRamBytes()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **formatAndroidHw()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **formatAndroidRomChoice()** (4 connections) — `src/android/AndroidRoms.hpp`
+- **androidBlank()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **androidIdIndex()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **androidRomFirstOfFile()** (3 connections) — `src/android/AndroidRoms.hpp`
+- **size_t** (2 connections)
+- **.operator==()** (1 connections) — `src/android/AndroidRoms.hpp`
+- **string** (1 connections)
+- **cd** (1 connections) — `src/android/AndroidRoms.hpp`
+- **falconHd** (1 connections) — `src/android/AndroidRoms.hpp`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 158](Community_158.md) (25 shared connections)
-- [Community 47](Community_47.md) (20 shared connections)
-- [Community 12](Community_12.md) (7 shared connections)
-- [Community 10](Community_10.md) (7 shared connections)
-- [Community 583](Community_583.md) (7 shared connections)
-- [Community 103](Community_103.md) (6 shared connections)
-- [Community 130](Community_130.md) (6 shared connections)
-- [Community 102](Community_102.md) (5 shared connections)
-- [Community 32](Community_32.md) (5 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
-- [Community 62](Community_62.md) (4 shared connections)
-- [Community 38](Community_38.md) (4 shared connections)
+- [Community 46](Community_46.md) (11 shared connections)
+- [Community 86](Community_86.md) (6 shared connections)
+- [Community 92](Community_92.md) (3 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
+- [Community 558](Community_558.md) (3 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 62](Community_62.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `TODO.md`
-- `docs/LIBRETRO.md`
 - `src/android/AndroidMenu.cpp`
-- `src/core/Blitter.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/io/Acsi.hpp`
-- `src/io/FalconIde.hpp`
-- `src/io/Fdc.hpp`
-- `src/io/MediaScan.cpp`
-- `src/io/Ncr5380.hpp`
-- `src/libretro/neost_libretro.cpp`
+- `src/android/AndroidRoms.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 124 (54%)
-- INFERRED: 107 (46%)
+- EXTRACTED: 72 (83%)
+- INFERRED: 15 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

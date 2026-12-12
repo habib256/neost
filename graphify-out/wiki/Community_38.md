@@ -1,78 +1,65 @@
 # Community 38
 
-> 111 nodes
+> 73 nodes
 
 ## Key Concepts
 
-- **appInit()** (84 connections) — `src/gui/AppInit.cpp`
-- **App.cpp** (71 connections) — `src/gui/App.cpp`
-- **consumeMediaRequests()** (53 connections) — `src/gui/AppLoop.cpp`
-- **saveConfig()** (40 connections) — `src/gui/App.cpp`
-- **consumeProfileRequests()** (29 connections) — `src/gui/AppLoop.cpp`
-- **App::midiOutApply()** (21 connections) — `src/gui/App.cpp`
-- **syncConfigUi()** (19 connections) — `src/gui/AppLoop.cpp`
-- **string** (18 connections)
-- **appShutdown()** (17 connections) — `src/gui/AppLoop.cpp`
-- **resolveData()** (16 connections) — `src/gui/App.cpp`
-- **string** (14 connections)
-- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
-- **App::modemApply()** (13 connections) — `src/gui/App.cpp`
-- **consumeConfigRequests()** (13 connections) — `src/gui/AppLoop.cpp`
-- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
-- **consumeStorageRequests()** (12 connections) — `src/gui/AppLoop.cpp`
-- **consumeDongleRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **consumeMixMidiRequests()** (11 connections) — `src/gui/AppLoop.cpp`
-- **usatanSelfTest()** (11 connections) — `src/headless/main_headless.cpp`
-- **.mountedPath()** (10 connections) — `src/io/Acsi.hpp`
-- **cfgPath()** (10 connections) — `src/gui/AppConfig.cpp`
-- **consumeMachineRequests()** (10 connections) — `src/gui/AppLoop.cpp`
-- **drawPrinterWindow()** (10 connections) — `src/gui/PrinterWindow.cpp`
-- **.unmount()** (9 connections) — `src/io/FalconIde.hpp`
-- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
-- *... and 86 more nodes in this community*
+- **os** (97 connections)
+- **make_hd_image.py** (26 connections) — `tools/make_hd_image.py`
+- **run_falcon_state.py** (24 connections) — `tools/run_falcon_state.py`
+- **run_falcon_ide.py** (23 connections) — `tools/run_falcon_ide.py`
+- **run_falcon_scsi.py** (22 connections) — `tools/run_falcon_scsi.py`
+- **run_tt_scsi.py** (15 connections) — `tools/run_tt_scsi.py`
+- **root_sector()** (12 connections) — `tools/make_hd_image.py`
+- **main()** (10 connections) — `tools/run_falcon_ide.py`
+- **scenarios()** (10 connections) — `tools/run_falcon_state.py`
+- **generate()** (9 connections) — `tools/make_hd_image.py`
+- **fat16_volume()** (9 connections) — `tools/run_falcon_ide.py`
+- **main()** (9 connections) — `tools/run_falcon_scsi.py`
+- **random** (9 connections)
+- **Server** (8 connections) — `tools/drive_explore.py`
+- **main()** (8 connections) — `tools/drive_explore.py`
+- **part_type()** (8 connections) — `tools/make_hd_image.py`
+- **write_image()** (8 connections) — `tools/make_hd_image.py`
+- **ide_disk()** (8 connections) — `tools/run_falcon_ide.py`
+- **run()** (7 connections) — `tools/make_hd_image.py`
+- **scsi_disk()** (7 connections) — `tools/run_falcon_scsi.py`
+- **drive_explore.py** (7 connections) — `tools/drive_explore.py`
+- **find_donor()** (6 connections) — `tools/make_hd_image.py`
+- **probe_donor()** (6 connections) — `tools/make_hd_image.py`
+- **run_batched()** (6 connections) — `tools/make_hd_image.py`
+- **main()** (6 connections) — `tools/run_tt_scsi.py`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [Community 136](Community_136.md) (83 shared connections)
-- [Community 19](Community_19.md) (52 shared connections)
-- [Community 32](Community_32.md) (43 shared connections)
-- [Community 10](Community_10.md) (29 shared connections)
-- [Community 49](Community_49.md) (26 shared connections)
-- [Community 1](Community_1.md) (18 shared connections)
-- [Community 94](Community_94.md) (18 shared connections)
-- [Community 62](Community_62.md) (16 shared connections)
-- [Community 64](Community_64.md) (12 shared connections)
-- [Community 103](Community_103.md) (11 shared connections)
-- [Community 85](Community_85.md) (11 shared connections)
-- [Community 118](Community_118.md) (11 shared connections)
+- [Community 81](Community_81.md) (54 shared connections)
+- [Community 3](Community_3.md) (19 shared connections)
+- [Community 41](Community_41.md) (17 shared connections)
+- [Community 204](Community_204.md) (14 shared connections)
+- [Community 131](Community_131.md) (13 shared connections)
+- [Community 576](Community_576.md) (7 shared connections)
+- [Community 61](Community_61.md) (7 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
+- [Community 123](Community_123.md) (6 shared connections)
+- [Community 111](Community_111.md) (5 shared connections)
+- [Community 646](Community_646.md) (4 shared connections)
+- [Community 73](Community_73.md) (3 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `DEV.md`
-- `src/audio/Audio.hpp`
-- `src/audio/DriveSound.hpp`
-- `src/audio/GmSynth.hpp`
-- `src/audio/MidiOutHost.hpp`
-- `src/audio/Mt32Synth.hpp`
-- `src/core/Bus.hpp`
-- `src/core/Machine.hpp`
-- `src/core/Rewind.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/App.cpp`
-- `src/gui/App.hpp`
-- `src/gui/AppConfig.cpp`
-- `src/gui/AppConfig.hpp`
-- `src/gui/AppInit.cpp`
-- `src/gui/AppLoop.cpp`
-- `src/gui/HeatMapHarness.cpp`
-- `src/gui/PrinterWindow.cpp`
-- `src/headless/main_headless.cpp`
+- `tools/drive_explore.py`
+- `tools/make_blitter_programs.py`
+- `tools/make_hd_image.py`
+- `tools/run_falcon_ide.py`
+- `tools/run_falcon_scsi.py`
+- `tools/run_falcon_state.py`
+- `tools/run_tt_scsi.py`
 
 ## Audit Trail
 
-- EXTRACTED: 322 (45%)
-- INFERRED: 401 (55%)
+- EXTRACTED: 332 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

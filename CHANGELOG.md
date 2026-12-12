@@ -73,6 +73,32 @@ Le format d'état passe à **v84** : un état de la 0.7.0 se reprend avec le bin
 créé. [Détail par puce](docs/IMPLEMENTED.md) ·
 [Notes de version en anglais](docs/release-notes/0.7.1.md)
 
+## 2026-12-12 — Son de bureau et transferts graphiques de Lockup
+
+- La capture de Lockup sur Falcon030 de série contient des craquements à
+  l'entrée de la musique. NeoST restitue le signal de la démo, y compris
+  ces transitoires. Les fondus du lecteur audio concernent les coupures
+  du périphérique ou de la file du navigateur.
+- Le Falcon produit ses échantillons au débit nominal du temps émulé. La sortie
+  miniaudio absorbe les écarts de cadence de l’hôte en lisant le flux stéréo avec
+  un curseur fractionnaire continu et une correction de vitesse limitée à 1 %.
+- Le coussin audio par défaut du Falcon passe à 240 ms. Si le tampon se vide,
+  la sortie rejoint zéro par un fondu et reprend après remplissage du coussin.
+- La boucle du bureau garde le retard rattrapable du Falcon entre deux tours
+  d’affichage, de sorte que plusieurs à-coups brefs ne vident pas la réserve.
+- Les bruits mécaniques de disquette ont une sortie hôte indépendante de
+  l’audio Atari. Sur le bureau, seuls les accès à un lecteur sélectionné avec
+  un média déclenchent un bruit. Les enregistrements ont des fondus aux bords
+  et au raccord de la boucle, et les effets simultanés sont limités sans écrêtage franc.
+- Le DSP passe au vecteur d’interruption quand le premier saut sur bit
+  périphérique a occupé les deux prélectures normales. Le vecteur HTDE de
+  Lockup peut ainsi alimenter le port hôte avant la lecture du 68030.
+
+En RGB sous EmuTOS, les cinq premières secondes de **démarrage de la
+machine**, avant l'entrée de la musique de Lockup, sont silencieuses.
+Sur 12 000 trames, aucun épuisement du tampon ni échantillon jeté malgré
+onze pauses injectées de 170 ms. [Mesures et capture du Falcon de série](docs/CASE_STUDIES.md#lockup--traits-au-transfert-dsp--68030-2026-12-12).
+
 ## 2026-12-11 — Moira amont `990e3d57`
 
 Les cinq correctifs 68030 portés par NeoST sont intégrés dans Moira : comparaisons

@@ -181,16 +181,19 @@ public:
     // DÉRIVE lente, il ne doit pas réagir au bruit de mesure de la file.
     static constexpr int kServoDivisor = 256;
 
-    // `cushionFrames` = remplissage VISÉ de la file de sortie, `queuedFrames` =
-    // remplissage observé — les deux en TRAMES audio (pas en floats : l'anneau du
-    // GUI compte des floats entrelacés, d'où le ÷2 chez l'appelant ; s'être trompé
-    // là aurait doublé le gain du servo).
-    int samplesForFrame(int64_t frameCycles, uint32_t rate,
-                        int cushionFrames, int queuedFrames) {
+    // Rendu à l'horloge de la machine, avec report fractionnaire entre trames.
+    int nominalSamplesForFrame(int64_t frameCycles, uint32_t rate) {
         carry_ += double(frameCycles) * double(rate) / cpuHz();
         int n = int(carry_);
-        carry_ -= n;                     // report FRACTIONNAIRE : le débit moyen
-                                         // colle exactement au temps émulé
+        carry_ -= n;
+        return n;
+    }
+
+    // `cushionFrames` et `queuedFrames` sont mesurés en trames audio. L'anneau
+    // du GUI compte les floats entrelacés, d'où le ÷2 chez l'appelant.
+    int samplesForFrame(int64_t frameCycles, uint32_t rate,
+                        int cushionFrames, int queuedFrames) {
+        const int n = nominalSamplesForFrame(frameCycles, rate);
         int adj = (cushionFrames - queuedFrames) / kServoDivisor;
         adj = std::max(-kMaxAdjust, std::min(kMaxAdjust, adj));
         return n + adj;

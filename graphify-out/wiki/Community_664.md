@@ -1,23 +1,29 @@
 # Community 664
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **EM_JS()** (2 connections) — `src/web/main_web.cpp`
-- **neost_jspi_start_loop** (1 connections)
+- **FrameGeometry** (10 connections) — `src/core/Shifter.hpp`
+- **ah** (1 connections) — `src/core/Shifter.hpp`
+- **h** (1 connections) — `src/core/Shifter.hpp`
+- **w** (1 connections) — `src/core/Shifter.hpp`
+- **x** (1 connections) — `src/core/Shifter.hpp`
+- **y** (1 connections) — `src/core/Shifter.hpp`
 
 ## Relationships
 
-- [Community 68](Community_68.md) (1 shared connections)
+- [Community 370](Community_370.md) (1 shared connections)
+- [Community 466](Community_466.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
 
 ## Source Files
 
-- `src/web/main_web.cpp`
+- `src/core/Shifter.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

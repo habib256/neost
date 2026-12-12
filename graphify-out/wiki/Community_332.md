@@ -1,58 +1,43 @@
 # Community 332
 
-> 68 nodes
+> 15 nodes
 
 ## Key Concepts
 
 - **GemdosContent** (26 connections) — `src/io/GemdosContent.hpp`
-- **GemdosContent.cpp** (21 connections) — `src/io/GemdosContent.cpp`
-- **File** (20 connections) — `src/io/GemdosContent.hpp`
-- **.hash()** (12 connections) — `src/io/GemdosContent.hpp`
-- **Meta** (10 connections) — `src/io/GemdosContent.hpp`
-- **tracking()** (10 connections) — `tests/gemdos_content_logic.cpp`
-- **string** (10 connections)
-- **Reader** (9 connections) — `src/io/GemdosContent.cpp`
-- **.readAll()** (9 connections) — `src/io/GemdosContent.hpp`
-- **.metaOf()** (7 connections) — `src/io/GemdosContent.hpp`
 - **GuestEdit** (5 connections) — `src/io/GemdosContent.hpp`
-- **.saw()** (5 connections) — `src/io/GemdosContent.hpp`
-- **.wrote()** (5 connections) — `src/io/GemdosContent.hpp`
-- **blockHash()** (5 connections) — `src/io/GemdosContent.cpp`
-- **.firstNotice()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.seen()** (4 connections) — `src/io/GemdosContent.hpp`
-- **.at()** (4 connections) — `src/io/GemdosContent.cpp`
-- **GemdosContent::GuestEdit::GuestEdit()** (4 connections) — `src/io/GemdosContent.cpp`
-- **FILE** (4 connections)
-- **file** (4 connections) — `src/io/CdImage.hpp`
-- **.replaced()** (3 connections) — `src/io/GemdosContent.hpp`
-- **.Reader()** (3 connections) — `src/io/GemdosContent.cpp`
-- **.ok()** (3 connections) — `src/io/GemdosContent.cpp`
 - **.tracked()** (3 connections) — `src/io/GemdosContent.hpp`
-- **blocksFor()** (3 connections) — `src/io/GemdosContent.cpp`
-- *... and 43 more nodes in this community*
+- **string** (3 connections)
+- **.bytesRead()** (2 connections) — `src/io/GemdosContent.hpp`
+- **.replacedAll()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.GuestEdit()** (1 connections) — `src/io/GemdosContent.hpp`
+- **.operator=()** (1 connections) — `src/io/GemdosContent.hpp`
+- **map** (1 connections)
+- **size_t** (1 connections)
+- **clock_** (1 connections) — `src/io/GemdosContent.hpp`
+- **files_** (1 connections) — `src/io/GemdosContent.hpp`
+- **path_** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxContents** (1 connections) — `src/io/GemdosContent.hpp`
+- **kMaxFiles** (1 connections) — `src/io/GemdosContent.hpp`
 
 ## Relationships
 
-- [Community 32](Community_32.md) (6 shared connections)
-- [Community 430](Community_430.md) (4 shared connections)
+- [Community 333](Community_333.md) (10 shared connections)
+- [Community 306](Community_306.md) (2 shared connections)
 - [Community 17](Community_17.md) (1 shared connections)
+- [Community 564](Community_564.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 - [Community 229](Community_229.md) (1 shared connections)
-- [Community 723](Community_723.md) (1 shared connections)
-- [Community 565](Community_565.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
-- [Community 129](Community_129.md) (1 shared connections)
+- [Community 314](Community_314.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/CdImage.hpp`
-- `src/io/GemdosContent.cpp`
 - `src/io/GemdosContent.hpp`
-- `tests/gemdos_content_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 117 (90%)
-- INFERRED: 13 (10%)
+- EXTRACTED: 31 (94%)
+- INFERRED: 2 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

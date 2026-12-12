@@ -1,6 +1,6 @@
 # Community 64
 
-> 105 nodes
+> 108 nodes
 
 ## Key Concepts
 
@@ -8,10 +8,12 @@
 - **FalconIde.cpp** (60 connections) — `src/io/FalconIde.cpp`
 - **FalconIde::onEvent()** (18 connections) — `src/io/FalconIde.cpp`
 - **.mount()** (14 connections) — `src/io/FalconIde.hpp`
+- **.changeCdRom()** (13 connections) — `src/io/FalconIde.hpp`
 - **.updateIntrq()** (12 connections) — `src/io/FalconIde.hpp`
 - **cycles()** (11 connections) — `src/io/FalconIde.cpp`
 - **.loadBlock()** (10 connections) — `src/io/FalconIde.hpp`
 - **.powerOnUnit()** (10 connections) — `src/io/FalconIde.hpp`
+- **.dataLength()** (10 connections) — `src/io/CdRom.hpp`
 - **.mountCdRom()** (9 connections) — `src/io/FalconIde.hpp`
 - **.writeCycle()** (9 connections) — `src/io/FalconIde.hpp`
 - **.present()** (9 connections) — `src/io/FalconIde.hpp`
@@ -27,24 +29,22 @@
 - **.readCycle()** (7 connections) — `src/io/FalconIde.hpp`
 - **.reschedule()** (7 connections) — `src/io/FalconIde.hpp`
 - **.selectedIndex()** (7 connections) — `src/io/FalconIde.hpp`
-- **ByteOrder** (6 connections) — `src/io/FalconIde.hpp`
-- **.complete()** (6 connections) — `src/io/FalconIde.hpp`
-- *... and 80 more nodes in this community*
+- *... and 83 more nodes in this community*
 
 ## Relationships
 
-- [Community 548](Community_548.md) (13 shared connections)
-- [Community 38](Community_38.md) (12 shared connections)
-- [Community 103](Community_103.md) (11 shared connections)
+- [Community 182](Community_182.md) (17 shared connections)
+- [Community 53](Community_53.md) (13 shared connections)
+- [Community 103](Community_103.md) (10 shared connections)
 - [Community 147](Community_147.md) (9 shared connections)
-- [Community 53](Community_53.md) (7 shared connections)
-- [Community 292](Community_292.md) (7 shared connections)
-- [Community 557](Community_557.md) (5 shared connections)
-- [Community 25](Community_25.md) (5 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
+- [Community 292](Community_292.md) (8 shared connections)
+- [Community 197](Community_197.md) (7 shared connections)
+- [Community 573](Community_573.md) (5 shared connections)
 - [Community 42](Community_42.md) (4 shared connections)
-- [Community 467](Community_467.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 475](Community_475.md) (4 shared connections)
+- [Community 558](Community_558.md) (3 shared connections)
+- [Community 79](Community_79.md) (3 shared connections)
 
 ## Source Files
 
@@ -53,11 +53,12 @@
 - `src/io/CdRom.hpp`
 - `src/io/FalconIde.cpp`
 - `src/io/FalconIde.hpp`
+- `src/io/Mfp.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 236 (68%)
-- INFERRED: 113 (32%)
+- EXTRACTED: 238 (65%)
+- INFERRED: 129 (35%)
 - AMBIGUOUS: 0 (0%)
 
 ---

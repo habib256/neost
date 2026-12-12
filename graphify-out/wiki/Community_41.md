@@ -1,76 +1,66 @@
 # Community 41
 
-> 134 nodes
+> 146 nodes
 
 ## Key Concepts
 
-- **Bus.cpp** (132 connections) — `src/core/Bus.cpp`
-- **.mmuTranslate()** (26 connections) — `src/core/Bus.hpp`
-- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
-- **.normalizeAddress()** (25 connections) — `src/core/Bus.hpp`
-- **.read8Slow()** (22 connections) — `src/core/Bus.hpp`
-- **.wide32()** (20 connections) — `src/core/Bus.hpp`
-- **.write8()** (19 connections) — `src/core/Shifter.hpp`
-- **.busFault()** (18 connections) — `src/core/Bus.hpp`
-- **.peek8()** (17 connections) — `src/core/Bus.hpp`
-- **.mmioWrite8()** (16 connections) — `src/core/Bus.hpp`
-- **Écarts voulus — ne pas réaligner** (16 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.dmaWrite8()** (15 connections) — `src/core/Bus.hpp`
-- **.dmaRead8()** (14 connections) — `src/core/Bus.hpp`
-- **.peekMapped8()** (14 connections) — `src/core/Bus.hpp`
-- **.write8Slow()** (14 connections) — `src/core/Bus.hpp`
-- **.mmioRead8()** (13 connections) — `src/core/Bus.hpp`
-- **.busFaultN()** (13 connections) — `src/core/Bus.hpp`
-- **.hostRamPtr()** (12 connections) — `src/core/Bus.hpp`
-- **.mmioTable()** (12 connections) — `src/core/Bus.hpp`
-- **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
-- **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
-- **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
-- **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
-- **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
-- **.wrPsg()** (10 connections) — `src/core/Bus.hpp`
-- *... and 109 more nodes in this community*
+- **argparse** (180 connections)
+- **MeasurementCases** (42 connections) — `tools/check_compare_titles.py`
+- **compare_titles.py** (35 connections) — `tools/compare_titles.py`
+- **check_compare_titles.py** (30 connections) — `tools/check_compare_titles.py`
+- **compare_sound.py** (27 connections) — `tools/compare_sound.py`
+- **title_cmd.py** (20 connections) — `tools/title_cmd.py`
+- **midi_simplify.py** (19 connections) — `tools/midi_simplify.py`
+- **midi_compare.py** (18 connections) — `tools/midi_compare.py`
+- **compare()** (13 connections) — `tools/compare_sound.py`
+- **main()** (12 connections) — `tools/check_compare_titles.py`
+- **trace_tos206_boot.py** (12 connections) — `tools/trace_tos206_boot.py`
+- **build_parser()** (11 connections) — `tools/title_cmd.py`
+- **one()** (11 connections) — `tools/compare_titles.py`
+- **hatari_shots()** (10 connections) — `tools/compare_titles.py`
+- **run_hatari_keys()** (10 connections) — `tools/compare_titles.py`
+- **read_smf()** (10 connections) — `tools/midi_compare.py`
+- **build_per_channel()** (10 connections) — `tools/midi_simplify.py`
+- **parse()** (10 connections) — `tools/midi_simplify.py`
+- **.smf()** (9 connections) — `tools/check_compare_titles.py`
+- **main()** (9 connections) — `tools/compare_titles.py`
+- **build()** (9 connections) — `tools/midi_simplify.py`
+- **detach_repeats()** (9 connections) — `tools/midi_simplify.py`
+- **finish_args()** (8 connections) — `tools/title_cmd.py`
+- **best_match()** (8 connections) — `tools/compare_titles.py`
+- **neost_frames()** (8 connections) — `tools/compare_titles.py`
+- *... and 121 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (96 shared connections)
-- [Community 19](Community_19.md) (25 shared connections)
-- [Community 51](Community_51.md) (25 shared connections)
-- [Community 27](Community_27.md) (25 shared connections)
-- [Community 557](Community_557.md) (19 shared connections)
-- [Community 230](Community_230.md) (12 shared connections)
-- [Community 187](Community_187.md) (10 shared connections)
-- [Community 13](Community_13.md) (10 shared connections)
-- [Community 5](Community_5.md) (8 shared connections)
-- [Community 130](Community_130.md) (8 shared connections)
-- [Community 6](Community_6.md) (7 shared connections)
-- [Community 141](Community_141.md) (7 shared connections)
+- [Community 81](Community_81.md) (69 shared connections)
+- [Community 131](Community_131.md) (29 shared connections)
+- [Community 111](Community_111.md) (27 shared connections)
+- [Community 48](Community_48.md) (18 shared connections)
+- [Community 565](Community_565.md) (18 shared connections)
+- [Community 38](Community_38.md) (17 shared connections)
+- [Community 3](Community_3.md) (13 shared connections)
+- [Community 61](Community_61.md) (12 shared connections)
+- [Community 204](Community_204.md) (11 shared connections)
+- [Community 576](Community_576.md) (9 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
+- [Community 401](Community_401.md) (5 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HARDWARE_SOURCES.md`
-- `docs/HATARI_DIVERGENCES.md`
-- `docs/HYPOTHESES_ST.md`
-- `docs/MAME_DIVERGENCES.md`
-- `docs/PERFORMANCE.md`
-- `docs/archive/HATARI_MAPPING_AUDIT_2026-07.md`
-- `src/core/BitmapView.cpp`
-- `src/core/Bus.cpp`
-- `src/core/Bus.hpp`
-- `src/core/Cpu68k.hpp`
-- `src/core/DmaSound.cpp`
-- `src/core/Shifter.hpp`
-- `src/core/YM2149.hpp`
-- `src/gui/DebugWindows.cpp`
-- `src/io/Mfp.hpp`
-- `src/io/MidiAcia.hpp`
-- `tests/mmu_logic.cpp`
+- `docs/CASE_STUDIES.md`
+- `tools/check_compare_titles.py`
+- `tools/compare_sound.py`
+- `tools/compare_titles.py`
+- `tools/midi_compare.py`
+- `tools/midi_simplify.py`
+- `tools/title_cmd.py`
+- `tools/trace_tos206_boot.py`
 
 ## Audit Trail
 
-- EXTRACTED: 331 (47%)
-- INFERRED: 374 (53%)
+- EXTRACTED: 576 (97%)
+- INFERRED: 16 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

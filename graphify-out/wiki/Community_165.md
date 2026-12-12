@@ -1,57 +1,41 @@
 # Community 165
 
-> 41 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **run_etalons.py** (35 connections) — `tools/run_etalons.py`
-- **main()** (15 connections) — `tools/run_etalons.py`
-- **run_one()** (14 connections) — `tools/run_etalons.py`
-- **run_timed()** (10 connections) — `tools/run_etalons.py`
-- **oracle_scan_pick()** (8 connections) — `tools/run_etalons.py`
-- **.check_cases()** (7 connections) — `tools/check_suite_result.py`
-- **Path** (7 connections)
-- **run_headless_capture()** (6 connections) — `tools/run_etalons.py`
-- **CoverageTests** (5 connections) — `tools/check_suite_result.py`
-- **compare_shots()** (5 connections) — `tools/run_etalons.py`
-- **headless_cmd()** (5 connections) — `tools/run_etalons.py`
-- **missing_disk()** (5 connections) — `tools/run_etalons.py`
-- **oracle_blocker()** (5 connections) — `tools/run_etalons.py`
-- **run_hatari_oracle()** (5 connections) — `tools/run_etalons.py`
-- **verify_refs()** (5 connections) — `tools/run_etalons.py`
-- **oracle_env()** (4 connections) — `tools/run_etalons.py`
-- **_ref_content()** (4 connections) — `tools/run_etalons.py`
-- **resolve_ref()** (4 connections) — `tools/run_etalons.py`
-- **uses_media()** (4 connections) — `tools/run_etalons.py`
-- **ensure_disk()** (3 connections) — `tools/run_etalons.py`
-- **ladder_errors()** (3 connections) — `tools/run_etalons.py`
-- **load_manifest()** (3 connections) — `tools/run_etalons.py`
-- **_png_dims()** (3 connections) — `tools/run_etalons.py`
-- **rom_is_free()** (3 connections) — `tools/run_etalons.py`
-- **_run_one_buffered()** (3 connections) — `tools/run_etalons.py`
-- *... and 16 more nodes in this community*
+- **Borne NeoST sur Raspberry Pi — démarrage direct sur l'émulateur** (8 connections) — `packaging/raspberry/README.md`
+- **2. Installation** (5 connections) — `packaging/raspberry/README.md`
+- **0. Avant tout : mesurer d'où viennent les coupures son** (3 connections) — `packaging/raspberry/README.md`
+- **3bis. La sortie son — HDMI ou Bluetooth** (3 connections) — `packaging/raspberry/README.md`
+- **4. Exploitation** (3 connections) — `packaging/raspberry/README.md`
+- **Disposition installée** (3 connections) — `packaging/raspberry/README.md`
+- **Verrouillage pour une expo publique** (2 connections) — `packaging/raspberry/README.md`
+- **1. Ce que la borne enlève, et ce que ça rapporte** (1 connections) — `packaging/raspberry/README.md`
+- **2.a — Voie automatique : tout préparer sur la carte SD (recommandé)** (1 connections) — `packaging/raspberry/README.md`
+- **2.b — Voie manuelle** (1 connections) — `packaging/raspberry/README.md`
+- **5. Rattrapage — si la borne ne démarre plus** (1 connections) — `packaging/raspberry/README.md`
+- **Bluetooth (`install_kiosk.sh --bluetooth-audio`)** (1 connections) — `packaging/raspberry/README.md`
+- **Fichiers de ce dossier** (1 connections) — `packaging/raspberry/README.md`
+- **HDMI (défaut, `install_kiosk.sh` sans option)** (1 connections) — `packaging/raspberry/README.md`
+- **Le binaire compte autant que le système** (1 connections) — `packaging/raspberry/README.md`
+- **Survivre aux coupures de courant** (1 connections) — `packaging/raspberry/README.md`
 
 ## Relationships
 
-- [Community 213](Community_213.md) (12 shared connections)
-- [Community 576](Community_576.md) (4 shared connections)
-- [Community 101](Community_101.md) (4 shared connections)
-- [Community 401](Community_401.md) (2 shared connections)
-- [Community 91](Community_91.md) (1 shared connections)
-- [Community 130](Community_130.md) (1 shared connections)
-- [Community 253](Community_253.md) (1 shared connections)
+- [Community 94](Community_94.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
+- [Community 373](Community_373.md) (1 shared connections)
 
 ## Source Files
 
-- `CHANGELOG.md`
-- `docs/HATARI_AUTOMATION.md`
-- `tools/check_suite_result.py`
-- `tools/run_etalons.py`
+- `packaging/raspberry/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 106 (96%)
-- INFERRED: 4 (4%)
+- EXTRACTED: 17 (81%)
+- INFERRED: 4 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

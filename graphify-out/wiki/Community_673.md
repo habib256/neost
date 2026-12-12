@@ -1,27 +1,23 @@
 # Community 673
 
-> 5 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **parse()** (4 connections) — `src/io/WrittenTrack.cpp`
-- **WrittenTrack.cpp** (4 connections) — `src/io/WrittenTrack.cpp`
-- **crc16()** (2 connections) — `src/io/WrittenTrack.cpp`
-- **vector** (1 connections)
-- **Sector** (1 connections)
+- **retro_set_audio_sample_batch()** (2 connections) — `src/libretro/neost_libretro.cpp`
+- **retro_audio_sample_batch_t** (1 connections)
 
 ## Relationships
 
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/WrittenTrack.cpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,34 +1,27 @@
 # Community 568
 
-> 9 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **GlueProbe** (7 connections) — `src/core/Shifter.hpp`
-- **.glueLineBytes()** (6 connections) — `src/core/Shifter.hpp`
-- **Shifter::glueBenchLine()** (4 connections) — `src/core/VideoGlue.cpp`
-- **.lineBytes()** (2 connections) — `src/core/Shifter.hpp`
-- **bytes** (1 connections) — `src/core/Shifter.hpp`
-- **end** (1 connections) — `src/core/Shifter.hpp`
-- **lineStart** (1 connections) — `src/core/Shifter.hpp`
-- **mask** (1 connections) — `src/core/Shifter.hpp`
-- **start** (1 connections) — `src/core/Shifter.hpp`
+- **Discipline de release — NeoST** (6 connections) — `docs/RELEASE.md`
+- **Ce que la machine vérifie déjà** (1 connections) — `docs/RELEASE.md`
+- **Ce qui BLOQUE encore une release publique** (1 connections) — `docs/RELEASE.md`
+- **Dossiers des versions passées** (1 connections) — `docs/RELEASE.md`
+- **La procédure** (1 connections) — `docs/RELEASE.md`
+- **Pourquoi ce fichier** (1 connections) — `docs/RELEASE.md`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (4 shared connections)
-- [Community 169](Community_169.md) (2 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Community 466](Community_466.md) (1 shared connections)
+- [Community 232](Community_232.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Shifter.hpp`
-- `src/core/VideoGlue.cpp`
+- `docs/RELEASE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

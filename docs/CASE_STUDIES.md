@@ -1574,6 +1574,46 @@ le plasma de
 Chaos A.D. à mi-hauteur chez Hatari, [F]. TT-Noise suit le manuel. Aucun verdict n'est adossé
 à une capture du fer, sauf l'image de Bound 4 qui égale celle de pouet (provenance non dite).
 
+### Lockup : traits au transfert DSP → 68030 (2026-12-12)
+
+Le parcours headless de Lockup 1.3, Falcon030 de série, EmuTOS 512 Kio US et
+14 Mio, a rencontré des lectures de RXM avec RXDF à zéro sur 1 634 trames
+en RGB et 636 en VGA, sur 8 700 trames par mode. Ces compteurs incluent les
+cas où l'octet ancien a la même valeur que le nouveau. Le défaut se reproduit
+avec TOS 4.04 en VGA et 4 Mio, sur 29 des 2 900 premières trames. La routine graphique
+lit des mots à `$FFA206` et les écrit en mémoire vidéo. Lorsqu'un nouveau
+mot arrive entre les deux cycles du port à 8 bits, la lecture combine
+l'ancien RXM et le nouveau RXL.
+
+En RGB à la trame 1 238, les lectures aux PC `$01834C` et `$01835C` écrivent
+`$00F0` et `$F000` aux adresses `$8E2C62` et `$8E2C72`, pour des mots DSP
+`$07F0` et `$0000`. La substitution de ces deux valeurs dans une sonde
+temporaire, à dates identiques, change sept pixels sur la ligne 135 de
+l'image présentée à la trame 1 240. Cette comparaison localise ce trait
+dans les données remises au VIDEL.
+
+[B] Motorola *DSP56000/DSP56001 User's Manual* (1990), § 10.2.2.4 et
+§ 10.2.6.5 p. 10-57 : RXDF annonce la disponibilité des trois octets. La
+GAL ne retient pas le bus en attendant RXDF ([C] `U44.JED`, [D] équations
+`DSPDS` dans `U68.GAL` de l'archive `F030_GALs_Czuba.zip`). La cause est
+dans la prélecture du vecteur HTDE. Quand le premier saut sur bit
+périphérique consomme les deux mots de prélecture, le DSP reprend au
+vecteur dès la fin du saut ([B] § 8.2.3 et fig. 8-6). NeoST exécutait
+une prélecture normale supplémentaire.
+
+Après correction, zéro mot mélangé sur trois parcours de 12 000 trames
+(EmuTOS RGB, EmuTOS VGA, TOS 4.04 VGA). En tout, trois accès RXM ont
+précédé RXDF, et l'octet conservé y était égal à l'octet du nouveau mot.
+La capture publique de référence vient d'un [Falcon030 de série en VGA](https://www.youtube.com/watch?v=m1poIwAvH_Q).
+Les craquements audibles à l'entrée de la musique figurent déjà dans cette
+capture [A]. Ils font partie du signal à restituer. Les cinq secondes
+silencieuses relevées dans NeoST concernent le démarrage de la machine,
+avant la musique. Le contrôle des ruptures de la sortie hôte utilise le
+compteur d'épuisement du tampon et celui des échantillons jetés.
+Les dates de HEN, DSACK0 et de la mise à jour de RX restent à relever sur
+le matériel, voir « Cycles de bus du 68030 sur le Falcon et le TT » dans
+le plan de travail.
+
 ### Obnoxious : la démo programme son Timer D sans l'arrêter (2026-12-05, lot fin)
 
 Symptôme : depuis `e065cc5c` (opérandes du 68030 comptés un à un), Obnoxious (Inter, 1995)

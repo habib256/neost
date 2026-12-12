@@ -1,67 +1,50 @@
 # Community 100
 
-> 37 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **testRtcElapsedDifferential()** (14 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **Machine::onVbl()** (13 connections) — `src/core/Machine.cpp`
-- **testRtcBank()** (13 connections) — `tests/rtc_bank_logic.cpp`
-- **testRtcWriteOnly()** (13 connections) — `tests/rtc_write_only_logic.cpp`
-- **testRtcTimer()** (11 connections) — `tests/rtc_timer_logic.cpp`
-- **.write8()** (10 connections) — `src/io/Rtc.hpp`
-- **.setSecondCycles()** (10 connections) — `src/io/Rtc.hpp`
-- **.setClock()** (9 connections) — `src/io/Rtc.hpp`
-- **.read8()** (7 connections) — `src/io/Rtc.hpp`
-- **Machine::beginFrame_()** (7 connections) — `src/core/Machine.cpp`
-- **configure()** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **rtc_write_only_logic.cpp** (7 connections) — `tests/rtc_write_only_logic.cpp`
-- **rtc_elapsed_differential_logic.cpp** (7 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **RtcPhaseRig** (5 connections) — `tests/rtc_long_phase_logic.cpp`
-- **Checks** (4 connections) — `tests/rtc_write_only_logic.cpp`
-- **.RtcPhaseRig()** (4 connections) — `tests/rtc_long_phase_logic.cpp`
-- **rtc_bank_logic.cpp** (4 connections) — `tests/rtc_bank_logic.cpp`
-- **rtc_timer_logic.cpp** (4 connections) — `tests/rtc_timer_logic.cpp`
-- **.rdRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.wrRtc()** (3 connections) — `src/core/Bus.hpp`
-- **.rtcSecondCycles_()** (3 connections) — `src/core/Machine.hpp`
-- **.tickOneSecond()** (3 connections) — `src/io/Rtc.hpp`
-- **address()** (3 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_bank_logic.cpp`
-- **main()** (2 connections) — `tests/rtc_elapsed_differential_logic.cpp`
-- *... and 12 more nodes in this community*
+- **Rig** (27 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.reg()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.read()** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.mode()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.data()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.armIndex()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.select()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.advance()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.irq()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.next()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.pending()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.finish()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.address()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **Bus** (1 connections)
+- **Fdc** (1 connections)
+- **Mfp** (1 connections)
+- **Scheduler** (1 connections)
+- **YM2149** (1 connections)
+- **bus** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **fdc** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **live** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **mfp** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **psg** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **pulses** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **sched** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
 
 ## Relationships
 
-- [Community 87](Community_87.md) (20 shared connections)
-- [Community 18](Community_18.md) (8 shared connections)
-- [Community 10](Community_10.md) (6 shared connections)
-- [Community 475](Community_475.md) (6 shared connections)
-- [Community 557](Community_557.md) (5 shared connections)
-- [Community 397](Community_397.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 467](Community_467.md) (3 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
+- [Community 37](Community_37.md) (6 shared connections)
+- [Community 205](Community_205.md) (5 shared connections)
+- [Community 383](Community_383.md) (2 shared connections)
+- [Community 28](Community_28.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/Bus.hpp`
-- `src/core/Machine.cpp`
-- `src/core/Machine.hpp`
-- `src/io/Rtc.hpp`
-- `tests/rtc_bank_logic.cpp`
-- `tests/rtc_elapsed_differential_logic.cpp`
-- `tests/rtc_long_phase_logic.cpp`
-- `tests/rtc_timer_logic.cpp`
-- `tests/rtc_write_only_logic.cpp`
+- `tests/stx_read_address_crc_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (55%)
-- INFERRED: 58 (45%)
+- EXTRACTED: 36 (77%)
+- INFERRED: 11 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,31 +1,55 @@
 # Community 643
 
-> 7 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **boot_failure_floppy()** (6 connections) — `tools/run_libretro.py`
-- **case_tos_fallback_runahead()** (5 connections) — `tools/run_libretro.py`
-- **case_netplay_join_after_tos_fallback()** (4 connections) — `tools/run_libretro.py`
-- **play()** (1 connections) — `tools/run_libretro.py`
-- **Disquette qui devait démarrer seule (\\AUTO) et laisse la machine au bureau.** (1 connections) — `tools/run_libretro.py`
-- **Repli de TOS sous anticipation, entre deux ROM de même version (EmuTOS FR et…** (1 connections) — `tools/run_libretro.py`
-- **Invité qui rejoint après le repli de TOS de l'hôte : même version, autre ROM —…** (1 connections) — `tools/run_libretro.py`
+- **CellRef** (18 connections) — `src/core/HeatMapView.hpp`
+- **CellRange** (14 connections) — `src/core/HeatMapView.hpp`
+- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
+- **.valid()** (8 connections) — `src/core/HeatMapView.hpp`
+- **stepCell()** (8 connections) — `src/core/HeatMapView.cpp`
+- **summarizeRange()** (8 connections) — `src/core/HeatMapView.cpp`
+- **relocateCell()** (6 connections) — `src/core/HeatMapView.cpp`
+- **spanCells()** (6 connections) — `src/core/HeatMapView.cpp`
+- **segmentOf()** (5 connections) — `src/gui/HeatMapCanvas.cpp`
+- **.cells()** (3 connections) — `src/core/HeatMapView.hpp`
+- **.contains()** (3 connections) — `src/core/HeatMapView.hpp`
+- **hi** (1 connections) — `src/core/HeatMapView.hpp`
+- **lo** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **valid** (1 connections) — `src/core/HeatMapView.hpp`
+- **cell** (1 connections) — `src/core/HeatMapView.hpp`
+- **column** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **cells** (1 connections) — `src/core/HeatMapView.hpp`
+- **firstCell** (1 connections) — `src/core/HeatMapView.hpp`
+- **region** (1 connections) — `src/core/HeatMapView.hpp`
+- **row0** (1 connections) — `src/core/HeatMapView.hpp`
+- **rows** (1 connections) — `src/core/HeatMapView.hpp`
+- **Layout** (1 connections)
 
 ## Relationships
 
-- [Community 646](Community_646.md) (5 shared connections)
-- [Community 273](Community_273.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 82](Community_82.md) (13 shared connections)
+- [Community 141](Community_141.md) (12 shared connections)
+- [Community 625](Community_625.md) (8 shared connections)
+- [Community 121](Community_121.md) (6 shared connections)
+- [Community 221](Community_221.md) (5 shared connections)
+- [Community 60](Community_60.md) (2 shared connections)
+- [Community 206](Community_206.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/run_libretro.py`
+- `src/core/HeatMapView.cpp`
+- `src/core/HeatMapView.hpp`
+- `src/gui/HeatMapCanvas.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 57 (75%)
+- INFERRED: 19 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

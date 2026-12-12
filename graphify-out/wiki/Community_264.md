@@ -1,48 +1,41 @@
 # Community 264
 
-> 22 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **Rig** (23 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.reg()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.read()** (5 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.mode()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.data()** (4 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.advance()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.irq()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.next()** (3 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.select()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.finish()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **.address()** (2 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
+- **Rig** (15 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.load()** (6 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.save()** (5 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.responseDue()** (3 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.at()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **.send()** (2 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **vector** (2 connections)
+- **Ikbd** (1 connections)
 - **Mfp** (1 connections)
 - **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **fdc** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **live** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **mfp** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **psg** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
-- **sched** (1 connections) — `tests/fdc_track_id_location_logic.cpp`
+- **k** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **live** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **m** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
+- **s** (1 connections) — `tests/ikbd_cpu_serial_logic.cpp`
 
 ## Relationships
 
-- [Community 467](Community_467.md) (4 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
+- [Community 37](Community_37.md) (6 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 197](Community_197.md) (2 shared connections)
+- [Community 292](Community_292.md) (2 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 334](Community_334.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/fdc_track_id_location_logic.cpp`
+- `tests/ikbd_cpu_serial_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (77%)
-- INFERRED: 9 (23%)
+- EXTRACTED: 19 (68%)
+- INFERRED: 9 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

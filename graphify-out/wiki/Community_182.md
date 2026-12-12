@@ -1,65 +1,76 @@
 # Community 182
 
-> 24 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **PsgAdcTap** (21 connections) — `src/core/PsgAdcTap.hpp`
-- **Écarts voulus — socle, bus, FDC (ne pas réaligner)** (11 connections) — `docs/HATARI_DIVERGENCES.md`
-- **.fdcToBusChained()** (7 connections) — `src/io/Fdc.hpp`
-- **.fdcToBusCycles()** (7 connections) — `src/io/Fdc.hpp`
-- **fdcClockHz()** (7 connections) — `src/io/Fdc.cpp`
-- **.write()** (6 connections) — `src/core/PsgAdcTap.hpp`
-- **.advance()** (5 connections) — `src/core/PsgAdcTap.hpp`
-- **3.4 Son — YM2149, DMA STE, Microwire** (5 connections) — `TODO.md`
-- **.rdFalconNvram()** (4 connections) — `src/core/Bus.hpp`
-- **.setFalconWiring()** (4 connections) — `src/io/Mfp.hpp`
-- **.stepOf()** (4 connections) — `src/core/PsgAdcTap.hpp`
-- **.sample()** (3 connections) — `src/core/PsgAdcTap.hpp`
-- **.setPclkHz()** (3 connections) — `src/io/Scc.hpp`
-- **2026-12-04 — Falcon030 : SCI et BCR du DSP, PSG dans l'ADC, appels DSP restants** (2 connections) — `CHANGELOG.md`
-- **YM2149** (1 connections)
-- **acc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **accN_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **dc_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kHpfPerStep** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **kMaxStepsPerSample** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **last_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **primed_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **step_** (1 connections) — `src/core/PsgAdcTap.hpp`
-- **ym_** (1 connections) — `src/core/PsgAdcTap.hpp`
+- **consumeMediaRequests()** (53 connections) — `src/gui/AppLoop.cpp`
+- **TtScsi** (41 connections) — `src/io/TtScsi.hpp`
+- **Machine::wireCrossbar()** (22 connections) — `src/core/Machine.cpp`
+- **App::cdRomApply()** (13 connections) — `src/gui/App.cpp`
+- **.resolvePath()** (12 connections) — `src/gui/App.hpp`
+- **scsiView()** (12 connections) — `src/core/DebugReport.cpp`
+- **mountCd()** (12 connections) — `src/libretro/neost_libretro.cpp`
+- **.cdAnalogOut()** (11 connections) — `src/core/Machine.hpp`
+- **.syncIrq()** (11 connections) — `src/io/TtScsi.hpp`
+- **.mount()** (11 connections) — `src/io/TtScsi.hpp`
+- **applyDrives()** (11 connections) — `src/android/main_android.cpp`
+- **.unmount()** (9 connections) — `src/io/FalconIde.hpp`
+- **App::falconIdeApply()** (9 connections) — `src/gui/App.cpp`
+- **.cdRom()** (9 connections) — `src/io/FalconIde.hpp`
+- **.cdRomId()** (9 connections) — `src/io/Ncr5380.hpp`
+- **loadWithListedCd()** (9 connections) — `src/libretro/neost_libretro.cpp`
+- **.changeScsiCdRom()** (8 connections) — `src/core/Machine.hpp`
+- **CdAudioRoute** (7 connections) — `src/core/Machine.hpp`
+- **.write()** (7 connections) — `src/io/TtScsi.hpp`
+- **.isCdRom()** (7 connections) — `src/io/FalconIde.hpp`
+- **.mountedPath()** (7 connections) — `src/io/FalconIde.hpp`
+- **.cdAudioRouteNamed()** (7 connections) — `src/core/Machine.hpp`
+- **.connectIdeCdRom()** (7 connections) — `src/core/Machine.hpp`
+- **.connectScsiCdRom()** (7 connections) — `src/core/Machine.hpp`
+- **Machine::wireCdRoms()** (7 connections) — `src/core/Machine.cpp`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (8 shared connections)
-- [Community 19](Community_19.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 28](Community_28.md) (4 shared connections)
-- [Community 142](Community_142.md) (2 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 10](Community_10.md) (1 shared connections)
-- [Community 557](Community_557.md) (1 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 14](Community_14.md) (1 shared connections)
+- [Community 79](Community_79.md) (21 shared connections)
+- [Community 10](Community_10.md) (19 shared connections)
+- [Community 64](Community_64.md) (17 shared connections)
+- [Community 54](Community_54.md) (15 shared connections)
+- [Community 548](Community_548.md) (12 shared connections)
+- [Community 215](Community_215.md) (11 shared connections)
+- [Community 558](Community_558.md) (11 shared connections)
+- [Community 14](Community_14.md) (8 shared connections)
+- [Community 573](Community_573.md) (7 shared connections)
+- [Community 62](Community_62.md) (6 shared connections)
+- [Community 42](Community_42.md) (6 shared connections)
+- [Community 86](Community_86.md) (5 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `TODO.md`
-- `docs/HATARI_DIVERGENCES.md`
+- `src/android/main_android.cpp`
+- `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
-- `src/core/PsgAdcTap.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `src/core/Crossbar.hpp`
+- `src/core/DebugReport.cpp`
+- `src/core/Machine.cpp`
+- `src/core/Machine.hpp`
+- `src/gui/App.cpp`
+- `src/gui/App.hpp`
+- `src/gui/AppLoop.cpp`
+- `src/io/CdRom.hpp`
+- `src/io/FalconIde.hpp`
 - `src/io/Mfp.hpp`
-- `src/io/Scc.hpp`
+- `src/io/Ncr5380.hpp`
+- `src/io/TtScsi.cpp`
+- `src/io/TtScsi.hpp`
+- `src/libretro/neost_libretro.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (60%)
-- INFERRED: 27 (40%)
+- EXTRACTED: 134 (43%)
+- INFERRED: 175 (57%)
 - AMBIGUOUS: 0 (0%)
 
 ---

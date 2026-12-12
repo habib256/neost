@@ -1,62 +1,78 @@
 # Community 9
 
-> 56 nodes
+> 162 nodes
 
 ## Key Concepts
 
-- **.loadImage()** (33 connections) — `src/io/Fdc.hpp`
-- **.restoreMediaPair()** (18 connections) — `src/io/Fdc.hpp`
-- **.writeBack()** (14 connections) — `src/io/Fdc.hpp`
-- **Fdc::MediaCopy** (12 connections) — `src/io/Fdc.cpp`
-- **string** (12 connections)
-- **vector** (12 connections)
-- **.present()** (11 connections) — `src/io/Fdc.hpp`
-- **.eject()** (10 connections) — `src/io/Fdc.hpp`
-- **.recreateMediaFile()** (10 connections) — `src/io/Fdc.hpp`
-- **.sameHostFile()** (10 connections) — `src/io/Fdc.hpp`
-- **.touchMedia()** (10 connections) — `src/io/Fdc.hpp`
-- **Fdc::mediaSelfTest()** (9 connections) — `src/io/Fdc.cpp`
-- **Audit Hatari, 7ᵉ à 9ᵉ passes : chasses après le gain de performance (2026-08-06)** (9 connections) — `CHANGELOG.md`
-- **.copyMedia()** (8 connections) — `src/io/Fdc.hpp`
-- **.stxPersist()** (8 connections) — `src/io/Fdc.hpp`
-- **decodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **encodeMsa()** (8 connections) — `src/io/Fdc.cpp`
-- **MediaCopy** (8 connections)
-- **.recreateMediaIfAllowed()** (7 connections) — `src/io/Fdc.hpp`
-- **.restoreMedia()** (7 connections) — `src/io/Fdc.hpp`
-- **.transitionSetState()** (7 connections) — `src/io/Fdc.hpp`
-- **Fdc::msaSelfTest()** (7 connections) — `src/io/Fdc.cpp`
-- **decodeContainer()** (7 connections) — `src/io/Fdc.cpp`
-- **decodeDim()** (7 connections) — `src/io/Fdc.cpp`
-- **A30 — les parseurs d'images disquette passent au fuzzer, et la CI ne bâtissait pas ce qu'elle lance (2026-08-28)** (7 connections) — `CHANGELOG.md`
-- *... and 31 more nodes in this community*
+- **.write16()** (66 connections) — `src/core/Bus.hpp`
+- **.write32()** (53 connections) — `src/core/Bus.hpp`
+- **.write8()** (47 connections) — `src/core/Bus.hpp`
+- **.read8()** (38 connections) — `src/core/Bus.hpp`
+- **.read16()** (28 connections) — `src/core/Bus.hpp`
+- **Rig** (27 connections) — `tests/gemdos_process_logic.cpp`
+- **.normalizeAddress()** (26 connections) — `src/core/Bus.hpp`
+- **testMmuMapping()** (26 connections) — `tests/mmu_logic.cpp`
+- **.read8Slow()** (22 connections) — `src/core/Bus.hpp`
+- **.busFault()** (20 connections) — `src/core/Bus.hpp`
+- **.wide32()** (20 connections) — `src/core/Bus.hpp`
+- **Rig** (19 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **.setReg()** (19 connections) — `src/core/Cpu68k.hpp`
+- **.setSr()** (18 connections) — `src/core/Cpu68k.hpp`
+- **testFalconScsi()** (18 connections) — `tests/falcon_scsi_logic.cpp`
+- **.peek8()** (17 connections) — `src/core/Bus.hpp`
+- **.setDirectory()** (17 connections) — `src/io/GemdosHd.hpp`
+- **.trap()** (17 connections) — `tests/gemdos_process_logic.cpp`
+- **.reg()** (16 connections) — `src/core/Cpu68k.hpp`
+- **Rig** (15 connections) — `tests/gemdos_dta_reuse_logic.cpp`
+- **.handleOpcode()** (15 connections) — `src/io/GemdosHd.hpp`
+- **.peekMapped8()** (14 connections) — `src/core/Bus.hpp`
+- **.write8Slow()** (14 connections) — `src/core/Bus.hpp`
+- **.trap()** (14 connections) — `tests/gemdos_snapshot_logic.cpp`
+- **.busFaultN()** (14 connections) — `src/core/Bus.hpp`
+- *... and 137 more nodes in this community*
 
 ## Relationships
 
-- [Community 12](Community_12.md) (76 shared connections)
-- [Community 102](Community_102.md) (7 shared connections)
-- [Community 57](Community_57.md) (5 shared connections)
-- [Community 38](Community_38.md) (5 shared connections)
-- [Community 187](Community_187.md) (5 shared connections)
-- [Community 130](Community_130.md) (5 shared connections)
-- [Community 174](Community_174.md) (4 shared connections)
-- [Community 10](Community_10.md) (4 shared connections)
-- [Community 292](Community_292.md) (4 shared connections)
-- [Community 171](Community_171.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 583](Community_583.md) (2 shared connections)
+- [Community 14](Community_14.md) (69 shared connections)
+- [Community 46](Community_46.md) (38 shared connections)
+- [Community 573](Community_573.md) (23 shared connections)
+- [Community 27](Community_27.md) (21 shared connections)
+- [Community 558](Community_558.md) (19 shared connections)
+- [Community 20](Community_20.md) (12 shared connections)
+- [Community 71](Community_71.md) (11 shared connections)
+- [Community 475](Community_475.md) (11 shared connections)
+- [Community 430](Community_430.md) (10 shared connections)
+- [Community 380](Community_380.md) (10 shared connections)
+- [Community 65](Community_65.md) (9 shared connections)
+- [Community 221](Community_221.md) (9 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Machine.hpp`
-- `src/io/Fdc.cpp`
-- `src/io/Fdc.hpp`
+- `docs/HYPOTHESES_ST.md`
+- `docs/archive/ETUDE_ACCELERATEURS_FALCON_040_060.md`
+- `src/core/Bus.cpp`
+- `src/core/Bus.hpp`
+- `src/core/Cpu68k.hpp`
+- `src/gui/DebugWindows.cpp`
+- `src/io/GemdosHd.hpp`
+- `tests/acia_odd_byte_logic.cpp`
+- `tests/blitter_reset_retention_logic.cpp`
+- `tests/bus_mmio_mirror_logic.cpp`
+- `tests/dmasound_mmio_state_logic.cpp`
+- `tests/falcon_blitter_cpu030_logic.cpp`
+- `tests/falcon_scsi_logic.cpp`
+- `tests/fdc_timing_logic.cpp`
+- `tests/gemdos_content_logic.cpp`
+- `tests/gemdos_directory_entries_logic.cpp`
+- `tests/gemdos_drive_mapping_logic.cpp`
+- `tests/gemdos_dta_reuse_logic.cpp`
+- `tests/gemdos_names_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 162 (65%)
-- INFERRED: 87 (35%)
+- EXTRACTED: 288 (36%)
+- INFERRED: 516 (64%)
 - AMBIGUOUS: 0 (0%)
 
 ---

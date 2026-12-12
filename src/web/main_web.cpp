@@ -78,6 +78,8 @@ uint32_t g_audioRate     = 0;      // 0 = sortie fermée (rien n'est produit)
 neost::pacing::AudioPacer g_pacer;  // A28 : report fractionnaire + servo + rampe anti-clic
 int      g_queuedFrames  = 0;      // profondeur de la file de la page (frames)
 int      g_cushionFrames = 0;      // coussin visé (frames) — cf. neost_audio_open
+bool     g_audioSinkPaces = false; // le lecteur de la page corrige la dérive du débit
+bool     g_driveMotorAudible = false;
 float    g_masterVol     = 1.0f;   // volume maître utilisateur (0..1)
 uint32_t g_audioUnderruns = 0;     // signalés par la page (diagnostic)
 
@@ -405,6 +407,12 @@ void onMouseButton(GLFWwindow* w, int button, int action, int /*mods*/) {
 // quand même la chaîne avec 0 échantillon, ce qui ne fait que DRAINER.
 void produceAudioFrame() {
     Machine& m = *g_machine;
+    const bool driveMotorAudible = m.fdc.motorOn() && m.fdc.selectedFloppyInserted();
+    if (driveMotorAudible != g_driveMotorAudible) {
+        g_driveMotorAudible = driveMotorAudible;
+        EM_ASM({ if (window.neostDriveSound) window.neostDriveSound($0); },
+               static_cast<int>(driveMotorAudible ? FdcSound::MotorOn : FdcSound::MotorOff));
+    }
     const int64_t fc = m.frameCycles();
     if (g_audioRate == 0) { neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf, 1.0f, 1.0f, m.falconAudio()); return; }
 
@@ -415,7 +423,8 @@ void produceAudioFrame() {
     // de l'AudioContext et celle de la machine (elles ne sont PAS les mêmes).
     // A28 : le calcul est PARTAGÉ (core/Pacing.hpp) — il était recopié à
     // l'identique ici, dans le GUI natif et dans l'Android.
-    const int n = g_pacer.samplesForFrame(fc, g_audioRate, g_cushionFrames, g_queuedFrames);
+    const int n = g_audioSinkPaces ? g_pacer.nominalSamplesForFrame(fc, g_audioRate)
+        : g_pacer.samplesForFrame(fc, g_audioRate, g_cushionFrames, g_queuedFrames);
     if (n <= 0) { neost::mixEmulatedFrame(m.psg, &m.dmasnd, false, 0, 0, fc, g_mixBuf, 1.0f, 1.0f, m.falconAudio()); return; }
 
     // Chaîne PARTAGÉE avec le GUI et le headless (core/AudioMix.cpp) : YM horodaté,
@@ -1009,7 +1018,7 @@ EMSCRIPTEN_KEEPALIVE void neost_set_fullscreen(int on) { g_fullscreen = (on != 0
 // Le couper redonne le buffer entier, bordures noires comprises.
 EMSCRIPTEN_KEEPALIVE void neost_set_auto_zoom(int on) { g_autoZoom = (on != 0); }
 
-EMSCRIPTEN_KEEPALIVE void neost_audio_open(int rate, int cushionMs, float midiGain) {
+EMSCRIPTEN_KEEPALIVE void neost_audio_open(int rate, int cushionMs, float midiGain, int sinkPaces) {
     if (rate <= 0) return;
     if (!g_midiSynth.isOpen() && !g_midiSynth.open("/roms/gm/TimGM6mb.sf2", uint32_t(rate)))
         std::fprintf(stderr, "[gm] %s\n", g_midiSynth.lastError().c_str());
@@ -1018,6 +1027,7 @@ EMSCRIPTEN_KEEPALIVE void neost_audio_open(int rate, int cushionMs, float midiGa
     if (cushionMs > 250) cushionMs = 250;
     g_audioRate     = static_cast<uint32_t>(rate);
     g_cushionFrames = rate * cushionMs / 1000;
+    g_audioSinkPaces = sinkPaces != 0;
     g_pacer.reset();
     g_queuedFrames  = 0;
     std::fprintf(stderr, "[web] audio out: %d Hz stereo, cushion %d ms (%d frames)\n",
@@ -1559,10 +1569,12 @@ int main(int argc, char** argv) {
     // jour, et la machine devient MUETTE.
     machine.armAudioClocks();
 
-    // Bruits mécaniques du lecteur : le cœur émet des FdcSound, la page les joue
-    // via Web Audio (cf. shell.html, window.neostDriveSound). Codes : 0 = moteur,
-    // 1 = pas (clic), 2 = seek — dans l'ordre de l'énum FdcSound.
+    // Les effets du boîtier ont leur propre source Web Audio. Un sondage du
+    // lecteur vide pendant le démarrage du disque dur ne déclenche pas d'effet.
+    // Le moteur suit l'état du lecteur à la fin de chaque trame.
     machine.fdc.setSoundSink([](FdcSound e) {
+        if (e == FdcSound::MotorOn || e == FdcSound::MotorOff ||
+            !machine.fdc.selectedFloppyInserted()) return;
         EM_ASM({ if (window.neostDriveSound) window.neostDriveSound($0); }, static_cast<int>(e));
     });
 

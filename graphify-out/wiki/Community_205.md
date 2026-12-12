@@ -1,51 +1,67 @@
 # Community 205
 
-> 25 nodes
+> 111 nodes
 
 ## Key Concepts
 
-- **Rig** (27 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.reg()** (6 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.read()** (5 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.mode()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.data()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.armIndex()** (4 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.select()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.advance()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.irq()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.next()** (3 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.pending()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.finish()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **.address()** (2 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **Bus** (1 connections)
-- **Fdc** (1 connections)
-- **Mfp** (1 connections)
-- **Scheduler** (1 connections)
-- **YM2149** (1 connections)
-- **bus** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **fdc** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **live** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **mfp** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **psg** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **pulses** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
-- **sched** (1 connections) — `tests/stx_read_address_crc_logic.cpp`
+- **.write8()** (90 connections) — `src/io/Fdc.hpp`
+- **.read8()** (64 connections) — `src/io/Fdc.hpp`
+- **Rig** (23 connections) — `tests/fdc_written_marks_logic.cpp`
+- **Rig** (22 connections) — `tests/acsi_transfer_logic.cpp`
+- **Rig** (22 connections) — `tests/acsi_write_destination_logic.cpp`
+- **Rig** (21 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **Rig** (19 connections) — `tests/fdc_register_logic.cpp`
+- **FDC WD1772 et DMA** (14 connections) — `docs/MAME_DIVERGENCES.md`
+- **.refreshDriveSide()** (8 connections) — `src/io/Fdc.hpp`
+- **.falconScsiWrite()** (6 connections) — `src/io/Fdc.hpp`
+- **.registerWait()** (6 connections) — `src/io/Fdc.hpp`
+- **.wrFdc()** (5 connections) — `src/core/Bus.hpp`
+- **.falconScsiRead()** (5 connections) — `src/io/Fdc.hpp`
+- **.syncFalconScsiIrq()** (5 connections) — `src/io/Fdc.hpp`
+- **.mode()** (5 connections) — `tests/acsi_transfer_logic.cpp`
+- **.mode()** (5 connections) — `tests/acsi_write_destination_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.mode()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.data()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.reg()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.dma()** (5 connections) — `tests/fdc_written_marks_logic.cpp`
+- **.cmd()** (5 connections) — `tests/fdc_mount_guard_logic.cpp`
+- **.rdFdc()** (4 connections) — `src/core/Bus.hpp`
+- **.dmaResetFifo()** (4 connections) — `src/io/Fdc.hpp`
+- **.mode()** (4 connections) — `tests/fdc_written_marks_logic.cpp`
+- *... and 86 more nodes in this community*
 
 ## Relationships
 
-- [Community 467](Community_467.md) (6 shared connections)
-- [Community 287](Community_287.md) (3 shared connections)
-- [Community 399](Community_399.md) (2 shared connections)
-- [Community 187](Community_187.md) (2 shared connections)
-- [Community 28](Community_28.md) (1 shared connections)
+- [Community 37](Community_37.md) (26 shared connections)
+- [Community 12](Community_12.md) (24 shared connections)
+- [Community 499](Community_499.md) (7 shared connections)
+- [Community 14](Community_14.md) (5 shared connections)
+- [Community 193](Community_193.md) (5 shared connections)
+- [Community 241](Community_241.md) (5 shared connections)
+- [Community 228](Community_228.md) (5 shared connections)
+- [Community 138](Community_138.md) (5 shared connections)
+- [Community 293](Community_293.md) (5 shared connections)
+- [Community 287](Community_287.md) (5 shared connections)
+- [Community 201](Community_201.md) (5 shared connections)
+- [Community 290](Community_290.md) (5 shared connections)
 
 ## Source Files
 
-- `tests/stx_read_address_crc_logic.cpp`
+- `CHANGELOG.md`
+- `docs/MAME_DIVERGENCES.md`
+- `src/core/Bus.hpp`
+- `src/io/Fdc.hpp`
+- `tests/acsi_transfer_logic.cpp`
+- `tests/acsi_write_destination_logic.cpp`
+- `tests/fdc_mount_guard_logic.cpp`
+- `tests/fdc_register_logic.cpp`
+- `tests/fdc_written_marks_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (77%)
-- INFERRED: 11 (23%)
+- EXTRACTED: 159 (46%)
+- INFERRED: 184 (54%)
 - AMBIGUOUS: 0 (0%)
 
 ---

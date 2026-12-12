@@ -30,7 +30,7 @@
 ## Relationships
 
 - [Community 294](Community_294.md) (24 shared connections)
-- [Community 389](Community_389.md) (5 shared connections)
+- [Community 212](Community_212.md) (5 shared connections)
 - [Community 482](Community_482.md) (2 shared connections)
 - [Community 432](Community_432.md) (2 shared connections)
 - [Community 492](Community_492.md) (1 shared connections)

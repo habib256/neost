@@ -1,36 +1,32 @@
 # Community 428
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **Crc32.cpp** (12 connections) — `src/util/Crc32.cpp`
-- **crc32()** (7 connections) — `src/util/Crc32.cpp`
-- **crc32Sliced()** (5 connections) — `src/util/Crc32.cpp`
-- **size_t** (5 connections)
-- **crc32Bytewise()** (4 connections) — `src/util/Crc32.cpp`
-- **tables()** (4 connections) — `src/util/Crc32.cpp`
-- **xPow8n()** (4 connections) — `src/util/Crc32.cpp`
-- **Tables** (3 connections) — `src/util/Crc32.cpp`
-- **hwRun()** (3 connections) — `src/util/Crc32.cpp`
-- **multModP()** (3 connections) — `src/util/Crc32.cpp`
-- **crc32Hardware()** (1 connections) — `src/util/Crc32.cpp`
-- **t** (1 connections) — `src/util/Crc32.cpp`
+- **Dev** (10 connections) — `src/libretro/InputMap.hpp`
+- **Jagpad** (1 connections) — `src/libretro/InputMap.hpp`
+- **Joystick** (1 connections) — `src/libretro/InputMap.hpp`
+- **Keyboard** (1 connections) — `src/libretro/InputMap.hpp`
+- **Mouse** (1 connections) — `src/libretro/InputMap.hpp`
+- **NetMouse** (1 connections) — `src/libretro/InputMap.hpp`
+- **None** (1 connections) — `src/libretro/InputMap.hpp`
+- **Paddles** (1 connections) — `src/libretro/InputMap.hpp`
+- **Parallel** (1 connections) — `src/libretro/InputMap.hpp`
 
 ## Relationships
 
-- [Community 362](Community_362.md) (2 shared connections)
-- [Community 413](Community_413.md) (1 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
+- [Community 573](Community_573.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 
-- `src/util/Crc32.cpp`
+- `src/libretro/InputMap.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

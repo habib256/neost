@@ -4,23 +4,26 @@
 
 ## Key Concepts
 
-- **.halted()** (2 connections) — `src/core/Cpu68k.hpp`
-- **Le halt du 68000 s'annonce (double faute de bus/adresse) (2026-08-25)** (2 connections) — `CHANGELOG.md`
+- **testTtCback()** (5 connections) — `tests/tt_ciin_logic.cpp`
+- **2026-12-04 — Cache du TT après un DMA SCSI, CD-ROM dans le GUI et libretro** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
-- [Community 27](Community_27.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 632](Community_632.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/core/Cpu68k.hpp`
+- `tests/tt_ciin_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 2 (33%)
+- INFERRED: 4 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

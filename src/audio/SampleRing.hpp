@@ -5,7 +5,7 @@
 //  trame) et un SEUL consommateur (thread audio miniaudio : Audio::render). C'est
 //  la frontière du modèle « push » horodaté de la Phase C : la forme d'onde est
 //  générée sur l'horloge d'émulation (où les écritures de registres sont datées au
-//  cycle près) puis transmise au thread audio qui ne fait plus que recopier.
+//  cycle près) puis transmise au thread audio pour la lecture.
 //
 //  Lock-free via deux compteurs atomiques à course libre (write/read) ; capacité
 //  = puissance de 2 (masque). Underrun (consommateur trop rapide) → silence ;
@@ -14,6 +14,7 @@
 //  (c) 2026 VERHILLE Arnaud — projet NeoST.
 // =============================================================================
 #pragma once
+#include <algorithm>
 #include <atomic>
 #include <vector>
 #include <cstdint>
@@ -28,7 +29,8 @@ public:
     size_t capacity() const { return buf_.size(); }
     // Nombre d'échantillons lisibles (vu producteur ET consommateur, approx. sûre).
     size_t available() const {
-        return size_t(w_.load(std::memory_order_acquire) - r_.load(std::memory_order_acquire));
+        const uint64_t r = r_.load(std::memory_order_acquire);
+        return size_t(w_.load(std::memory_order_acquire) - r);
     }
     size_t space() const { return buf_.size() - available(); }
 
@@ -55,6 +57,51 @@ public:
         for (size_t i = k; i < n; ++i) dst[i] = 0.0f;        // underrun → silence
         r_.store(r + k, std::memory_order_release);
         return k;
+    }
+
+    struct StereoClock {
+        double phase = 0.0;
+        double speed = 1.0;
+        double gain = 1.0;
+    };
+
+    // Consommateur Falcon : le producteur rend à débit nominal. Corrige seulement
+    // l'horloge de lecture, en interpolant le même flux stéréo à travers les
+    // frontières des trames et du tampon circulaire. Aucun verrou ni allocation.
+    size_t pullAdaptiveStereo(float* dst, size_t frames, StereoClock& clock,
+                              uint32_t cushionFrames, uint32_t sampleRate) {
+        uint64_t r = r_.load(std::memory_order_relaxed);
+        const uint64_t w = w_.load(std::memory_order_acquire);
+        const double queued = double((w - r) / 2);
+        const double cushion = std::max(1u, cushionFrames);
+        // La réserve absorbe les à-coups. L'asservissement corrige la dérive des
+        // horloges sans ralentir la musique quand la file approche du vide.
+        const double target = std::clamp(1.0 + 0.04 * (queued / cushion - 0.9), 0.99, 1.01);
+        const double slew = 1.0 / std::max(1.0, sampleRate * 0.035);
+        const double fade = std::max(1.0, sampleRate * 0.003);
+        size_t i = 0;
+        for (; i < frames && r < w; ++i) {
+            const uint64_t remaining = (w - r) / 2;
+            const uint64_t next = remaining > 1 ? r + 2 : r;
+            const double phase = clock.phase;
+            clock.speed += (target - clock.speed) * slew;
+            clock.phase += clock.speed;
+            const auto advance = uint64_t(clock.phase);
+            clock.phase -= double(advance);
+            // Descendre avant le dernier échantillon, même si le vide se produit
+            // à la jonction de deux callbacks. La reprise utilise la même rampe.
+            const double tailGain = advance >= remaining ? 0.0 : double(remaining - 1) / fade;
+            clock.gain = std::min({1.0, clock.gain + 1.0 / fade, tailGain});
+            for (size_t channel = 0; channel < 2; ++channel) {
+                const double a = buf_[(r + channel) & mask_];
+                const double b = buf_[(next + channel) & mask_];
+                dst[2 * i + channel] = float((a + phase * (b - a)) * clock.gain);
+            }
+            r += 2 * std::min(advance, remaining);
+        }
+        std::fill(dst + 2 * i, dst + 2 * frames, 0.0f);
+        r_.store(r, std::memory_order_release);
+        return i;
     }
 
     // Vide l'anneau (consommateur). Sert à amorcer/relancer après une coupure.
