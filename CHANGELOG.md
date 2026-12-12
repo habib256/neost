@@ -118,6 +118,8 @@ créé. [Détail par puce](docs/IMPLEMENTED.md) ·
   ligne ne retombe plus sur la ligne précédente. Jugé au pixel sur image aléatoire par
   `tools/run_stcpu_counter_write.py`, 36 cas identiques. Le défileur de Kryos (ICE) est lisible, POV 136 reconnaît le
   STE, et la dernière ligne d’E605 et de Tekila est juste. États au format v94.
+- **Closure jugée sur un vrai STE.** La capture de la VideoDB de DHS départage NeoST et Hatari : écart de 0,2 pixel pour
+  NeoST, 0,8 pour Hatari. La ligne stabilisée en haute résolution n’efface plus ses 11 dernières colonnes.
 - **Vidéos de vrais Atari.** `data/dhs_videodb_atari.tsv` recense 252 captures de la VideoDB de DHS faites sur ST, STE, Mega STE
   et Falcon. *Death of the Left Border* sur STE y est identique à NeoST.
 - **YM2149.** `MOVEM` paie 4 cycles tous les quatre mots : treize instructions au cycle relevé sur un STF.

@@ -1650,13 +1650,14 @@ void Shifter::renderGlueFrame() {
                              // de la résolution dans ce Shifter a été réglé par son auteur sur
                              // Closure (gstshifter.v:150, « Closure demo likes it », gstmcu d14f43b
                              // puis efd6585, 2019) : réglage sur le logiciel réel, protocole inconnu.
-                             // [F] Pixel : −7 (RTL corrigé) contre −6 (Hatari) ; le décalage du
-                             //     RTL est un réglage déduit, pas une mesure. Tranché par : une
-                             //     capture de Closure sur un vrai STE.
+                             // [A] rapporté : capture composite d'un vrai STE (VideoDB de DHS n° 799, YouTube
+                             //     w1h-LmqgGZU, 1080p50), calée sur la page de texte de la démo. Six images du
+                             //     logo : écart de 0,15 à 0,2 px avec −7, 0,8 avec −6. L'image y remplit la
+                             //     ligne jusqu'à la colonne 416 : pas de queue vide ici, au contraire des
+                             //     11 colonnes noires reprises d'Hatari jusqu'au 2026-12-12.
                              NEOST_F("shifter.hi_stab_ste_geometry");
                              medSrcBytes -= 4;
                              shEff = -7;                  // 4 + scrollFinal(−11)
-                             blankTailFrom = W - 11;
                          } else if (bm & glue::LEFT_OFF_MED) {   // stab med (Closure STF)
                              // Aussi la ligne stabilisée en haute seule du STF (WS2) : même
                              // recopie que le stab moyen, comme Hatari ([D] video.c:1811-1824

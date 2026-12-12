@@ -180,16 +180,20 @@ ici ne figure que ce qui demande une décision ou une source. Le 68000 lui-même
   (2026-11-11) : palette 0 tant qu'aucune mesure ni document ne tranche ; passer au noir
   déplacerait les références `hatari` à bordure visible. Tranche : une capture sur machine.
   ⚠ Le schéma 4118 est le shifter de la Panther ; aucun schéma du Shifter ST n'est disponible.
-- **Closure : ligne stabilisée en haute résolution** · P2 ⏸ matériel · [F] · 2026-12-05 — la ligne `hi@0 · 50 Hz@8 · lo@16` (STE) / `hi@4 · 50 Hz@12 · lo@20` (WS2) est recopiée en ligne stabilisée (`HI_STAB`, étalons `closure_ste`, `closure_ws2`). Restent inconnus : (1) le pixel du STE, décalage −7 (banc RTL corrigé de 2 à 4 cycles) contre −6 (Hatari), image entière à 1 px ; (2) la fenêtre : seuls 16 cycles sont reconnus, le RTL corrigé rend une autre géométrie à 20 et une ligne instable à 24 ; (3) la géométrie WS2, reprise du stab moyen sans modèle du STF, alors que l'auteur annonce WS2 « depending on Shifter state » (STNICCC 2015, diapo 20) ; (4) le défaut rapporté sur un vrai 1040 STe (Buckethead, pouet 2017-02-18 : lignes noires de ~32 px toutes les 2-3 lignes, écran non nommé), que rien ne modélise (sous-état « every other 16 pixels black » ?). Tranche : une capture vidéo de Closure sur un vrai STE et sur un STF en WS2 (aucune trouvée : la vidéo MiSTer `LUEsgcTHlDI` tourne sur le cœur FX CAST en mode ST). Sondes : `NEOST_F` `glue.hi_stab_window`, `shifter.hi_stab_ste_geometry`, `shifter.hi_stab_stf_geometry`. → `docs/CLOSURE_CHANTIER.md` § Cycle 8
+- **Closure : ligne stabilisée en haute résolution, restes** · P3 ⏸ matériel · [F] · 2026-12-12 — le STE est tranché : sur
+  la capture d'un vrai STE (VideoDB de DHS n° 799), le logo est net, à 0,2 px de NeoST, et remplit la ligne jusqu'à la
+  colonne 416 ([dossier](docs/CLOSURE_CHANTIER.md)). Restent la géométrie du STF en WS2, reprise du stab moyen, et le défaut
+  rapporté sur un vrai 1040 STe (Buckethead, pouet 2017-02-18 : lignes noires de ~32 px, écran non nommé). Tranché
+  par : une capture de Closure sur un STF en WS2.
 - **STE, plein écran avec scroll fin : colonne absolue et autres dates** · P3 ⏸ matériel · [F] — réglé quand la basse
   résolution revient au cycle 8, 12 ou 16 (`tools/run_stcpu_shifter.py`, 20 cas identiques au modèle ; étalons E605,
   Big Wobble et Tekila, cette dernière attestée sur un vrai STE). À 20 cycles le modèle donne un autre alignement, non
   porté : aucun logiciel connu. Tranché par : une capture de ces lignes sur un STE. La suite naturelle est la logique
   de recharge du Shifter (item ci-dessous), qui calculerait tous les cas.
 - **STE : juger NeoST sur les vidéos de vrais Atari de la VideoDB de DHS** · P2 ⭘ · [A] rapporté — 252 captures
-  ([`data/dhs_videodb_atari.tsv`](data/dhs_videodb_atari.tsv) : 148 ST, STE et Mega STE, 104 Falcon). *Death of the Left Border* sur
-  STE concorde (2026-12-12). À faire d'abord : *{Closure}* sur un vrai STE (`w1h-LmqgGZU`), qui départage le pixel du
-  cas `HI_STAB` ; *Bad Taste* (Mega STE), *Pacemaker*, *Atari STe 20 year megademo*. La vidéo composite ne donne pas le
+  ([`data/dhs_videodb_atari.tsv`](data/dhs_videodb_atari.tsv) : 148 ST, STE et Mega STE, 104 Falcon). Concordent le 2026-12-12 : *Death of the
+  Left Border* et *{Closure}* (STE, au cinquième de pixel), *Pacemaker* (STE) et *Bad Taste* (Mega STE), scène par scène
+  jusqu'à la fin. À faire : *Atari STe 20 year megademo* (fiche n° 258, fichier absent du serveur ce jour-là). La vidéo composite ne donne pas le
   pixel absolu, seulement l'ordre des plans et les écarts entre lignes.
 - **STE : basse et moyenne résolution sur une même ligne** · P2 ⭘ · [D-RTL] — VibeCoding (Defence Force, source publique
   Dhebug/Sommarhack-2025) : la moitié droite est un texte en moyenne résolution, encore illisible depuis que le
