@@ -2,7 +2,9 @@
 """Falcon030 : un programme AUTO joue une rampe 16 bits stéréo par le DMA son du Crossbar.
 
 Le programme (A:\\AUTO\\RAMP.PRG, disquette FAT12 générée) passe en superviseur, écrit à
-$300000 une rampe de 1000 échantillons (gauche +64 par échantillon, droite = -gauche),
+$300000 une rampe de 1000 échantillons (gauche démarre à 1 et monte de 64,
+droite = -gauche). La rampe évite -32768, dont l'opposé ne tient pas sur 16 bits.
+Le programme
 programme le début et la fin de trame ($FF8903-07, $FF890F-13), le mode 16 bits stéréo
 à 50 kHz ($FF8921 = $43) et lance la lecture en boucle ($FF8901 = 3), puis pose « SND! »
 à $200000. La matrice garde son réglage du reset (DAC ← DMA lecture, horloge 25,175 MHz).
@@ -52,7 +54,7 @@ N, K = 1000, 64
 PROGRAM = [
     0x42A7, 0x3F3C, 0x0020, 0x4E41, 0x5C8F,            # Super(0)
     0x41F9, 0x0030, 0x0000,                            # lea $300000,a0
-    0x343C, N - 1, 0x7600,                             # move.w #N-1,d2 ; moveq #0,d3
+    0x343C, N - 1, 0x7601,                             # move.w #N-1,d2 ; moveq #1,d3
     0x30C3, 0x3803, 0x4444, 0x30C4,                    # move.w d3,(a0)+ ; d4 = -d3 ; move.w d4,(a0)+
     0xD67C, K, 0x51CA, 0xFFF2,                         # add.w #K,d3 ; dbra d2,boucle
     0x2208, 0x203C, 0x0030, 0x0000,                    # move.l a0,d1 ; move.l #$300000,d0
@@ -81,6 +83,7 @@ def dsp_ssi(network=False):
     d.movep_imm(0x21, 0x0001F8)                       # PCC : SSI (et SCI)
     d.movei(d.X0, SSI_INC)
     d.alu(d.CLR_A)
+    d.movei(d.A1, 0x100)                               # mot SSI initial = 1, évite $8000
     d.label("loop")
     d.wait_pp(0x2E, 6); d.movep_to(d.A1, 0x2F)        # gauche = rampe
     d.alu(d.TFR_A_B); d.alu(d.NEG_B)
@@ -200,11 +203,13 @@ def judge_ramp(left, right, period, label):
     levels = len({a for a, _ in tail})
     if opposite < 0.95 or levels < 1000:
         return f"{label} not recognised (L = -R on {opposite:.3f}, {levels} levels)", ""
-    # Un repli peut s'étaler sur deux échantillons du dump (rééchantillonnage) : une chute ne
-    # compte qu'à plus de 8 échantillons de la précédente.
+    # Le rééchantillonnage peut répartir un repli sur deux échantillons, et la sortie
+    # casque réduit sa crête. Mesurer la chute sur deux pas et la rapporter à la
+    # dynamique de la rampe mesurée. Ne compter qu'un repli dans huit échantillons.
     wraps = []
-    for i in range(first + 1, len(rising)):
-        if rising[i - 1] - rising[i] > 16384 and (not wraps or i - wraps[-1] > 8):
+    threshold = (max(rising[first:]) - min(rising[first:])) / 4
+    for i in range(first + 2, len(rising)):
+        if rising[i - 2] - rising[i] > threshold and (not wraps or i - wraps[-1] > 8):
             wraps.append(i)
     if len(wraps) < 10:
         return f"{label} does not loop ({len(wraps)} wraps)", ""
