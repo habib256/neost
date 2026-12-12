@@ -1,6 +1,6 @@
 # Community 293
 
-> 16 nodes
+> 17 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **.save()** (5 connections) — `tests/ikbd_response_logic.cpp`
 - **.command()** (3 connections) — `tests/ikbd_response_logic.cpp`
 - **.advance()** (2 connections) — `tests/ikbd_response_logic.cpp`
+- **.ready()** (2 connections) — `tests/ikbd_response_logic.cpp`
 - **.due()** (2 connections) — `tests/ikbd_response_logic.cpp`
 - **.froggies()** (2 connections) — `tests/ikbd_response_logic.cpp`
 - **vector** (2 connections)
@@ -29,7 +30,7 @@
 - [Community 292](Community_292.md) (2 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
 - [Community 437](Community_437.md) (1 shared connections)
-- [Community 213](Community_213.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 
@@ -37,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 22 (71%)
-- INFERRED: 9 (29%)
+- EXTRACTED: 22 (69%)
+- INFERRED: 10 (31%)
 - AMBIGUOUS: 0 (0%)
 
 ---

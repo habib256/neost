@@ -1,6 +1,6 @@
 # Community 68
 
-> 87 nodes
+> 54 nodes
 
 ## Key Concepts
 
@@ -9,53 +9,52 @@
 - **whenUnparked()** (17 connections) — `src/web/main_web.cpp`
 - **neost_insert_cd()** (8 connections) — `src/web/main_web.cpp`
 - **neost_mount_hd()** (8 connections) — `src/web/main_web.cpp`
-- **presentFrame()** (8 connections) — `src/web/main_web.cpp`
-- **configureMegaCpu()** (6 connections) — `src/web/main_web.cpp`
-- **mainLoopBody()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_autostart()** (6 connections) — `src/web/main_web.cpp`
-- **neost_set_gemdos()** (6 connections) — `src/web/main_web.cpp`
 - **presetAt()** (6 connections) — `src/web/main_web.cpp`
+- **presetQuery()** (6 connections) — `src/web/main_web.cpp`
 - **neost_load_state()** (5 connections) — `src/web/main_web.cpp`
 - **neost_load_tos()** (5 connections) — `src/web/main_web.cpp`
 - **neost_preset_current()** (5 connections) — `src/web/main_web.cpp`
-- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
-- **neost_web_parked_frame()** (5 connections) — `src/web/main_web.cpp`
-- **replaceWhenUnparked()** (5 connections) — `src/web/main_web.cpp`
-- **runDueFrames()** (5 connections) — `src/web/main_web.cpp`
-- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
-- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
-- **touchRight()** (5 connections) — `src/web/main_web.cpp`
 - **Le paquet se montre : trois démos embarquées, et le frontend web reprend la main (2026-08-30)** (5 connections) — `CHANGELOG.md`
 - **announceDriveA()** (4 connections) — `src/web/main_web.cpp`
-- **applyDeferred()** (4 connections) — `src/web/main_web.cpp`
-- **coldBoot()** (4 connections) — `src/web/main_web.cpp`
-- *... and 62 more nodes in this community*
+- **neost_hard_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_mount_disk()** (4 connections) — `src/web/main_web.cpp`
+- **neost_plug_port()** (4 connections) — `src/web/main_web.cpp`
+- **neost_preset_query()** (4 connections) — `src/web/main_web.cpp`
+- **neost_reset()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_cart_key()** (4 connections) — `src/web/main_web.cpp`
+- **neost_set_dongles()** (4 connections) — `src/web/main_web.cpp`
+- **neost_boot_rom()** (3 connections) — `src/web/main_web.cpp`
+- **neost_cart_key_label()** (3 connections) — `src/web/main_web.cpp`
+- **neost_eject_hd()** (3 connections) — `src/web/main_web.cpp`
+- **neost_get_dongles()** (3 connections) — `src/web/main_web.cpp`
+- **neost_get_port_device()** (3 connections) — `src/web/main_web.cpp`
+- **neost_preset_id()** (3 connections) — `src/web/main_web.cpp`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Community 196](Community_196.md) (6 shared connections)
-- [Community 244](Community_244.md) (6 shared connections)
-- [Community 372](Community_372.md) (6 shared connections)
-- [Community 573](Community_573.md) (6 shared connections)
-- [Community 127](Community_127.md) (5 shared connections)
-- [Community 371](Community_371.md) (4 shared connections)
+- [Community 273](Community_273.md) (17 shared connections)
+- [Community 372](Community_372.md) (12 shared connections)
+- [Community 394](Community_394.md) (11 shared connections)
+- [Community 573](Community_573.md) (9 shared connections)
+- [Community 543](Community_543.md) (9 shared connections)
+- [Community 182](Community_182.md) (6 shared connections)
+- [Community 54](Community_54.md) (5 shared connections)
+- [Community 244](Community_244.md) (4 shared connections)
+- [Community 10](Community_10.md) (4 shared connections)
 - [Community 475](Community_475.md) (4 shared connections)
-- [Community 130](Community_130.md) (4 shared connections)
 - [Community 24](Community_24.md) (3 shared connections)
-- [Community 42](Community_42.md) (3 shared connections)
-- [Community 594](Community_594.md) (3 shared connections)
-- [Community 557](Community_557.md) (3 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
 
 ## Source Files
 
 - `CHANGELOG.md`
-- `src/io/GemdosHd.hpp`
 - `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 243 (88%)
-- INFERRED: 34 (12%)
+- EXTRACTED: 202 (90%)
+- INFERRED: 22 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

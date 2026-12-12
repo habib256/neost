@@ -1,32 +1,30 @@
 # Community 543
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **make_overscan_lr.py** (9 connections) — `tools/make_overscan_lr.py`
-- **w()** (4 connections) — `tools/make_overscan_lr.py`
-- **dbra()** (3 connections) — `tools/make_overscan_lr.py`
-- **lea_pc()** (3 connections) — `tools/make_overscan_lr.py`
-- **bra_s()** (2 connections) — `tools/make_overscan_lr.py`
-- **l()** (2 connections) — `tools/make_overscan_lr.py`
-- **label()** (2 connections) — `tools/make_overscan_lr.py`
-- **wsum()** (2 connections) — `tools/make_overscan_lr.py`
+- **neost_touch_tap()** (5 connections) — `src/web/main_web.cpp`
+- **touchFrameDone()** (5 connections) — `src/web/main_web.cpp`
+- **touchLeft()** (5 connections) — `src/web/main_web.cpp`
+- **touchRight()** (5 connections) — `src/web/main_web.cpp`
+- **neost_touch_buttons()** (4 connections) — `src/web/main_web.cpp`
+- **neost_touch_mouse()** (4 connections) — `src/web/main_web.cpp`
 
 ## Relationships
 
-- [Community 79](Community_79.md) (4 shared connections)
-- [Community 3](Community_3.md) (4 shared connections)
-- [Community 478](Community_478.md) (1 shared connections)
+- [Community 68](Community_68.md) (9 shared connections)
+- [Community 273](Community_273.md) (2 shared connections)
+- [Community 69](Community_69.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/make_overscan_lr.py`
+- `src/web/main_web.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (78%)
-- INFERRED: 4 (22%)
+- EXTRACTED: 19 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -220,6 +220,13 @@ struct VideoCounter {
     int64_t  restartBase   = -1;  // base relatchée au restart de fin de trame ; −1 = pas encore, cf. restartVideoCounter
     int      restartLine   = 0;   // ligne absolue du restart effectué
     int      stopInc       = 0;   // ≙ VideoRasterDelayedInc (appliqué par endVideoLine)
+    // Compteur réécrit pendant que la ligne se lit : à partir de l'octet `byte` de la ligne, les mots
+    // viennent de l'adresse normale + `delta`. Huit suffisent (quatre MOVEP ou huit MOVE.B en 115 mots) ;
+    // au-delà, la dernière remplace.
+    struct Splice { uint16_t byte = 0; int32_t delta = 0; };
+    static constexpr int kMaxSplices = 8;
+    std::array<Splice, kMaxSplices> splices{};
+    uint8_t  spliceCount   = 0;
 
     // --- Écritures (A32, 2026-11-11) : SEULES ces méthodes modifient l'état ci-dessus. Les
     // calculs qui dépendent de la Glue et du faisceau (octets lus par ligne, position, fenêtre
@@ -230,7 +237,17 @@ struct VideoCounter {
     enum class WriteMode { Immediate, DelayedAbsolute, DelayedRelative };
 
     void resetAll() { frameBase = 0; lineBase = 0; lineY = 0; restartBase = -1; restartLine = 0; }
-    void clearPendingWrites() { delayedOffset = 0; delayedAddr = -1; }
+    void clearPendingWrites() { delayedOffset = 0; delayedAddr = -1; spliceCount = 0; }
+    void addSplice(int byte, int delta) {
+        if (spliceCount < kMaxSplices) ++spliceCount;
+        splices[spliceCount - 1] = { static_cast<uint16_t>(byte), delta };
+    }
+    // Écart d'adresse du mot placé à l'octet `byte` de la ligne en cours.
+    int spliceDelta(int byte) const {
+        int d = 0;
+        for (int i = 0; i < spliceCount; ++i) if (byte >= splices[i].byte) d = splices[i].delta;
+        return d;
+    }
     void clearStopInc() { stopInc = 0; }
     void setStopInc(int inc) { stopInc = inc; }
     // Fin de VSYNC : retenir la dernière base, y compris une écriture après le
@@ -267,6 +284,7 @@ struct VideoCounter {
             stopInc = 0;
         }
         lineBase &= mask;
+        spliceCount = 0;
         ++lineY;
     }
     // Écriture $FF8205/07/09 : `an` nouvelle adresse, `cur` compteur courant (port de
@@ -432,6 +450,11 @@ public:
     // État du Falcon (lot K) : trame du VIDEL côté Shifter (géométrie verrouillée, cadence),
     // après le VIDEL lui-même (Bus::serializeFalcon), dont l'image redevient celle affichée.
     void serializeVidelFrame(StateArchive& ar, bool hasPixelUnits);
+    void serializeCounterWrites(StateArchive& ar) {   // format v94
+        ar(counterWritten_); ar(counterSplit_); ar(vc_.spliceCount);
+        ar.check(vc_.spliceCount <= VideoCounter::kMaxSplices, "Shifter::vc_.spliceCount hors bornes");
+        for (VideoCounter::Splice& s : vc_.splices) { ar(s.byte); ar(s.delta); }
+    }
     bool videlFrameShown();          // l'image affichée est celle que la reprise re-dériverait
     // La trame COURANTE retire-t-elle une bordure (overscan démo : haut/bas via
     // glue_.vOverscan, gauche/droite via glue_.bordersTrick) ? Signal MATÉRIEL de la Glue,
@@ -625,6 +648,7 @@ private:
     // stride (+2 si scroll fin = prefetch d'un mot), applique l'offset compteur
     // différé puis les valeurs HSCROLL/LINEWIDTH en attente. Appelée par renderLine.
     void endVideoLine();
+    void commitLinesBeforeBeam();
     // --- Capture PAR LIGNE des octets lus par le shifter (esprit Video_CopyScreenLine
     // d'Hatari : la RAM vidéo est échantillonnée AU FIL DU FAISCEAU, ligne par ligne,
     // jamais en fin de trame). Indispensable aux moteurs à UN buffer qui dessinent
@@ -832,6 +856,9 @@ private:
     // suivante le prend par le chemin différé habituel (newHwScrollCount_).
     struct ScrollWrite { int32_t frameCycle; uint8_t count; };
     std::vector<ScrollWrite> scrollWrites_;
+    // Compteur vidéo écrit dans la trame : les lignes suivantes se capturent ; coupé en pleine ligne : la
+    // trame repasse par renderGlueFrame, seul rendu qui lit ces captures (format v94).
+    bool counterWritten_ = false, counterSplit_ = false;
     std::array<uint16_t, 16> frameStartPalette_{};  // palette au début de trame (base du replay)
     uint16_t leftBorderPal0_ = 0;                   // registre 0 de la ligne PRÉCÉDENTE (couleur du
                                                     // bord GAUCHE : sorti cyc ~0-56 AVANT l'écriture

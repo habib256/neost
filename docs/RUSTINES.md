@@ -26,7 +26,7 @@ Relevé du 2026-12-12 : Hatari @ `36a8acf0`, Steem SSE 4.2.1 @ SVN r1514 (branch
 | **Delirious Demo IV**, protection | Hatari `video.c:1409-1413` | au PC `$2110`, force la basse résolution | compteur lu entre une bascule haute et une basse sur la même ligne | **inutile** (2026-12-12) : la démo passe sa protection et charge son menu sans rustine |
 | **Closure** (Sync) en WS2 | Hatari `video.c:1811-1824` | reconnaît deux `move.w` et pose la géométrie du stabilisateur moyen | haute résolution tenue 16 cycles, 4 → 20 | remplacée par une fenêtre de cycles ; géométrie [F] |
 | **Closure** (Sync) sur STE | Hatari `video.c:1826-1839`, `3986-3992` | idem, de 0 à 16, décalage −10 « should be measured on real STE » | même bascule, Shifter du STE | remplacée par une fenêtre de cycles ; pixel [F] |
-| **Death of the Left Border** (TNT) | Hatari `video.c:1841-1854` | au PC `$72C`, décale de 13 pixels | haute résolution tenue 16 cycles sans stabilisateur, STF | non reprise ; média absent |
+| **Death of the Left Border** (TNT) | Hatari `video.c:1841-1854` | au PC `$72C`, décale de 13 pixels | haute résolution tenue 16 cycles sans stabilisateur, STF | **inutile sur STE** (2026-12-12) : image identique à la capture d'un vrai STE (VideoDB de DHS n° 129) ; sur ST, plans décalés, comme la démo l'annonce pour certaines machines |
 | **Gen4 Demo** (Ziggy / OVR) | Hatari `video.c:3090-3105` | cherche « iggy » en `$C000`, annule un retrait « gauche + 2 » | bordure haute ouverte 4 cycles trop tard après un double `STOP` | non reprise ; média absent |
 | **Lethal Xcess** (annoncé « wod2 ») | Hatari `mfp.c:1422-1429` | au PC `$14D72`, ajoute une gigue aléatoire de ±2 cycles au timer | dérive entre les quartz du CPU et du MFP | non reprise ; horloges séparées ([étude](CASE_STUDIES.md)) |
 | **Utopos**, **Double Bubble 2000** | Hatari `ikbd.c:2243-2249` | envoie un paquet joystick dès la commande `$14` | délai d'émission du 6301 après `$14` | **héritée** (`Ikbd.cpp`, commande `$14`) ; règle de la ROM connue [C] |
@@ -46,7 +46,7 @@ Relevé du 2026-12-12 : Hatari @ `36a8acf0`, Steem SSE 4.2.1 @ SVN r1514 (branch
 
 | Sujet | Où | Ce qui est compensé | NeoST |
 |---|---|---|---|
-| Écriture du compteur vidéo en DE | Steem `mmu.cpp:739-763` | pointeur d'affichage changé seulement pour l'octet bas, « this is hacky » | adresse exacte en fin de ligne ; reste de la ligne non modélisé |
+| Écriture du compteur vidéo en DE | Steem `mmu.cpp:739-763` | pointeur d'affichage changé seulement pour l'octet bas, « this is hacky » | **comprise** (2026-12-12) : les mots restants viennent de la nouvelle adresse, puis LINEWID s'ajoute (`run_stcpu_counter_write.py`) |
 | Retrait gauche affiché 4 pixels plus loin | Steem `shifter.cpp:601-608` | « the most tricky part of our hack » | repère du faisceau [F], `shifter.leftoff_beam_ref` |
 | Amorçage du DMA en écriture | Steem `iow.cpp:484`, `535` | reconnaît un `MOVE.W` ou `MOVE.L` vers le registre | 33ᵉ bloc contre 32ᵉ, ouvert au TODO |
 | Durée d'un transfert Microwire | Steem `parameters.h:501` | 144 cycles, « quite the hack, TODO » | modèle bit à bit |

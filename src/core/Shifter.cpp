@@ -222,6 +222,7 @@ void Shifter::reset() {
     glue_.syncWrites.clear();
     colorWrites_.clear();
     scrollWrites_.clear();
+    counterWritten_ = counterSplit_ = false;
     paletteAccesses_ = 0;
     spec512Active_   = false;
     glue_.bordersTrick    = false;
@@ -390,6 +391,7 @@ void Shifter::beginFrame() {
     // écritures palette de CETTE trame seront rejouées par-dessus, datées).
     colorWrites_.clear();
     scrollWrites_.clear();
+    counterWritten_ = counterSplit_ = false;
     paletteAccesses_ = 0;
     spec512Active_   = false;
     frameStartPalette_ = palette;
@@ -1135,7 +1137,7 @@ void Shifter::finishFrame() {
     const bool stoppedLine = std::any_of(lineScrollSnap_.begin(), lineScrollSnap_.end(),
         [](uint8_t m) { return (m & 0x80) != 0; });
     if ((bordered() && diagnosticCapturePan()) || reframe || glue_.bordersTrick || spec512Active_ || maskedLine || shifterStopLine_ >= 0 || stoppedLine
-        || !glue_.phaseEvents.empty() || !scrollWrites_.empty()
+        || !glue_.phaseEvents.empty() || !scrollWrites_.empty() || counterSplit_
         || glue_.vblankAtLine(vg.dispStartLine + vg.displayLines - 1))
         renderGlueFrame();
 
@@ -2078,9 +2080,7 @@ uint8_t Shifter::read8(uint32_t addr) {
     if (addr == 0xFF820D)
         return (machineIsSte(bus_.machine) || machineHas68030(bus_.machine))
             ? static_cast<uint8_t>(videoBase) : 0xFF;
-    // Une écriture du compteur pendant le DE est en attente (vc_.delayedOffset) : la
-    // relecture doit déjà la refléter (port Video_ScreenCounter_ReadByte qui ajoute
-    // VideoCounterDelayedOffset & ~1 à l'adresse calculée).
+    // Une écriture en attente sur la ligne en cours se relit aussitôt : videoCounter() l'ajoute.
     if (addr == 0xFF8205 || addr == 0xFF8207 || addr == 0xFF8209) {
         // Wait-state de la lecture du compteur vidéo $FF8205/07/09. La VALEUR est
         // échantillonnée au cycle d'ACCÈS (avant tout wait, façon Hatari
@@ -2095,8 +2095,7 @@ uint8_t Shifter::read8(uint32_t addr) {
         // (spec512/overscan_top/scroll/glue 19-0). L'ancien commentaire « +2 requis sinon
         // LX/EL noir » datait d'AVANT RAM_SLOT défaut-ON → périmé. Override : NEOST_VC_WAIT.
         const bool tt = bus_.machine == MachineType::Tt;
-        const uint32_t vc = tt ? videoCounter()
-                               : (videoCounter() + (vc_.delayedOffset & ~1)) & kVideoAddrMask;
+        const uint32_t vc = videoCounter();
         static const int vcWait = [] { const char* s = std::getenv("NEOST_VC_WAIT"); return s ? std::atoi(s) : 0; }();
         if (vcWait && bus_.cpu) bus_.cpu->addBusWaitCycles(vcWait);
         // DEBUG (oracle Hatari `--trace video_addr`) : trace chaque lecture du compteur
@@ -2237,6 +2236,7 @@ void Shifter::write8(uint32_t addr, uint8_t v) {
         // (NewLineWidth, cf. endVideoLine). Étalon : Pacemaker (bump mapping).
         case 0xFF820F:
             if (ste) {
+                commitLinesBeforeBeam();
                 int line = 0, cyc = 0;
                 const Geometry g = geometry();
                 const bool active = beamPos(line, cyc) && beamLineActive(line);
@@ -2302,6 +2302,7 @@ void Shifter::write8(uint32_t addr, uint8_t v) {
             if (!ste) NEOST_F("shifter.st_8264_void_a");
             if (ste) {
                 syncCpuBus();
+                commitLinesBeforeBeam();
                 const uint8_t sc  = v & 0x0F;
                 const bool    lds = (addr == 0xFF8265);
                 // $FF8264 : mémorise l'octet BRUT pour la relecture (Hatari laisse

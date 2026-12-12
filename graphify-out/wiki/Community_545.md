@@ -1,29 +1,27 @@
 # Community 545
 
-> 8 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **DateTime** (8 connections) — `src/io/Rtc.hpp`
-- **day** (1 connections) — `src/io/Rtc.hpp`
-- **hour** (1 connections) — `src/io/Rtc.hpp`
-- **min** (1 connections) — `src/io/Rtc.hpp`
-- **month** (1 connections) — `src/io/Rtc.hpp`
-- **sec** (1 connections) — `src/io/Rtc.hpp`
-- **wday** (1 connections) — `src/io/Rtc.hpp`
-- **year** (1 connections) — `src/io/Rtc.hpp`
+- **assert_bars()** (4 connections) — `tools/run_libretro.py`
+- **case_program()** (4 connections) — `tools/run_libretro.py`
+- **case_zip_program()** (4 connections) — `tools/run_libretro.py`
+- **Le programme généré tourne : ses seize couleurs à l'écran, sans redémarrage.** (1 connections) — `tools/run_libretro.py`
+- **Un jeu GEMDOS zippé : l'arbre extrait une fois, le programme démarre sur C:.** (1 connections) — `tools/run_libretro.py`
+- **Un .TOS démarre seul depuis son dossier, monté en C:.** (1 connections) — `tools/run_libretro.py`
 
 ## Relationships
 
-- [Community 177](Community_177.md) (1 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
 
 ## Source Files
 
-- `src/io/Rtc.hpp`
+- `tools/run_libretro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

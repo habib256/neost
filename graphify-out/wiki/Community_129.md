@@ -1,6 +1,6 @@
 # Community 129
 
-> 70 nodes
+> 69 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **.catalog()** (3 connections) — `src/io/CdImage.hpp`
 - **.error()** (3 connections) — `src/io/CdImage.hpp`
 - **.rawStored()** (3 connections) — `src/io/CdImage.hpp`
-- *... and 45 more nodes in this community*
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [Community 53](Community_53.md) (36 shared connections)
-- [Community 557](Community_557.md) (4 shared connections)
-- [Community 548](Community_548.md) (3 shared connections)
+- [Community 53](Community_53.md) (38 shared connections)
+- [Community 472](Community_472.md) (3 shared connections)
 - [Community 127](Community_127.md) (2 shared connections)
-- [Community 292](Community_292.md) (1 shared connections)
+- [Community 4](Community_4.md) (2 shared connections)
 - [Community 333](Community_333.md) (1 shared connections)
 - [Community 64](Community_64.md) (1 shared connections)
-- [Community 594](Community_594.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
-- [Community 609](Community_609.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 548](Community_548.md) (1 shared connections)
+- [Community 677](Community_677.md) (1 shared connections)
 - [Community 475](Community_475.md) (1 shared connections)
+- [Community 557](Community_557.md) (1 shared connections)
+- [Community 182](Community_182.md) (1 shared connections)
+- [Community 707](Community_707.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,8 +54,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 138 (84%)
-- INFERRED: 26 (16%)
+- EXTRACTED: 137 (85%)
+- INFERRED: 25 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

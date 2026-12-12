@@ -1,25 +1,28 @@
 # Community 462
 
-> 4 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Checks** (4 connections) — `tests/fdc_written_marks_logic.cpp`
-- **.equal()** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **count** (1 connections) — `tests/fdc_written_marks_logic.cpp`
-- **failures** (1 connections) — `tests/fdc_written_marks_logic.cpp`
+- **DeviceProfile** (6 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **profileFor()** (3 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **string** (1 connections)
+- **channels** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **detail** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **label** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
+- **match** (1 connections) — `src/audio/MidiDeviceProfiles.hpp`
 
 ## Relationships
 
-- [Community 475](Community_475.md) (1 shared connections)
+- [Community 573](Community_573.md) (2 shared connections)
 
 ## Source Files
 
-- `tests/fdc_written_marks_logic.cpp`
+- `src/audio/MidiDeviceProfiles.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

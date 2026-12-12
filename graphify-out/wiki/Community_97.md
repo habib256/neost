@@ -1,13 +1,15 @@
 # Community 97
 
-> 41 nodes
+> 53 nodes
 
 ## Key Concepts
 
+- **run_falcon_sound.py** (28 connections) — `tools/run_falcon_sound.py`
 - **program_load()** (23 connections) — `tools/run_falcon_dsp.py`
 - **program_streams()** (18 connections) — `tools/run_falcon_dsp.py`
 - **M68** (17 connections) — `tools/run_falcon_dsp.py`
 - **program_misc()** (17 connections) — `tools/run_falcon_dsp.py`
+- **main()** (15 connections) — `tools/run_falcon_sound.py`
 - **program_adc()** (14 connections) — `tools/run_falcon_sound.py`
 - **program_ssi()** (13 connections) — `tools/run_falcon_sound.py`
 - **.emit()** (11 connections) — `tools/run_falcon_dsp.py`
@@ -22,19 +24,20 @@
 - **.l()** (6 connections) — `tools/run_falcon_dsp.py`
 - **m68_name()** (6 connections) — `tools/run_falcon_dsp.py`
 - **m68_wait_until()** (6 connections) — `tools/run_falcon_dsp.py`
-- **.words()** (2 connections) — `tools/run_falcon_dsp.py`
-- **exec_lod()** (2 connections) — `tools/run_falcon_dsp.py`
-- **wait_until()** (2 connections) — `tools/run_falcon_dsp.py`
-- **.__init__()** (1 connections) — `tools/run_falcon_dsp.py`
-- **cond3()** (1 connections) — `tools/run_falcon_dsp.py`
-- **cond4()** (1 connections) — `tools/run_falcon_dsp.py`
-- **cond5()** (1 connections) — `tools/run_falcon_dsp.py`
-- *... and 16 more nodes in this community*
+- **write_audio_in()** (5 connections) — `tools/run_falcon_sound.py`
+- **wave** (5 connections)
+- **judge_adc()** (4 connections) — `tools/run_falcon_sound.py`
+- **judge_ramp()** (3 connections) — `tools/run_falcon_sound.py`
+- **sine_hz()** (3 connections) — `tools/run_falcon_sound.py`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [Community 151](Community_151.md) (15 shared connections)
-- [Community 353](Community_353.md) (10 shared connections)
+- [Community 3](Community_3.md) (25 shared connections)
+- [Community 478](Community_478.md) (7 shared connections)
+- [Community 646](Community_646.md) (5 shared connections)
+- [Community 61](Community_61.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 84 (69%)
-- INFERRED: 37 (31%)
+- EXTRACTED: 125 (77%)
+- INFERRED: 37 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

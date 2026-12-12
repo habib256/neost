@@ -4,12 +4,14 @@
 
 ## Key Concepts
 
-- **.onVbl()** (2 connections) — `src/core/Machine.hpp`
+- **.onVbl()** (4 connections) — `src/core/Machine.hpp`
 - **Fidélité matérielle, suite : Mediach en VBL réels et reset PSG (2026-10-19)** (2 connections) — `CHANGELOG.md`
 
 ## Relationships
 
+- [Community 6](Community_6.md) (1 shared connections)
 - [Community 10](Community_10.md) (1 shared connections)
+- [Community 12](Community_12.md) (1 shared connections)
 - [Community 130](Community_130.md) (1 shared connections)
 
 ## Source Files
@@ -19,8 +21,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 3 (60%)
+- INFERRED: 2 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,18 +1,16 @@
 # Community 266
 
-> 20 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **run_fx68k_bench.py** (22 connections) — `tools/run_fx68k_bench.py`
 - **main()** (14 connections) — `tools/run_fx68k_bench.py`
-- **build()** (8 connections) — `tools/make_fx68k_programs.py`
 - **ipl_sweep()** (7 connections) — `tools/run_fx68k_bench.py`
 - **compare()** (5 connections) — `tools/run_fx68k_bench.py`
 - **run_one()** (5 connections) — `tools/run_fx68k_bench.py`
 - **build_fx68k()** (4 connections) — `tools/run_fx68k_bench.py`
 - **parse()** (4 connections) — `tools/run_fx68k_bench.py`
-- **main()** (3 connections) — `tools/make_fx68k_programs.py`
 - **first_frame_write()** (3 connections) — `tools/run_fx68k_bench.py`
 - **cut()** (2 connections) — `tools/run_fx68k_bench.py`
 - **fmt()** (2 connections) — `tools/run_fx68k_bench.py`
@@ -27,19 +25,18 @@
 
 ## Relationships
 
-- [Community 478](Community_478.md) (8 shared connections)
-- [Community 107](Community_107.md) (6 shared connections)
-- [Community 36](Community_36.md) (4 shared connections)
+- [Community 478](Community_478.md) (7 shared connections)
+- [Community 39](Community_39.md) (4 shared connections)
+- [Community 107](Community_107.md) (4 shared connections)
 - [Community 86](Community_86.md) (2 shared connections)
 
 ## Source Files
 
-- `tools/make_fx68k_programs.py`
 - `tools/run_fx68k_bench.py`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (100%)
+- EXTRACTED: 49 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

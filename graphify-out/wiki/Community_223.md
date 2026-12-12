@@ -1,54 +1,58 @@
 # Community 223
 
-> 41 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **ComposeParams** (22 connections) — `src/core/HeatMapView.hpp`
-- **LevelTable** (16 connections) — `src/core/HeatMapView.hpp`
-- **Segment** (12 connections) — `src/core/HeatMapView.hpp`
-- **Layout** (11 connections) — `src/core/HeatMapView.hpp`
-- **Column** (10 connections) — `src/core/HeatMapView.hpp`
-- **.contains()** (3 connections) — `src/core/HeatMapView.hpp`
-- **.rebuilds()** (2 connections) — `src/core/HeatMapView.hpp`
-- **.trail()** (2 connections) — `src/core/HeatMapView.hpp`
-- **rows** (1 connections) — `src/core/HeatMapView.hpp`
-- **seg** (1 connections) — `src/core/HeatMapView.hpp`
-- **segs** (1 connections) — `src/core/HeatMapView.hpp`
-- **x** (1 connections) — `src/core/HeatMapView.hpp`
-- **changed** (1 connections) — `src/core/HeatMapView.hpp`
-- **cumulative** (1 connections) — `src/core/HeatMapView.hpp`
-- **heat** (1 connections) — `src/core/HeatMapView.hpp`
-- **layout** (1 connections) — `src/core/HeatMapView.hpp`
-- **levels** (1 connections) — `src/core/HeatMapView.hpp`
-- **map** (1 connections) — `src/core/HeatMapView.hpp`
-- **maxCount** (1 connections) — `src/core/HeatMapView.hpp`
-- **now** (1 connections) — `src/core/HeatMapView.hpp`
-- **show** (1 connections) — `src/core/HeatMapView.hpp`
-- **t** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewH** (1 connections) — `src/core/HeatMapView.hpp`
-- **viewW** (1 connections) — `src/core/HeatMapView.hpp`
-- **HeatMap** (1 connections)
-- *... and 16 more nodes in this community*
+- **TtRtc.cpp** (27 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::onEvent()** (11 connections) — `src/io/TtRtc.cpp`
+- **.schedule()** (10 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::read()** (10 connections) — `src/io/TtRtc.cpp`
+- **.ticksAt()** (6 connections) — `src/io/TtRtc.hpp`
+- **.write()** (6 connections) — `src/io/TtRtc.hpp`
+- **.updateEnabled()** (6 connections) — `src/io/TtRtc.hpp`
+- **charconv** (6 connections)
+- **.calendarByte()** (5 connections) — `src/io/TtRtc.hpp`
+- **.updating()** (5 connections) — `src/io/TtRtc.hpp`
+- **.writeCalendar()** (5 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::powerOn()** (5 connections) — `src/io/TtRtc.cpp`
+- **.updateIrq()** (4 connections) — `src/io/TtRtc.hpp`
+- **.cycleAt()** (3 connections) — `src/io/TtRtc.hpp`
+- **.now()** (3 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::disconnect()** (3 connections) — `src/io/TtRtc.cpp`
+- **TtRtc::now()** (3 connections) — `src/io/TtRtc.cpp`
+- **.advanceCalendar()** (2 connections) — `src/io/TtRtc.hpp`
+- **.decode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.encode()** (2 connections) — `src/io/TtRtc.hpp`
+- **.periodicTicks()** (2 connections) — `src/io/TtRtc.hpp`
+- **.dividerRunning()** (2 connections) — `src/io/TtRtc.hpp`
+- **TtRtc::periodicTicks()** (2 connections) — `src/io/TtRtc.cpp`
+- **DateTime** (1 connections)
 
 ## Relationships
 
-- [Community 65](Community_65.md) (10 shared connections)
-- [Community 141](Community_141.md) (10 shared connections)
-- [Community 82](Community_82.md) (5 shared connections)
-- [Community 618](Community_618.md) (3 shared connections)
-- [Community 221](Community_221.md) (1 shared connections)
-- [Community 121](Community_121.md) (1 shared connections)
-- [Community 60](Community_60.md) (1 shared connections)
+- [Community 124](Community_124.md) (23 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 177](Community_177.md) (5 shared connections)
+- [Community 472](Community_472.md) (3 shared connections)
+- [Community 14](Community_14.md) (1 shared connections)
+- [Community 729](Community_729.md) (1 shared connections)
+- [Community 475](Community_475.md) (1 shared connections)
+- [Community 127](Community_127.md) (1 shared connections)
+- [Community 736](Community_736.md) (1 shared connections)
+- [Community 292](Community_292.md) (1 shared connections)
+- [Community 300](Community_300.md) (1 shared connections)
+- [Community 252](Community_252.md) (1 shared connections)
 
 ## Source Files
 
-- `src/core/HeatMapView.hpp`
+- `src/io/TtRtc.cpp`
+- `src/io/TtRtc.hpp`
 
 ## Audit Trail
 
-- EXTRACTED: 67 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 72 (81%)
+- INFERRED: 17 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

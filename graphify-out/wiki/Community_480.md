@@ -1,10 +1,10 @@
 # Community 480
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **Sources de test relevées sur le fer** (10 connections) — `docs/HARDWARE_SOURCES.md`
+- **Sources de test relevées sur le fer** (11 connections) — `docs/HARDWARE_SOURCES.md`
 - **Pour le TT et le Falcon, le débit mémoire est le seul juge du fer** (4 connections) — `docs/HARDWARE_SOURCES.md`
 - **Trois relevés ST/STE nouveaux départagent déjà NeoST et Hatari** (4 connections) — `docs/HARDWARE_SOURCES.md`
 - **Relevés recueillis dans les fils (2026-12-10)** (3 connections) — `docs/HARDWARE_SOURCES.md`
@@ -22,6 +22,7 @@
 - **Refaire les deux acquisitions sur STE** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Suite** (1 connections) — `docs/HARDWARE_SOURCES.md`
 - **Tableau de décision des candidats nouveaux** (1 connections) — `docs/HARDWARE_SOURCES.md`
+- **Vidéos de vrais Atari : VideoDB de DHS (2026-12-12)** (1 connections) — `docs/HARDWARE_SOURCES.md`
 
 ## Relationships
 
@@ -35,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 19 (95%)
+- EXTRACTED: 20 (95%)
 - INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 

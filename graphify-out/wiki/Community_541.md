@@ -14,12 +14,13 @@
 
 ## Relationships
 
-- [Community 557](Community_557.md) (3 shared connections)
-- [Community 127](Community_127.md) (3 shared connections)
+- [Community 573](Community_573.md) (3 shared connections)
 - [Community 475](Community_475.md) (2 shared connections)
-- [Community 499](Community_499.md) (1 shared connections)
+- [Community 557](Community_557.md) (2 shared connections)
+- [Community 79](Community_79.md) (1 shared connections)
 - [Community 12](Community_12.md) (1 shared connections)
-- [Community 573](Community_573.md) (1 shared connections)
+- [Community 472](Community_472.md) (1 shared connections)
+- [Community 391](Community_391.md) (1 shared connections)
 
 ## Source Files
 

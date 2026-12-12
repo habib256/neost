@@ -393,6 +393,8 @@ FULL = FAST + [
     # Une écriture du CPU, la trame qui sort : NeoST contre les RTL, pixel par pixel.
     ("stcpu-counter", "Compteur vidéo du STE, bordure gauche ouverte et scroll fin (fx68k + GSTMCU)",
      [sys.executable, str(TOOLS / "run_stcpu_counter.py")]),
+    ("stcpu-counter-write", "Compteur vidéo du STE réécrit en pleine ligne (image aléatoire, au pixel)",
+     [sys.executable, str(TOOLS / "run_stcpu_counter_write.py")]),
     ("stcpu-shifter", "Shifter du STE, plein écran avec scroll fin (mots affichés, image aléatoire)",
      [sys.executable, str(TOOLS / "run_stcpu_shifter.py")]),
     ("stcpu-raster", "Banc au pixel (fx68k + GSTMCU, une impulsion 60 Hz à chaque date)",

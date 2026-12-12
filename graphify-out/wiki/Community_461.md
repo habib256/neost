@@ -1,33 +1,28 @@
 # Community 461
 
-> 11 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **Action** (12 connections) — `src/io/FalconIde.hpp`
-- **BlockIn** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockOut** (1 connections) — `src/io/FalconIde.hpp`
-- **BlockWritten** (1 connections) — `src/io/FalconIde.hpp`
-- **Complete** (1 connections) — `src/io/FalconIde.hpp`
-- **None** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketChunk** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketDone** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketExec** (1 connections) — `src/io/FalconIde.hpp`
-- **PacketReady** (1 connections) — `src/io/FalconIde.hpp`
-- **ResetDone** (1 connections) — `src/io/FalconIde.hpp`
+- **Comparaison des cœurs libretro** (7 connections) — `docs/LIBRETRO.md`
+- **Bureau sur Mega STE, TT et Falcon** (1 connections) — `docs/LIBRETRO.md`
+- **Configuration matérielle par liste** (1 connections) — `docs/LIBRETRO.md`
+- **Mesure sur Atari ST** (1 connections) — `docs/LIBRETRO.md`
+- **Récupération après arrêt du CPU** (1 connections) — `docs/LIBRETRO.md`
+- **Réglages de la souris relative** (1 connections) — `docs/LIBRETRO.md`
+- **État de réveil vidéo ST** (1 connections) — `docs/LIBRETRO.md`
 
 ## Relationships
 
-- [Community 217](Community_217.md) (1 shared connections)
-- [Community 64](Community_64.md) (1 shared connections)
+- [Community 510](Community_510.md) (1 shared connections)
 
 ## Source Files
 
-- `src/io/FalconIde.hpp`
+- `docs/LIBRETRO.md`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

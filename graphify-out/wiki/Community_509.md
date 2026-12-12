@@ -1,6 +1,6 @@
 # Community 509
 
-> 103 nodes
+> 107 nodes
 
 ## Key Concepts
 
@@ -24,27 +24,27 @@
 - **.stRamWindowEnd()** (12 connections) — `src/core/Bus.hpp`
 - **Plan mémoire et MMU** (12 connections) — `docs/MAME_DIVERGENCES.md`
 - **.romWindowSize()** (11 connections) — `src/core/Bus.hpp`
+- **cpuFastLimit()** (11 connections) — `src/core/Bus.hpp`
 - **.busFaultNSlow()** (10 connections) — `src/core/Bus.hpp`
 - **.rebuildMmuCache()** (10 connections) — `src/core/Bus.hpp`
 - **.addressMask()** (10 connections) — `src/core/Bus.hpp`
-- **cpuFastLimit()** (10 connections) — `src/core/Bus.hpp`
 - **machineHasBlitter()** (10 connections) — `src/core/MachineType.hpp`
-- *... and 78 more nodes in this community*
+- *... and 82 more nodes in this community*
 
 ## Relationships
 
-- [Community 14](Community_14.md) (99 shared connections)
-- [Community 9](Community_9.md) (28 shared connections)
-- [Community 594](Community_594.md) (19 shared connections)
-- [Community 87](Community_87.md) (18 shared connections)
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 127](Community_127.md) (14 shared connections)
-- [Community 557](Community_557.md) (11 shared connections)
+- [Community 14](Community_14.md) (101 shared connections)
+- [Community 9](Community_9.md) (25 shared connections)
+- [Community 87](Community_87.md) (22 shared connections)
+- [Community 127](Community_127.md) (20 shared connections)
+- [Community 27](Community_27.md) (15 shared connections)
+- [Community 594](Community_594.md) (14 shared connections)
+- [Community 54](Community_54.md) (10 shared connections)
 - [Community 635](Community_635.md) (9 shared connections)
-- [Community 24](Community_24.md) (9 shared connections)
-- [Community 12](Community_12.md) (8 shared connections)
-- [Community 475](Community_475.md) (7 shared connections)
+- [Community 10](Community_10.md) (9 shared connections)
 - [Community 141](Community_141.md) (7 shared connections)
+- [Community 130](Community_130.md) (7 shared connections)
+- [Community 221](Community_221.md) (6 shared connections)
 
 ## Source Files
 
@@ -55,14 +55,16 @@
 - `docs/PERFORMANCE.md`
 - `src/core/Bus.cpp`
 - `src/core/Bus.hpp`
+- `src/core/DmaSound.cpp`
 - `src/core/MachineType.hpp`
 - `src/gui/DebugWindows.cpp`
+- `src/io/Fdc.cpp`
 - `tests/mmu_logic.cpp`
 
 ## Audit Trail
 
-- EXTRACTED: 294 (47%)
-- INFERRED: 336 (53%)
+- EXTRACTED: 310 (48%)
+- INFERRED: 341 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

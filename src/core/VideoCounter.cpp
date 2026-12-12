@@ -86,7 +86,7 @@ void Shifter::endVideoLine() {
     // retombe sur la relecture RAM de fin de trame. Discrimine « instant de capture
     // faux » vs « autre cause » quand un moteur redessine en course avec le faisceau.
     static const bool noSnap = envFlag("NEOST_NO_SNAP", false);
-    if (!noSnap && (!glue_.syncWrites.empty() || spec512Active_ || shifterStopLine_ >= 0 || !scrollWrites_.empty()) && bpl > 0 &&
+    if (!noSnap && (!glue_.syncWrites.empty() || spec512Active_ || shifterStopLine_ >= 0 || !scrollWrites_.empty() || counterWritten_) && bpl > 0 &&
         sl >= 0 && sl < static_cast<int>(lineSnapLen_.size())) {
         int n = bpl + scrollCounterAdvance(sl) + 8;
         if (n > kLineSnapBytes - kSnapLead) n = kLineSnapBytes - kSnapLead;
@@ -109,7 +109,7 @@ void Shifter::endVideoLine() {
         // le compteur vc.load_phase_st y est posé, là où décaler la date change le mot.
         for (int i = 0; i < n + kSnapLead; i += 2) {
             const uint16_t word = bus_.videoRead16At(
-                (vc_.lineBase - kSnapLead + i) & kVideoAddrMask,
+                (vc_.lineBase - kSnapLead + i + static_cast<uint32_t>(vc_.spliceDelta(i - kSnapLead))) & kVideoAddrMask,
                 frameStart + lineStart + fetchStart + 6 + (i - kSnapLead) * 2);
             snap[i] = uint8_t(word >> 8); snap[i + 1] = uint8_t(word);
         }
@@ -229,7 +229,15 @@ uint32_t Shifter::videoCounter() {
     fc += kVideoCounterReadOffsetCyc;                   // datation lecture fidèle Hatari (fin d'accès − 8)
     // (NEOST_VC_OFF est déjà intégré à kVideoCounterReadOffsetCyc — ne pas l'ajouter
     // une 2ᵉ fois ici ; l'ancien double-ajout faussait les balayages de calibration.)
-    return vc_.read(fc, *this, lineLenAttrEnv());
+    const uint32_t cur = vc_.read(fc, *this, lineLenAttrEnv());
+    if (vc_.delayedOffset == 0 && vc_.delayedAddr < 0) return cur;
+    // Compteur réécrit pendant cette ligne : la relecture rend la nouvelle valeur aussitôt. [B] STE Developer
+    // Addendum, « Video Modifications ». Exhibiteur : POV 136, qui reconnaît ainsi un STE ; Hatari l'annonce
+    // non géré (doc/compatibility.html).
+    int line = 0, cyc = 0;
+    if (!beamPos(line, cyc) || line - glue_.liveStartHBL != vc_.lineY) return cur;
+    if (vc_.delayedAddr >= 0) return static_cast<uint32_t>(vc_.delayedAddr);
+    return (cur + static_cast<uint32_t>(vc_.delayedOffset)) & kVideoAddrMask;
 }
 
 uint32_t Shifter::ttVideoCounter(int64_t fc) const {
@@ -495,11 +503,37 @@ bool Shifter::beamLineActive(int line) {
     return line >= glue_.liveStartHBL && line < glue_.vdeOff + glue_.blankLines;
 }
 
+// Une écriture STE ne touche que la ligne du faisceau et les suivantes. La fin d'une ligne se sert à la HBL,
+// que le CPU peut devancer de quelques cycles : clore d'abord les lignes finies, sinon LINEWID, le scroll ou le
+// compteur écrits au début de la ligne N retombent sur N-1. [D-RTL] tools/run_stcpu_counter_write.py.
+void Shifter::commitLinesBeforeBeam() {
+    int line = 0, cyc = 0;
+    if (beamPos(line, cyc) && line > 0) commitScanline(line - 1);
+}
+
+static constexpr int kCounterWriteLeadCyc = 6;   // [D-RTL] de la date d'écriture au dernier mot compté
 void Shifter::writeVideoCounterByte(uint32_t addr, uint8_t v) {
     // Octet haut limité comme la base/DMA : adresses vidéo ≤ $3FFFFF sur les machines
     // ≤ 4 Mo (port DMA_MaskAddressHigh — NeoST plafonne la ST-RAM à 4 Mo).
     if (addr == 0xFF8205) v &= 0x3F;
-    const uint32_t cur = videoCounter();                       // adresse courante (brute)
+    commitLinesBeforeBeam();
+    int line = 0, cyc = 0;
+    const Geometry g  = geometry();
+    const bool havePos = beamPos(line, cyc);
+    const int  la      = havePos ? line - glue_.liveStartHBL : -1;
+    const bool active  = havePos && beamLineActive(line);
+    const bool overlapsNext = active && la > vc_.lineY;   // fin de ligne pas encore servie
+    const bool here    = active && la == vc_.lineY;
+
+    // Mots déjà comptés à l'instant de l'écriture. Le compteur est une bascule que chaque LOAD incrémente :
+    // écrit, il repart de la nouvelle valeur, compte les mots RESTANTS de la ligne, puis ajoute LINEWID.
+    // [B] Atari, STE Developer Addendum, 25 mai 1989, « Video Modifications » : l'écriture agit aussitôt.
+    // [D-RTL] fx68k + GSTMCU @ 4a6db7cc, image aléatoire : les mots restants valent (380 − c)/4 sur une ligne
+    // ordinaire, (468 − c)/4 sur une ligne de 230 octets, c = date de l'écriture ; plus rien ensuite.
+    // [D] Hatari video.c:5177 @ f0736b24 garde l'adresse absolue dès la fin nominale du DE (376, 460).
+    const uint32_t cur = !beamClock_ ? videoBase & kVideoAddrMask
+                       : vc_.read(beamClock_() + (here ? -kCounterWriteLeadCyc : kVideoCounterReadOffsetCyc),
+                                  *this, lineLenAttrEnv());
     uint32_t an = vc_.delayedAddr >= 0 ? static_cast<uint32_t>(vc_.delayedAddr)
                                       : (cur + static_cast<uint32_t>(vc_.delayedOffset)) & kVideoAddrMask;
     if (addr == 0xFF8205)      an = (an & 0x00FFFFu) | (uint32_t(v) << 16);
@@ -507,23 +541,19 @@ void Shifter::writeVideoCounterByte(uint32_t addr, uint8_t v) {
     else                       an = (an & 0xFFFF00u) | uint32_t(v);
     an &= ~1u;      // bit 0 forcé à 0 (compteur aligné mot — Hatari [D] video.c:5179 @ f0736b24 addr_new &= ~1)
 
-    int line = 0, cyc = 0;
-    const Geometry g  = geometry();
-    const bool havePos = beamPos(line, cyc);
-    const int  la      = havePos ? line - glue_.liveStartHBL : -1;
-    const bool active  = havePos && beamLineActive(line);
-    // Le MMU commence à lire 16 cycles AVANT le HDE_On quand le scroll fin est armé
-    // AVEC PREFETCH ($FF8265 ; rien via $FF8264) — port Video_GetMMUStartCycle.
-    const int mmuStart = g.lineStartCycle - ((steBorderFlag_ || (hwScrollCount && hwScrollPrefetch)) ? 16 : 0);
-    const bool overlapsNext = active && la > vc_.lineY;   // fin de ligne pas encore servie
-    const bool rightBorder  = active && line < static_cast<int>(glue_.lines.size())
-                           && cyc > glue_.lines[line].displayEndCycle;
+    const int counted = static_cast<int>((cur - vc_.lineBase) & kVideoAddrMask);
+    const int total   = here ? glueLineBytes(line) + scrollCounterAdvance(line) : 0;
+    counterWritten_ = true;
     using WM = VideoCounter::WriteMode;
-    if (!havePos || !active || (cyc <= mmuStart && !overlapsNext) || la < vc_.lineY)
-        vc_.applyWrite(an, cur, WM::Immediate);                 // application immédiate
-    else if (rightBorder || overlapsNext)
-        vc_.applyWrite(an, cur, WM::DelayedAbsolute);           // adresse gardée pour la fin de ligne
-    else
-        vc_.applyWrite(an, cur, WM::DelayedRelative);           // pendant le DE → écart, fin de ligne
+    if (!havePos || !active || la < vc_.lineY || (here && counted == 0))
+        vc_.applyWrite(an, cur, WM::Immediate);                 // rien de lu sur cette ligne
+    else if (overlapsNext || counted >= total)
+        vc_.applyWrite(an, cur, WM::DelayedAbsolute);           // ligne déjà lue : adresse gardée pour sa fin
+    else {
+        vc_.applyWrite(an, cur, WM::DelayedRelative);           // la ligne continue à la nouvelle adresse
+        vc_.addSplice(counted, vc_.delayedOffset);
+        counterSplit_ = true;
+        NEOST_F("shifter.counter_write_mid_line");
+    }
 }
 

@@ -419,6 +419,11 @@ redondantes (`Shifter::recordSyncWrite`, `VideoGlue.cpp:329` ≙ `ShifterFrame.F
   (`VideoCounter::read`). Hatari part du cycle 0 et retire 2 octets (`video.c:1566-1569 @ 36a8acf0`) : 2 octets de
   moins une fois le DE fermé. Avec scroll fin ou mode 336 px, le retrait long précharge 2 octets (`Shifter::prefetchBytes`) ;
   Hatari le fait sur la ligne de 230 octets avec scroll fin seulement. Banc `tools/run_stcpu_counter.py`.
+- **Compteur vidéo du STE écrit pendant l'affichage** · écart voulu · 2026-12-12 — l'écriture agit aussitôt : les mots
+  restants de la ligne viennent de la nouvelle adresse, puis LINEWID s'ajoute ; la relecture rend la nouvelle valeur
+  (`Shifter::writeVideoCounterByte`). Hatari (`video.c:5177 @ 36a8acf0`) garde l'adresse absolue dès la fin nominale du DE.
+  [B] *STE Developer Addendum*, 25 mai 1989, « Video Modifications » ; [D-RTL] `tools/run_stcpu_counter_write.py`,
+  36 cas identiques au pixel. Kryos retrouve son défileur et POV 136 reconnaît le STE, que Hatari donne en défaut.
 - **Quirks E605/Tekila sur `$FF8205/07/09` pendant DE** · écart voulu · 2026-12-12 — Hatari reconnaît les opcodes
   (`video.c:5321-5343 @ 36a8acf0`, FIXME). NeoST date le mot préchargé et le retour en basse résolution
   (`Shifter::renderGlueFrame`) : les deux écrans s'affichent sans rustine ([inventaire](RUSTINES.md)). Sur Big Wobble,
